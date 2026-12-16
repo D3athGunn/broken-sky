@@ -1,0 +1,1090 @@
+# pig-fall-002 and pig-fall-003: heroes felled with each class's pieces drawn, the other five men; the pieces that leave the hand checked lying and back on their sockets.
+# Written by Tools/Heroes/make_chars_tests.py --death men: change that, not this file.
+# Run (one window, under ten minutes): python Tools/run_batch.py --name chars_death_men --test chars_death_men --zone
+#      --size 1920x1080 --timeout 900 --keep "rror|BSCombatExpectDead|BSGearExpect|BSCombatDieNow|BSBody|DeathFix|Gear: "
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+# ---- HumanMan, cl_knight
+1.00 BSCombatClass cl_knight
+1.10 BSCombatLevel 5
+1.20 BSDev goto -63250 31750 180
+1.80 BSBody human m cl_knight
+1.90 BSGear class 1
+3.90 BSCombatClear
+4.00 BSCombatHealth 999
+4.10 BSDev goto -63250 31750 180
+4.70 bs.OldWay.FallGrip 0
+4.80 BSGear class 1
+4.90 BSSwayCam 100 330 123 60
+6.70 BSSlomo 0.5
+6.80 BSCombatDieNow
+7.10 BSGearExpect death none,none,none
+7.15 BSSlomo 0.25
+7.40 shot chars_death_men_HumanMan_knight_fixed_side_fall_060
+7.60 shot chars_death_men_HumanMan_knight_fixed_side_fall_080
+7.80 shot chars_death_men_HumanMan_knight_fixed_side_fall_100
+8.00 shot chars_death_men_HumanMan_knight_fixed_side_fall_120
+8.20 shot chars_death_men_HumanMan_knight_fixed_side_fall_140
+8.30 BSSlomo 1
+8.80 BSCombatExpectDead 1
+8.85 BSSlomo 0.05
+8.90 shot chars_death_men_HumanMan_knight_fixed_side_lying
+8.95 BSGearExpect death none,none,none
+8.95 BSGearExpect drop lying 1
+8.95 BSGearExpect fall -40,42,0
+9.00 BSCombatRelease
+9.12 BSGearExpect drop picking 1
+9.22 BSSlomo 1
+10.42 BSGearExpect death none,none,none
+10.42 BSGearExpect drop held
+10.52 BSCombatClear
+10.62 BSCombatHealth 999
+10.72 BSDev goto -63250 31750 180
+11.32 bs.OldWay.FallGrip 0
+11.42 BSGear class 1
+11.52 BSSwayCam 70 290 44 21
+13.32 BSSlomo 0.5
+13.42 BSCombatDieNow
+13.72 BSGearExpect death none,none,none
+14.07 BSSlomo 0.1
+14.32 shot chars_death_men_HumanMan_knight_fixed_face_fall_090
+14.42 shot chars_death_men_HumanMan_knight_fixed_face_fall_100
+14.52 shot chars_death_men_HumanMan_knight_fixed_face_fall_110
+14.62 shot chars_death_men_HumanMan_knight_fixed_face_fall_120
+14.82 shot chars_death_men_HumanMan_knight_fixed_face_fall_140
+14.92 BSSlomo 1
+15.42 BSCombatExpectDead 1
+15.47 BSSlomo 0.05
+15.52 shot chars_death_men_HumanMan_knight_fixed_face_lying
+15.57 BSGearExpect death none,none,none
+15.57 BSGearExpect drop lying 1
+15.57 BSGearExpect fall -40,42,0
+15.62 BSCombatRelease
+15.74 BSGearExpect drop picking 1
+15.84 BSSlomo 1
+17.04 BSGearExpect death none,none,none
+17.04 BSGearExpect drop held
+17.14 BSCombatClear
+17.24 BSCombatHealth 999
+17.34 BSDev goto -63250 31750 180
+17.94 bs.OldWay.FallGrip 1
+18.04 BSGear class 1
+18.14 BSSwayCam 70 290 44 21
+19.94 BSSlomo 0.5
+20.04 BSCombatDieNow
+20.34 BSGearExpect death none,none,none
+20.69 BSSlomo 0.1
+20.94 shot chars_death_men_HumanMan_knight_before_face_fall_090
+21.04 shot chars_death_men_HumanMan_knight_before_face_fall_100
+21.14 shot chars_death_men_HumanMan_knight_before_face_fall_110
+21.24 shot chars_death_men_HumanMan_knight_before_face_fall_120
+21.44 shot chars_death_men_HumanMan_knight_before_face_fall_140
+21.54 BSSlomo 1
+22.04 BSCombatExpectDead 1
+22.09 BSSlomo 0.05
+22.14 shot chars_death_men_HumanMan_knight_before_face_lying
+22.19 BSGearExpect death none,none,none
+22.19 BSGearExpect drop lying 1
+22.19 BSGearExpect fall 0
+22.24 BSCombatRelease
+22.36 BSGearExpect drop picking 1
+22.46 BSSlomo 1
+23.66 BSGearExpect death none,none,none
+23.66 BSGearExpect drop held
+23.76 bs.OldWay.FallGrip 0
+# ---- HumanMan, cl_mage
+23.86 BSCombatClass cl_mage
+23.96 BSCombatLevel 5
+24.06 BSDev goto -63250 31750 180
+24.66 BSBody human m cl_mage
+24.76 BSGear class 1
+26.76 BSCombatClear
+26.86 BSCombatHealth 999
+26.96 BSDev goto -63250 31750 180
+27.56 bs.OldWay.FallGrip 0
+27.66 BSGear class 1
+27.76 BSSwayCam 100 330 123 60
+29.56 BSSlomo 0.5
+29.66 BSCombatDieNow
+29.96 BSGearExpect death none,none,none
+30.01 BSSlomo 0.25
+30.26 shot chars_death_men_HumanMan_mage_fixed_side_fall_060
+30.46 shot chars_death_men_HumanMan_mage_fixed_side_fall_080
+30.66 shot chars_death_men_HumanMan_mage_fixed_side_fall_100
+30.86 shot chars_death_men_HumanMan_mage_fixed_side_fall_120
+31.06 shot chars_death_men_HumanMan_mage_fixed_side_fall_140
+31.16 BSSlomo 1
+31.66 BSCombatExpectDead 1
+31.71 BSSlomo 0.05
+31.76 shot chars_death_men_HumanMan_mage_fixed_side_lying
+31.81 BSGearExpect death none,none,none
+31.81 BSGearExpect drop lying 1
+31.86 BSCombatRelease
+31.98 BSGearExpect drop picking 1
+32.08 BSSlomo 1
+33.28 BSGearExpect death none,none,none
+33.28 BSGearExpect drop held
+# ---- HumanMan, cl_archer
+33.38 BSCombatClass cl_archer
+33.48 BSCombatLevel 5
+33.58 BSDev goto -63250 31750 180
+34.18 BSBody human m cl_archer
+34.28 BSGear class 1
+36.28 BSCombatClear
+36.38 BSCombatHealth 999
+36.48 BSDev goto -63250 31750 180
+37.08 bs.OldWay.FallGrip 0
+37.18 BSGear class 1
+37.28 BSSwayCam 100 330 123 60
+39.08 BSSlomo 0.5
+39.18 BSCombatDieNow
+39.48 BSGearExpect death none,none,none
+39.53 BSSlomo 0.25
+39.78 shot chars_death_men_HumanMan_archer_fixed_side_fall_060
+39.98 shot chars_death_men_HumanMan_archer_fixed_side_fall_080
+40.18 shot chars_death_men_HumanMan_archer_fixed_side_fall_100
+40.38 shot chars_death_men_HumanMan_archer_fixed_side_fall_120
+40.58 shot chars_death_men_HumanMan_archer_fixed_side_fall_140
+40.68 BSSlomo 1
+41.18 BSCombatExpectDead 1
+41.23 BSSlomo 0.05
+41.28 shot chars_death_men_HumanMan_archer_fixed_side_lying
+41.33 BSGearExpect death none,none,none
+41.33 BSGearExpect drop lying 1
+41.38 BSCombatRelease
+41.50 BSGearExpect drop picking 1
+41.60 BSSlomo 1
+42.80 BSGearExpect death none,none,none
+42.80 BSGearExpect drop held
+# ---- HumanMan, cl_skirmisher
+42.90 BSCombatClass cl_skirmisher
+43.00 BSCombatLevel 5
+43.10 BSDev goto -63250 31750 180
+43.70 BSBody human m cl_skirmisher
+43.80 BSGear class 1
+45.80 BSCombatClear
+45.90 BSCombatHealth 999
+46.00 BSDev goto -63250 31750 180
+46.60 bs.OldWay.FallGrip 0
+46.70 BSGear class 1
+46.80 BSSwayCam 100 330 123 60
+48.60 BSSlomo 0.5
+48.70 BSCombatDieNow
+49.00 BSGearExpect death none,none,none
+49.05 BSSlomo 0.25
+49.30 shot chars_death_men_HumanMan_skirmisher_fixed_side_fall_060
+49.50 shot chars_death_men_HumanMan_skirmisher_fixed_side_fall_080
+49.70 shot chars_death_men_HumanMan_skirmisher_fixed_side_fall_100
+49.90 shot chars_death_men_HumanMan_skirmisher_fixed_side_fall_120
+50.10 shot chars_death_men_HumanMan_skirmisher_fixed_side_fall_140
+50.20 BSSlomo 1
+50.70 BSCombatExpectDead 1
+50.75 BSSlomo 0.05
+50.80 shot chars_death_men_HumanMan_skirmisher_fixed_side_lying
+50.85 BSGearExpect death none,none,none
+50.85 BSGearExpect drop lying 1
+50.90 BSCombatRelease
+51.02 BSGearExpect drop picking 1
+51.12 BSSlomo 1
+52.32 BSGearExpect death none,none,none
+52.32 BSGearExpect drop held
+# ---- HumanMan, cl_mender
+52.42 BSCombatClass cl_mender
+52.52 BSCombatLevel 5
+52.62 BSDev goto -63250 31750 180
+53.22 BSBody human m cl_mender
+53.32 BSGear class 1
+55.32 BSCombatClear
+55.42 BSCombatHealth 999
+55.52 BSDev goto -63250 31750 180
+56.12 bs.OldWay.FallGrip 0
+56.22 BSGear class 1
+56.32 BSSwayCam 100 330 123 60
+58.12 BSSlomo 0.5
+58.22 BSCombatDieNow
+58.52 BSGearExpect death none,none,none
+58.57 BSSlomo 0.25
+58.82 shot chars_death_men_HumanMan_mender_fixed_side_fall_060
+59.02 shot chars_death_men_HumanMan_mender_fixed_side_fall_080
+59.22 shot chars_death_men_HumanMan_mender_fixed_side_fall_100
+59.42 shot chars_death_men_HumanMan_mender_fixed_side_fall_120
+59.62 shot chars_death_men_HumanMan_mender_fixed_side_fall_140
+59.72 BSSlomo 1
+60.22 BSCombatExpectDead 1
+60.27 BSSlomo 0.05
+60.32 shot chars_death_men_HumanMan_mender_fixed_side_lying
+60.37 BSGearExpect death none,none,none
+60.37 BSGearExpect drop lying 1
+60.42 BSCombatRelease
+60.54 BSGearExpect drop picking 1
+60.64 BSSlomo 1
+61.84 BSGearExpect death none,none,none
+61.84 BSGearExpect drop held
+# ---- LightElfMan, cl_knight
+61.94 BSCombatClass cl_knight
+62.04 BSCombatLevel 5
+62.14 BSDev goto -63250 31750 180
+62.74 BSBody light_elf m cl_knight
+62.84 BSGear class 1
+64.84 BSCombatClear
+64.94 BSCombatHealth 999
+65.04 BSDev goto -63250 31750 180
+65.64 bs.OldWay.FallGrip 0
+65.74 BSGear class 1
+65.84 BSSwayCam 100 330 132 60
+67.64 BSSlomo 0.5
+67.74 BSCombatDieNow
+68.04 BSGearExpect death none,none,none
+68.09 BSSlomo 0.25
+68.34 shot chars_death_men_LightElfMan_knight_fixed_side_fall_060
+68.54 shot chars_death_men_LightElfMan_knight_fixed_side_fall_080
+68.74 shot chars_death_men_LightElfMan_knight_fixed_side_fall_100
+68.94 shot chars_death_men_LightElfMan_knight_fixed_side_fall_120
+69.14 shot chars_death_men_LightElfMan_knight_fixed_side_fall_140
+69.24 BSSlomo 1
+69.74 BSCombatExpectDead 1
+69.79 BSSlomo 0.05
+69.84 shot chars_death_men_LightElfMan_knight_fixed_side_lying
+69.89 BSGearExpect death none,none,none
+69.89 BSGearExpect drop lying 1
+69.89 BSGearExpect fall -40,42,0
+69.94 BSCombatRelease
+70.06 BSGearExpect drop picking 1
+70.16 BSSlomo 1
+71.36 BSGearExpect death none,none,none
+71.36 BSGearExpect drop held
+71.46 BSCombatClear
+71.56 BSCombatHealth 999
+71.66 BSDev goto -63250 31750 180
+72.26 bs.OldWay.FallGrip 0
+72.36 BSGear class 1
+72.46 BSSwayCam 70 290 47 23
+74.26 BSSlomo 0.5
+74.36 BSCombatDieNow
+74.66 BSGearExpect death none,none,none
+75.01 BSSlomo 0.1
+75.26 shot chars_death_men_LightElfMan_knight_fixed_face_fall_090
+75.36 shot chars_death_men_LightElfMan_knight_fixed_face_fall_100
+75.46 shot chars_death_men_LightElfMan_knight_fixed_face_fall_110
+75.56 shot chars_death_men_LightElfMan_knight_fixed_face_fall_120
+75.76 shot chars_death_men_LightElfMan_knight_fixed_face_fall_140
+75.86 BSSlomo 1
+76.36 BSCombatExpectDead 1
+76.41 BSSlomo 0.05
+76.46 shot chars_death_men_LightElfMan_knight_fixed_face_lying
+76.51 BSGearExpect death none,none,none
+76.51 BSGearExpect drop lying 1
+76.51 BSGearExpect fall -40,42,0
+76.56 BSCombatRelease
+76.68 BSGearExpect drop picking 1
+76.78 BSSlomo 1
+77.98 BSGearExpect death none,none,none
+77.98 BSGearExpect drop held
+78.08 BSCombatClear
+78.18 BSCombatHealth 999
+78.28 BSDev goto -63250 31750 180
+78.88 bs.OldWay.FallGrip 1
+78.98 BSGear class 1
+79.08 BSSwayCam 70 290 47 23
+80.88 BSSlomo 0.5
+80.98 BSCombatDieNow
+81.28 BSGearExpect death none,none,none
+81.63 BSSlomo 0.1
+81.88 shot chars_death_men_LightElfMan_knight_before_face_fall_090
+81.98 shot chars_death_men_LightElfMan_knight_before_face_fall_100
+82.08 shot chars_death_men_LightElfMan_knight_before_face_fall_110
+82.18 shot chars_death_men_LightElfMan_knight_before_face_fall_120
+82.38 shot chars_death_men_LightElfMan_knight_before_face_fall_140
+82.48 BSSlomo 1
+82.98 BSCombatExpectDead 1
+83.03 BSSlomo 0.05
+83.08 shot chars_death_men_LightElfMan_knight_before_face_lying
+83.13 BSGearExpect death none,none,none
+83.13 BSGearExpect drop lying 1
+83.13 BSGearExpect fall 0
+83.18 BSCombatRelease
+83.30 BSGearExpect drop picking 1
+83.40 BSSlomo 1
+84.60 BSGearExpect death none,none,none
+84.60 BSGearExpect drop held
+84.70 bs.OldWay.FallGrip 0
+# ---- LightElfMan, cl_mage
+84.80 BSCombatClass cl_mage
+84.90 BSCombatLevel 5
+85.00 BSDev goto -63250 31750 180
+85.60 BSBody light_elf m cl_mage
+85.70 BSGear class 1
+87.70 BSCombatClear
+87.80 BSCombatHealth 999
+87.90 BSDev goto -63250 31750 180
+88.50 bs.OldWay.FallGrip 0
+88.60 BSGear class 1
+88.70 BSSwayCam 100 330 132 60
+90.50 BSSlomo 0.5
+90.60 BSCombatDieNow
+90.90 BSGearExpect death none,none,none
+90.95 BSSlomo 0.25
+91.20 shot chars_death_men_LightElfMan_mage_fixed_side_fall_060
+91.40 shot chars_death_men_LightElfMan_mage_fixed_side_fall_080
+91.60 shot chars_death_men_LightElfMan_mage_fixed_side_fall_100
+91.80 shot chars_death_men_LightElfMan_mage_fixed_side_fall_120
+92.00 shot chars_death_men_LightElfMan_mage_fixed_side_fall_140
+92.10 BSSlomo 1
+92.60 BSCombatExpectDead 1
+92.65 BSSlomo 0.05
+92.70 shot chars_death_men_LightElfMan_mage_fixed_side_lying
+92.75 BSGearExpect death none,none,none
+92.75 BSGearExpect drop lying 1
+92.80 BSCombatRelease
+92.92 BSGearExpect drop picking 1
+93.02 BSSlomo 1
+94.22 BSGearExpect death none,none,none
+94.22 BSGearExpect drop held
+# ---- LightElfMan, cl_archer
+94.32 BSCombatClass cl_archer
+94.42 BSCombatLevel 5
+94.52 BSDev goto -63250 31750 180
+95.12 BSBody light_elf m cl_archer
+95.22 BSGear class 1
+97.22 BSCombatClear
+97.32 BSCombatHealth 999
+97.42 BSDev goto -63250 31750 180
+98.02 bs.OldWay.FallGrip 0
+98.12 BSGear class 1
+98.22 BSSwayCam 100 330 132 60
+100.02 BSSlomo 0.5
+100.12 BSCombatDieNow
+100.42 BSGearExpect death none,none,none
+100.47 BSSlomo 0.25
+100.72 shot chars_death_men_LightElfMan_archer_fixed_side_fall_060
+100.92 shot chars_death_men_LightElfMan_archer_fixed_side_fall_080
+101.12 shot chars_death_men_LightElfMan_archer_fixed_side_fall_100
+101.32 shot chars_death_men_LightElfMan_archer_fixed_side_fall_120
+101.52 shot chars_death_men_LightElfMan_archer_fixed_side_fall_140
+101.62 BSSlomo 1
+102.12 BSCombatExpectDead 1
+102.17 BSSlomo 0.05
+102.22 shot chars_death_men_LightElfMan_archer_fixed_side_lying
+102.27 BSGearExpect death none,none,none
+102.27 BSGearExpect drop lying 1
+102.32 BSCombatRelease
+102.44 BSGearExpect drop picking 1
+102.54 BSSlomo 1
+103.74 BSGearExpect death none,none,none
+103.74 BSGearExpect drop held
+# ---- LightElfMan, cl_skirmisher
+103.84 BSCombatClass cl_skirmisher
+103.94 BSCombatLevel 5
+104.04 BSDev goto -63250 31750 180
+104.64 BSBody light_elf m cl_skirmisher
+104.74 BSGear class 1
+106.74 BSCombatClear
+106.84 BSCombatHealth 999
+106.94 BSDev goto -63250 31750 180
+107.54 bs.OldWay.FallGrip 0
+107.64 BSGear class 1
+107.74 BSSwayCam 100 330 132 60
+109.54 BSSlomo 0.5
+109.64 BSCombatDieNow
+109.94 BSGearExpect death none,none,none
+109.99 BSSlomo 0.25
+110.24 shot chars_death_men_LightElfMan_skirmisher_fixed_side_fall_060
+110.44 shot chars_death_men_LightElfMan_skirmisher_fixed_side_fall_080
+110.64 shot chars_death_men_LightElfMan_skirmisher_fixed_side_fall_100
+110.84 shot chars_death_men_LightElfMan_skirmisher_fixed_side_fall_120
+111.04 shot chars_death_men_LightElfMan_skirmisher_fixed_side_fall_140
+111.14 BSSlomo 1
+111.64 BSCombatExpectDead 1
+111.69 BSSlomo 0.05
+111.74 shot chars_death_men_LightElfMan_skirmisher_fixed_side_lying
+111.79 BSGearExpect death none,none,none
+111.79 BSGearExpect drop lying 1
+111.84 BSCombatRelease
+111.96 BSGearExpect drop picking 1
+112.06 BSSlomo 1
+113.26 BSGearExpect death none,none,none
+113.26 BSGearExpect drop held
+# ---- LightElfMan, cl_mender
+113.36 BSCombatClass cl_mender
+113.46 BSCombatLevel 5
+113.56 BSDev goto -63250 31750 180
+114.16 BSBody light_elf m cl_mender
+114.26 BSGear class 1
+116.26 BSCombatClear
+116.36 BSCombatHealth 999
+116.46 BSDev goto -63250 31750 180
+117.06 bs.OldWay.FallGrip 0
+117.16 BSGear class 1
+117.26 BSSwayCam 100 330 132 60
+119.06 BSSlomo 0.5
+119.16 BSCombatDieNow
+119.46 BSGearExpect death none,none,none
+119.51 BSSlomo 0.25
+119.76 shot chars_death_men_LightElfMan_mender_fixed_side_fall_060
+119.96 shot chars_death_men_LightElfMan_mender_fixed_side_fall_080
+120.16 shot chars_death_men_LightElfMan_mender_fixed_side_fall_100
+120.36 shot chars_death_men_LightElfMan_mender_fixed_side_fall_120
+120.56 shot chars_death_men_LightElfMan_mender_fixed_side_fall_140
+120.66 BSSlomo 1
+121.16 BSCombatExpectDead 1
+121.21 BSSlomo 0.05
+121.26 shot chars_death_men_LightElfMan_mender_fixed_side_lying
+121.31 BSGearExpect death none,none,none
+121.31 BSGearExpect drop lying 1
+121.36 BSCombatRelease
+121.48 BSGearExpect drop picking 1
+121.58 BSSlomo 1
+122.78 BSGearExpect death none,none,none
+122.78 BSGearExpect drop held
+# ---- DarkElfMan, cl_knight
+122.88 BSCombatClass cl_knight
+122.98 BSCombatLevel 5
+123.08 BSDev goto -63250 31750 180
+123.68 BSBody dark_elf m cl_knight
+123.78 BSGear class 1
+125.78 BSCombatClear
+125.88 BSCombatHealth 999
+125.98 BSDev goto -63250 31750 180
+126.58 bs.OldWay.FallGrip 0
+126.68 BSGear class 1
+126.78 BSSwayCam 100 330 133 60
+128.58 BSSlomo 0.5
+128.68 BSCombatDieNow
+128.98 BSGearExpect death none,none,none
+129.03 BSSlomo 0.25
+129.28 shot chars_death_men_DarkElfMan_knight_fixed_side_fall_060
+129.48 shot chars_death_men_DarkElfMan_knight_fixed_side_fall_080
+129.68 shot chars_death_men_DarkElfMan_knight_fixed_side_fall_100
+129.88 shot chars_death_men_DarkElfMan_knight_fixed_side_fall_120
+130.08 shot chars_death_men_DarkElfMan_knight_fixed_side_fall_140
+130.18 BSSlomo 1
+130.68 BSCombatExpectDead 1
+130.73 BSSlomo 0.05
+130.78 shot chars_death_men_DarkElfMan_knight_fixed_side_lying
+130.83 BSGearExpect death none,none,none
+130.83 BSGearExpect drop lying 1
+130.83 BSGearExpect fall -40,42,0
+130.88 BSCombatRelease
+131.00 BSGearExpect drop picking 1
+131.10 BSSlomo 1
+132.30 BSGearExpect death none,none,none
+132.30 BSGearExpect drop held
+132.40 BSCombatClear
+132.50 BSCombatHealth 999
+132.60 BSDev goto -63250 31750 180
+133.20 bs.OldWay.FallGrip 0
+133.30 BSGear class 1
+133.40 BSSwayCam 70 290 48 23
+135.20 BSSlomo 0.5
+135.30 BSCombatDieNow
+135.60 BSGearExpect death none,none,none
+135.95 BSSlomo 0.1
+136.20 shot chars_death_men_DarkElfMan_knight_fixed_face_fall_090
+136.30 shot chars_death_men_DarkElfMan_knight_fixed_face_fall_100
+136.40 shot chars_death_men_DarkElfMan_knight_fixed_face_fall_110
+136.50 shot chars_death_men_DarkElfMan_knight_fixed_face_fall_120
+136.70 shot chars_death_men_DarkElfMan_knight_fixed_face_fall_140
+136.80 BSSlomo 1
+137.30 BSCombatExpectDead 1
+137.35 BSSlomo 0.05
+137.40 shot chars_death_men_DarkElfMan_knight_fixed_face_lying
+137.45 BSGearExpect death none,none,none
+137.45 BSGearExpect drop lying 1
+137.45 BSGearExpect fall -40,42,0
+137.50 BSCombatRelease
+137.62 BSGearExpect drop picking 1
+137.72 BSSlomo 1
+138.92 BSGearExpect death none,none,none
+138.92 BSGearExpect drop held
+139.02 BSCombatClear
+139.12 BSCombatHealth 999
+139.22 BSDev goto -63250 31750 180
+139.82 bs.OldWay.FallGrip 1
+139.92 BSGear class 1
+140.02 BSSwayCam 70 290 48 23
+141.82 BSSlomo 0.5
+141.92 BSCombatDieNow
+142.22 BSGearExpect death none,none,none
+142.57 BSSlomo 0.1
+142.82 shot chars_death_men_DarkElfMan_knight_before_face_fall_090
+142.92 shot chars_death_men_DarkElfMan_knight_before_face_fall_100
+143.02 shot chars_death_men_DarkElfMan_knight_before_face_fall_110
+143.12 shot chars_death_men_DarkElfMan_knight_before_face_fall_120
+143.32 shot chars_death_men_DarkElfMan_knight_before_face_fall_140
+143.42 BSSlomo 1
+143.92 BSCombatExpectDead 1
+143.97 BSSlomo 0.05
+144.02 shot chars_death_men_DarkElfMan_knight_before_face_lying
+144.07 BSGearExpect death none,none,none
+144.07 BSGearExpect drop lying 1
+144.07 BSGearExpect fall 0
+144.12 BSCombatRelease
+144.24 BSGearExpect drop picking 1
+144.34 BSSlomo 1
+145.54 BSGearExpect death none,none,none
+145.54 BSGearExpect drop held
+145.64 bs.OldWay.FallGrip 0
+# ---- DarkElfMan, cl_mage
+145.74 BSCombatClass cl_mage
+145.84 BSCombatLevel 5
+145.94 BSDev goto -63250 31750 180
+146.54 BSBody dark_elf m cl_mage
+146.64 BSGear class 1
+148.64 BSCombatClear
+148.74 BSCombatHealth 999
+148.84 BSDev goto -63250 31750 180
+149.44 bs.OldWay.FallGrip 0
+149.54 BSGear class 1
+149.64 BSSwayCam 100 330 133 60
+151.44 BSSlomo 0.5
+151.54 BSCombatDieNow
+151.84 BSGearExpect death none,none,none
+151.89 BSSlomo 0.25
+152.14 shot chars_death_men_DarkElfMan_mage_fixed_side_fall_060
+152.34 shot chars_death_men_DarkElfMan_mage_fixed_side_fall_080
+152.54 shot chars_death_men_DarkElfMan_mage_fixed_side_fall_100
+152.74 shot chars_death_men_DarkElfMan_mage_fixed_side_fall_120
+152.94 shot chars_death_men_DarkElfMan_mage_fixed_side_fall_140
+153.04 BSSlomo 1
+153.54 BSCombatExpectDead 1
+153.59 BSSlomo 0.05
+153.64 shot chars_death_men_DarkElfMan_mage_fixed_side_lying
+153.69 BSGearExpect death none,none,none
+153.69 BSGearExpect drop lying 1
+153.74 BSCombatRelease
+153.86 BSGearExpect drop picking 1
+153.96 BSSlomo 1
+155.16 BSGearExpect death none,none,none
+155.16 BSGearExpect drop held
+# ---- DarkElfMan, cl_archer
+155.26 BSCombatClass cl_archer
+155.36 BSCombatLevel 5
+155.46 BSDev goto -63250 31750 180
+156.06 BSBody dark_elf m cl_archer
+156.16 BSGear class 1
+158.16 BSCombatClear
+158.26 BSCombatHealth 999
+158.36 BSDev goto -63250 31750 180
+158.96 bs.OldWay.FallGrip 0
+159.06 BSGear class 1
+159.16 BSSwayCam 100 330 133 60
+160.96 BSSlomo 0.5
+161.06 BSCombatDieNow
+161.36 BSGearExpect death none,none,none
+161.41 BSSlomo 0.25
+161.66 shot chars_death_men_DarkElfMan_archer_fixed_side_fall_060
+161.86 shot chars_death_men_DarkElfMan_archer_fixed_side_fall_080
+162.06 shot chars_death_men_DarkElfMan_archer_fixed_side_fall_100
+162.26 shot chars_death_men_DarkElfMan_archer_fixed_side_fall_120
+162.46 shot chars_death_men_DarkElfMan_archer_fixed_side_fall_140
+162.56 BSSlomo 1
+163.06 BSCombatExpectDead 1
+163.11 BSSlomo 0.05
+163.16 shot chars_death_men_DarkElfMan_archer_fixed_side_lying
+163.21 BSGearExpect death none,none,none
+163.21 BSGearExpect drop lying 1
+163.26 BSCombatRelease
+163.38 BSGearExpect drop picking 1
+163.48 BSSlomo 1
+164.68 BSGearExpect death none,none,none
+164.68 BSGearExpect drop held
+# ---- DarkElfMan, cl_skirmisher
+164.78 BSCombatClass cl_skirmisher
+164.88 BSCombatLevel 5
+164.98 BSDev goto -63250 31750 180
+165.58 BSBody dark_elf m cl_skirmisher
+165.68 BSGear class 1
+167.68 BSCombatClear
+167.78 BSCombatHealth 999
+167.88 BSDev goto -63250 31750 180
+168.48 bs.OldWay.FallGrip 0
+168.58 BSGear class 1
+168.68 BSSwayCam 100 330 133 60
+170.48 BSSlomo 0.5
+170.58 BSCombatDieNow
+170.88 BSGearExpect death none,none,none
+170.93 BSSlomo 0.25
+171.18 shot chars_death_men_DarkElfMan_skirmisher_fixed_side_fall_060
+171.38 shot chars_death_men_DarkElfMan_skirmisher_fixed_side_fall_080
+171.58 shot chars_death_men_DarkElfMan_skirmisher_fixed_side_fall_100
+171.78 shot chars_death_men_DarkElfMan_skirmisher_fixed_side_fall_120
+171.98 shot chars_death_men_DarkElfMan_skirmisher_fixed_side_fall_140
+172.08 BSSlomo 1
+172.58 BSCombatExpectDead 1
+172.63 BSSlomo 0.05
+172.68 shot chars_death_men_DarkElfMan_skirmisher_fixed_side_lying
+172.73 BSGearExpect death none,none,none
+172.73 BSGearExpect drop lying 1
+172.78 BSCombatRelease
+172.90 BSGearExpect drop picking 1
+173.00 BSSlomo 1
+174.20 BSGearExpect death none,none,none
+174.20 BSGearExpect drop held
+# ---- DarkElfMan, cl_mender
+174.30 BSCombatClass cl_mender
+174.40 BSCombatLevel 5
+174.50 BSDev goto -63250 31750 180
+175.10 BSBody dark_elf m cl_mender
+175.20 BSGear class 1
+177.20 BSCombatClear
+177.30 BSCombatHealth 999
+177.40 BSDev goto -63250 31750 180
+178.00 bs.OldWay.FallGrip 0
+178.10 BSGear class 1
+178.20 BSSwayCam 100 330 133 60
+180.00 BSSlomo 0.5
+180.10 BSCombatDieNow
+180.40 BSGearExpect death none,none,none
+180.45 BSSlomo 0.25
+180.70 shot chars_death_men_DarkElfMan_mender_fixed_side_fall_060
+180.90 shot chars_death_men_DarkElfMan_mender_fixed_side_fall_080
+181.10 shot chars_death_men_DarkElfMan_mender_fixed_side_fall_100
+181.30 shot chars_death_men_DarkElfMan_mender_fixed_side_fall_120
+181.50 shot chars_death_men_DarkElfMan_mender_fixed_side_fall_140
+181.60 BSSlomo 1
+182.10 BSCombatExpectDead 1
+182.15 BSSlomo 0.05
+182.20 shot chars_death_men_DarkElfMan_mender_fixed_side_lying
+182.25 BSGearExpect death none,none,none
+182.25 BSGearExpect drop lying 1
+182.30 BSCombatRelease
+182.42 BSGearExpect drop picking 1
+182.52 BSSlomo 1
+183.72 BSGearExpect death none,none,none
+183.72 BSGearExpect drop held
+# ---- OrcMan, cl_knight
+183.82 BSCombatClass cl_knight
+183.92 BSCombatLevel 5
+184.02 BSDev goto -63250 31750 180
+184.62 BSBody orc m cl_knight
+184.72 BSGear class 1
+186.72 BSCombatClear
+186.82 BSCombatHealth 999
+186.92 BSDev goto -63250 31750 180
+187.52 bs.OldWay.FallGrip 0
+187.62 BSGear class 1
+187.72 BSSwayCam 100 330 141 60
+189.52 BSSlomo 0.5
+189.62 BSCombatDieNow
+189.92 BSGearExpect death none,none,none
+189.97 BSSlomo 0.25
+190.22 shot chars_death_men_OrcMan_knight_fixed_side_fall_060
+190.42 shot chars_death_men_OrcMan_knight_fixed_side_fall_080
+190.62 shot chars_death_men_OrcMan_knight_fixed_side_fall_100
+190.82 shot chars_death_men_OrcMan_knight_fixed_side_fall_120
+191.02 shot chars_death_men_OrcMan_knight_fixed_side_fall_140
+191.12 BSSlomo 1
+191.62 BSCombatExpectDead 1
+191.67 BSSlomo 0.05
+191.72 shot chars_death_men_OrcMan_knight_fixed_side_lying
+191.77 BSGearExpect death none,none,none
+191.77 BSGearExpect drop lying 1
+191.77 BSGearExpect fall -40,42,0
+191.82 BSCombatRelease
+191.94 BSGearExpect drop picking 1
+192.04 BSSlomo 1
+193.24 BSGearExpect death none,none,none
+193.24 BSGearExpect drop held
+193.34 BSCombatClear
+193.44 BSCombatHealth 999
+193.54 BSDev goto -63250 31750 180
+194.14 bs.OldWay.FallGrip 0
+194.24 BSGear class 1
+194.34 BSSwayCam 70 290 51 24
+196.14 BSSlomo 0.5
+196.24 BSCombatDieNow
+196.54 BSGearExpect death none,none,none
+196.89 BSSlomo 0.1
+197.14 shot chars_death_men_OrcMan_knight_fixed_face_fall_090
+197.24 shot chars_death_men_OrcMan_knight_fixed_face_fall_100
+197.34 shot chars_death_men_OrcMan_knight_fixed_face_fall_110
+197.44 shot chars_death_men_OrcMan_knight_fixed_face_fall_120
+197.64 shot chars_death_men_OrcMan_knight_fixed_face_fall_140
+197.74 BSSlomo 1
+198.24 BSCombatExpectDead 1
+198.29 BSSlomo 0.05
+198.34 shot chars_death_men_OrcMan_knight_fixed_face_lying
+198.39 BSGearExpect death none,none,none
+198.39 BSGearExpect drop lying 1
+198.39 BSGearExpect fall -40,42,0
+198.44 BSCombatRelease
+198.56 BSGearExpect drop picking 1
+198.66 BSSlomo 1
+199.86 BSGearExpect death none,none,none
+199.86 BSGearExpect drop held
+199.96 BSCombatClear
+200.06 BSCombatHealth 999
+200.16 BSDev goto -63250 31750 180
+200.76 bs.OldWay.FallGrip 1
+200.86 BSGear class 1
+200.96 BSSwayCam 70 290 51 24
+202.76 BSSlomo 0.5
+202.86 BSCombatDieNow
+203.16 BSGearExpect death none,none,none
+203.51 BSSlomo 0.1
+203.76 shot chars_death_men_OrcMan_knight_before_face_fall_090
+203.86 shot chars_death_men_OrcMan_knight_before_face_fall_100
+203.96 shot chars_death_men_OrcMan_knight_before_face_fall_110
+204.06 shot chars_death_men_OrcMan_knight_before_face_fall_120
+204.26 shot chars_death_men_OrcMan_knight_before_face_fall_140
+204.36 BSSlomo 1
+204.86 BSCombatExpectDead 1
+204.91 BSSlomo 0.05
+204.96 shot chars_death_men_OrcMan_knight_before_face_lying
+205.01 BSGearExpect death none,none,none
+205.01 BSGearExpect drop lying 1
+205.01 BSGearExpect fall 0
+205.06 BSCombatRelease
+205.18 BSGearExpect drop picking 1
+205.28 BSSlomo 1
+206.48 BSGearExpect death none,none,none
+206.48 BSGearExpect drop held
+206.58 bs.OldWay.FallGrip 0
+# ---- OrcMan, cl_mage
+206.68 BSCombatClass cl_mage
+206.78 BSCombatLevel 5
+206.88 BSDev goto -63250 31750 180
+207.48 BSBody orc m cl_mage
+207.58 BSGear class 1
+209.58 BSCombatClear
+209.68 BSCombatHealth 999
+209.78 BSDev goto -63250 31750 180
+210.38 bs.OldWay.FallGrip 0
+210.48 BSGear class 1
+210.58 BSSwayCam 100 330 141 60
+212.38 BSSlomo 0.5
+212.48 BSCombatDieNow
+212.78 BSGearExpect death none,none,none
+212.83 BSSlomo 0.25
+213.08 shot chars_death_men_OrcMan_mage_fixed_side_fall_060
+213.28 shot chars_death_men_OrcMan_mage_fixed_side_fall_080
+213.48 shot chars_death_men_OrcMan_mage_fixed_side_fall_100
+213.68 shot chars_death_men_OrcMan_mage_fixed_side_fall_120
+213.88 shot chars_death_men_OrcMan_mage_fixed_side_fall_140
+213.98 BSSlomo 1
+214.48 BSCombatExpectDead 1
+214.53 BSSlomo 0.05
+214.58 shot chars_death_men_OrcMan_mage_fixed_side_lying
+214.63 BSGearExpect death none,none,none
+214.63 BSGearExpect drop lying 1
+214.68 BSCombatRelease
+214.80 BSGearExpect drop picking 1
+214.90 BSSlomo 1
+216.10 BSGearExpect death none,none,none
+216.10 BSGearExpect drop held
+# ---- OrcMan, cl_archer
+216.20 BSCombatClass cl_archer
+216.30 BSCombatLevel 5
+216.40 BSDev goto -63250 31750 180
+217.00 BSBody orc m cl_archer
+217.10 BSGear class 1
+219.10 BSCombatClear
+219.20 BSCombatHealth 999
+219.30 BSDev goto -63250 31750 180
+219.90 bs.OldWay.FallGrip 0
+220.00 BSGear class 1
+220.10 BSSwayCam 100 330 141 60
+221.90 BSSlomo 0.5
+222.00 BSCombatDieNow
+222.30 BSGearExpect death none,none,none
+222.35 BSSlomo 0.25
+222.60 shot chars_death_men_OrcMan_archer_fixed_side_fall_060
+222.80 shot chars_death_men_OrcMan_archer_fixed_side_fall_080
+223.00 shot chars_death_men_OrcMan_archer_fixed_side_fall_100
+223.20 shot chars_death_men_OrcMan_archer_fixed_side_fall_120
+223.40 shot chars_death_men_OrcMan_archer_fixed_side_fall_140
+223.50 BSSlomo 1
+224.00 BSCombatExpectDead 1
+224.05 BSSlomo 0.05
+224.10 shot chars_death_men_OrcMan_archer_fixed_side_lying
+224.15 BSGearExpect death none,none,none
+224.15 BSGearExpect drop lying 1
+224.20 BSCombatRelease
+224.32 BSGearExpect drop picking 1
+224.42 BSSlomo 1
+225.62 BSGearExpect death none,none,none
+225.62 BSGearExpect drop held
+# ---- OrcMan, cl_skirmisher
+225.72 BSCombatClass cl_skirmisher
+225.82 BSCombatLevel 5
+225.92 BSDev goto -63250 31750 180
+226.52 BSBody orc m cl_skirmisher
+226.62 BSGear class 1
+228.62 BSCombatClear
+228.72 BSCombatHealth 999
+228.82 BSDev goto -63250 31750 180
+229.42 bs.OldWay.FallGrip 0
+229.52 BSGear class 1
+229.62 BSSwayCam 100 330 141 60
+231.42 BSSlomo 0.5
+231.52 BSCombatDieNow
+231.82 BSGearExpect death none,none,none
+231.87 BSSlomo 0.25
+232.12 shot chars_death_men_OrcMan_skirmisher_fixed_side_fall_060
+232.32 shot chars_death_men_OrcMan_skirmisher_fixed_side_fall_080
+232.52 shot chars_death_men_OrcMan_skirmisher_fixed_side_fall_100
+232.72 shot chars_death_men_OrcMan_skirmisher_fixed_side_fall_120
+232.92 shot chars_death_men_OrcMan_skirmisher_fixed_side_fall_140
+233.02 BSSlomo 1
+233.52 BSCombatExpectDead 1
+233.57 BSSlomo 0.05
+233.62 shot chars_death_men_OrcMan_skirmisher_fixed_side_lying
+233.67 BSGearExpect death none,none,none
+233.67 BSGearExpect drop lying 1
+233.72 BSCombatRelease
+233.84 BSGearExpect drop picking 1
+233.94 BSSlomo 1
+235.14 BSGearExpect death none,none,none
+235.14 BSGearExpect drop held
+# ---- OrcMan, cl_mender
+235.24 BSCombatClass cl_mender
+235.34 BSCombatLevel 5
+235.44 BSDev goto -63250 31750 180
+236.04 BSBody orc m cl_mender
+236.14 BSGear class 1
+238.14 BSCombatClear
+238.24 BSCombatHealth 999
+238.34 BSDev goto -63250 31750 180
+238.94 bs.OldWay.FallGrip 0
+239.04 BSGear class 1
+239.14 BSSwayCam 100 330 141 60
+240.94 BSSlomo 0.5
+241.04 BSCombatDieNow
+241.34 BSGearExpect death none,none,none
+241.39 BSSlomo 0.25
+241.64 shot chars_death_men_OrcMan_mender_fixed_side_fall_060
+241.84 shot chars_death_men_OrcMan_mender_fixed_side_fall_080
+242.04 shot chars_death_men_OrcMan_mender_fixed_side_fall_100
+242.24 shot chars_death_men_OrcMan_mender_fixed_side_fall_120
+242.44 shot chars_death_men_OrcMan_mender_fixed_side_fall_140
+242.54 BSSlomo 1
+243.04 BSCombatExpectDead 1
+243.09 BSSlomo 0.05
+243.14 shot chars_death_men_OrcMan_mender_fixed_side_lying
+243.19 BSGearExpect death none,none,none
+243.19 BSGearExpect drop lying 1
+243.24 BSCombatRelease
+243.36 BSGearExpect drop picking 1
+243.46 BSSlomo 1
+244.66 BSGearExpect death none,none,none
+244.66 BSGearExpect drop held
+# ---- DraconidMan, cl_knight
+244.76 BSCombatClass cl_knight
+244.86 BSCombatLevel 5
+244.96 BSDev goto -63250 31750 180
+245.56 BSBody draconid m cl_knight
+245.66 BSGear class 1
+247.66 BSCombatClear
+247.76 BSCombatHealth 999
+247.86 BSDev goto -63250 31750 180
+248.46 bs.OldWay.FallGrip 0
+248.56 BSGear class 1
+248.66 BSSwayCam 100 330 138 60
+250.46 BSSlomo 0.5
+250.56 BSCombatDieNow
+250.86 BSGearExpect death none,none,none
+250.91 BSSlomo 0.25
+251.16 shot chars_death_men_DraconidMan_knight_fixed_side_fall_060
+251.36 shot chars_death_men_DraconidMan_knight_fixed_side_fall_080
+251.56 shot chars_death_men_DraconidMan_knight_fixed_side_fall_100
+251.76 shot chars_death_men_DraconidMan_knight_fixed_side_fall_120
+251.96 shot chars_death_men_DraconidMan_knight_fixed_side_fall_140
+252.06 BSSlomo 1
+252.56 BSCombatExpectDead 1
+252.61 BSSlomo 0.05
+252.66 shot chars_death_men_DraconidMan_knight_fixed_side_lying
+252.71 BSGearExpect death none,none,none
+252.71 BSGearExpect drop lying 1
+252.71 BSGearExpect fall -40,42,0
+252.76 BSCombatRelease
+252.88 BSGearExpect drop picking 1
+252.98 BSSlomo 1
+254.18 BSGearExpect death none,none,none
+254.18 BSGearExpect drop held
+254.28 BSCombatClear
+254.38 BSCombatHealth 999
+254.48 BSDev goto -63250 31750 180
+255.08 bs.OldWay.FallGrip 0
+255.18 BSGear class 1
+255.28 BSSwayCam 70 290 49 24
+257.08 BSSlomo 0.5
+257.18 BSCombatDieNow
+257.48 BSGearExpect death none,none,none
+257.83 BSSlomo 0.1
+258.08 shot chars_death_men_DraconidMan_knight_fixed_face_fall_090
+258.18 shot chars_death_men_DraconidMan_knight_fixed_face_fall_100
+258.28 shot chars_death_men_DraconidMan_knight_fixed_face_fall_110
+258.38 shot chars_death_men_DraconidMan_knight_fixed_face_fall_120
+258.58 shot chars_death_men_DraconidMan_knight_fixed_face_fall_140
+258.68 BSSlomo 1
+259.18 BSCombatExpectDead 1
+259.23 BSSlomo 0.05
+259.28 shot chars_death_men_DraconidMan_knight_fixed_face_lying
+259.33 BSGearExpect death none,none,none
+259.33 BSGearExpect drop lying 1
+259.33 BSGearExpect fall -40,42,0
+259.38 BSCombatRelease
+259.50 BSGearExpect drop picking 1
+259.60 BSSlomo 1
+260.80 BSGearExpect death none,none,none
+260.80 BSGearExpect drop held
+260.90 BSCombatClear
+261.00 BSCombatHealth 999
+261.10 BSDev goto -63250 31750 180
+261.70 bs.OldWay.FallGrip 1
+261.80 BSGear class 1
+261.90 BSSwayCam 70 290 49 24
+263.70 BSSlomo 0.5
+263.80 BSCombatDieNow
+264.10 BSGearExpect death none,none,none
+264.45 BSSlomo 0.1
+264.70 shot chars_death_men_DraconidMan_knight_before_face_fall_090
+264.80 shot chars_death_men_DraconidMan_knight_before_face_fall_100
+264.90 shot chars_death_men_DraconidMan_knight_before_face_fall_110
+265.00 shot chars_death_men_DraconidMan_knight_before_face_fall_120
+265.20 shot chars_death_men_DraconidMan_knight_before_face_fall_140
+265.30 BSSlomo 1
+265.80 BSCombatExpectDead 1
+265.85 BSSlomo 0.05
+265.90 shot chars_death_men_DraconidMan_knight_before_face_lying
+265.95 BSGearExpect death none,none,none
+265.95 BSGearExpect drop lying 1
+265.95 BSGearExpect fall 0
+266.00 BSCombatRelease
+266.12 BSGearExpect drop picking 1
+266.22 BSSlomo 1
+267.42 BSGearExpect death none,none,none
+267.42 BSGearExpect drop held
+267.52 bs.OldWay.FallGrip 0
+# ---- DraconidMan, cl_mage
+267.62 BSCombatClass cl_mage
+267.72 BSCombatLevel 5
+267.82 BSDev goto -63250 31750 180
+268.42 BSBody draconid m cl_mage
+268.52 BSGear class 1
+270.52 BSCombatClear
+270.62 BSCombatHealth 999
+270.72 BSDev goto -63250 31750 180
+271.32 bs.OldWay.FallGrip 0
+271.42 BSGear class 1
+271.52 BSSwayCam 100 330 138 60
+273.32 BSSlomo 0.5
+273.42 BSCombatDieNow
+273.72 BSGearExpect death none,none,none
+273.77 BSSlomo 0.25
+274.02 shot chars_death_men_DraconidMan_mage_fixed_side_fall_060
+274.22 shot chars_death_men_DraconidMan_mage_fixed_side_fall_080
+274.42 shot chars_death_men_DraconidMan_mage_fixed_side_fall_100
+274.62 shot chars_death_men_DraconidMan_mage_fixed_side_fall_120
+274.82 shot chars_death_men_DraconidMan_mage_fixed_side_fall_140
+274.92 BSSlomo 1
+275.42 BSCombatExpectDead 1
+275.47 BSSlomo 0.05
+275.52 shot chars_death_men_DraconidMan_mage_fixed_side_lying
+275.57 BSGearExpect death none,none,none
+275.57 BSGearExpect drop lying 1
+275.62 BSCombatRelease
+275.74 BSGearExpect drop picking 1
+275.84 BSSlomo 1
+277.04 BSGearExpect death none,none,none
+277.04 BSGearExpect drop held
+# ---- DraconidMan, cl_archer
+277.14 BSCombatClass cl_archer
+277.24 BSCombatLevel 5
+277.34 BSDev goto -63250 31750 180
+277.94 BSBody draconid m cl_archer
+278.04 BSGear class 1
+280.04 BSCombatClear
+280.14 BSCombatHealth 999
+280.24 BSDev goto -63250 31750 180
+280.84 bs.OldWay.FallGrip 0
+280.94 BSGear class 1
+281.04 BSSwayCam 100 330 138 60
+282.84 BSSlomo 0.5
+282.94 BSCombatDieNow
+283.24 BSGearExpect death none,none,none
+283.29 BSSlomo 0.25
+283.54 shot chars_death_men_DraconidMan_archer_fixed_side_fall_060
+283.74 shot chars_death_men_DraconidMan_archer_fixed_side_fall_080
+283.94 shot chars_death_men_DraconidMan_archer_fixed_side_fall_100
+284.14 shot chars_death_men_DraconidMan_archer_fixed_side_fall_120
+284.34 shot chars_death_men_DraconidMan_archer_fixed_side_fall_140
+284.44 BSSlomo 1
+284.94 BSCombatExpectDead 1
+284.99 BSSlomo 0.05
+285.04 shot chars_death_men_DraconidMan_archer_fixed_side_lying
+285.09 BSGearExpect death none,none,none
+285.09 BSGearExpect drop lying 1
+285.14 BSCombatRelease
+285.26 BSGearExpect drop picking 1
+285.36 BSSlomo 1
+286.56 BSGearExpect death none,none,none
+286.56 BSGearExpect drop held
+# ---- DraconidMan, cl_skirmisher
+286.66 BSCombatClass cl_skirmisher
+286.76 BSCombatLevel 5
+286.86 BSDev goto -63250 31750 180
+287.46 BSBody draconid m cl_skirmisher
+287.56 BSGear class 1
+289.56 BSCombatClear
+289.66 BSCombatHealth 999
+289.76 BSDev goto -63250 31750 180
+290.36 bs.OldWay.FallGrip 0
+290.46 BSGear class 1
+290.56 BSSwayCam 100 330 138 60
+292.36 BSSlomo 0.5
+292.46 BSCombatDieNow
+292.76 BSGearExpect death none,none,none
+292.81 BSSlomo 0.25
+293.06 shot chars_death_men_DraconidMan_skirmisher_fixed_side_fall_060
+293.26 shot chars_death_men_DraconidMan_skirmisher_fixed_side_fall_080
+293.46 shot chars_death_men_DraconidMan_skirmisher_fixed_side_fall_100
+293.66 shot chars_death_men_DraconidMan_skirmisher_fixed_side_fall_120
+293.86 shot chars_death_men_DraconidMan_skirmisher_fixed_side_fall_140
+293.96 BSSlomo 1
+294.46 BSCombatExpectDead 1
+294.51 BSSlomo 0.05
+294.56 shot chars_death_men_DraconidMan_skirmisher_fixed_side_lying
+294.61 BSGearExpect death none,none,none
+294.61 BSGearExpect drop lying 1
+294.66 BSCombatRelease
+294.78 BSGearExpect drop picking 1
+294.88 BSSlomo 1
+296.08 BSGearExpect death none,none,none
+296.08 BSGearExpect drop held
+# ---- DraconidMan, cl_mender
+296.18 BSCombatClass cl_mender
+296.28 BSCombatLevel 5
+296.38 BSDev goto -63250 31750 180
+296.98 BSBody draconid m cl_mender
+297.08 BSGear class 1
+299.08 BSCombatClear
+299.18 BSCombatHealth 999
+299.28 BSDev goto -63250 31750 180
+299.88 bs.OldWay.FallGrip 0
+299.98 BSGear class 1
+300.08 BSSwayCam 100 330 138 60
+301.88 BSSlomo 0.5
+301.98 BSCombatDieNow
+302.28 BSGearExpect death none,none,none
+302.33 BSSlomo 0.25
+302.58 shot chars_death_men_DraconidMan_mender_fixed_side_fall_060
+302.78 shot chars_death_men_DraconidMan_mender_fixed_side_fall_080
+302.98 shot chars_death_men_DraconidMan_mender_fixed_side_fall_100
+303.18 shot chars_death_men_DraconidMan_mender_fixed_side_fall_120
+303.38 shot chars_death_men_DraconidMan_mender_fixed_side_fall_140
+303.48 BSSlomo 1
+303.98 BSCombatExpectDead 1
+304.03 BSSlomo 0.05
+304.08 shot chars_death_men_DraconidMan_mender_fixed_side_lying
+304.13 BSGearExpect death none,none,none
+304.13 BSGearExpect drop lying 1
+304.18 BSCombatRelease
+304.30 BSGearExpect drop picking 1
+304.40 BSSlomo 1
+305.60 BSGearExpect death none,none,none
+305.60 BSGearExpect drop held
+305.70 bs.OldWay.DeathFix 0
+305.80 BSSwayCam 0 0 0 0
+306.30 quit

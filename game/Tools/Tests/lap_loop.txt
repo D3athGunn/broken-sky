@@ -1,0 +1,186 @@
+# Run: python Tools/run_batch.py --name lap_loop --test lap_loop --zone --timeout 900 --last 120 --keep "Expect|gate of light|faint gate|BSQuestWalkXY|BSWhere|counts|Error"
+#! -Extra -BSSaveSlot=Test_lap_loop
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSQuestDone the_reeves_welcome
+1.5 BSQuestDone know_your_neighbours
+1.6 BSQuestDone supper_round
+1.8 BSCombatLevel 3
+# The quest up to its lap, by play: Oswin, four tufts of sweetgrass, the riding horse chosen at the paddock gate.
+2.6 BSNpcGoto oswin 800
+4.8 BSNpcWalkTo oswin 250
+8.1 BSNpcTalk oswin
+9.1 BSQuestYes
+9.5 BSQuestExpect a_mount_of_your_own active
+10.3 BSQuestGoto ob_sweetgrass 1 120 0
+12.3 BSQuestUse
+13.1 BSQuestGoto ob_sweetgrass 2 120 0
+15.1 BSQuestUse
+15.9 BSQuestGoto ob_sweetgrass 3 120 0
+17.9 BSQuestUse
+18.7 BSQuestGoto ob_sweetgrass 4 120 0
+20.7 BSQuestUse
+21.3 BSQuestExpectItem it_sweetgrass_bundle 4
+22.1 BSQuestGoto ob_paddock_gate 1 150 90
+23.9 BSQuestUse
+24.9 BSQuestChoose 1
+25.5 BSQuestExpectMount RidingHorse
+# The lap's step is open: the first gate lit, the second faint.
+26.5 BSQuestExpectCount a_mount_of_your_own o3 0
+26.7 BSQuestExpectCount a_mount_of_your_own o3 0
+26.9 BSQuestExpectGate ob_ride_post 1
+27.1 BSQuestExpectGateAfter ob_ride_post 2
+# Out of turn: the third gate first, ridden through northward as the loop goes. It counts nothing; the first stays lit.
+27.5 BSDismount
+28.7 BSGroundGo -97739 28377 270
+30.3 BSMount RidingHorse
+32.3 BSCombatExpectMount 1
+32.5 BSQuestWalkXY -97739 24377 100 40
+37.5 BSWhere
+37.7 BSQuestExpectCount a_mount_of_your_own o3 0
+37.9 BSQuestExpectGate ob_ride_post 1
+38.1 BSQuestExpectGateAfter ob_ride_post 2
+# In order from the stable yard: the first gate, the second.
+38.5 BSDismount
+39.7 BSGroundGo -123375 49500 0
+41.3 BSMount RidingHorse
+43.3 BSCombatExpectMount 1
+43.7 shot lap_loop_01_yard
+43.9 BSQuestWalkXY -116624 48664 100 40
+51.9 BSWhere
+52.1 BSQuestExpectCount a_mount_of_your_own o3 1
+52.3 BSQuestExpectGate ob_ride_post 2
+52.5 BSQuestExpectGateAfter ob_ride_post 3
+52.7 BSQuestWalkXY -97453 43847 100 40
+71.7 BSWhere
+71.9 BSQuestExpectCount a_mount_of_your_own o3 2
+72.1 BSQuestExpectGate ob_ride_post 3
+72.3 BSQuestExpectGateAfter ob_ride_post 4
+72.5 BSLook 252 -8
+73.3 shot lap_loop_02_after_gate_2
+# A fall from the horse halfway to the third: on foot the count stays 2 and the third stays lit; through it on foot
+# counts nothing (riding is the lap); up again and through it, 3.
+73.5 BSQuestWalkXY -97596 34862 100 40
+83.5 BSWhere
+83.7 BSDismount
+85.7 BSCombatExpectMount 0
+85.9 BSQuestExpectCount a_mount_of_your_own o3 2
+86.1 BSQuestExpectGate ob_ride_post 3
+86.3 BSQuestExpectGateAfter ob_ride_post 4
+86.5 BSQuestWalkXY -97739 25277 100 40
+105.5 BSWhere
+105.7 BSQuestExpectCount a_mount_of_your_own o3 2
+105.9 BSQuestExpectGate ob_ride_post 3
+106.1 BSQuestExpectGateAfter ob_ride_post 4
+106.5 BSDismount
+107.7 BSGroundGo -97739 28377 270
+109.3 BSMount RidingHorse
+111.3 BSCombatExpectMount 1
+111.5 BSQuestWalkXY -97739 25877 100 40
+116.5 BSWhere
+116.7 BSQuestExpectCount a_mount_of_your_own o3 3
+116.9 BSQuestExpectGate ob_ride_post 4
+117.1 BSQuestExpectGateAfter ob_ride_post 5
+# Away: to Dawnglade's square. Still 3, the fourth lit. A save is made there, with three gates counted.
+117.5 BSDismount
+118.3 BSNpcGoto maera 800
+122.3 BSWhere
+122.5 BSQuestExpectCount a_mount_of_your_own o3 3
+122.7 BSQuestExpectGate ob_ride_post 4
+122.9 BSQuestExpectGateAfter ob_ride_post 5
+123.1 BSSaveNow
+123.3 BSSaveSlot none
+# The game writes the save by itself whenever the quests change, so the slot is taken away for the next ride.
+# Back, and through the fourth: 4, which no save has. Then the slot is named again and the save of the square is
+# read: 3 again, he stands in the square, the fourth gate is lit and the fifth faint, and no gate of the ride after
+# the save is left in the level.
+123.7 BSDismount
+124.9 BSGroundGo -98039 25777 197
+126.5 BSMount RidingHorse
+128.5 BSCombatExpectMount 1
+128.7 BSQuestWalkXY -116910 19868 100 40
+149.7 BSWhere
+149.9 BSQuestExpectCount a_mount_of_your_own o3 4
+150.1 BSQuestExpectGate ob_ride_post 5
+150.3 BSQuestExpectGateAfter ob_lap_finish 1
+150.7 BSDismount
+152.0 BSSaveSlot Test_lap_loop
+152.2 BSSaveLoad
+162.2 BSWhere
+162.4 BSCombatExpectMount 0
+162.6 BSQuestExpectCount a_mount_of_your_own o3 3
+162.8 BSQuestExpectGate ob_ride_post 4
+163.0 BSQuestExpectGateAfter ob_ride_post 5
+# Back once more and through the fourth again: 4.
+163.4 BSDismount
+164.6 BSGroundGo -98039 25777 197
+166.2 BSMount RidingHorse
+168.2 BSCombatExpectMount 1
+168.4 BSQuestWalkXY -116910 19868 100 40
+189.4 BSWhere
+189.6 BSQuestExpectCount a_mount_of_your_own o3 4
+189.8 BSQuestExpectGate ob_ride_post 5
+190.0 BSQuestExpectGateAfter ob_lap_finish 1
+# After the fourth: the fifth lit, the finish by the stable faint. Through the fifth: the finish lit, nothing after it.
+190.2 BSQuestWalkXY -131789 36464 100 40
+213.2 BSWhere
+213.4 BSQuestExpectCount a_mount_of_your_own o3 5
+213.6 BSQuestExpectCount a_mount_of_your_own o4 0
+214.0 BSQuestExpectGate ob_lap_finish 1
+214.2 BSQuestExpectGateAfter none 0
+214.4 shot lap_loop_03_finish_lit
+214.6 BSQuestWalkXY -116624 48664 100 40
+234.6 BSWhere
+234.8 BSQuestExpectCount a_mount_of_your_own o4 1
+235.0 BSQuestExpect a_mount_of_your_own ready
+235.6 BSQuestExpectGate none 0
+235.8 BSQuestExpectGateAfter none 0
+# The lap's time: the whole loop again at the horse's gallop, from the stable yard through the five gates' places, back
+# through the first and into the yard. Nothing counts now; the log's times are the lap's.
+236.2 BSDismount
+237.4 BSGroundGo -123375 49500 0
+239.0 BSMount RidingHorse
+241.0 BSCombatExpectMount 1
+241.2 BSWhere
+241.4 BSQuestWalkXY -116624 48664 100 40
+249.4 BSWhere
+249.6 BSQuestWalkXY -97453 43847 100 40
+268.6 BSWhere
+268.8 BSQuestWalkXY -97739 25877 100 40
+286.8 BSWhere
+287.0 BSQuestWalkXY -116910 19868 100 40
+307.0 BSWhere
+307.2 BSQuestWalkXY -131789 36464 100 40
+329.2 BSWhere
+329.4 BSQuestWalkXY -116624 48664 100 40
+348.4 BSWhere
+348.6 BSQuestWalkXY -123375 49500 100 40
+356.6 BSWhere
+# Given up in the middle of a lap. The quest is given up (ready as it is), taken again with its first two steps counted
+# by name, the first gate ridden (1, the second lit, the third faint), and given up there: no gate of light is left.
+357.2 BSQuestAbandon a_mount_of_your_own
+358.0 BSQuestExpectGate none 0
+358.2 BSQuestExpectGateAfter none 0
+358.6 BSQuestStart a_mount_of_your_own
+358.9 BSQuestCount a_mount_of_your_own o1 4
+359.2 BSQuestCount a_mount_of_your_own o2 1
+360.2 BSQuestExpectCount a_mount_of_your_own o3 0
+360.4 BSQuestExpectCount a_mount_of_your_own o3 0
+360.6 BSQuestExpectGate ob_ride_post 1
+360.8 BSQuestExpectGateAfter ob_ride_post 2
+361.2 BSDismount
+362.4 BSGroundGo -123375 49500 0
+364.0 BSMount RidingHorse
+366.0 BSCombatExpectMount 1
+366.2 BSQuestWalkXY -116624 48664 100 40
+374.2 BSWhere
+374.4 BSQuestExpectCount a_mount_of_your_own o3 1
+374.6 BSQuestExpectGate ob_ride_post 2
+374.8 BSQuestExpectGateAfter ob_ride_post 3
+375.2 BSQuestAbandon a_mount_of_your_own
+376.0 BSQuestExpectGate none 0
+376.2 BSQuestExpectGateAfter none 0
+376.6 BSSaveWipe
+376.8 BSSaveSlot none
+377.3 quit

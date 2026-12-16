@@ -1,0 +1,110 @@
+# Read:
+#     UBSUISettings::MapZoomMax); "inside" the shown part lies inside the picture; "pin <x> <y>" remembers the place under
+0.5   BSUIScale 1.0
+0.6   BSUIDebug 1
+0.7   BSPhotoOff
+0.8   BSUIShow all 1
+1.0   BSDev time own
+1.5   BSCombatClass cl_mage
+1.6   BSBody human m cl_mage
+2.0   BSDev goto -137500 52500 180
+6.0   BSLook 180 -12
+6.4   BSQuestStart supper_round
+6.6   BSUIMinimap 3
+# --- The whole zone, as the map opens.
+7.5   BSUIKey M
+8.5   BSUIState
+8.6   BSUIExpectMap zoom 1 0.001
+8.7   BSUIExpectMap inside
+8.9   shot hud_map_zoom_01_whole_zone
+# --- 1. Three notches over Dawnglade: the square stays under the pointer while the zoom eases and after it.
+9.4   BSUIExpectMap pin 0.15625 0.71
+9.5   BSUIWheel map 0.1724 0.7085 3
+9.55  BSUIExpectMap stays 1.5
+9.6   BSUIExpectMap inside
+10.0  BSUIState
+10.1  BSUIExpectMap zoom 1.953 0.005
+10.2  BSUIExpectMap stays 1.5
+10.3  BSUIExpectMap inside
+# The square dragged to the picture's middle: as far as the zone's west edge lets it.
+10.5  BSUIDrag map 0.1724 0.7085 0.5 0.5211
+10.6  BSUIExpectMap inside
+10.7  BSUIState
+11.2  shot hud_map_zoom_02_middle_dawnglade
+# --- 2. "Whole map" goes back to the whole zone at once.
+11.8  BSUIClick map 0.8981 0.1068
+11.9  BSUIExpectMap zoom 1 0.001
+12.0  BSUIExpectMap centre 0.5 0.5 0.0001
+# --- 3. Ten notches over Dawnglade: the zoom stops at the largest, the square still under the pointer; then the square
+# dragged to the picture's middle (here the edge does not stop it).
+12.5  BSUIExpectMap pin 0.15625 0.71
+12.6  BSUIWheel map 0.1724 0.7085 10
+13.2  BSUIExpectMap zoom max 0.001
+13.3  BSUIExpectMap stays 1.5
+13.4  BSUIExpectMap inside
+13.6  BSUIDrag map 0.1724 0.7085 0.5 0.5211
+13.7  BSUIExpectMap centre 0.15625 0.71 0.001
+13.8  BSUIExpectMap inside
+13.9  BSUIState
+14.4  shot hud_map_zoom_03_largest_dawnglade
+# --- 4. The marks stay on their world places at the largest zoom: each drawn as far from the arrow as it stands from the
+# hero, east and south (the map's measure is taken on the zoomed picture), and a click picks the right one.
+14.8  BSUIMarks
+14.9  BSUIExpectMark Oswin within 100
+15.0  BSUIExpectMark Dursh within 100
+15.1  BSUIExpectMark Tobin within 100
+15.2  BSUIExpectMap shown Oswin yes
+15.4  BSUIMapClick Oswin
+15.5  BSUIExpectMark Oswin pinned supper_round
+16.0  shot hud_map_zoom_04_note_pinned_zoomed
+# A press that moves 3 design pixels is still a click: Dursh's note is pinned.
+16.5  BSUIMapClick Dursh 3
+16.6  BSUIExpectMark Dursh pinned supper_round
+# A press that moves 40 pixels is a drag: no click, Dursh's note stays pinned, and the map moved with the pointer
+# (40 of the picture's 1216 design pixels at the zoom 4.7: 0.0070 of the whole picture west).
+17.0  BSUIMapClick Oswin 40
+17.1  BSUIExpectMark Dursh pinned supper_round
+17.2  BSUIExpectMap centre 0.1493 0.71 0.001
+17.3  BSUIExpectMap inside
+# --- 5. The edges: the largest zoom at the picture's top left corner, then dragged far past each edge.
+17.8  BSUIClick map 0.8981 0.1068
+17.9  BSUIExpectMap zoom 1 0.001
+18.0  BSUIWheel map 0.0330 0.0840 10
+18.6  BSUIExpectMap zoom max 0.001
+18.7  BSUIExpectMap inside
+18.8  BSUIDrag map 0.10 0.15 0.95 0.95
+18.9  BSUIExpectMap inside
+19.0  BSUIExpectMap centre 0.1064 0.1064 0.001
+19.1  BSUIState
+19.6  shot hud_map_zoom_05_top_left_edge
+20.0  BSUIDrag map 0.95 0.95 0.05 0.12
+20.1  BSUIExpectMap inside
+20.2  BSUIDrag map 0.95 0.95 0.05 0.12
+20.3  BSUIExpectMap inside
+20.4  BSUIDrag map 0.95 0.95 0.05 0.12
+20.5  BSUIExpectMap inside
+20.6  BSUIDrag map 0.95 0.95 0.05 0.12
+20.7  BSUIExpectMap inside
+20.8  BSUIExpectMap centre 0.8936 0.8936 0.001
+21.1  shot hud_map_zoom_06_bottom_right_edge
+# Out again by the wheel: two notches, then far more than it takes; nothing goes past the whole zone.
+21.5  BSUIWheel map 0.5 0.5211 -2
+22.0  BSUIExpectMap zoom 3.008 0.005
+22.1  BSUIExpectMap inside
+22.3  BSUIWheel map 0.5 0.5211 -10
+22.9  BSUIExpectMap zoom 1 0.001
+23.0  BSUIExpectMap centre 0.5 0.5 0.0001
+# At the whole zone the button is not there: a click on its place changes nothing.
+23.2  BSUIClick map 0.8981 0.1068
+23.3  BSUIExpectMap zoom 1 0.001
+# --- 6. The map opened again starts at the whole zone.
+23.6  BSUIWheel map 0.1724 0.7085 2
+24.2  BSUIExpectMap zoom 1.5625 0.005
+24.4  BSUIKey M
+25.0  BSUIKey M
+25.8  BSUIExpectMap zoom 1 0.001
+25.9  BSUIExpectMap centre 0.5 0.5 0.0001
+26.0  BSUIState
+26.4  shot hud_map_zoom_07_opened_again
+26.8  BSUIKey M
+27.5  quit

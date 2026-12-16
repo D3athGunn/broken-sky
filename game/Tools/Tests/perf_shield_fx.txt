@@ -1,0 +1,87 @@
+# The cost of the unique shields' own light (shields-001), measured as perf_weapon_fx measures the weapons': ten
+# knights stand in a row 9 m before the camera (BSShieldStand 10 3: each with a common sword, which has no effect, and
+# one of the three unique shields in turn, drawn). The shields' light is switched on and off (BSWeaponFx 1 / 0) and
+# BSPerf measures four seconds each time, two seconds after the switch: six pairs at the preset Low (the light's low
+# version: the glow alone), four at High. After each preset, BSWornCost gives the draw calls and the times of the same
+# view with the light on, then off, and a picture is taken with it on.
+# What to keep: the BSPerf lines in their order (on, off, on, off ...); the cost is the difference of the medians'
+# medians, per preset. BSShieldStand says how many knights stand and how many show their light.
+# Run alone on the card (it takes the GPU lock):
+#   python Tools/run_batch.py --name perf_shield_fx --test perf_shield_fx --zone --alone --timeout 500 --last 300 --keep "^BSPerf|^BSWornCost|^BSWeaponFx|^BSShieldStand|rror|recognized"
+0.20 BSGraphicsPreset 0
+0.30 BSGraphics
+0.50 BSUIScale 1.0
+1.00 BSAIClear
+1.50 BSDev goto -60000 34500 180
+4.50 BSLook 180 -8
+5.50 BSShieldStand 10 3 900 1
+7.50 BSWeaponFx 1
+# ---- low: on, off, 6 times
+9.50 BSWeaponFx 1
+11.50 BSPerf 4
+16.10 BSWeaponFx 0
+18.10 BSPerf 4
+20.70 BSWhere
+22.70 BSWeaponFx 1
+24.70 BSPerf 4
+29.30 BSWeaponFx 0
+31.30 BSPerf 4
+33.90 BSWhere
+35.90 BSWeaponFx 1
+37.90 BSPerf 4
+42.50 BSWeaponFx 0
+44.50 BSPerf 4
+47.10 BSWhere
+49.10 BSWeaponFx 1
+51.10 BSPerf 4
+55.70 BSWeaponFx 0
+57.70 BSPerf 4
+60.30 BSWhere
+62.30 BSWeaponFx 1
+64.30 BSPerf 4
+68.90 BSWeaponFx 0
+70.90 BSPerf 4
+73.50 BSWhere
+75.50 BSWeaponFx 1
+77.50 BSPerf 4
+82.10 BSWeaponFx 0
+84.10 BSPerf 4
+86.70 BSWhere
+88.70 BSWeaponFx 1
+90.70 BSWornCost low_on 5
+96.30 shot perf_shield_fx_low
+96.70 BSWeaponFx 0
+98.70 BSWornCost low_off 5
+104.70 BSWhere
+104.80 BSGraphicsPreset 2
+104.90 BSGraphics
+105.40 BSShieldStand 10 3 900 1
+106.90 BSWeaponFx 1
+# ---- high: on, off, 4 times
+108.90 BSWeaponFx 1
+110.90 BSPerf 4
+115.50 BSWeaponFx 0
+117.50 BSPerf 4
+120.10 BSWhere
+122.10 BSWeaponFx 1
+124.10 BSPerf 4
+128.70 BSWeaponFx 0
+130.70 BSPerf 4
+133.30 BSWhere
+135.30 BSWeaponFx 1
+137.30 BSPerf 4
+141.90 BSWeaponFx 0
+143.90 BSPerf 4
+146.50 BSWhere
+148.50 BSWeaponFx 1
+150.50 BSPerf 4
+155.10 BSWeaponFx 0
+157.10 BSPerf 4
+159.70 BSWhere
+161.70 BSWeaponFx 1
+163.70 BSWornCost high_on 5
+169.30 shot perf_shield_fx_high
+169.70 BSWeaponFx 0
+171.70 BSWornCost high_off 5
+177.70 BSWhere
+178.20 quit

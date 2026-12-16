@@ -1,0 +1,67 @@
+# Run check_landings_and_targets.py --fight with the log to check hits, order and auto-attack.
+# Two crowded fights in L_Dev. An attacker behind, a choice held through the next blow,
+# then an enemy already fighting us and the closest of two idle enemies ahead.
+#! -Extra -RenderOffscreen
+#! -Extra -BSSaveSlot=Test_AstraNextFoe
+1.0 BSAIClear
+1.2 BSCombatClear
+1.4 BSCombatLog 1
+1.5 BSCombatLevel 15
+1.6 BSCombatEngagers 0
+2.0 BSTeleport 3000 -3000 100 180
+2.2 BSLook 180 -16
+2.4 BSCombatClass cl_knight
+2.6 BSCombatEscape
+2.9 BSCombatSpawn cr_furrow_boar -180 0
+6.9 BSCombatExpectTarget cr_furrow_boar 1
+7.2 BSCombatSpawn cr_shade_lizard 200 0
+7.6 BSCombatSpawn cr_cragback 3200 300
+7.9 BSCombatSpawn cr_grandmother_tusk 2100 -350
+8.5 BSCombatTargetNearest cr_shade_lizard 1500
+9.0 BSCombatExpectTarget cr_shade_lizard 0
+11.3 BSCombatExpectTarget cr_shade_lizard 0
+11.6 shot foe_knight_choice
+11.9 BSCombatTargetHealth 1
+12.1 BSCombatFaceTarget
+12.4 BSCombatUse 1
+14.7 BSCombatExpectKilled cr_shade_lizard 1
+14.9 BSCombatExpectTarget cr_furrow_boar 1
+15.1 BSCombatStatus
+15.2 shot foe_knight_attacker
+15.6 BSLook 180 -16
+15.9 BSCombatKillTarget 0
+16.5 BSCombatExpectTarget cr_grandmother_tusk 1
+16.9 shot foe_knight_ahead
+17.4 BSCombatKillTarget 0
+18.0 BSCombatExpectTarget cr_cragback 1
+18.3 BSCombatStatus
+18.8 BSCombatClear
+20.0 BSTeleport 3000 -3000 100 180
+20.2 BSLook 180 -16
+20.4 BSCombatClass cl_archer
+20.6 BSCombatEscape
+20.9 BSCombatSpawn cr_furrow_boar -180 0
+24.9 BSCombatExpectTarget cr_furrow_boar 1
+25.2 BSCombatSpawn cr_shade_lizard 900 0
+25.6 BSCombatSpawn cr_cragback 3200 300
+25.9 BSCombatSpawn cr_grandmother_tusk 2100 -350
+26.5 BSCombatTargetNearest cr_shade_lizard 1500
+27.0 BSCombatExpectTarget cr_shade_lizard 0
+29.3 BSCombatExpectTarget cr_shade_lizard 0
+29.6 shot foe_archer_choice
+29.9 BSCombatTargetHealth 1
+30.1 BSCombatFaceTarget
+30.4 BSCombatUse 1
+32.7 BSCombatExpectKilled cr_shade_lizard 2
+32.9 BSCombatExpectTarget cr_furrow_boar 1
+33.1 BSCombatStatus
+33.2 shot foe_archer_attacker
+33.6 BSLook 180 -16
+33.9 BSCombatKillTarget 0
+34.5 BSCombatExpectTarget cr_grandmother_tusk 1
+34.9 shot foe_archer_ahead
+35.4 BSCombatKillTarget 0
+36.0 BSCombatExpectTarget cr_cragback 1
+36.3 BSCombatStatus
+36.8 BSCombatClear
+37.5 quit

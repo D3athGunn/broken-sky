@@ -1,0 +1,11 @@
+0.5 BSUIScale 1.0
+1.6 BSAIZoom -2
+2.0 BSNpcGoto jhaveth 380
+4.0 BSUITarget Old_Jhaveth
+4.6 BSUIBubble "So now there is a village with five kinds of chair, and one more. Sit a while. The road will still be there."
+5.6 shot fx2_bubble_01_jhaveths_tale
+7.0 BSNpcGoto oswin 380
+9.0 BSUITarget Oswin
+9.6 BSUIBubble "Six in the paddock and all six are curious. The horse is steady. The white stag is proud and quick on a turn. The boar goes through what it cannot go around. The wyrmling runs warm, the dusk lizard runs quiet, and the rift strider was a hillside before it was a mount. Offer the grass and see who comes."
+10.6 shot fx2_bubble_02_oswins_paddock
+12.0 quit

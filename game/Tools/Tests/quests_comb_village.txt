@@ -1,0 +1,393 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+1.7 BSUIDebug 1
+1.8 BSCombatLog 1
+# A new game: what every quest shows before anything is done (only the Reeve's Welcome is to be had).
+2.4 BSQuestStatus 1
+2.5 BSQuestExpectShown the_reeves_welcome available
+2.6 BSQuestExpectShown know_your_neighbours unavailable
+2.7 BSQuestExpectShown furrows_and_tusks unavailable
+2.8 BSQuestExpectShown what_the_sky_dropped unavailable
+2.9 BSQuestExpectShown supper_round unavailable
+3.0 BSQuestExpectShown the_sixth_chair unavailable
+3.1 BSQuestExpectShown home_before_dark unavailable
+3.2 BSQuestExpectShown a_banner_to_stand_under unavailable
+3.3 BSQuestExpectShown a_mount_of_your_own unavailable
+3.4 BSQuestExpectShown word_for_highcrown unavailable
+3.5 BSQuestExpectShown thin_the_rim unavailable
+3.6 BSQuestExpectShown the_long_look unavailable
+3.7 BSQuestExpectShown the_dark_beacon unavailable
+3.8 BSQuestExpectShown lamps_on_the_skysteps unavailable
+3.9 BSQuestExpectShown first_wind unavailable
+4.0 BSQuestExpectShown the_glide_home unavailable
+4.2 BSUIState
+# Places reached before their quests: a sky shard, the lost lamb, the guild ledger. F does nothing for a quest (the ledger opens its window all the same).
+4.8 BSUITarget none
+5.0 BSQuestGoto ob_sky_shard 1 130 0
+6.8 BSLook 35 -22
+7.2 shot quests_comb_village_01_a_shard_before_its_quest
+7.6 BSQuestUse
+8.0 BSQuestExpectItem it_sky_shard 0
+8.1 BSUIState
+8.7 BSUITarget none
+8.9 BSQuestGoto cr_lost_lamb 1 150 0
+10.7 BSLook 35 -22
+11.1 shot quests_comb_village_02_the_lamb_before_its_quest
+11.5 BSQuestUse
+11.9 BSQuestObjects 0
+12.5 BSUITarget none
+12.7 BSQuestGoto ob_guild_ledger 1 80 166
+14.7 BSQuestUse
+15.1 BSUIState
+15.3 BSQuestExpectWorld lamb_missing 1
+15.4 BSQuestExpectWorld lamb_home 0
+# The crier while the lamb is lost (its line among the ten): ten calls of Bram's cry.
+15.6 BSNpcGoto bram 800
+17.8 BSNpcSay bram cry
+18.3 BSNpcSay bram cry
+18.8 BSNpcSay bram cry
+19.3 BSNpcSay bram cry
+19.8 BSNpcSay bram cry
+20.3 BSNpcSay bram cry
+20.8 BSNpcSay bram cry
+21.3 BSNpcSay bram cry
+21.8 BSNpcSay bram cry
+22.3 BSNpcSay bram cry
+22.5 BSQuestExpectShown what_the_sky_dropped unavailable
+22.6 BSQuestExpectShown home_before_dark unavailable
+22.7 BSQuestExpectShown a_banner_to_stand_under unavailable
+# 1. The Reeve's Welcome: Hegga at the Valley Gate. The offer declined once, then taken; her reminder; Maera's hand-in.
+23.5 BSNpcGoto hegga 1000
+25.7 BSNpcWalkTo hegga 250
+29.4 BSNpcTalk hegga
+30.4 BSQuestExpectShown the_reeves_welcome available
+30.5 BSQuestExpectSaid hegga the_reeves_welcome offer
+30.8 shot quests_comb_village_03_hegga_offers
+31.4 BSQuestNo
+32.0 BSQuestExpectShown the_reeves_welcome available
+32.8 BSNpcGoto hegga 800
+35.0 BSNpcWalkTo hegga 250
+38.3 BSNpcTalk hegga
+39.3 BSQuestExpectShown the_reeves_welcome available
+39.4 BSQuestExpectSaid hegga the_reeves_welcome offer
+39.7 shot quests_comb_village_04_taken
+40.3 BSQuestYes
+40.7 BSQuestExpect the_reeves_welcome active
+41.3 BSQuestExpectShown the_reeves_welcome active
+41.4 BSUIState
+42.2 BSNpcGoto hegga 800
+44.4 BSNpcWalkTo hegga 250
+47.7 BSNpcTalk hegga
+48.7 BSQuestExpectShown the_reeves_welcome active
+48.8 BSQuestExpectSaid hegga the_reeves_welcome progress
+49.2 BSNpcBye 0
+50.0 BSNpcGoto maera 1200
+52.2 BSNpcWalkTo maera 250
+56.4 BSNpcTalk maera
+57.4 BSQuestExpectShown the_reeves_welcome ready
+57.5 BSQuestExpectSaid maera the_reeves_welcome completion
+57.8 shot quests_comb_village_05_maera_hand_in
+58.4 BSQuestYes
+59.0 BSQuestExpectShown the_reeves_welcome done
+59.0 BSQuestExpectSilver 5
+59.1 BSQuestExpectItem it_millwheel_loaf 2
+59.2 BSQuestDone the_reeves_welcome
+# 2. Know Your Neighbours, offered in the same breath. The archer's trainer is not his: no count. Each greeting shown.
+60.2 BSQuestExpectShown know_your_neighbours available
+60.4 BSQuestExpectSaid maera know_your_neighbours offer
+61.0 BSQuestYes
+61.4 BSQuestExpect know_your_neighbours active
+62.0 BSQuestExpectShown know_your_neighbours active
+62.0 BSUIState
+62.9 BSNpcGoto tirenne 500
+65.0 BSNpcWalkTo tirenne 250
+67.7 BSNpcTalk tirenne
+68.7 BSQuestExpectCount know_your_neighbours o3 0
+68.8 BSUIShop none
+69.6 BSNpcGoto hobrek 500
+71.8 BSNpcWalkTo hobrek 250
+74.4 BSNpcTalk hobrek
+75.4 BSQuestExpectCount know_your_neighbours o1 1
+75.6 BSQuestExpectShown know_your_neighbours active
+75.7 BSUIShop none
+76.5 BSNpcGoto ossenka 500
+78.7 BSNpcWalkTo ossenka 250
+81.3 BSNpcTalk ossenka
+82.3 BSQuestExpectCount know_your_neighbours o2 1
+82.5 BSQuestExpectShown know_your_neighbours active
+82.6 BSUIShop none
+83.4 BSNpcGoto haathek 500
+85.6 BSNpcWalkTo haathek 250
+88.2 BSNpcTalk haathek
+89.2 BSQuestExpectCount know_your_neighbours o3 1
+89.4 BSQuestExpectShown know_your_neighbours active
+89.5 BSUIShop none
+90.3 BSNpcGoto yrvane 500
+92.5 BSNpcWalkTo yrvane 250
+95.1 BSNpcTalk yrvane
+96.1 BSQuestExpectCount know_your_neighbours o4 1
+96.3 BSQuestExpectShown know_your_neighbours ready
+96.4 BSUIShop none
+97.2 BSNpcGoto maera 800
+99.4 BSNpcWalkTo maera 250
+102.7 BSNpcTalk maera
+103.7 BSQuestExpectShown know_your_neighbours ready
+103.8 BSQuestExpectSaid maera know_your_neighbours completion
+104.1 shot quests_comb_village_06_level_2
+104.7 BSQuestYes
+105.1 BSQuestExpect know_your_neighbours done
+105.7 BSQuestExpectShown know_your_neighbours done
+105.8 BSQuestExpectSilver 10
+105.9 BSQuestExpectItem it_travellers_pack 1
+106.0 BSUIState
+106.1 BSBagExpect level 2
+106.2 BSQuestDone know_your_neighbours
+106.4 BSQuestNo
+# 3. The Sixth Chair: Hobrek's offer and reminder, the chair, Old Jhaveth's tale to its end.
+107.2 BSNpcGoto hobrek 800
+109.4 BSNpcWalkTo hobrek 250
+112.7 BSNpcTalk hobrek
+113.7 BSQuestExpectShown the_sixth_chair available
+113.8 BSQuestExpectSaid hobrek the_sixth_chair offer
+114.4 BSQuestYes
+114.8 BSQuestExpect the_sixth_chair active
+115.4 BSQuestExpectShown the_sixth_chair active
+115.5 BSUIState
+115.6 BSUIShop none
+116.4 BSNpcGoto hobrek 800
+118.6 BSNpcWalkTo hobrek 250
+121.8 BSNpcTalk hobrek
+122.8 BSQuestExpectShown the_sixth_chair active
+122.9 BSQuestExpectSaid hobrek the_sixth_chair progress
+123.3 BSNpcBye 0
+123.4 BSUIShop none
+124.0 BSUITarget none
+124.2 BSQuestGoto ob_sixth_chair 1 80 0
+126.2 BSQuestUse
+129.8 BSQuestExpectSeated ob_sixth_chair
+129.9 BSQuestExpectCount the_sixth_chair o1 1
+130.0 BSQuestExpectSaying sc_sixth_chair_tale
+130.2 BSQuestExpectShown the_sixth_chair active
+194.2 BSQuestExpect the_sixth_chair ready
+195.0 BSNpcGoto hobrek 800
+197.2 BSNpcWalkTo hobrek 250
+200.5 BSNpcTalk hobrek
+201.5 BSQuestExpectShown the_sixth_chair ready
+201.6 BSQuestExpectSaid hobrek the_sixth_chair completion
+202.2 BSQuestYes
+202.6 BSQuestExpect the_sixth_chair done
+203.2 BSQuestExpectShown the_sixth_chair done
+203.3 BSQuestExpectSilver 10
+203.4 BSQuestExpectItem it_glade_cider 2
+203.5 BSUIState
+203.6 BSQuestDone the_sixth_chair
+203.7 BSUIShop none
+# 4. A Banner to Stand Under: with no guild the ledger opens its window and counts nothing yet; in a guild it counts.
+204.5 BSNpcGoto yrvane 800
+206.7 BSNpcWalkTo yrvane 250
+210.0 BSNpcTalk yrvane
+211.0 BSQuestExpectShown a_banner_to_stand_under available
+211.1 BSQuestExpectSaid yrvane a_banner_to_stand_under offer
+211.7 BSQuestYes
+212.1 BSQuestExpect a_banner_to_stand_under active
+212.7 BSQuestExpectShown a_banner_to_stand_under active
+212.8 BSUIState
+213.4 BSUITarget none
+213.6 BSQuestGoto ob_guild_ledger 1 80 166
+215.6 BSQuestUse
+216.2 BSQuestExpectCount a_banner_to_stand_under o1 0
+216.4 BSAIGuild "Five Hands"
+217.0 BSUITarget none
+217.2 BSQuestGoto ob_guild_ledger 1 80 166
+219.0 BSLook 201 -22
+219.4 shot quests_comb_village_07_the_ledger_in_a_guild
+219.8 BSQuestUse
+220.4 BSQuestExpectShown a_banner_to_stand_under ready
+221.2 BSNpcGoto yrvane 800
+223.4 BSNpcWalkTo yrvane 250
+226.7 BSNpcTalk yrvane
+227.7 BSQuestExpectShown a_banner_to_stand_under ready
+227.8 BSQuestExpectSaid yrvane a_banner_to_stand_under completion
+228.4 BSQuestYes
+228.8 BSQuestExpect a_banner_to_stand_under done
+229.4 BSQuestExpectShown a_banner_to_stand_under done
+229.5 BSQuestExpectSilver 10
+229.6 BSQuestExpectItem it_guild_emblem 1
+229.7 BSUIState
+# 5. What the Sky Dropped: two shards, given up (the shards go with it), offered again, five other shards.
+229.8 BSQuestDone a_banner_to_stand_under
+230.6 BSNpcGoto kazrith 800
+232.8 BSNpcWalkTo kazrith 250
+236.1 BSNpcTalk kazrith
+237.1 BSQuestExpectShown what_the_sky_dropped available
+237.2 BSQuestExpectSaid kazrith what_the_sky_dropped offer
+237.8 BSQuestYes
+238.2 BSQuestExpect what_the_sky_dropped active
+238.8 BSQuestExpectShown what_the_sky_dropped active
+238.9 BSUIState
+239.5 BSUITarget none
+239.7 BSQuestGoto ob_sky_shard 1 130 0
+241.7 BSQuestUse
+242.3 BSUITarget none
+242.5 BSQuestGoto ob_sky_shard 2 130 0
+244.5 BSQuestUse
+245.1 BSQuestExpectCount what_the_sky_dropped o1 2
+245.2 BSQuestExpectItem it_sky_shard 2
+245.3 BSQuestExpectShown what_the_sky_dropped active
+245.7 BSQuestAbandon what_the_sky_dropped
+246.1 BSQuestExpectShown what_the_sky_dropped available
+246.2 BSQuestExpectItem it_sky_shard 0
+247.0 BSNpcGoto kazrith 800
+249.2 BSNpcWalkTo kazrith 250
+252.4 BSNpcTalk kazrith
+253.4 BSQuestExpectShown what_the_sky_dropped available
+253.5 BSQuestExpectSaid kazrith what_the_sky_dropped offer
+253.8 shot quests_comb_village_08_offered_again
+254.4 BSQuestYes
+254.8 BSQuestExpect what_the_sky_dropped active
+255.4 BSQuestExpectShown what_the_sky_dropped active
+255.5 BSUIState
+255.6 BSQuestExpectCount what_the_sky_dropped o1 0
+256.2 BSUITarget none
+256.4 BSQuestGoto ob_sky_shard 3 130 0
+258.4 BSQuestUse
+259.0 BSUITarget none
+259.2 BSQuestGoto ob_sky_shard 4 130 0
+261.2 BSQuestUse
+261.8 BSUITarget none
+262.0 BSQuestGoto ob_sky_shard 5 130 0
+264.0 BSQuestUse
+264.6 BSUITarget none
+264.8 BSQuestGoto ob_sky_shard 6 130 0
+266.8 BSQuestUse
+267.4 BSUITarget none
+267.6 BSQuestGoto ob_sky_shard 7 130 0
+269.6 BSQuestUse
+270.2 BSQuestExpectShown what_the_sky_dropped ready
+271.0 BSNpcGoto kazrith 800
+273.2 BSNpcWalkTo kazrith 250
+276.5 BSNpcTalk kazrith
+277.5 BSQuestExpectShown what_the_sky_dropped ready
+277.6 BSQuestExpectSaid kazrith what_the_sky_dropped completion
+278.2 BSQuestYes
+278.6 BSQuestExpect what_the_sky_dropped done
+279.2 BSQuestExpectShown what_the_sky_dropped done
+279.3 BSQuestExpectSilver 16
+279.4 BSQuestExpectItem it_shard_charm 1
+279.5 BSQuestExpectItem it_sky_shard 0
+279.6 BSUIState
+# 6. Home Before Dark: the lamb found before the quest did not count; found now, led home.
+279.7 BSQuestDone what_the_sky_dropped
+280.5 BSNpcGoto uumek 800
+282.7 BSNpcWalkTo uumek 250
+286.0 BSNpcTalk uumek
+287.0 BSQuestExpectShown home_before_dark available
+287.1 BSQuestExpectSaid uumek home_before_dark offer
+287.7 BSQuestYes
+288.1 BSQuestExpect home_before_dark active
+288.7 BSQuestExpectShown home_before_dark active
+288.8 BSUIState
+288.9 BSQuestExpectCount home_before_dark o1 0
+289.5 BSUITarget none
+289.7 BSQuestGoto cr_lost_lamb 1 150 0
+291.7 BSQuestUse
+292.3 BSQuestExpectCount home_before_dark o1 1
+292.5 BSQuestExpectShown home_before_dark active
+292.9 BSNpcWalkTo uumek 300
+312.9 shot quests_comb_village_09_the_lamb_follows
+320.9 BSNpcWalkTo uumek 40000
+329.5 BSQuestObjects 0
+329.9 BSNpcWalkTo uumek 300
+370.9 BSQuestObjects 0
+371.3 BSQuestExpectShown home_before_dark ready
+371.5 BSNpcTalk uumek
+372.5 BSQuestExpectShown home_before_dark ready
+372.6 BSQuestExpectSaid uumek home_before_dark completion
+373.2 BSQuestYes
+373.6 BSQuestExpect home_before_dark done
+374.2 BSQuestExpectShown home_before_dark done
+374.3 BSQuestExpectSilver 22
+374.4 BSQuestExpectItem it_fieldhands_gloves 1
+374.5 BSUIState
+374.6 BSQuestExpectWorld lamb_home 1
+374.7 BSQuestExpectWorld lamb_missing 0
+# The crier once the lamb is home (its line not among the ten): ten calls of Bram's cry.
+374.8 BSQuestDone home_before_dark
+375.0 BSNpcGoto bram 800
+377.2 BSNpcSay bram cry
+377.7 BSNpcSay bram cry
+378.2 BSNpcSay bram cry
+378.7 BSNpcSay bram cry
+379.2 BSNpcSay bram cry
+379.7 BSNpcSay bram cry
+380.2 BSNpcSay bram cry
+380.7 BSNpcSay bram cry
+381.2 BSNpcSay bram cry
+381.7 BSNpcSay bram cry
+# 7. Supper Round: three baskets; Wenna's reminder; Tobin and Dursh in either order; Oswin last, who takes it in.
+# (Dursh faces his windmill: the hero is put 2.5 m in front of him, as 5 m in front stood him inside the mill.)
+382.5 BSNpcGoto wenna 800
+384.7 BSNpcWalkTo wenna 250
+388.0 BSNpcTalk wenna
+389.0 BSQuestExpectShown supper_round available
+389.1 BSQuestExpectSaid wenna supper_round offer
+389.7 BSQuestYes
+390.1 BSQuestExpect supper_round active
+390.7 BSQuestExpectShown supper_round active
+390.8 BSUIState
+390.9 BSQuestExpectItem it_supper_basket 3
+391.7 BSNpcGoto wenna 800
+393.9 BSNpcWalkTo wenna 250
+397.2 BSNpcTalk wenna
+398.2 BSQuestExpectShown supper_round active
+398.3 BSQuestExpectSaid wenna supper_round progress
+398.7 BSNpcBye 0
+399.5 BSNpcGoto dursh 250
+401.7 BSNpcWalkTo dursh 250
+403.7 BSNpcTalk dursh
+404.7 BSQuestExpectCount supper_round o2 1
+404.8 BSQuestExpectShown supper_round active
+405.6 BSNpcGoto tobin 500
+407.8 BSNpcWalkTo tobin 250
+410.4 BSNpcTalk tobin
+411.4 BSQuestExpectCount supper_round o1 1
+411.5 BSQuestExpectShown supper_round active
+412.3 BSNpcGoto oswin 800
+414.5 BSNpcWalkTo oswin 250
+417.8 BSNpcTalk oswin
+418.8 BSQuestExpectShown supper_round ready
+418.9 BSQuestExpectSaid oswin supper_round completion
+419.2 shot quests_comb_village_10_oswin_hand_in
+419.8 BSQuestYes
+420.2 BSQuestExpect supper_round done
+420.8 BSQuestExpectShown supper_round done
+420.9 BSQuestExpectSilver 27
+421.0 BSQuestExpectItem it_sixth_chair_stew 2
+421.1 BSQuestExpectItem it_supper_basket 0
+421.2 BSUIState
+421.3 BSQuestDone supper_round
+421.5 BSQuestNo
+# The end of the village: what is to be had now, what each of the people shows.
+421.6 BSQuestExpectShown the_reeves_welcome any
+421.7 BSQuestExpectShown know_your_neighbours any
+421.8 BSQuestExpectShown furrows_and_tusks any
+421.9 BSQuestExpectShown what_the_sky_dropped any
+422.0 BSQuestExpectShown supper_round any
+422.1 BSQuestExpectShown the_sixth_chair any
+422.2 BSQuestExpectShown home_before_dark any
+422.3 BSQuestExpectShown a_banner_to_stand_under any
+422.4 BSQuestExpectShown a_mount_of_your_own any
+422.5 BSQuestExpectShown word_for_highcrown any
+422.6 BSQuestExpectShown thin_the_rim any
+422.7 BSQuestExpectShown the_long_look any
+422.8 BSQuestExpectShown the_dark_beacon any
+422.9 BSQuestExpectShown lamps_on_the_skysteps any
+423.0 BSQuestExpectShown first_wind any
+423.1 BSQuestExpectShown the_glide_home any
+423.3 BSQuestMarkers
+423.5 BSBag
+424.1 BSQuestStatus 1
+424.5 quit

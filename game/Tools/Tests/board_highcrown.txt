@@ -1,0 +1,68 @@
+# board-001: Highcrown's notice board, inside the west gate, in the second language: three notices in a row (a gather
+# of the shards round the Grounded Rock, a parcel or a note carried, a hunt), each handed in to the villager it names and
+# its reward checked against what the notice offered (BSBoardExpectPaid). A level 6 knight on the zone. The board's "!"
+# from 7 m, its window, the log, the shards that lie out only while the notice is taken, the thanks; no text cut.
+# TEST COMMANDS a player does not have: the language set (BSLanguage), the hero put somewhere (BSQuestGoto,
+# BSBoardGoto), a hunt or a gather counted by the test's hands (BSBoardWork), a notice taken by its kind (BSBoardTake, as
+# its button). What to keep: BSBoardExpectPaid, BSBoardTake, BSBoardStatus, BSUICuts. About 45 seconds of game time.
+# Run: python Tools/run_batch.py --name hc --test board_highcrown --zone --timeout 600 --keep "BSBoard|BSUICuts|board |BSQuestExpectGlow" --last 60
+0.5 BSUIScale 1.0
+0.7 BSLanguage ru
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSCombatClass cl_knight
+1.6 BSCombatLevel 6
+1.8 BSQuestReset
+2.0 BSUICuts start 0 0
+2.4 BSQuestGoto ob_highcrown_notice_board 1 700 0
+4.4 BSBoardExpectNotice bd_highcrown 1
+4.6 BSBoardStatus bd_highcrown
+5.0 BSQuestExpectGlow ob_rock_shard 0 0
+5.4 shot board_highcrown_01_board_has_a_notice
+5.8 BSQuestGoto ob_highcrown_notice_board 1 220 0
+6.8 BSQuestUse
+7.8 shot board_highcrown_02_window
+# ---- the first notice: the gather
+8.2 BSBoardTake gather
+8.6 BSUIKey Escape
+9.0 BSUIWindow log 1
+9.8 shot board_highcrown_03_log
+10.2 BSUIWindow log 0
+10.6 BSQuestGoto ob_rock_shard 1 600 0
+12.6 BSQuestExpectGlow ob_rock_shard 1
+13.0 shot board_highcrown_04_shards
+13.4 BSBoardWork
+14.0 BSBoardGoto reporter 240
+16.0 BSNpcKey
+17.2 shot board_highcrown_05_gather_thanks
+17.6 BSQuestYes
+18.4 BSBoardExpectPaid
+18.6 BSBoardStatus bd_highcrown
+# ---- the second: carried to someone in another part of the zone
+19.2 BSQuestGoto ob_highcrown_notice_board 1 220 0
+20.4 BSQuestUse
+21.4 BSBoardTake deliver
+21.8 BSUIKey Escape
+22.2 BSBoardGoto target 240
+25.0 shot board_highcrown_06_carried_to
+25.4 BSNpcKey
+26.8 BSUIKey Escape
+27.2 BSBoardGoto reporter 240
+30.0 BSNpcKey
+31.2 shot board_highcrown_07_deliver_thanks
+31.6 BSQuestYes
+32.4 BSBoardExpectPaid
+32.6 BSBoardStatus bd_highcrown
+# ---- the third: the hunt
+33.2 BSQuestGoto ob_highcrown_notice_board 1 220 0
+34.4 BSQuestUse
+35.4 BSBoardTake hunt
+35.8 BSUIKey Escape
+36.2 BSBoardWork
+36.8 BSBoardGoto reporter 240
+38.8 BSNpcKey
+40.0 shot board_highcrown_08_hunt_thanks
+40.4 BSQuestYes
+41.2 BSBoardExpectPaid
+41.6 BSUICuts expect 0 0
+42.2 quit

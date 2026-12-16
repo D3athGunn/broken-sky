@@ -1,0 +1,372 @@
+# Read: BSRiderFitCheck: sole to tread and fist to rein end say yes; the leg's line to the mount's skin is a number.
+1.00 BSGroundLog 1
+1.10 BSSwayCam 55 520 150 120
+1.20 BSTeleport 0 -1500 100 0
+# ---- RidingHorse
+1.80 BSBody light_elf m None
+2.20 BSMount RidingHorse
+3.90 BSRiderFitCheck seat_ridinghorse_light_elf_m
+3.95 shot anim_ground_course_seat_ridinghorse_1
+4.20 BSDismount
+5.40 BSTeleport 0 -1500 100 0
+5.70 BSBody light_elf f None
+6.10 BSMount RidingHorse
+7.80 BSRiderFitCheck seat_ridinghorse_light_elf_f
+7.85 shot anim_ground_course_seat_ridinghorse_2
+8.10 BSDismount
+9.30 BSTeleport 0 -1500 100 0
+9.60 BSBody dark_elf m None
+10.00 BSMount RidingHorse
+11.70 BSRiderFitCheck seat_ridinghorse_dark_elf_m
+11.75 shot anim_ground_course_seat_ridinghorse_3
+12.00 BSDismount
+13.20 BSTeleport 0 -1500 100 0
+13.50 BSBody dark_elf f None
+13.90 BSMount RidingHorse
+15.60 BSRiderFitCheck seat_ridinghorse_dark_elf_f
+15.65 shot anim_ground_course_seat_ridinghorse_4
+15.90 BSDismount
+17.10 BSTeleport 0 -1500 100 0
+17.40 BSBody draconid m None
+17.80 BSMount RidingHorse
+19.50 BSRiderFitCheck seat_ridinghorse_draconid_m
+19.55 shot anim_ground_course_seat_ridinghorse_5
+19.80 BSDismount
+21.00 BSTeleport 0 -1500 100 0
+21.30 BSBody draconid f None
+21.70 BSMount RidingHorse
+23.40 BSRiderFitCheck seat_ridinghorse_draconid_f
+23.45 shot anim_ground_course_seat_ridinghorse_6
+23.70 BSDismount
+24.90 BSTeleport 0 -1500 100 0
+25.20 BSBody human m None
+25.60 BSMount RidingHorse
+27.30 BSRiderFitCheck seat_ridinghorse_human_m
+27.35 shot anim_ground_course_seat_ridinghorse_7
+27.60 BSDismount
+28.80 BSTeleport 0 -1500 100 0
+29.10 BSBody human f None
+29.50 BSMount RidingHorse
+31.20 BSRiderFitCheck seat_ridinghorse_human_f
+31.25 shot anim_ground_course_seat_ridinghorse_8
+31.50 BSDismount
+32.70 BSTeleport 0 -1500 100 0
+33.00 BSBody orc m None
+33.40 BSMount RidingHorse
+35.10 BSRiderFitCheck seat_ridinghorse_orc_m
+35.15 shot anim_ground_course_seat_ridinghorse_9
+35.40 BSDismount
+36.60 BSTeleport 0 -1500 100 0
+36.90 BSBody orc f None
+37.30 BSMount RidingHorse
+39.00 BSRiderFitCheck seat_ridinghorse_orc_f
+39.05 shot anim_ground_course_seat_ridinghorse_10
+39.30 BSDismount
+40.50 BSTeleport 0 -1500 100 0
+# ---- WhiteStag
+40.80 BSBody light_elf m None
+41.20 BSMount WhiteStag
+42.90 BSRiderFitCheck seat_whitestag_light_elf_m
+42.95 shot anim_ground_course_seat_whitestag_1
+43.20 BSDismount
+44.40 BSTeleport 0 -1500 100 0
+44.70 BSBody light_elf f None
+45.10 BSMount WhiteStag
+46.80 BSRiderFitCheck seat_whitestag_light_elf_f
+46.85 shot anim_ground_course_seat_whitestag_2
+47.10 BSDismount
+48.30 BSTeleport 0 -1500 100 0
+48.60 BSBody dark_elf m None
+49.00 BSMount WhiteStag
+50.70 BSRiderFitCheck seat_whitestag_dark_elf_m
+50.75 shot anim_ground_course_seat_whitestag_3
+51.00 BSDismount
+52.20 BSTeleport 0 -1500 100 0
+52.50 BSBody dark_elf f None
+52.90 BSMount WhiteStag
+54.60 BSRiderFitCheck seat_whitestag_dark_elf_f
+54.65 shot anim_ground_course_seat_whitestag_4
+54.90 BSDismount
+56.10 BSTeleport 0 -1500 100 0
+56.40 BSBody draconid m None
+56.80 BSMount WhiteStag
+58.50 BSRiderFitCheck seat_whitestag_draconid_m
+58.55 shot anim_ground_course_seat_whitestag_5
+58.80 BSDismount
+60.00 BSTeleport 0 -1500 100 0
+60.30 BSBody draconid f None
+60.70 BSMount WhiteStag
+62.40 BSRiderFitCheck seat_whitestag_draconid_f
+62.45 shot anim_ground_course_seat_whitestag_6
+62.70 BSDismount
+63.90 BSTeleport 0 -1500 100 0
+64.20 BSBody human m None
+64.60 BSMount WhiteStag
+66.30 BSRiderFitCheck seat_whitestag_human_m
+66.35 shot anim_ground_course_seat_whitestag_7
+66.60 BSDismount
+67.80 BSTeleport 0 -1500 100 0
+68.10 BSBody human f None
+68.50 BSMount WhiteStag
+70.20 BSRiderFitCheck seat_whitestag_human_f
+70.25 shot anim_ground_course_seat_whitestag_8
+70.50 BSDismount
+71.70 BSTeleport 0 -1500 100 0
+72.00 BSBody orc m None
+72.40 BSMount WhiteStag
+74.10 BSRiderFitCheck seat_whitestag_orc_m
+74.15 shot anim_ground_course_seat_whitestag_9
+74.40 BSDismount
+75.60 BSTeleport 0 -1500 100 0
+75.90 BSBody orc f None
+76.30 BSMount WhiteStag
+78.00 BSRiderFitCheck seat_whitestag_orc_f
+78.05 shot anim_ground_course_seat_whitestag_10
+78.30 BSDismount
+79.50 BSTeleport 0 -1500 100 0
+# ---- WarBoar
+79.80 BSBody light_elf m None
+80.20 BSMount WarBoar
+81.90 BSRiderFitCheck seat_warboar_light_elf_m
+81.95 shot anim_ground_course_seat_warboar_1
+82.20 BSDismount
+83.40 BSTeleport 0 -1500 100 0
+83.70 BSBody light_elf f None
+84.10 BSMount WarBoar
+85.80 BSRiderFitCheck seat_warboar_light_elf_f
+85.85 shot anim_ground_course_seat_warboar_2
+86.10 BSDismount
+87.30 BSTeleport 0 -1500 100 0
+87.60 BSBody dark_elf m None
+88.00 BSMount WarBoar
+89.70 BSRiderFitCheck seat_warboar_dark_elf_m
+89.75 shot anim_ground_course_seat_warboar_3
+90.00 BSDismount
+91.20 BSTeleport 0 -1500 100 0
+91.50 BSBody dark_elf f None
+91.90 BSMount WarBoar
+93.60 BSRiderFitCheck seat_warboar_dark_elf_f
+93.65 shot anim_ground_course_seat_warboar_4
+93.90 BSDismount
+95.10 BSTeleport 0 -1500 100 0
+95.40 BSBody draconid m None
+95.80 BSMount WarBoar
+97.50 BSRiderFitCheck seat_warboar_draconid_m
+97.55 shot anim_ground_course_seat_warboar_5
+97.80 BSDismount
+99.00 BSTeleport 0 -1500 100 0
+99.30 BSBody draconid f None
+99.70 BSMount WarBoar
+101.40 BSRiderFitCheck seat_warboar_draconid_f
+101.45 shot anim_ground_course_seat_warboar_6
+101.70 BSDismount
+102.90 BSTeleport 0 -1500 100 0
+103.20 BSBody human m None
+103.60 BSMount WarBoar
+105.30 BSRiderFitCheck seat_warboar_human_m
+105.35 shot anim_ground_course_seat_warboar_7
+105.60 BSDismount
+106.80 BSTeleport 0 -1500 100 0
+107.10 BSBody human f None
+107.50 BSMount WarBoar
+109.20 BSRiderFitCheck seat_warboar_human_f
+109.25 shot anim_ground_course_seat_warboar_8
+109.50 BSDismount
+110.70 BSTeleport 0 -1500 100 0
+111.00 BSBody orc m None
+111.40 BSMount WarBoar
+113.10 BSRiderFitCheck seat_warboar_orc_m
+113.15 shot anim_ground_course_seat_warboar_9
+113.40 BSDismount
+114.60 BSTeleport 0 -1500 100 0
+114.90 BSBody orc f None
+115.30 BSMount WarBoar
+117.00 BSRiderFitCheck seat_warboar_orc_f
+117.05 shot anim_ground_course_seat_warboar_10
+117.30 BSDismount
+118.50 BSTeleport 0 -1500 100 0
+# ---- Wyrmling
+118.80 BSBody light_elf m None
+119.20 BSMount Wyrmling
+120.90 BSRiderFitCheck seat_wyrmling_light_elf_m
+120.95 shot anim_ground_course_seat_wyrmling_1
+121.20 BSDismount
+122.40 BSTeleport 0 -1500 100 0
+122.70 BSBody light_elf f None
+123.10 BSMount Wyrmling
+124.80 BSRiderFitCheck seat_wyrmling_light_elf_f
+124.85 shot anim_ground_course_seat_wyrmling_2
+125.10 BSDismount
+126.30 BSTeleport 0 -1500 100 0
+126.60 BSBody dark_elf m None
+127.00 BSMount Wyrmling
+128.70 BSRiderFitCheck seat_wyrmling_dark_elf_m
+128.75 shot anim_ground_course_seat_wyrmling_3
+129.00 BSDismount
+130.20 BSTeleport 0 -1500 100 0
+130.50 BSBody dark_elf f None
+130.90 BSMount Wyrmling
+132.60 BSRiderFitCheck seat_wyrmling_dark_elf_f
+132.65 shot anim_ground_course_seat_wyrmling_4
+132.90 BSDismount
+134.10 BSTeleport 0 -1500 100 0
+134.40 BSBody draconid m None
+134.80 BSMount Wyrmling
+136.50 BSRiderFitCheck seat_wyrmling_draconid_m
+136.55 shot anim_ground_course_seat_wyrmling_5
+136.80 BSDismount
+138.00 BSTeleport 0 -1500 100 0
+138.30 BSBody draconid f None
+138.70 BSMount Wyrmling
+140.40 BSRiderFitCheck seat_wyrmling_draconid_f
+140.45 shot anim_ground_course_seat_wyrmling_6
+140.70 BSDismount
+141.90 BSTeleport 0 -1500 100 0
+142.20 BSBody human m None
+142.60 BSMount Wyrmling
+144.30 BSRiderFitCheck seat_wyrmling_human_m
+144.35 shot anim_ground_course_seat_wyrmling_7
+144.60 BSDismount
+145.80 BSTeleport 0 -1500 100 0
+146.10 BSBody human f None
+146.50 BSMount Wyrmling
+148.20 BSRiderFitCheck seat_wyrmling_human_f
+148.25 shot anim_ground_course_seat_wyrmling_8
+148.50 BSDismount
+149.70 BSTeleport 0 -1500 100 0
+150.00 BSBody orc m None
+150.40 BSMount Wyrmling
+152.10 BSRiderFitCheck seat_wyrmling_orc_m
+152.15 shot anim_ground_course_seat_wyrmling_9
+152.40 BSDismount
+153.60 BSTeleport 0 -1500 100 0
+153.90 BSBody orc f None
+154.30 BSMount Wyrmling
+156.00 BSRiderFitCheck seat_wyrmling_orc_f
+156.05 shot anim_ground_course_seat_wyrmling_10
+156.30 BSDismount
+157.50 BSTeleport 0 -1500 100 0
+# ---- DuskLizard
+157.80 BSBody light_elf m None
+158.20 BSMount DuskLizard
+159.90 BSRiderFitCheck seat_dusklizard_light_elf_m
+159.95 shot anim_ground_course_seat_dusklizard_1
+160.20 BSDismount
+161.40 BSTeleport 0 -1500 100 0
+161.70 BSBody light_elf f None
+162.10 BSMount DuskLizard
+163.80 BSRiderFitCheck seat_dusklizard_light_elf_f
+163.85 shot anim_ground_course_seat_dusklizard_2
+164.10 BSDismount
+165.30 BSTeleport 0 -1500 100 0
+165.60 BSBody dark_elf m None
+166.00 BSMount DuskLizard
+167.70 BSRiderFitCheck seat_dusklizard_dark_elf_m
+167.75 shot anim_ground_course_seat_dusklizard_3
+168.00 BSDismount
+169.20 BSTeleport 0 -1500 100 0
+169.50 BSBody dark_elf f None
+169.90 BSMount DuskLizard
+171.60 BSRiderFitCheck seat_dusklizard_dark_elf_f
+171.65 shot anim_ground_course_seat_dusklizard_4
+171.90 BSDismount
+173.10 BSTeleport 0 -1500 100 0
+173.40 BSBody draconid m None
+173.80 BSMount DuskLizard
+175.50 BSRiderFitCheck seat_dusklizard_draconid_m
+175.55 shot anim_ground_course_seat_dusklizard_5
+175.80 BSDismount
+177.00 BSTeleport 0 -1500 100 0
+177.30 BSBody draconid f None
+177.70 BSMount DuskLizard
+179.40 BSRiderFitCheck seat_dusklizard_draconid_f
+179.45 shot anim_ground_course_seat_dusklizard_6
+179.70 BSDismount
+180.90 BSTeleport 0 -1500 100 0
+181.20 BSBody human m None
+181.60 BSMount DuskLizard
+183.30 BSRiderFitCheck seat_dusklizard_human_m
+183.35 shot anim_ground_course_seat_dusklizard_7
+183.60 BSDismount
+184.80 BSTeleport 0 -1500 100 0
+185.10 BSBody human f None
+185.50 BSMount DuskLizard
+187.20 BSRiderFitCheck seat_dusklizard_human_f
+187.25 shot anim_ground_course_seat_dusklizard_8
+187.50 BSDismount
+188.70 BSTeleport 0 -1500 100 0
+189.00 BSBody orc m None
+189.40 BSMount DuskLizard
+191.10 BSRiderFitCheck seat_dusklizard_orc_m
+191.15 shot anim_ground_course_seat_dusklizard_9
+191.40 BSDismount
+192.60 BSTeleport 0 -1500 100 0
+192.90 BSBody orc f None
+193.30 BSMount DuskLizard
+195.00 BSRiderFitCheck seat_dusklizard_orc_f
+195.05 shot anim_ground_course_seat_dusklizard_10
+195.30 BSDismount
+196.50 BSTeleport 0 -1500 100 0
+# ---- RiftStrider
+196.80 BSBody light_elf m None
+197.20 BSMount RiftStrider
+198.90 BSRiderFitCheck seat_riftstrider_light_elf_m
+198.95 shot anim_ground_course_seat_riftstrider_1
+199.20 BSDismount
+200.40 BSTeleport 0 -1500 100 0
+200.70 BSBody light_elf f None
+201.10 BSMount RiftStrider
+202.80 BSRiderFitCheck seat_riftstrider_light_elf_f
+202.85 shot anim_ground_course_seat_riftstrider_2
+203.10 BSDismount
+204.30 BSTeleport 0 -1500 100 0
+204.60 BSBody dark_elf m None
+205.00 BSMount RiftStrider
+206.70 BSRiderFitCheck seat_riftstrider_dark_elf_m
+206.75 shot anim_ground_course_seat_riftstrider_3
+207.00 BSDismount
+208.20 BSTeleport 0 -1500 100 0
+208.50 BSBody dark_elf f None
+208.90 BSMount RiftStrider
+210.60 BSRiderFitCheck seat_riftstrider_dark_elf_f
+210.65 shot anim_ground_course_seat_riftstrider_4
+210.90 BSDismount
+212.10 BSTeleport 0 -1500 100 0
+212.40 BSBody draconid m None
+212.80 BSMount RiftStrider
+214.50 BSRiderFitCheck seat_riftstrider_draconid_m
+214.55 shot anim_ground_course_seat_riftstrider_5
+214.80 BSDismount
+216.00 BSTeleport 0 -1500 100 0
+216.30 BSBody draconid f None
+216.70 BSMount RiftStrider
+218.40 BSRiderFitCheck seat_riftstrider_draconid_f
+218.45 shot anim_ground_course_seat_riftstrider_6
+218.70 BSDismount
+219.90 BSTeleport 0 -1500 100 0
+220.20 BSBody human m None
+220.60 BSMount RiftStrider
+222.30 BSRiderFitCheck seat_riftstrider_human_m
+222.35 shot anim_ground_course_seat_riftstrider_7
+222.60 BSDismount
+223.80 BSTeleport 0 -1500 100 0
+224.10 BSBody human f None
+224.50 BSMount RiftStrider
+226.20 BSRiderFitCheck seat_riftstrider_human_f
+226.25 shot anim_ground_course_seat_riftstrider_8
+226.50 BSDismount
+227.70 BSTeleport 0 -1500 100 0
+228.00 BSBody orc m None
+228.40 BSMount RiftStrider
+230.10 BSRiderFitCheck seat_riftstrider_orc_m
+230.15 shot anim_ground_course_seat_riftstrider_9
+230.40 BSDismount
+231.60 BSTeleport 0 -1500 100 0
+231.90 BSBody orc f None
+232.30 BSMount RiftStrider
+234.00 BSRiderFitCheck seat_riftstrider_orc_f
+234.05 shot anim_ground_course_seat_riftstrider_10
+234.30 BSDismount
+235.50 BSTeleport 0 -1500 100 0
+235.80 BSBody light_elf m None
+236.20 quit

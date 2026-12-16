@@ -1,0 +1,51 @@
+# Combat, the timid kinds and the rest of the bodies: a Dapple Stag browses, freezes with its head up when the hero
+# comes within 25 m, bounds away at 15 m, stops 40 m off and looks back; a Pale Hind is shot dead from afar with one
+# drawn shot; then a Glade Sheep, the Lost Lamb, a Furrowling, Grandmother Tusk and the Wild White Stag stand in a
+# line for a look. About 30 seconds. Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_timid.txt
+1.0 BSCombatLog 1
+1.0 BSCombatDebug 1
+# From the east half of the floor, so that 40 m further on is still floor.
+1.2 BSTeleport 2000 -5000 100 180
+1.4 BSLook 190 -16
+1.6 BSCombatClass cl_archer
+1.7 BSCombatLevel 10
+2.0 BSCombatSpawn cr_dapple_stag 3200 0
+4.0 BSCombatStatus
+4.2 shot combat_timid_01_stag_browsing
+# 9 m nearer: 23 m, inside its 25 m.
+4.4 BSDrive 1 0 0 1.5
+6.6 BSCombatStatus
+6.8 shot combat_timid_02_stag_watching
+# 10 m nearer: 13 m, inside its 15 m.
+7.0 BSDrive 1 0 0 1.7
+9.0 shot combat_timid_03_stag_bounding
+13.0 BSCombatStatus
+13.2 shot combat_timid_04_stag_looks_back
+
+# ---- A Pale Hind 22 m off: it watches; one drawn shot (35 m, 1.5 s) kills it at this level.
+13.5 BSCombatClear
+13.7 BSCombatSpawn cr_pale_hind 2200 0
+15.0 BSCombatTargetNearest cr_pale_hind 4000
+15.1 BSCombatFaceTarget
+15.2 BSCombatUse 2
+18.5 BSCombatStatus
+18.6 BSCombatExpectKills 1
+# Up to the body for a look.
+18.7 BSCombatFaceTarget
+18.8 BSDrive 1 0 0 2.6
+22.0 shot combat_timid_05_hind_dead
+
+# ---- The others, for the eye: sheep, lamb, furrowling (it runs at 8 m), Grandmother Tusk, the Wild White Stag.
+22.3 BSCombatClear
+22.4 BSCombatEscape
+# Back to a known place and facing: the line-up is laid out ahead of the hero.
+22.5 BSTeleport 2000 -2000 100 180
+22.7 BSLook 190 -14
+22.8 BSCombatSpawn cr_glade_sheep 700 -450
+22.9 BSCombatSpawn cr_lost_lamb 700 -200
+23.0 BSCombatSpawn cr_furrowling 1000 100
+23.1 BSCombatSpawn cr_grandmother_tusk 1500 450
+23.2 BSCombatSpawn cr_wild_white_stag 2100 -500
+27.0 BSCombatStatus
+27.2 shot combat_timid_06_the_others
+28.0 quit

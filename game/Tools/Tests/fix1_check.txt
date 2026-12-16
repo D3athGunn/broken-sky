@@ -1,0 +1,688 @@
+#! -Extra -BSSaveSlot=Test_fix1_check
+0.50 BSUIScale 1.0
+0.70 BSAIOnline 0
+0.90 BSCombatLog 1
+1.00 BSCombatLevel 10
+1.10 BSCombatHealth 999
+1.50 BSCombatClass cl_mage
+1.60 BSBody human m cl_mage
+1.80 BSTeleport -3000 -3000 100 180
+1.90 BSGear class 0
+2.00 BSLook 180 -6
+3.10 BSCombatWatch player 420 90 -3
+3.50 BSSlomo 0.25
+3.60 BSGear class 1
+4.07 shot fix1_01_staff_human_m_side_draw_f14
+4.20 shot fix1_01_staff_human_m_side_draw_f18
+4.33 shot fix1_01_staff_human_m_side_draw_f22
+4.65 BSGear
+5.10 BSGear class 0
+5.30 shot fix1_01_staff_human_m_side_stow_f6
+5.50 shot fix1_01_staff_human_m_side_stow_f12
+6.15 BSGear
+6.20 BSSlomo 1
+6.50 BSCombatClass cl_mage
+6.60 BSBody human m cl_mage
+6.80 BSTeleport -3000 -3000 100 180
+6.90 BSGear class 0
+7.00 BSLook 180 -6
+8.10 BSCombatWatch player 420 180 -3
+8.50 BSSlomo 0.25
+8.60 BSGear class 1
+9.07 shot fix1_02_staff_human_m_back_draw_f14
+9.20 shot fix1_02_staff_human_m_back_draw_f18
+9.33 shot fix1_02_staff_human_m_back_draw_f22
+9.65 BSGear
+10.10 BSGear class 0
+10.30 shot fix1_02_staff_human_m_back_stow_f6
+10.50 shot fix1_02_staff_human_m_back_stow_f12
+11.15 BSGear
+11.20 BSSlomo 1
+11.50 BSCombatClass cl_archer
+11.60 BSBody human m cl_archer
+11.80 BSTeleport -3000 -3000 100 180
+11.90 BSGear class 0
+12.00 BSLook 180 -6
+13.10 BSCombatWatch player 420 270 -3
+13.50 BSSlomo 0.25
+13.60 BSGear class 1
+14.03 shot fix1_03_bow_human_m_side_draw_f13
+14.17 shot fix1_03_bow_human_m_side_draw_f17
+14.30 shot fix1_03_bow_human_m_side_draw_f21
+14.65 BSGear
+15.10 BSGear class 0
+15.30 shot fix1_03_bow_human_m_side_stow_f6
+15.47 shot fix1_03_bow_human_m_side_stow_f11
+16.15 BSGear
+16.20 BSSlomo 1
+16.50 BSCombatClass cl_archer
+16.60 BSBody human m cl_archer
+16.80 BSTeleport -3000 -3000 100 180
+16.90 BSGear class 0
+17.00 BSLook 180 -6
+18.10 BSCombatWatch player 420 180 -3
+18.50 BSSlomo 0.25
+18.60 BSGear class 1
+19.03 shot fix1_04_bow_human_m_back_draw_f13
+19.17 shot fix1_04_bow_human_m_back_draw_f17
+19.30 shot fix1_04_bow_human_m_back_draw_f21
+19.65 BSGear
+20.10 BSGear class 0
+20.30 shot fix1_04_bow_human_m_back_stow_f6
+20.47 shot fix1_04_bow_human_m_back_stow_f11
+21.15 BSGear
+21.20 BSSlomo 1
+21.50 BSCombatClass cl_mage
+21.60 BSBody human f cl_mage
+21.80 BSTeleport -3000 -3000 100 180
+21.90 BSGear class 0
+22.00 BSLook 180 -6
+23.10 BSCombatWatch player 420 90 -3
+23.50 BSSlomo 0.25
+23.60 BSGear class 1
+24.07 shot fix1_05_staff_human_f_side_draw_f14
+24.20 shot fix1_05_staff_human_f_side_draw_f18
+24.33 shot fix1_05_staff_human_f_side_draw_f22
+24.65 BSGear
+25.10 BSGear class 0
+25.30 shot fix1_05_staff_human_f_side_stow_f6
+25.50 shot fix1_05_staff_human_f_side_stow_f12
+26.15 BSGear
+26.20 BSSlomo 1
+26.50 BSCombatClass cl_mage
+26.60 BSBody human f cl_mage
+26.80 BSTeleport -3000 -3000 100 180
+26.90 BSGear class 0
+27.00 BSLook 180 -6
+28.10 BSCombatWatch player 420 180 -3
+28.50 BSSlomo 0.25
+28.60 BSGear class 1
+29.07 shot fix1_06_staff_human_f_back_draw_f14
+29.20 shot fix1_06_staff_human_f_back_draw_f18
+29.33 shot fix1_06_staff_human_f_back_draw_f22
+29.65 BSGear
+30.10 BSGear class 0
+30.30 shot fix1_06_staff_human_f_back_stow_f6
+30.50 shot fix1_06_staff_human_f_back_stow_f12
+31.15 BSGear
+31.20 BSSlomo 1
+31.50 BSCombatClass cl_archer
+31.60 BSBody human f cl_archer
+31.80 BSTeleport -3000 -3000 100 180
+31.90 BSGear class 0
+32.00 BSLook 180 -6
+33.10 BSCombatWatch player 420 270 -3
+33.50 BSSlomo 0.25
+33.60 BSGear class 1
+34.03 shot fix1_07_bow_human_f_side_draw_f13
+34.17 shot fix1_07_bow_human_f_side_draw_f17
+34.30 shot fix1_07_bow_human_f_side_draw_f21
+34.65 BSGear
+35.10 BSGear class 0
+35.30 shot fix1_07_bow_human_f_side_stow_f6
+35.47 shot fix1_07_bow_human_f_side_stow_f11
+36.15 BSGear
+36.20 BSSlomo 1
+36.50 BSCombatClass cl_archer
+36.60 BSBody human f cl_archer
+36.80 BSTeleport -3000 -3000 100 180
+36.90 BSGear class 0
+37.00 BSLook 180 -6
+38.10 BSCombatWatch player 420 180 -3
+38.50 BSSlomo 0.25
+38.60 BSGear class 1
+39.03 shot fix1_08_bow_human_f_back_draw_f13
+39.17 shot fix1_08_bow_human_f_back_draw_f17
+39.30 shot fix1_08_bow_human_f_back_draw_f21
+39.65 BSGear
+40.10 BSGear class 0
+40.30 shot fix1_08_bow_human_f_back_stow_f6
+40.47 shot fix1_08_bow_human_f_back_stow_f11
+41.15 BSGear
+41.20 BSSlomo 1
+41.50 BSCombatClass cl_mage
+41.60 BSBody light_elf m cl_mage
+41.80 BSTeleport -3000 -3000 100 180
+41.90 BSGear class 0
+42.00 BSLook 180 -6
+43.10 BSCombatWatch player 420 90 -3
+43.50 BSSlomo 0.25
+43.60 BSGear class 1
+44.07 shot fix1_09_staff_light_elf_m_side_draw_f14
+44.20 shot fix1_09_staff_light_elf_m_side_draw_f18
+44.33 shot fix1_09_staff_light_elf_m_side_draw_f22
+44.65 BSGear
+45.10 BSGear class 0
+45.30 shot fix1_09_staff_light_elf_m_side_stow_f6
+45.50 shot fix1_09_staff_light_elf_m_side_stow_f12
+46.15 BSGear
+46.20 BSSlomo 1
+46.50 BSCombatClass cl_mage
+46.60 BSBody light_elf m cl_mage
+46.80 BSTeleport -3000 -3000 100 180
+46.90 BSGear class 0
+47.00 BSLook 180 -6
+48.10 BSCombatWatch player 420 180 -3
+48.50 BSSlomo 0.25
+48.60 BSGear class 1
+49.07 shot fix1_10_staff_light_elf_m_back_draw_f14
+49.20 shot fix1_10_staff_light_elf_m_back_draw_f18
+49.33 shot fix1_10_staff_light_elf_m_back_draw_f22
+49.65 BSGear
+50.10 BSGear class 0
+50.30 shot fix1_10_staff_light_elf_m_back_stow_f6
+50.50 shot fix1_10_staff_light_elf_m_back_stow_f12
+51.15 BSGear
+51.20 BSSlomo 1
+51.50 BSCombatClass cl_archer
+51.60 BSBody light_elf m cl_archer
+51.80 BSTeleport -3000 -3000 100 180
+51.90 BSGear class 0
+52.00 BSLook 180 -6
+53.10 BSCombatWatch player 420 270 -3
+53.50 BSSlomo 0.25
+53.60 BSGear class 1
+54.03 shot fix1_11_bow_light_elf_m_side_draw_f13
+54.17 shot fix1_11_bow_light_elf_m_side_draw_f17
+54.30 shot fix1_11_bow_light_elf_m_side_draw_f21
+54.65 BSGear
+55.10 BSGear class 0
+55.30 shot fix1_11_bow_light_elf_m_side_stow_f6
+55.47 shot fix1_11_bow_light_elf_m_side_stow_f11
+56.15 BSGear
+56.20 BSSlomo 1
+56.50 BSCombatClass cl_archer
+56.60 BSBody light_elf m cl_archer
+56.80 BSTeleport -3000 -3000 100 180
+56.90 BSGear class 0
+57.00 BSLook 180 -6
+58.10 BSCombatWatch player 420 180 -3
+58.50 BSSlomo 0.25
+58.60 BSGear class 1
+59.03 shot fix1_12_bow_light_elf_m_back_draw_f13
+59.17 shot fix1_12_bow_light_elf_m_back_draw_f17
+59.30 shot fix1_12_bow_light_elf_m_back_draw_f21
+59.65 BSGear
+60.10 BSGear class 0
+60.30 shot fix1_12_bow_light_elf_m_back_stow_f6
+60.47 shot fix1_12_bow_light_elf_m_back_stow_f11
+61.15 BSGear
+61.20 BSSlomo 1
+61.50 BSCombatClass cl_mage
+61.60 BSBody light_elf f cl_mage
+61.80 BSTeleport -3000 -3000 100 180
+61.90 BSGear class 0
+62.00 BSLook 180 -6
+63.10 BSCombatWatch player 420 90 -3
+63.50 BSSlomo 0.25
+63.60 BSGear class 1
+64.07 shot fix1_13_staff_light_elf_f_side_draw_f14
+64.20 shot fix1_13_staff_light_elf_f_side_draw_f18
+64.33 shot fix1_13_staff_light_elf_f_side_draw_f22
+64.65 BSGear
+65.10 BSGear class 0
+65.30 shot fix1_13_staff_light_elf_f_side_stow_f6
+65.50 shot fix1_13_staff_light_elf_f_side_stow_f12
+66.15 BSGear
+66.20 BSSlomo 1
+66.50 BSCombatClass cl_mage
+66.60 BSBody light_elf f cl_mage
+66.80 BSTeleport -3000 -3000 100 180
+66.90 BSGear class 0
+67.00 BSLook 180 -6
+68.10 BSCombatWatch player 420 180 -3
+68.50 BSSlomo 0.25
+68.60 BSGear class 1
+69.07 shot fix1_14_staff_light_elf_f_back_draw_f14
+69.20 shot fix1_14_staff_light_elf_f_back_draw_f18
+69.33 shot fix1_14_staff_light_elf_f_back_draw_f22
+69.65 BSGear
+70.10 BSGear class 0
+70.30 shot fix1_14_staff_light_elf_f_back_stow_f6
+70.50 shot fix1_14_staff_light_elf_f_back_stow_f12
+71.15 BSGear
+71.20 BSSlomo 1
+71.50 BSCombatClass cl_archer
+71.60 BSBody light_elf f cl_archer
+71.80 BSTeleport -3000 -3000 100 180
+71.90 BSGear class 0
+72.00 BSLook 180 -6
+73.10 BSCombatWatch player 420 270 -3
+73.50 BSSlomo 0.25
+73.60 BSGear class 1
+74.03 shot fix1_15_bow_light_elf_f_side_draw_f13
+74.17 shot fix1_15_bow_light_elf_f_side_draw_f17
+74.30 shot fix1_15_bow_light_elf_f_side_draw_f21
+74.65 BSGear
+75.10 BSGear class 0
+75.30 shot fix1_15_bow_light_elf_f_side_stow_f6
+75.47 shot fix1_15_bow_light_elf_f_side_stow_f11
+76.15 BSGear
+76.20 BSSlomo 1
+76.50 BSCombatClass cl_archer
+76.60 BSBody light_elf f cl_archer
+76.80 BSTeleport -3000 -3000 100 180
+76.90 BSGear class 0
+77.00 BSLook 180 -6
+78.10 BSCombatWatch player 420 180 -3
+78.50 BSSlomo 0.25
+78.60 BSGear class 1
+79.03 shot fix1_16_bow_light_elf_f_back_draw_f13
+79.17 shot fix1_16_bow_light_elf_f_back_draw_f17
+79.30 shot fix1_16_bow_light_elf_f_back_draw_f21
+79.65 BSGear
+80.10 BSGear class 0
+80.30 shot fix1_16_bow_light_elf_f_back_stow_f6
+80.47 shot fix1_16_bow_light_elf_f_back_stow_f11
+81.15 BSGear
+81.20 BSSlomo 1
+81.50 BSCombatClass cl_mage
+81.60 BSBody dark_elf m cl_mage
+81.80 BSTeleport -3000 -3000 100 180
+81.90 BSGear class 0
+82.00 BSLook 180 -6
+83.10 BSCombatWatch player 420 90 -3
+83.50 BSSlomo 0.25
+83.60 BSGear class 1
+84.07 shot fix1_17_staff_dark_elf_m_side_draw_f14
+84.20 shot fix1_17_staff_dark_elf_m_side_draw_f18
+84.33 shot fix1_17_staff_dark_elf_m_side_draw_f22
+84.65 BSGear
+85.10 BSGear class 0
+85.30 shot fix1_17_staff_dark_elf_m_side_stow_f6
+85.50 shot fix1_17_staff_dark_elf_m_side_stow_f12
+86.15 BSGear
+86.20 BSSlomo 1
+86.50 BSCombatClass cl_mage
+86.60 BSBody dark_elf m cl_mage
+86.80 BSTeleport -3000 -3000 100 180
+86.90 BSGear class 0
+87.00 BSLook 180 -6
+88.10 BSCombatWatch player 420 180 -3
+88.50 BSSlomo 0.25
+88.60 BSGear class 1
+89.07 shot fix1_18_staff_dark_elf_m_back_draw_f14
+89.20 shot fix1_18_staff_dark_elf_m_back_draw_f18
+89.33 shot fix1_18_staff_dark_elf_m_back_draw_f22
+89.65 BSGear
+90.10 BSGear class 0
+90.30 shot fix1_18_staff_dark_elf_m_back_stow_f6
+90.50 shot fix1_18_staff_dark_elf_m_back_stow_f12
+91.15 BSGear
+91.20 BSSlomo 1
+91.50 BSCombatClass cl_archer
+91.60 BSBody dark_elf m cl_archer
+91.80 BSTeleport -3000 -3000 100 180
+91.90 BSGear class 0
+92.00 BSLook 180 -6
+93.10 BSCombatWatch player 420 270 -3
+93.50 BSSlomo 0.25
+93.60 BSGear class 1
+94.03 shot fix1_19_bow_dark_elf_m_side_draw_f13
+94.17 shot fix1_19_bow_dark_elf_m_side_draw_f17
+94.30 shot fix1_19_bow_dark_elf_m_side_draw_f21
+94.65 BSGear
+95.10 BSGear class 0
+95.30 shot fix1_19_bow_dark_elf_m_side_stow_f6
+95.47 shot fix1_19_bow_dark_elf_m_side_stow_f11
+96.15 BSGear
+96.20 BSSlomo 1
+96.50 BSCombatClass cl_archer
+96.60 BSBody dark_elf m cl_archer
+96.80 BSTeleport -3000 -3000 100 180
+96.90 BSGear class 0
+97.00 BSLook 180 -6
+98.10 BSCombatWatch player 420 180 -3
+98.50 BSSlomo 0.25
+98.60 BSGear class 1
+99.03 shot fix1_20_bow_dark_elf_m_back_draw_f13
+99.17 shot fix1_20_bow_dark_elf_m_back_draw_f17
+99.30 shot fix1_20_bow_dark_elf_m_back_draw_f21
+99.65 BSGear
+100.10 BSGear class 0
+100.30 shot fix1_20_bow_dark_elf_m_back_stow_f6
+100.47 shot fix1_20_bow_dark_elf_m_back_stow_f11
+101.15 BSGear
+101.20 BSSlomo 1
+101.50 BSCombatClass cl_mage
+101.60 BSBody dark_elf f cl_mage
+101.80 BSTeleport -3000 -3000 100 180
+101.90 BSGear class 0
+102.00 BSLook 180 -6
+103.10 BSCombatWatch player 420 90 -3
+103.50 BSSlomo 0.25
+103.60 BSGear class 1
+104.07 shot fix1_21_staff_dark_elf_f_side_draw_f14
+104.20 shot fix1_21_staff_dark_elf_f_side_draw_f18
+104.33 shot fix1_21_staff_dark_elf_f_side_draw_f22
+104.65 BSGear
+105.10 BSGear class 0
+105.30 shot fix1_21_staff_dark_elf_f_side_stow_f6
+105.50 shot fix1_21_staff_dark_elf_f_side_stow_f12
+106.15 BSGear
+106.20 BSSlomo 1
+106.50 BSCombatClass cl_mage
+106.60 BSBody dark_elf f cl_mage
+106.80 BSTeleport -3000 -3000 100 180
+106.90 BSGear class 0
+107.00 BSLook 180 -6
+108.10 BSCombatWatch player 420 180 -3
+108.50 BSSlomo 0.25
+108.60 BSGear class 1
+109.07 shot fix1_22_staff_dark_elf_f_back_draw_f14
+109.20 shot fix1_22_staff_dark_elf_f_back_draw_f18
+109.33 shot fix1_22_staff_dark_elf_f_back_draw_f22
+109.65 BSGear
+110.10 BSGear class 0
+110.30 shot fix1_22_staff_dark_elf_f_back_stow_f6
+110.50 shot fix1_22_staff_dark_elf_f_back_stow_f12
+111.15 BSGear
+111.20 BSSlomo 1
+111.50 BSCombatClass cl_archer
+111.60 BSBody dark_elf f cl_archer
+111.80 BSTeleport -3000 -3000 100 180
+111.90 BSGear class 0
+112.00 BSLook 180 -6
+113.10 BSCombatWatch player 420 270 -3
+113.50 BSSlomo 0.25
+113.60 BSGear class 1
+114.03 shot fix1_23_bow_dark_elf_f_side_draw_f13
+114.17 shot fix1_23_bow_dark_elf_f_side_draw_f17
+114.30 shot fix1_23_bow_dark_elf_f_side_draw_f21
+114.65 BSGear
+115.10 BSGear class 0
+115.30 shot fix1_23_bow_dark_elf_f_side_stow_f6
+115.47 shot fix1_23_bow_dark_elf_f_side_stow_f11
+116.15 BSGear
+116.20 BSSlomo 1
+116.50 BSCombatClass cl_archer
+116.60 BSBody dark_elf f cl_archer
+116.80 BSTeleport -3000 -3000 100 180
+116.90 BSGear class 0
+117.00 BSLook 180 -6
+118.10 BSCombatWatch player 420 180 -3
+118.50 BSSlomo 0.25
+118.60 BSGear class 1
+119.03 shot fix1_24_bow_dark_elf_f_back_draw_f13
+119.17 shot fix1_24_bow_dark_elf_f_back_draw_f17
+119.30 shot fix1_24_bow_dark_elf_f_back_draw_f21
+119.65 BSGear
+120.10 BSGear class 0
+120.30 shot fix1_24_bow_dark_elf_f_back_stow_f6
+120.47 shot fix1_24_bow_dark_elf_f_back_stow_f11
+121.15 BSGear
+121.20 BSSlomo 1
+121.50 BSCombatClass cl_mage
+121.60 BSBody orc m cl_mage
+121.80 BSTeleport -3000 -3000 100 180
+121.90 BSGear class 0
+122.00 BSLook 180 -6
+123.10 BSCombatWatch player 420 90 -3
+123.50 BSSlomo 0.25
+123.60 BSGear class 1
+124.07 shot fix1_25_staff_orc_m_side_draw_f14
+124.20 shot fix1_25_staff_orc_m_side_draw_f18
+124.33 shot fix1_25_staff_orc_m_side_draw_f22
+124.65 BSGear
+125.10 BSGear class 0
+125.30 shot fix1_25_staff_orc_m_side_stow_f6
+125.50 shot fix1_25_staff_orc_m_side_stow_f12
+126.15 BSGear
+126.20 BSSlomo 1
+126.50 BSCombatClass cl_mage
+126.60 BSBody orc m cl_mage
+126.80 BSTeleport -3000 -3000 100 180
+126.90 BSGear class 0
+127.00 BSLook 180 -6
+128.10 BSCombatWatch player 420 180 -3
+128.50 BSSlomo 0.25
+128.60 BSGear class 1
+129.07 shot fix1_26_staff_orc_m_back_draw_f14
+129.20 shot fix1_26_staff_orc_m_back_draw_f18
+129.33 shot fix1_26_staff_orc_m_back_draw_f22
+129.65 BSGear
+130.10 BSGear class 0
+130.30 shot fix1_26_staff_orc_m_back_stow_f6
+130.50 shot fix1_26_staff_orc_m_back_stow_f12
+131.15 BSGear
+131.20 BSSlomo 1
+131.50 BSCombatClass cl_archer
+131.60 BSBody orc m cl_archer
+131.80 BSTeleport -3000 -3000 100 180
+131.90 BSGear class 0
+132.00 BSLook 180 -6
+133.10 BSCombatWatch player 420 270 -3
+133.50 BSSlomo 0.25
+133.60 BSGear class 1
+134.03 shot fix1_27_bow_orc_m_side_draw_f13
+134.17 shot fix1_27_bow_orc_m_side_draw_f17
+134.30 shot fix1_27_bow_orc_m_side_draw_f21
+134.65 BSGear
+135.10 BSGear class 0
+135.30 shot fix1_27_bow_orc_m_side_stow_f6
+135.47 shot fix1_27_bow_orc_m_side_stow_f11
+136.15 BSGear
+136.20 BSSlomo 1
+136.50 BSCombatClass cl_archer
+136.60 BSBody orc m cl_archer
+136.80 BSTeleport -3000 -3000 100 180
+136.90 BSGear class 0
+137.00 BSLook 180 -6
+138.10 BSCombatWatch player 420 180 -3
+138.50 BSSlomo 0.25
+138.60 BSGear class 1
+139.03 shot fix1_28_bow_orc_m_back_draw_f13
+139.17 shot fix1_28_bow_orc_m_back_draw_f17
+139.30 shot fix1_28_bow_orc_m_back_draw_f21
+139.65 BSGear
+140.10 BSGear class 0
+140.30 shot fix1_28_bow_orc_m_back_stow_f6
+140.47 shot fix1_28_bow_orc_m_back_stow_f11
+141.15 BSGear
+141.20 BSSlomo 1
+141.50 BSCombatClass cl_mage
+141.60 BSBody orc f cl_mage
+141.80 BSTeleport -3000 -3000 100 180
+141.90 BSGear class 0
+142.00 BSLook 180 -6
+143.10 BSCombatWatch player 420 90 -3
+143.50 BSSlomo 0.25
+143.60 BSGear class 1
+144.07 shot fix1_29_staff_orc_f_side_draw_f14
+144.20 shot fix1_29_staff_orc_f_side_draw_f18
+144.33 shot fix1_29_staff_orc_f_side_draw_f22
+144.65 BSGear
+145.10 BSGear class 0
+145.30 shot fix1_29_staff_orc_f_side_stow_f6
+145.50 shot fix1_29_staff_orc_f_side_stow_f12
+146.15 BSGear
+146.20 BSSlomo 1
+146.50 BSCombatClass cl_mage
+146.60 BSBody orc f cl_mage
+146.80 BSTeleport -3000 -3000 100 180
+146.90 BSGear class 0
+147.00 BSLook 180 -6
+148.10 BSCombatWatch player 420 180 -3
+148.50 BSSlomo 0.25
+148.60 BSGear class 1
+149.07 shot fix1_30_staff_orc_f_back_draw_f14
+149.20 shot fix1_30_staff_orc_f_back_draw_f18
+149.33 shot fix1_30_staff_orc_f_back_draw_f22
+149.65 BSGear
+150.10 BSGear class 0
+150.30 shot fix1_30_staff_orc_f_back_stow_f6
+150.50 shot fix1_30_staff_orc_f_back_stow_f12
+151.15 BSGear
+151.20 BSSlomo 1
+151.50 BSCombatClass cl_archer
+151.60 BSBody orc f cl_archer
+151.80 BSTeleport -3000 -3000 100 180
+151.90 BSGear class 0
+152.00 BSLook 180 -6
+153.10 BSCombatWatch player 420 270 -3
+153.50 BSSlomo 0.25
+153.60 BSGear class 1
+154.03 shot fix1_31_bow_orc_f_side_draw_f13
+154.17 shot fix1_31_bow_orc_f_side_draw_f17
+154.30 shot fix1_31_bow_orc_f_side_draw_f21
+154.65 BSGear
+155.10 BSGear class 0
+155.30 shot fix1_31_bow_orc_f_side_stow_f6
+155.47 shot fix1_31_bow_orc_f_side_stow_f11
+156.15 BSGear
+156.20 BSSlomo 1
+156.50 BSCombatClass cl_archer
+156.60 BSBody orc f cl_archer
+156.80 BSTeleport -3000 -3000 100 180
+156.90 BSGear class 0
+157.00 BSLook 180 -6
+158.10 BSCombatWatch player 420 180 -3
+158.50 BSSlomo 0.25
+158.60 BSGear class 1
+159.03 shot fix1_32_bow_orc_f_back_draw_f13
+159.17 shot fix1_32_bow_orc_f_back_draw_f17
+159.30 shot fix1_32_bow_orc_f_back_draw_f21
+159.65 BSGear
+160.10 BSGear class 0
+160.30 shot fix1_32_bow_orc_f_back_stow_f6
+160.47 shot fix1_32_bow_orc_f_back_stow_f11
+161.15 BSGear
+161.20 BSSlomo 1
+161.50 BSCombatClass cl_mage
+161.60 BSBody draconid m cl_mage
+161.80 BSTeleport -3000 -3000 100 180
+161.90 BSGear class 0
+162.00 BSLook 180 -6
+163.10 BSCombatWatch player 420 90 -3
+163.50 BSSlomo 0.25
+163.60 BSGear class 1
+164.07 shot fix1_33_staff_draconid_m_side_draw_f14
+164.20 shot fix1_33_staff_draconid_m_side_draw_f18
+164.33 shot fix1_33_staff_draconid_m_side_draw_f22
+164.65 BSGear
+165.10 BSGear class 0
+165.30 shot fix1_33_staff_draconid_m_side_stow_f6
+165.50 shot fix1_33_staff_draconid_m_side_stow_f12
+166.15 BSGear
+166.20 BSSlomo 1
+166.50 BSCombatClass cl_mage
+166.60 BSBody draconid m cl_mage
+166.80 BSTeleport -3000 -3000 100 180
+166.90 BSGear class 0
+167.00 BSLook 180 -6
+168.10 BSCombatWatch player 420 180 -3
+168.50 BSSlomo 0.25
+168.60 BSGear class 1
+169.07 shot fix1_34_staff_draconid_m_back_draw_f14
+169.20 shot fix1_34_staff_draconid_m_back_draw_f18
+169.33 shot fix1_34_staff_draconid_m_back_draw_f22
+169.65 BSGear
+170.10 BSGear class 0
+170.30 shot fix1_34_staff_draconid_m_back_stow_f6
+170.50 shot fix1_34_staff_draconid_m_back_stow_f12
+171.15 BSGear
+171.20 BSSlomo 1
+171.50 BSCombatClass cl_archer
+171.60 BSBody draconid m cl_archer
+171.80 BSTeleport -3000 -3000 100 180
+171.90 BSGear class 0
+172.00 BSLook 180 -6
+173.10 BSCombatWatch player 420 270 -3
+173.50 BSSlomo 0.25
+173.60 BSGear class 1
+174.03 shot fix1_35_bow_draconid_m_side_draw_f13
+174.17 shot fix1_35_bow_draconid_m_side_draw_f17
+174.30 shot fix1_35_bow_draconid_m_side_draw_f21
+174.65 BSGear
+175.10 BSGear class 0
+175.30 shot fix1_35_bow_draconid_m_side_stow_f6
+175.47 shot fix1_35_bow_draconid_m_side_stow_f11
+176.15 BSGear
+176.20 BSSlomo 1
+176.50 BSCombatClass cl_archer
+176.60 BSBody draconid m cl_archer
+176.80 BSTeleport -3000 -3000 100 180
+176.90 BSGear class 0
+177.00 BSLook 180 -6
+178.10 BSCombatWatch player 420 180 -3
+178.50 BSSlomo 0.25
+178.60 BSGear class 1
+179.03 shot fix1_36_bow_draconid_m_back_draw_f13
+179.17 shot fix1_36_bow_draconid_m_back_draw_f17
+179.30 shot fix1_36_bow_draconid_m_back_draw_f21
+179.65 BSGear
+180.10 BSGear class 0
+180.30 shot fix1_36_bow_draconid_m_back_stow_f6
+180.47 shot fix1_36_bow_draconid_m_back_stow_f11
+181.15 BSGear
+181.20 BSSlomo 1
+181.50 BSCombatClass cl_mage
+181.60 BSBody draconid f cl_mage
+181.80 BSTeleport -3000 -3000 100 180
+181.90 BSGear class 0
+182.00 BSLook 180 -6
+183.10 BSCombatWatch player 420 90 -3
+183.50 BSSlomo 0.25
+183.60 BSGear class 1
+184.07 shot fix1_37_staff_draconid_f_side_draw_f14
+184.20 shot fix1_37_staff_draconid_f_side_draw_f18
+184.33 shot fix1_37_staff_draconid_f_side_draw_f22
+184.65 BSGear
+185.10 BSGear class 0
+185.30 shot fix1_37_staff_draconid_f_side_stow_f6
+185.50 shot fix1_37_staff_draconid_f_side_stow_f12
+186.15 BSGear
+186.20 BSSlomo 1
+186.50 BSCombatClass cl_mage
+186.60 BSBody draconid f cl_mage
+186.80 BSTeleport -3000 -3000 100 180
+186.90 BSGear class 0
+187.00 BSLook 180 -6
+188.10 BSCombatWatch player 420 180 -3
+188.50 BSSlomo 0.25
+188.60 BSGear class 1
+189.07 shot fix1_38_staff_draconid_f_back_draw_f14
+189.20 shot fix1_38_staff_draconid_f_back_draw_f18
+189.33 shot fix1_38_staff_draconid_f_back_draw_f22
+189.65 BSGear
+190.10 BSGear class 0
+190.30 shot fix1_38_staff_draconid_f_back_stow_f6
+190.50 shot fix1_38_staff_draconid_f_back_stow_f12
+191.15 BSGear
+191.20 BSSlomo 1
+191.50 BSCombatClass cl_archer
+191.60 BSBody draconid f cl_archer
+191.80 BSTeleport -3000 -3000 100 180
+191.90 BSGear class 0
+192.00 BSLook 180 -6
+193.10 BSCombatWatch player 420 270 -3
+193.50 BSSlomo 0.25
+193.60 BSGear class 1
+194.03 shot fix1_39_bow_draconid_f_side_draw_f13
+194.17 shot fix1_39_bow_draconid_f_side_draw_f17
+194.30 shot fix1_39_bow_draconid_f_side_draw_f21
+194.65 BSGear
+195.10 BSGear class 0
+195.30 shot fix1_39_bow_draconid_f_side_stow_f6
+195.47 shot fix1_39_bow_draconid_f_side_stow_f11
+196.15 BSGear
+196.20 BSSlomo 1
+196.50 BSCombatClass cl_archer
+196.60 BSBody draconid f cl_archer
+196.80 BSTeleport -3000 -3000 100 180
+196.90 BSGear class 0
+197.00 BSLook 180 -6
+198.10 BSCombatWatch player 420 180 -3
+198.50 BSSlomo 0.25
+198.60 BSGear class 1
+199.03 shot fix1_40_bow_draconid_f_back_draw_f13
+199.17 shot fix1_40_bow_draconid_f_back_draw_f17
+199.30 shot fix1_40_bow_draconid_f_back_draw_f21
+199.65 BSGear
+200.10 BSGear class 0
+200.30 shot fix1_40_bow_draconid_f_back_stow_f6
+200.47 shot fix1_40_bow_draconid_f_back_stow_f11
+201.15 BSGear
+201.20 BSSlomo 1
+201.50 BSCombatWatchOff
+202.00 quit

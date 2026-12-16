@@ -1,0 +1,23 @@
+# Online, piece OO (lane light, 14 Dec 2026): a creature that a player sees from afar walks on a server. The FIRST client's
+# script; it puts the second one's hero where he stands. Played by Tools/Online/creature_rest.py, never by run_game.ps1.
+# Both heroes stand 80 m from the middle of the barley field's camp, whose boars keep within 32 m of it: nobody is within 40 m of
+# one, and all are within the 120 m at which they are drawn and a server counts a creature as seen. In single player such a boar strolls
+# about its home, with 4 to 12 s between two walks. On a server it stood where it was made, because a server draws nothing and so
+# never saw it. Ten looks in 108 s at the nearest boar: at two places or more, on the server and in both games. And for 108 s each
+# game follows every boar 40 to 80 m from its hero as it shows it, from frame to frame (BSCreatureShown).
+3.00 BSNetWatch 0
+8.00 BSNetPlace -106629 31374 ground 180
+8.50 BSNetPlaceOther -106629 32574 ground 180
+25.00 BSCreatureShown shown cr_furrow_boar 108
+26.00 BSNetUnit live_1 Furrow_Boar
+38.00 BSNetUnit live_2 Furrow_Boar
+50.00 BSNetUnit live_3 Furrow_Boar
+62.00 BSNetUnit live_4 Furrow_Boar
+74.00 BSNetUnit live_5 Furrow_Boar
+86.00 BSNetUnit live_6 Furrow_Boar
+98.00 BSNetUnit live_7 Furrow_Boar
+110.00 BSNetUnit live_8 Furrow_Boar
+122.00 BSNetUnit live_9 Furrow_Boar
+134.00 BSNetUnit live_10 Furrow_Boar
+138.00 BSNetStartTogether 2
+140.00 quit

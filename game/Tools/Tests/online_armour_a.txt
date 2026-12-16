@@ -1,0 +1,75 @@
+# Online: a new hero's start armour and what the other window shows of it (task armour-swap-001, piece B, lane gear).
+# The FIRST client's script (Saelis, a War Pig woman, mage). It places both heroes, turns both cameras and writes
+# every line; the second (online_armour_b.txt, Vaenor, a draconid man, knight) only takes off his jerkin and his boots
+# at its own times. The two scripts begin together (BSNetStartTogether), so their times are the same clock.
+# Played by Tools/Online/run_online.ps1 (a server and two clients):
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_armour -Headless -Port 7830
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_armour -Headless -Port 7830 -Lag 200 -Loss 5
+# heroes: Saelis,warpig,f,cl_mage,it_fieldhands_shirt,it_couriers_gloves,it_watchmans_breeches,it_foresters_boots | Vaenor,draconid,m,cl_knight,it_wallwalk_breastplate
+# (The words after a hero's class are the basic pieces chosen for him in the New Hero window, as his request carries
+# them: UBSNetPlayerComponent::ServerSetHero.)
+# What it proves:
+# 1. The server takes a War Pig, and gives a new hero the four pieces he chose, each of another set: Saelis wears the
+#    Fieldhand's shirt, the Courier's gloves, the Watchman's breeches and the Forester's boots, not her class's own
+#    (the Scribe's). The server, her own window and the other window say the same body and the same four pieces.
+# 2. A wrong choice is refused whole and counted (hero.start_armour_refused=1), and that hero wears his class's own:
+#    Vaenor asks for a breastplate no new hero may choose and wears the Watchman's four pieces. The two other wrong
+#    ways give the same lines, each in a run of its own:
+#      -HeroB 'Vaenor,draconid,m,cl_knight,it_watchmans_jerkin,it_fieldhands_shirt' -Name online_armour-twice
+#        (two pieces for one place)
+#      -HeroB 'Vaenor,draconid,m,cl_knight,it_watchmans_jerkin,it_watchmans_gloves,it_watchmans_breeches,it_watchmans_boots,it_fieldhands_shirt' -Name online_armour-five
+#        (more than four)
+# 3. The second client joins after the first (the runner starts it 6 s later), so it finds Saelis in her armour as a
+#    late joiner does: nothing of her choice passes through its window on the way.
+# 4. Taking the pieces off and putting them on shows in the other window, place by place: her chest, then all four
+#    (the body's own torso, hands, legs and feet are drawn in their place), then the shirt and the boots on again;
+#    Vaenor's jerkin off, in her window.
+# 5. A hero who comes into view again is shown as he is then, not as he was: the server puts Vaenor 756 m off, where
+#    neither window has the other's hero any more (HeroSeenDistance is 300 m), each changes what he wears, and he is
+#    put back. Each window makes the other's hero anew from what the server sends then (the second line "Online: the
+#    hero of this player is ... (another player's, from the server)" in each client's log), and the three machines
+#    say the same pieces. This is what a client that joins late in a session gets; the runner has no later join.
+# A step that changes what a snapshot shows comes 2 s before it, and the other client's next step 2 s after it: that
+# client cannot wait for a snapshot this script asked for (BSNetSeeWait), and with -Lag 200 -Loss 5 his jerkin taken
+# off 0.5 s after one came between the server's line and the clients' (8 Dec 2026). No snapshot is taken while the
+# heroes are apart (net_see.py wants every hero on every machine).
+# What a pass needs: run_online.ps1's PASS (every BSNetExpect yes, every BSNetSee line the same on the server and both
+# clients, his bag the same on the server and his own client and na on the other).
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+21.00 BSNetPlace -136340 53543 ground 90
+21.30 BSNetPlaceOther -136400 53900 ground -90
+22.20 BSNetWatch 1 420 110 155
+22.40 BSNetWatchOther 1 420 110 155
+26.00 BSNetSee a_start who=Saelis race=warpig sex=f class=cl_mage body=SK_WarPigWoman gear_chest=it_fieldhands_shirt gear_hands=it_couriers_gloves gear_legs=it_watchmans_breeches gear_feet=it_foresters_boots gear_back=none bag=none bagdone=0
+26.50 BSNetSee a_b_start who=Vaenor race=draconid sex=m class=cl_knight body=SK_DraconidMan gear_chest=it_watchmans_jerkin gear_hands=it_watchmans_gloves gear_legs=it_watchmans_breeches gear_feet=it_watchmans_boots gear_back=none
+27.00 BSNetRequests a_refused hero.start_armour_refused=1
+27.60 BSNetShot online_armour_01_start
+28.50 BSBagUnequip chest
+30.50 BSNetSee a_chest_off who=Saelis gear_chest=none gear_hands=it_couriers_gloves gear_legs=it_watchmans_breeches gear_feet=it_foresters_boots bag=0:it_fieldhands_shirt*1 bagdone=1
+31.20 BSNetShot online_armour_02_chest_off
+32.00 BSBagUnequip hands
+33.00 BSBagUnequip legs
+34.00 BSBagUnequip feet
+36.50 BSNetSee a_all_off who=Saelis gear_chest=none gear_hands=none gear_legs=none gear_feet=none bag=0:it_fieldhands_shirt*1,1:it_couriers_gloves*1,2:it_watchmans_breeches*1,3:it_foresters_boots*1 bagdone=4
+37.20 BSNetShot online_armour_03_all_off
+38.00 BSBagUseSlot 0
+39.00 BSBagUseSlot 3
+41.00 BSNetSee a_two_on who=Saelis gear_chest=it_fieldhands_shirt gear_hands=none gear_legs=none gear_feet=it_foresters_boots bag=1:it_couriers_gloves*1,2:it_watchmans_breeches*1 bagdone=6
+45.00 BSNetSee a_b_chest_off who=Vaenor gear_chest=none gear_hands=it_watchmans_gloves gear_legs=it_watchmans_breeches gear_feet=it_watchmans_boots bag=0:it_watchmans_jerkin*1 bagdone=1
+45.70 BSNetShot online_armour_04_b_chest_off
+46.50 BSNetWatch 0
+46.60 BSNetWatchOther 0
+47.00 BSNetPlaceOther -62800 36000 ground 0
+55.00 BSUIExpect plate.Vaenor none
+55.20 BSNetOther BSUIExpect plate.Saelis none
+56.00 BSBagUseSlot 2
+59.00 BSNetPlaceOther -136400 53900 ground -90
+66.00 BSNetWatch 1 420 110 155
+66.20 BSNetWatchOther 1 420 110 155
+68.00 BSNetSee a_back who=Saelis race=warpig sex=f class=cl_mage body=SK_WarPigWoman gear_chest=it_fieldhands_shirt gear_hands=none gear_legs=it_watchmans_breeches gear_feet=it_foresters_boots bag=1:it_couriers_gloves*1 bagdone=7
+68.50 BSNetSee a_b_back who=Vaenor race=draconid sex=m class=cl_knight body=SK_DraconidMan gear_chest=none gear_hands=it_watchmans_gloves gear_legs=it_watchmans_breeches gear_feet=none bag=0:it_watchmans_jerkin*1,1:it_watchmans_boots*1 bagdone=2
+69.20 BSNetShot online_armour_05_back
+70.00 BSNetRequests a_end hero.start_armour_refused=1
+76.00 quit

@@ -1,0 +1,74 @@
+# Getting on and off the rift strider, riding it at its walk, its run and its gallop, and its jump, in the standalone
+# game on L_Dev, with the short clips in slow motion (BSSlomo 0.1) so that several pictures fall inside one clip.
+# Run: python Tools/run_batch.py --name rift_strider --test mount_rift_strider --keep "^BSAnim|^BSWhere|^BSSlomo"
+# Needs: SK_RidingHorse_RiftStrider imported, ABP_RiftStrider built (python Tools/Mounts/build_mount_abp.py --name
+# RiftStrider) and the stable's row with Id="RiftStrider", AnimClass ABP_RiftStrider and GallopSpeed=850.
+# Expect: after BSMount RiftStrider the BSAnim line names the shared getting-on clip (A_Hero_MountUp) playing; BSWhere
+# while riding says mount=RiftStrider and a speed near 120 at the walk, 450 at the run and up to 850 at the gallop;
+# after BSDismount a clip plays, and the last BSWhere says mount=none with the hero on his feet beside the strider's
+# place. No error lines.
+1.0   BSTeleport 0 -2500 110 0
+1.2   BSLook 150 -8
+1.5   BSAnim
+3.0   BSMount RiftStrider
+3.2   BSAnim
+3.22  BSSlomo 0.1
+3.25  shot mount_rift_strider_01_getting_on
+3.45  shot mount_rift_strider_02_getting_on
+3.65  shot mount_rift_strider_03_getting_on
+3.85  shot mount_rift_strider_04_getting_on
+4.05  shot mount_rift_strider_05_getting_on
+4.3   BSSlomo 1
+5.5   BSAnim
+5.6   BSWhere
+5.7   shot mount_rift_strider_06_seated
+6.0   BSLook 90 -8
+6.1   BSDrive 0.14 0 0 4
+8.6   BSWhere
+8.62  BSSlomo 0.1
+8.65  shot mount_rift_strider_07_the_walk_from_the_side
+8.95  shot mount_rift_strider_08_the_walk_from_the_side
+9.25  shot mount_rift_strider_09_the_walk_from_the_side
+9.55  shot mount_rift_strider_10_the_walk_from_the_side
+9.7   BSSlomo 1
+10.4  BSDrive 0.53 0 0 3
+12.2  BSWhere
+12.22 BSSlomo 0.1
+12.25 shot mount_rift_strider_11_the_run_from_the_side
+12.45 shot mount_rift_strider_12_the_run_from_the_side
+12.65 shot mount_rift_strider_13_the_run_from_the_side
+12.85 shot mount_rift_strider_14_the_run_from_the_side
+13.0  BSSlomo 1
+13.6  BSDrive 1 0 0 4
+15.2  BSWhere
+15.22 BSSlomo 0.1
+15.25 shot mount_rift_strider_15_the_gallop_from_the_side
+15.4  shot mount_rift_strider_16_the_gallop_from_the_side
+15.55 shot mount_rift_strider_17_the_gallop_from_the_side
+15.7  shot mount_rift_strider_18_the_gallop_from_the_side
+15.8  BSSlomo 1
+17.2  BSLook 90 -8
+17.4  BSJump
+17.42 BSSlomo 0.1
+17.5  shot mount_rift_strider_19_jump_rising
+17.7  shot mount_rift_strider_20_jump_top
+17.9  shot mount_rift_strider_21_jump_falling
+18.1  shot mount_rift_strider_22_jump_landing
+18.3  shot mount_rift_strider_23_jump_landed
+18.4  BSSlomo 1
+20.0  BSWhere
+20.4  BSLook 150 -8
+20.9  BSDismount
+21.1  BSAnim
+21.12 BSSlomo 0.1
+21.15 shot mount_rift_strider_24_getting_off
+21.35 shot mount_rift_strider_25_getting_off
+21.55 shot mount_rift_strider_26_getting_off
+21.75 shot mount_rift_strider_27_getting_off
+21.95 shot mount_rift_strider_28_getting_off
+22.15 shot mount_rift_strider_29_getting_off
+22.3  BSSlomo 1
+23.4  BSAnim
+23.5  BSWhere
+23.6  shot mount_rift_strider_30_on_foot_again
+24.0  quit

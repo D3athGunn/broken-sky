@@ -1,0 +1,606 @@
+# Read: every BSSwayExpect line ends in yes (a NO is an error line too).
+0.05 BSSwayNote anim_sway2 begins
+1.00 BSSwayLog 1
+1.10 BSSway 1
+1.20 BSGear cl_knight 1
+1.40 BSTeleport 0 0 100 0
+1.60 BSSwayCam 90 560 130 110
+2.00 BSMount RidingHorse
+4.40 BSSwayMark
+5.00 BSSwayStatus
+5.10 BSSwayExpect cloak live 1 1
+5.20 BSSwayExpect cloak deep_max 0 10
+5.30 BSSwayExpect cloak rest 0 100
+5.40 shot anim_sway2_ride_01_rest_side
+5.50 BSSwayCam 150 430 210 110
+6.00 shot anim_sway2_ride_02_rest_behind
+6.10 BSSwayCam 90 560 130 110
+6.40 BSSwayMark
+6.50 BSDrive 0.37 0 0 4.5
+9.00 BSWhere
+9.10 BSSwayMark
+9.20 BSSlomo 0.1
+9.22 shot anim_sway2_trot_1
+9.32 shot anim_sway2_trot_2
+9.42 shot anim_sway2_trot_3
+9.52 shot anim_sway2_trot_4
+9.62 shot anim_sway2_trot_5
+9.72 shot anim_sway2_trot_6
+9.82 shot anim_sway2_trot_7
+9.92 shot anim_sway2_trot_8
+9.96 BSSwayStatus
+9.97 BSSwayExpect cloak under_min 15 90
+9.98 BSSwayExpect cloak deep_max 0 10
+10.00 BSSlomo 1
+13.40 BSSwayExpect cloak rest 0 1.5
+13.60 BSTeleport 0 0 100 0
+14.00 BSDrive 1 0 0 6.0
+16.40 BSWhere
+16.50 BSSwayMark
+16.60 BSSlomo 0.1
+16.62 shot anim_sway2_gallop_side_1
+16.72 shot anim_sway2_gallop_side_2
+16.82 shot anim_sway2_gallop_side_3
+16.92 shot anim_sway2_gallop_side_4
+17.02 shot anim_sway2_gallop_side_5
+17.12 shot anim_sway2_gallop_side_6
+17.22 shot anim_sway2_gallop_side_7
+17.32 shot anim_sway2_gallop_side_8
+17.36 BSSwayCam 180 520 230 120
+17.42 shot anim_sway2_gallop_behind_1
+17.52 shot anim_sway2_gallop_behind_2
+17.62 shot anim_sway2_gallop_behind_3
+17.72 shot anim_sway2_gallop_behind_4
+17.82 shot anim_sway2_gallop_behind_5
+17.92 shot anim_sway2_gallop_behind_6
+17.96 BSSwayCam 0 0 0 0
+18.02 shot anim_sway2_gallop_game_1
+18.12 shot anim_sway2_gallop_game_2
+18.16 BSSwayStatus
+18.17 BSSwayExpect cloak stream 0.95 1
+18.18 BSSwayExpect cloak under_min 12 75
+18.19 BSSwayExpect cloak under_max 12 75
+18.20 BSSwayExpect cloak_left under_min 12 75
+18.21 BSSwayExpect cloak_right under_min 12 75
+18.22 BSSwayExpect cloak deep_max 0 10
+18.24 BSSwayCam 90 560 130 110
+18.30 BSSlomo 1
+19.84 BSSlomo 0.1
+19.90 shot anim_sway2_stop_1
+20.05 shot anim_sway2_stop_2
+20.20 shot anim_sway2_stop_3
+20.35 shot anim_sway2_stop_4
+20.50 shot anim_sway2_stop_5
+20.65 shot anim_sway2_stop_6
+20.80 shot anim_sway2_stop_7
+20.95 shot anim_sway2_stop_8
+21.00 BSSlomo 1
+23.60 BSSwayStatus
+23.70 BSSwayExpect cloak rest 0 1.5
+23.80 BSSwayExpect cloak_left rest 0 1.5
+23.90 BSSwayExpect cloak_right rest 0 1.5
+24.00 BSSwayExpect cloak deep_max 0 10
+24.10 BSSwayExpect mount.tail rest 0 1.5
+24.20 shot anim_sway2_stop_9_rest
+24.50 BSSwaySet Hero cloak* weight 0
+24.52 BSSwaySet Hero cloak* stream.from_cm_s 99999
+24.54 BSSwaySet Hero cloak* stream.full_cm_s 100000
+24.56 BSSwaySet Hero cloak* travel 0.08
+24.80 BSTeleport 0 0 100 0
+25.00 BSDrive 1 0 0 4.6
+27.50 BSSwayMark
+27.60 BSSlomo 0.1
+27.62 shot anim_sway2_a_travel008_side_1
+27.72 shot anim_sway2_a_travel008_side_2
+27.82 shot anim_sway2_a_travel008_side_3
+27.86 BSSwayCam 180 520 230 120
+27.92 shot anim_sway2_a_travel008_behind_1
+28.02 shot anim_sway2_a_travel008_behind_2
+28.06 BSSwayStatus
+28.08 BSSwayCam 90 560 130 110
+28.10 BSSlomo 1
+31.60 shot anim_sway2_a_travel008_rest
+31.80 BSSwayReload
+32.00 BSSwaySet Hero cloak* stream.under_deg 54 40
+32.02 BSSwaySet Hero cloak* stream.wave_deg 2 13
+32.30 BSTeleport 0 0 100 0
+32.50 BSDrive 1 0 0 4.6
+35.00 BSSwayMark
+35.10 BSSlomo 0.1
+35.12 shot anim_sway2_b_steeper_side_1
+35.22 shot anim_sway2_b_steeper_side_2
+35.32 shot anim_sway2_b_steeper_side_3
+35.42 shot anim_sway2_b_steeper_side_4
+35.46 BSSwayCam 180 520 230 120
+35.52 shot anim_sway2_b_steeper_behind_1
+35.62 shot anim_sway2_b_steeper_behind_2
+35.66 BSSwayStatus
+35.68 BSSwayCam 90 560 130 110
+35.70 BSSlomo 1
+39.20 shot anim_sway2_b_steeper_rest
+39.40 BSSwayReload
+39.60 BSSwaySet Hero cloak* weight 0.05 0.3
+39.62 BSSwaySet Hero cloak* stream.under_deg 34 22
+39.64 BSSwaySet Hero cloak* stream.wave_deg 1 5
+39.90 BSTeleport 0 0 100 0
+40.10 BSDrive 1 0 0 4.6
+42.60 BSSwayMark
+42.70 BSSlomo 0.1
+42.72 shot anim_sway2_c_lighter_side_1
+42.82 shot anim_sway2_c_lighter_side_2
+42.92 shot anim_sway2_c_lighter_side_3
+42.96 BSSwayCam 180 520 230 120
+43.02 shot anim_sway2_c_lighter_behind_1
+43.12 shot anim_sway2_c_lighter_behind_2
+43.16 BSSwayStatus
+43.18 BSSwayCam 90 560 130 110
+43.20 BSSlomo 1
+46.80 shot anim_sway2_c_lighter_rest
+47.00 BSSwayReload
+47.40 BSSwayMark
+47.60 BSDismount
+50.00 BSSwayExpect cloak deep_max 0 10
+51.20 BSSwayExpect cloak rest 0 100
+51.40 BSSwayCam 0 0 0 0
+51.80 BSSlomo 1
+51.90 BSSway 1
+52.00 BSSwayCam 0 0 0 0
+52.10 BSSwayReload
+52.30 BSBody light_elf m
+52.80 BSGear cl_knight 1
+53.20 BSTeleport 0 0 100 0
+# ==== anim_sway_cloak (its own seconds + 54.3)
+54.35 BSSwayNote anim_sway_cloak begins
+55.30 BSSwayLog 1
+55.50 BSGear cl_knight 1
+55.90 BSSwayCam 90 430 110 100
+56.30 BSSwayMark
+56.90 BSSwayStatus
+57.00 BSSwayExpect cloak live 1 1
+57.10 BSSwayExpect cloak_left live 1 1
+57.20 BSSwayExpect cloak_right live 1 1
+57.30 shot anim_sway_cloak_01_stand_side
+57.80 BSSwayMark
+57.90 BSDrive 1 0 0 3.0
+59.80 BSSlomo 0.1
+59.82 shot anim_sway_cloak_02_run_side
+59.90 shot anim_sway_cloak_03_run_side
+59.96 BSSwayStatus
+59.97 BSSwayExpect cloak lag_max 4 60
+59.98 BSSwayExpect cloak offset_max 5 80
+60.00 BSSlomo 1
+60.86 BSSlomo 0.1
+60.96 shot anim_sway_cloak_04_stop_006
+61.06 shot anim_sway_cloak_05_stop_016
+61.20 shot anim_sway_cloak_06_stop_030
+61.40 shot anim_sway_cloak_07_stop_050
+61.70 shot anim_sway_cloak_08_stop_080
+61.80 BSSlomo 1
+63.30 BSSwayStatus
+63.40 BSSwayExpect cloak rest 0 1.5
+63.50 BSSwayExpect cloak_left rest 0 1.5
+63.60 BSSwayExpect cloak_right rest 0 1.5
+63.70 BSSwayExpect cloak deep_max 0 10
+63.80 BSSwayExpect cloak limit_share 0 0.5
+63.90 shot anim_sway_cloak_09_rest_side
+64.30 BSSwayCam 180 430 190 100
+64.50 BSSwayMark
+64.60 BSDrive 1 0 1 3.0
+66.30 BSSlomo 0.1
+66.32 shot anim_sway_cloak_10_turn_behind
+66.40 shot anim_sway_cloak_11_turn_behind
+66.46 BSSwayStatus
+66.50 BSSlomo 1
+69.00 BSSwayExpect cloak deep_max 0 10
+69.10 shot anim_sway_cloak_12_rest_behind
+69.25 BSSwayExpect cloak rest 0 1.5
+69.30 BSSwayCam 90 430 110 100
+69.50 BSSwayMark
+69.60 BSDrive 1 0 0 3.0
+70.80 BSJump
+71.05 BSSlomo 0.1
+71.07 shot anim_sway_cloak_13_jump_up
+71.22 shot anim_sway_cloak_14_jump_top
+71.40 shot anim_sway_cloak_15_jump_down
+71.55 shot anim_sway_cloak_16_jump_landed
+71.60 BSSlomo 1
+71.70 BSSwayStatus
+71.80 BSSwayExpect cloak deep_max 0 10
+74.50 BSSwayExpect cloak rest 0 1.5
+75.10 BSSwayMark
+75.30 BSSwayJolt 2000
+75.60 BSSwayExpect cloak offset_max 0 6
+75.70 shot anim_sway_cloak_17_after_jolt
+76.00 BSTeleport 0 0 100 0
+76.30 BSSwayMark
+76.50 BSMount RidingHorse
+78.30 shot anim_sway_cloak_18_mounted_side
+79.30 BSSwayStatus
+79.40 BSSwayExpect cloak deep_max 0 10
+79.50 BSSwayMark
+79.60 BSDrive 1 0 0 5.0
+82.80 BSSlomo 0.1
+82.82 shot anim_sway_cloak_19_ride_side
+82.90 shot anim_sway_cloak_20_ride_side
+82.94 BSSwayCam 180 520 230 120
+83.00 shot anim_sway_cloak_21_ride_behind
+83.04 BSSwayStatus
+83.06 BSSwayExpect cloak lag_max 3 60
+83.08 BSSwayExpect mount.tail lag_max 3 75
+83.10 BSSlomo 1
+84.60 BSSwayCam 90 520 130 110
+84.70 BSSlomo 0.1
+84.80 shot anim_sway_cloak_22_ride_stop_020
+85.10 shot anim_sway_cloak_23_ride_stop_050
+85.20 BSSlomo 1
+87.80 BSSwayStatus
+87.90 BSSwayExpect cloak rest 0 1.5
+88.00 BSSwayExpect cloak deep_max 0 10
+88.10 BSSwayExpect mount.tail rest 0 1.5
+88.20 shot anim_sway_cloak_24_ride_rest
+88.30 BSSway 0
+88.70 shot anim_sway_cloak_25_ride_rest_clips_alone
+88.80 BSSway 1
+89.30 BSSwayMark
+89.50 BSDismount
+91.80 BSSwayExpect cloak deep_max 0 10
+93.10 BSSwayExpect cloak rest 0 100
+93.30 BSSwayCost
+93.50 BSSwayCam 0 0 0 0
+93.90 BSSlomo 1
+94.00 BSSway 1
+94.10 BSSwayCam 0 0 0 0
+94.20 BSSwayReload
+94.40 BSBody light_elf m
+94.90 BSGear cl_knight 1
+95.30 BSTeleport 0 0 100 0
+# ==== anim_sway_tail (its own seconds + 96.4)
+96.45 BSSwayNote anim_sway_tail begins
+97.40 BSSwayLog 1
+97.60 BSBody draconid m
+98.00 BSGear cl_knight 1
+98.20 BSSwayCam 90 430 110 100
+98.60 BSSwayMark
+99.20 BSSwayStatus
+99.30 BSSwayExpect tail live 1 1
+99.40 BSSwayExpect cloak live 0 0
+99.50 BSSwayExpect hair live 0 0
+99.60 shot anim_sway_tail_01_stand_side
+99.90 BSSwayMark
+100.00 BSDrive 1 0 0 3.0
+101.90 BSSlomo 0.1
+101.92 shot anim_sway_tail_02_run_side
+102.00 shot anim_sway_tail_03_run_side
+102.06 BSSwayStatus
+102.07 BSSwayExpect tail lag_max 2 40
+102.10 BSSlomo 1
+102.96 BSSlomo 0.1
+103.06 shot anim_sway_tail_04_stop_006
+103.20 shot anim_sway_tail_05_stop_020
+103.40 shot anim_sway_tail_06_stop_040
+103.70 shot anim_sway_tail_07_stop_070
+103.80 BSSlomo 1
+105.40 BSSwayStatus
+105.50 BSSwayExpect tail rest 0 1.5
+105.60 BSSwayExpect tail deep_max 0 10
+105.70 shot anim_sway_tail_08_rest_side
+106.40 BSSwayCam 180 430 190 100
+106.60 BSSwayMark
+106.70 BSDrive 1 0 1 3.0
+108.40 BSSlomo 0.1
+108.42 shot anim_sway_tail_09_turn_behind
+108.50 shot anim_sway_tail_10_turn_behind
+108.56 BSSwayStatus
+108.60 BSSlomo 1
+111.35 BSSwayExpect tail rest 0 1.5
+111.40 BSSwayCam 90 430 110 100
+111.60 BSSwayMark
+111.70 BSDrive 1 0 0 3.0
+112.90 BSJump
+113.15 BSSlomo 0.1
+113.32 shot anim_sway_tail_11_jump_top
+113.65 shot anim_sway_tail_12_jump_landed
+113.70 BSSlomo 1
+115.90 BSSwayExpect tail deep_max 0 10
+116.00 BSSwayExpect tail rest 0 1.5
+117.00 BSTeleport 0 0 100 0
+117.40 BSSwayMark
+117.60 BSMount RidingHorse
+120.40 BSSwayExpect tail offset_max 0 40
+120.60 BSSwayMark
+120.70 BSDrive 1 0 0 5.0
+123.90 BSSlomo 0.1
+123.92 shot anim_sway_tail_13_ride_side
+123.96 BSSwayCam 180 520 230 120
+124.02 shot anim_sway_tail_14_ride_behind
+124.06 BSSwayStatus
+124.10 BSSlomo 1
+128.90 BSSwayStatus
+129.00 BSSwayExpect tail rest 0 1.5
+129.10 BSSwayExpect tail deep_max 0 10
+129.20 shot anim_sway_tail_15_ride_rest
+129.60 BSDismount
+132.20 BSSwayCam 0 0 0 0
+132.70 BSSlomo 1
+132.80 BSSway 1
+132.90 BSSwayCam 0 0 0 0
+133.00 BSSwayReload
+133.20 BSBody light_elf m
+133.70 BSGear cl_knight 1
+134.10 BSTeleport 0 0 100 0
+# ==== anim_sway_hair (its own seconds + 135.2)
+135.25 BSSwayNote anim_sway_hair begins
+136.20 BSSwayLog 1
+136.40 BSBody dark_elf f
+136.80 BSGear cl_mage 1
+137.00 BSSwayCam 100 300 150 135
+137.40 BSSwayMark
+138.00 BSSwayStatus
+138.10 BSSwayExpect hair live 1 1
+138.20 BSSwayExpect cloak live 0 0
+138.40 shot anim_sway_hair_01_stand_side
+138.70 BSSwayMark
+138.80 BSDrive 1 0 0 3.0
+140.70 BSSlomo 0.1
+140.72 shot anim_sway_hair_02_run_side
+140.80 shot anim_sway_hair_03_run_side
+140.86 BSSwayStatus
+140.87 BSSwayExpect hair lag_max 1 40
+140.90 BSSlomo 1
+141.76 BSSlomo 0.1
+141.90 shot anim_sway_hair_04_stop_010
+142.10 shot anim_sway_hair_05_stop_030
+142.20 BSSlomo 1
+144.20 BSSwayStatus
+144.30 BSSwayExpect hair rest 0 1.5
+144.50 shot anim_sway_hair_06_rest_side
+144.70 BSSwayMark
+144.80 BSDrive 1 0 0 2.5
+146.00 BSJump
+146.25 BSSlomo 0.1
+146.40 shot anim_sway_hair_07_jump_top
+146.50 BSSlomo 1
+149.20 BSSwayExpect hair rest 0 1.5
+149.80 BSTeleport 0 0 100 0
+150.20 BSSwayMesh TownWardenHumanM/SK_TownWardenHumanM
+150.60 BSSwayCam 90 430 110 100
+150.80 BSSwayMark
+151.40 BSSwayStatus
+151.50 BSSwayExpect cloak live 1 1
+151.70 shot anim_sway_hair_08_warden_stand
+152.20 BSSwayMark
+152.30 BSDrive 1 0 0 3.0
+154.20 BSSlomo 0.1
+154.22 shot anim_sway_hair_09_warden_run
+154.30 shot anim_sway_hair_10_warden_run
+154.36 BSSwayStatus
+154.37 BSSwayExpect cloak lag_max 4 60
+154.40 BSSlomo 1
+155.26 BSSlomo 0.1
+155.50 shot anim_sway_hair_11_warden_stop_020
+155.80 shot anim_sway_hair_12_warden_stop_050
+155.90 BSSlomo 1
+157.80 BSSwayStatus
+157.90 BSSwayExpect cloak rest 0 1.5
+158.00 BSSwayExpect cloak deep_max 0 10
+158.10 BSTeleport 0 0 100 0
+158.20 BSSwayMesh TownWardenDraconidM/SK_TownWardenDraconidM
+158.60 BSSwayMark
+159.20 BSSwayStatus
+159.30 BSSwayExpect cloak live 1 1
+159.40 BSSwayExpect tail live 1 1
+159.50 shot anim_sway_hair_13_warden_draconid_stand
+159.70 BSSwayCam 180 430 150 100
+160.10 shot anim_sway_hair_14_warden_draconid_behind
+160.30 BSSwayCam 90 430 110 100
+160.50 BSDrive 1 0 0 2.5
+162.20 BSSlomo 0.1
+162.22 shot anim_sway_hair_15_warden_draconid_run
+162.30 BSSlomo 1
+165.20 BSSwayExpect cloak rest 0 1.5
+165.30 BSSwayExpect tail rest 0 1.5
+165.35 BSSwayStatus
+165.40 BSSwayExpect cloak deep_max 0 10
+165.45 BSSwayExpect tail offset 0 3
+165.50 BSTeleport 0 0 100 0
+165.60 BSSwayCam 180 400 170 95
+165.80 BSSwayMark
+165.90 BSDrive 0.35 0 0 1.6
+167.10 shot anim_sway_hair_16_warden_draconid_walk_behind
+167.60 BSDrive 1 0 0 2.6
+169.20 BSSlomo 0.1
+169.22 shot anim_sway_hair_17_warden_draconid_run_behind
+169.32 shot anim_sway_hair_18_warden_draconid_run_behind
+169.42 shot anim_sway_hair_19_warden_draconid_run_behind
+169.50 BSSlomo 1
+170.16 BSSlomo 0.1
+170.30 shot anim_sway_hair_20_warden_draconid_stop_010
+170.50 shot anim_sway_hair_21_warden_draconid_stop_030
+170.60 BSSlomo 1
+172.80 BSSwayStatus
+172.90 BSSwayExpect cloak rest 0 1.5
+173.00 BSSwayExpect tail rest 0 1.5
+173.10 BSSwayExpect cloak deep_max 0 10
+173.20 shot anim_sway_hair_22_warden_draconid_rest_behind
+173.30 BSSwayCam 135 400 130 95
+173.80 shot anim_sway_hair_23_warden_draconid_rest_quarter
+174.00 BSSwayCam 0 0 0 0
+174.40 BSSlomo 1
+174.50 BSSway 1
+174.60 BSSwayCam 0 0 0 0
+174.70 BSSwayReload
+174.90 BSBody light_elf m
+175.40 BSGear cl_knight 1
+175.80 BSTeleport 0 0 100 0
+# ==== anim_sway_mounts (its own seconds + 176.9)
+176.95 BSSwayNote anim_sway_mounts begins
+177.90 BSSwayLog 1
+178.10 BSGear cl_knight 1
+178.40 BSSwayCam 90 560 130 110
+178.50 BSTeleport 0 0 100 0
+178.90 BSMount RidingHorse
+181.40 BSSwayMark
+181.50 BSDrive 1 0 0 4.0
+184.50 BSSlomo 0.1
+184.52 shot anim_sway_mounts_01_horse_gallop
+184.60 shot anim_sway_mounts_02_horse_gallop
+184.66 BSSwayStatus
+184.67 BSSwayExpect mount.tail lag_max 3 75
+184.70 BSSlomo 1
+188.40 BSSwayStatus
+188.50 BSSwayExpect mount.tail rest 0 2.2
+188.60 BSSwayExpect mount.ear_left rest 0 1.5
+188.70 shot anim_sway_mounts_03_horse_rest
+188.90 BSDismount
+190.50 BSTeleport 0 0 100 0
+190.90 BSMount WhiteStag
+193.40 BSSwayMark
+193.50 BSDrive 1 0 0 4.0
+196.50 BSSlomo 0.1
+196.52 shot anim_sway_mounts_04_stag_gallop
+196.60 shot anim_sway_mounts_05_stag_gallop
+196.66 BSSwayStatus
+196.67 BSSwayExpect mount.tail lag_max 1 60
+196.70 BSSlomo 1
+200.40 BSSwayStatus
+200.50 BSSwayExpect mount.tail rest 0 1.5
+200.60 BSSwayExpect mount.ear_left rest 0 1.5
+200.70 shot anim_sway_mounts_06_stag_rest
+200.90 BSDismount
+202.50 BSTeleport 0 0 100 0
+202.90 BSMount WarBoar
+205.40 BSSwayMark
+205.50 BSDrive 1 0 0 4.0
+208.50 BSSlomo 0.1
+208.52 shot anim_sway_mounts_07_boar_gallop
+208.60 shot anim_sway_mounts_08_boar_gallop
+208.66 BSSwayStatus
+208.67 BSSwayExpect mount.ear_left lag_max 1 60
+208.70 BSSlomo 1
+212.40 BSSwayStatus
+212.50 BSSwayExpect mount.tail rest 0 1.5
+212.60 BSSwayExpect mount.ear_left rest 0 1.5
+212.70 shot anim_sway_mounts_09_boar_rest
+212.90 BSDismount
+214.50 BSTeleport 0 0 100 0
+214.90 BSMount Wyrmling
+217.40 BSSwayMark
+217.50 BSDrive 1 0 0 4.0
+220.50 BSSlomo 0.1
+220.52 shot anim_sway_mounts_10_wyrmling_gallop
+220.60 shot anim_sway_mounts_11_wyrmling_gallop
+220.66 BSSwayStatus
+220.67 BSSwayExpect mount.tail lag_max 1 60
+220.70 BSSlomo 1
+224.40 BSSwayStatus
+224.50 BSSwayExpect mount.tail rest 0 1.5
+224.70 shot anim_sway_mounts_12_wyrmling_rest
+224.90 BSDismount
+226.50 BSTeleport 0 0 100 0
+226.90 BSMount DuskLizard
+229.40 BSSwayMark
+229.50 BSDrive 1 0 0 4.0
+232.50 BSSlomo 0.1
+232.52 shot anim_sway_mounts_13_lizard_gallop
+232.60 shot anim_sway_mounts_14_lizard_gallop
+232.66 BSSwayStatus
+232.67 BSSwayExpect mount.tail lag_max 1 60
+232.70 BSSlomo 1
+236.40 BSSwayStatus
+236.50 BSSwayExpect mount.tail rest 0 1.5
+236.70 shot anim_sway_mounts_15_lizard_rest
+236.90 BSDismount
+238.50 BSTeleport 0 0 100 0
+238.90 BSMount RiftStrider
+241.40 BSSwayMark
+241.50 BSDrive 1 0 0 4.0
+244.50 BSSlomo 0.1
+244.52 shot anim_sway_mounts_16_strider_gallop
+244.60 shot anim_sway_mounts_17_strider_gallop
+244.66 BSSwayStatus
+244.67 BSSwayExpect mount.ear_left lag_max 0.5 60
+244.70 BSSlomo 1
+248.40 BSSwayStatus
+248.50 BSSwayExpect mount.tail rest 0 1.5
+248.60 BSSwayExpect mount.ear_left rest 0 1.5
+248.70 shot anim_sway_mounts_18_strider_rest
+248.90 BSDismount
+250.90 BSSwayCost
+251.10 BSSwayCam 0 0 0 0
+251.50 BSSlomo 1
+251.60 BSSway 1
+251.70 BSSwayCam 0 0 0 0
+251.80 BSSwayReload
+252.00 BSBody light_elf m
+252.50 BSGear cl_knight 1
+252.90 BSTeleport 0 0 100 0
+# ==== anim_sway_states (its own seconds + 254.0)
+254.05 BSSwayNote anim_sway_states begins
+255.00 BSSwayLog 1
+255.10 BSSwimPool 6000 -6000 1500 170
+255.20 BSSwimRamp 7700 -6000 180 230 14 600
+256.00 BSGlideGrant 1
+256.40 BSTeleport -9000 -9000 6092 45
+256.60 BSGlideBegin
+256.80 BSSwayCam 90 600 40 60
+257.00 BSSwayMark
+257.20 BSSwayExpect cloak offset_max 0 60
+259.50 BSWhere
+259.60 BSSlomo 0.1
+259.62 shot anim_sway_states_01_glide_side
+259.68 BSSwayStatus
+259.70 BSSlomo 1
+259.80 BSDrive 0 0 1 3
+261.40 BSSwayCam 180 600 200 60
+261.60 BSSlomo 0.1
+261.62 shot anim_sway_states_02_glide_bank_behind
+261.70 BSSlomo 1
+262.60 BSSwayStatus
+262.70 BSSwayExpect cloak deep_max 0 10
+262.80 BSGlideEnd
+263.00 BSTeleport 7650 -6000 320 180
+263.30 BSSwayCam 90 430 110 100
+263.50 BSSwayMark
+264.00 BSSwayExpect cloak offset_max 0 60
+264.20 BSDrive 1 0 0 3.2
+266.00 shot anim_sway_states_03_wading
+269.50 BSWhere
+269.60 shot anim_sway_states_04_treading
+269.80 BSSwayStatus
+270.00 BSDrive 1 0 0 3
+271.60 BSSlomo 0.1
+271.62 shot anim_sway_states_05_stroke
+271.70 BSSlomo 1
+273.40 BSSwayStatus
+273.50 BSSwayExpect cloak deep_max 0 10
+274.00 BSTeleport -3000 -3000 100 180
+274.30 BSSwayCam 120 430 130 60
+274.50 BSSwayMark
+275.00 BSCombatSpawn cr_furrow_boar 500 0
+275.50 BSCombatTab 0
+278.50 BSCombatHealth 1
+278.70 shot anim_sway_states_11_fall_a
+279.20 shot anim_sway_states_11_fall_b
+279.70 shot anim_sway_states_11_fall_c
+280.20 shot anim_sway_states_11_fall_d
+280.70 shot anim_sway_states_11_fall_e
+281.20 shot anim_sway_states_11_fall_f
+281.70 shot anim_sway_states_11_fall_g
+282.20 shot anim_sway_states_11_fall_h
+284.40 BSWhere
+284.42 BSCombatExpectDead 1
+284.45 BSSwayStatus
+284.50 BSSwayExpect cloak deep_max 0 10
+284.55 BSSwayExpect cloak rest 0 100
+284.60 BSSwayExpect cloak tip_up 0 22
+284.65 BSSwayExpect cloak_left tip_up 0 22
+284.70 BSSwayExpect cloak_right tip_up 0 22
+284.80 shot anim_sway_states_08_dead
+284.85 BSSwayCam 200 330 300 30
+285.30 shot anim_sway_states_10_dead_from_above
+285.40 BSSwayCam 120 430 130 60
+287.60 BSCombatRelease
+289.90 BSSwayExpect cloak deep_max 0 10
+290.20 shot anim_sway_states_09_stands_again
+290.40 BSSwayCam 0 0 0 0
+291.20 quit

@@ -1,0 +1,59 @@
+# Frame rates in five places at the preset Low (lane light, task light-003, 2 Dec 2026): the performance pass's four
+# busy places exactly as Tools/Tests/perf_busy.txt has them (Dawnglade's square, the ride along the Riftway, the
+# Lantern Wood, thirty riders at Gate Court), and the Long Look (viewpoint 3: the whole plain and Highcrown, the view
+# that shows the most trees). The preset is set first and given back at the end: a packaged build keeps a player's
+# settings between runs. perf_five_epic.txt and perf_five_low.txt differ in the preset's number only.
+#   python Tools/Light/perf_builds.py --test perf_five_low --windows "Dawnglade's square,the ride along the Riftway,Lantern Wood,riders at Gate Court,the Long Look" light-2 light-3
+# Read: the five BSPerf lines in this order; the BSGraphics line says which levels the run really had, the BSFarTrees
+# line whether the far copies of the trees were there (Low: yes, from 600 m; Epic: none).
+0.2   BSGraphicsPreset 0
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+# --- 1. Dawnglade's square, looking at the fountain and the people round it (as zone_perf_parts).
+3.0   BSTeleport -138050 51200 1400 129
+5.5   BSLook 129 -10
+11.9  BSCombatStatus
+12.0  BSPerf 8
+20.5  BSPerfCount
+20.6  BSCombatStatus
+20.7  BSAIStats 1
+21.0  shot perf_five_low_1_square
+# --- 2. Riding the Riftway (as zone_perf).
+22.0  BSTeleport -60000 34500 3200 -12
+23.0  BSLook -12 -5
+23.5  BSMount
+25.0  BSDrive 1 0 0 17
+27.0  BSPerf 12
+39.5  BSPerfCount
+39.6  BSCombatStatus
+39.8  shot perf_five_low_2_riding
+40.5  BSDismount
+# --- 3. The Lantern Wood, the climb among the birches (flora round 6, place 04).
+42.0  BSTeleport 36000 -7000 5200 -41
+44.0  BSLook -41 -6
+50.0  BSPerf 8
+58.5  BSPerfCount
+58.6  BSCombatStatus
+59.0  shot perf_five_low_3_lantern_wood
+# --- 4. Thirty AI riders crossing Highcrown's Gate Court while the hero watches.
+60.0  BSDev place gate_court
+63.0  BSAIRideThrough pl_west_gate pl_gate_street 30
+70.0  BSPerf 8
+78.5  BSPerfCount
+78.6  BSCombatStatus
+78.7  BSAIStats 1
+79.5  shot perf_five_low_4_riders
+# --- 5. The Long Look: the photo camera of the shot vp3_long_look_day.
+82.0  BSAIClear
+82.2  BSDev goto -89700 -45300 0
+86.5  BSPhotoCamOver -89300 -45300 220 0 0 0 50
+86.6  BSPhotoLookAt 100000 -41000 22000 0.5 0.5
+86.7  BSDev time own
+92.0  BSFarTrees
+92.2  BSPerf 8
+100.7 BSPerfCount
+101.0 shot perf_five_low_5_long_look
+101.5 BSPhotoOff
+102.0 BSGraphicsReset
+103.0 quit

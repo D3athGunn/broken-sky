@@ -1,0 +1,25 @@
+# Single player (online piece N, lane fx, 12 Dec 2026): an AI player sits on a bench and rides off from it. He must sit in the
+# saddle at his height, and stand on the ground when he gets off. Lane light found by reading that he could sit 92 cm too low:
+# the seat he was still rising from wrote his body's place over the saddle's.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/aiplayers_bench_ride.txt -Map /Game/BrokenSky/Maps/L_Zone
+# BSAIBenchRide (Source/BrokenSky/AIPlayers/BSAIPlayerRideOnline.cpp): "on" gets the nearest sitter up and on his mount in one
+# moment. aiplayers_bench_ride_old is the control: the way it was before the mend, which must show the fault.
+2.0 BSAIChatLog 1
+2.1 BSAISpawn 0
+2.5 BSAITeleport pl_five_hands_fountain -1100 500
+2.6 BSLook -24 -10
+2.6 BSAIZoom -3
+3.0 BSAIFastForward 600
+8.0 BSAISendToSeat
+30.0 BSAISeats
+30.5 BSAIWatchSeat 480 30 165
+32.0 shot aiplayers_bench_ride_01_he_sits
+33.0 BSAIBenchRide on
+38.0 BSAIBenchRide saddle
+38.1 BSAIWatchRider None 620 60
+39.5 shot aiplayers_bench_ride_02_in_the_saddle
+41.0 BSAIBenchRide off
+44.0 BSAIBenchRide foot
+44.1 shot aiplayers_bench_ride_03_on_his_feet
+46.0 BSAIWatchOff
+47.0 quit

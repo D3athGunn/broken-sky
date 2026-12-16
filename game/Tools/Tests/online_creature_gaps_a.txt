@@ -1,0 +1,21 @@
+# Online, piece OO (lane light, 14 Dec 2026): the beasts that a player sees from afar, as online_creature_live, and both games hear
+# NOTHING from the server for one second in every twelve (BSNetGap; never at a look): a word lost, and lost again, on purpose. A boar
+# that stops in a gap must not walk on into nowhere, and one that walks on must be seen to walk again. The FIRST client's script.
+#   python Tools/Online/creature_rest.py --only gaps
+3.00 BSNetWatch 0
+8.00 BSNetPlace -106629 31374 ground 180
+8.50 BSNetPlaceOther -106629 32574 ground 180
+25.00 BSCreatureShown shown cr_furrow_boar 108
+26.00 BSNetUnit live_1 Furrow_Boar
+30.00 BSNetGap 12 1 100
+38.00 BSNetUnit live_2 Furrow_Boar
+50.00 BSNetUnit live_3 Furrow_Boar
+62.00 BSNetUnit live_4 Furrow_Boar
+74.00 BSNetUnit live_5 Furrow_Boar
+86.00 BSNetUnit live_6 Furrow_Boar
+98.00 BSNetUnit live_7 Furrow_Boar
+110.00 BSNetUnit live_8 Furrow_Boar
+122.00 BSNetUnit live_9 Furrow_Boar
+134.00 BSNetUnit live_10 Furrow_Boar
+138.00 BSNetStartTogether 2
+140.00 quit

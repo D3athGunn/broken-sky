@@ -1,0 +1,19 @@
+# Run: python Tools/run_batch.py --name rimside_spot --test rimside_spot --zone --timeout 400 --keep "BSCombatStatus player|Boar|Wyrmling|Wolf|Strider|Driftstone|its turn|goes in|begins"
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSCombatLevel 4
+2.0 BSGroundGo -60000 34500 180
+3.0 BSLook 180 -5
+5.0 BSCombatStatus
+8.0 shot rimside_spot_01_where_the_mage_stands
+30.0 BSCombatStatus
+60.0 BSCombatStatus
+70.0 BSGroundGo -59700 34900 180
+71.0 BSLook 180 -5
+90.0 BSCombatStatus
+120.0 shot rimside_spot_02_two_minutes_on
+150.0 BSCombatStatus
+180.0 BSCombatStatus
+200.0 shot rimside_spot_03_at_the_end
+210.0 BSCombatStatus
+212.0 quit

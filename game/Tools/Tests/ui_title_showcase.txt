@@ -1,0 +1,60 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui_title_showcase
+# hero-screen-001: the New Hero page's sets on show, and the hero in the world in his class's start set. Written by
+# Tools/Heroes/make_title_tests.py: change that. On the zone: the stage stands there only.
+# Run (one window, about 70 s): python Tools/run_batch.py --name ui_title_showcase --test ui_title_showcase --zone
+#      --size 1920x1080 --timeout 600 --keep "set on show|shows the set|put away|new hero|BSUIExpect|BSWornParts|BSWornStatus|studio|rror" --last 60
+# Then: python Tools/Heroes/make_title_tests.py --check-showcase Saved/Rounds/ui_title_showcase.log
+0.00 BSUIDebug 1
+0.10 BSUIScale 1.0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+9.40 BSUIClick create.panel 0.5 0.4072
+# [show 1] the page opens in the kit listed under Carries
+12.40 BSUIState
+12.60 shot ui_title_showcase_01_first_set
+# [show 2-4] three display sets, back to the class kit, then left to Brasscrest
+13.20 BSUIClick create.panel 0.9 0.754
+15.60 BSUIState
+15.80 shot ui_title_showcase_02_set_2
+16.40 BSUIClick create.panel 0.9 0.754
+18.80 BSUIState
+19.00 shot ui_title_showcase_03_set_3
+19.60 BSUIClick create.panel 0.9 0.754
+22.00 BSUIState
+22.20 BSUIClick create.panel 0.9 0.754
+24.60 BSUIState
+24.80 BSUIClick create.panel 0.8045 0.754
+27.20 BSUIState
+# [show 5] the Mage: the same set, his own staff
+27.40 BSUIClick create.panel 0.5 0.5133
+29.80 BSUIState
+# [show 6] the War Pig woman in it, named
+30.00 BSUIClick create.panel 0.875 0.2337
+33.00 BSUIType Moda
+34.20 BSUIState
+34.40 shot ui_title_showcase_04_the_war_pig_woman
+35.00 BSUIClick select.enter 0.5 0.5
+# [world] In the world: her body, her class's start set, nothing of the set on show
+37.20 BSUIExpect body warpig_woman_cl_mage
+37.30 BSWornParts 1 4
+37.60 BSWornStatus
+37.90 BSUIState
+38.10 BSUIKey C
+38.90 shot ui_title_showcase_05_in_the_world
+39.30 BSUIKey C
+# [back] the title again: her own on the hero list; New Hero: the set on the hero being made; Back: her own
+39.70 BSUITitle 1
+42.70 BSUIState
+42.90 BSWornStatus
+43.20 shot ui_title_showcase_06_the_hero_list
+43.80 BSUIClick create.panel 0.5 0.4072
+46.80 BSUIState
+47.00 BSUIClick select.back 0.5 0.5
+50.00 BSUIState
+50.20 BSWornStatus
+50.50 shot ui_title_showcase_07_back_her_own
+50.90 BSSaveWipe
+51.10 BSSaveSlot none
+51.50 quit

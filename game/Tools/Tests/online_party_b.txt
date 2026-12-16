@@ -1,0 +1,92 @@
+# Online, piece G: parties of real players. The SECOND client's script (Vaenor, knight); the first is
+# online_party_a.txt (what the test does, and how to run it). Vaenor is made at level 12 (he knows Shield Toll). He
+# declines Saelis's first invite and accepts the second; asks though he does not lead, and answers an invite he has not
+# got; shares Saelis's boars, and takes one alone when Saelis is far; sees Saelis's lamb and its pack while he is of the
+# party, and none once he has left it; joins again after the pack came out, sees it again and takes a wolf as his
+# target; beats his shield at a wolf; leaves in the fight; lets the last invite lapse, and his late yes is refused.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+3.10 BSDev time noon
+3.20 BSPartyRulesCheck
+4.00 BSNetGive made 12
+12.40 BSUIExpect party 0
+# ---- 2. asked by name: he declines; asked again, he accepts
+13.00 BSNetStartTogether 2
+14.50 BSPartyExpect invite Saelis
+15.00 BSUISay "/decline"
+15.50 BSPartyExpect invite none
+16.00 BSNetStartTogether 2
+18.00 BSPartyExpect invite Saelis
+19.00 BSNetStartTogether 2
+19.20 BSNetShot online_party_01_invited
+19.50 BSUISay "/accept"
+21.00 BSPartyExpect members 2
+21.20 BSPartyExpect leader Saelis
+21.30 BSPartyExpect member Vaenor
+21.40 BSUIExpect party 1
+21.50 BSUIExpect leader Saelis
+21.60 BSNetStartTogether 2
+# ---- 3. what a member who does not lead may not ask
+22.00 BSNetAsk party.invite 1 10 t:Saelis
+22.30 BSNetAsk party.answer 1 11 1 5
+24.00 BSNetStartTogether 2
+24.40 BSNetSent p_b_heard heard.party.invited=2 heard.party.you_joined=1 heard.party.you_declined=1 heard.party.refused_not_leader=1 heard.party.refused_no_invite=1 heard.party.bad_notice=0
+# ---- 4. the boar quest; the boars are the first script's
+26.00 BSLook 150 -12
+26.20 BSNetGive quest q_the_reeves_welcome
+30.50 BSNpcTalk hesta
+32.00 BSUIExpect quest open
+32.50 BSQuestYes
+34.00 BSQuestExpect furrows_and_tusks active
+34.50 BSNetStartTogether 2
+36.00 BSLook 180 -12
+51.00 BSLook 180 -12
+# ---- 5. Saelis's lamb and its pack
+78.00 BSNetStartTogether 2
+79.50 BSLook -90 -12
+90.00 BSLook 0 -20
+97.00 BSQuestExpectAnimals cr_lost_lamb 1
+101.00 BSLook 20 -12
+107.50 BSNetStartTogether 2
+107.60 BSQuestExpectAnimals cr_grey_wolf 2
+# (He leaves the party; what is Saelis's own is no longer sent him, after the engine's own wait.)
+108.00 BSUISay "/leave"
+109.00 BSPartyExpect members 0
+116.00 BSQuestExpectAnimals cr_grey_wolf 0
+116.20 BSQuestExpectAnimals cr_lost_lamb 0
+117.00 BSNetStartTogether 2
+# (Asked again by Saelis's target; he joins after the pack came out.)
+119.50 BSPartyExpect invite Saelis
+120.00 BSUISay "/accept"
+121.00 BSPartyExpect members 2
+125.00 BSQuestExpectAnimals cr_grey_wolf 2
+125.20 BSQuestExpectAnimals cr_lost_lamb 1
+# (His own window may take a wolf of Saelis's as its target: the server lets him, as one of his party.)
+125.40 BSCombatTargetNearest cr_grey_wolf 4000
+125.60 BSCombatExpectTarget cr_grey_wolf
+126.00 BSNetStartTogether 2
+128.00 BSNetStartTogether 2
+# (Shield Toll, at the moment a wolf stands within 2.5 m of him on the server, within 8 s; the meeting after it goes on
+# when that use is over.)
+130.20 BSNetSkillNear 6 Grey_Wolf 250 8
+130.30 BSNetStartTogether 2
+136.50 BSNetStartTogether 2
+# (He leaves in the fight.)
+137.00 BSUISay "/leave"
+138.00 BSPartyExpect members 0
+145.00 BSQuestExpectAnimals cr_grey_wolf 0
+145.20 BSQuestExpectAnimals cr_lost_lamb 0
+145.30 BSUIExpect party 0
+145.50 BSNetStartTogether 2
+# ---- 6. an invite he leaves unanswered lapses; his late yes is refused
+148.00 BSPartyExpect invite Saelis
+157.50 BSPartyExpect invite none
+# (A late yes that names the lapsed invite itself: the server's fourth.)
+158.00 BSNetAsk party.answer 1 30 1 4
+160.00 BSNetStartTogether 2
+160.50 BSNetSent p_b_heard_end heard.party.invited=2 heard.party.invite_lapsed=1 heard.party.you_left=2 heard.party.refused_no_invite=1 heard.party.bad_notice=0
+# ---- 7. Saelis's flood is the first script's; he waits for its end
+163.50 BSNetStartTogether 2
+164.00 quit

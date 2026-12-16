@@ -1,0 +1,180 @@
+# The Niagara effects of the mage's skills, seen at their moments (written by Tools/VFX/make_look_test.py).
+# Each skill as in the capture list's shot: the Riftway road, the same boars, the camera behind the hero.
+# What to keep: BSVfxNiagara lines, Effects: Niagara lines, every Error. Pictures: Saved/Tests/vfx_niagara_mage_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name vfxlook --test vfx_niagara_mage --zone --timeout 900 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSDev goto -60000 34500 180
+3.90 BSVfxNiagara -1
+# rune_bolt
+4.00 BSSlomo 1
+4.10 BSCombatWatchOff
+4.20 BSCombatEscape
+4.30 BSCombatClear
+4.40 BSCombatClass cl_mage
+4.50 BSBody human m cl_mage
+4.60 BSCombatLevel 10
+4.70 BSCombatBranch a
+4.80 BSCombatHealth 999
+5.00 BSDev goto -60000 34500 180
+7.00 BSStop
+7.10 BSCombatSpawn cr_furrow_boar 2000 0
+8.10 BSCombatTargetNearest cr_furrow_boar 3000
+8.20 BSCombatFaceTarget
+8.50 BSLook 165 -14
+8.90 BSSlomo 0.1
+8.92 BSCombatUse 1
+9.370 shot vfx_niagara_mage_1_rune_bolt_01_045
+10.170 shot vfx_niagara_mage_1_rune_bolt_02_125
+10.460 shot vfx_niagara_mage_1_rune_bolt_03_154
+10.640 shot vfx_niagara_mage_1_rune_bolt_04_172
+10.870 shot vfx_niagara_mage_1_rune_bolt_05_195
+11.040 shot vfx_niagara_mage_1_rune_bolt_06_212
+11.120 shot vfx_niagara_mage_1_rune_bolt_07_220
+11.320 shot vfx_niagara_mage_1_rune_bolt_08_240
+11.40 BSSlomo 1
+11.70 BSVfxNiagara -1
+# falling_shard
+11.80 BSSlomo 1
+11.90 BSCombatWatchOff
+12.00 BSCombatEscape
+12.10 BSCombatClear
+12.20 BSCombatClass cl_mage
+12.30 BSBody human m cl_mage
+12.40 BSCombatLevel 10
+12.50 BSCombatBranch a
+12.60 BSCombatHealth 999
+12.80 BSDev goto -60000 34500 180
+14.80 BSStop
+14.90 BSCombatSpawn cr_furrow_boar 1500 -200
+15.00 BSCombatSpawn cr_furrow_boar 1500 0
+15.10 BSCombatSpawn cr_furrow_boar 1500 200
+16.10 BSCombatTargetNearest cr_furrow_boar 3000
+16.20 BSCombatFaceTarget
+16.50 BSLook 165 -14
+16.90 BSSlomo 0.1
+16.92 BSCombatUse 2
+17.000 shot vfx_niagara_mage_2_falling_shard_01_008
+17.140 shot vfx_niagara_mage_2_falling_shard_02_022
+17.280 shot vfx_niagara_mage_2_falling_shard_03_036
+17.420 shot vfx_niagara_mage_2_falling_shard_04_050
+17.540 shot vfx_niagara_mage_2_falling_shard_05_062
+17.720 shot vfx_niagara_mage_2_falling_shard_06_080
+18.120 shot vfx_niagara_mage_2_falling_shard_07_120
+18.720 shot vfx_niagara_mage_2_falling_shard_08_180
+18.80 BSSlomo 1
+19.10 BSVfxNiagara -1
+# rune_ring
+19.20 BSSlomo 1
+19.30 BSCombatWatchOff
+19.40 BSCombatEscape
+19.50 BSCombatClear
+19.60 BSCombatClass cl_mage
+19.70 BSBody human m cl_mage
+19.80 BSCombatLevel 10
+19.90 BSCombatBranch a
+20.00 BSCombatHealth 999
+20.20 BSDev goto -60000 34500 180
+22.20 BSStop
+22.30 BSCombatSpawn cr_furrow_boar 250 -150
+22.40 BSCombatSpawn cr_furrow_boar 300 0
+22.50 BSCombatSpawn cr_furrow_boar 250 150
+23.50 BSCombatTargetNearest cr_furrow_boar 3000
+23.60 BSCombatFaceTarget
+23.90 BSLook 165 -14
+24.30 BSSlomo 0.1
+24.32 BSCombatUse 3
+24.400 shot vfx_niagara_mage_3_rune_ring_01_008
+24.520 shot vfx_niagara_mage_3_rune_ring_02_020
+24.640 shot vfx_niagara_mage_3_rune_ring_03_032
+24.770 shot vfx_niagara_mage_3_rune_ring_04_045
+24.920 shot vfx_niagara_mage_3_rune_ring_05_060
+25.120 shot vfx_niagara_mage_3_rune_ring_06_080
+25.20 BSSlomo 1
+25.50 BSVfxNiagara -1
+# stonehold
+25.60 BSSlomo 1
+25.70 BSCombatWatchOff
+25.80 BSCombatEscape
+25.90 BSCombatClear
+26.00 BSCombatClass cl_mage
+26.10 BSBody human m cl_mage
+26.20 BSCombatLevel 10
+26.30 BSCombatBranch a
+26.40 BSCombatHealth 999
+26.60 BSDev goto -60000 34500 180
+28.60 BSStop
+28.70 BSCombatSpawn cr_furrow_boar 1500 0
+29.70 BSCombatTargetNearest cr_furrow_boar 3000
+29.80 BSCombatFaceTarget
+30.10 BSLook 165 -14
+30.50 BSSlomo 0.1
+30.52 BSCombatUse 4
+30.600 shot vfx_niagara_mage_4_stonehold_01_008
+30.720 shot vfx_niagara_mage_4_stonehold_02_020
+30.870 shot vfx_niagara_mage_4_stonehold_03_035
+31.120 shot vfx_niagara_mage_4_stonehold_04_060
+32.020 shot vfx_niagara_mage_4_stonehold_05_150
+34.420 shot vfx_niagara_mage_4_stonehold_06_390
+34.540 shot vfx_niagara_mage_4_stonehold_07_402
+34.670 shot vfx_niagara_mage_4_stonehold_08_415
+34.920 shot vfx_niagara_mage_4_stonehold_09_440
+35.00 BSSlomo 1
+35.30 BSVfxNiagara -1
+# shard_lance
+35.40 BSSlomo 1
+35.50 BSCombatWatchOff
+35.60 BSCombatEscape
+35.70 BSCombatClear
+35.80 BSCombatClass cl_mage
+35.90 BSBody human m cl_mage
+36.00 BSCombatLevel 10
+36.10 BSCombatBranch a
+36.20 BSCombatHealth 999
+36.40 BSDev goto -60000 34500 180
+38.40 BSStop
+38.50 BSCombatSpawn cr_furrow_boar 600 0
+38.60 BSCombatSpawn cr_furrow_boar 1000 0
+38.70 BSCombatSpawn cr_furrow_boar 1400 0
+39.70 BSCombatTargetNearest cr_furrow_boar 3000
+39.80 BSCombatFaceTarget
+40.10 BSLook 165 -14
+40.50 BSSlomo 0.1
+40.52 BSCombatUse 5
+40.820 shot vfx_niagara_mage_5_shard_lance_01_030
+41.220 shot vfx_niagara_mage_5_shard_lance_02_070
+41.420 shot vfx_niagara_mage_5_shard_lance_03_090
+41.520 shot vfx_niagara_mage_5_shard_lance_04_100
+41.620 shot vfx_niagara_mage_5_shard_lance_05_110
+41.820 shot vfx_niagara_mage_5_shard_lance_06_130
+42.120 shot vfx_niagara_mage_5_shard_lance_07_160
+42.20 BSSlomo 1
+42.50 BSVfxNiagara -1
+# rune_step
+42.60 BSSlomo 1
+42.70 BSCombatWatchOff
+42.80 BSCombatEscape
+42.90 BSCombatClear
+43.00 BSCombatClass cl_mage
+43.10 BSBody human m cl_mage
+43.20 BSCombatLevel 10
+43.30 BSCombatBranch a
+43.40 BSCombatHealth 999
+43.60 BSDev goto -60000 34500 180
+45.60 BSStop
+45.70 BSCombatSpawn cr_furrow_boar 1500 0
+46.70 BSCombatTargetNearest cr_furrow_boar 3000
+46.80 BSCombatFaceTarget
+47.10 BSLook 165 -14
+47.50 BSSlomo 0.1
+47.52 BSCombatUse 6
+47.570 shot vfx_niagara_mage_6_rune_step_01_005
+47.670 shot vfx_niagara_mage_6_rune_step_02_015
+47.820 shot vfx_niagara_mage_6_rune_step_03_030
+48.020 shot vfx_niagara_mage_6_rune_step_04_050
+48.320 shot vfx_niagara_mage_6_rune_step_05_080
+48.40 BSSlomo 1
+48.70 BSVfxNiagara -1
+49.20 quit

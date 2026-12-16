@@ -1,0 +1,121 @@
+# Run: python Tools/run_batch.py --name tips_skills --test tips_skills
+1.0 BSCombatLog 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 215 -24
+1.4 BSAIZoom -3
+1.5 BSCombatLevel 4
+
+# ---- The knight: Shield Rush from 9 m (the stun), Ringing Blow (a cast), Hew, Stand Fast (the guard).
+2.0 BSCombatClass cl_knight
+2.1 BSCombatHealth 999
+2.2 BSTeleport 3000 -3000 100 180
+2.4 BSCombatSpawn cr_furrow_boar 900 0
+3.2 BSCombatTargetNearest cr_furrow_boar 3000
+3.3 BSCombatFaceTarget
+3.4 BSTipCheckSkills begin
+3.5 BSCombatUse 2
+4.0 shot tips_skills_01_shield_rush
+5.0 BSCombatTargetHealth 999
+5.1 BSCombatFaceTarget
+5.2 BSCombatUse 3
+6.6 BSCombatTargetHealth 999
+6.7 BSCombatUse 1
+8.0 BSCombatUse 4
+8.3 BSTipCheckSkills guard
+9.5 BSCombatTargetHealth 999
+10.5 BSTipCheckSkills expect 1
+11.0 BSCombatClear
+11.1 BSCombatEscape
+
+# ---- The archer: Quick Shot and Drawn Shot (a cast of 1.5 s) at one of three boars 12 m ahead, 3 m apart; the
+# ---- volley's fan over the three; Leap Back.
+11.5 BSCombatClass cl_archer
+11.6 BSCombatHealth 999
+11.7 BSTeleport 3000 -3000 100 180
+12.0 BSCombatSpawn cr_furrow_boar 1200 -300
+12.1 BSCombatSpawn cr_furrow_boar 1200 0
+12.2 BSCombatSpawn cr_furrow_boar 1200 300
+13.0 BSCombatTargetNearest cr_furrow_boar 3000
+13.1 BSCombatFaceTarget
+13.2 BSTipCheckSkills begin
+13.3 BSCombatUse 1
+14.6 BSCombatTargetHealth 999
+14.7 BSCombatUse 2
+17.0 BSCombatTargetHealth 999
+17.1 BSCombatFaceTarget
+17.2 BSCombatUse 3
+17.8 shot tips_skills_02_splitting_volley
+18.5 BSCombatUse 4
+20.0 BSTipCheckSkills expect 1
+20.5 BSCombatClear
+20.6 BSCombatEscape
+
+# ---- The mage: Falling Shard on the middle one of three 2 m apart, Stonehold on it (the hold), Rune Bolt (a cast);
+# ---- when the other two are at him, Rune Ring.
+21.0 BSCombatClass cl_mage
+21.1 BSCombatHealth 999
+21.2 BSTeleport 3000 -3000 100 180
+21.5 BSCombatSpawn cr_furrow_boar 1500 -200
+21.6 BSCombatSpawn cr_furrow_boar 1500 0
+21.7 BSCombatSpawn cr_furrow_boar 1500 200
+22.5 BSCombatTargetNearest cr_furrow_boar 3000
+22.6 BSCombatFaceTarget
+22.7 BSTipCheckSkills begin
+22.8 BSCombatUse 2
+24.0 BSCombatTargetHealth 999
+24.1 BSCombatUse 4
+# The stone grows for a moment before it holds (0.8 s in the first run): the hold is looked at after it.
+25.3 BSTipCheckSkills target 4
+25.4 shot tips_skills_03_stonehold
+25.6 BSCombatTargetHealth 999
+25.7 BSCombatUse 1
+28.0 BSCombatHealth 999
+28.5 BSCombatUse 3
+29.2 shot tips_skills_04_rune_ring
+30.0 BSTipCheckSkills expect 1
+30.5 BSCombatClear
+30.6 BSCombatEscape
+
+# ---- The mender at 40 health with a boar at her: Dawn Spark at it, Warding Glow (the shell), Mending Light (a cast of
+# ---- 2 s), Quiet Ground (health and harm a second for 8 s).
+31.0 BSCombatClass cl_mender
+31.1 BSCombatHealth 999
+31.2 BSTeleport 3000 -3000 100 180
+31.5 BSCombatSpawn cr_furrow_boar 350 0
+32.3 BSCombatTargetNearest cr_furrow_boar 3000
+32.4 BSCombatFaceTarget
+32.5 BSTipCheckSkills begin
+32.6 BSCombatUse 1
+33.8 BSCombatHealth 40
+33.9 BSCombatUse 4
+34.1 BSTipCheckSkills ward
+35.2 BSCombatUse 2
+38.0 BSCombatHealth 40
+38.1 BSCombatTargetHealth 999
+38.2 BSCombatUse 3
+39.5 shot tips_skills_05_quiet_ground
+47.0 BSTipCheckSkills expect 1
+47.5 BSCombatClear
+47.6 BSCombatEscape
+
+# ---- The skirmisher: Slip Step through a boar 6 m off, Twin Cut (two hits), Low Cut (the slow), Six Cuts (a channel).
+48.0 BSCombatClass cl_skirmisher
+48.1 BSCombatHealth 999
+48.2 BSTeleport 3000 -3000 100 180
+48.5 BSCombatSpawn cr_furrow_boar 600 0
+49.3 BSCombatTargetNearest cr_furrow_boar 3000
+49.4 BSCombatFaceTarget
+49.5 BSTipCheckSkills begin
+49.6 BSCombatUse 2
+50.6 BSCombatFaceTarget
+50.7 BSCombatUse 1
+52.0 BSCombatTargetHealth 999
+52.1 BSCombatFaceTarget
+52.2 BSCombatUse 3
+53.5 BSCombatTargetHealth 999
+53.6 BSCombatFaceTarget
+53.7 BSCombatUse 4
+56.0 BSTipCheckSkills expect 1
+56.5 BSCombatClear
+56.6 BSCombatEscape
+57.5 quit

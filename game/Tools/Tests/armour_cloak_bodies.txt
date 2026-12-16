@@ -1,0 +1,216 @@
+# armour-001: the cloak on each of the twelve new bodies, from behind and from the side (no weapon carried).
+# Written by Tools/Heroes/make_cloak_test.py: change that, not this file.
+# Run (one window, about a minute and a half): python Tools/run_batch.py --name armour_cloak_bodies --test armour_cloak_bodies
+#      --timeout 600 --keep "BSWornParts|BSSwayExpect|NOT DRAWN|not seen|rror" --last 30
+# Then: python Tools/Heroes/make_cloak_test.py --check, and --take before|after
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+1.00 BSTeleport -3000 -3000 100 0
+1.20 BSGear unarmed 0
+# ---- HumanMan
+3.00 BSBody human m
+3.30 BSWorn it_bonesetters_coat 1
+3.35 BSWorn it_bonesetters_gloves 1
+3.40 BSWorn it_bonesetters_trousers 1
+3.45 BSWorn it_bonesetters_boots 1
+3.50 BSWorn it_roadwardens_cloak 1
+3.55 BSSwayStatus
+3.60 BSSwayCam 180 350 112 98
+6.05 BSWornParts 0 4
+6.10 BSWornStatus
+6.15 BSGear unarmed 0
+6.20 BSSwayStatus
+6.25 BSSwayExpect cloak live 1 1
+6.30 shot armour_cloak_HumanMan_back
+6.45 BSSwayCam 90 350 112 98
+7.05 shot armour_cloak_HumanMan_side
+# ---- HumanWoman
+7.20 BSBody human f
+7.50 BSWorn it_bonesetters_coat 1
+7.55 BSWorn it_bonesetters_gloves 1
+7.60 BSWorn it_bonesetters_trousers 1
+7.65 BSWorn it_bonesetters_boots 1
+7.70 BSWorn it_roadwardens_cloak 1
+7.75 BSSwayStatus
+7.80 BSSwayCam 180 350 112 98
+10.25 BSWornParts 0 4
+10.30 BSWornStatus
+10.35 BSGear unarmed 0
+10.40 BSSwayStatus
+10.45 BSSwayExpect cloak live 1 1
+10.50 shot armour_cloak_HumanWoman_back
+10.65 BSSwayCam 90 350 112 98
+11.25 shot armour_cloak_HumanWoman_side
+# ---- LightElfMan
+11.40 BSBody light_elf m
+11.70 BSWorn it_bonesetters_coat 1
+11.75 BSWorn it_bonesetters_gloves 1
+11.80 BSWorn it_bonesetters_trousers 1
+11.85 BSWorn it_bonesetters_boots 1
+11.90 BSWorn it_roadwardens_cloak 1
+11.95 BSSwayStatus
+12.00 BSSwayCam 180 350 112 98
+14.45 BSWornParts 0 4
+14.50 BSWornStatus
+14.55 BSGear unarmed 0
+14.60 BSSwayStatus
+14.65 BSSwayExpect cloak live 1 1
+14.70 shot armour_cloak_LightElfMan_back
+14.85 BSSwayCam 90 350 112 98
+15.45 shot armour_cloak_LightElfMan_side
+# ---- LightElfWoman
+15.60 BSBody light_elf f
+15.90 BSWorn it_bonesetters_coat 1
+15.95 BSWorn it_bonesetters_gloves 1
+16.00 BSWorn it_bonesetters_trousers 1
+16.05 BSWorn it_bonesetters_boots 1
+16.10 BSWorn it_roadwardens_cloak 1
+16.15 BSSwayStatus
+16.20 BSSwayCam 180 350 112 98
+18.65 BSWornParts 0 4
+18.70 BSWornStatus
+18.75 BSGear unarmed 0
+18.80 BSSwayStatus
+18.85 BSSwayExpect cloak live 1 1
+18.90 shot armour_cloak_LightElfWoman_back
+19.05 BSSwayCam 90 350 112 98
+19.65 shot armour_cloak_LightElfWoman_side
+# ---- DarkElfMan
+19.80 BSBody dark_elf m
+20.10 BSWorn it_bonesetters_coat 1
+20.15 BSWorn it_bonesetters_gloves 1
+20.20 BSWorn it_bonesetters_trousers 1
+20.25 BSWorn it_bonesetters_boots 1
+20.30 BSWorn it_roadwardens_cloak 1
+20.35 BSSwayStatus
+20.40 BSSwayCam 180 350 112 98
+22.85 BSWornParts 0 4
+22.90 BSWornStatus
+22.95 BSGear unarmed 0
+23.00 BSSwayStatus
+23.05 BSSwayExpect cloak live 1 1
+23.10 shot armour_cloak_DarkElfMan_back
+23.25 BSSwayCam 90 350 112 98
+23.85 shot armour_cloak_DarkElfMan_side
+# ---- DarkElfWoman
+24.00 BSBody dark_elf f
+24.30 BSWorn it_bonesetters_coat 1
+24.35 BSWorn it_bonesetters_gloves 1
+24.40 BSWorn it_bonesetters_trousers 1
+24.45 BSWorn it_bonesetters_boots 1
+24.50 BSWorn it_roadwardens_cloak 1
+24.55 BSSwayStatus
+24.60 BSSwayCam 180 350 112 98
+27.05 BSWornParts 0 4
+27.10 BSWornStatus
+27.15 BSGear unarmed 0
+27.20 BSSwayStatus
+27.25 BSSwayExpect cloak live 1 1
+27.30 shot armour_cloak_DarkElfWoman_back
+27.45 BSSwayCam 90 350 112 98
+28.05 shot armour_cloak_DarkElfWoman_side
+# ---- OrcMan
+28.20 BSBody orc m
+28.50 BSWorn it_bonesetters_coat 1
+28.55 BSWorn it_bonesetters_gloves 1
+28.60 BSWorn it_bonesetters_trousers 1
+28.65 BSWorn it_bonesetters_boots 1
+28.70 BSWorn it_roadwardens_cloak 1
+28.75 BSSwayStatus
+28.80 BSSwayCam 180 350 112 98
+31.25 BSWornParts 0 4
+31.30 BSWornStatus
+31.35 BSGear unarmed 0
+31.40 BSSwayStatus
+31.45 BSSwayExpect cloak live 1 1
+31.50 shot armour_cloak_OrcMan_back
+31.65 BSSwayCam 90 350 112 98
+32.25 shot armour_cloak_OrcMan_side
+# ---- OrcWoman
+32.40 BSBody orc f
+32.70 BSWorn it_bonesetters_coat 1
+32.75 BSWorn it_bonesetters_gloves 1
+32.80 BSWorn it_bonesetters_trousers 1
+32.85 BSWorn it_bonesetters_boots 1
+32.90 BSWorn it_roadwardens_cloak 1
+32.95 BSSwayStatus
+33.00 BSSwayCam 180 350 112 98
+35.45 BSWornParts 0 4
+35.50 BSWornStatus
+35.55 BSGear unarmed 0
+35.60 BSSwayStatus
+35.65 BSSwayExpect cloak live 1 1
+35.70 shot armour_cloak_OrcWoman_back
+35.85 BSSwayCam 90 350 112 98
+36.45 shot armour_cloak_OrcWoman_side
+# ---- DraconidMan
+36.60 BSBody draconid m
+36.90 BSWorn it_bonesetters_coat 1
+36.95 BSWorn it_bonesetters_gloves 1
+37.00 BSWorn it_bonesetters_trousers 1
+37.05 BSWorn it_bonesetters_boots 1
+37.10 BSWorn it_roadwardens_cloak 1
+37.15 BSSwayStatus
+37.20 BSSwayCam 180 350 112 98
+39.65 BSWornParts 1 4
+39.70 BSWornStatus
+39.75 BSGear unarmed 0
+39.80 BSSwayStatus
+39.85 BSSwayExpect cloak live 1 1
+39.90 shot armour_cloak_DraconidMan_back
+40.05 BSSwayCam 90 350 112 98
+40.65 shot armour_cloak_DraconidMan_side
+# ---- DraconidWoman
+40.80 BSBody draconid f
+41.10 BSWorn it_bonesetters_coat 1
+41.15 BSWorn it_bonesetters_gloves 1
+41.20 BSWorn it_bonesetters_trousers 1
+41.25 BSWorn it_bonesetters_boots 1
+41.30 BSWorn it_roadwardens_cloak 1
+41.35 BSSwayStatus
+41.40 BSSwayCam 180 350 112 98
+43.85 BSWornParts 1 4
+43.90 BSWornStatus
+43.95 BSGear unarmed 0
+44.00 BSSwayStatus
+44.05 BSSwayExpect cloak live 1 1
+44.10 shot armour_cloak_DraconidWoman_back
+44.25 BSSwayCam 90 350 112 98
+44.85 shot armour_cloak_DraconidWoman_side
+# ---- WarPigMan
+45.00 BSBody warpig m
+45.30 BSWorn it_bonesetters_coat 1
+45.35 BSWorn it_bonesetters_gloves 1
+45.40 BSWorn it_bonesetters_trousers 1
+45.45 BSWorn it_bonesetters_boots 1
+45.50 BSWorn it_roadwardens_cloak 1
+45.55 BSSwayStatus
+45.60 BSSwayCam 180 350 112 98
+48.05 BSWornParts 1 4
+48.10 BSWornStatus
+48.15 BSGear unarmed 0
+48.20 BSSwayStatus
+48.25 BSSwayExpect cloak live 1 1
+48.30 shot armour_cloak_WarPigMan_back
+48.45 BSSwayCam 90 350 112 98
+49.05 shot armour_cloak_WarPigMan_side
+# ---- WarPigWoman
+49.20 BSBody warpig f
+49.50 BSWorn it_bonesetters_coat 1
+49.55 BSWorn it_bonesetters_gloves 1
+49.60 BSWorn it_bonesetters_trousers 1
+49.65 BSWorn it_bonesetters_boots 1
+49.70 BSWorn it_roadwardens_cloak 1
+49.75 BSSwayStatus
+49.80 BSSwayCam 180 350 112 98
+52.25 BSWornParts 1 4
+52.30 BSWornStatus
+52.35 BSGear unarmed 0
+52.40 BSSwayStatus
+52.45 BSSwayExpect cloak live 1 1
+52.50 shot armour_cloak_WarPigWoman_back
+52.65 BSSwayCam 90 350 112 98
+53.25 shot armour_cloak_WarPigWoman_side
+54.00 BSSwayCam 0 0 0 0
+54.40 quit

@@ -1,0 +1,54 @@
+# Read: the BSPerf lines in threes (median_fps, game_ms, render_ms, gpu_ms): the second three are the ride without the effects,
+6.00 BSWhere
+6.50 BSPerf 8
+# ---- The ride with the world's effects on: 46 s at a gallop east along the Riftway.
+15.00 BSTeleport -134860 51487 1400 -21
+15.50 BSLook -11.7 -6
+17.00 BSMount
+19.30 BSVfxWorld 1
+19.40 BSVfxStats 1
+19.50 BSDrive 1 0 0 46
+20.00 BSPerf 14
+34.50 BSPerf 14
+49.00 BSPerf 14
+64.00 BSWhere
+64.10 BSVfxWorld 1
+64.20 BSVfxStats 1
+# ---- The same ride with every effect off (BSVfx 0). Its ground is loaded by now: compare the medians, not the worst frames.
+66.00 BSVfx 0
+66.20 BSTeleport -134860 51487 1400 -21
+66.70 BSLook -11.7 -6
+70.50 BSDrive 1 0 0 46
+71.00 BSPerf 14
+85.50 BSPerf 14
+100.00 BSPerf 14
+115.00 BSWhere
+115.20 BSVfx 1
+# ---- And once more with them on, the ground loaded as for the ride without: the fair pair.
+116.20 BSTeleport -134860 51487 1400 -21
+116.70 BSLook -11.7 -6
+119.30 BSVfxWorld 1
+120.50 BSDrive 1 0 0 46
+121.00 BSPerf 14
+135.50 BSPerf 14
+150.00 BSPerf 14
+165.00 BSWhere
+165.10 BSVfxWorld 1
+165.20 BSVfxStats 1
+# ---- The ford of the ledge trail at a gallop, across and across again, with the effects on and then off.
+166.00 BSTeleport -140800 42700 1470 -5.0
+166.20 BSLook -5 -16
+172.00 BSPerf 5.5
+172.20 BSDrive 1 0 0 2.6
+175.00 BSTeleport -140800 42700 1470 -5.0
+175.20 BSDrive 1 0 0 2.6
+178.00 BSVfxWorld 1
+178.20 BSVfx 0
+178.40 BSTeleport -140800 42700 1470 -5.0
+179.00 BSPerf 5.5
+179.20 BSDrive 1 0 0 2.6
+182.00 BSTeleport -140800 42700 1470 -5.0
+182.20 BSDrive 1 0 0 2.6
+185.00 BSVfx 1
+185.20 BSAIStats
+186.00 quit

@@ -1,0 +1,70 @@
+# Roadside and sky limit. Matched packaged 3.9 and land game. First five from the rural roads.
+# One timing at the earlier Skysteps forest road camera. The glide uses the actual west wall jump.
+0.2 BSGraphicsPreset 3
+0.3 BSGraphics
+0.4 BSUIShow all 0
+0.5 BSUIOwnPlate 0
+0.6 BSAIClear
+0.7 BSDev time own
+0.8 BSGlideGrant 1
+0.9 BSWorldFillExpect 73300 4490
+1 BSDev goto -106401 46108 -123.78
+1.8 BSPhotoCamOver -107002 45209 344 -123.78 -6 0 53
+5.4 shot ways_harvest
+5.6 BSPhotoOff
+6 BSDev goto -94095 42973 48.77
+6.8 BSPhotoCamOver -93807 43302 253 48.77 -6 0 47
+10.4 shot ways_repair
+10.6 BSPhotoOff
+11 BSDev goto -76679 38425 54.5
+11.8 BSPhotoCamOver -76155 39160 253 54.5 -6 0 47
+15.4 shot ways_orchard
+15.6 BSPhotoOff
+16 BSDev goto -55096 9172 -42.51
+16.8 BSPhotoCamOver -55062 9141 253 -42.51 -6 0 47
+20.4 shot ways_timber
+20.6 BSPhotoOff
+21 BSDev goto 64031 21665 113.59
+21.8 BSPhotoCamOver 64031 21665 253 113.59 -6 0 47
+25.4 shot ways_rest
+25.6 BSPhotoOff
+26 BSDev goto 47893 -23525 -35
+31 BSLook -35 -10
+31.15 BSCombatWatch player 520 -35 -14
+33.5 BSPerf 6
+40.1 BSCombatWatchOff
+40.3 BSDev time dawn
+40.4 BSDev goto -2500 18000 125
+41.8 BSPhotoCam -2500 18000 5190 126 -1 0 62
+44.4 shot rim_pass
+44.6 BSPhotoOff
+44.8 BSDev time noon
+45 BSTeleport 1340 23489 7900 0
+46.5 BSPhotoCam 1275 23820 8430 116 -3 0 57
+49 shot rim_watch
+49.2 BSPhotoOff
+49.4 BSDev time own
+49.5 BSTeleport 82064 -42826 20652 164.5
+50.2 BSPhotoCam 81450 -42400 21800 131 -6 0 61
+53 shot rim_wall
+53.2 BSDev time golden
+53.5 BSPhotoCam 81500 -42700 48200 96 -6 0 51
+56 shot rim_high
+56.15 BSDev time dusk
+56.4 BSPhotoCam 81250 -42700 21800 173 -2 0 58
+59 shot rim_dusk
+59.2 BSDev time last_light
+61.7 shot rim_last
+61.9 BSPhotoOff
+62 BSDev time own
+62.2 BSTeleport 82064 -42826 20652 164.5
+62.6 BSLook 164.5 -16
+64.7 BSGlideBegin
+64.8 BSDrive 1 0 0 3.2
+68.8 BSGlideHome
+69 BSLook 156 -5
+70.2 BSWhere
+70.98 BSGlideExpect gliding 1
+71 shot rim_glide
+71.25 BSGraphicsReset
+71.7 quit

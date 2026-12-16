@@ -1,0 +1,44 @@
+#! -Extra -BSWindowSettings
+0.5  BSUIScale 1.0
+0.6  BSUIDebug 1
+1.0  BSCombatClass cl_knight
+1.2  BSCombatSpawn cr_glade_sheep 500 0
+2.6  BSUITarget nearest
+3.0  BSGraphicsWindow 2
+3.2  BSGraphicsSize 1920 1080
+# ---- 1920 x 1080
+5.0  BSGraphicsExpect viewwidth 1920
+5.2  BSUIPlaceTitle Dawnglade:Landing Green
+6.2  BSUIState
+6.4  BSUITitleCheck
+6.5  shot ui_title_top_01_place_1920x1080
+10.0 BSCombatLevel 1
+10.2 BSCombatXp 100 None 2
+11.2 BSUITitleCheck
+11.3 shot ui_title_top_02_level_1920x1080
+# ---- 1600 x 900, with a toast standing under the title
+15.8 BSGraphicsSize 1600 900
+17.8 BSGraphicsExpect viewwidth 1600
+18.0 BSUIPlaceTitle Dawnglade:Landing Green
+18.2 BSUIToast A viewpoint found:The Sixth Chair's roof
+19.0 BSUIState
+19.2 BSUITitleCheck
+19.3 shot ui_title_top_03_place_and_toast_1600x900
+22.8 BSCombatLevel 1
+23.0 BSCombatXp 100 None 2
+24.0 BSUITitleCheck
+24.1 shot ui_title_top_04_level_1600x900
+# ---- 1280 x 720
+28.6 BSGraphicsSize 1280 720
+30.6 BSGraphicsExpect viewwidth 1280
+30.8 BSUIPlaceTitle Dawnglade:Landing Green
+31.8 BSUIState
+32.0 BSUITitleCheck
+32.1 shot ui_title_top_05_place_1280x720
+35.6 BSCombatLevel 1
+35.8 BSCombatXp 100 None 2
+36.8 BSUITitleCheck
+36.9 shot ui_title_top_06_level_1280x720
+# ---- back to the window it began in
+41.0 BSGraphicsSize 1920 1080
+43.0 quit

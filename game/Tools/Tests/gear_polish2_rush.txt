@@ -1,0 +1,1118 @@
+# Read: every BSGearExpect lean 45 ends in "yes, it is N degrees" (the shield's longest side from upright, every
+# Run: python Tools/run_batch.py --name rush --test gear_polish2_rush --timeout 600 --keep "BSGearExpect|BSBagExpect|slot 2|NO SUCH|rror"
+0.5 BSUIShow all 0
+0.6 BSUIOwnPlate 0
+0.8 BSCombatLog 1
+1.0 BSTeleport -3000 -3000 100 180
+# ---- light_elf m, it_eaglewall_shield
+2.00 BSCombatClear
+2.05 BSSlomo 1
+2.10 BSTeleport -3000 -3000 100 180
+2.20 BSCombatClass cl_knight
+2.30 BSBody light_elf m cl_knight
+2.40 BSCombatLevel 10
+2.45 BSCombatBranch a
+2.50 BSCombatHealth 99999
+2.55 BSBagGive it_eaglewall_shield 1
+2.65 BSBagUse it_eaglewall_shield Done
+2.75 BSBagExpect worn.off_hand it_eaglewall_shield
+2.80 BSGear None 1
+3.10 BSCombatSpawn cr_meadow_horse 900 0
+3.50 BSCombatTargetNearest cr_meadow_horse 3000
+3.55 BSCombatTargetHealth 99999
+3.60 BSCombatFaceTarget
+4.30 BSGear
+4.35 BSGearExpect lean 45
+4.40 BSSwayCam 285 480 120 100
+4.50 BSSlomo 0.25
+4.55 BSCombatStatus
+4.60 BSCombatUse 2
+4.62 BSGearExpect lean 45
+4.65 BSGearExpect lean 45
+4.68 BSGearExpect lean 45
+4.70 BSGearExpect lean 45
+4.70 BSGearExpect clip Attack1HShield
+4.72 BSGearExpect lean 45
+4.75 BSGearExpect lean 45
+4.75 shot gear_polish2_rush_01_light_elf_m_eaglewall_1_off
+4.78 BSGearExpect lean 45
+4.80 BSGearExpect lean 45
+4.83 BSGearExpect lean 45
+4.85 BSGearExpect lean 45
+4.88 BSGearExpect lean 45
+4.90 BSGearExpect lean 45
+4.93 BSGearExpect lean 45
+4.93 shot gear_polish2_rush_01_light_elf_m_eaglewall_2_run
+4.95 BSGearExpect lean 45
+4.97 BSGearExpect lean 45
+5.00 BSGearExpect lean 45
+5.00 BSGearExpect clip Attack1HShield
+5.03 BSGearExpect lean 45
+5.05 BSGearExpect lean 45
+5.07 shot gear_polish2_rush_01_light_elf_m_eaglewall_3_blow
+5.08 BSGearExpect lean 45
+5.10 BSGearExpect lean 45
+5.12 BSGearExpect lean 45
+5.15 BSGearExpect lean 45
+5.18 BSGearExpect lean 45
+5.20 BSGearExpect lean 45
+5.22 BSGearExpect lean 45
+5.25 BSGearExpect lean 45
+5.28 BSGearExpect lean 45
+5.30 BSGearExpect lean 45
+5.33 BSGearExpect lean 45
+5.35 BSGearExpect lean 45
+5.37 shot gear_polish2_rush_01_light_elf_m_eaglewall_4_after
+5.38 BSGearExpect lean 45
+5.40 BSGearExpect lean 45
+5.43 BSGearExpect lean 45
+5.45 BSGearExpect lean 45
+5.47 BSGearExpect lean 45
+5.50 BSGearExpect lean 45
+5.53 BSGearExpect lean 45
+5.55 BSGearExpect lean 45
+5.58 BSGearExpect lean 45
+5.60 BSGearExpect lean 45
+5.62 BSGearExpect lean 45
+5.65 BSGearExpect lean 45
+5.67 BSGearExpect lean 45
+5.70 BSGearExpect lean 45
+5.72 BSGearExpect lean 45
+5.75 BSGearExpect lean 45
+5.78 BSGearExpect lean 45
+5.80 BSGearExpect lean 45
+5.83 BSGearExpect lean 45
+5.85 BSGearExpect lean 45
+5.88 BSGearExpect lean 45
+5.90 BSGearExpect lean 45
+5.93 BSGearExpect lean 45
+5.95 BSGearExpect lean 45
+5.97 BSGearExpect lean 45
+6.00 BSGearExpect lean 45
+6.10 BSCombatClear
+6.15 BSSlomo 1
+6.20 BSGear
+6.25 BSSwayCam 0 0
+# ---- light_elf f, it_eaglewall_shield
+6.65 BSCombatClear
+6.70 BSSlomo 1
+6.75 BSTeleport -3000 -3000 100 180
+6.85 BSCombatClass cl_knight
+6.95 BSBody light_elf f cl_knight
+7.05 BSCombatLevel 10
+7.10 BSCombatBranch a
+7.15 BSCombatHealth 99999
+7.20 BSBagGive it_eaglewall_shield 1
+7.30 BSBagUse it_eaglewall_shield Done
+7.40 BSBagExpect worn.off_hand it_eaglewall_shield
+7.45 BSGear None 1
+7.75 BSCombatSpawn cr_meadow_horse 900 0
+8.15 BSCombatTargetNearest cr_meadow_horse 3000
+8.20 BSCombatTargetHealth 99999
+8.25 BSCombatFaceTarget
+8.95 BSGear
+9.00 BSGearExpect lean 45
+9.05 BSSwayCam 285 480 120 100
+9.15 BSSlomo 0.25
+9.25 BSCombatUse 2
+9.27 BSGearExpect lean 45
+9.30 BSGearExpect lean 45
+9.32 BSGearExpect lean 45
+9.35 BSGearExpect lean 45
+9.35 BSGearExpect clip Attack1HShield
+9.38 BSGearExpect lean 45
+9.40 BSGearExpect lean 45
+9.40 shot gear_polish2_rush_02_light_elf_f_eaglewall_1_off
+9.42 BSGearExpect lean 45
+9.45 BSGearExpect lean 45
+9.47 BSGearExpect lean 45
+9.50 BSGearExpect lean 45
+9.52 BSGearExpect lean 45
+9.55 BSGearExpect lean 45
+9.57 BSGearExpect lean 45
+9.58 shot gear_polish2_rush_02_light_elf_f_eaglewall_2_run
+9.60 BSGearExpect lean 45
+9.62 BSGearExpect lean 45
+9.65 BSGearExpect lean 45
+9.65 BSGearExpect clip Attack1HShield
+9.68 BSGearExpect lean 45
+9.70 BSGearExpect lean 45
+9.72 shot gear_polish2_rush_02_light_elf_f_eaglewall_3_blow
+9.72 BSGearExpect lean 45
+9.75 BSGearExpect lean 45
+9.77 BSGearExpect lean 45
+9.80 BSGearExpect lean 45
+9.82 BSGearExpect lean 45
+9.85 BSGearExpect lean 45
+9.88 BSGearExpect lean 45
+9.90 BSGearExpect lean 45
+9.93 BSGearExpect lean 45
+9.95 BSGearExpect lean 45
+9.97 BSGearExpect lean 45
+10.00 BSGearExpect lean 45
+10.02 shot gear_polish2_rush_02_light_elf_f_eaglewall_4_after
+10.02 BSGearExpect lean 45
+10.05 BSGearExpect lean 45
+10.07 BSGearExpect lean 45
+10.10 BSGearExpect lean 45
+10.12 BSGearExpect lean 45
+10.15 BSGearExpect lean 45
+10.18 BSGearExpect lean 45
+10.20 BSGearExpect lean 45
+10.22 BSGearExpect lean 45
+10.25 BSGearExpect lean 45
+10.27 BSGearExpect lean 45
+10.30 BSGearExpect lean 45
+10.32 BSGearExpect lean 45
+10.35 BSGearExpect lean 45
+10.38 BSGearExpect lean 45
+10.40 BSGearExpect lean 45
+10.43 BSGearExpect lean 45
+10.45 BSGearExpect lean 45
+10.47 BSGearExpect lean 45
+10.50 BSGearExpect lean 45
+10.52 BSGearExpect lean 45
+10.55 BSGearExpect lean 45
+10.57 BSGearExpect lean 45
+10.60 BSGearExpect lean 45
+10.62 BSGearExpect lean 45
+10.65 BSGearExpect lean 45
+10.75 BSCombatClear
+10.80 BSSlomo 1
+10.85 BSGear
+10.90 BSSwayCam 0 0
+# ---- dark_elf m, it_eaglewall_shield
+11.30 BSCombatClear
+11.35 BSSlomo 1
+11.40 BSTeleport -3000 -3000 100 180
+11.50 BSCombatClass cl_knight
+11.60 BSBody dark_elf m cl_knight
+11.70 BSCombatLevel 10
+11.75 BSCombatBranch a
+11.80 BSCombatHealth 99999
+11.85 BSBagGive it_eaglewall_shield 1
+11.95 BSBagUse it_eaglewall_shield Done
+12.05 BSBagExpect worn.off_hand it_eaglewall_shield
+12.10 BSGear None 1
+12.40 BSCombatSpawn cr_meadow_horse 900 0
+12.80 BSCombatTargetNearest cr_meadow_horse 3000
+12.85 BSCombatTargetHealth 99999
+12.90 BSCombatFaceTarget
+13.60 BSGear
+13.65 BSGearExpect lean 45
+13.70 BSSwayCam 285 480 120 100
+13.80 BSSlomo 0.25
+13.90 BSCombatUse 2
+13.92 BSGearExpect lean 45
+13.95 BSGearExpect lean 45
+13.97 BSGearExpect lean 45
+14.00 BSGearExpect lean 45
+14.00 BSGearExpect clip Attack1HShield
+14.02 BSGearExpect lean 45
+14.05 BSGearExpect lean 45
+14.05 shot gear_polish2_rush_03_dark_elf_m_eaglewall_1_off
+14.07 BSGearExpect lean 45
+14.10 BSGearExpect lean 45
+14.12 BSGearExpect lean 45
+14.15 BSGearExpect lean 45
+14.17 BSGearExpect lean 45
+14.20 BSGearExpect lean 45
+14.22 BSGearExpect lean 45
+14.23 shot gear_polish2_rush_03_dark_elf_m_eaglewall_2_run
+14.25 BSGearExpect lean 45
+14.27 BSGearExpect lean 45
+14.30 BSGearExpect lean 45
+14.30 BSGearExpect clip Attack1HShield
+14.32 BSGearExpect lean 45
+14.35 BSGearExpect lean 45
+14.37 shot gear_polish2_rush_03_dark_elf_m_eaglewall_3_blow
+14.38 BSGearExpect lean 45
+14.40 BSGearExpect lean 45
+14.42 BSGearExpect lean 45
+14.45 BSGearExpect lean 45
+14.47 BSGearExpect lean 45
+14.50 BSGearExpect lean 45
+14.52 BSGearExpect lean 45
+14.55 BSGearExpect lean 45
+14.57 BSGearExpect lean 45
+14.60 BSGearExpect lean 45
+14.62 BSGearExpect lean 45
+14.65 BSGearExpect lean 45
+14.67 shot gear_polish2_rush_03_dark_elf_m_eaglewall_4_after
+14.67 BSGearExpect lean 45
+14.70 BSGearExpect lean 45
+14.72 BSGearExpect lean 45
+14.75 BSGearExpect lean 45
+14.77 BSGearExpect lean 45
+14.80 BSGearExpect lean 45
+14.82 BSGearExpect lean 45
+14.85 BSGearExpect lean 45
+14.88 BSGearExpect lean 45
+14.90 BSGearExpect lean 45
+14.92 BSGearExpect lean 45
+14.95 BSGearExpect lean 45
+14.97 BSGearExpect lean 45
+15.00 BSGearExpect lean 45
+15.02 BSGearExpect lean 45
+15.05 BSGearExpect lean 45
+15.07 BSGearExpect lean 45
+15.10 BSGearExpect lean 45
+15.12 BSGearExpect lean 45
+15.15 BSGearExpect lean 45
+15.17 BSGearExpect lean 45
+15.20 BSGearExpect lean 45
+15.22 BSGearExpect lean 45
+15.25 BSGearExpect lean 45
+15.27 BSGearExpect lean 45
+15.30 BSGearExpect lean 45
+15.40 BSCombatClear
+15.45 BSSlomo 1
+15.50 BSGear
+15.55 BSSwayCam 0 0
+# ---- dark_elf f, it_eaglewall_shield
+15.95 BSCombatClear
+16.00 BSSlomo 1
+16.05 BSTeleport -3000 -3000 100 180
+16.15 BSCombatClass cl_knight
+16.25 BSBody dark_elf f cl_knight
+16.35 BSCombatLevel 10
+16.40 BSCombatBranch a
+16.45 BSCombatHealth 99999
+16.50 BSBagGive it_eaglewall_shield 1
+16.60 BSBagUse it_eaglewall_shield Done
+16.70 BSBagExpect worn.off_hand it_eaglewall_shield
+16.75 BSGear None 1
+17.05 BSCombatSpawn cr_meadow_horse 900 0
+17.45 BSCombatTargetNearest cr_meadow_horse 3000
+17.50 BSCombatTargetHealth 99999
+17.55 BSCombatFaceTarget
+18.25 BSGear
+18.30 BSGearExpect lean 45
+18.35 BSSwayCam 285 480 120 100
+18.45 BSSlomo 0.25
+18.55 BSCombatUse 2
+18.57 BSGearExpect lean 45
+18.60 BSGearExpect lean 45
+18.62 BSGearExpect lean 45
+18.65 BSGearExpect lean 45
+18.65 BSGearExpect clip Attack1HShield
+18.68 BSGearExpect lean 45
+18.70 BSGearExpect lean 45
+18.70 shot gear_polish2_rush_04_dark_elf_f_eaglewall_1_off
+18.72 BSGearExpect lean 45
+18.75 BSGearExpect lean 45
+18.77 BSGearExpect lean 45
+18.80 BSGearExpect lean 45
+18.82 BSGearExpect lean 45
+18.85 BSGearExpect lean 45
+18.88 BSGearExpect lean 45
+18.88 shot gear_polish2_rush_04_dark_elf_f_eaglewall_2_run
+18.90 BSGearExpect lean 45
+18.93 BSGearExpect lean 45
+18.95 BSGearExpect lean 45
+18.95 BSGearExpect clip Attack1HShield
+18.98 BSGearExpect lean 45
+19.00 BSGearExpect lean 45
+19.02 shot gear_polish2_rush_04_dark_elf_f_eaglewall_3_blow
+19.02 BSGearExpect lean 45
+19.05 BSGearExpect lean 45
+19.07 BSGearExpect lean 45
+19.10 BSGearExpect lean 45
+19.12 BSGearExpect lean 45
+19.15 BSGearExpect lean 45
+19.18 BSGearExpect lean 45
+19.20 BSGearExpect lean 45
+19.23 BSGearExpect lean 45
+19.25 BSGearExpect lean 45
+19.27 BSGearExpect lean 45
+19.30 BSGearExpect lean 45
+19.32 shot gear_polish2_rush_04_dark_elf_f_eaglewall_4_after
+19.32 BSGearExpect lean 45
+19.35 BSGearExpect lean 45
+19.38 BSGearExpect lean 45
+19.40 BSGearExpect lean 45
+19.43 BSGearExpect lean 45
+19.45 BSGearExpect lean 45
+19.48 BSGearExpect lean 45
+19.50 BSGearExpect lean 45
+19.52 BSGearExpect lean 45
+19.55 BSGearExpect lean 45
+19.57 BSGearExpect lean 45
+19.60 BSGearExpect lean 45
+19.62 BSGearExpect lean 45
+19.65 BSGearExpect lean 45
+19.68 BSGearExpect lean 45
+19.70 BSGearExpect lean 45
+19.73 BSGearExpect lean 45
+19.75 BSGearExpect lean 45
+19.77 BSGearExpect lean 45
+19.80 BSGearExpect lean 45
+19.82 BSGearExpect lean 45
+19.85 BSGearExpect lean 45
+19.88 BSGearExpect lean 45
+19.90 BSGearExpect lean 45
+19.93 BSGearExpect lean 45
+19.95 BSGearExpect lean 45
+20.05 BSCombatClear
+20.10 BSSlomo 1
+20.15 BSGear
+20.20 BSSwayCam 0 0
+# ---- human m, it_eaglewall_shield
+20.60 BSCombatClear
+20.65 BSSlomo 1
+20.70 BSTeleport -3000 -3000 100 180
+20.80 BSCombatClass cl_knight
+20.90 BSBody human m cl_knight
+21.00 BSCombatLevel 10
+21.05 BSCombatBranch a
+21.10 BSCombatHealth 99999
+21.15 BSBagGive it_eaglewall_shield 1
+21.25 BSBagUse it_eaglewall_shield Done
+21.35 BSBagExpect worn.off_hand it_eaglewall_shield
+21.40 BSGear None 1
+21.70 BSCombatSpawn cr_meadow_horse 900 0
+22.10 BSCombatTargetNearest cr_meadow_horse 3000
+22.15 BSCombatTargetHealth 99999
+22.20 BSCombatFaceTarget
+22.90 BSGear
+22.95 BSGearExpect lean 45
+23.00 BSSwayCam 285 480 120 100
+23.10 BSSlomo 0.25
+23.20 BSCombatUse 2
+23.22 BSGearExpect lean 45
+23.25 BSGearExpect lean 45
+23.27 BSGearExpect lean 45
+23.30 BSGearExpect lean 45
+23.30 BSGearExpect clip Attack1HShield
+23.32 BSGearExpect lean 45
+23.35 BSGearExpect lean 45
+23.35 shot gear_polish2_rush_05_human_m_eaglewall_1_off
+23.37 BSGearExpect lean 45
+23.40 BSGearExpect lean 45
+23.42 BSGearExpect lean 45
+23.45 BSGearExpect lean 45
+23.47 BSGearExpect lean 45
+23.50 BSGearExpect lean 45
+23.52 BSGearExpect lean 45
+23.53 shot gear_polish2_rush_05_human_m_eaglewall_2_run
+23.55 BSGearExpect lean 45
+23.57 BSGearExpect lean 45
+23.60 BSGearExpect lean 45
+23.60 BSGearExpect clip Attack1HShield
+23.62 BSGearExpect lean 45
+23.65 BSGearExpect lean 45
+23.67 shot gear_polish2_rush_05_human_m_eaglewall_3_blow
+23.67 BSGearExpect lean 45
+23.70 BSGearExpect lean 45
+23.72 BSGearExpect lean 45
+23.75 BSGearExpect lean 45
+23.77 BSGearExpect lean 45
+23.80 BSGearExpect lean 45
+23.82 BSGearExpect lean 45
+23.85 BSGearExpect lean 45
+23.88 BSGearExpect lean 45
+23.90 BSGearExpect lean 45
+23.92 BSGearExpect lean 45
+23.95 BSGearExpect lean 45
+23.97 shot gear_polish2_rush_05_human_m_eaglewall_4_after
+23.97 BSGearExpect lean 45
+24.00 BSGearExpect lean 45
+24.02 BSGearExpect lean 45
+24.05 BSGearExpect lean 45
+24.07 BSGearExpect lean 45
+24.10 BSGearExpect lean 45
+24.12 BSGearExpect lean 45
+24.15 BSGearExpect lean 45
+24.17 BSGearExpect lean 45
+24.20 BSGearExpect lean 45
+24.22 BSGearExpect lean 45
+24.25 BSGearExpect lean 45
+24.27 BSGearExpect lean 45
+24.30 BSGearExpect lean 45
+24.32 BSGearExpect lean 45
+24.35 BSGearExpect lean 45
+24.38 BSGearExpect lean 45
+24.40 BSGearExpect lean 45
+24.42 BSGearExpect lean 45
+24.45 BSGearExpect lean 45
+24.47 BSGearExpect lean 45
+24.50 BSGearExpect lean 45
+24.52 BSGearExpect lean 45
+24.55 BSGearExpect lean 45
+24.57 BSGearExpect lean 45
+24.60 BSGearExpect lean 45
+24.65 BSCombatClear
+24.67 BSCombatSpawn cr_meadow_horse 220 0
+24.71 BSCombatTargetNearest cr_meadow_horse 1000
+24.73 BSCombatTargetHealth 99999
+24.75 BSCombatFaceTarget
+24.80 BSCombatUse 1
+24.85 BSGearExpect lean 180
+24.90 BSGearExpect clip Attack1H
+24.90 BSGearExpect lean 180
+24.95 BSGearExpect lean 180
+25.00 BSGearExpect lean 180
+25.05 BSGearExpect lean 180
+25.10 BSGearExpect lean 180
+25.15 BSGearExpect lean 180
+25.20 BSGearExpect clip Attack1H
+25.20 BSGearExpect lean 180
+25.25 BSGearExpect lean 180
+25.27 shot gear_polish2_rush_05_human_m_eaglewall_5_hew
+25.30 BSGearExpect lean 180
+25.35 BSGearExpect lean 180
+25.40 BSGearExpect lean 180
+25.45 BSGearExpect lean 180
+25.50 BSGearExpect lean 180
+25.55 BSGearExpect lean 180
+25.60 BSGearExpect lean 180
+25.65 BSGearExpect lean 180
+25.70 BSGearExpect lean 180
+25.85 BSCombatClear
+25.90 BSSlomo 1
+25.95 BSGear
+26.00 BSSwayCam 0 0
+# ---- human f, it_eaglewall_shield
+26.40 BSCombatClear
+26.45 BSSlomo 1
+26.50 BSTeleport -3000 -3000 100 180
+26.60 BSCombatClass cl_knight
+26.70 BSBody human f cl_knight
+26.80 BSCombatLevel 10
+26.85 BSCombatBranch a
+26.90 BSCombatHealth 99999
+26.95 BSBagGive it_eaglewall_shield 1
+27.05 BSBagUse it_eaglewall_shield Done
+27.15 BSBagExpect worn.off_hand it_eaglewall_shield
+27.20 BSGear None 1
+27.50 BSCombatSpawn cr_meadow_horse 900 0
+27.90 BSCombatTargetNearest cr_meadow_horse 3000
+27.95 BSCombatTargetHealth 99999
+28.00 BSCombatFaceTarget
+28.70 BSGear
+28.75 BSGearExpect lean 45
+28.80 BSSwayCam 285 480 120 100
+28.90 BSSlomo 0.25
+29.00 BSCombatUse 2
+29.02 BSGearExpect lean 45
+29.05 BSGearExpect lean 45
+29.07 BSGearExpect lean 45
+29.10 BSGearExpect lean 45
+29.10 BSGearExpect clip Attack1HShield
+29.12 BSGearExpect lean 45
+29.15 BSGearExpect lean 45
+29.15 shot gear_polish2_rush_06_human_f_eaglewall_1_off
+29.17 BSGearExpect lean 45
+29.20 BSGearExpect lean 45
+29.22 BSGearExpect lean 45
+29.25 BSGearExpect lean 45
+29.27 BSGearExpect lean 45
+29.30 BSGearExpect lean 45
+29.32 BSGearExpect lean 45
+29.33 shot gear_polish2_rush_06_human_f_eaglewall_2_run
+29.35 BSGearExpect lean 45
+29.38 BSGearExpect lean 45
+29.40 BSGearExpect lean 45
+29.40 BSGearExpect clip Attack1HShield
+29.42 BSGearExpect lean 45
+29.45 BSGearExpect lean 45
+29.47 shot gear_polish2_rush_06_human_f_eaglewall_3_blow
+29.47 BSGearExpect lean 45
+29.50 BSGearExpect lean 45
+29.52 BSGearExpect lean 45
+29.55 BSGearExpect lean 45
+29.57 BSGearExpect lean 45
+29.60 BSGearExpect lean 45
+29.62 BSGearExpect lean 45
+29.65 BSGearExpect lean 45
+29.67 BSGearExpect lean 45
+29.70 BSGearExpect lean 45
+29.72 BSGearExpect lean 45
+29.75 BSGearExpect lean 45
+29.77 shot gear_polish2_rush_06_human_f_eaglewall_4_after
+29.77 BSGearExpect lean 45
+29.80 BSGearExpect lean 45
+29.82 BSGearExpect lean 45
+29.85 BSGearExpect lean 45
+29.88 BSGearExpect lean 45
+29.90 BSGearExpect lean 45
+29.92 BSGearExpect lean 45
+29.95 BSGearExpect lean 45
+29.97 BSGearExpect lean 45
+30.00 BSGearExpect lean 45
+30.02 BSGearExpect lean 45
+30.05 BSGearExpect lean 45
+30.07 BSGearExpect lean 45
+30.10 BSGearExpect lean 45
+30.12 BSGearExpect lean 45
+30.15 BSGearExpect lean 45
+30.17 BSGearExpect lean 45
+30.20 BSGearExpect lean 45
+30.22 BSGearExpect lean 45
+30.25 BSGearExpect lean 45
+30.27 BSGearExpect lean 45
+30.30 BSGearExpect lean 45
+30.32 BSGearExpect lean 45
+30.35 BSGearExpect lean 45
+30.38 BSGearExpect lean 45
+30.40 BSGearExpect lean 45
+30.50 BSCombatClear
+30.55 BSSlomo 1
+30.60 BSGear
+30.65 BSSwayCam 0 0
+# ---- orc m, it_eaglewall_shield
+31.05 BSCombatClear
+31.10 BSSlomo 1
+31.15 BSTeleport -3000 -3000 100 180
+31.25 BSCombatClass cl_knight
+31.35 BSBody orc m cl_knight
+31.45 BSCombatLevel 10
+31.50 BSCombatBranch a
+31.55 BSCombatHealth 99999
+31.60 BSBagGive it_eaglewall_shield 1
+31.70 BSBagUse it_eaglewall_shield Done
+31.80 BSBagExpect worn.off_hand it_eaglewall_shield
+31.85 BSGear None 1
+32.15 BSCombatSpawn cr_meadow_horse 900 0
+32.55 BSCombatTargetNearest cr_meadow_horse 3000
+32.60 BSCombatTargetHealth 99999
+32.65 BSCombatFaceTarget
+33.35 BSGear
+33.40 BSGearExpect lean 45
+33.45 BSSwayCam 285 480 120 100
+33.55 BSSlomo 0.25
+33.65 BSCombatUse 2
+33.67 BSGearExpect lean 45
+33.70 BSGearExpect lean 45
+33.72 BSGearExpect lean 45
+33.75 BSGearExpect lean 45
+33.75 BSGearExpect clip Attack1HShield
+33.77 BSGearExpect lean 45
+33.80 BSGearExpect lean 45
+33.80 shot gear_polish2_rush_07_orc_m_eaglewall_1_off
+33.82 BSGearExpect lean 45
+33.85 BSGearExpect lean 45
+33.88 BSGearExpect lean 45
+33.90 BSGearExpect lean 45
+33.92 BSGearExpect lean 45
+33.95 BSGearExpect lean 45
+33.97 BSGearExpect lean 45
+33.98 shot gear_polish2_rush_07_orc_m_eaglewall_2_run
+34.00 BSGearExpect lean 45
+34.02 BSGearExpect lean 45
+34.05 BSGearExpect lean 45
+34.05 BSGearExpect clip Attack1HShield
+34.07 BSGearExpect lean 45
+34.10 BSGearExpect lean 45
+34.12 shot gear_polish2_rush_07_orc_m_eaglewall_3_blow
+34.12 BSGearExpect lean 45
+34.15 BSGearExpect lean 45
+34.17 BSGearExpect lean 45
+34.20 BSGearExpect lean 45
+34.22 BSGearExpect lean 45
+34.25 BSGearExpect lean 45
+34.27 BSGearExpect lean 45
+34.30 BSGearExpect lean 45
+34.32 BSGearExpect lean 45
+34.35 BSGearExpect lean 45
+34.38 BSGearExpect lean 45
+34.40 BSGearExpect lean 45
+34.42 shot gear_polish2_rush_07_orc_m_eaglewall_4_after
+34.42 BSGearExpect lean 45
+34.45 BSGearExpect lean 45
+34.47 BSGearExpect lean 45
+34.50 BSGearExpect lean 45
+34.52 BSGearExpect lean 45
+34.55 BSGearExpect lean 45
+34.57 BSGearExpect lean 45
+34.60 BSGearExpect lean 45
+34.62 BSGearExpect lean 45
+34.65 BSGearExpect lean 45
+34.67 BSGearExpect lean 45
+34.70 BSGearExpect lean 45
+34.72 BSGearExpect lean 45
+34.75 BSGearExpect lean 45
+34.77 BSGearExpect lean 45
+34.80 BSGearExpect lean 45
+34.82 BSGearExpect lean 45
+34.85 BSGearExpect lean 45
+34.88 BSGearExpect lean 45
+34.90 BSGearExpect lean 45
+34.92 BSGearExpect lean 45
+34.95 BSGearExpect lean 45
+34.97 BSGearExpect lean 45
+35.00 BSGearExpect lean 45
+35.02 BSGearExpect lean 45
+35.05 BSGearExpect lean 45
+35.15 BSCombatClear
+35.20 BSSlomo 1
+35.25 BSGear
+35.30 BSSwayCam 0 0
+# ---- orc f, it_eaglewall_shield
+35.70 BSCombatClear
+35.75 BSSlomo 1
+35.80 BSTeleport -3000 -3000 100 180
+35.90 BSCombatClass cl_knight
+36.00 BSBody orc f cl_knight
+36.10 BSCombatLevel 10
+36.15 BSCombatBranch a
+36.20 BSCombatHealth 99999
+36.25 BSBagGive it_eaglewall_shield 1
+36.35 BSBagUse it_eaglewall_shield Done
+36.45 BSBagExpect worn.off_hand it_eaglewall_shield
+36.50 BSGear None 1
+36.80 BSCombatSpawn cr_meadow_horse 900 0
+37.20 BSCombatTargetNearest cr_meadow_horse 3000
+37.25 BSCombatTargetHealth 99999
+37.30 BSCombatFaceTarget
+38.00 BSGear
+38.05 BSGearExpect lean 45
+38.10 BSSwayCam 285 480 120 100
+38.20 BSSlomo 0.25
+38.30 BSCombatUse 2
+38.32 BSGearExpect lean 45
+38.35 BSGearExpect lean 45
+38.37 BSGearExpect lean 45
+38.40 BSGearExpect lean 45
+38.40 BSGearExpect clip Attack1HShield
+38.42 BSGearExpect lean 45
+38.45 BSGearExpect lean 45
+38.45 shot gear_polish2_rush_08_orc_f_eaglewall_1_off
+38.47 BSGearExpect lean 45
+38.50 BSGearExpect lean 45
+38.52 BSGearExpect lean 45
+38.55 BSGearExpect lean 45
+38.57 BSGearExpect lean 45
+38.60 BSGearExpect lean 45
+38.62 BSGearExpect lean 45
+38.63 shot gear_polish2_rush_08_orc_f_eaglewall_2_run
+38.65 BSGearExpect lean 45
+38.67 BSGearExpect lean 45
+38.70 BSGearExpect lean 45
+38.70 BSGearExpect clip Attack1HShield
+38.72 BSGearExpect lean 45
+38.75 BSGearExpect lean 45
+38.77 shot gear_polish2_rush_08_orc_f_eaglewall_3_blow
+38.77 BSGearExpect lean 45
+38.80 BSGearExpect lean 45
+38.82 BSGearExpect lean 45
+38.85 BSGearExpect lean 45
+38.87 BSGearExpect lean 45
+38.90 BSGearExpect lean 45
+38.92 BSGearExpect lean 45
+38.95 BSGearExpect lean 45
+38.97 BSGearExpect lean 45
+39.00 BSGearExpect lean 45
+39.02 BSGearExpect lean 45
+39.05 BSGearExpect lean 45
+39.07 shot gear_polish2_rush_08_orc_f_eaglewall_4_after
+39.07 BSGearExpect lean 45
+39.10 BSGearExpect lean 45
+39.12 BSGearExpect lean 45
+39.15 BSGearExpect lean 45
+39.17 BSGearExpect lean 45
+39.20 BSGearExpect lean 45
+39.22 BSGearExpect lean 45
+39.25 BSGearExpect lean 45
+39.27 BSGearExpect lean 45
+39.30 BSGearExpect lean 45
+39.32 BSGearExpect lean 45
+39.35 BSGearExpect lean 45
+39.37 BSGearExpect lean 45
+39.40 BSGearExpect lean 45
+39.42 BSGearExpect lean 45
+39.45 BSGearExpect lean 45
+39.47 BSGearExpect lean 45
+39.50 BSGearExpect lean 45
+39.52 BSGearExpect lean 45
+39.55 BSGearExpect lean 45
+39.57 BSGearExpect lean 45
+39.60 BSGearExpect lean 45
+39.62 BSGearExpect lean 45
+39.65 BSGearExpect lean 45
+39.67 BSGearExpect lean 45
+39.70 BSGearExpect lean 45
+39.75 BSCombatClear
+39.77 BSCombatSpawn cr_meadow_horse 220 0
+39.81 BSCombatTargetNearest cr_meadow_horse 1000
+39.83 BSCombatTargetHealth 99999
+39.85 BSCombatFaceTarget
+39.90 BSCombatUse 1
+39.95 BSGearExpect lean 180
+40.00 BSGearExpect clip Attack1H
+40.00 BSGearExpect lean 180
+40.05 BSGearExpect lean 180
+40.10 BSGearExpect lean 180
+40.15 BSGearExpect lean 180
+40.20 BSGearExpect lean 180
+40.25 BSGearExpect lean 180
+40.30 BSGearExpect clip Attack1H
+40.30 BSGearExpect lean 180
+40.35 BSGearExpect lean 180
+40.37 shot gear_polish2_rush_08_orc_f_eaglewall_5_hew
+40.40 BSGearExpect lean 180
+40.45 BSGearExpect lean 180
+40.50 BSGearExpect lean 180
+40.55 BSGearExpect lean 180
+40.60 BSGearExpect lean 180
+40.65 BSGearExpect lean 180
+40.70 BSGearExpect lean 180
+40.75 BSGearExpect lean 180
+40.80 BSGearExpect lean 180
+40.95 BSCombatClear
+41.00 BSSlomo 1
+41.05 BSGear
+41.10 BSSwayCam 0 0
+# ---- draconid m, it_eaglewall_shield
+41.50 BSCombatClear
+41.55 BSSlomo 1
+41.60 BSTeleport -3000 -3000 100 180
+41.70 BSCombatClass cl_knight
+41.80 BSBody draconid m cl_knight
+41.90 BSCombatLevel 10
+41.95 BSCombatBranch a
+42.00 BSCombatHealth 99999
+42.05 BSBagGive it_eaglewall_shield 1
+42.15 BSBagUse it_eaglewall_shield Done
+42.25 BSBagExpect worn.off_hand it_eaglewall_shield
+42.30 BSGear None 1
+42.60 BSCombatSpawn cr_meadow_horse 900 0
+43.00 BSCombatTargetNearest cr_meadow_horse 3000
+43.05 BSCombatTargetHealth 99999
+43.10 BSCombatFaceTarget
+43.80 BSGear
+43.85 BSGearExpect lean 45
+43.90 BSSwayCam 285 480 120 100
+44.00 BSSlomo 0.25
+44.10 BSCombatUse 2
+44.12 BSGearExpect lean 45
+44.15 BSGearExpect lean 45
+44.17 BSGearExpect lean 45
+44.20 BSGearExpect lean 45
+44.20 BSGearExpect clip Attack1HShield
+44.22 BSGearExpect lean 45
+44.25 BSGearExpect lean 45
+44.25 shot gear_polish2_rush_09_draconid_m_eaglewall_1_off
+44.27 BSGearExpect lean 45
+44.30 BSGearExpect lean 45
+44.32 BSGearExpect lean 45
+44.35 BSGearExpect lean 45
+44.37 BSGearExpect lean 45
+44.40 BSGearExpect lean 45
+44.42 BSGearExpect lean 45
+44.43 shot gear_polish2_rush_09_draconid_m_eaglewall_2_run
+44.45 BSGearExpect lean 45
+44.47 BSGearExpect lean 45
+44.50 BSGearExpect lean 45
+44.50 BSGearExpect clip Attack1HShield
+44.52 BSGearExpect lean 45
+44.55 BSGearExpect lean 45
+44.57 shot gear_polish2_rush_09_draconid_m_eaglewall_3_blow
+44.57 BSGearExpect lean 45
+44.60 BSGearExpect lean 45
+44.62 BSGearExpect lean 45
+44.65 BSGearExpect lean 45
+44.67 BSGearExpect lean 45
+44.70 BSGearExpect lean 45
+44.72 BSGearExpect lean 45
+44.75 BSGearExpect lean 45
+44.77 BSGearExpect lean 45
+44.80 BSGearExpect lean 45
+44.82 BSGearExpect lean 45
+44.85 BSGearExpect lean 45
+44.87 shot gear_polish2_rush_09_draconid_m_eaglewall_4_after
+44.87 BSGearExpect lean 45
+44.90 BSGearExpect lean 45
+44.92 BSGearExpect lean 45
+44.95 BSGearExpect lean 45
+44.97 BSGearExpect lean 45
+45.00 BSGearExpect lean 45
+45.02 BSGearExpect lean 45
+45.05 BSGearExpect lean 45
+45.07 BSGearExpect lean 45
+45.10 BSGearExpect lean 45
+45.12 BSGearExpect lean 45
+45.15 BSGearExpect lean 45
+45.17 BSGearExpect lean 45
+45.20 BSGearExpect lean 45
+45.22 BSGearExpect lean 45
+45.25 BSGearExpect lean 45
+45.27 BSGearExpect lean 45
+45.30 BSGearExpect lean 45
+45.32 BSGearExpect lean 45
+45.35 BSGearExpect lean 45
+45.37 BSGearExpect lean 45
+45.40 BSGearExpect lean 45
+45.42 BSGearExpect lean 45
+45.45 BSGearExpect lean 45
+45.47 BSGearExpect lean 45
+45.50 BSGearExpect lean 45
+45.60 BSCombatClear
+45.65 BSSlomo 1
+45.70 BSGear
+45.75 BSSwayCam 0 0
+# ---- draconid f, it_eaglewall_shield
+46.15 BSCombatClear
+46.20 BSSlomo 1
+46.25 BSTeleport -3000 -3000 100 180
+46.35 BSCombatClass cl_knight
+46.45 BSBody draconid f cl_knight
+46.55 BSCombatLevel 10
+46.60 BSCombatBranch a
+46.65 BSCombatHealth 99999
+46.70 BSBagGive it_eaglewall_shield 1
+46.80 BSBagUse it_eaglewall_shield Done
+46.90 BSBagExpect worn.off_hand it_eaglewall_shield
+46.95 BSGear None 1
+47.25 BSCombatSpawn cr_meadow_horse 900 0
+47.65 BSCombatTargetNearest cr_meadow_horse 3000
+47.70 BSCombatTargetHealth 99999
+47.75 BSCombatFaceTarget
+48.45 BSGear
+48.50 BSGearExpect lean 45
+48.55 BSSwayCam 285 480 120 100
+48.65 BSSlomo 0.25
+48.75 BSCombatUse 2
+48.77 BSGearExpect lean 45
+48.80 BSGearExpect lean 45
+48.82 BSGearExpect lean 45
+48.85 BSGearExpect lean 45
+48.85 BSGearExpect clip Attack1HShield
+48.87 BSGearExpect lean 45
+48.90 BSGearExpect lean 45
+48.90 shot gear_polish2_rush_10_draconid_f_eaglewall_1_off
+48.92 BSGearExpect lean 45
+48.95 BSGearExpect lean 45
+48.97 BSGearExpect lean 45
+49.00 BSGearExpect lean 45
+49.02 BSGearExpect lean 45
+49.05 BSGearExpect lean 45
+49.07 BSGearExpect lean 45
+49.08 shot gear_polish2_rush_10_draconid_f_eaglewall_2_run
+49.10 BSGearExpect lean 45
+49.12 BSGearExpect lean 45
+49.15 BSGearExpect lean 45
+49.15 BSGearExpect clip Attack1HShield
+49.17 BSGearExpect lean 45
+49.20 BSGearExpect lean 45
+49.22 shot gear_polish2_rush_10_draconid_f_eaglewall_3_blow
+49.22 BSGearExpect lean 45
+49.25 BSGearExpect lean 45
+49.27 BSGearExpect lean 45
+49.30 BSGearExpect lean 45
+49.32 BSGearExpect lean 45
+49.35 BSGearExpect lean 45
+49.37 BSGearExpect lean 45
+49.40 BSGearExpect lean 45
+49.42 BSGearExpect lean 45
+49.45 BSGearExpect lean 45
+49.47 BSGearExpect lean 45
+49.50 BSGearExpect lean 45
+49.52 shot gear_polish2_rush_10_draconid_f_eaglewall_4_after
+49.52 BSGearExpect lean 45
+49.55 BSGearExpect lean 45
+49.57 BSGearExpect lean 45
+49.60 BSGearExpect lean 45
+49.62 BSGearExpect lean 45
+49.65 BSGearExpect lean 45
+49.67 BSGearExpect lean 45
+49.70 BSGearExpect lean 45
+49.72 BSGearExpect lean 45
+49.75 BSGearExpect lean 45
+49.77 BSGearExpect lean 45
+49.80 BSGearExpect lean 45
+49.82 BSGearExpect lean 45
+49.85 BSGearExpect lean 45
+49.87 BSGearExpect lean 45
+49.90 BSGearExpect lean 45
+49.92 BSGearExpect lean 45
+49.95 BSGearExpect lean 45
+49.97 BSGearExpect lean 45
+50.00 BSGearExpect lean 45
+50.02 BSGearExpect lean 45
+50.05 BSGearExpect lean 45
+50.07 BSGearExpect lean 45
+50.10 BSGearExpect lean 45
+50.12 BSGearExpect lean 45
+50.15 BSGearExpect lean 45
+50.25 BSCombatClear
+50.30 BSSlomo 1
+50.35 BSGear
+50.40 BSSwayCam 0 0
+# ---- human m, it_crossbound_kite
+50.80 BSCombatClear
+50.85 BSSlomo 1
+50.90 BSTeleport -3000 -3000 100 180
+51.00 BSCombatClass cl_knight
+51.10 BSBody human m cl_knight
+51.20 BSCombatLevel 10
+51.25 BSCombatBranch a
+51.30 BSCombatHealth 99999
+51.35 BSBagGive it_crossbound_kite 1
+51.45 BSBagUse it_crossbound_kite Done
+51.55 BSBagExpect worn.off_hand it_crossbound_kite
+51.60 BSGear None 1
+51.90 BSCombatSpawn cr_meadow_horse 900 0
+52.30 BSCombatTargetNearest cr_meadow_horse 3000
+52.35 BSCombatTargetHealth 99999
+52.40 BSCombatFaceTarget
+53.10 BSGear
+53.15 BSGearExpect lean 45
+53.20 BSSwayCam 285 480 120 100
+53.30 BSSlomo 0.25
+53.40 BSCombatUse 2
+53.42 BSGearExpect lean 45
+53.45 BSGearExpect lean 45
+53.47 BSGearExpect lean 45
+53.50 BSGearExpect lean 45
+53.50 BSGearExpect clip Attack1HShield
+53.52 BSGearExpect lean 45
+53.55 BSGearExpect lean 45
+53.55 shot gear_polish2_rush_11_human_m_crossbound_1_off
+53.57 BSGearExpect lean 45
+53.60 BSGearExpect lean 45
+53.62 BSGearExpect lean 45
+53.65 BSGearExpect lean 45
+53.67 BSGearExpect lean 45
+53.70 BSGearExpect lean 45
+53.72 BSGearExpect lean 45
+53.73 shot gear_polish2_rush_11_human_m_crossbound_2_run
+53.75 BSGearExpect lean 45
+53.77 BSGearExpect lean 45
+53.80 BSGearExpect lean 45
+53.80 BSGearExpect clip Attack1HShield
+53.82 BSGearExpect lean 45
+53.85 BSGearExpect lean 45
+53.87 shot gear_polish2_rush_11_human_m_crossbound_3_blow
+53.87 BSGearExpect lean 45
+53.90 BSGearExpect lean 45
+53.92 BSGearExpect lean 45
+53.95 BSGearExpect lean 45
+53.97 BSGearExpect lean 45
+54.00 BSGearExpect lean 45
+54.02 BSGearExpect lean 45
+54.05 BSGearExpect lean 45
+54.07 BSGearExpect lean 45
+54.10 BSGearExpect lean 45
+54.12 BSGearExpect lean 45
+54.15 BSGearExpect lean 45
+54.17 shot gear_polish2_rush_11_human_m_crossbound_4_after
+54.17 BSGearExpect lean 45
+54.20 BSGearExpect lean 45
+54.22 BSGearExpect lean 45
+54.25 BSGearExpect lean 45
+54.27 BSGearExpect lean 45
+54.30 BSGearExpect lean 45
+54.32 BSGearExpect lean 45
+54.35 BSGearExpect lean 45
+54.37 BSGearExpect lean 45
+54.40 BSGearExpect lean 45
+54.42 BSGearExpect lean 45
+54.45 BSGearExpect lean 45
+54.47 BSGearExpect lean 45
+54.50 BSGearExpect lean 45
+54.52 BSGearExpect lean 45
+54.55 BSGearExpect lean 45
+54.57 BSGearExpect lean 45
+54.60 BSGearExpect lean 45
+54.62 BSGearExpect lean 45
+54.65 BSGearExpect lean 45
+54.67 BSGearExpect lean 45
+54.70 BSGearExpect lean 45
+54.72 BSGearExpect lean 45
+54.75 BSGearExpect lean 45
+54.77 BSGearExpect lean 45
+54.80 BSGearExpect lean 45
+54.90 BSCombatClear
+54.95 BSSlomo 1
+55.00 BSGear
+55.05 BSSwayCam 0 0
+# ---- orc f, it_crossbound_kite
+55.45 BSCombatClear
+55.50 BSSlomo 1
+55.55 BSTeleport -3000 -3000 100 180
+55.65 BSCombatClass cl_knight
+55.75 BSBody orc f cl_knight
+55.85 BSCombatLevel 10
+55.90 BSCombatBranch a
+55.95 BSCombatHealth 99999
+56.00 BSBagGive it_crossbound_kite 1
+56.10 BSBagUse it_crossbound_kite Done
+56.20 BSBagExpect worn.off_hand it_crossbound_kite
+56.25 BSGear None 1
+56.55 BSCombatSpawn cr_meadow_horse 900 0
+56.95 BSCombatTargetNearest cr_meadow_horse 3000
+57.00 BSCombatTargetHealth 99999
+57.05 BSCombatFaceTarget
+57.75 BSGear
+57.80 BSGearExpect lean 45
+57.85 BSSwayCam 285 480 120 100
+57.95 BSSlomo 0.25
+58.05 BSCombatUse 2
+58.07 BSGearExpect lean 45
+58.10 BSGearExpect lean 45
+58.12 BSGearExpect lean 45
+58.15 BSGearExpect lean 45
+58.15 BSGearExpect clip Attack1HShield
+58.17 BSGearExpect lean 45
+58.20 BSGearExpect lean 45
+58.20 shot gear_polish2_rush_12_orc_f_crossbound_1_off
+58.22 BSGearExpect lean 45
+58.25 BSGearExpect lean 45
+58.27 BSGearExpect lean 45
+58.30 BSGearExpect lean 45
+58.32 BSGearExpect lean 45
+58.35 BSGearExpect lean 45
+58.37 BSGearExpect lean 45
+58.38 shot gear_polish2_rush_12_orc_f_crossbound_2_run
+58.40 BSGearExpect lean 45
+58.42 BSGearExpect lean 45
+58.45 BSGearExpect lean 45
+58.45 BSGearExpect clip Attack1HShield
+58.47 BSGearExpect lean 45
+58.50 BSGearExpect lean 45
+58.52 shot gear_polish2_rush_12_orc_f_crossbound_3_blow
+58.52 BSGearExpect lean 45
+58.55 BSGearExpect lean 45
+58.57 BSGearExpect lean 45
+58.60 BSGearExpect lean 45
+58.62 BSGearExpect lean 45
+58.65 BSGearExpect lean 45
+58.67 BSGearExpect lean 45
+58.70 BSGearExpect lean 45
+58.72 BSGearExpect lean 45
+58.75 BSGearExpect lean 45
+58.77 BSGearExpect lean 45
+58.80 BSGearExpect lean 45
+58.82 shot gear_polish2_rush_12_orc_f_crossbound_4_after
+58.82 BSGearExpect lean 45
+58.85 BSGearExpect lean 45
+58.87 BSGearExpect lean 45
+58.90 BSGearExpect lean 45
+58.92 BSGearExpect lean 45
+58.95 BSGearExpect lean 45
+58.97 BSGearExpect lean 45
+59.00 BSGearExpect lean 45
+59.02 BSGearExpect lean 45
+59.05 BSGearExpect lean 45
+59.07 BSGearExpect lean 45
+59.10 BSGearExpect lean 45
+59.12 BSGearExpect lean 45
+59.15 BSGearExpect lean 45
+59.17 BSGearExpect lean 45
+59.20 BSGearExpect lean 45
+59.22 BSGearExpect lean 45
+59.25 BSGearExpect lean 45
+59.27 BSGearExpect lean 45
+59.30 BSGearExpect lean 45
+59.32 BSGearExpect lean 45
+59.35 BSGearExpect lean 45
+59.37 BSGearExpect lean 45
+59.40 BSGearExpect lean 45
+59.42 BSGearExpect lean 45
+59.45 BSGearExpect lean 45
+59.55 BSCombatClear
+59.60 BSSlomo 1
+59.65 BSGear
+59.70 BSSwayCam 0 0
+60.60 quit

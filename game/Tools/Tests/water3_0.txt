@@ -1,0 +1,62 @@
+# The water's round 3, BEFORE: the water as the zone has it. Lane water, 22 Nov 2026 (agents/reports/WATER.md); written by Tools/Look/make_water3_files.py.
+# No checks: the pictures are the result (Saved/Tests/water3_0_*.png), laid side by side by Tools/Look/water_sheets.py 3.
+# The interface is hidden. 01, 02, 03, 06: the hero's own camera; 04, 05: the photo camera (step 1's views). BSPerf at 01, 03, 05.
+# Run: cp Tools/Look/tests/water3_*.txt Tools/Tests/ ; python Tools/run_batch.py --name water3_0 --test water3_0 --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+0.5  BSUIShow all 0
+# 01_the_mill_streams_bank: the player's eye, place 08: it was a pale slab with ruled ends; white torn water down the chute, blue-green between, the calm water above it mirroring the sky
+2.0  BSPhotoOff
+2.2  BSCombatClear
+2.4  BSAITeleportXY -131018 54159
+2.6  BSAIFace -138
+2.8  BSLook -138 -18
+4.2  BSUIShow all 0
+6.0  BSPerf 5
+14.5  BSWhere
+14.9  shot water3_0_01_the_mill_streams_bank
+# 02_the_river_from_the_falls_bridge: from the deck, downstream, the play camera: the sky's deep blue near, the far bank's dark further out, the clouds' light, flow lines, glitter towards the sun
+15.5  BSPhotoOff
+15.7  BSCombatClear
+15.9  BSTeleport 72727 -36709 17573 86
+19.3  BSLook 86.2 -18
+19.5  BSUIShow all 0
+23.3  BSWhere
+23.7  shot water3_0_02_the_river_from_the_falls_bridge
+# 03_the_river_under_the_falls_bridge: from the bank at the piers, 6 degrees down: rough white water at the piers, a soft edge and the wet bed at the bank
+24.3  BSPhotoOff
+24.5  BSCombatClear
+24.7  BSTeleport 74389 -34599 16878 -131
+28.1  BSLook -130.8 -6
+28.3  BSUIShow all 0
+29.1  BSPerf 5
+37.6  BSWhere
+38.0  shot water3_0_03_the_river_under_the_falls_bridge
+# 04_the_fall_from_the_watchtower: the thumbnail's framing: the sheet blue-white, strands that end and begin, a bright core, no stripes
+38.6  BSPhotoOff
+38.8  BSCombatClear
+39.0  BSAITeleportXY 1500 22000
+39.2  BSAIFace -23
+42.2  BSPhotoCam -600 23350 6950 -23 0 0 48
+42.4  BSPhotoLookAt 72700 -8100 3000 0.6 0.47
+46.4  BSWhere
+46.8  shot water3_0_04_the_fall_from_the_watchtower
+# 05_the_fall_from_its_foot: the pool from the bank, 40 m: mist without holes, spray puffs, the foot in foam, rings on the pool
+47.4  BSPhotoOff
+47.6  BSCombatClear
+47.8  BSAITeleportXY 67713 -2846
+48.0  BSAIFace -52
+51.0  BSPhotoCam 68081 -3319 -9020 -52 2 0 90
+51.2  BSPhotoLookAt 70750 -6750 -8800 0.5 0.58
+52.2  BSPerf 5
+60.7  BSWhere
+61.1  shot water3_0_05_the_fall_from_its_foot
+# 06_the_pool: the play camera on the pool's bank: deep blue-green water, the rings' soft foam, the rift's walls dark in the mirror
+61.7  BSPhotoOff
+61.9  BSCombatClear
+62.1  BSAITeleportXY 67713 -2846
+62.3  BSAIFace -52
+62.5  BSLook -52 -18
+63.9  BSUIShow all 0
+68.7  BSWhere
+69.1  shot water3_0_06_the_pool
+69.7  BSPhotoOff
+70.7  quit

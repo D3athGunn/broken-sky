@@ -1,0 +1,52 @@
+0.3    BSUIScale 1.0
+0.5    BSUIShow all 0
+0.8    BSCombatClass cl_knight
+0.9    BSBody human m cl_knight
+1.2    BSAIClear
+1.4    BSGraphicsPreset 3
+1.7    fx.EnableNiagaraLightRendering
+2.0    BSAITeleportXY -137300 53000
+2.4    BSAIFace 180
+4.0    BSLook 180 -12
+6.0    BSLight
+6.3    BSLightLevel
+6.6    fx.EnableNiagaraLightRendering
+6.9    BSLightExpectValue clouds ShadowMin 0.75
+7.2    BSLanterns 0
+88.0   shot l7t_sun_file
+88.2   BSLightSet clouds Lo 0.12
+88.4   BSLightSet clouds Hi 0.45
+88.6   BSLightSet clouds Soft 2
+88.7   BSLightSet clouds ShadowMin 0.12
+89.7   shot l7t_sun_old
+90.0   BSLightReload
+126.0  shot l7t_shade_file
+126.1  BSLightSet clouds Lo 0.12
+126.2  BSLightSet clouds Hi 0.45
+126.3  BSLightSet clouds Soft 2
+126.4  BSLightSet clouds ShadowMin 0.12
+127.3  shot l7t_shade_12
+127.4  BSLightSet clouds ShadowMin 0.5
+128.3  shot l7t_shade_50
+128.4  BSLightSet clouds ShadowMin 0.6
+129.3  shot l7t_shade_60
+129.4  BSLightSet clouds ShadowMin 0.7
+130.3  shot l7t_shade_70
+130.4  BSLightSet clouds ShadowMin 0.8
+131.3  shot l7t_shade_80
+131.4  BSLightSet clouds ShadowMin 0.9
+132.3  shot l7t_shade_90
+132.5  BSLightReload
+133.4  shot l7t_shade_file_b
+133.6  BSPhotoCam -137300 53000 61300 180 -89 0 60
+134.8  shot l7t_top_file
+134.9  BSLightSet clouds Lo 0.12
+135.0  BSLightSet clouds Hi 0.45
+135.1  BSLightSet clouds Soft 2
+135.2  BSLightSet clouds ShadowMin 0.12
+136.2  shot l7t_top_old
+136.4  BSLightReload
+136.6  BSPhotoOff
+137.1  BSLightLevel
+138.1  BSLight
+138.6  quit

@@ -1,0 +1,52 @@
+# Round 17's towns (BEFORE the places' change): 3 stills in Saved/Photo (ao17t0_<view>.png). Written by Tools/Look/make_ao17_towns.py.
+0.5 BSUIScale 1.0
+1.0 BSUIShow all 0
+1.50 r.Lumen.ScreenProbeGather.ExtraAmbientOcclusion 1
+1.55 r.Lumen.ScreenProbeGather.ExtraAmbientOcclusion.MaxDistanceWorldSpace 2000
+1.60 r.Lumen.ScreenProbeGather.ExtraAmbientOcclusion.Exponent 1.0
+1.65 r.Lumen.ScreenProbeGather.ShortRangeAO.MaxMultibounceAlbedo 0
+1.70 r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.SliceCount 4
+1.75 r.Lumen.ScreenProbeGather.ShortRangeAO.HorizonSearch.StepsPerSlice 6
+# ---- HC
+3.00 BSPhotoFreeze 0
+3.05 BSStop
+3.08 BSDismount
+3.10 BSDismount
+3.30 BSTeleport 86000 -37250 17700 0
+3.50 BSPhotoCam 83800 -37250 17780 0 6 0 80
+7.10 BSPhotoFreeze 1
+7.40 BSWhere
+7.60 BSPhotoCam 83800 -37250 17780 0 6 0 80
+7.70 BSPhotoDof 0 2.8 36
+8.00 BSPhotoShot ao17t0_HC 3 1920
+# ---- GC
+15.00 BSPhotoFreeze 0
+15.05 BSStop
+15.08 BSDismount
+15.30 BSTeleport 88264 -36992 17611 -85.1
+15.50 BSPhotoCam 87626 -36641 17551 -45.1 6.6 0 72
+16.00 BSMount RidingHorse
+20.60 BSPhotoFreeze 1
+20.90 BSWhere
+21.10 BSPhotoCam 87626 -36641 17551 -45.1 6.6 0 72
+21.20 BSPhotoLookAtHero 0 0.70 0.68
+21.30 BSPhotoDof 0 2.8 36
+21.60 BSPhotoShot ao17t0_GC 3 1920
+# ---- DG
+28.60 BSPhotoFreeze 0
+28.65 BSStop
+28.68 BSDismount
+28.70 BSAITeleportXY -138150 52250
+28.90 BSAIFace 235
+29.00 BSPhotoCam -137450 52850 1351 226 0 0 40
+29.70 BSAIGather
+34.20 BSPhotoFreeze 1
+34.50 BSWhere
+34.70 BSPhotoCam -138350 53400 1351 -90 0 0 45
+34.80 BSPhotoLookAt -138500 51750 1431 0.58 0.55
+34.90 BSPhotoDof 0 2.8 36
+35.20 BSPhotoShot ao17t0_DG 3 1920
+42.20 BSPhotoFreeze 0
+42.40 BSPhotoExpect stills 3
+42.60 BSPhotoOff
+43.70 quit

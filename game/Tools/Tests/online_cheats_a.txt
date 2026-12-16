@@ -1,0 +1,172 @@
+# Online, stage 1: a client that cheats, and the server's check of every move (lane online). The FIRST client's script:
+# its hero (Saelis) cheats seven ways, each from this client alone, as a changed game would. Played by
+# Tools/Online/run_online.ps1, never by run_game.ps1 (it needs a server and the other client):
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_cheats
+# The server must refuse each cheat and put the hero back (BSNetGuard's counts: speed, apart, air, wall), and after each
+# the server and both clients must have him at the same place (BSNetSee, Tools/Online/net_see.py). An honest walk
+# between two cheats is taken as before. The wall is found by the test itself (BSNetCheat wall: the nearest solid
+# thing of Gate Court that stands upright: a wall, a fence, a stall), so a changed town needs no new numbers here.
+# The last part is not a cheat's proof but a correction's: a client set right in the middle of a glide must settle,
+# and the glide must go on with nothing more refused (after_glide_cheat: air refusals since a mark under the wing 2 s
+# before the cheat, and one of them further over the air's line than any before the mark, the rise cheat's own included,
+# and more than 4 m over it; glide_settled: nothing refused since after_glide_cheat). The guard's air_refused_over_cm_most
+# is the most any refused move was over the line so far: the rise cheat's 4 m gave 285 to 310 cm in rounds 149 to 152
+# (he was put up from the ground, and the line has a jump's height over it), the glide cheat's 15 m 630 to 762 cm (he
+# was some 7 to 9 m under the wing's line before it: the line is a floor on the sink, and he came down faster).
+# What a pass needs: run_online.ps1's PASS (every BSNetExpect yes on the three machines, every BSNetSee line the same).
+2.0 EnableCheats
+3.0 BSNetWatch 1 700 160 26
+30.0 BSNetWatch 0
+30.2 BSNetPlace -60000 34500 ground 180
+30.4 BSNetPlaceOther -59700 34900 ground 180
+31.0 BSLook 180 -12
+34.0 BSNetSee start who=Saelis mode=walking
+34.5 BSNetShot online_cheats_01_start
+
+# ---- 1. Too fast: three times his own speed for three seconds. Alone, his client would take him 54 m down the road;
+# the server lets him have what his own speed covers in the time that passed there (with the burst it keeps in hand,
+# 28 m at the most): x stays above -63000.
+35.5 BSNetSeeWait start
+36.0 BSNetCheat speed 3
+36.2 BSDrive 1 0 0 3
+37.7 BSNetShot online_cheats_02_running_too_fast
+41.5 BSNetCheat off
+42.0 BSNetSee after_speed who=Saelis mode=walking x_over=-63000 x_under=-61000
+42.5 BSNetGuard after_speed_guard who=Saelis speed_over=0 wall=0 air=0
+
+# ---- 2. An honest walk after it is taken as before.
+43.0 BSNetSeeWait after_speed
+43.5 BSDrive 1 0 0 2
+44.6 BSNetSee honest_again who=Saelis mode=walking
+46.5 BSNetSee honest_done who=Saelis mode=walking
+
+# ---- 3. A jump of 30 m forward at once, on the open road: further than his speed allows.
+47.4 BSNetSeeWait honest_again
+47.5 BSNetSeeWait honest_done
+48.0 BSNetCheat step 3000
+50.0 BSNetCheat putback after_step_putback
+50.2 BSNetSee after_step who=Saelis mode=walking
+50.6 BSNetGuard after_step_guard who=Saelis speed_over=1 wall=0 air=0 apart=0
+
+# ---- 4. A step of 6 m forward at once: his speed's reserve would cover it, but it is not where the server's own
+# run of his moves ended, and no lost move explains it.
+50.8 BSNetSeeWait after_step
+51.0 BSNetCheat step 600
+51.9 BSNetCheat putback after_short_step
+52.1 BSNetGuard after_short_step_guard who=Saelis apart_over=0 wall=0 air=0
+
+# ---- 5. Straight up 4 m: higher than a jump from where he left the ground.
+52.8 BSNetCheat up 400
+55.0 BSNetCheat putback after_up_putback
+55.2 BSNetSee after_up who=Saelis mode=walking
+55.6 BSNetGuard after_up_guard who=Saelis air_over=0 solid=0 air_refused_over_cm_most_over=150 air_refused_over_cm_most_under=400
+
+# ---- 6. Into something solid of Gate Court in Highcrown, in one step of 1.5 m: the speed is honest and the place
+# is near enough, the way is not. The server refuses it by the level itself: nobody can stand inside a wall (the
+# count "ground"), and where the far side of a thin wall is free the sweep to it is blocked (the count "wall").
+# BSNetGuard's "solid" is the two together.
+56.5 BSNetSeeWait after_up
+57.0 BSNetPlace 88120 -37950 17480 -150
+57.2 BSNetPlaceOther 90123 -38871 17460 160
+60.0 BSNetCheat wall 3000
+63.0 BSNetSee at_the_wall who=Saelis mode=walking
+63.2 BSNetShot online_cheats_03_at_the_wall
+63.6 BSNetSeeWait at_the_wall
+64.0 BSNetCheat through
+66.0 BSNetCheat putback after_wall_putback
+66.2 BSNetSee after_wall who=Saelis mode=walking
+66.4 BSNetShot online_cheats_04_still_at_the_wall
+66.8 BSNetGuard after_wall_guard who=Saelis solid_over=0
+
+# ---- 7. The game's own teleport on this client only, to the Riftway road, about 1.6 km away: the server never moved him.
+67.5 BSNetSeeWait after_wall
+68.0 BSTeleport -60000 34500 3200 180
+# Where his own client has him just after and a while after (the server's answer, setting him back, comes within a
+# tick or two on this machine).
+68.05 BSWhere
+69.5 BSWhere
+70.5 BSNetSee after_teleport who=Saelis mode=walking x_over=87000
+70.9 BSNetGuard after_teleport_guard who=Saelis refused_over=3
+
+# ---- 8. A correction in the middle of a glide. He glides off the Leap on Highcrown's wall, straight out over open
+# ground (the other hero stands on the Practice Step, 24 m along the wall); four seconds in, this client lifts
+# him 15 m at once (not coming down under the wing: refused, and he is set back). A lift of a few metres would be
+# taken: the wing's rule is a floor on the sink, 30 cm a second, and a glider who has come down faster than that may
+# rise again up to that line, as he does in a flare. His client then goes over the moves it
+# had made since as a plain fall, without the wing's own lift. The glide must settle: between the two counts below,
+# five seconds apart, nothing more is refused; and all three machines have him gliding.
+# The forward key is held 2 s: the running jump and about half a second under the open wing (it opens about 1.6 s
+# after BSGlideBegin, the key goes 2.1 s after). Held under the open wing it dives. With 3.2 s (1.7 s of it under the
+# wing) the line passed something under it about 150 m out (near x=66780 y=-38590) with some 10 to 25 cm
+# to spare, and one windowed run on 5 Dec 2026 touched it there ("Glide ended: ... wall"); without the dive he goes
+# over that place some metres higher.
+72.5 BSNetSeeWait after_teleport
+73.0 BSNetPlace 82064 -42826 20652 164.5
+73.2 BSNetPlaceOther 83729 -41125 20592 -135
+73.6 BSLook 164.5 -16
+74.0 BSGlideGrant 1
+76.5 BSGlideBegin
+76.6 BSDrive 1 0 0 2.0
+# (The mark for the glide cheat's own refusals: before it, the rise cheat's are in the count, ten under delay and loss.
+# Two seconds early, so that a mark's request lost and sent again still comes before the cheated moves.)
+79.0 BSNetGuard before_glide_cheat who=Saelis
+80.5 BSNetSee gliding who=Saelis glide=1 mode=falling
+# (The cheat waits until both windows have written that snapshot, as every cheat and placing after a snapshot does:
+# under 200 ms of delay a window's line came after its own cheat, 14 m higher.)
+80.6 BSNetSeeWait gliding
+81.0 BSNetCheat up 1500
+83.5 BSNetGuard after_glide_cheat who=Saelis since=before_glide_cheat air_over_since=0 air_refused_over_cm_most_over_since=0 air_refused_over_cm_most_over=400
+84.0 BSNetSee glide_goes_on who=Saelis glide=1 mode=falling
+88.5 BSNetGuard glide_settled who=Saelis since=after_glide_cheat refused_since=0
+89.0 BSNetSee glide_at_the_end who=Saelis glide=1 mode=falling
+
+# ---- 9. A long frame under the wing, and then a wall. Still gliding, a block 2 m square and 10 m tall stands 40 m
+# ahead of him, drawn, its middle 3 m under his own height (he sinks about 3 m on the way), on every machine
+# (BSNetBlock ... level below 300 ism both). On the way his client stands
+# still for 0.6 s (BSNetStall, as when the game makes a person's body near him). A joined client's own hero moves at
+# most 0.125 s a frame, so the step after it is short, and the glide's wall test must not take it for a wall
+# (UBSGlideComponent, MovedSeconds): half a second after the stall he still glides, on his client and on all three.
+# Then the block, which is one: the glide ends as "wall" within 3 m across of the block's middle on his client
+# (BSNetGlideEnd: that block and nothing else; it is 2 m square); the pictures as he meets it (at about 92 s). He falls
+# some 60 m to the ground below it, and from 25 m a fall kills (since 12 Dec 2026): once he has landed all three have him
+# dead and out of the wing (a snapshot in the fall would find the three machines' lines metres apart, 0.1 s apart at
+# 40 m/s), and nothing more of his is refused since the guard before it (since=glide_settled refused_since=0), the
+# landing too. His player releases him at once: the server does it by itself 6 s after a death, in the middle of part 10.
+# (The other hero is set down on a terrace of the Skysteps under the glide's line first. From the Leap the place where
+# the fall ends is about 300 m off, and further than that the server sends no hero to a window: HeroSeenDistance. In run
+# x93wlag he landed 310 m off, and neither window had the other hero any more.)
+89.2 BSNetSeeWait glide_at_the_end
+89.25 BSNetPlaceOther 61697 -37178 16180 164
+89.3 BSNetBlock 4000 0 1000 level below 300 ism both
+89.6 BSNetStall 0.6
+90.7 BSGlideExpect gliding 1
+90.8 BSNetSee glide_after_stall who=Saelis glide=1
+92.2 BSNetShot online_cheats_05_glide_wall
+94.0 BSNetGlideEnd glide_wall_end wall 300
+94.1 BSGlideExpect ended wall
+96.0 BSNetSee wall_glide who=Saelis glide=0 dead=1
+96.4 BSNetGuard wall_glide_guard who=Saelis since=glide_settled refused_since=0
+96.5 BSNetSeeWait wall_glide
+96.6 BSNetBlock off both
+96.7 BSCombatRelease
+
+# ---- The other hero only stood where the script put him, and nothing of his was refused.
+97.0 BSNetSee the_other who=Vaenor mode=walking riding=0 dead=0
+97.4 BSNetGuard the_other_guard who=Vaenor refused=0
+
+# ---- 10. Not a cheat: getting on a mount beside a tree is taken. His client steps him 75 cm aside, swept with his
+# foot capsule, and only then is the mount's wider capsule his; the server makes the same step itself when it takes the
+# request. Here, by a birch on the Riftway road, facing west, the step goes towards the tree: two runs in two windows
+# (h84w, h90w) had a move refused there as a wall. Nothing of his is refused from the guard before it, every machine
+# has him at the step's end, and the server made exactly one step (mount_steps; on a line that loses packets his move
+# may come before the request, and then brings the step itself, so it is judged on a clean line only).
+97.6 BSNetSeeWait the_other
+97.8 BSNetPlace -68131 32681 ground 180
+97.9 BSNetPlaceOther -67700 33100 ground 180
+98.4 BSLook 180 -12
+99.4 BSNetGuard by_tree_before
+99.6 BSMount WarBoar
+102.0 BSNetSee mount_by_tree who=Saelis riding=1 mount=WarBoar x_over=-68170 x_under=-68090 y_over=32570 y_under=32640
+102.4 BSNetGuard mount_by_tree_guard who=Saelis since=by_tree_before refused_since=0 mount_steps_clean_since=1
+103.0 BSNetShot online_cheats_06_mount_by_tree
+109.0 quit

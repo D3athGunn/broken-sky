@@ -1,0 +1,203 @@
+# The Archer's shots from his side: the arrow in flight and what stays after it (written by Tools/VFX/make_colour_test.py; do not edit by hand).
+# Each skill on the Riftway road (camera: BSSwayCam 115 1100 320 110), a picture every 0.04 s of its own time.
+# What to keep: BSVfxNiagara lines, every Error. Pictures: Saved/Tests/vfx_archer_side_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name colour --test vfx_archer_side --zone --timeout 1200 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSVfxShakeOn 0
+1.00 BSVfxHoldOn 0
+1.10 BSVfxCritChance 0
+1.20 BSDev goto -60000 34500 180
+4.20 BSVfxNiagara -1
+# quick_shot
+4.30 BSSlomo 1
+4.40 BSCombatWatchOff
+4.50 BSCombatEscape
+4.60 BSCombatClear
+4.70 BSCombatClass cl_archer
+4.80 BSBody human m cl_archer
+4.90 BSCombatLevel 10
+5.00 BSCombatBranch a
+5.10 BSCombatHealth 999
+5.30 BSDev goto -60000 34500 180
+7.30 BSStop
+7.40 BSCombatSpawn cr_furrow_boar 2000 0
+8.40 BSCombatTargetNearest cr_furrow_boar 3000
+8.50 BSCombatFaceTarget
+8.60 BSCombatTargetHealth 9999
+8.90 BSSwayCam 115 1100 320 110
+9.30 BSSlomo 0.1
+9.33 shot vfx_archer_side_1_quick_shot_00_before
+9.35 BSCombatUse 1
+9.390 shot vfx_archer_side_1_quick_shot_01_004
+9.430 shot vfx_archer_side_1_quick_shot_02_008
+9.470 shot vfx_archer_side_1_quick_shot_03_012
+9.510 shot vfx_archer_side_1_quick_shot_04_016
+9.550 shot vfx_archer_side_1_quick_shot_05_020
+9.590 shot vfx_archer_side_1_quick_shot_06_024
+9.630 shot vfx_archer_side_1_quick_shot_07_028
+9.670 shot vfx_archer_side_1_quick_shot_08_032
+9.710 shot vfx_archer_side_1_quick_shot_09_036
+9.750 shot vfx_archer_side_1_quick_shot_10_040
+9.790 shot vfx_archer_side_1_quick_shot_11_044
+9.830 shot vfx_archer_side_1_quick_shot_12_048
+9.870 shot vfx_archer_side_1_quick_shot_13_052
+9.910 shot vfx_archer_side_1_quick_shot_14_056
+9.950 shot vfx_archer_side_1_quick_shot_15_060
+9.990 shot vfx_archer_side_1_quick_shot_16_064
+10.030 shot vfx_archer_side_1_quick_shot_17_068
+10.070 shot vfx_archer_side_1_quick_shot_18_072
+10.110 shot vfx_archer_side_1_quick_shot_19_076
+10.150 shot vfx_archer_side_1_quick_shot_20_080
+10.190 shot vfx_archer_side_1_quick_shot_21_084
+10.230 shot vfx_archer_side_1_quick_shot_22_088
+10.270 shot vfx_archer_side_1_quick_shot_23_092
+10.310 shot vfx_archer_side_1_quick_shot_24_096
+10.350 shot vfx_archer_side_1_quick_shot_25_100
+10.43 BSSlomo 1
+10.73 BSVfxNiagara -1
+# drawn_shot
+10.83 BSSlomo 1
+10.93 BSCombatWatchOff
+11.03 BSCombatEscape
+11.13 BSCombatClear
+11.23 BSCombatClass cl_archer
+11.33 BSBody human m cl_archer
+11.43 BSCombatLevel 10
+11.53 BSCombatBranch a
+11.63 BSCombatHealth 999
+11.83 BSDev goto -60000 34500 180
+13.83 BSStop
+13.93 BSCombatSpawn cr_furrow_boar 2000 0
+14.93 BSCombatTargetNearest cr_furrow_boar 3000
+15.03 BSCombatFaceTarget
+15.13 BSCombatTargetHealth 9999
+15.43 BSSwayCam 115 1100 320 110
+15.83 BSSlomo 0.1
+15.86 shot vfx_archer_side_2_drawn_shot_00_before
+15.88 BSCombatUse 2
+15.920 shot vfx_archer_side_2_drawn_shot_01_004
+15.960 shot vfx_archer_side_2_drawn_shot_02_008
+16.000 shot vfx_archer_side_2_drawn_shot_03_012
+16.040 shot vfx_archer_side_2_drawn_shot_04_016
+16.080 shot vfx_archer_side_2_drawn_shot_05_020
+16.120 shot vfx_archer_side_2_drawn_shot_06_024
+16.160 shot vfx_archer_side_2_drawn_shot_07_028
+16.200 shot vfx_archer_side_2_drawn_shot_08_032
+16.240 shot vfx_archer_side_2_drawn_shot_09_036
+16.280 shot vfx_archer_side_2_drawn_shot_10_040
+16.320 shot vfx_archer_side_2_drawn_shot_11_044
+16.360 shot vfx_archer_side_2_drawn_shot_12_048
+16.400 shot vfx_archer_side_2_drawn_shot_13_052
+16.440 shot vfx_archer_side_2_drawn_shot_14_056
+16.480 shot vfx_archer_side_2_drawn_shot_15_060
+16.520 shot vfx_archer_side_2_drawn_shot_16_064
+16.560 shot vfx_archer_side_2_drawn_shot_17_068
+16.600 shot vfx_archer_side_2_drawn_shot_18_072
+16.640 shot vfx_archer_side_2_drawn_shot_19_076
+16.680 shot vfx_archer_side_2_drawn_shot_20_080
+16.720 shot vfx_archer_side_2_drawn_shot_21_084
+16.760 shot vfx_archer_side_2_drawn_shot_22_088
+16.800 shot vfx_archer_side_2_drawn_shot_23_092
+16.840 shot vfx_archer_side_2_drawn_shot_24_096
+16.880 shot vfx_archer_side_2_drawn_shot_25_100
+16.920 shot vfx_archer_side_2_drawn_shot_26_104
+16.960 shot vfx_archer_side_2_drawn_shot_27_108
+17.000 shot vfx_archer_side_2_drawn_shot_28_112
+17.040 shot vfx_archer_side_2_drawn_shot_29_116
+17.080 shot vfx_archer_side_2_drawn_shot_30_120
+17.120 shot vfx_archer_side_2_drawn_shot_31_124
+17.160 shot vfx_archer_side_2_drawn_shot_32_128
+17.200 shot vfx_archer_side_2_drawn_shot_33_132
+17.240 shot vfx_archer_side_2_drawn_shot_34_136
+17.280 shot vfx_archer_side_2_drawn_shot_35_140
+17.320 shot vfx_archer_side_2_drawn_shot_36_144
+17.360 shot vfx_archer_side_2_drawn_shot_37_148
+17.400 shot vfx_archer_side_2_drawn_shot_38_152
+17.440 shot vfx_archer_side_2_drawn_shot_39_156
+17.480 shot vfx_archer_side_2_drawn_shot_40_160
+17.520 shot vfx_archer_side_2_drawn_shot_41_164
+17.560 shot vfx_archer_side_2_drawn_shot_42_168
+17.600 shot vfx_archer_side_2_drawn_shot_43_172
+17.640 shot vfx_archer_side_2_drawn_shot_44_176
+17.680 shot vfx_archer_side_2_drawn_shot_45_180
+17.720 shot vfx_archer_side_2_drawn_shot_46_184
+17.760 shot vfx_archer_side_2_drawn_shot_47_188
+17.800 shot vfx_archer_side_2_drawn_shot_48_192
+17.840 shot vfx_archer_side_2_drawn_shot_49_196
+17.880 shot vfx_archer_side_2_drawn_shot_50_200
+17.920 shot vfx_archer_side_2_drawn_shot_51_204
+17.960 shot vfx_archer_side_2_drawn_shot_52_208
+18.000 shot vfx_archer_side_2_drawn_shot_53_212
+18.040 shot vfx_archer_side_2_drawn_shot_54_216
+18.080 shot vfx_archer_side_2_drawn_shot_55_220
+18.120 shot vfx_archer_side_2_drawn_shot_56_224
+18.160 shot vfx_archer_side_2_drawn_shot_57_228
+18.200 shot vfx_archer_side_2_drawn_shot_58_232
+18.240 shot vfx_archer_side_2_drawn_shot_59_236
+18.280 shot vfx_archer_side_2_drawn_shot_60_240
+18.320 shot vfx_archer_side_2_drawn_shot_61_244
+18.360 shot vfx_archer_side_2_drawn_shot_62_248
+18.400 shot vfx_archer_side_2_drawn_shot_63_252
+18.440 shot vfx_archer_side_2_drawn_shot_64_256
+18.480 shot vfx_archer_side_2_drawn_shot_65_260
+18.56 BSSlomo 1
+18.86 BSVfxNiagara -1
+# anchor_shot
+18.96 BSSlomo 1
+19.06 BSCombatWatchOff
+19.16 BSCombatEscape
+19.26 BSCombatClear
+19.36 BSCombatClass cl_archer
+19.46 BSBody human m cl_archer
+19.56 BSCombatLevel 10
+19.66 BSCombatBranch a
+19.76 BSCombatHealth 999
+19.96 BSDev goto -60000 34500 180
+21.96 BSStop
+22.06 BSCombatSpawn cr_furrow_boar 2000 0
+23.06 BSCombatTargetNearest cr_furrow_boar 3000
+23.16 BSCombatFaceTarget
+23.26 BSCombatTargetHealth 9999
+23.56 BSSwayCam 115 1100 320 110
+23.96 BSSlomo 0.1
+23.99 shot vfx_archer_side_5_anchor_shot_00_before
+24.01 BSCombatUse 5
+24.050 shot vfx_archer_side_5_anchor_shot_01_004
+24.090 shot vfx_archer_side_5_anchor_shot_02_008
+24.130 shot vfx_archer_side_5_anchor_shot_03_012
+24.170 shot vfx_archer_side_5_anchor_shot_04_016
+24.210 shot vfx_archer_side_5_anchor_shot_05_020
+24.250 shot vfx_archer_side_5_anchor_shot_06_024
+24.290 shot vfx_archer_side_5_anchor_shot_07_028
+24.330 shot vfx_archer_side_5_anchor_shot_08_032
+24.370 shot vfx_archer_side_5_anchor_shot_09_036
+24.410 shot vfx_archer_side_5_anchor_shot_10_040
+24.450 shot vfx_archer_side_5_anchor_shot_11_044
+24.490 shot vfx_archer_side_5_anchor_shot_12_048
+24.530 shot vfx_archer_side_5_anchor_shot_13_052
+24.570 shot vfx_archer_side_5_anchor_shot_14_056
+24.610 shot vfx_archer_side_5_anchor_shot_15_060
+24.650 shot vfx_archer_side_5_anchor_shot_16_064
+24.690 shot vfx_archer_side_5_anchor_shot_17_068
+24.730 shot vfx_archer_side_5_anchor_shot_18_072
+24.770 shot vfx_archer_side_5_anchor_shot_19_076
+24.810 shot vfx_archer_side_5_anchor_shot_20_080
+24.850 shot vfx_archer_side_5_anchor_shot_21_084
+24.890 shot vfx_archer_side_5_anchor_shot_22_088
+24.930 shot vfx_archer_side_5_anchor_shot_23_092
+24.970 shot vfx_archer_side_5_anchor_shot_24_096
+25.010 shot vfx_archer_side_5_anchor_shot_25_100
+25.050 shot vfx_archer_side_5_anchor_shot_26_104
+25.090 shot vfx_archer_side_5_anchor_shot_27_108
+25.130 shot vfx_archer_side_5_anchor_shot_28_112
+25.170 shot vfx_archer_side_5_anchor_shot_29_116
+25.210 shot vfx_archer_side_5_anchor_shot_30_120
+25.29 BSSlomo 1
+25.59 BSVfxNiagara -1
+25.79 BSVfxShakeOn 1
+25.89 BSVfxHoldOn 1
+25.99 BSSwayCam 0 0
+26.49 quit

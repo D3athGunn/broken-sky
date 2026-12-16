@@ -1,0 +1,27 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_screen_film
+# hero-screen-001: the film of the New Hero page: it holds still (the backdrop's slow drift and parallax), steps the set
+# on show three times, changes the race four times, and holds still again. Filmed with Tools/Demon/film_test.py record.
+# The pointer rests on each portrait 0.5 s before its click, as a player's does: the page asks for that body's textures
+# then (UBSUISubsystem::HintStageBody).
+# Run: python Tools/run_batch.py --name hero_screen_film --test hero_screen_film --size 1920x1080 --zone --timeout 300 --keep "pointer rests|studio|backdrop|set on show|shows the set|put away|rror"
+0.10 BSUIScale 1.0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+9.40 BSUIClick create.panel 0.5 0.4072
+10.20 BSUIState
+16.00 BSUIClick create.panel 0.9 0.754
+18.50 BSUIClick create.panel 0.9 0.754
+21.00 BSUIClick create.panel 0.9 0.754
+23.00 BSUIHover create.panel 0.425 0.2337
+23.50 BSUIClick create.panel 0.425 0.2337
+26.00 BSUIHover create.panel 0.575 0.147
+26.50 BSUIClick create.panel 0.575 0.147
+29.00 BSUIHover create.panel 0.725 0.2337
+29.50 BSUIClick create.panel 0.725 0.2337
+32.00 BSUIHover create.panel 0.875 0.147
+32.50 BSUIClick create.panel 0.875 0.147
+33.00 BSUIState
+33.20 BSUIHover off
+41.50 quit

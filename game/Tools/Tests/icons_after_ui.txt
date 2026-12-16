@@ -1,0 +1,53 @@
+# hero-screen-001, part 2 (the rich quest and world icons): the afters of build 3.1's interface shots ui_09 (the map)
+# and ui_11 (Maera's "?" over her head as her quest is handed in), with build 3.1's own steps from the capture's run
+# 'ui' (Tools/Capture/make_shots.py), then a close look at a "!" over a head and the market's service markers.
+#   python Tools/run_batch.py --name icons_after_ui --test icons_after_ui --size 1920x1080 --zone --timeout 300
+0.40 BSAIClear
+0.90 BSUIScale 1.0
+1.00 BSCombatClass cl_knight
+1.10 BSBody human m cl_knight
+1.20 BSCombatLevel 6
+1.30 BSBagMoney 140
+1.40 BSDev gear cl_knight
+1.50 BSBagGive it_millwheel_loaf 4
+1.60 BSBagGive it_minor_mending_draught 3
+1.70 BSBagGive it_boar_tusk 5
+1.90 BSQuestStart the_reeves_welcome
+2.10 BSQuestStart furrows_and_tusks
+# the pieces the minimap and the map draw (UBSUISettings::MapMarkPieces), and the model's own when a replacement is missing
+2.11 BSUIExpect mappiece.marker_quest_available marker_quest_available_map
+2.12 BSUIExpect mappiece.marker_quest_turnin marker_quest_turnin_map
+2.13 BSUIExpect mappiece.pip_quest pip_quest_gem
+2.14 BSUIExpect mappiece.marker_service_trader marker_service_trader
+2.15 BSUIExpect mappiecegone.marker_quest_available marker_quest_available
+2.16 BSUIExpect mappiecegone.pip_quest pip_quest
+# ---- ui_09_map: the hero where ui_05's fight stood, then the map
+2.20 BSPhotoOff
+2.30 BSUIShow all 1
+2.60 BSDev goto -60000 34500 180
+6.60 BSLook 165 -14
+7.00 BSUIWindow map 1
+8.80 BSUIState
+9.20 shot icons_ui_09_map__screen
+9.30 BSUIWindow map 0
+# ---- ui_11_quest_window: Maera, her quest done, to hand in
+9.60 BSNpcGoto maera 260
+11.60 BSNpcTalk maera
+13.10 BSUIState
+13.50 shot icons_ui_11_quest_window__screen
+13.60 BSUIKey Escape
+# ---- after only: the market's people from a few steps back, their markers over their heads and on the minimap
+14.00 BSNpcGoto ossenka 900
+17.00 BSUIState
+17.40 shot icons_market__screen
+# ---- after only: Hegga near, then Maera's "?" near with every glint held at its fullest, then between glints
+17.60 BSNpcGoto hegga 520
+20.00 BSUIState
+20.40 shot icons_hegga_near__screen
+22.20 BSNpcGoto maera 520
+24.40 bs.UI.MarkerGlintShare 0.5
+24.60 shot icons_maera_glint_peak__screen
+24.80 bs.UI.MarkerGlintShare 1
+25.00 shot icons_maera_glint_none__screen
+25.20 bs.UI.MarkerGlintShare -1
+26.00 quit

@@ -1,0 +1,25 @@
+# The tour's stop 8 (a boss) when Foreman Brugga is beaten before its check (fx-tour-stop8-001, 11 Dec 2026). The stop
+# is set up as devtools_tour does (the panel's Story page, its button); the AI party of four fights her at once. If she
+# still stands 5 s after the click she is felled by a test blow (5.5 s), so she lies dead at the check either way.
+# 9.8 s after the click, as in the tour: 'beaten' must say yes (none of her kind alive, one or more lying dead within
+# 40 m: the body is what passes the check), then the tour's own 'or_beaten' must say yes too.
+# Run (PowerShell): python Tools/run_batch.py --name stop8_beaten --test devtools_stop8_beaten --zone --timeout 400 --keep "BSDevExpect|BSCombatKillTarget|Foreman Brugga|rror"
+0.5 BSCombatLog 1
+6.00 BSDevPanel Story
+6.80 BSDevClick 08
+11.80 BSCombatStatus
+11.90 BSCombatTargetNearest cr_foreman_brugga 4000
+12.30 BSCombatKillTarget
+16.00 BSDevExpect idle
+16.10 BSDevExpect panel 0
+16.20 BSDevExpect at brugga 5
+16.30 BSDevExpect god 0
+16.40 BSDevExpect level 8
+16.50 BSDevExpect party 2
+16.55 BSDevExpect creature cr_foreman_brugga 40 beaten
+16.60 BSDevExpect creature cr_foreman_brugga 40 or_beaten
+16.70 BSCombatStatus
+16.80 BSWhere
+17.00 shot devtools_stop8_beaten
+17.50 BSDevExpect total 8
+18.00 quit

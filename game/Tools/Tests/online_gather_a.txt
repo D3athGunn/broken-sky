@@ -1,0 +1,186 @@
+# Online, stage 3, part 3: the things quests gather and use, through the server (task online-003). The FIRST client's script
+# (Saelis, mage); the second is online_gather_b.txt (Vaenor, knight). The scripts meet where one waits for the other.
+# Played by Tools/Online/run_online.ps1 (it needs a server and the other client), with windows or without:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_gather -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_gather -Lag 200 -Loss 5
+# Every player has his own things: his client makes the bodies his quests ask for, and the server keeps what he picked up
+# and used (Quests/BSQuestOnline.cpp, ServeUse; the request is quest.use).
+#  1. Both take Kazrith's quest. At the first sky shard Saelis asks the server for what he may not have: a shard 60 m
+#     away, a lamp no quest of his asks for, a thing the design does not have: each is refused.
+#  2. He picks the shard up (the game's own F): one in his bag, one counted. The same again at once is refused (it is not
+#     back yet). Vaenor picks up the same shard: it is there for him, and counts for him. After 30 s Saelis picks it again.
+#  3. The lamplighter's quest: a lamp lit counts once (again: refused). Given up, the taper leaves the bag and the lamp is
+#     dark again; taken anew, the same lamp counts.
+#  4. Dabney sells only to a hero who has done his quest: Saelis (a test's gift) buys a draught, Vaenor is refused.
+#  5. The beacon: Saelis has Corin's quest (its fights are a test's gift) and sets the lens into the brazier.
+#     The fire burns in his world and not in Vaenor's. Given up, it is out again. Lit anew and handed in: a purse with no
+#     room for the silver leaves the quest ready; with room he is paid. Vethaan greets him with the line for a lit beacon,
+#     and Vaenor with one of the others.
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+20.20 BSNetGive silver 30
+20.40 BSNetGive quest q_the_reeves_welcome
+# ---- 1. Kazrith's quest, and the shards he may not have
+21.00 BSNetPlace -138013 54079 ground 108
+21.30 BSNetPlaceOther -137850 54130 ground 137
+22.00 BSLook 108 -12
+26.00 BSNpcTalk kazrith
+27.50 BSUIExpect quest open
+28.00 BSQuestYes
+30.00 BSNetSee g_taken who=Saelis quests=q_the_reeves_welcome:d:1:-,q_what_the_sky_dropped:a:0:- qlog=q_what_the_sky_dropped silver=30 bag=none
+30.10 BSNetSeeWait g_taken
+31.00 BSNetStartTogether 2
+32.00 BSNetPlace -167800 68000 ground 180
+32.30 BSNetPlaceOther -168000 67750 ground 90
+33.00 BSLook 180 -20
+37.00 BSNetShot online_gather_01_the_shard
+37.50 BSNetAsk quest.use 1 4 n:ob_sky_shard
+37.70 BSNetAsk quest.use 1 0 n:ob_skysteps_lamp
+37.90 BSNetAsk quest.use 1 0 n:ob_no_such_thing
+38.10 BSNetAsk quest.use 1 99 n:ob_sky_shard
+39.50 BSNetRequests g_cheats quest.refused_Saelis=4 quest.refused_TooFar_Saelis=1 quest.refused_NotWanted_Saelis=1 quest.refused_NoThing_Saelis=2 quest.use_done_Saelis=0
+39.70 BSNetSee g_after_cheats who=Saelis quests=q_the_reeves_welcome:d:1:-,q_what_the_sky_dropped:a:0:- bag=none
+39.80 BSNetSeeWait g_after_cheats
+# ---- 2. each has his own shard
+40.00 BSQuestUse
+42.00 BSNetSee g_one who=Saelis quests=q_the_reeves_welcome:d:1:-,q_what_the_sky_dropped:a:0:o1.1 bag=0:it_sky_shard*1
+42.10 BSNetSee g_b_none who=Vaenor quests=q_the_reeves_welcome:d:1:-,q_what_the_sky_dropped:a:0:- bag=none
+42.20 BSNetSeeWait g_b_none
+42.30 BSNetShot online_gather_02_picked
+42.60 BSNetAsk quest.use 1 0 n:ob_sky_shard
+# (After that refusal it is still gone for him: F finds nothing and asks for nothing.)
+43.40 BSQuestUse
+44.60 BSNetRequests g_again quest.refused_NotWanted_Saelis=2 quest.use_done_Saelis=1
+45.00 BSNetStartTogether 2
+50.00 BSNetSee g_b_one who=Vaenor quests=q_the_reeves_welcome:d:1:-,q_what_the_sky_dropped:a:0:o1.1 bag=0:it_sky_shard*1
+50.10 BSNetSee g_a_still_one who=Saelis quests=q_the_reeves_welcome:d:1:-,q_what_the_sky_dropped:a:0:o1.1 bag=0:it_sky_shard*1
+50.20 BSNetSeeWait g_a_still_one
+74.00 BSNetShot online_gather_03_back
+75.00 BSQuestUse
+77.00 BSNetSee g_two who=Saelis quests=q_the_reeves_welcome:d:1:-,q_what_the_sky_dropped:a:0:o1.2 bag=0:it_sky_shard*2
+77.10 BSNetSeeWait g_two
+# ---- 3. a lamp: once for each time the quest is taken
+78.00 BSNetPlace 34600 -6000 ground -40
+78.30 BSNetPlaceOther 34400 -6200 ground 0
+79.00 BSLook -40 -12
+84.00 BSNpcTalk wystan
+85.50 BSUIExpect quest open
+86.00 BSQuestYes
+88.00 BSNetSee g_lamps who=Saelis quests=q_lamps_on_the_skysteps:a:0:-,q_the_reeves_welcome:d:1:-,q_what_the_sky_dropped:a:0:o1.2 bag=0:it_sky_shard*2,1:it_lamplighters_taper*1
+88.10 BSNetSeeWait g_lamps
+89.00 BSNetPlace 40500 -9300 ground -30
+89.30 BSNetPlaceOther 40400 -9100 ground -30
+90.00 BSLook -30 -5
+95.00 BSQuestUse
+97.00 BSNetSee g_lit who=Saelis quests=q_lamps_on_the_skysteps:a:0:o1.1,q_the_reeves_welcome:d:1:-,q_what_the_sky_dropped:a:0:o1.2 bag=0:it_sky_shard*2,1:it_lamplighters_taper*1
+97.10 BSNetSeeWait g_lit
+97.30 BSNetShot online_gather_04_lamp
+97.80 BSNetAsk quest.use 1 0 n:ob_skysteps_lamp
+99.20 BSNetRequests g_lit_once quest.refused_NotWanted_Saelis=3 quest.use_done_Saelis=3
+100.00 BSQuestAbandon lamps_on_the_skysteps
+102.00 BSNetSee g_dark who=Saelis quests=q_the_reeves_welcome:d:1:-,q_what_the_sky_dropped:a:0:o1.2 bag=0:it_sky_shard*2
+102.10 BSNetSeeWait g_dark
+103.00 BSNetPlace 34600 -6000 ground -40
+103.30 BSNetPlaceOther 34400 -6200 ground 0
+108.00 BSNpcTalk wystan
+109.50 BSUIExpect quest open
+110.00 BSQuestYes
+112.00 BSNetPlace 40500 -9300 ground -30
+112.30 BSNetPlaceOther 40400 -9100 ground -30
+117.00 BSQuestUse
+119.00 BSNetSee g_lit_anew who=Saelis quests=q_lamps_on_the_skysteps:a:0:o1.1,q_the_reeves_welcome:d:1:-,q_what_the_sky_dropped:a:0:o1.2 bag=0:it_sky_shard*2,1:it_lamplighters_taper*1
+119.10 BSNetSeeWait g_lit_anew
+# ---- 4. a trader who opens after his quest
+120.00 BSNetGive quest q_five_will_do
+121.00 BSNetPlace 75000 -36700 ground -50
+121.30 BSNetPlaceOther 75300 -36700 ground -120
+127.00 BSVendorBuy npc_dabney it_dreamers_draught 1
+129.00 BSNetSee g_bought who=Saelis silver=20 bag=0:it_sky_shard*2,1:it_lamplighters_taper*1,2:it_dreamers_draught*1
+129.10 BSNetSeeWait g_bought
+129.50 BSNetStartTogether 2
+135.00 BSNetSee g_b_shut who=Vaenor silver=30 bag=0:it_sky_shard*1
+135.10 BSNetSeeWait g_b_shut
+135.50 BSNetRequests g_shut trade.buy_done=1 bag.refused_NotAVendor=1
+# ---- 5. the beacon, each in his own world
+136.00 BSNetGive level 20
+136.50 BSNetPlace -7800 19250 ground 180
+136.80 BSNetPlaceOther -7750 19500 ground 180
+137.50 BSLook 180 -12
+143.00 BSNpcTalk corin
+144.50 BSUIExpect quest open
+145.00 BSQuestYes
+147.00 BSNetGive count q_the_dark_beacon o1 6
+147.20 BSNetGive it_beacon_lens 1
+147.40 BSNetGive count q_the_dark_beacon o2 1
+149.00 BSNetSee g_lens who=Saelis qlog=q_what_the_sky_dropped,q_lamps_on_the_skysteps,q_the_dark_beacon
+149.10 BSNetSeeWait g_lens
+149.20 BSQuestExpectWorld beacon_lit 0
+# (Both at the top of the watch's stairs, the brazier in front of them: the view of lane fx's test fx3_eye_look.)
+150.00 BSNetPlace 1340 23489 7850 0
+150.30 BSNetPlaceOther 1380 23600 7850 -40
+151.00 BSLook 0 -5
+156.00 BSQuestUse
+158.50 BSNetSee g_fire who=Saelis qlog=q_what_the_sky_dropped,q_lamps_on_the_skysteps,q_the_dark_beacon
+158.60 BSNetSeeWait g_fire
+158.80 BSQuestExpect the_dark_beacon ready
+158.90 BSQuestExpectWorld beacon_lit 1
+158.95 BSQuestExpectFire ob_beacon_brazier 1
+159.00 BSNetShot online_gather_05_his_beacon
+160.00 BSNetStartTogether 2
+164.00 BSQuestAbandon the_dark_beacon
+166.00 BSQuestExpectWorld beacon_lit 0
+166.10 BSQuestExpectFire ob_beacon_brazier 0
+# (At the brazier each machine checks its own book, the server's and his client's, without comparing the machines:)
+166.20 BSNetSeeServer g_gone who=Saelis qlog=q_what_the_sky_dropped,q_lamps_on_the_skysteps
+166.25 BSQuestExpect the_dark_beacon available
+# ---- 6. handed in: the world he changed stays changed, for him
+167.00 BSNetPlace -7800 19500 ground 35
+167.30 BSNetPlaceOther -7600 19400 ground 95
+# (The snapshot of all three machines after the beacon is given up is taken here at Corin, away from the watch's top,
+# where something strikes the heroes every few seconds. In g135 and g135b the server's line of g_out at the brazier had
+# Saelis whole, and both clients' lines 0.1 s later had him 20 health down; in the probe run gpr135 the server's own
+# rows showed the blow 33 to 66 ms after its line. The book is the same here as it was at the brazier.)
+168.00 BSLook 35 -8
+170.40 BSNetSee g_out who=Saelis qlog=q_what_the_sky_dropped,q_lamps_on_the_skysteps
+170.50 BSNetSeeWait g_out
+172.00 BSNpcTalk corin
+173.50 BSUIExpect quest open
+174.00 BSQuestYes
+176.00 BSNetGive count q_the_dark_beacon o1 6
+176.20 BSNetGive it_beacon_lens 1
+176.40 BSNetGive count q_the_dark_beacon o2 1
+178.00 BSNetPlace 1750 23500 ground 180
+179.00 BSLook 180 15
+184.00 BSQuestUse
+186.00 BSQuestExpect the_dark_beacon ready
+186.50 BSNetPlace -7800 19500 ground 35
+187.00 BSLook 35 -8
+# (20 silver and this are all a purse holds.)
+187.20 BSNetGive silver 2147483627
+192.00 BSNpcTalk corin
+193.50 BSUIExpect quest open
+194.00 BSQuestYes
+196.00 BSNetRequests g_purse quest.refused_PurseFull_Saelis=1 quest.turnin_done_Saelis=0
+196.20 BSQuestExpect the_dark_beacon ready
+196.40 BSNetGive silver -2147483627
+198.00 BSNetSee g_unpaid who=Saelis silver=20 qlog=q_what_the_sky_dropped,q_lamps_on_the_skysteps,q_the_dark_beacon
+198.10 BSNetSeeWait g_unpaid
+198.50 BSNpcBye
+200.00 BSNpcTalk corin
+201.50 BSUIExpect quest open
+202.00 BSQuestYes
+204.00 BSNetSee g_paid who=Saelis silver=45 qlog=q_what_the_sky_dropped,q_lamps_on_the_skysteps
+204.10 BSNetSeeWait g_paid
+204.20 BSQuestExpect the_dark_beacon done
+204.30 BSQuestExpectWorld beacon_lit 1
+204.40 BSQuestExpectFire ob_beacon_brazier 1
+204.60 BSNpcBye
+206.00 BSNetStartTogether 2
+206.50 BSNpcTalk vethaan
+208.50 BSQuestExpectGreeted npc_vethaan beacon_lit
+208.80 BSNetShot online_gather_06_vethaan_greets
+212.00 quit

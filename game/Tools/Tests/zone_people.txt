@@ -1,0 +1,25 @@
+# Read: BSAINear (several races, both sexes), BSPerf (55 fps or more at 1920 x 1080 on the L4), the pictures:
+6.0   BSAIPopulation
+6.5   BSAIGather
+9.0   BSAINear 2500
+9.5   BSLook -21 -8
+11.0  shot zone_people_01_square_north
+11.5  BSPerf 6
+18.0  BSLook 69 -8
+19.5  shot zone_people_02_square_east
+20.0  BSLook 159 -8
+21.5  shot zone_people_03_square_south
+22.0  BSLook 249 -8
+23.5  shot zone_people_04_square_west
+24.0  BSAIZoom -8
+24.5  BSLook 30 -4
+26.0  shot zone_people_05_close
+26.5  BSLook 210 -4
+28.0  shot zone_people_06_close_other_side
+28.5  BSAIRide 8
+34.0  BSLook 120 -6
+35.5  shot zone_people_07_riders
+36.0  BSPerf 5
+41.5  BSAINear 2500
+42.0  BSAIStats
+42.5  quit

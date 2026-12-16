@@ -1,0 +1,119 @@
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.0 BSNpcLog 1
+2.0 BSNpcGoto oswin 600
+4.0 BSQuestDone the_reeves_welcome
+4.1 BSQuestDone know_your_neighbours
+4.2 BSQuestDone supper_round
+4.4 BSCombatLevel 3
+# 1. The stable's animals.
+5.0 BSStable
+5.2 BSStableExpect 9 6 10
+5.6 BSNpcWalkTo oswin 250
+8.6 BSNpcTalk oswin
+9.6 BSQuestYes
+10.0 BSQuestExpect a_mount_of_your_own active
+10.4 BSNpcBye 0
+# Before the grass is cut Oswin offers no choice, and no animal takes anything.
+11.0 BSNpcTalk oswin
+12.0 BSQuestExpectMountOffer 0
+12.4 BSNpcBye 0
+13.0 BSQuestGoto ob_sweetgrass 1 120 0
+15.0 BSQuestUse
+15.2 BSHandWorkBusy 1
+15.6 BSQuestGoto ob_sweetgrass 2 120 0
+17.6 BSQuestUse
+17.8 BSHandWorkBusy 1
+18.2 BSQuestGoto ob_sweetgrass 3 120 0
+20.2 BSQuestUse
+20.8 BSQuestGoto ob_sweetgrass 4 120 0
+22.8 BSQuestUse
+23.4 BSQuestExpectItem it_sweetgrass_bundle 4
+# 2. Oswin offers the choice himself.
+24.0 BSNpcGoto oswin 250
+26.5 BSNpcTalk oswin
+27.7 BSQuestExpectMountOffer 1
+28.0 shot quests_steed_01_oswin_offers_the_choice
+28.6 BSQuestYes
+29.4 BSUIState
+29.8 shot quests_steed_02_the_choice_from_oswin
+30.4 BSUIKey Escape
+# 3. The paddock gate opens the same choice.
+31.0 BSQuestGoto ob_paddock_gate 1 150 90
+33.0 BSQuestUse
+33.8 BSUIState
+34.2 shot quests_steed_03_the_choice_at_the_gate
+34.8 BSUIKey Escape
+35.2 BSQuestExpectMount none
+# 4. The paddock from its road side, then F at the white stag.
+36.0 BSTeleport -122900 48560 1500 -110
+38.5 BSLook -110 -10
+39.5 shot quests_steed_04_the_six_in_the_paddock
+40.0 BSStableGoto paddock_white_stag 230 35
+42.0 BSUIState
+42.2 BSUIExpect prompt F:Offer_sweetgrass
+42.4 shot quests_steed_05_f_offer_sweetgrass
+43.0 BSUIKey F
+43.2 BSHandWorkBusy 1
+43.9 shot quests_steed_06_it_eats_from_the_hand
+45.4 BSQuestExpectMount WhiteStag
+45.6 BSQuestExpectItem it_sweetgrass_bundle 0
+45.8 BSQuestExpectRiding 1
+46.6 shot quests_steed_07_the_stag_is_his
+48.0 BSGroundGo -119601 49035 -7
+50.4 BSQuestExpectGate ob_ride_post 1
+50.6 BSLook -7 -4
+51.2 shot quests_steed_08_the_first_gate_from_30_m
+51.6 BSUIKey H
+# (Through the middle of each gate of light, which stands across the way 5.7 m beside its post: the pass line then says
+# how far he was from the post and from the gate's middle.)
+55.4 BSQuestWalkXY -116624 48664 100 40
+59.2 shot quests_steed_09_riding_at_the_first_gate
+63.0 BSLook -14 -6
+63.4 BSQuestExpectCount a_mount_of_your_own o3 1
+63.6 BSQuestExpectGate ob_ride_post 2
+64.0 shot quests_steed_10_the_second_gate_is_lit
+64.4 BSQuestWalkXY -97453 43847 100 40
+84.4 BSQuestExpectCount a_mount_of_your_own o3 2
+84.6 BSQuestExpectGate ob_ride_post 3
+85.0 BSQuestWalkXY -97739 25877 100 40
+103.0 BSQuestExpectCount a_mount_of_your_own o3 3
+103.2 BSQuestExpectGate ob_ride_post 4
+103.6 BSQuestWalkXY -116910 19868 100 40
+123.6 BSQuestExpectCount a_mount_of_your_own o3 4
+123.8 BSQuestExpectGate ob_ride_post 5
+124.2 BSQuestWalkXY -131789 36464 100 40
+145.6 BSLook 39 -6
+146.2 BSQuestExpectCount a_mount_of_your_own o3 5
+146.4 BSQuestExpectGate ob_lap_finish 1
+146.8 shot quests_steed_11_the_last_gate_is_lit
+# Home through the first gate's place, the finish, by the stable.
+147.2 BSQuestWalkXY -116624 48664 100 40
+167.2 BSQuestExpectCount a_mount_of_your_own o4 1
+167.4 BSQuestExpect a_mount_of_your_own ready
+167.6 BSQuestExpectGate none 0
+168.0 shot quests_steed_12_the_lap_done
+168.6 BSDismount
+# 6. The hand-in; H calls the stag; another animal is taken in its place.
+171.2 BSNpcGoto oswin 250
+173.7 BSNpcTalk oswin
+174.9 BSQuestYes
+175.4 BSQuestExpect a_mount_of_your_own done
+175.8 BSNpcBye 0
+176.4 BSUIKey H
+180.6 BSCombatExpectMount 1
+180.8 BSWhere
+181.2 BSUIKey H
+184.8 BSCombatExpectMount 0
+185.2 BSStableGoto paddock_war_boar 230 -35
+187.2 BSUIState
+187.6 shot quests_steed_13_take_this_mount
+188.2 BSUIKey F
+189.0 BSQuestExpectMount WarBoar
+189.4 BSStableGoto paddock_white_stag 230 35
+191.4 BSUIState
+192.0 BSUIKey H
+196.0 BSCombatExpectMount 1
+196.2 BSWhere
+196.6 shot quests_steed_14_on_the_boar
+197.6 quit

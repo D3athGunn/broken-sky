@@ -1,0 +1,176 @@
+# Online, stage 3, part 3: a gift, a chest, fed animals and a glass to look through, all through the server (task
+# online-003). The FIRST client's script (Saelis, mage); the second is online_errands_b.txt (Vaenor, knight).
+# Played by Tools/Online/run_online.ps1, with windows or without:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_errands -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_errands -Lag 200 -Loss 5
+# The requests are quest.give, quest.loot and quest.sight (Quests/BSQuestOnline.cpp), beside quest.use.
+#  1. The Barking Dog: Saelis gives the wounded Colm one of his two pears, and the quest is taken with it. Colm gets up in
+#     his world and still lies in Vaenor's. Before that he asks for what he may not: to give what he does not carry, to
+#     empty a chest of a quest he does not have.
+#  2. The treasure: the map in his bag starts the hunt. The chest is refused while the mound is whole, and from 60 m away.
+#     He digs, opens the chest and takes all. Vaenor, beside him, finds nothing there.
+#  3. The granny's chores (the first steps are a test's gift): a pail of feed, one for one pig. The second pig gets none
+#     without a pail. A tub is washed.
+#  4. The Long Look: a sight is refused from afar, at the glass before he has opened it, and in the moment it opens (the
+#     lens holds a sight for a time). He steps away and comes back: the glass is shut for the server, and a sight is
+#     refused until he opens it again. Of two sights asked for together after a long wait the first is counted (the
+#     server holds him to the place, the opening and the time; where his camera looks only his client knows) and the
+#     second comes too soon: each hold has its own time. Through the lens the other two count, once. The three make
+#     the quest ready.
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 8
+20.20 BSNetGive it_terrace_pear 2
+# ---- 1. a gift
+21.00 BSNetPlace -60075 25720 ground -90
+21.30 BSNetPlaceOther -59820 25620 ground -150
+22.00 BSLook -90 -20
+26.00 BSQuestExpectPose npc_colm_briarley lie
+26.20 BSNetAsk quest.give 1 n:q_barking_dog n:npc_colm_briarley n:it_road_biscuit
+26.40 BSNetAsk quest.loot 1 n:q_treasure_hunt
+26.60 BSNetAsk quest.give 1 n:q_the_reeves_welcome n:npc_colm_briarley n:it_terrace_pear
+28.00 BSNetRequests e_cheats quest.refused_Saelis=3 quest.refused_NotCarried_Saelis=1 quest.refused_NotWanted_Saelis=2
+28.20 BSNetSee e_nothing who=Saelis quests=none bag=0:it_terrace_pear*2
+28.30 BSNetSeeWait e_nothing
+29.00 BSNpcTalk npc_colm_briarley
+30.50 BSUIExpect quest open
+30.60 BSNetShot online_errands_01_colm
+31.00 BSQuestHandOver it_terrace_pear
+33.00 BSNetSee e_given who=Saelis quests=q_barking_dog:r:1:o1.1 bag=0:it_terrace_pear*1
+33.10 BSNetSeeWait e_given
+33.50 BSUIExpect quest open
+34.00 BSQuestYes
+36.00 BSNetSee e_map who=Saelis quests=q_barking_dog:d:1:o1.1 bag=0:it_terrace_pear*1,1:it_treasure_map*1
+36.10 BSNetSeeWait e_map
+37.00 BSQuestExpectPose npc_colm_briarley none
+37.20 BSNpcBye
+38.00 BSNetStartTogether 2
+38.50 BSNetShot online_errands_02_he_stands
+# ---- 2. the treasure
+41.00 BSBagUseSlot 1
+43.00 BSQuestExpect q_treasure_hunt active
+43.20 BSNetShot online_errands_03_the_map
+# (He puts the map away, as a player would, with Escape: left open, its window stood over his later pictures.
+# A client with no window gets no key through the interface, and takes no pictures.)
+43.50 BSUIKey Escape
+44.00 BSNetPlace -95950 400 ground 0
+44.30 BSNetPlaceOther -95950 650 ground -45
+45.00 BSLook 0 -20
+50.00 BSNetAsk quest.loot 1 n:q_treasure_hunt
+51.50 BSNetRequests e_whole quest.refused_NotWanted_Saelis=3
+52.00 BSQuestUse
+54.00 BSQuestExpectCount q_treasure_hunt o1 1
+54.20 BSNetPlace -101950 400 ground 0
+57.00 BSNetAsk quest.loot 1 n:q_treasure_hunt
+58.50 BSNetRequests e_afar quest.refused_TooFar_Saelis=1 quest.loot_done_Saelis=0
+59.00 BSNetPlace -95950 400 ground 0
+60.00 BSLook 0 -20
+64.00 BSNetAsk quest.use 1 0 n:ob_treasure_chest
+65.50 BSNetRequests e_chest quest.refused_NotWanted_Saelis=4
+66.00 BSQuestUse
+67.50 BSUIExpect quest open
+67.60 BSNetShot online_errands_04_the_chest
+68.00 BSNetStartTogether 2
+70.00 BSQuestYes
+72.00 BSNetSee e_rich who=Saelis silver=20 quests=q_barking_dog:d:1:o1.1,q_treasure_hunt:d:2:o1.1+o2.1 qlog=none
+72.10 BSNetSeeWait e_rich
+72.20 BSNetAsk quest.loot 1 n:q_treasure_hunt
+73.50 BSNetRequests e_once quest.loot_done_Saelis=1 quest.refused_NotWanted_Saelis=5
+# ---- 3. the chores
+74.00 BSNetPlace -22669 21240 ground -90
+74.30 BSNetPlaceOther -22450 21240 ground -120
+75.00 BSLook -90 -12
+80.00 BSNpcTalk npc_granny_tibbet
+81.50 BSUIExpect quest open
+82.00 BSQuestYes
+84.00 BSNetGive count q_tibbets_chores o1 5
+84.20 BSNetGive count q_tibbets_chores o2 1
+84.40 BSNetGive count q_tibbets_chores o3 5
+84.60 BSNetGive count q_tibbets_chores o4 1
+84.80 BSNetGive count q_tibbets_chores o5 10
+85.00 BSNetGive count q_tibbets_chores o6 1
+# (In the back yard between the cottage and the kitchen garden, 110 cm west of the feed, facing it. Before lane light's
+# level of 9 Dec (FDD05D80) the place was 155 cm north of the feed, where Granny Tibbet's cottage stands now: lane online,
+# 9 Dec 2026.)
+86.00 BSNetPlace -22860 20700 ground 0
+86.50 BSLook 0 -25
+91.00 BSQuestUse
+93.00 BSQuestExpectCount q_tibbets_chores o7 1
+93.20 BSQuestExpectItem it_pig_feed 1
+# (The pigs are asked for once all five pails are taken: the other four are a test's gift, the count without the pails.)
+93.40 BSNetGive count q_tibbets_chores o7 4
+94.00 BSNetPlace -21980 20700 ground 50
+94.30 BSNetPlaceOther -22150 20900 ground -20
+95.00 BSLook 50 -25
+98.00 BSQuestObjects 0
+# (By its name, as a click on it does: the F key would take the nearer sack of feed.)
+99.00 BSQuestUseAt ob_granny_pig 1
+101.00 BSQuestExpectCount q_tibbets_chores o8 1
+101.20 BSQuestExpectItem it_pig_feed 0
+101.30 BSNetShot online_errands_05_the_pig
+101.60 BSNetAsk quest.use 1 0 n:ob_granny_pig
+101.80 BSNetAsk quest.use 1 1 n:ob_granny_pig
+103.50 BSNetRequests e_pigs quest.refused_NotWanted_Saelis=6 quest.refused_NotCarried_Saelis=2
+104.20 BSNetGive count q_tibbets_chores o8 4
+104.40 BSNetGive count q_tibbets_chores o9 1
+105.00 BSNetPlace -23446 21070 ground -90
+105.50 BSLook -90 -25
+109.00 BSQuestObjects 0
+110.00 BSQuestUseAt ob_granny_tub 1
+112.00 BSQuestExpectCount q_tibbets_chores o10 1
+112.20 BSNetSee e_tub who=Saelis qlog=q_tibbets_chores
+112.30 BSNetSeeWait e_tub
+# ---- 4. the glass
+113.00 BSNetGive quest q_a_mount_of_your_own
+113.50 BSNetPlace -140675 43050 ground -90
+113.80 BSNetPlaceOther -140450 43050 ground -120
+114.50 BSLook -90 -12
+120.00 BSNpcTalk npc_ysren
+121.50 BSUIExpect quest open
+122.00 BSQuestYes
+124.00 BSQuestExpect q_the_long_look active
+124.20 BSNetAsk quest.sight 1 n:q_the_long_look n:o2 n:beacon
+125.50 BSNetRequests e_sight_afar quest.refused_TooFar_Saelis=2 quest.sight_done_Saelis=0
+126.00 BSNetPlace -90200 -45370 ground 140
+126.30 BSNetPlaceOther -90000 -45100 ground -120
+127.00 BSLook 60 -12
+133.00 BSNpcTalk npc_ilyra
+135.00 BSQuestExpectCount q_the_long_look o1 1
+135.20 BSNpcBye
+135.60 BSQuestObjects 0
+# (A sight asked for at the glass before it is opened, and one in the moment it opens: refused, not looking and too soon.)
+135.70 BSNetAsk quest.sight 1 n:q_the_long_look n:o2 n:beacon
+# (By its name: Ilyra is still in his target frame, and the F key would talk to her again.)
+136.00 BSQuestUseAt ob_spyglass 1
+136.05 BSNetAsk quest.sight 1 n:q_the_long_look n:o2 n:fall
+137.60 BSNetRequests e_glass quest.refused_NotLooking_Saelis=1 quest.refused_TooSoon_Saelis=1 quest.sight_done_Saelis=0
+138.00 BSSpyglassExpect open 1
+# (He steps 12 m away and comes back: the server shut the glass the tick he left it, and takes no sight until he opens it again.)
+138.20 BSSpyglass close
+138.40 BSNetPlace -90200 -44170 ground 140
+139.60 BSNetPlace -90200 -45370 ground 140
+140.60 BSNetAsk quest.sight 1 n:q_the_long_look n:o2 n:fall
+142.10 BSNetRequests e_glass_left quest.refused_NotLooking_Saelis=2 quest.sight_done_Saelis=0
+# (Opened again and left open for three holds' time. Two sights asked for together: the first is counted, on the place,
+# the opening and the time alone, which is all a server can know of a look; the second comes too soon, for one long
+# wait is one hold.)
+142.40 BSQuestUseAt ob_spyglass 1
+144.40 BSSpyglassExpect open 1
+146.40 BSNetAsk quest.sight 1 n:q_the_long_look n:o2 n:spire
+146.45 BSNetAsk quest.sight 1 n:q_the_long_look n:o2 n:fall
+147.90 BSNetRequests e_glass_holds quest.sight_done_Saelis=1 quest.refused_TooSoon_Saelis=2
+148.50 BSSpyglassAim beacon 0 0
+152.00 BSSpyglassExpect found.beacon 1
+152.20 BSQuestExpectCount q_the_long_look o2 2
+152.30 BSNetShot online_errands_06_the_beacon
+152.50 BSNetAsk quest.sight 1 n:q_the_long_look n:o2 n:beacon
+152.70 BSNetAsk quest.sight 1 n:q_the_long_look n:o2 n:ob_spyglass
+154.00 BSSpyglassAim fall 0 0
+158.00 BSQuestExpect q_the_long_look ready
+158.20 BSNetRequests e_sights quest.sight_done_Saelis=3 quest.refused_NotWanted_Saelis=8
+158.40 BSNetSee e_seen who=Saelis qlog=q_tibbets_chores,q_the_long_look
+158.50 BSNetSeeWait e_seen
+161.00 quit

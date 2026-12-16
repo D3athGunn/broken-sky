@@ -1,0 +1,19 @@
+# The chat fades when idle: a line after its time, the backing after the pointer and the input left it.
+# The times are shortened for the test (60 s and 8 s in play). About 14 seconds.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/ui_chat_fade.txt
+0.5 BSUIChatFade 4 2
+1.0 BSUIPost zone Corin: Anyone for the Riftway?
+1.2 BSUIPost say Maera: Welcome to Dawnglade.
+1.4 BSUIPost guild Ilyra: On my way.
+2.0 shot ui_fade_01_fresh
+6.2 shot ui_fade_02_fading
+8.0 shot ui_fade_03_gone
+# Opening the input brings every line and the backing back.
+8.5 BSUIChatOpen
+9.2 BSUIState
+9.4 shot ui_fade_04_input_open
+9.6 BSUIChatClose
+10.6 shot ui_fade_05_backing_still
+13.0 shot ui_fade_06_idle_again
+13.3 BSUIChatFade 60 8
+13.5 quit

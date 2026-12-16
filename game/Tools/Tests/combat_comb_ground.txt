@@ -1,0 +1,165 @@
+# The comb (22 Nov 2026): a fight on a slope, on a stair, from a mount, and a pack to switch targets in.
+# The ground is made by the ground fit's own commands as in anim_ground_dev.txt: a slab that climbs 20 degrees at
+# y -5400 and the city's kind of stair (treads of 30 by 52 cm over a ramp) at y -3000.
+# 1. The slope: a level 4 knight on the slab's foot, two Furrow Boars up the slope; the test's player kills both.
+# 2. The stair: the knight at the stair's foot, a Cliff Wyrmling on its top; he kills it.
+# 3. A mount: on the default mount near a boar: a skill used in the saddle takes him off and is used; then, in the
+#    fight, he asks for his mount: since the comb (22 Nov 2026) "Mount RidingHorse: refused, Saelis is in a fight".
+#    The fight's last blow plus its six seconds (CombatSeconds) later he gets on again; in the saddle a boar strikes
+#    him (a blow does not take him off), and he gets off by himself in that fight. Each step a BSCombatExpect line.
+# 4. A pack: four boars 15 m ahead; Tab five times, Shift+Tab twice: each press names its target and distance.
+# 5. The admin panel (F1) in a fight: its mount command puts him on the stag all the same (the panel ends
+#    the fight first; the owner's word, 22 Nov 2026), and the panel stays usable; off, and on again after the fight.
+# 6. The way on, checked to its end (the reviewer's read, 22 Nov 2026): struck in the frame he begins to get on, he
+#    comes down again ("getting on is given up", on foot, in a fight); killed in the saddle he is off his mount in
+#    that frame and dead, and a dead man is refused; stood up again, he is killed in the frame he begins to get on:
+#    on foot and dead. BSCombatExpectMount asks for the end states exactly (in the saddle, on foot).
+# About 175 seconds on L_Dev. Pictures from the side by a fixed camera (BSCombatWatch).
+# Run: python Tools/run_batch.py --name comb --test combat_comb_ground --timeout 600 --keep "BSCombatBot|BSCombatTab|BSCombatUse|BSMount|Mount |dismount|BSWhere|BSCombatStatus|BSCombatExpect|BSDevExpect|BSDevClick"
+# Read: two "BSCombatBot: done" lines with every kill, the BSCombatUse in the saddle "Started"; the
+# "BSCombatExpectMount" and "BSCombatExpectFight" lines "yes" and none "NO"; "Mount RidingHorse: refused, Saelis is in a
+# fight" once; the Tab lines (the nearest first, four names before one comes again).
+1.0 BSCombatLog 1
+1.0 BSGroundStair 2000 -3000 0 0 20 30 52 500 1
+1.1 BSGroundSlab 2000 -5400 0 0 20 0 1500 600
+1.5 BSCombatClass cl_knight
+1.6 BSCombatLevel 4
+# ---- 1. the slope
+2.0 BSTeleport 1500 -5400 120 0
+2.5 BSLook 60 -20
+2.6 BSAIZoom -3
+3.0 BSCombatSpawn cr_furrow_boar 900 -150
+3.1 BSCombatSpawn cr_furrow_boar 1100 150
+4.5 BSCombatBot cr_furrow_boar 2 0 60
+7.0 shot combat_comb_ground_01_slope
+10.0 shot combat_comb_ground_02_slope
+13.0 shot combat_comb_ground_03_slope
+16.0 BSCombatStatus
+24.0 BSCombatStatus
+25.2 BSCombatClear
+# ---- 2. the stair (21 treads of 30 cm: its top is 6 m up, 11 m on)
+26.0 BSCombatHealth 200
+26.2 BSTeleport 1700 -3000 100 0
+26.6 BSLook 0 -15
+27.0 BSCombatSpawn cr_cliff_wyrmling 1300 0
+28.0 BSCombatWatch player 1200 90 -10
+28.5 BSCombatBot cr_cliff_wyrmling 1 0 60
+31.0 shot combat_comb_ground_04_stair
+34.0 shot combat_comb_ground_05_stair
+37.0 shot combat_comb_ground_06_stair
+40.0 BSCombatStatus
+48.0 BSCombatStatus
+49.0 BSCombatWatchOff
+49.2 BSCombatClear
+# ---- 3. a mount
+50.0 BSCombatHealth 200
+50.2 BSTeleport -3000 -3000 100 180
+50.5 BSLook 205 -20
+50.9 BSCombatExpectFight 0
+51.0 BSMount
+53.5 BSCombatExpectMount 1
+53.6 BSCombatSpawn cr_furrow_boar 400 0
+54.6 BSCombatTab 0
+54.7 BSCombatFaceTarget
+54.8 BSCombatUse 1
+55.0 BSWhere
+55.1 BSCombatExpectFight 1
+55.4 shot combat_comb_ground_07_off_the_mount
+57.0 BSCombatExpectMount 0
+57.2 BSMount
+58.5 BSCombatExpectMount 0
+58.6 BSCombatStatus
+58.7 shot combat_comb_ground_08_mount_in_a_fight
+60.2 BSCombatClear
+# The boar is gone at 60.2 s, so the fight's last blow was before; six seconds after it the fight is over: on again.
+69.0 BSCombatExpectFight 0
+69.1 BSMount
+71.6 BSCombatExpectMount 1
+# In the saddle, a boar at him: its blows do not take him off; then he gets off by himself, in the fight.
+71.8 BSCombatHealth 200
+72.0 BSCombatSpawn cr_furrow_boar 200 0
+75.0 BSCombatExpectFight 1
+75.1 BSCombatExpectMount 1
+75.2 shot combat_comb_ground_09_struck_in_the_saddle
+75.3 BSDismount
+77.0 BSCombatExpectMount 0
+77.1 BSCombatExpectFight 1
+77.2 BSWhere
+77.4 BSCombatClear
+# ---- 4. a pack
+79.0 BSCombatHealth 200
+79.2 BSTeleport -3000 -3000 100 180
+79.4 BSLook 200 -20
+80.0 BSCombatCamp cr_furrow_boar 4 500 1500
+82.0 BSCombatTab 0
+82.6 BSCombatTab 0
+83.2 BSCombatTab 0
+83.8 BSCombatTab 0
+84.4 BSCombatTab 0
+85.0 BSCombatTab 1
+85.6 BSCombatTab 1
+86.0 shot combat_comb_ground_10_pack
+87.0 BSCombatClear
+# ---- 5. the admin panel's mount command in a fight: F1, White Stag with a boar at him. The owner's word (22 Nov
+#    2026): the panel's mount is never refused for a fight, so the panel ends his fight first and he gets on the stag, the
+#    panel open with nothing held in its queue (section 3's BSMount, the game's own way as the H key, is still refused);
+#    off by the panel's Get off, then, the boar gone and its six seconds over, the same command puts him on the stag again.
+88.0 BSCombatHealth 200
+88.2 BSTeleport -3000 -3000 100 180
+88.4 BSLook 205 -20
+88.6 BSCombatSpawn cr_furrow_boar 200 0
+89.0 BSUIKey F1
+90.0 BSDevExpect panel 1
+90.2 BSDevClick Mobs and party
+91.6 BSCombatExpectFight 1
+91.7 BSDev mount WhiteStag
+92.3 shot combat_comb_ground_11_panel_mount_in_a_fight
+92.8 BSCombatExpectMount 1
+92.9 BSDevExpect mount WhiteStag
+93.0 BSDevExpect idle
+93.1 BSDevExpect panel 1
+93.2 BSCombatClear
+96.0 BSDev dismount
+98.5 BSDevExpect mount none
+# The boar is gone at 91.2 s; six seconds after its last blow the fight is over, and the same command puts him on.
+100.5 BSCombatExpectFight 0
+100.6 BSDev mount WhiteStag
+104.0 BSDevExpect mount WhiteStag
+104.1 BSCombatExpectMount 1
+104.3 shot combat_comb_ground_12_panel_mount_after_the_fight
+104.6 BSUIKey F1
+105.4 BSDevExpect panel 0
+106.0 quit
+
+# ---- 6. the way on, checked to its end
+108.0 BSDismount
+109.5 BSCombatExpectMount 0
+109.6 BSCombatExpectFight 0
+# Struck in the frame he begins to get on: the way on is given up, and he is on foot in a fight.
+110.0 BSMount
+110.0 BSCombatStrike 1
+110.2 BSCombatExpectFight 1
+110.3 shot combat_comb_ground_13_struck_getting_on
+111.6 BSCombatExpectMount 0
+111.8 BSMount
+112.0 BSCombatExpectMount 0
+# Nine seconds on the fight is over: into the saddle; killed there, he is off it at once, and the dead are refused.
+121.0 BSCombatExpectFight 0
+121.1 BSMount
+123.6 BSCombatExpectMount 1
+123.8 BSCombatStrike 100000
+124.0 BSCombatExpectMount 0
+124.1 BSCombatExpectDead 1
+125.5 shot combat_comb_ground_14_killed_in_the_saddle
+126.0 BSMount
+126.2 BSCombatExpectMount 0
+# He stands again; killed in the frame he begins to get on: on foot and dead, at once.
+127.0 BSCombatRelease
+130.0 BSCombatExpectDead 0
+130.1 BSCombatExpectMount 0
+130.5 BSMount
+130.5 BSCombatStrike 100000
+130.7 BSCombatExpectMount 0
+130.8 BSCombatExpectDead 1
+132.0 shot combat_comb_ground_15_killed_getting_on
+133.0 quit

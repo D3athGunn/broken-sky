@@ -1,0 +1,22 @@
+#! -Extra -BSLanguage=ru
+# Run: python Tools/run_batch.py --name bagru --test bag_services_ru --zone --timeout 600 --keep "BSServiceList|BSBoardStatus"
+# Read: "script ran to its end: True"; Saved/Rounds/npc_markers.md: no service line begins with an English word. The
+0.5  BSUIScale 1.0
+0.7  BSAIClear
+0.9  BSCombatClass cl_knight
+1.0  BSBody human m cl_knight
+1.1  BSCombatLevel 3
+1.2  BSQuestReset
+1.3  BSServiceList
+1.5  BSNpcGoto hobrek 450
+7.0  shot bag_services_ru_01_innkeeper
+7.3  BSNpcGoto bolka 450
+12.8 shot bag_services_ru_02_smith
+13.1 BSNpcGoto haathek 450
+18.6 shot bag_services_ru_03_trainer
+18.9 BSQuestGoto ob_notice_board 1 220 0
+20.5 BSQuestUse
+21.7 BSBoardStatus bd_dawnglade
+22.0 shot bag_services_ru_04_board_window
+22.3 BSUIKey Escape
+23.0 quit

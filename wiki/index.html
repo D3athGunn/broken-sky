@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en" data-game-theme="custom">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>The Broken Sky · Game wiki</title>
+  <link rel="icon" href="media/films/steam/logo-the_broken_sky_logo.webp">
+  <link rel="stylesheet" href="tokens.css?v=96cdbb39">
+  <link rel="stylesheet" href="wiki.css?v=bb127d5e">
+  <script src="nav-data.js?v=cf840a4d" defer></script>
+  <script src="wiki.js?v=dedaad5d" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <aside class="sidebar" id="sidebar">
+    <a class="wordmark" href="#home">
+      <img src="media/films/steam/logo-the_broken_sky_logo.webp" width="1600" height="1128" alt="World of Oldcraft: The Broken Sky">
+      <span class="wordmark-sub">The game wiki</span>
+    </a>
+    <nav id="navigation" aria-label="Game wiki"></nav>
+    <div class="sidebar-footer">
+      <p class="source-line">Build 3.14 · 15 Dec 2026</p>
+      <a class="standalone-link" href="index.html" target="_blank" rel="noopener">Open wiki in a new tab <span aria-hidden="true">↗</span></a>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+  <div class="workspace">
+    <header class="topbar">
+      <button class="icon-button mobile-menu" id="menu-toggle" type="button" aria-label="Open the menu" aria-expanded="false" aria-controls="sidebar"><span data-icon="menu"></span></button>
+      <nav id="breadcrumbs" aria-label="Breadcrumb"></nav>
+      <span class="steps" id="steps" hidden>
+        <a id="prev" class="step" href="#" aria-label="Previous page">‹</a>
+        <span id="position"></span>
+        <a id="next" class="step" href="#" aria-label="Next page">›</a>
+      </span>
+      <div class="search-wrap">
+        <span data-icon="search"></span>
+        <input id="search" type="search" placeholder="Search the wiki…" aria-label="Search the wiki" autocomplete="off" data-index="search-index.js?v=539c6b3e">
+        <kbd>/</kbd>
+        <div id="search-results" role="listbox" hidden></div>
+      </div>
+    </header>
+    <main id="main" tabindex="-1">
+      <iframe id="reader" title="Wiki page"></iframe>
+    </main>
+  </div>
+  <noscript><p class="no-script">The menu needs JavaScript. Open <a href="pages/home.html">the first page</a> directly.</p></noscript>
+</body>
+</html>

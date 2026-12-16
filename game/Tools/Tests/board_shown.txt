@@ -1,0 +1,9 @@
+# board-001: every quest of the design taken and walked through its steps by the test command; at each step what the
+# tracker has left to do against what the journal has left to do. First by the rule from before board-001 (the journal
+# listed every step at once: what differed then), then by today's (any difference is an error).
+# What to keep: BSQuestCheckAllShown. On the test level, a few seconds.
+# Run: python Tools/run_batch.py --name shown --test board_shown --timeout 240 --keep "BSQuestCheckAllShown" --last 120
+1.0 BSQuestLog 0
+2.0 BSQuestCheckAllShown 1
+4.0 BSQuestCheckAllShown 0
+6.0 quit

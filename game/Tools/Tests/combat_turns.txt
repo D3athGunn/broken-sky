@@ -1,0 +1,25 @@
+# Combat, turns at a hero: eight Cliff Wyrmlings (four pairs) within 20 m, all called onto one level 8 knight at
+# once. One bites him, one more keeps 6 m off and spits, six wait there and do nothing; as they fall the next goes
+# in. About 60 seconds on L_Dev.
+# Run: python Tools/run_batch.py --name turns --test combat_turns --keep "keeps its distance|waits its turn|goes in|its turn|BSCombatExpect|BSCombatBot:|BSCombatGather|begins Ember"
+# Expect: one line "keeps its distance from Saelis: 1 bite him already (1 engage him, 2 may)", six lines "waits its
+# turn at Saelis: 2 are at him already"; "BSCombatExpectState cr_cliff_wyrmling waiting 1: yes, 7 of 8"; no Ember
+# Spit begun by more than two wyrmlings before the first has fallen. No error lines.
+1.0 BSCombatLog 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 200 -24
+1.4 BSAIZoom -8
+1.6 BSCombatClass cl_knight
+1.7 BSCombatLevel 8
+2.0 BSCombatCamp cr_cliff_wyrmling 8 2000 3000
+5.0 BSCombatGather cr_cliff_wyrmling 8000
+10.0 BSCombatExpectState cr_cliff_wyrmling waiting 1
+10.2 BSCombatWatch player 1500 180 -89
+10.8 shot combat_turns_01_one_bites_seven_keep_off_from_above
+11.0 BSCombatWatch player 1500 90 -16
+11.6 shot combat_turns_02_one_bites_seven_keep_off
+12.0 BSCombatBot cr_cliff_wyrmling 3 0 60 0
+40.0 BSCombatWatch player 1500 90 -16
+40.6 shot combat_turns_03_as_they_fall
+55.0 BSCombatStatus
+56.0 quit

@@ -1,0 +1,67 @@
+# The quests' section of the save, the second of three starts (after quests_save_1.txt, on the same slot): the
+# game starts as the saved hero (-BSContinue). Everything the first start left is there, nothing was given twice,
+# and the hero goes on from it: a lamp he lit cannot be lit again, the third can; the lamb he had found comes when
+# called; The Dark Beacon is handed in (25 silver, a second title). Then saved again for quests_save_3.txt.
+# Run: pwsh -Command "& Tools/run_game.ps1 -Test Tools/Tests/quests_save_2.txt -Width 1920 -Height 1080 -TimeoutSeconds 900 -Extra '-BSContinue','-BSSaveSlot=Test_quests_save'"
+0.5 BSUIScale 1.0
+0.7 BSNpcLog 1
+0.7 BSQuestLog 1
+1.2 BSNpcStart all
+2.0 BSSaveExpect section.quests yes
+2.2 BSQuestStatus 1
+2.4 BSQuestExpect the_reeves_welcome done
+2.5 BSQuestExpect the_glide_home done
+2.6 BSQuestExpect know_your_neighbours active
+2.7 BSQuestExpectCount know_your_neighbours o1 1
+2.8 BSQuestExpectCount know_your_neighbours o2 1
+2.9 BSQuestExpectCount know_your_neighbours o4 0
+3.0 BSQuestExpect furrows_and_tusks active
+3.1 BSQuestExpectCount furrows_and_tusks o1 3
+3.2 BSQuestExpect supper_round active
+3.3 BSQuestExpectCount supper_round o1 1
+3.4 BSQuestExpectItem it_supper_basket 2
+3.5 BSQuestExpectCount lamps_on_the_skysteps o1 2
+3.6 BSQuestExpectItem it_lamplighters_taper 1
+3.7 BSQuestExpect the_dark_beacon ready
+3.8 BSQuestExpectItem it_beacon_lens 0
+# The glider he had: back by the quests' "unlocks" (gliding).
+3.9 BSGlideExpect has 1
+3.9 BSQuestExpectWorld beacon_lit 1
+4.0 BSQuestExpectWorld beacon_dark 0
+4.1 BSQuestExpectMount WhiteStag
+4.2 BSQuestExpectCount a_mount_of_your_own o2 1
+4.3 BSQuestExpectCount home_before_dark o1 1
+4.4 BSQuestExpectTitles 1
+# Nothing twice: the silver is what it was.
+4.5 BSQuestExpectSilver 35
+4.6 BSQuestExpectItem it_millwheel_loaf 2
+4.8 shot quests_save_2_01_continued
+# Going on. Lamp 1 was lit: F does nothing there. Lamp 3 was not: it is lit.
+5.2 BSQuestGoto ob_skysteps_lamp 1 130
+6.6 BSQuestUse
+7.0 BSQuestExpectCount lamps_on_the_skysteps o1 2
+7.4 BSQuestGoto ob_skysteps_lamp 3 130
+8.8 BSQuestUse
+9.2 BSQuestExpectCount lamps_on_the_skysteps o1 3
+# The lamb was found; it stands where it was lost and comes when called (the count stays 1).
+9.6 BSQuestGoto cr_lost_lamb 1 160
+11.6 BSQuestUse
+12.2 BSQuestExpectCount home_before_dark o1 1
+12.4 BSQuestObjects 0
+# The H key calls the mount that was chosen.
+12.8 BSUIKey H
+15.6 BSWhere
+15.8 shot quests_save_2_02_the_stag_again
+16.2 BSDismount
+# The Dark Beacon handed in.
+18.0 BSNpcGoto corin 250
+19.2 BSNpcTalk corin
+20.2 BSQuestYes
+20.6 BSQuestExpect the_dark_beacon done
+20.8 BSQuestExpectSilver 60
+21.0 BSQuestExpectTitles 2
+21.2 BSNpcBye 0
+21.6 BSQuestStatus 1
+22.0 BSSaveNow
+22.2 BSSaveDump
+22.6 quit

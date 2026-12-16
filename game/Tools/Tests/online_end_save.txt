@@ -1,0 +1,38 @@
+# The saves of the online_end clients, made in single player before them: one for each, with a note in it.
+# Written by make_online_end.py: change it there.
+1.00 EnableCheats
+2.00 BSAIClear
+2.50 BSCombatLevel 7
+4.00 BSSaveSlot Test_online_end_closed
+4.30 BSSaveNote online_end closed
+4.60 BSSaveNow
+5.50 BSSaveSlot Test_online_end_closed_b
+5.80 BSSaveNote online_end closed_b
+6.10 BSSaveNow
+7.00 BSSaveSlot Test_online_end_lost
+7.30 BSSaveNote online_end lost
+7.60 BSSaveNow
+8.50 BSSaveSlot Test_online_end_full
+8.80 BSSaveNote online_end full
+9.10 BSSaveNow
+10.00 BSSaveSlot Test_online_end_version
+10.30 BSSaveNote online_end version
+10.60 BSSaveNow
+11.50 BSSaveSlot Test_online_end_refused
+11.80 BSSaveNote online_end refused
+12.10 BSSaveNow
+13.00 BSSaveSlot Test_online_end_silent
+13.30 BSSaveNote online_end silent
+13.60 BSSaveNow
+14.50 BSSaveSlot Test_online_end_realm
+14.80 BSSaveNote online_end realm
+15.10 BSSaveNow
+16.00 BSSaveSlot Test_online_end_left
+16.30 BSSaveNote online_end left
+16.60 BSSaveNow
+17.50 BSSaveSlot Test_online_end_before
+17.80 BSSaveNote online_end before
+18.10 BSSaveNow
+20.00 BSSaveSlot none
+20.50 BSOnlineEndMeanings
+21.50 quit

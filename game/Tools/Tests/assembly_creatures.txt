@@ -1,0 +1,397 @@
+# Read: 'BSCombatSpawn ...: lives', 'BSCombatWatch: a fixed camera ... from <name>' (none within 60 m: no picture).
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+0.80 BSCombatLog 1
+# cr_furrow_boar: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+1.40 BSTeleport 0 -2500 110 0
+1.70 BSCombatSpawn cr_furrow_boar 4000 0
+4.20 BSSlomo 0.1
+4.25 BSCombatWatch cr_furrow_boar 280 0 -4
+4.30 shot assembly_creatures_01_cr_furrow_boar_yaw000
+4.35 BSCombatWatch cr_furrow_boar 280 45 -4
+4.40 shot assembly_creatures_01_cr_furrow_boar_yaw045
+4.45 BSCombatWatch cr_furrow_boar 280 90 -4
+4.50 shot assembly_creatures_01_cr_furrow_boar_yaw090
+4.55 BSCombatWatch cr_furrow_boar 280 135 -4
+4.60 shot assembly_creatures_01_cr_furrow_boar_yaw135
+4.65 BSCombatWatch cr_furrow_boar 280 180 -4
+4.70 shot assembly_creatures_01_cr_furrow_boar_yaw180
+4.75 BSCombatWatch cr_furrow_boar 280 225 -4
+4.80 shot assembly_creatures_01_cr_furrow_boar_yaw225
+4.85 BSCombatWatch cr_furrow_boar 280 270 -4
+4.90 shot assembly_creatures_01_cr_furrow_boar_yaw270
+4.95 BSCombatWatch cr_furrow_boar 280 315 -4
+5.00 shot assembly_creatures_01_cr_furrow_boar_yaw315
+5.05 BSSlomo 1
+5.25 BSCombatWatchOff
+5.35 BSCombatClear
+# cr_furrowling: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+5.95 BSTeleport 0 -2500 110 0
+6.25 BSCombatSpawn cr_furrowling 4000 0
+8.75 BSSlomo 0.1
+8.80 BSCombatWatch cr_furrowling 150 0 -4
+8.85 shot assembly_creatures_02_cr_furrowling_yaw000
+8.90 BSCombatWatch cr_furrowling 150 45 -4
+8.95 shot assembly_creatures_02_cr_furrowling_yaw045
+9.00 BSCombatWatch cr_furrowling 150 90 -4
+9.05 shot assembly_creatures_02_cr_furrowling_yaw090
+9.10 BSCombatWatch cr_furrowling 150 135 -4
+9.15 shot assembly_creatures_02_cr_furrowling_yaw135
+9.20 BSCombatWatch cr_furrowling 150 180 -4
+9.25 shot assembly_creatures_02_cr_furrowling_yaw180
+9.30 BSCombatWatch cr_furrowling 150 225 -4
+9.35 shot assembly_creatures_02_cr_furrowling_yaw225
+9.40 BSCombatWatch cr_furrowling 150 270 -4
+9.45 shot assembly_creatures_02_cr_furrowling_yaw270
+9.50 BSCombatWatch cr_furrowling 150 315 -4
+9.55 shot assembly_creatures_02_cr_furrowling_yaw315
+9.60 BSSlomo 1
+9.80 BSCombatWatchOff
+9.90 BSCombatClear
+# cr_grandmother_tusk: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+10.50 BSTeleport 0 -2500 110 0
+10.80 BSCombatSpawn cr_grandmother_tusk 4000 0
+13.30 BSSlomo 0.1
+13.35 BSCombatWatch cr_grandmother_tusk 350 0 -4
+13.40 shot assembly_creatures_03_cr_grandmother_tusk_yaw000
+13.45 BSCombatWatch cr_grandmother_tusk 350 45 -4
+13.50 shot assembly_creatures_03_cr_grandmother_tusk_yaw045
+13.55 BSCombatWatch cr_grandmother_tusk 350 90 -4
+13.60 shot assembly_creatures_03_cr_grandmother_tusk_yaw090
+13.65 BSCombatWatch cr_grandmother_tusk 350 135 -4
+13.70 shot assembly_creatures_03_cr_grandmother_tusk_yaw135
+13.75 BSCombatWatch cr_grandmother_tusk 350 180 -4
+13.80 shot assembly_creatures_03_cr_grandmother_tusk_yaw180
+13.85 BSCombatWatch cr_grandmother_tusk 350 225 -4
+13.90 shot assembly_creatures_03_cr_grandmother_tusk_yaw225
+13.95 BSCombatWatch cr_grandmother_tusk 350 270 -4
+14.00 shot assembly_creatures_03_cr_grandmother_tusk_yaw270
+14.05 BSCombatWatch cr_grandmother_tusk 350 315 -4
+14.10 shot assembly_creatures_03_cr_grandmother_tusk_yaw315
+14.15 BSSlomo 1
+14.35 BSCombatWatchOff
+14.45 BSCombatClear
+# cr_glade_sheep: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+15.05 BSTeleport 0 -2500 110 0
+15.35 BSCombatSpawn cr_glade_sheep 4000 0
+17.85 BSSlomo 0.1
+17.90 BSCombatWatch cr_glade_sheep 210 0 -4
+17.95 shot assembly_creatures_04_cr_glade_sheep_yaw000
+18.00 BSCombatWatch cr_glade_sheep 210 45 -4
+18.05 shot assembly_creatures_04_cr_glade_sheep_yaw045
+18.10 BSCombatWatch cr_glade_sheep 210 90 -4
+18.15 shot assembly_creatures_04_cr_glade_sheep_yaw090
+18.20 BSCombatWatch cr_glade_sheep 210 135 -4
+18.25 shot assembly_creatures_04_cr_glade_sheep_yaw135
+18.30 BSCombatWatch cr_glade_sheep 210 180 -4
+18.35 shot assembly_creatures_04_cr_glade_sheep_yaw180
+18.40 BSCombatWatch cr_glade_sheep 210 225 -4
+18.45 shot assembly_creatures_04_cr_glade_sheep_yaw225
+18.50 BSCombatWatch cr_glade_sheep 210 270 -4
+18.55 shot assembly_creatures_04_cr_glade_sheep_yaw270
+18.60 BSCombatWatch cr_glade_sheep 210 315 -4
+18.65 shot assembly_creatures_04_cr_glade_sheep_yaw315
+18.70 BSSlomo 1
+18.90 BSCombatWatchOff
+19.00 BSCombatClear
+# cr_lost_lamb: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+19.60 BSTeleport 0 -2500 110 0
+19.90 BSCombatSpawn cr_lost_lamb 4000 0
+22.40 BSSlomo 0.1
+22.45 BSCombatWatch cr_lost_lamb 130 0 -4
+22.50 shot assembly_creatures_05_cr_lost_lamb_yaw000
+22.55 BSCombatWatch cr_lost_lamb 130 45 -4
+22.60 shot assembly_creatures_05_cr_lost_lamb_yaw045
+22.65 BSCombatWatch cr_lost_lamb 130 90 -4
+22.70 shot assembly_creatures_05_cr_lost_lamb_yaw090
+22.75 BSCombatWatch cr_lost_lamb 130 135 -4
+22.80 shot assembly_creatures_05_cr_lost_lamb_yaw135
+22.85 BSCombatWatch cr_lost_lamb 130 180 -4
+22.90 shot assembly_creatures_05_cr_lost_lamb_yaw180
+22.95 BSCombatWatch cr_lost_lamb 130 225 -4
+23.00 shot assembly_creatures_05_cr_lost_lamb_yaw225
+23.05 BSCombatWatch cr_lost_lamb 130 270 -4
+23.10 shot assembly_creatures_05_cr_lost_lamb_yaw270
+23.15 BSCombatWatch cr_lost_lamb 130 315 -4
+23.20 shot assembly_creatures_05_cr_lost_lamb_yaw315
+23.25 BSSlomo 1
+23.45 BSCombatWatchOff
+23.55 BSCombatClear
+# cr_meadow_horse: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+24.15 BSTeleport 0 -2500 110 0
+24.45 BSCombatSpawn cr_meadow_horse 4000 0
+26.95 BSSlomo 0.1
+27.00 BSCombatWatch cr_meadow_horse 440 0 -4
+27.05 shot assembly_creatures_06_cr_meadow_horse_yaw000
+27.10 BSCombatWatch cr_meadow_horse 440 45 -4
+27.15 shot assembly_creatures_06_cr_meadow_horse_yaw045
+27.20 BSCombatWatch cr_meadow_horse 440 90 -4
+27.25 shot assembly_creatures_06_cr_meadow_horse_yaw090
+27.30 BSCombatWatch cr_meadow_horse 440 135 -4
+27.35 shot assembly_creatures_06_cr_meadow_horse_yaw135
+27.40 BSCombatWatch cr_meadow_horse 440 180 -4
+27.45 shot assembly_creatures_06_cr_meadow_horse_yaw180
+27.50 BSCombatWatch cr_meadow_horse 440 225 -4
+27.55 shot assembly_creatures_06_cr_meadow_horse_yaw225
+27.60 BSCombatWatch cr_meadow_horse 440 270 -4
+27.65 shot assembly_creatures_06_cr_meadow_horse_yaw270
+27.70 BSCombatWatch cr_meadow_horse 440 315 -4
+27.75 shot assembly_creatures_06_cr_meadow_horse_yaw315
+27.80 BSSlomo 1
+28.00 BSCombatWatchOff
+28.10 BSCombatClear
+# cr_dapple_stag: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+28.70 BSTeleport 0 -2500 110 0
+29.00 BSCombatSpawn cr_dapple_stag 4000 0
+31.50 BSSlomo 0.1
+31.55 BSCombatWatch cr_dapple_stag 480 0 -4
+31.60 shot assembly_creatures_07_cr_dapple_stag_yaw000
+31.65 BSCombatWatch cr_dapple_stag 480 45 -4
+31.70 shot assembly_creatures_07_cr_dapple_stag_yaw045
+31.75 BSCombatWatch cr_dapple_stag 480 90 -4
+31.80 shot assembly_creatures_07_cr_dapple_stag_yaw090
+31.85 BSCombatWatch cr_dapple_stag 480 135 -4
+31.90 shot assembly_creatures_07_cr_dapple_stag_yaw135
+31.95 BSCombatWatch cr_dapple_stag 480 180 -4
+32.00 shot assembly_creatures_07_cr_dapple_stag_yaw180
+32.05 BSCombatWatch cr_dapple_stag 480 225 -4
+32.10 shot assembly_creatures_07_cr_dapple_stag_yaw225
+32.15 BSCombatWatch cr_dapple_stag 480 270 -4
+32.20 shot assembly_creatures_07_cr_dapple_stag_yaw270
+32.25 BSCombatWatch cr_dapple_stag 480 315 -4
+32.30 shot assembly_creatures_07_cr_dapple_stag_yaw315
+32.35 BSSlomo 1
+32.55 BSCombatWatchOff
+32.65 BSCombatClear
+# cr_pale_hind: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+33.25 BSTeleport 0 -2500 110 0
+33.55 BSCombatSpawn cr_pale_hind 4000 0
+36.05 BSSlomo 0.1
+36.10 BSCombatWatch cr_pale_hind 340 0 -4
+36.15 shot assembly_creatures_08_cr_pale_hind_yaw000
+36.20 BSCombatWatch cr_pale_hind 340 45 -4
+36.25 shot assembly_creatures_08_cr_pale_hind_yaw045
+36.30 BSCombatWatch cr_pale_hind 340 90 -4
+36.35 shot assembly_creatures_08_cr_pale_hind_yaw090
+36.40 BSCombatWatch cr_pale_hind 340 135 -4
+36.45 shot assembly_creatures_08_cr_pale_hind_yaw135
+36.50 BSCombatWatch cr_pale_hind 340 180 -4
+36.55 shot assembly_creatures_08_cr_pale_hind_yaw180
+36.60 BSCombatWatch cr_pale_hind 340 225 -4
+36.65 shot assembly_creatures_08_cr_pale_hind_yaw225
+36.70 BSCombatWatch cr_pale_hind 340 270 -4
+36.75 shot assembly_creatures_08_cr_pale_hind_yaw270
+36.80 BSCombatWatch cr_pale_hind 340 315 -4
+36.85 shot assembly_creatures_08_cr_pale_hind_yaw315
+36.90 BSSlomo 1
+37.10 BSCombatWatchOff
+37.20 BSCombatClear
+# cr_wild_white_stag: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+37.80 BSTeleport 0 -2500 110 0
+38.10 BSCombatSpawn cr_wild_white_stag 4000 0
+40.60 BSSlomo 0.1
+40.65 BSCombatWatch cr_wild_white_stag 480 0 -4
+40.70 shot assembly_creatures_09_cr_wild_white_stag_yaw000
+40.75 BSCombatWatch cr_wild_white_stag 480 45 -4
+40.80 shot assembly_creatures_09_cr_wild_white_stag_yaw045
+40.85 BSCombatWatch cr_wild_white_stag 480 90 -4
+40.90 shot assembly_creatures_09_cr_wild_white_stag_yaw090
+40.95 BSCombatWatch cr_wild_white_stag 480 135 -4
+41.00 shot assembly_creatures_09_cr_wild_white_stag_yaw135
+41.05 BSCombatWatch cr_wild_white_stag 480 180 -4
+41.10 shot assembly_creatures_09_cr_wild_white_stag_yaw180
+41.15 BSCombatWatch cr_wild_white_stag 480 225 -4
+41.20 shot assembly_creatures_09_cr_wild_white_stag_yaw225
+41.25 BSCombatWatch cr_wild_white_stag 480 270 -4
+41.30 shot assembly_creatures_09_cr_wild_white_stag_yaw270
+41.35 BSCombatWatch cr_wild_white_stag 480 315 -4
+41.40 shot assembly_creatures_09_cr_wild_white_stag_yaw315
+41.45 BSSlomo 1
+41.65 BSCombatWatchOff
+41.75 BSCombatClear
+# cr_cliff_wyrmling: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+42.35 BSTeleport 0 -2500 110 0
+42.65 BSCombatSpawn cr_cliff_wyrmling 4000 0
+45.15 BSSlomo 0.1
+45.20 BSCombatWatch cr_cliff_wyrmling 400 0 -4
+45.25 shot assembly_creatures_10_cr_cliff_wyrmling_yaw000
+45.30 BSCombatWatch cr_cliff_wyrmling 400 45 -4
+45.35 shot assembly_creatures_10_cr_cliff_wyrmling_yaw045
+45.40 BSCombatWatch cr_cliff_wyrmling 400 90 -4
+45.45 shot assembly_creatures_10_cr_cliff_wyrmling_yaw090
+45.50 BSCombatWatch cr_cliff_wyrmling 400 135 -4
+45.55 shot assembly_creatures_10_cr_cliff_wyrmling_yaw135
+45.60 BSCombatWatch cr_cliff_wyrmling 400 180 -4
+45.65 shot assembly_creatures_10_cr_cliff_wyrmling_yaw180
+45.70 BSCombatWatch cr_cliff_wyrmling 400 225 -4
+45.75 shot assembly_creatures_10_cr_cliff_wyrmling_yaw225
+45.80 BSCombatWatch cr_cliff_wyrmling 400 270 -4
+45.85 shot assembly_creatures_10_cr_cliff_wyrmling_yaw270
+45.90 BSCombatWatch cr_cliff_wyrmling 400 315 -4
+45.95 shot assembly_creatures_10_cr_cliff_wyrmling_yaw315
+46.00 BSSlomo 1
+46.20 BSCombatWatchOff
+46.30 BSCombatClear
+# cr_old_brasscrest: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+46.90 BSTeleport 0 -2500 110 0
+47.20 BSCombatSpawn cr_old_brasscrest 4000 0
+49.70 BSSlomo 0.1
+49.75 BSCombatWatch cr_old_brasscrest 520 0 -4
+49.80 shot assembly_creatures_11_cr_old_brasscrest_yaw000
+49.85 BSCombatWatch cr_old_brasscrest 520 45 -4
+49.90 shot assembly_creatures_11_cr_old_brasscrest_yaw045
+49.95 BSCombatWatch cr_old_brasscrest 520 90 -4
+50.00 shot assembly_creatures_11_cr_old_brasscrest_yaw090
+50.05 BSCombatWatch cr_old_brasscrest 520 135 -4
+50.10 shot assembly_creatures_11_cr_old_brasscrest_yaw135
+50.15 BSCombatWatch cr_old_brasscrest 520 180 -4
+50.20 shot assembly_creatures_11_cr_old_brasscrest_yaw180
+50.25 BSCombatWatch cr_old_brasscrest 520 225 -4
+50.30 shot assembly_creatures_11_cr_old_brasscrest_yaw225
+50.35 BSCombatWatch cr_old_brasscrest 520 270 -4
+50.40 shot assembly_creatures_11_cr_old_brasscrest_yaw270
+50.45 BSCombatWatch cr_old_brasscrest 520 315 -4
+50.50 shot assembly_creatures_11_cr_old_brasscrest_yaw315
+50.55 BSSlomo 1
+50.75 BSCombatWatchOff
+50.85 BSCombatClear
+# cr_shade_lizard: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+51.45 BSTeleport 0 -2500 110 0
+51.75 BSCombatSpawn cr_shade_lizard 4000 0
+54.25 BSSlomo 0.1
+54.30 BSCombatWatch cr_shade_lizard 400 0 -4
+54.35 shot assembly_creatures_12_cr_shade_lizard_yaw000
+54.40 BSCombatWatch cr_shade_lizard 400 45 -4
+54.45 shot assembly_creatures_12_cr_shade_lizard_yaw045
+54.50 BSCombatWatch cr_shade_lizard 400 90 -4
+54.55 shot assembly_creatures_12_cr_shade_lizard_yaw090
+54.60 BSCombatWatch cr_shade_lizard 400 135 -4
+54.65 shot assembly_creatures_12_cr_shade_lizard_yaw135
+54.70 BSCombatWatch cr_shade_lizard 400 180 -4
+54.75 shot assembly_creatures_12_cr_shade_lizard_yaw180
+54.80 BSCombatWatch cr_shade_lizard 400 225 -4
+54.85 shot assembly_creatures_12_cr_shade_lizard_yaw225
+54.90 BSCombatWatch cr_shade_lizard 400 270 -4
+54.95 shot assembly_creatures_12_cr_shade_lizard_yaw270
+55.00 BSCombatWatch cr_shade_lizard 400 315 -4
+55.05 shot assembly_creatures_12_cr_shade_lizard_yaw315
+55.10 BSSlomo 1
+55.30 BSCombatWatchOff
+55.40 BSCombatClear
+# cr_wild_rift_strider: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+56.00 BSTeleport 0 -2500 110 0
+56.30 BSCombatSpawn cr_wild_rift_strider 4000 0
+58.80 BSSlomo 0.1
+58.85 BSCombatWatch cr_wild_rift_strider 490 0 -4
+58.90 shot assembly_creatures_13_cr_wild_rift_strider_yaw000
+58.95 BSCombatWatch cr_wild_rift_strider 490 45 -4
+59.00 shot assembly_creatures_13_cr_wild_rift_strider_yaw045
+59.05 BSCombatWatch cr_wild_rift_strider 490 90 -4
+59.10 shot assembly_creatures_13_cr_wild_rift_strider_yaw090
+59.15 BSCombatWatch cr_wild_rift_strider 490 135 -4
+59.20 shot assembly_creatures_13_cr_wild_rift_strider_yaw135
+59.25 BSCombatWatch cr_wild_rift_strider 490 180 -4
+59.30 shot assembly_creatures_13_cr_wild_rift_strider_yaw180
+59.35 BSCombatWatch cr_wild_rift_strider 490 225 -4
+59.40 shot assembly_creatures_13_cr_wild_rift_strider_yaw225
+59.45 BSCombatWatch cr_wild_rift_strider 490 270 -4
+59.50 shot assembly_creatures_13_cr_wild_rift_strider_yaw270
+59.55 BSCombatWatch cr_wild_rift_strider 490 315 -4
+59.60 shot assembly_creatures_13_cr_wild_rift_strider_yaw315
+59.65 BSSlomo 1
+59.85 BSCombatWatchOff
+59.95 BSCombatClear
+# cr_cragback: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+60.55 BSTeleport 0 -2500 110 0
+60.85 BSCombatSpawn cr_cragback 4000 0
+63.35 BSSlomo 0.1
+63.40 BSCombatWatch cr_cragback 680 0 -4
+63.45 shot assembly_creatures_14_cr_cragback_yaw000
+63.50 BSCombatWatch cr_cragback 680 45 -4
+63.55 shot assembly_creatures_14_cr_cragback_yaw045
+63.60 BSCombatWatch cr_cragback 680 90 -4
+63.65 shot assembly_creatures_14_cr_cragback_yaw090
+63.70 BSCombatWatch cr_cragback 680 135 -4
+63.75 shot assembly_creatures_14_cr_cragback_yaw135
+63.80 BSCombatWatch cr_cragback 680 180 -4
+63.85 shot assembly_creatures_14_cr_cragback_yaw180
+63.90 BSCombatWatch cr_cragback 680 225 -4
+63.95 shot assembly_creatures_14_cr_cragback_yaw225
+64.00 BSCombatWatch cr_cragback 680 270 -4
+64.05 shot assembly_creatures_14_cr_cragback_yaw270
+64.10 BSCombatWatch cr_cragback 680 315 -4
+64.15 shot assembly_creatures_14_cr_cragback_yaw315
+64.20 BSSlomo 1
+64.40 BSCombatWatchOff
+64.50 BSCombatClear
+# cr_rimcutter_chiseler: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+65.10 BSTeleport 0 -2500 110 0
+65.40 BSCombatSpawn cr_rimcutter_chiseler 4000 0
+67.90 BSSlomo 0.1
+67.95 BSCombatWatch cr_rimcutter_chiseler 330 0 -4
+68.00 shot assembly_creatures_15_cr_rimcutter_chiseler_yaw000
+68.05 BSCombatWatch cr_rimcutter_chiseler 330 45 -4
+68.10 shot assembly_creatures_15_cr_rimcutter_chiseler_yaw045
+68.15 BSCombatWatch cr_rimcutter_chiseler 330 90 -4
+68.20 shot assembly_creatures_15_cr_rimcutter_chiseler_yaw090
+68.25 BSCombatWatch cr_rimcutter_chiseler 330 135 -4
+68.30 shot assembly_creatures_15_cr_rimcutter_chiseler_yaw135
+68.35 BSCombatWatch cr_rimcutter_chiseler 330 180 -4
+68.40 shot assembly_creatures_15_cr_rimcutter_chiseler_yaw180
+68.45 BSCombatWatch cr_rimcutter_chiseler 330 225 -4
+68.50 shot assembly_creatures_15_cr_rimcutter_chiseler_yaw225
+68.55 BSCombatWatch cr_rimcutter_chiseler 330 270 -4
+68.60 shot assembly_creatures_15_cr_rimcutter_chiseler_yaw270
+68.65 BSCombatWatch cr_rimcutter_chiseler 330 315 -4
+68.70 shot assembly_creatures_15_cr_rimcutter_chiseler_yaw315
+68.75 BSSlomo 1
+68.95 BSCombatWatchOff
+69.05 BSCombatClear
+# cr_rimcutter_lookout: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+69.65 BSTeleport 0 -2500 110 0
+69.95 BSCombatSpawn cr_rimcutter_lookout 4000 0
+72.45 BSSlomo 0.1
+72.50 BSCombatWatch cr_rimcutter_lookout 330 0 -4
+72.55 shot assembly_creatures_16_cr_rimcutter_lookout_yaw000
+72.60 BSCombatWatch cr_rimcutter_lookout 330 45 -4
+72.65 shot assembly_creatures_16_cr_rimcutter_lookout_yaw045
+72.70 BSCombatWatch cr_rimcutter_lookout 330 90 -4
+72.75 shot assembly_creatures_16_cr_rimcutter_lookout_yaw090
+72.80 BSCombatWatch cr_rimcutter_lookout 330 135 -4
+72.85 shot assembly_creatures_16_cr_rimcutter_lookout_yaw135
+72.90 BSCombatWatch cr_rimcutter_lookout 330 180 -4
+72.95 shot assembly_creatures_16_cr_rimcutter_lookout_yaw180
+73.00 BSCombatWatch cr_rimcutter_lookout 330 225 -4
+73.05 shot assembly_creatures_16_cr_rimcutter_lookout_yaw225
+73.10 BSCombatWatch cr_rimcutter_lookout 330 270 -4
+73.15 shot assembly_creatures_16_cr_rimcutter_lookout_yaw270
+73.20 BSCombatWatch cr_rimcutter_lookout 330 315 -4
+73.25 shot assembly_creatures_16_cr_rimcutter_lookout_yaw315
+73.30 BSSlomo 1
+73.50 BSCombatWatchOff
+73.60 BSCombatClear
+# cr_foreman_brugga: made 40 m before the hero, far from him; eight views every 45 degrees in slow motion
+74.20 BSTeleport 0 -2500 110 0
+74.50 BSCombatSpawn cr_foreman_brugga 4000 0
+77.00 BSSlomo 0.1
+77.05 BSCombatWatch cr_foreman_brugga 390 0 -4
+77.10 shot assembly_creatures_17_cr_foreman_brugga_yaw000
+77.15 BSCombatWatch cr_foreman_brugga 390 45 -4
+77.20 shot assembly_creatures_17_cr_foreman_brugga_yaw045
+77.25 BSCombatWatch cr_foreman_brugga 390 90 -4
+77.30 shot assembly_creatures_17_cr_foreman_brugga_yaw090
+77.35 BSCombatWatch cr_foreman_brugga 390 135 -4
+77.40 shot assembly_creatures_17_cr_foreman_brugga_yaw135
+77.45 BSCombatWatch cr_foreman_brugga 390 180 -4
+77.50 shot assembly_creatures_17_cr_foreman_brugga_yaw180
+77.55 BSCombatWatch cr_foreman_brugga 390 225 -4
+77.60 shot assembly_creatures_17_cr_foreman_brugga_yaw225
+77.65 BSCombatWatch cr_foreman_brugga 390 270 -4
+77.70 shot assembly_creatures_17_cr_foreman_brugga_yaw270
+77.75 BSCombatWatch cr_foreman_brugga 390 315 -4
+77.80 shot assembly_creatures_17_cr_foreman_brugga_yaw315
+77.85 BSSlomo 1
+78.05 BSCombatWatchOff
+78.15 BSCombatClear
+79.15 quit

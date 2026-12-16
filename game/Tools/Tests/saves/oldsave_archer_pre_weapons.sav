@@ -1,0 +1,131 @@
+BSSAVE 1 7e2948c2 2380
+{
+	"game": "World of Oldcraft: The Broken Sky",
+	"saved_utc": "2026-12-03T12:23:49.627Z",
+	"why": "made by Tools/Gear/make_weapon_tests.py from oldsave_knight_pre_weapons.sav: an archer of the old weapons",
+	"summary": {
+		"name": "Saelis",
+		"race": "light_elf",
+		"female": false,
+		"class": "cl_archer",
+		"level": 4,
+		"place": "The Riftway",
+		"level_name": "/Game/BrokenSky/Maps/L_Dev",
+		"seconds_played": 11
+	},
+	"sections": {
+		"hero": {
+			"version": 1,
+			"data": {
+				"name": "Saelis",
+				"race": "light_elf",
+				"female": false,
+				"class": "cl_archer",
+				"level": 4,
+				"guild": "",
+				"level_name": "/Game/BrokenSky/Maps/L_Dev",
+				"x": 0,
+				"y": 0,
+				"z": 2,
+				"yaw": 0,
+				"place": "The Riftway",
+				"placed_by": "where he stands",
+				"seconds_played": 11
+			}
+		},
+		"combat": {
+			"version": 1,
+			"data": {
+				"xp": 0,
+				"health": 1,
+				"learned": [],
+				"silver": 0,
+				"bag_slots": 20,
+				"bag": [
+					{
+						"slot": 0,
+						"item": "it_millwrights_blade",
+						"count": 1
+					},
+					{
+						"slot": 1,
+						"item": "it_hedgerow_bow",
+						"count": 1
+					},
+					{
+						"slot": 2,
+						"item": "it_shardwood_staff",
+						"count": 1
+					},
+					{
+						"slot": 3,
+						"item": "it_menders_crook",
+						"count": 1
+					},
+					{
+						"slot": 4,
+						"item": "it_harvest_knives",
+						"count": 1
+					},
+					{
+						"slot": 5,
+						"item": "it_kestrel_blade",
+						"count": 1
+					},
+					{
+						"slot": 6,
+						"item": "it_kestrel_longbow",
+						"count": 1
+					},
+					{
+						"slot": 7,
+						"item": "it_kestrel_knives",
+						"count": 1
+					},
+					{
+						"slot": 8,
+						"item": "it_kestrel_staff",
+						"count": 1
+					},
+					{
+						"slot": 9,
+						"item": "it_kestrel_rod",
+						"count": 1
+					}
+				],
+				"waiting": [],
+				"worn": {
+					"main_hand": "it_kestrel_longbow"
+				}
+			}
+		},
+		"ui_help": {
+			"version": 1,
+			"data": {
+				"seen": []
+			}
+		},
+		"actionbar": {
+			"version": 1,
+			"data": {
+				"custom": false
+			}
+		},
+		"quests": {
+			"version": 2,
+			"data": {
+				"quests": [],
+				"order": [],
+				"titles": [],
+				"unlocks": [],
+				"used": [],
+				"used_by": {},
+				"mount": ""
+			}
+		},
+		"test": {
+			"version": 1,
+			"data": {}
+		}
+	}
+}

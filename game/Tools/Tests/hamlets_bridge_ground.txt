@@ -1,0 +1,11 @@
+# villages-001: the AI players' ground on the Rope Bridge, as a body far from the player is given it. BSAIGroundScan
+0.5   BSUIScale 1.0
+2.0   BSAITeleportXY 47725 1108
+3.0   BSAIFace 66
+12.0  BSAIGroundScan 100 0
+13.0  shot hamlets_bridge_ground_01_north_bank
+16.0  BSAITeleportXY 51972 8525
+17.0  BSAIFace 246
+26.0  BSAIGroundScan 100 0
+27.0  shot hamlets_bridge_ground_02_south_bank
+30.0  quit

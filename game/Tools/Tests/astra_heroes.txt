@@ -1,0 +1,388 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_astra_heroes
+#! -Extra -BENCHMARK
+#! -Extra -FPS=12
+# New Hero stills on L_Zone with the GPU lock. Each choice holds for 2.5 s, then turns at 45 degrees/s.
+# A fixed step keeps the back angle consistent. For a continuous 24 fps film use finish_stage.
+0.00 BSUIStage StageTurnSpeed=45
+0.05 BSUIScale 1.0
+0.55 BSSaveWipe
+5.35 BSUIType Lantern
+5.95 BSUIKey Enter
+9.35 BSUIClick create.panel 0.5 0.4072
+10.95 BSUIShow all 0
+11.05 BSUIShow all 1
+11.45 BSUIType Auven
+11.75 BSUIClick create.panel 0.125 0.147
+12.20 BSUIClick create.panel 0.5 0.3831
+12.37 BSUIHover screen 0.5 0.5
+13.92 BSUIState
+14.10 shot astra_heroes_LightElf_m_knight_front
+18.58 BSUIState
+18.70 shot astra_heroes_LightElf_m_knight_back
+19.08 BSUIClick create.panel 0.5 0.4482
+19.25 BSUIHover screen 0.5 0.5
+20.80 BSUIState
+20.98 shot astra_heroes_LightElf_m_archer_front
+25.46 BSUIState
+25.58 shot astra_heroes_LightElf_m_archer_back
+25.96 BSUIClick create.panel 0.5 0.5133
+26.13 BSUIHover screen 0.5 0.5
+27.68 BSUIState
+27.86 shot astra_heroes_LightElf_m_mage_front
+32.34 BSUIState
+32.46 shot astra_heroes_LightElf_m_mage_back
+32.84 BSUIClick create.panel 0.5 0.5783
+33.01 BSUIHover screen 0.5 0.5
+34.56 BSUIState
+34.74 shot astra_heroes_LightElf_m_mender_front
+39.22 BSUIState
+39.34 shot astra_heroes_LightElf_m_mender_back
+39.72 BSUIClick create.panel 0.5 0.6434
+39.89 BSUIHover screen 0.5 0.5
+41.44 BSUIState
+41.62 shot astra_heroes_LightElf_m_skirmisher_front
+46.10 BSUIState
+46.22 shot astra_heroes_LightElf_m_skirmisher_back
+46.60 BSUIClick create.panel 0.125 0.2337
+47.05 BSUIClick create.panel 0.5 0.3831
+47.22 BSUIHover screen 0.5 0.5
+48.77 BSUIState
+48.95 shot astra_heroes_LightElf_f_knight_front
+53.43 BSUIState
+53.55 shot astra_heroes_LightElf_f_knight_back
+53.93 BSUIClick create.panel 0.5 0.4482
+54.10 BSUIHover screen 0.5 0.5
+55.65 BSUIState
+55.83 shot astra_heroes_LightElf_f_archer_front
+60.31 BSUIState
+60.43 shot astra_heroes_LightElf_f_archer_back
+60.81 BSUIClick create.panel 0.5 0.5133
+60.98 BSUIHover screen 0.5 0.5
+62.53 BSUIState
+62.71 shot astra_heroes_LightElf_f_mage_front
+67.19 BSUIState
+67.31 shot astra_heroes_LightElf_f_mage_back
+67.69 BSUIClick create.panel 0.5 0.5783
+67.86 BSUIHover screen 0.5 0.5
+69.41 BSUIState
+69.59 shot astra_heroes_LightElf_f_mender_front
+74.07 BSUIState
+74.19 shot astra_heroes_LightElf_f_mender_back
+74.57 BSUIClick create.panel 0.5 0.6434
+74.74 BSUIHover screen 0.5 0.5
+76.29 BSUIState
+76.47 shot astra_heroes_LightElf_f_skirmisher_front
+80.95 BSUIState
+81.07 shot astra_heroes_LightElf_f_skirmisher_back
+81.45 BSUIClick create.panel 0.575 0.147
+81.90 BSUIClick create.panel 0.5 0.3831
+82.07 BSUIHover screen 0.5 0.5
+83.62 BSUIState
+83.80 shot astra_heroes_Orc_m_knight_front
+88.28 BSUIState
+88.40 shot astra_heroes_Orc_m_knight_back
+88.78 BSUIClick create.panel 0.5 0.4482
+88.95 BSUIHover screen 0.5 0.5
+90.50 BSUIState
+90.68 shot astra_heroes_Orc_m_archer_front
+95.16 BSUIState
+95.28 shot astra_heroes_Orc_m_archer_back
+95.66 BSUIClick create.panel 0.5 0.5133
+95.83 BSUIHover screen 0.5 0.5
+97.38 BSUIState
+97.56 shot astra_heroes_Orc_m_mage_front
+102.04 BSUIState
+102.16 shot astra_heroes_Orc_m_mage_back
+102.54 BSUIClick create.panel 0.5 0.5783
+102.71 BSUIHover screen 0.5 0.5
+104.26 BSUIState
+104.44 shot astra_heroes_Orc_m_mender_front
+108.92 BSUIState
+109.04 shot astra_heroes_Orc_m_mender_back
+109.42 BSUIClick create.panel 0.5 0.6434
+109.59 BSUIHover screen 0.5 0.5
+111.14 BSUIState
+111.32 shot astra_heroes_Orc_m_skirmisher_front
+115.80 BSUIState
+115.92 shot astra_heroes_Orc_m_skirmisher_back
+116.30 BSUIClick create.panel 0.575 0.2337
+116.75 BSUIClick create.panel 0.5 0.3831
+116.92 BSUIHover screen 0.5 0.5
+118.47 BSUIState
+118.65 shot astra_heroes_Orc_f_knight_front
+123.13 BSUIState
+123.25 shot astra_heroes_Orc_f_knight_back
+123.63 BSUIClick create.panel 0.5 0.4482
+123.80 BSUIHover screen 0.5 0.5
+125.35 BSUIState
+125.53 shot astra_heroes_Orc_f_archer_front
+130.01 BSUIState
+130.13 shot astra_heroes_Orc_f_archer_back
+130.51 BSUIClick create.panel 0.5 0.5133
+130.68 BSUIHover screen 0.5 0.5
+132.23 BSUIState
+132.41 shot astra_heroes_Orc_f_mage_front
+136.89 BSUIState
+137.01 shot astra_heroes_Orc_f_mage_back
+137.39 BSUIClick create.panel 0.5 0.5783
+137.56 BSUIHover screen 0.5 0.5
+139.11 BSUIState
+139.29 shot astra_heroes_Orc_f_mender_front
+143.77 BSUIState
+143.89 shot astra_heroes_Orc_f_mender_back
+144.27 BSUIClick create.panel 0.5 0.6434
+144.44 BSUIHover screen 0.5 0.5
+145.99 BSUIState
+146.17 shot astra_heroes_Orc_f_skirmisher_front
+150.65 BSUIState
+150.77 shot astra_heroes_Orc_f_skirmisher_back
+151.15 BSUIClick create.panel 0.275 0.147
+151.60 BSUIClick create.panel 0.5 0.3831
+151.77 BSUIHover screen 0.5 0.5
+153.32 BSUIState
+153.50 shot astra_heroes_DarkElf_m_knight_front
+157.98 BSUIState
+158.10 shot astra_heroes_DarkElf_m_knight_back
+158.48 BSUIClick create.panel 0.5 0.4482
+158.65 BSUIHover screen 0.5 0.5
+160.20 BSUIState
+160.38 shot astra_heroes_DarkElf_m_archer_front
+164.86 BSUIState
+164.98 shot astra_heroes_DarkElf_m_archer_back
+165.36 BSUIClick create.panel 0.5 0.5133
+165.53 BSUIHover screen 0.5 0.5
+167.08 BSUIState
+167.26 shot astra_heroes_DarkElf_m_mage_front
+171.74 BSUIState
+171.86 shot astra_heroes_DarkElf_m_mage_back
+172.24 BSUIClick create.panel 0.5 0.5783
+172.41 BSUIHover screen 0.5 0.5
+173.96 BSUIState
+174.14 shot astra_heroes_DarkElf_m_mender_front
+178.62 BSUIState
+178.74 shot astra_heroes_DarkElf_m_mender_back
+179.12 BSUIClick create.panel 0.5 0.6434
+179.29 BSUIHover screen 0.5 0.5
+180.84 BSUIState
+181.02 shot astra_heroes_DarkElf_m_skirmisher_front
+185.50 BSUIState
+185.62 shot astra_heroes_DarkElf_m_skirmisher_back
+186.00 BSUIClick create.panel 0.275 0.2337
+186.45 BSUIClick create.panel 0.5 0.3831
+186.62 BSUIHover screen 0.5 0.5
+188.17 BSUIState
+188.35 shot astra_heroes_DarkElf_f_knight_front
+192.83 BSUIState
+192.95 shot astra_heroes_DarkElf_f_knight_back
+193.33 BSUIClick create.panel 0.5 0.4482
+193.50 BSUIHover screen 0.5 0.5
+195.05 BSUIState
+195.23 shot astra_heroes_DarkElf_f_archer_front
+199.71 BSUIState
+199.83 shot astra_heroes_DarkElf_f_archer_back
+200.21 BSUIClick create.panel 0.5 0.5133
+200.38 BSUIHover screen 0.5 0.5
+201.93 BSUIState
+202.11 shot astra_heroes_DarkElf_f_mage_front
+206.59 BSUIState
+206.71 shot astra_heroes_DarkElf_f_mage_back
+207.09 BSUIClick create.panel 0.5 0.5783
+207.26 BSUIHover screen 0.5 0.5
+208.81 BSUIState
+208.99 shot astra_heroes_DarkElf_f_mender_front
+213.47 BSUIState
+213.59 shot astra_heroes_DarkElf_f_mender_back
+213.97 BSUIClick create.panel 0.5 0.6434
+214.14 BSUIHover screen 0.5 0.5
+215.69 BSUIState
+215.87 shot astra_heroes_DarkElf_f_skirmisher_front
+220.35 BSUIState
+220.47 shot astra_heroes_DarkElf_f_skirmisher_back
+220.85 BSUIClick create.panel 0.875 0.147
+221.30 BSUIClick create.panel 0.5 0.3831
+221.47 BSUIHover screen 0.5 0.5
+223.02 BSUIState
+223.20 shot astra_heroes_WarPig_m_knight_front
+227.68 BSUIState
+227.80 shot astra_heroes_WarPig_m_knight_back
+228.18 BSUIClick create.panel 0.5 0.4482
+228.35 BSUIHover screen 0.5 0.5
+229.90 BSUIState
+230.08 shot astra_heroes_WarPig_m_archer_front
+234.56 BSUIState
+234.68 shot astra_heroes_WarPig_m_archer_back
+235.06 BSUIClick create.panel 0.5 0.5133
+235.23 BSUIHover screen 0.5 0.5
+236.78 BSUIState
+236.96 shot astra_heroes_WarPig_m_mage_front
+241.44 BSUIState
+241.56 shot astra_heroes_WarPig_m_mage_back
+241.94 BSUIClick create.panel 0.5 0.5783
+242.11 BSUIHover screen 0.5 0.5
+243.66 BSUIState
+243.84 shot astra_heroes_WarPig_m_mender_front
+248.32 BSUIState
+248.44 shot astra_heroes_WarPig_m_mender_back
+248.82 BSUIClick create.panel 0.5 0.6434
+248.99 BSUIHover screen 0.5 0.5
+250.54 BSUIState
+250.72 shot astra_heroes_WarPig_m_skirmisher_front
+255.20 BSUIState
+255.32 shot astra_heroes_WarPig_m_skirmisher_back
+255.70 BSUIClick create.panel 0.875 0.2337
+256.15 BSUIClick create.panel 0.5 0.3831
+256.32 BSUIHover screen 0.5 0.5
+257.87 BSUIState
+258.05 shot astra_heroes_WarPig_f_knight_front
+262.53 BSUIState
+262.65 shot astra_heroes_WarPig_f_knight_back
+263.03 BSUIClick create.panel 0.5 0.4482
+263.20 BSUIHover screen 0.5 0.5
+264.75 BSUIState
+264.93 shot astra_heroes_WarPig_f_archer_front
+269.41 BSUIState
+269.53 shot astra_heroes_WarPig_f_archer_back
+269.91 BSUIClick create.panel 0.5 0.5133
+270.08 BSUIHover screen 0.5 0.5
+271.63 BSUIState
+271.81 shot astra_heroes_WarPig_f_mage_front
+276.29 BSUIState
+276.41 shot astra_heroes_WarPig_f_mage_back
+276.79 BSUIClick create.panel 0.5 0.5783
+276.96 BSUIHover screen 0.5 0.5
+278.51 BSUIState
+278.69 shot astra_heroes_WarPig_f_mender_front
+283.17 BSUIState
+283.29 shot astra_heroes_WarPig_f_mender_back
+283.67 BSUIClick create.panel 0.5 0.6434
+283.84 BSUIHover screen 0.5 0.5
+285.39 BSUIState
+285.57 shot astra_heroes_WarPig_f_skirmisher_front
+290.05 BSUIState
+290.17 shot astra_heroes_WarPig_f_skirmisher_back
+290.55 BSUIClick create.panel 0.425 0.147
+291.00 BSUIClick create.panel 0.5 0.3831
+291.17 BSUIHover screen 0.5 0.5
+292.72 BSUIState
+292.90 shot astra_heroes_Human_m_knight_front
+297.38 BSUIState
+297.50 shot astra_heroes_Human_m_knight_back
+297.88 BSUIClick create.panel 0.5 0.4482
+298.05 BSUIHover screen 0.5 0.5
+299.60 BSUIState
+299.78 shot astra_heroes_Human_m_archer_front
+304.26 BSUIState
+304.38 shot astra_heroes_Human_m_archer_back
+304.76 BSUIClick create.panel 0.5 0.5133
+304.93 BSUIHover screen 0.5 0.5
+306.48 BSUIState
+306.66 shot astra_heroes_Human_m_mage_front
+311.14 BSUIState
+311.26 shot astra_heroes_Human_m_mage_back
+311.64 BSUIClick create.panel 0.5 0.5783
+311.81 BSUIHover screen 0.5 0.5
+313.36 BSUIState
+313.54 shot astra_heroes_Human_m_mender_front
+318.02 BSUIState
+318.14 shot astra_heroes_Human_m_mender_back
+318.52 BSUIClick create.panel 0.5 0.6434
+318.69 BSUIHover screen 0.5 0.5
+320.24 BSUIState
+320.42 shot astra_heroes_Human_m_skirmisher_front
+324.90 BSUIState
+325.02 shot astra_heroes_Human_m_skirmisher_back
+325.40 BSUIClick create.panel 0.425 0.2337
+325.85 BSUIClick create.panel 0.5 0.3831
+326.02 BSUIHover screen 0.5 0.5
+327.57 BSUIState
+327.75 shot astra_heroes_Human_f_knight_front
+332.23 BSUIState
+332.35 shot astra_heroes_Human_f_knight_back
+332.73 BSUIClick create.panel 0.5 0.4482
+332.90 BSUIHover screen 0.5 0.5
+334.45 BSUIState
+334.63 shot astra_heroes_Human_f_archer_front
+339.11 BSUIState
+339.23 shot astra_heroes_Human_f_archer_back
+339.61 BSUIClick create.panel 0.5 0.5133
+339.78 BSUIHover screen 0.5 0.5
+341.33 BSUIState
+341.51 shot astra_heroes_Human_f_mage_front
+345.99 BSUIState
+346.11 shot astra_heroes_Human_f_mage_back
+346.49 BSUIClick create.panel 0.5 0.5783
+346.66 BSUIHover screen 0.5 0.5
+348.21 BSUIState
+348.39 shot astra_heroes_Human_f_mender_front
+352.87 BSUIState
+352.99 shot astra_heroes_Human_f_mender_back
+353.37 BSUIClick create.panel 0.5 0.6434
+353.54 BSUIHover screen 0.5 0.5
+355.09 BSUIState
+355.27 shot astra_heroes_Human_f_skirmisher_front
+359.75 BSUIState
+359.87 shot astra_heroes_Human_f_skirmisher_back
+360.25 BSUIClick create.panel 0.725 0.147
+360.70 BSUIClick create.panel 0.5 0.3831
+360.87 BSUIHover screen 0.5 0.5
+362.42 BSUIState
+362.60 shot astra_heroes_Draconid_m_knight_front
+367.08 BSUIState
+367.20 shot astra_heroes_Draconid_m_knight_back
+367.58 BSUIClick create.panel 0.5 0.4482
+367.75 BSUIHover screen 0.5 0.5
+369.30 BSUIState
+369.48 shot astra_heroes_Draconid_m_archer_front
+373.96 BSUIState
+374.08 shot astra_heroes_Draconid_m_archer_back
+374.46 BSUIClick create.panel 0.5 0.5133
+374.63 BSUIHover screen 0.5 0.5
+376.18 BSUIState
+376.36 shot astra_heroes_Draconid_m_mage_front
+380.84 BSUIState
+380.96 shot astra_heroes_Draconid_m_mage_back
+381.34 BSUIClick create.panel 0.5 0.5783
+381.51 BSUIHover screen 0.5 0.5
+383.06 BSUIState
+383.24 shot astra_heroes_Draconid_m_mender_front
+387.72 BSUIState
+387.84 shot astra_heroes_Draconid_m_mender_back
+388.22 BSUIClick create.panel 0.5 0.6434
+388.39 BSUIHover screen 0.5 0.5
+389.94 BSUIState
+390.12 shot astra_heroes_Draconid_m_skirmisher_front
+394.60 BSUIState
+394.72 shot astra_heroes_Draconid_m_skirmisher_back
+395.10 BSUIClick create.panel 0.725 0.2337
+395.55 BSUIClick create.panel 0.5 0.3831
+395.72 BSUIHover screen 0.5 0.5
+397.27 BSUIState
+397.45 shot astra_heroes_Draconid_f_knight_front
+401.93 BSUIState
+402.05 shot astra_heroes_Draconid_f_knight_back
+402.43 BSUIClick create.panel 0.5 0.4482
+402.60 BSUIHover screen 0.5 0.5
+404.15 BSUIState
+404.33 shot astra_heroes_Draconid_f_archer_front
+408.81 BSUIState
+408.93 shot astra_heroes_Draconid_f_archer_back
+409.31 BSUIClick create.panel 0.5 0.5133
+409.48 BSUIHover screen 0.5 0.5
+411.03 BSUIState
+411.21 shot astra_heroes_Draconid_f_mage_front
+415.69 BSUIState
+415.81 shot astra_heroes_Draconid_f_mage_back
+416.19 BSUIClick create.panel 0.5 0.5783
+416.36 BSUIHover screen 0.5 0.5
+417.91 BSUIState
+418.09 shot astra_heroes_Draconid_f_mender_front
+422.57 BSUIState
+422.69 shot astra_heroes_Draconid_f_mender_back
+423.07 BSUIClick create.panel 0.5 0.6434
+423.24 BSUIHover screen 0.5 0.5
+424.79 BSUIState
+424.97 shot astra_heroes_Draconid_f_skirmisher_front
+429.45 BSUIState
+429.57 shot astra_heroes_Draconid_f_skirmisher_back
+429.95 quit

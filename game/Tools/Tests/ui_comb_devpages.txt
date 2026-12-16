@@ -1,0 +1,33 @@
+# The admin panel's six pages, each pictured (the comb, wave 2, 22 Nov 2026): how it draws with the interface's kit,
+# judged by eye at 1920 x 1080, 2560 x 1440 and 3840 x 2160 (Tools/UI/comb_batch.py --size). Only the page tabs are
+# clicked (BSDevClick, through Slate); on the test level. Pictures Saved/Tests/ui_comb_devpages_*.png (6).
+# Run: python Tools/UI/comb_batch.py --name devpages ui_comb_devpages   (and --size 2560x1440, --size 3840x2160)
+1.0 BSUIScale 1.0
+2.0 BSUIKey F1
+3.0 BSDevExpect panel 1
+3.1 BSDevExpect page Progression
+3.2 BSUIState
+3.4 shot ui_comb_devpages_01_progression
+4.2 BSDevClick Places
+4.8 BSDevExpect page Places
+4.9 BSUIState
+5.1 shot ui_comb_devpages_02_places
+5.9 BSDevClick Time
+6.5 BSDevExpect page Time
+6.6 BSUIState
+6.8 shot ui_comb_devpages_03_time
+7.6 BSDevClick Mobs and party
+8.2 BSDevExpect page Mobs and party
+8.3 BSUIState
+8.5 shot ui_comb_devpages_04_mobs_and_party
+9.3 BSDevClick Weapons
+9.9 BSDevExpect page Weapons
+10.0 BSUIState
+10.2 shot ui_comb_devpages_05_weapons
+11.0 BSDevClick Story
+11.6 BSDevExpect page Story
+11.7 BSUIState
+11.9 shot ui_comb_devpages_06_story
+12.6 BSUIKey F1
+13.3 BSDevExpect panel 0
+13.9 quit

@@ -1,0 +1,794 @@
+# armour-swap-light-001, L4: the back carry from behind. Written by game/Tools/Items/make_swap_proof.py: do not edit by hand.
+# 4 bodies, each class's weapon put away over the Roadwarden's Cloak (the Knight with the Eaglewall too), from
+# the camera of the capture shots backcarry_<race>_<sex> (their _back view), dressed as their before pictures were (the two human
+# Knights bare, every other view in the Forester's set; BSWorn dresses the look drawn). Before each picture BSBackCarryCheck asks
+# for that jacket fit, what the four places and the back show, and the weapons on the back, each at its size (a NO is an error line).
+# TEST COMMANDS a player does not have: BSCombatClass, BSCombatLevel, BSBody, BSWorn, BSDev, BSGear, BSCombatWatch, BSBag*.
+# L_Zone is built on the machine and is not in Git. About 138 seconds of game time; 20 pictures.
+# Run: python Tools/run_batch.py --name armour_swap_backcarry --test armour_swap_backcarry --zone --timeout 600 --keep "BSBackCarry|rror" --last 80
+#! -Extra -BSSaveSlot=Test_armour_swap_backcarry
+1.00 BSUIScale 1.0
+1.10 BSUIHelpForget 0
+1.20 BSAIOnline 0
+1.30 BSUIShow all 0
+1.40 BSUIOwnPlate 0
+1.50 BSAIClear
+1.90 BSSaveWipe
+# ---- human m, knight
+2.40 BSCombatWatchOff
+2.50 BSSwayCam 0 0
+2.60 BSDismount
+2.70 BSCombatClear
+2.90 BSCombatClass cl_knight
+3.00 BSCombatLevel 8
+3.40 BSBody human m cl_knight
+3.70 BSWorn it_bonesetters_coat 0
+3.72 BSWorn it_bonesetters_gloves 0
+3.74 BSWorn it_bonesetters_trousers 0
+3.76 BSWorn it_bonesetters_boots 0
+3.78 BSWorn it_scribes_vest 0
+3.80 BSWorn it_scribes_gloves 0
+3.82 BSWorn it_scribes_trousers 0
+3.84 BSWorn it_scribes_boots 0
+3.86 BSWorn it_foresters_tunic 0
+3.88 BSWorn it_foresters_gloves 0
+3.90 BSWorn it_foresters_trousers 0
+3.92 BSWorn it_foresters_boots 0
+3.94 BSWorn it_couriers_vest 0
+3.96 BSWorn it_couriers_gloves 0
+3.98 BSWorn it_couriers_trousers 0
+4.00 BSWorn it_couriers_boots 0
+4.02 BSWorn it_watchmans_jerkin 0
+4.04 BSWorn it_watchmans_gloves 0
+4.06 BSWorn it_watchmans_breeches 0
+4.08 BSWorn it_watchmans_boots 0
+4.10 BSWorn it_roadwardens_cloak 1
+4.20 BSDev goto -60000 34500 180
+5.20 BSGear class 0
+5.50 BSLook 180 -6
+5.70 BSBackCarryCheck fit=Bare,chest=none,hands=none,legs=none,feet=none,back=it_roadwardens_cloak,SM_Shield_Common_1
+6.30 BSCombatWatch player 330 155 -3
+7.90 shot armour_swap_backcarry_human_m__knight_back
+# ---- human m, knight_eaglewall
+8.90 BSCombatWatchOff
+9.00 BSSwayCam 0 0
+9.10 BSDismount
+9.20 BSCombatClear
+9.40 BSCombatClass cl_knight
+9.50 BSCombatLevel 8
+9.90 BSBody human m cl_knight
+10.20 BSWorn it_bonesetters_coat 0
+10.22 BSWorn it_bonesetters_gloves 0
+10.24 BSWorn it_bonesetters_trousers 0
+10.26 BSWorn it_bonesetters_boots 0
+10.28 BSWorn it_scribes_vest 0
+10.30 BSWorn it_scribes_gloves 0
+10.32 BSWorn it_scribes_trousers 0
+10.34 BSWorn it_scribes_boots 0
+10.36 BSWorn it_foresters_tunic 0
+10.38 BSWorn it_foresters_gloves 0
+10.40 BSWorn it_foresters_trousers 0
+10.42 BSWorn it_foresters_boots 0
+10.44 BSWorn it_couriers_vest 0
+10.46 BSWorn it_couriers_gloves 0
+10.48 BSWorn it_couriers_trousers 0
+10.50 BSWorn it_couriers_boots 0
+10.52 BSWorn it_watchmans_jerkin 0
+10.54 BSWorn it_watchmans_gloves 0
+10.56 BSWorn it_watchmans_breeches 0
+10.58 BSWorn it_watchmans_boots 0
+10.60 BSWorn it_roadwardens_cloak 1
+10.70 BSBagGive it_eaglewall_shield 1
+11.00 BSBagUse it_eaglewall_shield
+11.20 BSDev goto -60000 34500 180
+12.20 BSGear class 0
+12.50 BSLook 180 -6
+12.70 BSBackCarryCheck fit=Bare,chest=none,hands=none,legs=none,feet=none,back=it_roadwardens_cloak,SM_Shield_Unique_1
+13.30 BSCombatWatch player 330 155 -3
+14.90 shot armour_swap_backcarry_human_m__knight_eaglewall_back
+# ---- human m, archer
+15.90 BSCombatWatchOff
+16.00 BSSwayCam 0 0
+16.10 BSDismount
+16.20 BSCombatClear
+16.40 BSCombatClass cl_archer
+16.50 BSCombatLevel 8
+16.90 BSBody human m cl_archer
+17.20 BSWorn it_bonesetters_coat 0
+17.22 BSWorn it_bonesetters_gloves 0
+17.24 BSWorn it_bonesetters_trousers 0
+17.26 BSWorn it_bonesetters_boots 0
+17.28 BSWorn it_scribes_vest 0
+17.30 BSWorn it_scribes_gloves 0
+17.32 BSWorn it_scribes_trousers 0
+17.34 BSWorn it_scribes_boots 0
+17.36 BSWorn it_foresters_tunic 0
+17.38 BSWorn it_foresters_gloves 0
+17.40 BSWorn it_foresters_trousers 0
+17.42 BSWorn it_foresters_boots 0
+17.44 BSWorn it_couriers_vest 0
+17.46 BSWorn it_couriers_gloves 0
+17.48 BSWorn it_couriers_trousers 0
+17.50 BSWorn it_couriers_boots 0
+17.52 BSWorn it_watchmans_jerkin 0
+17.54 BSWorn it_watchmans_gloves 0
+17.56 BSWorn it_watchmans_breeches 0
+17.58 BSWorn it_watchmans_boots 0
+17.60 BSWorn it_foresters_tunic 1
+17.65 BSWorn it_foresters_gloves 1
+17.70 BSWorn it_foresters_trousers 1
+17.75 BSWorn it_foresters_boots 1
+17.80 BSWorn it_roadwardens_cloak 1
+17.90 BSDev goto -60000 34500 180
+18.90 BSGear class 0
+19.20 BSLook 180 -6
+19.40 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Bow_Common_1,SM_ArcherQuiver
+20.00 BSCombatWatch player 330 155 -3
+21.60 shot armour_swap_backcarry_human_m__archer_back
+# ---- human m, mage
+22.60 BSCombatWatchOff
+22.70 BSSwayCam 0 0
+22.80 BSDismount
+22.90 BSCombatClear
+23.10 BSCombatClass cl_mage
+23.20 BSCombatLevel 8
+23.60 BSBody human m cl_mage
+23.90 BSWorn it_bonesetters_coat 0
+23.92 BSWorn it_bonesetters_gloves 0
+23.94 BSWorn it_bonesetters_trousers 0
+23.96 BSWorn it_bonesetters_boots 0
+23.98 BSWorn it_scribes_vest 0
+24.00 BSWorn it_scribes_gloves 0
+24.02 BSWorn it_scribes_trousers 0
+24.04 BSWorn it_scribes_boots 0
+24.06 BSWorn it_foresters_tunic 0
+24.08 BSWorn it_foresters_gloves 0
+24.10 BSWorn it_foresters_trousers 0
+24.12 BSWorn it_foresters_boots 0
+24.14 BSWorn it_couriers_vest 0
+24.16 BSWorn it_couriers_gloves 0
+24.18 BSWorn it_couriers_trousers 0
+24.20 BSWorn it_couriers_boots 0
+24.22 BSWorn it_watchmans_jerkin 0
+24.24 BSWorn it_watchmans_gloves 0
+24.26 BSWorn it_watchmans_breeches 0
+24.28 BSWorn it_watchmans_boots 0
+24.30 BSWorn it_foresters_tunic 1
+24.35 BSWorn it_foresters_gloves 1
+24.40 BSWorn it_foresters_trousers 1
+24.45 BSWorn it_foresters_boots 1
+24.50 BSWorn it_roadwardens_cloak 1
+24.60 BSDev goto -60000 34500 180
+25.60 BSGear class 0
+25.90 BSLook 180 -6
+26.10 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Staff_Common_3
+26.70 BSCombatWatch player 330 155 -3
+28.30 shot armour_swap_backcarry_human_m__mage_back
+# ---- human m, mender
+29.30 BSCombatWatchOff
+29.40 BSSwayCam 0 0
+29.50 BSDismount
+29.60 BSCombatClear
+29.80 BSCombatClass cl_mender
+29.90 BSCombatLevel 8
+30.30 BSBody human m cl_mender
+30.60 BSWorn it_bonesetters_coat 0
+30.62 BSWorn it_bonesetters_gloves 0
+30.64 BSWorn it_bonesetters_trousers 0
+30.66 BSWorn it_bonesetters_boots 0
+30.68 BSWorn it_scribes_vest 0
+30.70 BSWorn it_scribes_gloves 0
+30.72 BSWorn it_scribes_trousers 0
+30.74 BSWorn it_scribes_boots 0
+30.76 BSWorn it_foresters_tunic 0
+30.78 BSWorn it_foresters_gloves 0
+30.80 BSWorn it_foresters_trousers 0
+30.82 BSWorn it_foresters_boots 0
+30.84 BSWorn it_couriers_vest 0
+30.86 BSWorn it_couriers_gloves 0
+30.88 BSWorn it_couriers_trousers 0
+30.90 BSWorn it_couriers_boots 0
+30.92 BSWorn it_watchmans_jerkin 0
+30.94 BSWorn it_watchmans_gloves 0
+30.96 BSWorn it_watchmans_breeches 0
+30.98 BSWorn it_watchmans_boots 0
+31.00 BSWorn it_foresters_tunic 1
+31.05 BSWorn it_foresters_gloves 1
+31.10 BSWorn it_foresters_trousers 1
+31.15 BSWorn it_foresters_boots 1
+31.20 BSWorn it_roadwardens_cloak 1
+31.30 BSDev goto -60000 34500 180
+32.30 BSGear class 0
+32.60 BSLook 180 -6
+32.80 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Staff_Common_5
+33.40 BSCombatWatch player 330 155 -3
+35.00 shot armour_swap_backcarry_human_m__mender_back
+# ---- human f, knight
+36.00 BSCombatWatchOff
+36.10 BSSwayCam 0 0
+36.20 BSDismount
+36.30 BSCombatClear
+36.50 BSCombatClass cl_knight
+36.60 BSCombatLevel 8
+37.00 BSBody human f cl_knight
+37.30 BSWorn it_bonesetters_coat 0
+37.32 BSWorn it_bonesetters_gloves 0
+37.34 BSWorn it_bonesetters_trousers 0
+37.36 BSWorn it_bonesetters_boots 0
+37.38 BSWorn it_scribes_vest 0
+37.40 BSWorn it_scribes_gloves 0
+37.42 BSWorn it_scribes_trousers 0
+37.44 BSWorn it_scribes_boots 0
+37.46 BSWorn it_foresters_tunic 0
+37.48 BSWorn it_foresters_gloves 0
+37.50 BSWorn it_foresters_trousers 0
+37.52 BSWorn it_foresters_boots 0
+37.54 BSWorn it_couriers_vest 0
+37.56 BSWorn it_couriers_gloves 0
+37.58 BSWorn it_couriers_trousers 0
+37.60 BSWorn it_couriers_boots 0
+37.62 BSWorn it_watchmans_jerkin 0
+37.64 BSWorn it_watchmans_gloves 0
+37.66 BSWorn it_watchmans_breeches 0
+37.68 BSWorn it_watchmans_boots 0
+37.70 BSWorn it_roadwardens_cloak 1
+37.80 BSDev goto -60000 34500 180
+38.80 BSGear class 0
+39.10 BSLook 180 -6
+39.30 BSBackCarryCheck fit=Bare,chest=none,hands=none,legs=none,feet=none,back=it_roadwardens_cloak,SM_Shield_Common_1
+39.90 BSCombatWatch player 330 155 -3
+41.50 shot armour_swap_backcarry_human_f__knight_back
+# ---- human f, knight_eaglewall
+42.50 BSCombatWatchOff
+42.60 BSSwayCam 0 0
+42.70 BSDismount
+42.80 BSCombatClear
+43.00 BSCombatClass cl_knight
+43.10 BSCombatLevel 8
+43.50 BSBody human f cl_knight
+43.80 BSWorn it_bonesetters_coat 0
+43.82 BSWorn it_bonesetters_gloves 0
+43.84 BSWorn it_bonesetters_trousers 0
+43.86 BSWorn it_bonesetters_boots 0
+43.88 BSWorn it_scribes_vest 0
+43.90 BSWorn it_scribes_gloves 0
+43.92 BSWorn it_scribes_trousers 0
+43.94 BSWorn it_scribes_boots 0
+43.96 BSWorn it_foresters_tunic 0
+43.98 BSWorn it_foresters_gloves 0
+44.00 BSWorn it_foresters_trousers 0
+44.02 BSWorn it_foresters_boots 0
+44.04 BSWorn it_couriers_vest 0
+44.06 BSWorn it_couriers_gloves 0
+44.08 BSWorn it_couriers_trousers 0
+44.10 BSWorn it_couriers_boots 0
+44.12 BSWorn it_watchmans_jerkin 0
+44.14 BSWorn it_watchmans_gloves 0
+44.16 BSWorn it_watchmans_breeches 0
+44.18 BSWorn it_watchmans_boots 0
+44.20 BSWorn it_roadwardens_cloak 1
+44.30 BSBagGive it_eaglewall_shield 1
+44.60 BSBagUse it_eaglewall_shield
+44.80 BSDev goto -60000 34500 180
+45.80 BSGear class 0
+46.10 BSLook 180 -6
+46.30 BSBackCarryCheck fit=Bare,chest=none,hands=none,legs=none,feet=none,back=it_roadwardens_cloak,SM_Shield_Unique_1
+46.90 BSCombatWatch player 330 155 -3
+48.50 shot armour_swap_backcarry_human_f__knight_eaglewall_back
+# ---- human f, archer
+49.50 BSCombatWatchOff
+49.60 BSSwayCam 0 0
+49.70 BSDismount
+49.80 BSCombatClear
+50.00 BSCombatClass cl_archer
+50.10 BSCombatLevel 8
+50.50 BSBody human f cl_archer
+50.80 BSWorn it_bonesetters_coat 0
+50.82 BSWorn it_bonesetters_gloves 0
+50.84 BSWorn it_bonesetters_trousers 0
+50.86 BSWorn it_bonesetters_boots 0
+50.88 BSWorn it_scribes_vest 0
+50.90 BSWorn it_scribes_gloves 0
+50.92 BSWorn it_scribes_trousers 0
+50.94 BSWorn it_scribes_boots 0
+50.96 BSWorn it_foresters_tunic 0
+50.98 BSWorn it_foresters_gloves 0
+51.00 BSWorn it_foresters_trousers 0
+51.02 BSWorn it_foresters_boots 0
+51.04 BSWorn it_couriers_vest 0
+51.06 BSWorn it_couriers_gloves 0
+51.08 BSWorn it_couriers_trousers 0
+51.10 BSWorn it_couriers_boots 0
+51.12 BSWorn it_watchmans_jerkin 0
+51.14 BSWorn it_watchmans_gloves 0
+51.16 BSWorn it_watchmans_breeches 0
+51.18 BSWorn it_watchmans_boots 0
+51.20 BSWorn it_foresters_tunic 1
+51.25 BSWorn it_foresters_gloves 1
+51.30 BSWorn it_foresters_trousers 1
+51.35 BSWorn it_foresters_boots 1
+51.40 BSWorn it_roadwardens_cloak 1
+51.50 BSDev goto -60000 34500 180
+52.50 BSGear class 0
+52.80 BSLook 180 -6
+53.00 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Bow_Common_1,SM_ArcherQuiver
+53.60 BSCombatWatch player 330 155 -3
+55.20 shot armour_swap_backcarry_human_f__archer_back
+# ---- human f, mage
+56.20 BSCombatWatchOff
+56.30 BSSwayCam 0 0
+56.40 BSDismount
+56.50 BSCombatClear
+56.70 BSCombatClass cl_mage
+56.80 BSCombatLevel 8
+57.20 BSBody human f cl_mage
+57.50 BSWorn it_bonesetters_coat 0
+57.52 BSWorn it_bonesetters_gloves 0
+57.54 BSWorn it_bonesetters_trousers 0
+57.56 BSWorn it_bonesetters_boots 0
+57.58 BSWorn it_scribes_vest 0
+57.60 BSWorn it_scribes_gloves 0
+57.62 BSWorn it_scribes_trousers 0
+57.64 BSWorn it_scribes_boots 0
+57.66 BSWorn it_foresters_tunic 0
+57.68 BSWorn it_foresters_gloves 0
+57.70 BSWorn it_foresters_trousers 0
+57.72 BSWorn it_foresters_boots 0
+57.74 BSWorn it_couriers_vest 0
+57.76 BSWorn it_couriers_gloves 0
+57.78 BSWorn it_couriers_trousers 0
+57.80 BSWorn it_couriers_boots 0
+57.82 BSWorn it_watchmans_jerkin 0
+57.84 BSWorn it_watchmans_gloves 0
+57.86 BSWorn it_watchmans_breeches 0
+57.88 BSWorn it_watchmans_boots 0
+57.90 BSWorn it_foresters_tunic 1
+57.95 BSWorn it_foresters_gloves 1
+58.00 BSWorn it_foresters_trousers 1
+58.05 BSWorn it_foresters_boots 1
+58.10 BSWorn it_roadwardens_cloak 1
+58.20 BSDev goto -60000 34500 180
+59.20 BSGear class 0
+59.50 BSLook 180 -6
+59.70 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Staff_Common_3
+60.30 BSCombatWatch player 330 155 -3
+61.90 shot armour_swap_backcarry_human_f__mage_back
+# ---- human f, mender
+62.90 BSCombatWatchOff
+63.00 BSSwayCam 0 0
+63.10 BSDismount
+63.20 BSCombatClear
+63.40 BSCombatClass cl_mender
+63.50 BSCombatLevel 8
+63.90 BSBody human f cl_mender
+64.20 BSWorn it_bonesetters_coat 0
+64.22 BSWorn it_bonesetters_gloves 0
+64.24 BSWorn it_bonesetters_trousers 0
+64.26 BSWorn it_bonesetters_boots 0
+64.28 BSWorn it_scribes_vest 0
+64.30 BSWorn it_scribes_gloves 0
+64.32 BSWorn it_scribes_trousers 0
+64.34 BSWorn it_scribes_boots 0
+64.36 BSWorn it_foresters_tunic 0
+64.38 BSWorn it_foresters_gloves 0
+64.40 BSWorn it_foresters_trousers 0
+64.42 BSWorn it_foresters_boots 0
+64.44 BSWorn it_couriers_vest 0
+64.46 BSWorn it_couriers_gloves 0
+64.48 BSWorn it_couriers_trousers 0
+64.50 BSWorn it_couriers_boots 0
+64.52 BSWorn it_watchmans_jerkin 0
+64.54 BSWorn it_watchmans_gloves 0
+64.56 BSWorn it_watchmans_breeches 0
+64.58 BSWorn it_watchmans_boots 0
+64.60 BSWorn it_foresters_tunic 1
+64.65 BSWorn it_foresters_gloves 1
+64.70 BSWorn it_foresters_trousers 1
+64.75 BSWorn it_foresters_boots 1
+64.80 BSWorn it_roadwardens_cloak 1
+64.90 BSDev goto -60000 34500 180
+65.90 BSGear class 0
+66.20 BSLook 180 -6
+66.40 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Staff_Common_5
+67.00 BSCombatWatch player 330 155 -3
+68.60 shot armour_swap_backcarry_human_f__mender_back
+# ---- warpig m, knight
+69.60 BSCombatWatchOff
+69.70 BSSwayCam 0 0
+69.80 BSDismount
+69.90 BSCombatClear
+70.10 BSCombatClass cl_knight
+70.20 BSCombatLevel 8
+70.60 BSBody warpig m cl_knight
+70.90 BSWorn it_bonesetters_coat 0
+70.92 BSWorn it_bonesetters_gloves 0
+70.94 BSWorn it_bonesetters_trousers 0
+70.96 BSWorn it_bonesetters_boots 0
+70.98 BSWorn it_scribes_vest 0
+71.00 BSWorn it_scribes_gloves 0
+71.02 BSWorn it_scribes_trousers 0
+71.04 BSWorn it_scribes_boots 0
+71.06 BSWorn it_foresters_tunic 0
+71.08 BSWorn it_foresters_gloves 0
+71.10 BSWorn it_foresters_trousers 0
+71.12 BSWorn it_foresters_boots 0
+71.14 BSWorn it_couriers_vest 0
+71.16 BSWorn it_couriers_gloves 0
+71.18 BSWorn it_couriers_trousers 0
+71.20 BSWorn it_couriers_boots 0
+71.22 BSWorn it_watchmans_jerkin 0
+71.24 BSWorn it_watchmans_gloves 0
+71.26 BSWorn it_watchmans_breeches 0
+71.28 BSWorn it_watchmans_boots 0
+71.30 BSWorn it_foresters_tunic 1
+71.35 BSWorn it_foresters_gloves 1
+71.40 BSWorn it_foresters_trousers 1
+71.45 BSWorn it_foresters_boots 1
+71.50 BSWorn it_roadwardens_cloak 1
+71.60 BSDev goto -60000 34500 180
+72.60 BSGear class 0
+72.90 BSLook 180 -6
+73.10 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Shield_Common_1
+73.70 BSCombatWatch player 330 155 -3
+75.30 shot armour_swap_backcarry_warpig_m__knight_back
+# ---- warpig m, knight_eaglewall
+76.30 BSCombatWatchOff
+76.40 BSSwayCam 0 0
+76.50 BSDismount
+76.60 BSCombatClear
+76.80 BSCombatClass cl_knight
+76.90 BSCombatLevel 8
+77.30 BSBody warpig m cl_knight
+77.60 BSWorn it_bonesetters_coat 0
+77.62 BSWorn it_bonesetters_gloves 0
+77.64 BSWorn it_bonesetters_trousers 0
+77.66 BSWorn it_bonesetters_boots 0
+77.68 BSWorn it_scribes_vest 0
+77.70 BSWorn it_scribes_gloves 0
+77.72 BSWorn it_scribes_trousers 0
+77.74 BSWorn it_scribes_boots 0
+77.76 BSWorn it_foresters_tunic 0
+77.78 BSWorn it_foresters_gloves 0
+77.80 BSWorn it_foresters_trousers 0
+77.82 BSWorn it_foresters_boots 0
+77.84 BSWorn it_couriers_vest 0
+77.86 BSWorn it_couriers_gloves 0
+77.88 BSWorn it_couriers_trousers 0
+77.90 BSWorn it_couriers_boots 0
+77.92 BSWorn it_watchmans_jerkin 0
+77.94 BSWorn it_watchmans_gloves 0
+77.96 BSWorn it_watchmans_breeches 0
+77.98 BSWorn it_watchmans_boots 0
+78.00 BSWorn it_foresters_tunic 1
+78.05 BSWorn it_foresters_gloves 1
+78.10 BSWorn it_foresters_trousers 1
+78.15 BSWorn it_foresters_boots 1
+78.20 BSWorn it_roadwardens_cloak 1
+78.30 BSBagGive it_eaglewall_shield 1
+78.60 BSBagUse it_eaglewall_shield
+78.80 BSDev goto -60000 34500 180
+79.80 BSGear class 0
+80.10 BSLook 180 -6
+80.30 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Shield_Unique_1
+80.90 BSCombatWatch player 330 155 -3
+82.50 shot armour_swap_backcarry_warpig_m__knight_eaglewall_back
+# ---- warpig m, archer
+83.50 BSCombatWatchOff
+83.60 BSSwayCam 0 0
+83.70 BSDismount
+83.80 BSCombatClear
+84.00 BSCombatClass cl_archer
+84.10 BSCombatLevel 8
+84.50 BSBody warpig m cl_archer
+84.80 BSWorn it_bonesetters_coat 0
+84.82 BSWorn it_bonesetters_gloves 0
+84.84 BSWorn it_bonesetters_trousers 0
+84.86 BSWorn it_bonesetters_boots 0
+84.88 BSWorn it_scribes_vest 0
+84.90 BSWorn it_scribes_gloves 0
+84.92 BSWorn it_scribes_trousers 0
+84.94 BSWorn it_scribes_boots 0
+84.96 BSWorn it_foresters_tunic 0
+84.98 BSWorn it_foresters_gloves 0
+85.00 BSWorn it_foresters_trousers 0
+85.02 BSWorn it_foresters_boots 0
+85.04 BSWorn it_couriers_vest 0
+85.06 BSWorn it_couriers_gloves 0
+85.08 BSWorn it_couriers_trousers 0
+85.10 BSWorn it_couriers_boots 0
+85.12 BSWorn it_watchmans_jerkin 0
+85.14 BSWorn it_watchmans_gloves 0
+85.16 BSWorn it_watchmans_breeches 0
+85.18 BSWorn it_watchmans_boots 0
+85.20 BSWorn it_foresters_tunic 1
+85.25 BSWorn it_foresters_gloves 1
+85.30 BSWorn it_foresters_trousers 1
+85.35 BSWorn it_foresters_boots 1
+85.40 BSWorn it_roadwardens_cloak 1
+85.50 BSDev goto -60000 34500 180
+86.50 BSGear class 0
+86.80 BSLook 180 -6
+87.00 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Bow_Common_1,SM_ArcherQuiver
+87.60 BSCombatWatch player 330 155 -3
+89.20 shot armour_swap_backcarry_warpig_m__archer_back
+# ---- warpig m, mage
+90.20 BSCombatWatchOff
+90.30 BSSwayCam 0 0
+90.40 BSDismount
+90.50 BSCombatClear
+90.70 BSCombatClass cl_mage
+90.80 BSCombatLevel 8
+91.20 BSBody warpig m cl_mage
+91.50 BSWorn it_bonesetters_coat 0
+91.52 BSWorn it_bonesetters_gloves 0
+91.54 BSWorn it_bonesetters_trousers 0
+91.56 BSWorn it_bonesetters_boots 0
+91.58 BSWorn it_scribes_vest 0
+91.60 BSWorn it_scribes_gloves 0
+91.62 BSWorn it_scribes_trousers 0
+91.64 BSWorn it_scribes_boots 0
+91.66 BSWorn it_foresters_tunic 0
+91.68 BSWorn it_foresters_gloves 0
+91.70 BSWorn it_foresters_trousers 0
+91.72 BSWorn it_foresters_boots 0
+91.74 BSWorn it_couriers_vest 0
+91.76 BSWorn it_couriers_gloves 0
+91.78 BSWorn it_couriers_trousers 0
+91.80 BSWorn it_couriers_boots 0
+91.82 BSWorn it_watchmans_jerkin 0
+91.84 BSWorn it_watchmans_gloves 0
+91.86 BSWorn it_watchmans_breeches 0
+91.88 BSWorn it_watchmans_boots 0
+91.90 BSWorn it_foresters_tunic 1
+91.95 BSWorn it_foresters_gloves 1
+92.00 BSWorn it_foresters_trousers 1
+92.05 BSWorn it_foresters_boots 1
+92.10 BSWorn it_roadwardens_cloak 1
+92.20 BSDev goto -60000 34500 180
+93.20 BSGear class 0
+93.50 BSLook 180 -6
+93.70 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Staff_Common_3
+94.30 BSCombatWatch player 330 155 -3
+95.90 shot armour_swap_backcarry_warpig_m__mage_back
+# ---- warpig m, mender
+96.90 BSCombatWatchOff
+97.00 BSSwayCam 0 0
+97.10 BSDismount
+97.20 BSCombatClear
+97.40 BSCombatClass cl_mender
+97.50 BSCombatLevel 8
+97.90 BSBody warpig m cl_mender
+98.20 BSWorn it_bonesetters_coat 0
+98.22 BSWorn it_bonesetters_gloves 0
+98.24 BSWorn it_bonesetters_trousers 0
+98.26 BSWorn it_bonesetters_boots 0
+98.28 BSWorn it_scribes_vest 0
+98.30 BSWorn it_scribes_gloves 0
+98.32 BSWorn it_scribes_trousers 0
+98.34 BSWorn it_scribes_boots 0
+98.36 BSWorn it_foresters_tunic 0
+98.38 BSWorn it_foresters_gloves 0
+98.40 BSWorn it_foresters_trousers 0
+98.42 BSWorn it_foresters_boots 0
+98.44 BSWorn it_couriers_vest 0
+98.46 BSWorn it_couriers_gloves 0
+98.48 BSWorn it_couriers_trousers 0
+98.50 BSWorn it_couriers_boots 0
+98.52 BSWorn it_watchmans_jerkin 0
+98.54 BSWorn it_watchmans_gloves 0
+98.56 BSWorn it_watchmans_breeches 0
+98.58 BSWorn it_watchmans_boots 0
+98.60 BSWorn it_foresters_tunic 1
+98.65 BSWorn it_foresters_gloves 1
+98.70 BSWorn it_foresters_trousers 1
+98.75 BSWorn it_foresters_boots 1
+98.80 BSWorn it_roadwardens_cloak 1
+98.90 BSDev goto -60000 34500 180
+99.90 BSGear class 0
+100.20 BSLook 180 -6
+100.40 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Staff_Common_5
+101.00 BSCombatWatch player 330 155 -3
+102.60 shot armour_swap_backcarry_warpig_m__mender_back
+# ---- draconid f, knight
+103.60 BSCombatWatchOff
+103.70 BSSwayCam 0 0
+103.80 BSDismount
+103.90 BSCombatClear
+104.10 BSCombatClass cl_knight
+104.20 BSCombatLevel 8
+104.60 BSBody draconid f cl_knight
+104.90 BSWorn it_bonesetters_coat 0
+104.92 BSWorn it_bonesetters_gloves 0
+104.94 BSWorn it_bonesetters_trousers 0
+104.96 BSWorn it_bonesetters_boots 0
+104.98 BSWorn it_scribes_vest 0
+105.00 BSWorn it_scribes_gloves 0
+105.02 BSWorn it_scribes_trousers 0
+105.04 BSWorn it_scribes_boots 0
+105.06 BSWorn it_foresters_tunic 0
+105.08 BSWorn it_foresters_gloves 0
+105.10 BSWorn it_foresters_trousers 0
+105.12 BSWorn it_foresters_boots 0
+105.14 BSWorn it_couriers_vest 0
+105.16 BSWorn it_couriers_gloves 0
+105.18 BSWorn it_couriers_trousers 0
+105.20 BSWorn it_couriers_boots 0
+105.22 BSWorn it_watchmans_jerkin 0
+105.24 BSWorn it_watchmans_gloves 0
+105.26 BSWorn it_watchmans_breeches 0
+105.28 BSWorn it_watchmans_boots 0
+105.30 BSWorn it_foresters_tunic 1
+105.35 BSWorn it_foresters_gloves 1
+105.40 BSWorn it_foresters_trousers 1
+105.45 BSWorn it_foresters_boots 1
+105.50 BSWorn it_roadwardens_cloak 1
+105.60 BSDev goto -60000 34500 180
+106.60 BSGear class 0
+106.90 BSLook 180 -6
+107.10 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Shield_Common_1
+107.70 BSCombatWatch player 330 155 -3
+109.30 shot armour_swap_backcarry_draconid_f__knight_back
+# ---- draconid f, knight_eaglewall
+110.30 BSCombatWatchOff
+110.40 BSSwayCam 0 0
+110.50 BSDismount
+110.60 BSCombatClear
+110.80 BSCombatClass cl_knight
+110.90 BSCombatLevel 8
+111.30 BSBody draconid f cl_knight
+111.60 BSWorn it_bonesetters_coat 0
+111.62 BSWorn it_bonesetters_gloves 0
+111.64 BSWorn it_bonesetters_trousers 0
+111.66 BSWorn it_bonesetters_boots 0
+111.68 BSWorn it_scribes_vest 0
+111.70 BSWorn it_scribes_gloves 0
+111.72 BSWorn it_scribes_trousers 0
+111.74 BSWorn it_scribes_boots 0
+111.76 BSWorn it_foresters_tunic 0
+111.78 BSWorn it_foresters_gloves 0
+111.80 BSWorn it_foresters_trousers 0
+111.82 BSWorn it_foresters_boots 0
+111.84 BSWorn it_couriers_vest 0
+111.86 BSWorn it_couriers_gloves 0
+111.88 BSWorn it_couriers_trousers 0
+111.90 BSWorn it_couriers_boots 0
+111.92 BSWorn it_watchmans_jerkin 0
+111.94 BSWorn it_watchmans_gloves 0
+111.96 BSWorn it_watchmans_breeches 0
+111.98 BSWorn it_watchmans_boots 0
+112.00 BSWorn it_foresters_tunic 1
+112.05 BSWorn it_foresters_gloves 1
+112.10 BSWorn it_foresters_trousers 1
+112.15 BSWorn it_foresters_boots 1
+112.20 BSWorn it_roadwardens_cloak 1
+112.30 BSBagGive it_eaglewall_shield 1
+112.60 BSBagUse it_eaglewall_shield
+112.80 BSDev goto -60000 34500 180
+113.80 BSGear class 0
+114.10 BSLook 180 -6
+114.30 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Shield_Unique_1
+114.90 BSCombatWatch player 330 155 -3
+116.50 shot armour_swap_backcarry_draconid_f__knight_eaglewall_back
+# ---- draconid f, archer
+117.50 BSCombatWatchOff
+117.60 BSSwayCam 0 0
+117.70 BSDismount
+117.80 BSCombatClear
+118.00 BSCombatClass cl_archer
+118.10 BSCombatLevel 8
+118.50 BSBody draconid f cl_archer
+118.80 BSWorn it_bonesetters_coat 0
+118.82 BSWorn it_bonesetters_gloves 0
+118.84 BSWorn it_bonesetters_trousers 0
+118.86 BSWorn it_bonesetters_boots 0
+118.88 BSWorn it_scribes_vest 0
+118.90 BSWorn it_scribes_gloves 0
+118.92 BSWorn it_scribes_trousers 0
+118.94 BSWorn it_scribes_boots 0
+118.96 BSWorn it_foresters_tunic 0
+118.98 BSWorn it_foresters_gloves 0
+119.00 BSWorn it_foresters_trousers 0
+119.02 BSWorn it_foresters_boots 0
+119.04 BSWorn it_couriers_vest 0
+119.06 BSWorn it_couriers_gloves 0
+119.08 BSWorn it_couriers_trousers 0
+119.10 BSWorn it_couriers_boots 0
+119.12 BSWorn it_watchmans_jerkin 0
+119.14 BSWorn it_watchmans_gloves 0
+119.16 BSWorn it_watchmans_breeches 0
+119.18 BSWorn it_watchmans_boots 0
+119.20 BSWorn it_foresters_tunic 1
+119.25 BSWorn it_foresters_gloves 1
+119.30 BSWorn it_foresters_trousers 1
+119.35 BSWorn it_foresters_boots 1
+119.40 BSWorn it_roadwardens_cloak 1
+119.50 BSDev goto -60000 34500 180
+120.50 BSGear class 0
+120.80 BSLook 180 -6
+121.00 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Bow_Common_1,SM_ArcherQuiver
+121.60 BSCombatWatch player 330 155 -3
+123.20 shot armour_swap_backcarry_draconid_f__archer_back
+# ---- draconid f, mage
+124.20 BSCombatWatchOff
+124.30 BSSwayCam 0 0
+124.40 BSDismount
+124.50 BSCombatClear
+124.70 BSCombatClass cl_mage
+124.80 BSCombatLevel 8
+125.20 BSBody draconid f cl_mage
+125.50 BSWorn it_bonesetters_coat 0
+125.52 BSWorn it_bonesetters_gloves 0
+125.54 BSWorn it_bonesetters_trousers 0
+125.56 BSWorn it_bonesetters_boots 0
+125.58 BSWorn it_scribes_vest 0
+125.60 BSWorn it_scribes_gloves 0
+125.62 BSWorn it_scribes_trousers 0
+125.64 BSWorn it_scribes_boots 0
+125.66 BSWorn it_foresters_tunic 0
+125.68 BSWorn it_foresters_gloves 0
+125.70 BSWorn it_foresters_trousers 0
+125.72 BSWorn it_foresters_boots 0
+125.74 BSWorn it_couriers_vest 0
+125.76 BSWorn it_couriers_gloves 0
+125.78 BSWorn it_couriers_trousers 0
+125.80 BSWorn it_couriers_boots 0
+125.82 BSWorn it_watchmans_jerkin 0
+125.84 BSWorn it_watchmans_gloves 0
+125.86 BSWorn it_watchmans_breeches 0
+125.88 BSWorn it_watchmans_boots 0
+125.90 BSWorn it_foresters_tunic 1
+125.95 BSWorn it_foresters_gloves 1
+126.00 BSWorn it_foresters_trousers 1
+126.05 BSWorn it_foresters_boots 1
+126.10 BSWorn it_roadwardens_cloak 1
+126.20 BSDev goto -60000 34500 180
+127.20 BSGear class 0
+127.50 BSLook 180 -6
+127.70 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Staff_Common_3
+128.30 BSCombatWatch player 330 155 -3
+129.90 shot armour_swap_backcarry_draconid_f__mage_back
+# ---- draconid f, mender
+130.90 BSCombatWatchOff
+131.00 BSSwayCam 0 0
+131.10 BSDismount
+131.20 BSCombatClear
+131.40 BSCombatClass cl_mender
+131.50 BSCombatLevel 8
+131.90 BSBody draconid f cl_mender
+132.20 BSWorn it_bonesetters_coat 0
+132.22 BSWorn it_bonesetters_gloves 0
+132.24 BSWorn it_bonesetters_trousers 0
+132.26 BSWorn it_bonesetters_boots 0
+132.28 BSWorn it_scribes_vest 0
+132.30 BSWorn it_scribes_gloves 0
+132.32 BSWorn it_scribes_trousers 0
+132.34 BSWorn it_scribes_boots 0
+132.36 BSWorn it_foresters_tunic 0
+132.38 BSWorn it_foresters_gloves 0
+132.40 BSWorn it_foresters_trousers 0
+132.42 BSWorn it_foresters_boots 0
+132.44 BSWorn it_couriers_vest 0
+132.46 BSWorn it_couriers_gloves 0
+132.48 BSWorn it_couriers_trousers 0
+132.50 BSWorn it_couriers_boots 0
+132.52 BSWorn it_watchmans_jerkin 0
+132.54 BSWorn it_watchmans_gloves 0
+132.56 BSWorn it_watchmans_breeches 0
+132.58 BSWorn it_watchmans_boots 0
+132.60 BSWorn it_foresters_tunic 1
+132.65 BSWorn it_foresters_gloves 1
+132.70 BSWorn it_foresters_trousers 1
+132.75 BSWorn it_foresters_boots 1
+132.80 BSWorn it_roadwardens_cloak 1
+132.90 BSDev goto -60000 34500 180
+133.90 BSGear class 0
+134.20 BSLook 180 -6
+134.40 BSBackCarryCheck fit=Ord4,chest=it_foresters_tunic,hands=it_foresters_gloves,legs=it_foresters_trousers,feet=it_foresters_boots,back=it_roadwardens_cloak,SM_Staff_Common_5
+135.00 BSCombatWatch player 330 155 -3
+136.60 shot armour_swap_backcarry_draconid_f__mender_back
+137.60 BSCombatWatchOff
+137.70 BSSwayCam 0 0
+137.90 BSUIShow all 1
+138.10 BSSaveWipe
+138.30 BSSaveSlot none
+138.70 quit

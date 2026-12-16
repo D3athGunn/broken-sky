@@ -1,0 +1,43 @@
+# Read: every BSBagExpect ends in yes; the BSGear line in the saddle names the shield's own mesh, its size and its
+# Run: python Tools/run_batch.py --name eaglewall_saddle --test gear_eaglewall_saddle --timeout 300 --keep "BSGear gear|BSBagExpect|NO SUCH|no mesh|rror"
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+0.80 BSCamWheel 4
+# ---- human f
+1.00 BSBody human f
+1.20 BSBagGive it_eaglewall_shield 1
+1.30 BSBagUse it_eaglewall_shield Done
+1.50 BSBagExpect worn.off_hand it_eaglewall_shield
+1.60 BSTeleport -3000 -3000 100 0
+1.70 BSGear None 0
+2.50 BSDev mount RidingHorse
+6.00 BSGear
+6.10 BSSwayCam 90 300 120 130
+6.80 shot gear_eaglewall_saddle_1_human_f_1_side
+7.20 BSSwayCam 90 420 150 150
+7.90 shot gear_eaglewall_saddle_1_human_f_2_side_whole
+8.30 BSSwayCam 180 330 170 140
+9.00 shot gear_eaglewall_saddle_1_human_f_3_behind
+9.40 BSSwayCam 0 0 0 0
+9.50 BSCamBehind -10 0
+10.40 shot gear_eaglewall_saddle_1_human_f_4_game_camera
+10.80 BSDev dismount
+# ---- warpig m
+12.00 BSBody warpig m
+12.20 BSBagExpect worn.off_hand it_eaglewall_shield
+12.30 BSTeleport -3000 -3000 100 0
+12.40 BSGear None 0
+13.20 BSDev mount RidingHorse
+16.70 BSGear
+16.80 BSSwayCam 90 300 120 130
+17.50 shot gear_eaglewall_saddle_2_warpig_m_1_side
+17.90 BSSwayCam 90 420 150 150
+18.60 shot gear_eaglewall_saddle_2_warpig_m_2_side_whole
+19.00 BSSwayCam 180 330 170 140
+19.70 shot gear_eaglewall_saddle_2_warpig_m_3_behind
+20.10 BSSwayCam 0 0 0 0
+20.20 BSCamBehind -10 0
+21.10 shot gear_eaglewall_saddle_2_warpig_m_4_game_camera
+21.50 BSDev dismount
+23.00 quit

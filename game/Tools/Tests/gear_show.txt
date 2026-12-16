@@ -1,0 +1,31 @@
+# The online shape in one machine (weapons-001): the player's shown list (UBSInventoryComponent::GetShownList), as the
+# server would send it, dresses the nearest AI player of his class, or the nearest of any class if none of his is near
+# (IBSHeroPawn::ShowGearList), as another machine would dress his hero. Written by hand (lane gear, 3 Dec 2026), after
+# the judge's read: empty hands show no weapon. The times are from the script's start, not between lines.
+# Read: each BSBagExpect ends in yes; each pair of lines "BSGearShow player:" and "BSGearShow shown:" names the same
+# main= and off= items, the shown one with the same effect; with the hands emptied, neither names a main= piece.
+# Run: python Tools/run_batch.py --name gear_show --test gear_show --zone --timeout 300 --keep "BSGearShow|BSBagExpect|rror"
+1.0 BSCombatClass cl_knight
+1.3 BSBody human m cl_knight
+1.5 BSCombatLevel 10
+7.5 BSWhere
+# ---- 1. A unique sword drawn from the bag: the shown hero holds it with its effect.
+7.7 BSBagGive it_wyrmblood_blade 1
+8.0 BSBagUse it_wyrmblood_blade
+8.3 BSBagExpect worn.main_hand it_wyrmblood_blade
+8.3 BSGear none 1
+9.5 BSGearShow
+# ---- 2. The start sword again.
+10.0 BSBagUse it_watchmans_sword
+10.3 BSBagExpect worn.main_hand it_watchmans_sword
+11.5 BSGearShow
+# ---- 3. The hands emptied: the shown hero holds no weapon either (only the shield stays in the other hand).
+12.0 BSBagUnequip main_hand
+12.3 BSBagExpect worn.main_hand none
+13.5 BSGearShow
+# ---- 4. The shield taken off too: nothing in either hand.
+14.0 BSBagUnequip off_hand
+14.3 BSBagExpect worn.off_hand none
+15.5 BSGearShow
+16.5 BSWhere
+17.0 quit

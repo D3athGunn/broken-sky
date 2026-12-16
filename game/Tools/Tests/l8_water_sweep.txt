@@ -1,0 +1,763 @@
+0.3    BSUIScale 1.0
+0.5    BSUIShow all 0
+0.8    BSCombatClass cl_knight
+0.9    BSBody human m cl_knight
+1.2    BSAIClear
+1.4    BSGraphicsPreset 3
+1.7    BSCombatClear
+1.9    ShowFlag.LightFunctions 0
+2.1    BSAITeleportXY 71000 -46000
+8.1    BSWhere
+8.3    BSPhotoCamOver 115898 -98574 240 -68.0 -5 0 80
+14.3   BSPhotoWhere
+14.4   shot l8s_river_plateau_00_bank_up
+14.6   r.Water.SingleLayer 0
+15.6   shot l8s_river_plateau_00_bank_up_dry
+15.8   r.Water.SingleLayer 1
+16.0   BSPhotoCamOver 119052 -97302 240 112.0 -5 0 80
+18.2   BSPhotoWhere
+18.3   shot l8s_river_plateau_00_bank_down
+18.5   r.Water.SingleLayer 0
+19.5   shot l8s_river_plateau_00_bank_down_dry
+19.7   r.Water.SingleLayer 1
+19.9   BSPhotoCam 117475 -97938 20630 -68.0 -5 0 80
+22.1   BSPhotoWhere
+22.2   shot l8s_river_plateau_00_swim_up
+22.4   r.Water.SingleLayer 0
+23.4   shot l8s_river_plateau_00_swim_up_dry
+23.6   r.Water.SingleLayer 1
+23.8   BSPhotoCamOver 107517 -87106 240 -44.5 -5 0 80
+26.0   BSPhotoWhere
+26.1   shot l8s_river_plateau_01_bank_up
+26.3   r.Water.SingleLayer 0
+27.3   shot l8s_river_plateau_01_bank_up_dry
+27.5   r.Water.SingleLayer 1
+27.7   BSPhotoCamOver 109901 -84682 240 135.5 -5 0 80
+29.9   BSPhotoWhere
+30.0   shot l8s_river_plateau_01_bank_down
+30.2   r.Water.SingleLayer 0
+31.2   shot l8s_river_plateau_01_bank_down_dry
+31.4   r.Water.SingleLayer 1
+31.6   BSPhotoCam 108709 -85894 19894 -44.5 -5 0 80
+33.8   BSPhotoWhere
+33.9   shot l8s_river_plateau_01_swim_up
+34.1   r.Water.SingleLayer 0
+35.1   shot l8s_river_plateau_01_swim_up_dry
+35.3   r.Water.SingleLayer 1
+35.5   BSPhotoCamOver 95958 -77880 240 -37.6 -5 0 80
+37.7   BSPhotoWhere
+37.8   shot l8s_river_plateau_02_bank_up
+38.0   r.Water.SingleLayer 0
+39.0   shot l8s_river_plateau_02_bank_up_dry
+39.2   r.Water.SingleLayer 1
+39.4   BSPhotoCamOver 98032 -75186 240 142.4 -5 0 80
+41.6   BSPhotoWhere
+41.7   shot l8s_river_plateau_02_bank_down
+41.9   r.Water.SingleLayer 0
+42.9   shot l8s_river_plateau_02_bank_down_dry
+43.1   r.Water.SingleLayer 1
+43.3   BSPhotoCam 96995 -76533 19159 -37.6 -5 0 80
+45.5   BSPhotoWhere
+45.6   shot l8s_river_plateau_02_swim_up
+45.8   r.Water.SingleLayer 0
+46.8   shot l8s_river_plateau_02_swim_up_dry
+47.0   r.Water.SingleLayer 1
+47.2   BSPhotoCamOver 84003 -68669 240 -40.9 -5 0 80
+49.4   BSPhotoWhere
+49.5   shot l8s_river_plateau_03_bank_up
+49.7   r.Water.SingleLayer 0
+50.7   shot l8s_river_plateau_03_bank_up_dry
+50.9   r.Water.SingleLayer 1
+51.1   BSPhotoCamOver 86229 -66099 240 139.1 -5 0 80
+53.3   BSPhotoWhere
+53.4   shot l8s_river_plateau_03_bank_down
+53.6   r.Water.SingleLayer 0
+54.6   shot l8s_river_plateau_03_bank_down_dry
+54.8   r.Water.SingleLayer 1
+55.0   BSPhotoCam 85116 -67384 18393 -40.9 -5 0 80
+57.2   BSPhotoWhere
+57.3   shot l8s_river_plateau_03_swim_up
+57.5   r.Water.SingleLayer 0
+58.5   shot l8s_river_plateau_03_swim_up_dry
+58.7   r.Water.SingleLayer 1
+58.9   BSPhotoCamOver 74697 -56226 240 -64.3 -5 0 80
+61.1   BSPhotoWhere
+61.2   shot l8s_river_plateau_04_bank_up
+61.4   r.Water.SingleLayer 0
+62.4   shot l8s_river_plateau_04_bank_up_dry
+62.6   r.Water.SingleLayer 1
+62.8   BSPhotoCamOver 77760 -54751 240 115.7 -5 0 80
+65.0   BSPhotoWhere
+65.1   shot l8s_river_plateau_04_bank_down
+65.3   r.Water.SingleLayer 0
+66.3   shot l8s_river_plateau_04_bank_down_dry
+66.5   r.Water.SingleLayer 1
+66.7   BSPhotoCam 76229 -55489 17603 -64.3 -5 0 80
+68.9   BSPhotoWhere
+69.0   shot l8s_river_plateau_04_swim_up
+69.2   r.Water.SingleLayer 0
+70.2   shot l8s_river_plateau_04_swim_up_dry
+70.4   r.Water.SingleLayer 1
+70.6   BSPhotoCamOver 71108 -41087 240 -86.0 -5 0 80
+72.8   BSPhotoWhere
+72.9   shot l8s_river_plateau_05_bank_up
+73.1   r.Water.SingleLayer 0
+74.1   shot l8s_river_plateau_05_bank_up_dry
+74.3   r.Water.SingleLayer 1
+74.5   BSPhotoCamOver 74530 -40849 240 94.0 -5 0 80
+76.7   BSPhotoWhere
+76.8   shot l8s_river_plateau_05_bank_down
+77.0   r.Water.SingleLayer 0
+78.0   shot l8s_river_plateau_05_bank_down_dry
+78.2   r.Water.SingleLayer 1
+78.4   BSPhotoCam 72819 -40968 16889 -86.0 -5 0 80
+80.6   BSPhotoWhere
+80.7   shot l8s_river_plateau_05_swim_up
+80.9   r.Water.SingleLayer 0
+81.9   shot l8s_river_plateau_05_swim_up_dry
+82.1   r.Water.SingleLayer 1
+82.3   BSPhotoCamOver 71464 -25762 240 -97.6 -5 0 80
+84.5   BSPhotoWhere
+84.6   shot l8s_river_plateau_06_bank_up
+84.8   r.Water.SingleLayer 0
+85.8   shot l8s_river_plateau_06_bank_up_dry
+86.0   r.Water.SingleLayer 1
+86.2   BSPhotoCamOver 74833 -26214 240 82.4 -5 0 80
+88.4   BSPhotoWhere
+88.5   shot l8s_river_plateau_06_bank_down
+88.7   r.Water.SingleLayer 0
+89.7   shot l8s_river_plateau_06_bank_down_dry
+89.9   r.Water.SingleLayer 1
+90.1   BSPhotoCam 73148 -25988 16650 -97.6 -5 0 80
+92.3   BSPhotoWhere
+92.4   shot l8s_river_plateau_06_swim_up
+92.6   r.Water.SingleLayer 0
+93.6   shot l8s_river_plateau_06_swim_up_dry
+93.8   r.Water.SingleLayer 1
+94.0   BSPhotoCamOver 72292 -11885 240 -65.4 -5 0 80
+96.2   BSPhotoWhere
+96.3   shot l8s_river_plateau_07_bank_up
+96.5   r.Water.SingleLayer 0
+97.5   shot l8s_river_plateau_07_bank_up_dry
+97.7   r.Water.SingleLayer 1
+97.9   BSPhotoCamOver 75657 -10347 240 114.6 -5 0 80
+100.1  BSPhotoWhere
+100.2  shot l8s_river_plateau_07_bank_down
+100.4  r.Water.SingleLayer 0
+101.4  shot l8s_river_plateau_07_bank_down_dry
+101.6  r.Water.SingleLayer 1
+101.8  BSPhotoCam 73974 -11116 16589 -65.4 -5 0 80
+104.0  BSPhotoWhere
+104.1  shot l8s_river_plateau_07_swim_up
+104.3  r.Water.SingleLayer 0
+105.3  shot l8s_river_plateau_07_swim_up_dry
+105.5  r.Water.SingleLayer 1
+105.7  BSPhotoCamOver 78315 -100013 6000 0 0 0 80
+105.9  BSPhotoLookAt 96598 -76228 18969 0.5 0.55
+108.1  BSPhotoWhere
+108.2  shot l8s_river_plateau_high0l
+108.4  r.Water.SingleLayer 0
+109.4  shot l8s_river_plateau_high0l_dry
+109.6  r.Water.SingleLayer 1
+109.8  BSPhotoCamOver 114882 -52443 6000 0 0 0 80
+110.0  BSPhotoLookAt 96598 -76228 18969 0.5 0.55
+112.2  BSPhotoWhere
+112.3  shot l8s_river_plateau_high0r
+112.5  r.Water.SingleLayer 0
+113.5  shot l8s_river_plateau_high0r_dry
+113.7  r.Water.SingleLayer 1
+113.9  BSPhotoCamOver 44418 -54030 6000 0 0 0 80
+114.1  BSPhotoLookAt 73784 -47896 17048 0.5 0.55
+116.3  BSPhotoWhere
+116.4  shot l8s_river_plateau_high1l
+116.6  r.Water.SingleLayer 0
+117.6  shot l8s_river_plateau_high1l_dry
+117.8  r.Water.SingleLayer 1
+118.0  BSPhotoCamOver 103150 -41761 6000 0 0 0 80
+118.2  BSPhotoLookAt 73784 -47896 17048 0.5 0.55
+120.4  BSPhotoWhere
+120.5  shot l8s_river_plateau_high1r
+120.7  r.Water.SingleLayer 0
+121.7  shot l8s_river_plateau_high1r_dry
+121.9  r.Water.SingleLayer 1
+122.1  BSPhotoCamOver 66259 -6586 240 -29.2 -5 0 80
+128.1  BSPhotoWhere
+128.2  shot l8s_river_rift_00_bank_up
+128.4  r.Water.SingleLayer 0
+129.4  shot l8s_river_rift_00_bank_up_dry
+129.6  r.Water.SingleLayer 1
+129.8  BSPhotoCamOver 68251 -3025 240 150.8 -5 0 80
+132.0  BSPhotoWhere
+132.1  shot l8s_river_rift_00_bank_down
+132.3  r.Water.SingleLayer 0
+133.3  shot l8s_river_rift_00_bank_down_dry
+133.5  r.Water.SingleLayer 1
+133.7  BSPhotoCam 67255 -4805 -9149 -29.2 -5 0 80
+135.9  BSPhotoWhere
+136.0  shot l8s_river_rift_00_swim_up
+136.2  r.Water.SingleLayer 0
+137.2  shot l8s_river_rift_00_swim_up_dry
+137.4  r.Water.SingleLayer 1
+137.6  BSPhotoCamOver 53150 1772 240 -30.3 -5 0 80
+139.8  BSPhotoWhere
+139.9  shot l8s_river_rift_01_bank_up
+140.1  r.Water.SingleLayer 0
+141.1  shot l8s_river_rift_01_bank_up_dry
+141.3  r.Water.SingleLayer 1
+141.5  BSPhotoCamOver 54461 4017 240 149.7 -5 0 80
+143.7  BSPhotoWhere
+143.8  shot l8s_river_rift_01_bank_down
+144.0  r.Water.SingleLayer 0
+145.0  shot l8s_river_rift_01_bank_down_dry
+145.2  r.Water.SingleLayer 1
+145.4  BSPhotoCam 53805 2895 -9435 -30.3 -5 0 80
+147.6  BSPhotoWhere
+147.7  shot l8s_river_rift_01_swim_up
+147.9  r.Water.SingleLayer 0
+148.9  shot l8s_river_rift_01_swim_up_dry
+149.1  r.Water.SingleLayer 1
+149.3  BSPhotoCamOver 39736 8188 240 -25.1 -5 0 80
+151.5  BSPhotoWhere
+151.6  shot l8s_river_rift_02_bank_up
+151.8  r.Water.SingleLayer 0
+152.8  shot l8s_river_rift_02_bank_up_dry
+153.0  r.Water.SingleLayer 1
+153.2  BSPhotoCamOver 40840 10541 240 154.9 -5 0 80
+155.4  BSPhotoWhere
+155.5  shot l8s_river_rift_02_bank_down
+155.7  r.Water.SingleLayer 0
+156.7  shot l8s_river_rift_02_bank_down_dry
+156.9  r.Water.SingleLayer 1
+157.1  BSPhotoCam 40288 9365 -9712 -25.1 -5 0 80
+159.3  BSPhotoWhere
+159.4  shot l8s_river_rift_02_swim_up
+159.6  r.Water.SingleLayer 0
+160.6  shot l8s_river_rift_02_swim_up_dry
+160.8  r.Water.SingleLayer 1
+161.0  BSPhotoCamOver 26328 14177 240 -13.9 -5 0 80
+163.2  BSPhotoWhere
+163.3  shot l8s_river_rift_03_bank_up
+163.5  r.Water.SingleLayer 0
+164.5  shot l8s_river_rift_03_bank_up_dry
+164.7  r.Water.SingleLayer 1
+164.9  BSPhotoCamOver 26954 16700 240 166.1 -5 0 80
+167.1  BSPhotoWhere
+167.2  shot l8s_river_rift_03_bank_down
+167.4  r.Water.SingleLayer 0
+168.4  shot l8s_river_rift_03_bank_down_dry
+168.6  r.Water.SingleLayer 1
+168.8  BSPhotoCam 26641 15439 -9988 -13.9 -5 0 80
+171.0  BSPhotoWhere
+171.1  shot l8s_river_rift_03_swim_up
+171.3  r.Water.SingleLayer 0
+172.3  shot l8s_river_rift_03_swim_up_dry
+172.5  r.Water.SingleLayer 1
+172.7  BSPhotoCamOver 12448 20619 240 -28.1 -5 0 80
+174.9  BSPhotoWhere
+175.0  shot l8s_river_rift_04_bank_up
+175.2  r.Water.SingleLayer 0
+176.2  shot l8s_river_rift_04_bank_up_dry
+176.4  r.Water.SingleLayer 1
+176.6  BSPhotoCamOver 13672 22913 240 151.9 -5 0 80
+178.8  BSPhotoWhere
+178.9  shot l8s_river_rift_04_bank_down
+179.1  r.Water.SingleLayer 0
+180.1  shot l8s_river_rift_04_bank_down_dry
+180.3  r.Water.SingleLayer 1
+180.5  BSPhotoCam 13060 21766 -10265 -28.1 -5 0 80
+182.7  BSPhotoWhere
+182.8  shot l8s_river_rift_04_swim_up
+183.0  r.Water.SingleLayer 0
+184.0  shot l8s_river_rift_04_swim_up_dry
+184.2  r.Water.SingleLayer 1
+184.4  BSPhotoCamOver -676 27952 240 -29.6 -5 0 80
+186.6  BSPhotoWhere
+186.7  shot l8s_river_rift_05_bank_up
+186.9  r.Water.SingleLayer 0
+187.9  shot l8s_river_rift_05_bank_up_dry
+188.1  r.Water.SingleLayer 1
+188.3  BSPhotoCamOver 609 30211 240 150.4 -5 0 80
+190.5  BSPhotoWhere
+190.6  shot l8s_river_rift_05_bank_down
+190.8  r.Water.SingleLayer 0
+191.8  shot l8s_river_rift_05_bank_down_dry
+192.0  r.Water.SingleLayer 1
+192.2  BSPhotoCam -34 29082 -10542 -29.6 -5 0 80
+194.4  BSPhotoWhere
+194.5  shot l8s_river_rift_05_swim_up
+194.7  r.Water.SingleLayer 0
+195.7  shot l8s_river_rift_05_swim_up_dry
+195.9  r.Water.SingleLayer 1
+196.1  BSPhotoCamOver -13499 35909 240 -33.9 -5 0 80
+198.3  BSPhotoWhere
+198.4  shot l8s_river_rift_06_bank_up
+198.6  r.Water.SingleLayer 0
+199.6  shot l8s_river_rift_06_bank_up_dry
+199.8  r.Water.SingleLayer 1
+200.0  BSPhotoCamOver -12050 38068 240 146.1 -5 0 80
+202.2  BSPhotoWhere
+202.3  shot l8s_river_rift_06_bank_down
+202.5  r.Water.SingleLayer 0
+203.5  shot l8s_river_rift_06_bank_down_dry
+203.7  r.Water.SingleLayer 1
+203.9  BSPhotoCam -12775 36989 -10819 -33.9 -5 0 80
+206.1  BSPhotoWhere
+206.2  shot l8s_river_rift_06_swim_up
+206.4  r.Water.SingleLayer 0
+207.4  shot l8s_river_rift_06_swim_up_dry
+207.6  r.Water.SingleLayer 1
+207.8  BSPhotoCamOver -25760 44695 240 -37.7 -5 0 80
+210.0  BSPhotoWhere
+210.1  shot l8s_river_rift_07_bank_up
+210.3  r.Water.SingleLayer 0
+211.3  shot l8s_river_rift_07_bank_up_dry
+211.5  r.Water.SingleLayer 1
+211.7  BSPhotoCamOver -24169 46751 240 142.3 -5 0 80
+213.9  BSPhotoWhere
+214.0  shot l8s_river_rift_07_bank_down
+214.2  r.Water.SingleLayer 0
+215.2  shot l8s_river_rift_07_bank_down_dry
+215.4  r.Water.SingleLayer 1
+215.6  BSPhotoCam -24965 45723 -11096 -37.7 -5 0 80
+217.8  BSPhotoWhere
+217.9  shot l8s_river_rift_07_swim_up
+218.1  r.Water.SingleLayer 0
+219.1  shot l8s_river_rift_07_swim_up_dry
+219.3  r.Water.SingleLayer 1
+219.5  BSPhotoCamOver -37353 54365 240 -42.2 -5 0 80
+221.7  BSPhotoWhere
+221.8  shot l8s_river_rift_08_bank_up
+222.0  r.Water.SingleLayer 0
+223.0  shot l8s_river_rift_08_bank_up_dry
+223.2  r.Water.SingleLayer 1
+223.4  BSPhotoCamOver -35606 56291 240 137.8 -5 0 80
+225.6  BSPhotoWhere
+225.7  shot l8s_river_rift_08_bank_down
+225.9  r.Water.SingleLayer 0
+226.9  shot l8s_river_rift_08_bank_down_dry
+227.1  r.Water.SingleLayer 1
+227.3  BSPhotoCam -36479 55328 -11373 -42.2 -5 0 80
+229.5  BSPhotoWhere
+229.6  shot l8s_river_rift_08_swim_up
+229.8  r.Water.SingleLayer 0
+230.8  shot l8s_river_rift_08_swim_up_dry
+231.0  r.Water.SingleLayer 1
+231.2  BSPhotoCamOver -48146 64977 240 -48.5 -5 0 80
+233.4  BSPhotoWhere
+233.5  shot l8s_river_rift_09_bank_up
+233.7  r.Water.SingleLayer 0
+234.7  shot l8s_river_rift_09_bank_up_dry
+234.9  r.Water.SingleLayer 1
+235.1  BSPhotoCamOver -46198 66698 240 131.5 -5 0 80
+237.3  BSPhotoWhere
+237.4  shot l8s_river_rift_09_bank_down
+237.6  r.Water.SingleLayer 0
+238.6  shot l8s_river_rift_09_bank_down_dry
+238.8  r.Water.SingleLayer 1
+239.0  BSPhotoCam -47172 65838 -11650 -48.5 -5 0 80
+241.2  BSPhotoWhere
+241.3  shot l8s_river_rift_09_swim_up
+241.5  r.Water.SingleLayer 0
+242.5  shot l8s_river_rift_09_swim_up_dry
+242.7  r.Water.SingleLayer 1
+242.9  BSPhotoCamOver -57541 76803 240 -53.3 -5 0 80
+245.1  BSPhotoWhere
+245.2  shot l8s_river_rift_10_bank_up
+245.4  r.Water.SingleLayer 0
+246.4  shot l8s_river_rift_10_bank_up_dry
+246.6  r.Water.SingleLayer 1
+246.8  BSPhotoCamOver -55457 78357 240 126.7 -5 0 80
+249.0  BSPhotoWhere
+249.1  shot l8s_river_rift_10_bank_down
+249.3  r.Water.SingleLayer 0
+250.3  shot l8s_river_rift_10_bank_down_dry
+250.5  r.Water.SingleLayer 1
+250.7  BSPhotoCam -56499 77580 -11926 -53.3 -5 0 80
+252.9  BSPhotoWhere
+253.0  shot l8s_river_rift_10_swim_up
+253.2  r.Water.SingleLayer 0
+254.2  shot l8s_river_rift_10_swim_up_dry
+254.4  r.Water.SingleLayer 1
+254.6  BSPhotoCamOver -64977 90040 240 -63.0 -5 0 80
+256.8  BSPhotoWhere
+256.9  shot l8s_river_rift_11_bank_up
+257.1  r.Water.SingleLayer 0
+258.1  shot l8s_river_rift_11_bank_up_dry
+258.3  r.Water.SingleLayer 1
+258.5  BSPhotoCamOver -62661 91221 240 117.0 -5 0 80
+260.7  BSPhotoWhere
+260.8  shot l8s_river_rift_11_bank_down
+261.0  r.Water.SingleLayer 0
+262.0  shot l8s_river_rift_11_bank_down_dry
+262.2  r.Water.SingleLayer 1
+262.4  BSPhotoCam -63819 90631 -12203 -63.0 -5 0 80
+264.6  BSPhotoWhere
+264.7  shot l8s_river_rift_11_swim_up
+264.9  r.Water.SingleLayer 0
+265.9  shot l8s_river_rift_11_swim_up_dry
+266.1  r.Water.SingleLayer 1
+266.3  BSPhotoCamOver -70792 104038 240 -70.9 -5 0 80
+268.5  BSPhotoWhere
+268.6  shot l8s_river_rift_12_bank_up
+268.8  r.Water.SingleLayer 0
+269.8  shot l8s_river_rift_12_bank_up_dry
+270.0  r.Water.SingleLayer 1
+270.2  BSPhotoCamOver -68335 104887 240 109.1 -5 0 80
+272.4  BSPhotoWhere
+272.5  shot l8s_river_rift_12_bank_down
+272.7  r.Water.SingleLayer 0
+273.7  shot l8s_river_rift_12_bank_down_dry
+273.9  r.Water.SingleLayer 1
+274.1  BSPhotoCam -69563 104463 -12480 -70.9 -5 0 80
+276.3  BSPhotoWhere
+276.4  shot l8s_river_rift_12_swim_up
+276.6  r.Water.SingleLayer 0
+277.6  shot l8s_river_rift_12_swim_up_dry
+277.8  r.Water.SingleLayer 1
+278.0  BSPhotoCamOver -75217 118487 240 -76.4 -5 0 80
+280.2  BSPhotoWhere
+280.3  shot l8s_river_rift_13_bank_up
+280.5  r.Water.SingleLayer 0
+281.5  shot l8s_river_rift_13_bank_up_dry
+281.7  r.Water.SingleLayer 1
+281.9  BSPhotoCamOver -72691 119100 240 103.6 -5 0 80
+284.1  BSPhotoWhere
+284.2  shot l8s_river_rift_13_bank_down
+284.4  r.Water.SingleLayer 0
+285.4  shot l8s_river_rift_13_bank_down_dry
+285.6  r.Water.SingleLayer 1
+285.8  BSPhotoCam -73954 118794 -12757 -76.4 -5 0 80
+288.0  BSPhotoWhere
+288.1  shot l8s_river_rift_13_swim_up
+288.3  r.Water.SingleLayer 0
+289.3  shot l8s_river_rift_13_swim_up_dry
+289.5  r.Water.SingleLayer 1
+289.7  BSPhotoCamOver -78695 133094 240 -77.2 -5 0 80
+291.9  BSPhotoWhere
+292.0  shot l8s_river_rift_14_bank_up
+292.2  r.Water.SingleLayer 0
+293.2  shot l8s_river_rift_14_bank_up_dry
+293.4  r.Water.SingleLayer 1
+293.6  BSPhotoCamOver -76160 133672 240 102.8 -5 0 80
+295.8  BSPhotoWhere
+295.9  shot l8s_river_rift_14_bank_down
+296.1  r.Water.SingleLayer 0
+297.1  shot l8s_river_rift_14_bank_down_dry
+297.3  r.Water.SingleLayer 1
+297.5  BSPhotoCam -77428 133383 -13235 -77.2 -5 0 80
+299.7  BSPhotoWhere
+299.8  shot l8s_river_rift_14_swim_up
+300.0  r.Water.SingleLayer 0
+301.0  shot l8s_river_rift_14_swim_up_dry
+301.2  r.Water.SingleLayer 1
+301.4  BSPhotoCamOver -81917 147762 240 -78.0 -5 0 80
+303.6  BSPhotoWhere
+303.7  shot l8s_river_rift_15_bank_up
+303.9  r.Water.SingleLayer 0
+304.9  shot l8s_river_rift_15_bank_up_dry
+305.1  r.Water.SingleLayer 1
+305.3  BSPhotoCamOver -79374 148304 240 102.0 -5 0 80
+307.5  BSPhotoWhere
+307.6  shot l8s_river_rift_15_bank_down
+307.8  r.Water.SingleLayer 0
+308.8  shot l8s_river_rift_15_bank_down_dry
+309.0  r.Water.SingleLayer 1
+309.2  BSPhotoCam -80645 148033 -13862 -78.0 -5 0 80
+311.4  BSPhotoWhere
+311.5  shot l8s_river_rift_15_swim_up
+311.7  r.Water.SingleLayer 0
+312.7  shot l8s_river_rift_15_swim_up_dry
+312.9  r.Water.SingleLayer 1
+313.1  BSPhotoCamOver -84930 162487 240 -79.4 -5 0 80
+315.3  BSPhotoWhere
+315.4  shot l8s_river_rift_16_bank_up
+315.6  r.Water.SingleLayer 0
+316.6  shot l8s_river_rift_16_bank_up_dry
+316.8  r.Water.SingleLayer 1
+317.0  BSPhotoCamOver -82374 162966 240 100.6 -5 0 80
+319.2  BSPhotoWhere
+319.3  shot l8s_river_rift_16_bank_down
+319.5  r.Water.SingleLayer 0
+320.5  shot l8s_river_rift_16_bank_down_dry
+320.7  r.Water.SingleLayer 1
+320.9  BSPhotoCam -83652 162727 -14489 -79.4 -5 0 80
+323.1  BSPhotoWhere
+323.2  shot l8s_river_rift_16_swim_up
+323.4  r.Water.SingleLayer 0
+324.4  shot l8s_river_rift_16_swim_up_dry
+324.6  r.Water.SingleLayer 1
+324.8  BSPhotoCamOver -87289 177365 240 -82.3 -5 0 80
+327.0  BSPhotoWhere
+327.1  shot l8s_river_rift_17_bank_up
+327.3  r.Water.SingleLayer 0
+328.3  shot l8s_river_rift_17_bank_up_dry
+328.5  r.Water.SingleLayer 1
+328.7  BSPhotoCamOver -84712 177713 240 97.7 -5 0 80
+330.9  BSPhotoWhere
+331.0  shot l8s_river_rift_17_bank_down
+331.2  r.Water.SingleLayer 0
+332.2  shot l8s_river_rift_17_bank_down_dry
+332.4  r.Water.SingleLayer 1
+332.6  BSPhotoCam -86000 177539 -15116 -82.3 -5 0 80
+334.8  BSPhotoWhere
+334.9  shot l8s_river_rift_17_swim_up
+335.1  r.Water.SingleLayer 0
+336.1  shot l8s_river_rift_17_swim_up_dry
+336.3  r.Water.SingleLayer 1
+336.5  BSPhotoCamOver -89035 192317 240 -84.8 -5 0 80
+338.7  BSPhotoWhere
+338.8  shot l8s_river_rift_18_bank_up
+339.0  r.Water.SingleLayer 0
+340.0  shot l8s_river_rift_18_bank_up_dry
+340.2  r.Water.SingleLayer 1
+340.4  BSPhotoCamOver -86446 192554 240 95.2 -5 0 80
+342.6  BSPhotoWhere
+342.7  shot l8s_river_rift_18_bank_down
+342.9  r.Water.SingleLayer 0
+343.9  shot l8s_river_rift_18_bank_down_dry
+344.1  r.Water.SingleLayer 1
+344.3  BSPhotoCam -87741 192436 -15744 -84.8 -5 0 80
+346.5  BSPhotoWhere
+346.6  shot l8s_river_rift_18_swim_up
+346.8  r.Water.SingleLayer 0
+347.8  shot l8s_river_rift_18_swim_up_dry
+348.0  r.Water.SingleLayer 1
+348.2  BSPhotoCamOver -28078 11136 6000 0 0 0 80
+348.4  BSPhotoLookAt -11526 36157 -10956 0.5 0.55
+350.6  BSPhotoWhere
+350.7  shot l8s_river_rift_high0l
+350.9  r.Water.SingleLayer 0
+351.9  shot l8s_river_rift_high0l_dry
+352.1  r.Water.SingleLayer 1
+352.3  BSPhotoCamOver 5025 61178 6000 0 0 0 80
+352.5  BSPhotoLookAt -11526 36157 -10956 0.5 0.55
+354.7  BSPhotoWhere
+354.8  shot l8s_river_rift_high0r
+355.0  r.Water.SingleLayer 0
+356.0  shot l8s_river_rift_high0r_dry
+356.2  r.Water.SingleLayer 1
+356.4  BSPhotoCamOver -99636 99540 6000 0 0 0 80
+356.6  BSPhotoLookAt -71227 109177 -12737 0.5 0.55
+358.8  BSPhotoWhere
+358.9  shot l8s_river_rift_high1l
+359.1  r.Water.SingleLayer 0
+360.1  shot l8s_river_rift_high1l_dry
+360.3  r.Water.SingleLayer 1
+360.5  BSPhotoCamOver -42817 118815 6000 0 0 0 80
+360.7  BSPhotoLookAt -71227 109177 -12737 0.5 0.55
+362.9  BSPhotoWhere
+363.0  shot l8s_river_rift_high1r
+363.2  r.Water.SingleLayer 0
+364.2  shot l8s_river_rift_high1r_dry
+364.4  r.Water.SingleLayer 1
+364.6  BSPhotoCamOver -180946 -12028 240 -130.9 -5 0 80
+370.6  BSPhotoWhere
+370.7  shot l8s_mill_stream_00_bank_up
+370.9  r.Water.SingleLayer 0
+371.9  shot l8s_mill_stream_00_bank_up_dry
+372.1  r.Water.SingleLayer 1
+372.3  BSPhotoCamOver -179887 -12944 240 49.1 -5 0 80
+374.5  BSPhotoWhere
+374.6  shot l8s_mill_stream_00_bank_down
+374.8  r.Water.SingleLayer 0
+375.8  shot l8s_mill_stream_00_bank_down_dry
+376.0  r.Water.SingleLayer 1
+376.2  BSPhotoCam -180416 -12486 8559 -130.9 -5 0 80
+378.4  BSPhotoWhere
+378.5  shot l8s_mill_stream_00_swim_up
+378.7  r.Water.SingleLayer 0
+379.7  shot l8s_mill_stream_00_swim_up_dry
+379.9  r.Water.SingleLayer 1
+380.1  BSPhotoCamOver -171753 -236 240 -127.1 -5 0 80
+382.3  BSPhotoWhere
+382.4  shot l8s_mill_stream_01_bank_up
+382.6  r.Water.SingleLayer 0
+383.6  shot l8s_mill_stream_01_bank_up_dry
+383.8  r.Water.SingleLayer 1
+384.0  BSPhotoCamOver -170635 -1080 240 52.9 -5 0 80
+386.2  BSPhotoWhere
+386.3  shot l8s_mill_stream_01_bank_down
+386.5  r.Water.SingleLayer 0
+387.5  shot l8s_mill_stream_01_bank_down_dry
+387.7  r.Water.SingleLayer 1
+387.9  BSPhotoCam -171194 -658 4572 -127.1 -5 0 80
+390.1  BSPhotoWhere
+390.2  shot l8s_mill_stream_01_swim_up
+390.4  r.Water.SingleLayer 0
+391.4  shot l8s_mill_stream_01_swim_up_dry
+391.6  r.Water.SingleLayer 1
+391.8  BSPhotoCamOver -162782 11762 240 -125.5 -5 0 80
+394.0  BSPhotoWhere
+394.1  shot l8s_mill_stream_02_bank_up
+394.3  r.Water.SingleLayer 0
+395.3  shot l8s_mill_stream_02_bank_up_dry
+395.5  r.Water.SingleLayer 1
+395.7  BSPhotoCamOver -161643 10949 240 54.5 -5 0 80
+397.9  BSPhotoWhere
+398.0  shot l8s_mill_stream_02_bank_down
+398.2  r.Water.SingleLayer 0
+399.2  shot l8s_mill_stream_02_bank_down_dry
+399.4  r.Water.SingleLayer 1
+399.6  BSPhotoCam -162213 11356 3243 -125.5 -5 0 80
+401.8  BSPhotoWhere
+401.9  shot l8s_mill_stream_02_swim_up
+402.1  r.Water.SingleLayer 0
+403.1  shot l8s_mill_stream_02_swim_up_dry
+403.3  r.Water.SingleLayer 1
+403.5  BSPhotoCamOver -154123 23987 240 -124.0 -5 0 80
+405.7  BSPhotoWhere
+405.8  shot l8s_mill_stream_03_bank_up
+406.0  r.Water.SingleLayer 0
+407.0  shot l8s_mill_stream_03_bank_up_dry
+407.2  r.Water.SingleLayer 1
+407.4  BSPhotoCamOver -152962 23204 240 56.0 -5 0 80
+409.6  BSPhotoWhere
+409.7  shot l8s_mill_stream_03_bank_down
+409.9  r.Water.SingleLayer 0
+410.9  shot l8s_mill_stream_03_bank_down_dry
+411.1  r.Water.SingleLayer 1
+411.3  BSPhotoCam -153542 23596 3243 -124.0 -5 0 80
+413.5  BSPhotoWhere
+413.6  shot l8s_mill_stream_03_swim_up
+413.8  r.Water.SingleLayer 0
+414.8  shot l8s_mill_stream_03_swim_up_dry
+415.0  r.Water.SingleLayer 1
+415.2  BSPhotoCamOver -145654 36386 240 -125.2 -5 0 80
+417.4  BSPhotoWhere
+417.5  shot l8s_mill_stream_04_bank_up
+417.7  r.Water.SingleLayer 0
+418.7  shot l8s_mill_stream_04_bank_up_dry
+418.9  r.Water.SingleLayer 1
+419.1  BSPhotoCamOver -144509 35579 240 54.8 -5 0 80
+421.3  BSPhotoWhere
+421.4  shot l8s_mill_stream_04_bank_down
+421.6  r.Water.SingleLayer 0
+422.6  shot l8s_mill_stream_04_bank_down_dry
+422.8  r.Water.SingleLayer 1
+423.0  BSPhotoCam -145082 35982 1908 -125.2 -5 0 80
+425.2  BSPhotoWhere
+425.3  shot l8s_mill_stream_04_swim_up
+425.5  r.Water.SingleLayer 0
+426.5  shot l8s_mill_stream_04_swim_up_dry
+426.7  r.Water.SingleLayer 1
+426.9  BSPhotoCamOver -136718 48551 240 -134.6 -5 0 80
+429.1  BSPhotoWhere
+429.2  shot l8s_mill_stream_05_bank_up
+429.4  r.Water.SingleLayer 0
+430.4  shot l8s_mill_stream_05_bank_up_dry
+430.6  r.Water.SingleLayer 1
+430.8  BSPhotoCamOver -135721 47568 240 45.4 -5 0 80
+433.0  BSPhotoWhere
+433.1  shot l8s_mill_stream_05_bank_down
+433.3  r.Water.SingleLayer 0
+434.3  shot l8s_mill_stream_05_bank_down_dry
+434.5  r.Water.SingleLayer 1
+434.7  BSPhotoCam -136219 48060 1273 -134.6 -5 0 80
+436.9  BSPhotoWhere
+437.0  shot l8s_mill_stream_05_swim_up
+437.2  r.Water.SingleLayer 0
+438.2  shot l8s_mill_stream_05_swim_up_dry
+438.4  r.Water.SingleLayer 1
+438.6  BSPhotoCamOver -125866 58973 240 -139.5 -5 0 80
+440.8  BSPhotoWhere
+440.9  shot l8s_mill_stream_06_bank_up
+441.1  r.Water.SingleLayer 0
+442.1  shot l8s_mill_stream_06_bank_up_dry
+442.3  r.Water.SingleLayer 1
+442.5  BSPhotoCamOver -124957 57908 240 40.5 -5 0 80
+444.7  BSPhotoWhere
+444.8  shot l8s_mill_stream_06_bank_down
+445.0  r.Water.SingleLayer 0
+446.0  shot l8s_mill_stream_06_bank_down_dry
+446.2  r.Water.SingleLayer 1
+446.4  BSPhotoCam -125412 58440 508 -139.5 -5 0 80
+448.6  BSPhotoWhere
+448.7  shot l8s_mill_stream_06_swim_up
+448.9  r.Water.SingleLayer 0
+449.9  shot l8s_mill_stream_06_swim_up_dry
+450.1  r.Water.SingleLayer 1
+450.3  BSPhotoCamOver -113166 67208 240 -154.2 -5 0 80
+452.5  BSPhotoWhere
+452.6  shot l8s_mill_stream_07_bank_up
+452.8  r.Water.SingleLayer 0
+453.8  shot l8s_mill_stream_07_bank_up_dry
+454.0  r.Water.SingleLayer 1
+454.2  BSPhotoCamOver -112558 65948 240 25.8 -5 0 80
+456.4  BSPhotoWhere
+456.5  shot l8s_mill_stream_07_bank_down
+456.7  r.Water.SingleLayer 0
+457.7  shot l8s_mill_stream_07_bank_down_dry
+457.9  r.Water.SingleLayer 1
+458.1  BSPhotoCam -112862 66578 508 -154.2 -5 0 80
+460.3  BSPhotoWhere
+460.4  shot l8s_mill_stream_07_swim_up
+460.6  r.Water.SingleLayer 0
+461.6  shot l8s_mill_stream_07_swim_up_dry
+461.8  r.Water.SingleLayer 1
+462.0  BSPhotoCamOver -99344 73208 240 -161.0 -5 0 80
+464.2  BSPhotoWhere
+464.3  shot l8s_mill_stream_08_bank_up
+464.5  r.Water.SingleLayer 0
+465.5  shot l8s_mill_stream_08_bank_up_dry
+465.7  r.Water.SingleLayer 1
+465.9  BSPhotoCamOver -98887 71884 240 19.0 -5 0 80
+468.1  BSPhotoWhere
+468.2  shot l8s_mill_stream_08_bank_down
+468.4  r.Water.SingleLayer 0
+469.4  shot l8s_mill_stream_08_bank_down_dry
+469.6  r.Water.SingleLayer 1
+469.8  BSPhotoCam -99115 72546 406 -161.0 -5 0 80
+472.0  BSPhotoWhere
+472.1  shot l8s_mill_stream_08_swim_up
+472.3  r.Water.SingleLayer 0
+473.3  shot l8s_mill_stream_08_swim_up_dry
+473.5  r.Water.SingleLayer 1
+473.7  BSPhotoCamOver -84726 76948 240 -170.6 -5 0 80
+475.9  BSPhotoWhere
+476.0  shot l8s_mill_stream_09_bank_up
+476.2  r.Water.SingleLayer 0
+477.2  shot l8s_mill_stream_09_bank_up_dry
+477.4  r.Water.SingleLayer 1
+477.6  BSPhotoCamOver -84499 75566 240 9.4 -5 0 80
+479.8  BSPhotoWhere
+479.9  shot l8s_mill_stream_09_bank_down
+480.1  r.Water.SingleLayer 0
+481.1  shot l8s_mill_stream_09_bank_down_dry
+481.3  r.Water.SingleLayer 1
+481.5  BSPhotoCam -84612 76257 406 -170.6 -5 0 80
+483.7  BSPhotoWhere
+483.8  shot l8s_mill_stream_09_swim_up
+484.0  r.Water.SingleLayer 0
+485.0  shot l8s_mill_stream_09_swim_up_dry
+485.2  r.Water.SingleLayer 1
+485.4  BSPhotoCamOver -178420 40362 6000 0 0 0 80
+485.6  BSPhotoLookAt -153542 23596 3078 0.5 0.55
+487.8  BSPhotoWhere
+487.9  shot l8s_mill_stream_high0l
+488.1  r.Water.SingleLayer 0
+489.1  shot l8s_mill_stream_high0l_dry
+489.3  r.Water.SingleLayer 1
+489.5  BSPhotoCamOver -128664 6829 6000 0 0 0 80
+489.7  BSPhotoLookAt -153542 23596 3078 0.5 0.55
+491.9  BSPhotoWhere
+492.0  shot l8s_mill_stream_high0r
+492.2  r.Water.SingleLayer 0
+493.2  shot l8s_mill_stream_high0r_dry
+493.4  r.Water.SingleLayer 1
+493.6  BSPhotoCamOver -135881 87965 6000 0 0 0 80
+493.8  BSPhotoLookAt -119391 62904 343 0.5 0.55
+496.0  BSPhotoWhere
+496.1  shot l8s_mill_stream_high1l
+496.3  r.Water.SingleLayer 0
+497.3  shot l8s_mill_stream_high1l_dry
+497.5  r.Water.SingleLayer 1
+497.7  BSPhotoCamOver -102900 37842 6000 0 0 0 80
+497.9  BSPhotoLookAt -119391 62904 343 0.5 0.55
+500.1  BSPhotoWhere
+500.2  shot l8s_mill_stream_high1r
+500.4  r.Water.SingleLayer 0
+501.4  shot l8s_mill_stream_high1r_dry
+501.6  r.Water.SingleLayer 1
+501.9  BSPhotoOff
+502.9  BSLight
+503.4  quit

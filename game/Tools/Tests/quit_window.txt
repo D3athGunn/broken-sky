@@ -1,0 +1,52 @@
+# Read: every BSUIExpect says yes, and the game quits by itself at the end (Yes was pressed: there is no quit line here).
+1.0 BSUIKey Escape
+1.6 BSUIExpect menu open
+1.7 BSUIExpect quit closed
+1.8 shot quit_1_menu
+# ---- the question
+2.6 BSUIClick pause 0.5 0.663
+3.2 BSUIExpect quit open
+3.3 BSUIExpect menu closed
+3.4 shot quit_2_question
+# ---- No
+4.2 BSUIClick quit 0.727 0.755
+4.8 BSUIExpect quit closed
+4.9 BSUIExpect menu open
+5.0 shot quit_3_menu_again
+# ---- Escape goes back to the menu, and once more to the game
+5.8 BSUIClick pause 0.5 0.663
+6.4 BSUIExpect quit open
+6.6 BSUIKey Escape
+7.2 BSUIExpect quit closed
+7.3 BSUIExpect menu open
+7.5 BSUIKey Escape
+8.1 BSUIExpect menu closed
+# ---- the menu opened again asks nothing; its cross
+8.3 BSUIKey Escape
+8.9 BSUIExpect menu open
+9.0 BSUIExpect quit closed
+9.2 BSUIClick pause 0.5 0.663
+9.8 BSUIClick quit 0.95 0.1
+10.4 BSUIExpect quit closed
+10.5 BSUIExpect menu open
+# ---- a double click: its second click falls where Yes is now (0.336 0.852 of the question is 0.3 0.65 of the menu), and is no answer
+10.8 BSUIClick pause 0.3 0.65
+10.95 BSUIClick quit 0.3364 0.8521
+11.4 BSUIExpect quit open
+# ---- a click beside the buttons is none either; a quick No at another place is one
+11.6 BSUIClick quit 0.5 0.45
+12.0 BSUIExpect quit open
+12.1 BSUIClick quit 0.727 0.755
+12.5 BSUIExpect menu open
+12.6 BSUIClick pause 0.5 0.663
+12.7 BSUIClick quit 0.727 0.755
+13.1 BSUIExpect menu open
+# ---- the settings and back: no question stands there
+13.2 BSUIClick pause 0.5 0.446
+13.6 BSUIExpect settings open
+13.7 BSUIKey Escape
+14.2 BSUIExpect menu open
+14.3 BSUIExpect quit closed
+14.4 BSUIClick pause 0.5 0.663
+# ---- Yes
+15.2 BSUIClick quit 0.273 0.755

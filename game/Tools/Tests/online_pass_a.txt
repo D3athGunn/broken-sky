@@ -1,0 +1,63 @@
+# Online, two heroes who run past one another (online piece II, 13 Dec 2026): the FIRST client of
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_pass -Headless [-Lag 200 -Loss 5]
+# Saelis and Vaenor stand 14 m apart on the road beside the player start and run at each other, eight times, 15 to 60 cm
+# beside the line through both. Each client sees the other a moment late, so each runs past where the server still has
+# the other, or has him already. The ground check found no ground there, because its look began inside the other's body,
+# and put him back some 20 cm (found by piece V's hour with sixteen players).
+# What a pass needs: no move of either refused (BSNetGuard end refused=0). How often the ground was found past the other's
+# body in the eight runs stands in the line BSNetRequests met (move.ground_under_another_hero): 22 times with 200 ms and 5 %,
+# not once on a clean line, where each sees the other soon enough. So on every line the server is asked for it as well: the
+# ground inside the other's body on the road is there, and was found by the second look (on_the_road).
+# Then the other way round: the same look, asked for 60 cm and 3 m over the other's place, finds no ground there.
+# And each window shows him on the block where the server has him (on_the_block's line is the same on all three machines):
+# the other player's window left him standing at its side, 150 cm off, in one run of two before 13 Dec.
+# pass_1 to pass_8: after each run Saelis stands to the east of where they met (Vaenor's line shows him to the west).
+26.0 BSNetPlace -136700 52553 ground 3.8
+28.3 BSNetStartTogether 2
+28.5 BSDrive 1 0 0 3.2
+32.0 BSNetSee pass_1 who=Saelis mode=walking x_over=-136000
+33.0 BSNetPlace -136700 52553 ground 3.8
+35.3 BSNetStartTogether 2
+35.5 BSDrive 1 0 0 3.2
+39.0 BSNetSee pass_2 who=Saelis mode=walking x_over=-136000
+40.0 BSNetPlace -136700 52553 ground 3.8
+42.3 BSNetStartTogether 2
+42.5 BSDrive 1 0 0 3.2
+46.0 BSNetSee pass_3 who=Saelis mode=walking x_over=-136000
+47.0 BSNetPlace -136700 52553 ground 3.8
+49.3 BSNetStartTogether 2
+49.5 BSDrive 1 0 0 3.2
+53.0 BSNetSee pass_4 who=Saelis mode=walking x_over=-136000
+54.0 BSNetPlace -136700 52553 ground 3.8
+56.3 BSNetStartTogether 2
+56.5 BSDrive 1 0 0 3.2
+60.0 BSNetSee pass_5 who=Saelis mode=walking x_over=-136000
+61.0 BSNetPlace -136700 52553 ground 3.8
+63.3 BSNetStartTogether 2
+63.5 BSDrive 1 0 0 3.2
+67.0 BSNetSee pass_6 who=Saelis mode=walking x_over=-136000
+68.0 BSNetPlace -136700 52553 ground 3.8
+70.3 BSNetStartTogether 2
+70.5 BSDrive 1 0 0 3.2
+74.0 BSNetSee pass_7 who=Saelis mode=walking x_over=-136000
+75.0 BSNetPlace -136700 52553 ground 3.8
+77.3 BSNetStartTogether 2
+77.5 BSDrive 1 0 0 3.2
+81.0 BSNetSee pass_8 who=Saelis mode=walking x_over=-136000
+82.0 BSNetRequests met
+# ---- ground inside the other's body: on the road yes, 60 cm and 3 m over it no
+82.4 BSNetGroundPast on_the_road 0 1
+82.6 BSNetGroundPast in_the_air 60 0
+82.8 BSNetGroundPast high_up 300 0
+# ---- he walks off a block's edge, 1.2 m high, and comes down beside the other, who stands at its foot
+83.5 BSNetPlace -136700 52553 ground 3.8
+84.5 BSNetBlock 300 0 120 both
+85.5 BSNetPlace -136401 52573 ground 3.8
+85.7 BSNetPlaceOther -136217 52675 ground 183.8
+87.0 BSNetSee on_the_block who=Saelis mode=walking x_over=-136411 x_under=-136391 z_over=1414
+90.5 BSDrive 1 0 0 0.8
+93.0 BSNetSee off_the_edge who=Saelis mode=walking x_over=-136250 z_under=1330
+93.5 BSNetBlock off both
+94.0 BSNetGuard end who=Saelis refused=0
+94.5 BSNetGuard end_b who=Vaenor refused=0
+98.0 quit

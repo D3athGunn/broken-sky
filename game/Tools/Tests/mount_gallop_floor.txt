@@ -1,0 +1,45 @@
+# Run: python Tools/run_batch.py --name gallop_floor --test mount_gallop_floor --timeout 300 --keep "BSGallopExpect|Gallop: |BSWhere|BSGallopStatus"
+0.5  BSGallopLog 1
+0.6  BSUIShow player 1
+1.0  BSTeleport -3000 -8000 110 0
+1.2  BSLook 0 -12
+2.0  BSMount RidingHorse
+3.2  BSGallopExpect state ready 0
+3.2  BSGallopExpect charge 0.99 1.01
+3.5  BSDrive 1 0 0.248 60
+
+# A. Shift held from 4.0 on: ten seconds of gallop, then the charge is spent at about 14.0.
+4.0  BSGallopKey down
+4.5  BSGallopExpect state galloping 0
+13.6 BSGallopExpect state galloping 0
+13.6 BSGallopExpect charge 0 0.06
+14.3 BSGallopExpect state recovering 0
+14.3 BSGallopExpect lasted 9.9 10.2
+14.3 BSGallopExpect charge 0 0.04
+14.3 BSGallopStatus spent_shift_held
+14.5 shot mount_gallop_floor_01_under_floor
+#    The floor is back at about 15.0: Shift still held, the gallop begins by itself and runs about 1 s.
+15.3 BSGallopExpect state galloping 0
+15.3 BSGallopStatus floor_back_shift_held
+15.85 BSGallopExpect speed 1700 2330
+16.3 BSGallopExpect state recovering 0
+16.3 BSGallopExpect lasted 0.85 1.15
+16.3 BSGallopExpect charge 0 0.04
+16.4 BSGallopKey up
+
+# B. Shift up; pressed again the moment the floor is back (about 17.0): a gallop at once, down to empty at about 18.1.
+16.5 BSGallopExpect state recovering 0
+16.5 BSGallopKey ready 3
+17.4 BSGallopExpect state galloping 0
+17.6 shot mount_gallop_floor_02_last_tenth
+17.95 BSGallopExpect speed 1700 2330
+17.95 BSGallopExpect charge 0 0.06
+18.5 BSGallopExpect state recovering 0
+18.5 BSGallopExpect lasted 0.9 1.3
+18.5 BSGallopExpect charge 0 0.05
+18.5 BSGallopStatus spent_again
+18.6 BSGallopKey up
+18.7 BSDrive 1 0 0.124 60
+19.5 BSWhere
+19.8 BSStop
+20.0 quit

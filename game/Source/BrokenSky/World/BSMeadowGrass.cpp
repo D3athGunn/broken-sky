@@ -1,0 +1,681 @@
+// The meadow's grass where the Landscape's own grass is held down (world-grass-001): see BSMeadowGrass.h.
+#include "BSMeadowGrass.h"
+#include "BrokenSky.h"
+#include "Camera/PlayerCameraManager.h"
+#include "Components/HierarchicalInstancedStaticMeshComponent.h"
+#include "Components/SceneComponent.h"
+#include "Engine/CollisionProfile.h"
+#include "Dom/JsonObject.h"
+#include "Engine/StaticMesh.h"
+#include "Engine/World.h"
+#include "GameFramework/Actor.h"
+#include "GameFramework/PlayerController.h"
+#include "HAL/IConsoleManager.h"
+#include "HAL/PlatformTime.h"
+#include "LandscapeProxy.h"
+#include "Misc/Base64.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Compression.h"
+#include "Misc/FileHelper.h"
+#include "Misc/PackageName.h"
+#include "Misc/ScopeExit.h"
+#include "Misc/Parse.h"
+#include "Misc/Paths.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "TimerManager.h"
+
+namespace
+{
+	constexpr float TickSeconds = 0.1f;          // how often the camera is looked at
+	constexpr double BudgetSeconds = 0.004;      // work per look (traces and parts), so a frame never waits long
+	constexpr double JumpBudgetSeconds = 0.030;  // the same just after the camera jumped (a teleport, a test's camera)
+	constexpr float JumpCm = 20000.f;            // a jump: this far between two looks
+	constexpr float NearMarginCm = 1000.f;       // a part is made this far before its kind's draw distance reaches its tile
+	constexpr float FarMarginCm = 4000.f;        // and given back only this far beyond it, so it is not made again and again
+	constexpr float MaxSlopeDeg = 35.f;          // the flora's grass gives up on steeper ground (grass_mask.py: none from 34)
+	constexpr int32 ClearCells = 1;              // a place keeps this many cells (metres) from a vertex whose trace met something else
+	constexpr double RetraceSeconds = 5.0;       // a vertex whose trace met nothing at all (its collision not there yet) is asked again after this
+	constexpr int32 MostCells = 256;             // the file's tile_cells must lie in 1..MostCells
+
+	TAutoConsoleVariable<int32> CVarMeadowGrass(
+		TEXT("BS.MeadowGrass"), 1,
+		TEXT("1: the meadow's grass where the Landscape's own is held down (world-grass-001) stands near the camera; 0: none (taken away at once)."));
+
+	UBSMeadowGrassSubsystem* GrassOf(UWorld* World)
+	{
+		return World ? World->GetSubsystem<UBSMeadowGrassSubsystem>() : nullptr;
+	}
+
+	float ConsoleFloat(const TCHAR* Name, float Default)
+	{
+		const IConsoleVariable* Variable = IConsoleManager::Get().FindConsoleVariable(Name);
+		return Variable ? Variable->GetFloat() : Default;
+	}
+
+	FVector2f GrassPair(const TSharedPtr<FJsonObject>& Object, const TCHAR* Field, const FVector2f Default)
+	{
+		const TArray<TSharedPtr<FJsonValue>>* Values = nullptr;
+		if (Object.IsValid() && Object->TryGetArrayField(Field, Values) && Values->Num() == 2)
+		{
+			return FVector2f((*Values)[0]->AsNumber(), (*Values)[1]->AsNumber());
+		}
+		return Default;
+	}
+
+	float GrassNumber(const TSharedPtr<FJsonObject>& Object, const TCHAR* Field, float Default)
+	{
+		double Value = Default;
+		return Object.IsValid() && Object->TryGetNumberField(Field, Value) ? static_cast<float>(Value) : Default;
+	}
+
+#if !BS_PUBLIC_BUILD // piece L: no test words in a public build
+	FAutoConsoleCommandWithWorldAndArgs CmdMeadowGrass(
+		TEXT("BSMeadowGrass"),
+		TEXT("The meadow's grass where the Landscape's own is held down: the tiles, the kinds, what stands near the camera, what waits."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>&, UWorld* World)
+		{
+			const UBSMeadowGrassSubsystem* Grass = GrassOf(World);
+			UE_LOG(LogBrokenSky, Display, TEXT("BSMeadowGrass: %s"), Grass ? *Grass->Describe() : TEXT("none in this world"));
+		}));
+
+	FAutoConsoleCommandWithWorldAndArgs CmdMeadowGrassExpect(
+		TEXT("BSMeadowGrassExpect"),
+		TEXT("BSMeadowGrassExpect <fewest instances> [<x cm> <y cm> <radius m>] | none: a test's check; an error line when fewer stand near the camera ")
+		TEXT("(or within the radius of the point), when work still waits, or with none when any stands."),
+		FConsoleCommandWithWorldAndArgsDelegate::CreateLambda([](const TArray<FString>& Args, UWorld* World)
+		{
+			const UBSMeadowGrassSubsystem* Grass = GrassOf(World);
+			const FString What = FString::Join(Args, TEXT(" "));
+			if (Args.Num() > 0 && Args[0] == TEXT("none"))
+			{
+				const bool bNone = Grass && Grass->IsSettled() && Grass->StandingCount() == 0;
+				UE_LOG(LogBrokenSky, Display, TEXT("BSMeadowGrassExpect none: %s (%s)"), bNone ? TEXT("yes") : TEXT("NO"),
+					Grass ? *Grass->Describe() : TEXT("none in this world"));
+				if (!bNone)
+				{
+					UE_LOG(LogBrokenSky, Error, TEXT("BSMeadowGrassExpect none: NO, some stands"));
+				}
+				return;
+			}
+			const int32 Fewest = Args.Num() > 0 ? FCString::Atoi(*Args[0]) : 1;
+			int32 Found = Grass ? Grass->StandingCount() : 0;
+			FString Where = TEXT("near the camera");
+			if (Grass && Args.Num() >= 4)
+			{
+				const FVector2D At(FCString::Atod(*Args[1]), FCString::Atod(*Args[2]));
+				const float RadiusCm = FCString::Atof(*Args[3]) * 100.f;
+				Found = Grass->CountNear(At, RadiusCm);
+				Where = FString::Printf(TEXT("within %s m of (%s, %s)"), *Args[3], *Args[1], *Args[2]);
+			}
+			if (Grass && Grass->IsSettled() && Found >= Fewest)
+			{
+				UE_LOG(LogBrokenSky, Display, TEXT("BSMeadowGrassExpect %s: yes, %d %s (%s)"), *What, Found, *Where, *Grass->Describe());
+			}
+			else
+			{
+				UE_LOG(LogBrokenSky, Error, TEXT("BSMeadowGrassExpect %s: NO, %d %s (%s)"), *What, Found, *Where,
+					Grass ? *Grass->Describe() : TEXT("none in this world"));
+			}
+		}));
+#endif
+}
+
+bool UBSMeadowGrassSubsystem::DoesSupportWorldType(const EWorldType::Type WorldType) const
+{
+	return WorldType == EWorldType::Game || WorldType == EWorldType::PIE;
+}
+
+void UBSMeadowGrassSubsystem::OnWorldBeginPlay(UWorld& InWorld)
+{
+	Super::OnWorldBeginPlay(InWorld);
+	const FString Map = UWorld::RemovePIEPrefix(FPackageName::GetShortName(InWorld.GetOutermost()->GetName()));
+	if (Map != TEXT("L_Zone"))
+	{
+		return;
+	}
+	if (InWorld.GetNetMode() == NM_DedicatedServer)
+	{
+		Off = TEXT("none on a dedicated server (it draws nothing)");
+		return;
+	}
+	if (FParse::Param(FCommandLine::Get(), TEXT("BSNoMeadowGrass")))
+	{
+		Off = TEXT("off (-BSNoMeadowGrass)");
+		UE_LOG(LogBrokenSky, Display, TEXT("Meadow grass: %s"), *Off);
+		return;
+	}
+	const double Began = FPlatformTime::Seconds();
+	if (!LoadFile(InWorld))
+	{
+		return;
+	}
+	WorkSeconds += FPlatformTime::Seconds() - Began;
+	bActive = true;
+	InWorld.GetTimerManager().SetTimer(Timer, FTimerDelegate::CreateUObject(this, &UBSMeadowGrassSubsystem::Tick), TickSeconds, true, TickSeconds);
+	UE_LOG(LogBrokenSky, Display, TEXT("Meadow grass: %s"), *Describe());
+}
+
+void UBSMeadowGrassSubsystem::Deinitialize()
+{
+	if (UWorld* World = GetWorld())
+	{
+		World->GetTimerManager().ClearTimer(Timer);     // a world's timers outlive it in a travel (its game instance's)
+	}
+	Holder = nullptr;                                   // the world takes its actor and parts with it
+	Tiles.Reset();
+	Kinds.Reset();
+	Meshes.Reset();
+	bActive = false;
+	Super::Deinitialize();
+}
+
+bool UBSMeadowGrassSubsystem::LoadFile(UWorld& World)
+{
+	const FString File = FPaths::Combine(FPaths::ProjectContentDir(), TEXT("BrokenSky/Data/world_grass.json"));
+	FString Text;
+	TSharedPtr<FJsonObject> Root;
+	if (!FFileHelper::LoadFileToString(Text, *File) || !FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Root) || !Root.IsValid())
+	{
+		Off = FString::Printf(TEXT("cannot read %s: run python Tools/Fill/plan_grass.py"), *File);
+		UE_LOG(LogBrokenSky, Warning, TEXT("Meadow grass: %s"), *Off);
+		return false;
+	}
+	const FVector2f Origin = GrassPair(Root, TEXT("origin_cm"), FVector2f::ZeroVector);
+	OriginCm = FVector2D(Origin.X, Origin.Y);
+	CellCm = GrassNumber(Root, TEXT("cell_cm"), 100.f);
+	int32 FileCells = 64;
+	Root->TryGetNumberField(TEXT("tile_cells"), FileCells);
+	int64 FileSeed = 0;
+	Root->TryGetNumberField(TEXT("seed"), FileSeed);         // an integer: a float cannot hold 20261211
+	if (FileCells < 1 || FileCells > MostCells || !(CellCm > 0.f))
+	{
+		Off = FString::Printf(TEXT("the file's tiles are not sound (tile_cells %d, cell_cm %.1f)"), FileCells, CellCm);
+		UE_LOG(LogBrokenSky, Error, TEXT("Meadow grass: %s"), *Off);
+		return false;
+	}
+	Cells = FileCells;
+	Seed = static_cast<int32>(FileSeed);
+
+	const TArray<TSharedPtr<FJsonValue>>* KindList = nullptr;
+	if (Root->TryGetArrayField(TEXT("kinds"), KindList))
+	{
+		for (const TSharedPtr<FJsonValue>& Value : *KindList)
+		{
+			const TSharedPtr<FJsonObject> Object = Value.IsValid() ? Value->AsObject() : nullptr;
+			if (!Object.IsValid())
+			{
+				continue;
+			}
+			UStaticMesh* Mesh = LoadObject<UStaticMesh>(nullptr, *Object->GetStringField(TEXT("path")));
+			if (!Mesh)
+			{
+				UE_LOG(LogBrokenSky, Warning, TEXT("Meadow grass: no mesh %s"), *Object->GetStringField(TEXT("path")));
+				continue;
+			}
+			FKind& Kind = Kinds.AddDefaulted_GetRef();
+			Kind.Name = Object->GetStringField(TEXT("name"));
+			Kind.Mesh = Meshes.Add(Mesh);
+			Kind.Density = GrassNumber(Object, TEXT("density"), 0.f);
+			const FVector2f Cull = GrassPair(Object, TEXT("cull_cm"), FVector2f(3000.f, 4200.f));
+			Kind.CullStart = Cull.X;
+			Kind.CullEnd = Cull.Y;
+			Kind.Scale = GrassPair(Object, TEXT("scale"), FVector2f(1.f, 1.f));
+			Kind.ScaleZ = GrassPair(Object, TEXT("scale_z"), FVector2f(-1.f, -1.f));
+			Kind.Band = GrassPair(Object, TEXT("weights"), FVector2f(0.f, 1.f));
+			Kind.Attenuate = GrassNumber(Object, TEXT("attenuate"), -1.f);
+			bool bAlign = true;
+			Kind.bAlign = Object->TryGetBoolField(TEXT("align"), bAlign) ? bAlign : true;
+			Kind.WindCm = GrassNumber(Object, TEXT("wind_cm"), Kind.CullEnd);
+		}
+	}
+	if (Kinds.Num() == 0)
+	{
+		Off = TEXT("the file names no kind of grass whose mesh exists");
+		UE_LOG(LogBrokenSky, Warning, TEXT("Meadow grass: %s"), *Off);
+		return false;
+	}
+
+	const int32 Side = Cells + 1;
+	const TArray<TSharedPtr<FJsonValue>>* TileList = nullptr;
+	int32 Broken = 0;
+	if (Root->TryGetArrayField(TEXT("tiles"), TileList))
+	{
+		for (const TSharedPtr<FJsonValue>& Value : *TileList)
+		{
+			const TArray<TSharedPtr<FJsonValue>>* Row = nullptr;
+			TArray<uint8> Packed;
+			if (!Value.IsValid() || !Value->TryGetArray(Row) || Row->Num() < 3 || !FBase64::Decode((*Row)[2]->AsString(), Packed))
+			{
+				++Broken;
+				continue;
+			}
+			FTile& Tile = Tiles.AddDefaulted_GetRef();
+			Tile.At = FIntPoint(FMath::RoundToInt((*Row)[0]->AsNumber()), FMath::RoundToInt((*Row)[1]->AsNumber()));
+			Tile.Weight.SetNumZeroed(Side * Side);
+			if (!FCompression::UncompressMemory(NAME_Zlib, Tile.Weight.GetData(), Tile.Weight.Num(), Packed.GetData(), Packed.Num()))
+			{
+				Tiles.Pop();
+				++Broken;
+				continue;
+			}
+			Tile.Parts.SetNum(Kinds.Num());
+			Tile.PartCount.SetNumZeroed(Kinds.Num());
+			Tile.Made.SetNumZeroed(Kinds.Num());
+			Tile.Missed = 0;
+		}
+	}
+	if (Broken > 0)
+	{
+		UE_LOG(LogBrokenSky, Error, TEXT("Meadow grass: %d tiles of the file could not be read"), Broken);
+	}
+
+	FActorSpawnParameters Spawn;
+	Spawn.Name = TEXT("BSMeadowGrass");
+	Spawn.NameMode = FActorSpawnParameters::ESpawnActorNameMode::Requested;
+	Spawn.ObjectFlags = RF_Transient;
+	Spawn.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	Holder = World.SpawnActor<AActor>(AActor::StaticClass(), FTransform::Identity, Spawn);
+	if (!Holder)
+	{
+		Off = TEXT("could not make the holder actor");
+		UE_LOG(LogBrokenSky, Error, TEXT("Meadow grass: %s"), *Off);
+		return false;
+	}
+	USceneComponent* Base = NewObject<USceneComponent>(Holder, TEXT("Base"));
+	Base->SetMobility(EComponentMobility::Static);
+	Holder->SetRootComponent(Base);
+	Base->RegisterComponent();
+	return true;
+}
+
+void UBSMeadowGrassSubsystem::SetOn(bool bNowOn)
+{
+	if (bOn && !bNowOn)
+	{
+		ClearAll();
+	}
+	bOn = bNowOn;
+}
+
+void UBSMeadowGrassSubsystem::ClearAll()
+{
+	for (FTile& Tile : Tiles)
+	{
+		for (int32 KindIndex = 0; KindIndex < Kinds.Num(); ++KindIndex)
+		{
+			FreePart(Tile, KindIndex);
+		}
+	}
+}
+
+float UBSMeadowGrassSubsystem::TileDistanceCm(const FTile& Tile, const FVector& From) const
+{
+	const double Size = Cells * CellCm;
+	const double MinX = OriginCm.X + Tile.At.X * Size;
+	const double MinY = OriginCm.Y + Tile.At.Y * Size;
+	const double DX = FMath::Max3(MinX - From.X, 0.0, From.X - (MinX + Size));
+	const double DY = FMath::Max3(MinY - From.Y, 0.0, From.Y - (MinY + Size));
+	return static_cast<float>(FMath::Sqrt(DX * DX + DY * DY));
+}
+
+void UBSMeadowGrassSubsystem::Tick()
+{
+	UWorld* World = GetWorld();
+	if (!bActive || !World || !Holder)
+	{
+		return;
+	}
+	const double Began = FPlatformTime::Seconds();           // all of this look is timed: taking parts away too
+	ON_SCOPE_EXIT
+	{
+		WorkSeconds += FPlatformTime::Seconds() - Began;
+	};
+	const bool bWasOn = bOn;
+	SetOn(CVarMeadowGrass.GetValueOnGameThread() != 0 && ConsoleFloat(TEXT("grass.Enable"), 1.f) != 0.f);    // grass.Enable 0 takes it away as it does the Landscape's
+	if (bOn && !bWasOn)
+	{
+		bCatchingUp = true;                             // all of it to make again where the camera is
+	}
+	if (!bOn)
+	{
+		bSettled = true;
+		Waiting = 0;
+		return;
+	}
+	const APlayerController* Controller = World->GetFirstPlayerController();
+	if (!Controller || !Controller->PlayerCameraManager)
+	{
+		return;
+	}
+	const FVector Camera = Controller->PlayerCameraManager->GetCameraLocation();
+	if (FVector::Dist2D(Camera, LastCamera) > JumpCm)
+	{
+		bCatchingUp = true;                             // a jump: the larger budget until all it needs stands, then the small one
+	}
+	LastCamera = Camera;
+	const float CullScale = FMath::Max(ConsoleFloat(TEXT("grass.CullDistanceScale"), 1.f), 0.f);
+	const float DensityScale = FMath::Max(ConsoleFloat(TEXT("grass.densityScale"), 1.f), 0.f);
+	if (CullScale != UsedCullScale || DensityScale != UsedDensityScale)
+	{
+		ClearAll();                                     // the graphics settings changed: every part again, at their density and distances
+		UsedCullScale = CullScale;
+		UsedDensityScale = DensityScale;
+		bCatchingUp = true;
+	}
+	const double Until = Began + (bCatchingUp ? JumpBudgetSeconds : BudgetSeconds);
+
+	// what is wanted where the camera is now: each kind's tiles within its draw distance; what has gone too far is given back
+	struct FWant
+	{
+		int32 Tile;
+		int32 Kind;
+		float Distance;
+	};
+	TArray<FWant> Wanted;
+	for (int32 TileIndex = 0; TileIndex < Tiles.Num(); ++TileIndex)
+	{
+		FTile& Tile = Tiles[TileIndex];
+		if (Tile.Missed > 0 && Tile.TracedRows > Cells && Began - Tile.TracedAt > RetraceSeconds)
+		{
+			for (int32 KindIndex = 0; KindIndex < Kinds.Num(); ++KindIndex)
+			{
+				FreePart(Tile, KindIndex);              // its ground had a hole: asked again, and its parts made again
+			}
+			Tile.TracedRows = 0;
+			Tile.Missed = 0;
+			++Retraced;
+		}
+		const float Distance = TileDistanceCm(Tile, Camera);
+		for (int32 KindIndex = 0; KindIndex < Kinds.Num(); ++KindIndex)
+		{
+			const float Reach = Kinds[KindIndex].CullEnd * CullScale;
+			const bool bHas = Tile.Made[KindIndex];
+			if (!bHas && Distance <= Reach + NearMarginCm)
+			{
+				Wanted.Add({TileIndex, KindIndex, Distance});
+			}
+			else if (bHas && Distance > Reach + FarMarginCm)
+			{
+				FreePart(Tile, KindIndex);
+			}
+		}
+	}
+	Wanted.Sort([](const FWant& A, const FWant& B) { return A.Distance < B.Distance; });
+
+	int32 Done = 0;
+	for (const FWant& Want : Wanted)
+	{
+		if (FPlatformTime::Seconds() > Until)
+		{
+			break;
+		}
+		FTile& Tile = Tiles[Want.Tile];
+		if (!TraceRows(Tile, Until) || FPlatformTime::Seconds() > Until)
+		{
+			break;                                      // its ground is not all traced yet, or the time is spent: on at the next look
+		}
+		MakePart(Tile, Want.Kind);
+		++Done;
+	}
+	Waiting = Wanted.Num() - Done;
+	bSettled = Waiting == 0;
+	bCatchingUp = bCatchingUp && !bSettled;            // walking on, a part at a time in the small budget
+}
+
+bool UBSMeadowGrassSubsystem::TraceRows(FTile& Tile, double Until)
+{
+	const int32 Side = Cells + 1;
+	if (Tile.TracedRows >= Side)
+	{
+		return true;
+	}
+	UWorld* World = GetWorld();
+	if (Tile.Height.Num() != Side * Side)
+	{
+		Tile.Height.Init(NAN, Side * Side);
+	}
+	FCollisionQueryParams Params(SCENE_QUERY_STAT(BSMeadowGrass), false);
+	const FCollisionObjectQueryParams Objects(FCollisionObjectQueryParams::AllStaticObjects);
+	const double Size = Cells * CellCm;
+	while (Tile.TracedRows < Side)
+	{
+		const int32 J = Tile.TracedRows;
+		for (int32 I = 0; I < Side; ++I)
+		{
+			// only a vertex near a cell that grows something is asked: its corners, and ClearCells more round them
+			bool bNeeded = false;
+			for (int32 DJ = -1 - ClearCells; DJ <= 1 + ClearCells && !bNeeded; ++DJ)
+			{
+				for (int32 DI = -1 - ClearCells; DI <= 1 + ClearCells && !bNeeded; ++DI)
+				{
+					const int32 NI = I + DI;
+					const int32 NJ = J + DJ;
+					bNeeded = NI >= 0 && NJ >= 0 && NI < Side && NJ < Side && Tile.Weight[NJ * Side + NI] > 0;
+				}
+			}
+			if (!bNeeded)
+			{
+				continue;
+			}
+			const double X = OriginCm.X + Tile.At.X * Size + I * CellCm;
+			const double Y = OriginCm.Y + Tile.At.Y * Size + J * CellCm;
+			FHitResult Hit;
+			Tile.Height[J * Side + I] = NAN;
+			if (World->LineTraceSingleByObjectType(Hit, FVector(X, Y, 200000.0), FVector(X, Y, -100000.0), Objects, Params))
+			{
+				const AActor* Met = Hit.GetActor();
+				if (Met && Met->IsA<ALandscapeProxy>())
+				{
+					Tile.Height[J * Side + I] = static_cast<float>(Hit.ImpactPoint.Z);
+				}
+			}
+			else
+			{
+				++Tile.Missed;                              // nothing at all, not even the Landscape: its collision is not there yet
+			}
+		}
+		++Tile.TracedRows;
+		Tile.TracedAt = FPlatformTime::Seconds();
+		if (Tile.TracedRows < Side && FPlatformTime::Seconds() > Until)
+		{
+			return false;
+		}
+	}
+	return true;
+}
+
+void UBSMeadowGrassSubsystem::MakePart(FTile& Tile, int32 KindIndex)
+{
+	const FKind& Kind = Kinds[KindIndex];
+	const int32 Side = Cells + 1;
+	const double Size = Cells * CellCm;
+	const double MinX = OriginCm.X + Tile.At.X * Size;
+	const double MinY = OriginCm.Y + Tile.At.Y * Size;
+	const float DensityScale = UsedDensityScale;
+	const float CullScale = UsedCullScale;
+
+	// the engine's way: a jittered grid of density places per 100 m2, each kept where the weight lies in the band and is
+	// at least a random number (LandscapeGrass.cpp)
+	const double Places = Kind.Density * DensityScale * (Size * Size) / 1.0e6;
+	const int32 Across = Places > 0.0 ? FMath::Max(1, FMath::RoundToInt(FMath::Sqrt(Places))) : 0;     // grass.densityScale 0: none
+	const double Step = Size / Across;
+	FRandomStream Random(HashCombine(HashCombine(GetTypeHash(Tile.At), GetTypeHash(KindIndex)), GetTypeHash(Seed)));
+	const float MaxSlopeTan = FMath::Tan(FMath::DegreesToRadians(MaxSlopeDeg));
+	TArray<FTransform> Transforms;
+	for (int32 GY = 0; GY < Across; ++GY)
+	{
+		for (int32 GX = 0; GX < Across; ++GX)
+		{
+			const double LX = (GX + Random.FRand()) * Step;        // in the tile, cm
+			const double LY = (GY + Random.FRand()) * Step;
+			const float Chance = Random.FRand();
+			const float ScaleRandom = Random.FRand();
+			const float ScaleZRandom = Random.FRand();
+			const float Yaw = Random.FRand() * 360.f;
+			const double CX = LX / CellCm;
+			const double CY = LY / CellCm;
+			const int32 I = FMath::Clamp(FMath::FloorToInt(CX), 0, Cells - 1);
+			const int32 J = FMath::Clamp(FMath::FloorToInt(CY), 0, Cells - 1);
+			const float FX = static_cast<float>(CX - I);
+			const float FY = static_cast<float>(CY - J);
+			const int32 V00 = J * Side + I;
+			const int32 V10 = V00 + 1;
+			const int32 V01 = V00 + Side;
+			const int32 V11 = V01 + 1;
+			const float Weight = FMath::BiLerp(Tile.Weight[V00] / 255.f, Tile.Weight[V10] / 255.f, Tile.Weight[V01] / 255.f, Tile.Weight[V11] / 255.f, FX, FY);
+			if (Weight <= Kind.Band.X || Weight > Kind.Band.Y || Weight < Chance)
+			{
+				continue;
+			}
+			// the Landscape at every corner of its cell and ClearCells round it (in the tile), so no tuft leans into a wall's,
+			// a house's, a rock's or a trunk's foot that stands between two traced vertices
+			bool bClear = true;
+			for (int32 NJ = FMath::Max(J - ClearCells, 0); NJ <= FMath::Min(J + 1 + ClearCells, Cells) && bClear; ++NJ)
+			{
+				for (int32 NI = FMath::Max(I - ClearCells, 0); NI <= FMath::Min(I + 1 + ClearCells, Cells) && bClear; ++NI)
+				{
+					bClear = !FMath::IsNaN(Tile.Height[NJ * Side + NI]);
+				}
+			}
+			if (!bClear)
+			{
+				continue;
+			}
+			const float H00 = Tile.Height[V00];
+			const float H10 = Tile.Height[V10];
+			const float H01 = Tile.Height[V01];
+			const float H11 = Tile.Height[V11];
+			const float SlopeX = ((H10 - H00) * (1.f - FY) + (H11 - H01) * FY) / CellCm;
+			const float SlopeY = ((H01 - H00) * (1.f - FX) + (H11 - H10) * FX) / CellCm;
+			if (FMath::Sqrt(SlopeX * SlopeX + SlopeY * SlopeY) > MaxSlopeTan)
+			{
+				continue;
+			}
+			// the ground's height: the lower of the cell's two splits into triangles, so a tuft never floats (it sinks a few cm at most)
+			const float ZA = FX >= FY ? H00 + (H10 - H00) * FX + (H11 - H10) * FY : H00 + (H01 - H00) * FY + (H11 - H01) * FX;
+			const float ZB = FX + FY <= 1.f ? H00 + (H10 - H00) * FX + (H01 - H00) * FY : H11 + (H01 - H11) * (1.f - FX) + (H10 - H11) * (1.f - FY);
+			const float Z = FMath::Min(ZA, ZB);
+			// a thin tuft is a short one: from the smallest size at the band's weight to the whole range at weight 1
+			float Grow = 1.f;
+			if (Kind.Attenuate >= 0.f)
+			{
+				Grow = FMath::Clamp((Weight - Kind.Attenuate) / FMath::Max(1.f - Kind.Attenuate, 0.01f), 0.f, 1.f);
+			}
+			const float Scale = FMath::Lerp(Kind.Scale.X, Kind.Scale.Y, ScaleRandom * Grow);
+			const float ScaleZ = Kind.ScaleZ.X < 0.f ? Scale : FMath::Lerp(Kind.ScaleZ.X, Kind.ScaleZ.Y, ScaleZRandom * Grow);
+			FQuat Turn(FVector::UpVector, FMath::DegreesToRadians(Yaw));
+			if (Kind.bAlign)
+			{
+				const FVector Normal = FVector(-SlopeX, -SlopeY, 1.f).GetSafeNormal();
+				Turn = FQuat::FindBetweenNormals(FVector::UpVector, Normal) * Turn;
+			}
+			Transforms.Add(FTransform(Turn, FVector(MinX + LX, MinY + LY, Z), FVector(Scale, Scale, ScaleZ)));
+		}
+	}
+
+	Tile.Made[KindIndex] = true;
+	if (Transforms.Num() == 0)
+	{
+		return;                                         // nothing of this kind on this tile: made, with no component
+	}
+	UHierarchicalInstancedStaticMeshComponent* Part = NewObject<UHierarchicalInstancedStaticMeshComponent>(Holder,
+		*FString::Printf(TEXT("Grass_%d_%d_%s_%d"), Tile.At.X, Tile.At.Y, *Kind.Name, PartsMade));    // a part given back lives on until the next collection: never its name again
+	Part->SetMobility(EComponentMobility::Static);
+	Part->SetStaticMesh(Meshes[Kind.Mesh]);
+	Part->SetCullDistances(FMath::RoundToInt(Kind.CullStart * CullScale), FMath::RoundToInt(Kind.CullEnd * CullScale));
+	Part->SetCastShadow(false);
+	Part->bCastDynamicShadow = false;
+	Part->bCastContactShadow = false;
+	Part->bAffectDistanceFieldLighting = false;
+	Part->bVisibleInRayTracing = false;
+	Part->bUseAsOccluder = false;
+	Part->bEvaluateWorldPositionOffset = Kind.WindCm > 0.f;
+	Part->WorldPositionOffsetDisableDistance = FMath::RoundToInt(Kind.WindCm * CullScale);
+	Part->SetCollisionProfileName(UCollisionProfile::NoCollision_ProfileName);
+	Part->SetCanEverAffectNavigation(false);
+	Part->SetupAttachment(Holder->GetRootComponent());
+	Part->RegisterComponent();
+	Part->AddInstances(Transforms, false, true);
+	Tile.Parts[KindIndex] = Part;
+	Tile.PartCount[KindIndex] = Part->GetInstanceCount();
+	++PartsMade;
+}
+
+void UBSMeadowGrassSubsystem::FreePart(FTile& Tile, int32 KindIndex)
+{
+	if (UHierarchicalInstancedStaticMeshComponent* Part = Tile.Parts[KindIndex].Get())
+	{
+		Part->DestroyComponent();
+		++PartsFreed;
+	}
+	Tile.Parts[KindIndex] = nullptr;
+	Tile.PartCount[KindIndex] = 0;
+	Tile.Made[KindIndex] = false;
+	// the tile's ground stays traced while it is in the file: it is a few kilobytes, and the camera often comes back
+}
+
+int32 UBSMeadowGrassSubsystem::StandingCount() const
+{
+	int32 Count = 0;
+	for (const FTile& Tile : Tiles)
+	{
+		for (const int32 Each : Tile.PartCount)
+		{
+			Count += Each;
+		}
+	}
+	return Count;
+}
+
+int32 UBSMeadowGrassSubsystem::CountNear(const FVector2D& At, float RadiusCm) const
+{
+	int32 Count = 0;
+	const FVector Point(At.X, At.Y, 0.0);
+	for (const FTile& Tile : Tiles)
+	{
+		if (TileDistanceCm(Tile, Point) > RadiusCm)
+		{
+			continue;
+		}
+		for (const TWeakObjectPtr<UHierarchicalInstancedStaticMeshComponent>& Weak : Tile.Parts)
+		{
+			const UHierarchicalInstancedStaticMeshComponent* Part = Weak.Get();
+			for (int32 Index = 0; Part && Index < Part->GetInstanceCount(); ++Index)
+			{
+				FTransform Transform;
+				if (Part->GetInstanceTransform(Index, Transform, true) && FVector::Dist2D(Transform.GetLocation(), Point) <= RadiusCm)
+				{
+					++Count;
+				}
+			}
+		}
+	}
+	return Count;
+}
+
+FString UBSMeadowGrassSubsystem::Describe() const
+{
+	if (!bActive)
+	{
+		return Off.IsEmpty() ? FString(TEXT("none (not the zone)")) : Off;
+	}
+	TArray<FString> PerKind;
+	int32 Parts = 0;
+	for (int32 KindIndex = 0; KindIndex < Kinds.Num(); ++KindIndex)
+	{
+		int32 Count = 0;
+		int32 KindParts = 0;
+		for (const FTile& Tile : Tiles)
+		{
+			Count += Tile.PartCount[KindIndex];
+			KindParts += Tile.Parts[KindIndex].IsValid() ? 1 : 0;
+		}
+		Parts += KindParts;
+		PerKind.Add(FString::Printf(TEXT("%s %d in %d"), *Kinds[KindIndex].Name, Count, KindParts));
+	}
+	return FString::Printf(TEXT("%s; %d tiles of %.0f m in the file, %d kinds; standing near the camera (%.0f, %.0f): %d instances in %d parts (%s); %d waiting%s; %d made and %d given back so far in %.1f ms of work; %d tiles asked again"),
+		bOn ? TEXT("on") : TEXT("off (BS.MeadowGrass 0)"), Tiles.Num(), Cells * CellCm / 100.f, Kinds.Num(), LastCamera.X, LastCamera.Y,
+		StandingCount(), Parts, *FString::Join(PerKind, TEXT(", ")), Waiting, bSettled ? TEXT(" (settled)") : TEXT(""), PartsMade, PartsFreed,
+		WorkSeconds * 1000.0, Retraced);
+}

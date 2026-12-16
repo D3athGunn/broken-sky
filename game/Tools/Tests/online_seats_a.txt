@@ -1,0 +1,94 @@
+# Online, the last kinds of quest (task online-a-001, lane light): the seats and the tale, through the server. The FIRST
+# client's script (Saelis, mage); the second is online_seats_b.txt (Vaenor, knight). The scripts meet where one waits
+# for the other. Played by Tools/Online/run_online.ps1 (a server and two clients), with windows or without:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_seats -Port 7810 -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_seats -Port 7810 -Headless -Lag 200 -Loss 5
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_seats -Port 7810        (two windows, under the GPU lock)
+# His own client walks the hero to the seat and asks the server (quest.sit); the server sets him on the seat's point and
+# counts the quest that has him sit there; his client then sits him down and the tale begins. Heard to its end, his
+# client asks again (quest.heard), and the server counts it if he was in earshot of the teller that long
+# (Quests/BSQuestSeats.cpp: ServeSit, ServeHeard).
+#  1. Saelis takes The Sixth Chair from Hobrek. Before he sits he asks the server for what he may not have: the chair
+#     counted by the plain use of a thing, the tale heard, a seat the design does not have, a bench 8 m away: refused.
+#  2. F at the chair: he is seated, the step is counted, Old Jhaveth begins the tale. The tale claimed heard at once:
+#     refused (too soon). Vaenor asks for the same chair: refused (somebody sits there).
+#  3. He stands up: the tale waits. Standing in earshot for longer than the server needs the tale to last, he claims it
+#     heard: refused (the tale counts only while he sits; the judge's first read, 9 Dec). He sits down again: it goes
+#     on, to its end, and the server counts it.
+#  4. He stands up and hands the quest in. Vaenor sits in the free chair, with no quest: a seat like any other.
+# The spot in front of the chair is 1.7 m from it: inside its reach (ThingUses Range 260 cm, from the chair), and the
+# chair, which the quest wants and he faces, is chosen before Nell Oakes, who stands 2.7 m away.
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+20.40 BSNetGive quest q_the_reeves_welcome
+# ---- 1. Hobrek's quest at the inn's door, and what he may not have
+21.00 BSNetPlace -138300 49500 ground -100
+21.30 BSNetPlaceOther -137800 49600 ground -140
+22.00 BSLook -100 -14
+26.00 BSNpcTalk hobrek
+27.50 BSUIExpect quest open
+28.00 BSQuestYes
+29.00 BSNetPlace -137990 49560 ground -100
+29.50 BSLook -100 -14
+30.00 BSNetSee s_taken who=Saelis quests=q_the_reeves_welcome:d:1:-,q_the_sixth_chair:a:0:- qlog=q_the_sixth_chair
+30.10 BSNetSeeWait s_taken
+30.50 BSNetShot online_seats_01_before_the_chair
+31.00 BSNetAsk quest.use 1 0 n:ob_sixth_chair
+31.20 BSNetAsk quest.heard 1 0 n:sc_sixth_chair_tale
+31.40 BSNetAsk quest.sit 1 0 n:ob_no_such_seat
+31.60 BSNetAsk quest.sit 1 0 n:bench_1_a
+# (the red line of the refusal on his screen, for the films' frame of a refused cheat)
+32.10 BSNetShot online_seats_01b_a_cheat_refused
+33.00 BSNetRequests s_cheats quest.refused_Saelis=4 quest.refused_NotWanted_Saelis=1 quest.refused_NotTold_Saelis=1 quest.refused_NoThing_Saelis=1 quest.refused_TooFar_Saelis=1 quest.sit_done_Saelis=0 quest.heard_done_Saelis=0
+33.20 BSNetSee s_after_cheats who=Saelis quests=q_the_reeves_welcome:d:1:-,q_the_sixth_chair:a:0:-
+33.30 BSNetSeeWait s_after_cheats
+# ---- 2. F at the chair
+34.00 BSQuestUse
+40.00 BSQuestExpectSeated ob_sixth_chair
+40.20 BSNetSee s_seated who=Saelis quests=q_the_reeves_welcome:d:1:-,q_the_sixth_chair:a:1:o1.1
+40.30 BSNetSeeWait s_seated
+40.50 BSQuestExpectSaying sc_sixth_chair_tale
+40.70 BSNetShot online_seats_02_seated_and_the_tale
+41.00 BSNetAsk quest.heard 1 0 n:sc_sixth_chair_tale
+42.50 BSNetRequests s_soon quest.refused_TooSoon_Saelis=1 quest.heard_done_Saelis=0 quest.sit_done_Saelis=1
+43.00 BSNetStartTogether 2
+# ---- 3. up, and the tale waits; down again, and it goes on to its end
+48.00 BSDrive 1 0 0 0.3
+51.00 BSQuestExpectSeated none
+51.20 BSQuestExpectHeld sc_sixth_chair_tale 1
+51.40 BSNetShot online_seats_03_stood_up_the_tale_waits
+# (the tale takes the server 45 s, and 27 s of it counts as heard: he stands in earshot 30 s more, after some 10 s seated)
+80.00 BSQuestExpectHeld sc_sixth_chair_tale 1
+80.20 BSNetAsk quest.heard 1 0 n:sc_sixth_chair_tale
+81.50 BSNetRequests s_standing quest.refused_TooSoon_Saelis=2 quest.heard_done_Saelis=0 quest.stand_done_Saelis=1
+81.70 BSNetPlace -137990 49560 ground -100
+81.80 BSLook -100 -14
+82.40 BSQuestUse
+88.00 BSQuestExpectSeated ob_sixth_chair
+88.20 BSQuestExpectHeld sc_sixth_chair_tale 0
+# (seated again, but not yet long enough: claimed heard at once, refused)
+88.40 BSNetAsk quest.heard 1 0 n:sc_sixth_chair_tale
+89.80 BSNetRequests s_reseated quest.refused_TooSoon_Saelis=3 quest.heard_done_Saelis=0
+140.00 BSQuestExpect the_sixth_chair ready
+140.20 BSNetSee s_heard who=Saelis quests=q_the_reeves_welcome:d:1:-,q_the_sixth_chair:r:2:o1.1+o2.1
+140.30 BSNetSeeWait s_heard
+140.50 BSNetRequests s_heard_once quest.heard_done_Saelis=1 quest.sit_done_Saelis=2
+140.70 BSNetShot online_seats_04_heard
+# ---- 4. up, and handed in; the chair is free for the next
+141.00 BSDrive 1 0 0 0.3
+144.00 BSQuestExpectSeated none
+144.50 BSNetPlace -138300 49500 ground -100
+145.00 BSNetStartTogether 2
+151.00 BSNpcTalk hobrek
+152.50 BSUIExpect quest open
+153.00 BSQuestYes
+155.00 BSNetSee s_done who=Saelis quests=q_the_reeves_welcome:d:1:-,q_the_sixth_chair:d:2:o1.1+o2.1 qlog=none bag=0:it_sixth_chair_ring*1,1:it_glade_cider*2
+155.10 BSNetSeeWait s_done
+155.30 BSNpcBye
+156.00 BSNetStartTogether 2
+157.00 BSNetShot online_seats_06_done
+160.00 quit

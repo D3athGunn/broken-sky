@@ -1,0 +1,44 @@
+# Sound, quests and creatures: the three quest sounds by name; a furrow boar's hoof falls; the Tusk Rush's tell
+# (it paws the ground twice, at the paw times of its ChargeTell clip, 0.22 and 0.52 s into the 0.8 s tell), then its
+# charge. About 20 seconds on L_Dev; the fight is the first of Tools/Tests/combat_rush.txt.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_creatures.txt -Sound
+#   python Tools/Audio/measure_wav.py Saved/Audio/audio_creatures_rush.wav --onsets --expect-sound
+# The air and the music are muted: the recording holds the hero's steps, the boar's hooves and its two paws.
+0.9 BSAudioMute music 1
+0.9 BSAudioMute ambience 1
+1.0 BSAudioReset
+# the quest sounds, as the quests lane or the interface calls them: PlayInterfaceSound(this, "quest_accepted") ...
+1.2 BSAudioUI quest_accepted
+1.8 BSAudioUI quest_objective
+2.4 BSAudioUI quest_done
+3.0 BSAudioExpect player.ui.quest_accepted 1 1
+3.0 BSAudioExpect player.ui.quest_objective 1 1
+3.0 BSAudioExpect player.ui.quest_done 1 1
+3.0 BSAudioExpect out.unknown 0 0
+3.0 BSAudioExpect out.missing 0 0
+# the boar, 15 m ahead; he walks to within its 6 m and it opens with the Tusk Rush
+3.1 BSCombatLog 1
+3.2 BSTeleport 3000 -3000 100 180
+3.4 BSLook 215 -24
+3.6 BSCombatClass cl_knight
+4.0 BSCombatSpawn cr_furrow_boar 1500 0
+4.8 BSAudioReset
+4.9 BSAudioRecord 7
+5.0 BSDrive 1 0 0 1.6
+# the tell begins 1.4 to 1.8 s into that walk and lasts 0.8 s; then 8 m in a straight line
+9.0 BSAudioStatus
+9.1 BSAudioExpect rush.tell 1 1
+9.1 BSAudioExpect creature.paw 2 2
+9.1 BSAudioExpect rush.go 1 1
+9.1 BSAudioExpect falls.creature.gallop 4 40
+9.1 BSAudioExpect creature.step 3 40
+9.1 BSAudioExpect player.hero.step 4 8
+12.0 BSAudioRecordStop audio_creatures_rush
+# far from it nothing of a creature is heard: 60 m away
+12.5 BSCombatEscape
+12.6 BSTeleport -9000 -9000 100 0
+13.5 BSAudioReset
+17.5 BSAudioExpect creature 0 0
+17.5 BSAudioExpect falls.creature 0 0
+17.6 BSAudioStatus
+18.5 quit

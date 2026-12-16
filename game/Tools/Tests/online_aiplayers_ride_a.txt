@@ -1,0 +1,67 @@
+# Online, piece N, the riding (lane fx, 12 Dec 2026): the AI players get on and off their mounts on the server, and
+# every client sees it. The FIRST client of Tools/Online/run_online.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_ride -Port 7861 -Headless  (no window: a dry run)
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_ride -Port 7861            (two windows: the GPU lock)
+# The server runs the crowd as its own (bOnServer, the line "# server:" below; off by default). BSAINetRide
+# (Source/BrokenSky/AIPlayers/BSAIPlayerRideOnline.cpp) asks the server's crowd to put the five nearest AI players who
+# stand here on their own mounts; one of them rides off (go), four stay, and later those get off. Nothing of it is a
+# player's request: on a server not started for tests the word is not heard, and no client can put an AI player on a mount.
+# What a pass needs:
+#   - "see <tag>": the server writes who rides, on what and where, and every client holds that against its own bodies: the
+#     same people on the same mounts, in the same state (getting on, seated, getting off, on foot), the mount's mesh under
+#     each and his body on it, within a step of the same place; all of the standing ones right in one and the same frame.
+#     Whoever else of the crowd rides by within 80 m is in the word as well;
+#   - both clients saw each of them climb on, once (count: the server has every client count at the same moment);
+#   - one rides off: both clients see him go, on his mount, along the server's way (see moving);
+#   - the other client's hero goes far away and comes back while they ride: it sees them in the saddle at once, none of
+#     them climbing on again (online_aiplayers_ride_b: count back);
+#   - again: off and straight back on, faster than the server may tell of both: both clients have them seated again;
+#   - off: both clients see each of them get off once and stand on his own feet at the same place (see onfoot);
+#   - the crowd's call on a player's own hero is refused by the server and changes nothing of him (refused);
+#   - every AI body is still dressed, at its height and in its clothes (BSAINetSee last), also those this machine first
+#     saw in the saddle.
+# online_aiplayers_ride_check.py holds the three logs against each other, rider by rider.
+# The seats and the emotes are shut on this server (lane gear, 13 Dec 2026): the test takes the five nearest who STAND, and
+# where the crowd may sit two of them stood 100 m away, out of both clients' sight. A rider who gets off and sits down is
+# in online_aiplayers_sit.
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80 -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bSitOnServer=False -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bEmotesOnServer=False
+3.0 BSNetWatch 0
+# The two scripts wait for each other at four meetings (BSNetStartTogether): in two windows the second machine takes as long
+# again to load the places it comes to, and the first run in windows (12 Dec 2026) looked before it was back.
+23.0 BSNetStartTogether 2
+24.0 BSAINetSee first near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all
+26.0 BSAINetRide count before
+27.0 BSAINetRide refused
+28.0 BSAINetRide saddle 5
+34.0 BSAINetRide see mounted riders=5
+39.0 BSAINetRide count climbed
+40.0 BSAINetRide watch 620 60
+42.0 BSNetShot online_aiplayers_ride_1_mounted
+# One of the five rides off; the look comes while he is on his way.
+44.0 BSAINetRide go
+# (4.5 s on: after 3 s a mount may still gain speed, 173 cm/s in one run, and the look wants a rider on his way.)
+48.5 BSAINetRide see moving riders=4 moving=1
+# The other hero has gone away by the first of these meetings, waits there for the second, and is back by the third.
+58.0 BSNetStartTogether 2
+59.0 BSAINetRide see during riders=4
+61.0 BSAINetRide count away
+63.0 BSNetStartTogether 2
+# Back: both windows have the same riders in the saddle again.
+78.5 BSNetStartTogether 2
+80.0 BSAINetRide see later riders=4
+84.5 BSAINetRide count back
+85.0 BSAINetRide watch 620 60
+87.0 BSNetShot online_aiplayers_ride_2_later
+# Off and straight on again.
+90.0 BSAINetRide again
+96.0 BSAINetRide see again riders=4
+101.0 BSAINetRide count again
+# Off. The way off is 0.6 s: the pictures are taken in it and after it.
+103.0 BSAINetRide off
+103.3 BSNetShot online_aiplayers_ride_3_getting_off
+107.0 BSNetShot online_aiplayers_ride_4_on_foot
+108.0 BSAINetRide see onfoot riders=0 onfoot=4
+113.0 BSAINetRide count off
+114.0 BSAINetSee last near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all
+116.0 BSNetSee end
+120.0 quit

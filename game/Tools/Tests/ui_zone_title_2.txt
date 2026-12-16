@@ -1,0 +1,45 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui_zone_title
+6.0 BSUIScale 1.0
+6.1 BSUIDebug 1
+7.0 BSUIState
+7.1 BSSaveExpect continue lit
+7.2 BSUIExpect titlebody saved
+7.3 BSUIExpect body dark_elf_man_cl_skirmisher
+7.5 shot ui_zone_title_2_01_the_saved_hero_at_the_start
+# Build 3.1: the title opens on the login; Enter logs in (any name will do), then the hero list's buttons.
+7.8 BSUIKey Enter
+8.4 BSUIClick select.enter 0.5 0.5
+11.0 BSUIState
+11.2 BSSaveExpect name Vaenor
+11.3 BSUIExpect titlebody down
+11.35 BSUIExpect onland yes
+11.4 shot ui_zone_title_2_02_continued
+12.2 BSNpcClass cl_skirmisher
+12.6 BSNpcGoto ossenka 600
+16.0 BSUIState
+16.2 BSUIExpect mark.Ossenka vendor
+16.3 BSUIExpect mark.Zorna_Fencejumper trainer
+16.4 BSUIExpect mark.Haathek trainer
+16.5 BSUIExpect prompt none
+16.6 shot ui_zone_title_2_03_marks_on_the_minimap
+17.4 BSUIMinimap 0
+18.0 shot ui_zone_title_2_04_the_minimap_from_near
+18.8 BSUIKey M
+19.8 BSUIState
+20.0 shot ui_zone_title_2_05_marks_on_the_map
+20.8 BSUIKey M
+21.2 BSNpcGoto ossenka 250
+23.0 BSUIExpect prompt F:Talk_to_Ossenka
+23.2 shot ui_zone_title_2_06_f_names_her
+24.0 BSTeleport -153500 57000 2100 -21
+27.0 BSUIExpect onland no
+27.2 shot ui_zone_title_2_07_put_into_the_tree
+28.0 BSSaveNow
+28.6 BSSaveLoad
+30.0 BSUIState
+30.2 BSUIExpect onland yes
+30.4 shot ui_zone_title_2_08_read_back_on_free_ground
+31.2 BSSaveWipe
+31.4 BSSaveSlot none
+32.0 quit

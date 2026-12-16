@@ -1,0 +1,40 @@
+# Read: every BSLanternsExpect line says yes (a NO is an error line). The pictures: 1 the square at the zone's own
+0.5   BSAIClear
+0.6   BSUIShow all 0
+0.7   ShowFlag.LightFunctions 0
+0.8   BSGraphicsPreset 3
+3.0   BSDev goto -137150 51450 -131
+6.0   BSPhotoCamOver -137150 51450 260 0 0 0 60
+6.1   BSPhotoLookAtOver -138300 50500 120 0.5 0.5
+6.5   BSDev time own
+8.0   BSLanterns 0
+8.1   BSLanternsExpect lights 99
+8.2   BSLanternsExpect shining 20
+9.5   shot lanterns_1_day
+10.1  BSDev time noon
+10.7  BSLanterns 0
+10.8  BSLanternsExpect shining 0
+11.2  BSDev time dusk
+13.2  BSLanterns 0
+13.3  BSLanternsExpect shining 20
+14.7  shot lanterns_2_dusk_epic
+15.2  BSGraphicsPreset 0
+17.2  BSLanterns 0
+17.3  BSLanternsExpect shining 0
+18.7  shot lanterns_3_dusk_low
+19.2  BSGraphicsPreset 3
+21.2  BSLanternsExpect shining 20
+21.7  BSPhotoOff
+22.2  BSDev goto -136300 52350 6
+25.2  BSPhotoCamOver -136300 52350 230 0 0 0 55
+25.3  BSPhotoLookAtOver -132600 52800 180 0.5 0.5
+# BSPhotoOff at 20.5 gave the level its own sun back: the dusk again for the street (the first run of 3 Dec took it by day)
+25.4  BSDev time dusk
+27.0  BSLanternsExpect shining 20
+27.2  shot lanterns_4_street_dusk
+27.7  BSPhotoOff
+28.2  BSGraphicsReset
+28.7  BSDev time noon
+29.2  BSLanternsExpect shining 0
+29.7  ShowFlag.LightFunctions 2
+30.2  quit

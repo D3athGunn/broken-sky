@@ -1,0 +1,94 @@
+# Quests piece 10: does the test's hands' step out of Foreman Brugga's Sledge Swing (a tell of 1.3 s) hold at any frame rate? She
+# alone against a knight of the hands on the test level, six fights: at the machine's own frame rate, at 8 and at 5 frames a
+# second (t.MaxFPS), each with a level 8 knight (the first fixture's) and a level 6 one (The Dark Beacon's level).
+# Each fight must end with her fallen (the fight's goal), and after it: BSQuestExpectTells ab_sledge_swing 1 (at least one of
+# her swings began with him in its reach and came to its blow, and the hands stepped out of every such swing, out of that very
+# cast: without a swing the check is NO, so a fight in which she never swung proves nothing and says so), BSQuestExpectHurt
+# ab_sledge_swing 0 0 (none landed) and BSQuestExpectLevel (the level held).
+# What else to read: 'begins Sledge Swing', 'he steps out of', 'Sledge Swing (an arc in front of it ...): it strikes ...', and
+# for a blow that lands 'Foreman Brugga's ab_sledge_swing lands on him: ...' (how far his step out of that cast had come).
+# Written by hand from a one-off generator (quests piece 10, 22 Nov 2026). Run: Saved/Tests/p10_batch.ps1 -Tests quests_p10_sledge:900
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSCombatClass cl_knight
+1.8 BSAIZoom -2
+# ---- at the machine's own frames a second
+2.0 t.MaxFPS 0
+# a level 8 knight
+2.4 BSCombatLevel 8
+2.5 BSQuestFresh
+2.7 BSQuestHurtWatch
+2.9 BSCombatClear
+3.3 BSCombatHealth 9999
+3.5 BSTeleport -6000 0 100 0
+3.9 BSCombatSpawn cr_foreman_brugga 1100 0
+5.3 BSQuestClear -4900 0 1500 100 30 0 1
+106.3 BSQuestExpectTells ab_sledge_swing 1
+106.5 BSQuestExpectHurt ab_sledge_swing 0 0
+106.7 BSQuestExpectLevel 8
+# a level 6 knight
+107.1 BSCombatLevel 6
+107.2 BSQuestFresh
+107.4 BSQuestHurtWatch
+107.6 BSCombatClear
+108.0 BSCombatHealth 9999
+108.2 BSTeleport -6000 0 100 0
+108.6 BSCombatSpawn cr_foreman_brugga 1100 0
+110.0 BSQuestClear -4900 0 1500 100 30 0 1
+211.0 BSQuestExpectTells ab_sledge_swing 1
+211.2 BSQuestExpectHurt ab_sledge_swing 0 0
+211.4 BSQuestExpectLevel 6
+# ---- at 8 frames a second
+211.6 t.MaxFPS 8
+# a level 8 knight
+212.0 BSCombatLevel 8
+212.1 BSQuestFresh
+212.3 BSQuestHurtWatch
+212.5 BSCombatClear
+212.9 BSCombatHealth 9999
+213.1 BSTeleport -6000 0 100 0
+213.5 BSCombatSpawn cr_foreman_brugga 1100 0
+214.9 BSQuestClear -4900 0 1500 100 30 0 1
+315.9 BSQuestExpectTells ab_sledge_swing 1
+316.1 BSQuestExpectHurt ab_sledge_swing 0 0
+316.3 BSQuestExpectLevel 8
+# a level 6 knight
+316.7 BSCombatLevel 6
+316.8 BSQuestFresh
+317.0 BSQuestHurtWatch
+317.2 BSCombatClear
+317.6 BSCombatHealth 9999
+317.8 BSTeleport -6000 0 100 0
+318.2 BSCombatSpawn cr_foreman_brugga 1100 0
+319.6 BSQuestClear -4900 0 1500 100 30 0 1
+420.6 BSQuestExpectTells ab_sledge_swing 1
+420.8 BSQuestExpectHurt ab_sledge_swing 0 0
+421.0 BSQuestExpectLevel 6
+# ---- at 5 frames a second
+421.2 t.MaxFPS 5
+# a level 8 knight
+421.6 BSCombatLevel 8
+421.7 BSQuestFresh
+421.9 BSQuestHurtWatch
+422.1 BSCombatClear
+422.5 BSCombatHealth 9999
+422.7 BSTeleport -6000 0 100 0
+423.1 BSCombatSpawn cr_foreman_brugga 1100 0
+424.5 BSQuestClear -4900 0 1500 100 30 0 1
+525.5 BSQuestExpectTells ab_sledge_swing 1
+525.7 BSQuestExpectHurt ab_sledge_swing 0 0
+525.9 BSQuestExpectLevel 8
+# a level 6 knight
+526.3 BSCombatLevel 6
+526.4 BSQuestFresh
+526.6 BSQuestHurtWatch
+526.8 BSCombatClear
+527.2 BSCombatHealth 9999
+527.4 BSTeleport -6000 0 100 0
+527.8 BSCombatSpawn cr_foreman_brugga 1100 0
+529.2 BSQuestClear -4900 0 1500 100 30 0 1
+630.2 BSQuestExpectTells ab_sledge_swing 1
+630.4 BSQuestExpectHurt ab_sledge_swing 0 0
+630.6 BSQuestExpectLevel 6
+631.0 t.MaxFPS 0
+631.4 quit

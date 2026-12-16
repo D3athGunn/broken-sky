@@ -1,0 +1,50 @@
+#! -Extra -nullrhi
+#! -Extra -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bStandsOnFlood=False
+# Every place's end of the AI players' routes is ground one can walk away from (15 Dec 2026). The forge's end lay on the
+# top of its hearth in the middle of the smithy, and the end at Sheafton and at Fleecefold on the top of the village well:
+# no step leads down from there, so the ways from there were walked straight through the smithy's posts, rack and barrel
+# ("AI ways: a road of the routes runs into SM_Dawnglade_Smithy ... it is walked as it is"). Now each such end moves
+# back along its link to the last open ground before the thing (bWaysEndInTheOpen), once the level's collision is there.
+# BSAIExpectWayEnds looks at all of them (no ground at such an end, or one left on its thing, is a NO): once on the routes
+# the game began with, then on those BSAISpawn reads again; the forge's and the two wells' ends by name must be open ground
+# with a straight way to the road. Then ten minutes of eighty AI players' day, and three AI players sent to the forge and
+# three from it: BSAIExpectNoRoadKept fails if any road near the smithy was walked as it is since the start.
+# The smithy's floor also has pockets between the hearth and what stands round it, where a body fits and no way leads out; a
+# point drawn to stand at there sent a body into one, and every way out of it was walked through the smithy (the hour with 80
+# AI players, 15 Dec: 4 warnings; 3 more began at its back among the sacks, which no draw takes: how a body came there is not known). At the three places a point to stand at is
+# refused now where a search for a way from it to the open end runs out of cells: 4 cells where a straight way leads to
+# that end, or to the road's end of its link, and back; 32 where none does. BSAIExpectStandsOpen draws 200 points at each as
+# a roam does: no point taken may be shut in (a search of its own towards the road, up to 2000 cells, that runs out; one
+# that spends all its cells says nothing and is counted apart), some are taken, and the pocket at x=-140520 y=57353 (one of
+# the hour's) is refused. Strict at the forge; at the wells such points are a remainder from before the mend, counted and said
+# (=N, the old setting takes the same): 1 of 190 drawn at Sheafton and 4 of 189 at Fleecefold (the first at each in a fenced
+# garden of about 40 square metres); more than that is a NO. The larger enclosures are the next piece's (a flood of the open cells).
+# (That flood is in since 15 Dec, the ways part two: aiplayers_flood. Its rule is off here, so that this test looks at the rule the
+# places had, whichever place's flood is done first.)
+# L_Zone is built on the machine and is not in Git. About 3.5 minutes, no window.
+# Run: python Tools/run_batch.py --name way_ends --test aiplayers_way_ends --zone --timeout 600 --keep "routes' end|BSAIExpect|no way round it was found" --last 30
+# Expect: the three lines "AI ways: the routes' end at pl_softhammers_forge (pl_sheafton, pl_fleecefold) stood on a thing
+# no step leads down from ... and ends in the open before it now" twice (the routes the game began with, and those BSAISpawn
+# reads again), "BSAIExpectWayEnds: yes, of the 36 places ..." three times, "BSAIExpectRiders: yes, ..." twice, and
+# "BSAIExpectNoRoadKept: yes, ...": no
+# "no way round it was found" near the smithy, and "BSAIExpectStandsOpen: yes, ...". With bWaysEndInTheOpen=False (the
+# "before"): NO lines naming the three ends, the pocket taken, and kept roads near the smithy.
+1.5 BSAIExpectWayEnds 1 pl_softhammers_forge,pl_sheafton,pl_fleecefold
+1.8 BSAIWayLog 1
+2.0 BSAISpawn 80
+2.5 BSAITeleport pl_dawnglade_square -350 -150
+3.0 BSAIFastForward 600
+9.0 BSAIExpectWayEnds 1 pl_softhammers_forge,pl_sheafton,pl_fleecefold
+9.5 BSAIExpectStandsOpen pl_softhammers_forge,pl_sheafton=1,pl_fleecefold=4 200 -140520 57353
+10.0 BSTeleport -139475 57225 1290 177
+12.0 BSAIFastForward 600
+# Three AI players from the square to the forge, then three from the forge to Market Row, past the quench barrel. Arrival and
+# departure: one of the first within 15 m of the forge's middle before the second are sent, one of the second more than 40 m
+# from it before the last checks (the road's end of the link is 44 m from it; the distance says nothing of the direction).
+13.0 BSAIRideThrough pl_dawnglade_square pl_softhammers_forge 3
+31.5 BSAIExpectRiders -140500 57500 1500 1
+32.0 BSAIRideThrough pl_softhammers_forge pl_market_row 3
+54.0 BSAIExpectRiders -140500 57500 4000 0
+54.5 BSAIExpectNoRoadKept -140500 57000 1500
+55.0 BSAIExpectWayEnds 1 pl_softhammers_forge,pl_sheafton,pl_fleecefold
+56.0 quit

@@ -1,0 +1,37 @@
+0.5 BSUIScale 1.0
+1.0 BSVfxLog 1
+1.2 BSUIShow all 0
+# ---- the forge (the smithy's hearth, under its hood)
+2.0 BSAITeleportXY -139850 56400
+2.2 BSLook 120 10
+8.0 BSVfxPlaces
+8.2 shot fx2_fire_forge_from_12_m_1
+8.7 shot fx2_fire_forge_from_12_m_2
+9.2 shot fx2_fire_forge_from_12_m_3
+9.6 BSAITeleportXY -140150 56950
+9.8 BSLook 120 2
+12.6 shot fx2_fire_forge_near_1
+13.1 shot fx2_fire_forge_near_2
+13.6 shot fx2_fire_forge_near_3
+# ---- the beacon on Kestrel Watch: from the path at the tower's foot, then from the road below
+21.0 BSVfxPlace kestrel_watch_beacon 1
+21.2 BSTeleport 600 22850 6900 36
+21.4 BSLook 36 42
+28.0 BSVfxPlaces
+28.2 shot fx2_fire_beacon_from_the_foot_1
+28.7 shot fx2_fire_beacon_from_the_foot_2
+29.2 shot fx2_fire_beacon_from_the_foot_3
+29.6 BSAITeleportXY -125 22125
+29.8 BSLook 40 28
+33.6 shot fx2_fire_beacon_from_21_m_1
+34.1 shot fx2_fire_beacon_from_21_m_2
+34.6 shot fx2_fire_beacon_from_21_m_3
+35.0 BSAITeleportXY -2500 18000
+35.2 BSLook 54 14
+40.0 BSVfxPlaces
+40.2 shot fx2_fire_beacon_from_the_road_1
+40.7 shot fx2_fire_beacon_from_the_road_2
+41.2 shot fx2_fire_beacon_from_the_road_3
+41.8 BSVfxPlace kestrel_watch_beacon -1
+42.2 BSUIShow all 1
+42.8 quit

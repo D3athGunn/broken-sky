@@ -1,0 +1,282 @@
+# light-009: the world's edge. Written by Tools/Light/make_edge_test.py; see its notes. Run in the editor's Play
+# or a packaged build; read the Error lines (BSEdgeExpect ... NO) and the 'World edge:' lines.
+0.15  ShowFlag.LightFunctions 0
+0.5   BSUIScale 1.0
+0.8   BSAIOnline 0
+1.0   BSCombatClass cl_knight
+1.2   BSGlideGrant 1
+1.4   BSDev time noon
+1.6   BSEdge
+# --- the south wall
+3.5  BSTeleport 64000 118000 2080 90
+3.8  BSLook 90 -8
+4.8  BSDrive 1 0 0 10
+15.1  BSEdge
+15.2  BSEdgeExpect inside
+15.3  BSEdgeExpect notices 1
+15.4  BSEdgeMark
+15.5  BSDrive 1 1 0 3
+18.7  BSEdgeExpect slid 500
+18.8  BSEdgeExpect notices 1
+18.9  shot l9_edge_south_at_the_wall
+19.4  BSTeleport 64000 118000 2080 90
+19.9  BSTeleport 64000 120400 2022 90
+20.2  BSLook 90 -8
+21.7  BSDrive 1 0 0 0.4
+22.2  BSEdgeExpect shown 1
+22.2  BSEdge
+22.3  shot l9_edge_south_notice
+22.3  BSDrive -1 0 0 1.5
+24.3  BSEdgeExpect takendown 1
+24.4  BSEdgeExpect gone 1
+24.5  BSEdgeExpect shown 0
+24.6  BSEdge
+25.1  BSTeleport 64000 117000 2104 90
+25.6  BSMount RidingHorse
+28.1  BSLook 90 -8
+28.3  BSDrive 1 0 0 8
+36.6  BSEdge
+36.7  BSEdgeExpect inside
+36.8  BSEdgeExpect notices 3
+36.9  BSTeleport 64000 120800 2012 130
+37.2  BSEdgeMark
+37.3  BSDrive 1 0 0 3
+40.5  BSEdgeExpect slid 500
+40.6  BSEdgeExpect notices 3
+40.7  BSDismount
+42.2  BSTeleport 64000 116000 6420 90
+42.5  BSGlideBegin
+42.8  BSLook 90 -15
+45.8  BSEdge
+45.9  BSEdgeExpect notices 4
+46.0  BSEdgeExpect gliding 1
+49.3  BSEdgeExpect inair 1
+49.4  BSEdgeExpect gliding 1
+49.5  BSEdgeExpect inside
+49.6  BSGlideStatus
+55.6  BSEdge
+55.7  BSGlideStatus
+55.8  BSEdgeExpect inside
+55.9  BSGlideEnd
+56.2  BSSwimPool 64000 120500 3000 400
+56.5  BSTeleport 64000 119000 2070 90
+56.8  BSLook 90 -8
+57.8  BSSwimExpect swimming 1
+57.9  BSDrive 1 0 0 8
+66.2  BSEdge
+66.3  BSEdgeExpect inside
+66.4  BSEdgeExpect notices 5
+66.5  BSEdgeMark
+66.6  BSDrive 1 1 0 3
+69.8  BSEdgeExpect slid 300
+69.9  BSEdgeExpect nonebeyond
+70.0  BSEdgeExpect setbacks 0
+# --- the east wall
+70.5  BSTeleport 193000 74000 3013 0
+70.8  BSLook 0 -8
+71.8  BSDrive 1 0 0 10
+82.1  BSEdge
+82.2  BSEdgeExpect inside
+82.3  BSEdgeExpect notices 6
+82.4  BSEdgeMark
+82.5  BSDrive 1 1 0 3
+85.7  BSEdgeExpect slid 500
+85.8  BSEdgeExpect notices 6
+86.3  BSTeleport 193000 74000 3013 0
+86.8  BSTeleport 195400 74000 3013 0
+87.1  BSLook 0 -8
+88.6  BSDrive 1 0 0 0.4
+89.0  BSEdgeExpect shown 1
+89.1  BSEdge
+89.1  BSDrive -1 0 0 1.5
+91.1  BSEdgeExpect takendown 2
+91.2  BSEdgeExpect gone 2
+91.3  BSEdgeExpect shown 0
+91.4  BSEdge
+91.9  BSTeleport 192000 74000 3013 0
+92.4  BSMount RidingHorse
+94.9  BSLook 0 -8
+95.1  BSDrive 1 0 0 8
+103.4  BSEdge
+103.5  BSEdgeExpect inside
+103.6  BSEdgeExpect notices 8
+103.7  BSTeleport 195800 74000 3013 40
+104.0  BSEdgeMark
+104.1  BSDrive 1 0 0 3
+107.3  BSEdgeExpect slid 500
+107.4  BSEdgeExpect notices 8
+107.5  BSDismount
+109.0  BSTeleport 191000 74000 7313 0
+109.3  BSGlideBegin
+109.6  BSLook 0 -15
+112.6  BSEdge
+112.7  BSEdgeExpect notices 9
+112.8  BSEdgeExpect gliding 1
+116.1  BSEdgeExpect inair 1
+116.2  BSEdgeExpect gliding 1
+116.3  BSEdgeExpect inside
+116.4  BSGlideStatus
+122.4  BSEdge
+122.5  BSGlideStatus
+122.6  BSEdgeExpect inside
+122.7  BSGlideEnd
+123.0  BSSwimPool 195500 74000 3000 400
+123.3  BSTeleport 194000 74000 3063 0
+123.6  BSLook 0 -8
+124.6  BSSwimExpect swimming 1
+124.7  BSDrive 1 0 0 8
+133.0  BSEdge
+133.1  BSEdgeExpect inside
+133.2  BSEdgeExpect notices 10
+133.3  BSEdgeMark
+133.4  BSDrive 1 1 0 3
+136.6  BSEdgeExpect slid 300
+136.7  BSEdgeExpect nonebeyond
+136.8  BSEdgeExpect setbacks 0
+# --- the west wall
+137.3  BSTeleport -193000 108000 3327 180
+137.6  BSLook 180 -8
+138.6  BSDrive 1 0 0 10
+148.9  BSEdge
+149.0  BSEdgeExpect inside
+149.1  BSEdgeExpect notices 11
+149.2  BSEdgeMark
+149.3  BSDrive 1 1 0 3
+152.5  BSEdgeExpect slid 500
+152.6  BSEdgeExpect notices 11
+153.1  BSTeleport -193000 108000 3327 180
+153.6  BSTeleport -195400 108000 3367 180
+153.9  BSLook 180 -8
+155.4  BSDrive 1 0 0 0.4
+155.9  BSEdgeExpect shown 1
+155.9  BSEdge
+156.0  BSDrive -1 0 0 1.5
+158.0  BSEdgeExpect takendown 3
+158.1  BSEdgeExpect gone 3
+158.2  BSEdgeExpect shown 0
+158.3  BSEdge
+158.8  BSTeleport -192000 108000 3302 180
+159.3  BSMount RidingHorse
+161.8  BSLook 180 -8
+162.0  BSDrive 1 0 0 8
+170.3  BSEdge
+170.4  BSEdgeExpect inside
+170.5  BSEdgeExpect notices 13
+170.6  BSTeleport -195800 108000 3374 220
+170.9  BSEdgeMark
+171.0  BSDrive 1 0 0 3
+174.2  BSEdgeExpect slid 500
+174.3  BSEdgeExpect notices 13
+174.4  BSDismount
+175.9  BSTeleport -191000 108000 7569 180
+176.2  BSGlideBegin
+176.5  BSLook 180 -15
+179.5  BSEdge
+179.6  BSEdgeExpect notices 14
+179.7  BSEdgeExpect gliding 1
+183.0  BSEdgeExpect inair 1
+183.1  BSEdgeExpect gliding 1
+183.2  BSEdgeExpect inside
+183.3  BSGlideStatus
+189.3  BSEdge
+189.4  BSGlideStatus
+189.5  BSEdgeExpect inside
+189.6  BSGlideEnd
+189.9  BSSwimPool -195500 108000 3000 400
+190.2  BSTeleport -194000 108000 3420 180
+190.5  BSLook 180 -8
+191.5  BSSwimExpect swimming 1
+191.6  BSDrive 1 0 0 8
+199.9  BSEdge
+200.0  BSEdgeExpect inside
+200.1  BSEdgeExpect notices 15
+200.2  BSEdgeMark
+200.3  BSDrive 1 1 0 3
+203.5  BSEdgeExpect slid 300
+203.6  BSEdgeExpect nonebeyond
+203.7  BSEdgeExpect setbacks 0
+# --- the north wall
+204.2  BSTeleport -178000 -118000 54721 -90
+204.5  BSLook -90 -8
+205.5  BSDrive 1 0 0 10
+215.8  BSEdge
+215.9  BSEdgeExpect inside
+216.0  BSEdgeExpect notices 16
+216.1  BSEdgeMark
+216.2  BSDrive 1 1 0 3
+219.4  BSEdgeExpect slid 500
+219.5  BSEdgeExpect notices 16
+220.0  BSTeleport -178000 -118000 54721 -90
+220.5  BSTeleport -178000 -120400 55204 -90
+220.8  BSLook -90 -8
+222.3  BSDrive 1 0 0 0.4
+222.7  BSEdgeExpect shown 1
+222.8  BSEdge
+222.8  BSDrive -1 0 0 1.5
+224.8  BSEdgeExpect takendown 4
+224.9  BSEdgeExpect gone 4
+225.0  BSEdgeExpect shown 0
+225.1  BSEdge
+225.6  BSTeleport -178000 -117000 54677 -90
+226.1  BSMount RidingHorse
+228.6  BSLook -90 -8
+228.8  BSDrive 1 0 0 8
+237.1  BSEdge
+237.2  BSEdgeExpect inside
+237.3  BSEdgeExpect notices 18
+237.4  BSTeleport -178000 -120800 55284 -50
+237.7  BSEdgeMark
+237.8  BSDrive 1 0 0 3
+241.0  BSEdgeExpect slid 500
+241.1  BSEdgeExpect notices 18
+241.2  BSDismount
+242.7  BSTeleport -178000 -116000 58728 -90
+243.0  BSGlideBegin
+243.3  BSLook -90 -15
+246.3  BSEdge
+246.4  BSEdgeExpect notices 19
+246.5  BSEdgeExpect gliding 1
+249.8  BSEdgeExpect inair 1
+249.9  BSEdgeExpect gliding 1
+250.0  BSEdgeExpect inside
+250.1  BSGlideStatus
+256.1  BSEdge
+256.2  BSGlideStatus
+256.3  BSEdgeExpect inside
+256.4  BSGlideEnd
+256.7  BSSwimPool -178000 -120500 3000 400
+257.0  BSTeleport -178000 -119000 55268 -90
+257.3  BSLook -90 -8
+258.3  BSSwimExpect swimming 1
+258.4  BSDrive 1 0 0 8
+266.7  BSEdge
+266.8  BSEdgeExpect inside
+266.9  BSEdgeExpect notices 20
+267.0  BSEdgeMark
+267.1  BSDrive 1 1 0 3
+270.3  BSEdgeExpect slid 300
+270.4  BSEdgeExpect nonebeyond
+270.5  BSEdgeExpect setbacks 0
+# --- the south-east corner
+271.0  BSTeleport 193000 118000 2739 45
+271.3  BSLook 45 -8
+272.3  BSDrive 1 0 0 10
+282.6  BSEdge
+282.8  BSEdgeExpect inside
+282.9  BSEdgeExpect notices 21
+283.0  BSEdgeMark
+283.1  BSDrive -1 0 0 3
+286.3  BSEdgeExpect moved 500
+286.4  BSEdgeExpect setbacks 0
+# --- a creature beyond the south wall
+286.9  BSTeleport 64000 118000 2080 90
+287.4  BSTeleport 64000 120700 2015 90
+288.4  BSCombatSpawn cr_furrow_boar 1200
+289.9  BSEdge
+290.0  BSEdgeExpect setbacks 1
+290.1  BSEdgeExpect setbackinside
+290.2  BSEdgeExpect nonebeyond
+290.7  BSCombatClear
+291.2  BSEdgeExpect notices 22
+291.7  BSEdge
+292.7  quit

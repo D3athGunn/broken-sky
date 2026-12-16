@@ -1,0 +1,27 @@
+# Effects, the sheet and the material: every shape of the sheet on a wall before the hero, in the mage's two
+# colours, every other row drawn solid. Shows that the sheet decodes, the material compiles and the quads draw.
+# About 16 seconds (a first run compiles the material's shaders and may take longer to show anything).
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_shapes.txt -Width 1920 -Height 1080
+1.0 BSVfxLog 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 140 -8
+1.6 BSCombatClass cl_mage
+2.0 BSVfxSheet
+2.2 BSVfxGear
+6.0 BSVfxPlay test_shapes impact 420 4
+7.5 shot vfx_shapes_01_wall
+8.5 BSVfxStats 0
+9.0 BSVfxPlay sk_hew impact 300 1
+9.06 shot vfx_shapes_02_hew_impact
+10.0 BSVfxPlay sk_rune_bolt impact 300 1
+10.1 shot vfx_shapes_03_rune_impact
+11.0 BSVfxPlay sk_quick_shot impact 300 1
+11.15 shot vfx_shapes_04_arrow_impact
+# The two that hang on no skill, by hand: a level gained (a pale gold ring, a rune, rising motes) and a death (a low
+# ring of dust, a few motes).
+12.0 BSVfxPlay level_up impact 250 2
+12.6 shot vfx_shapes_05_level_gained_600ms
+14.0 BSVfxPlay death impact 250 2
+14.75 shot vfx_shapes_06_death_750ms
+15.5 BSVfxStats 0
+16.0 quit

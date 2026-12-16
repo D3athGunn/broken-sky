@@ -1,0 +1,92 @@
+# Land at three heights over the same road, then from the Great Fall's lip over its pool and over hard ground.
+# Run check_landings_and_targets.py --falls with the test log to check the amounts and safe landings.
+#! -Extra -BSSaveSlot=Test_AstraLandings
+#! -Extra -RenderOffscreen
+0.2 BSDev reset
+0.5 BSAIClear
+0.8 BSSaveWipe
+1.0 BSCombatLevel 8
+1.2 BSCombatHealth 99999
+1.5 BSTeleport -137500 52500 1295 -21
+1.6 BSLook -21 -19
+3.6 BSWhere
+3.7 BSCombatStatus
+4.0 BSTeleport -137500 52500 1545 -21
+5.9 BSCombatStatus
+6.0 BSCombatExpectDead 0
+6.2 BSAudioReset
+6.3 BSAudioLog 1
+6.4 BSAudioRecord 8
+6.5 BSTeleport -137500 52500 2295 -21
+8.6 BSWhere
+8.7 BSCombatStatus
+8.8 BSCombatExpectDead 0
+8.9 BSAudioStatus
+9.0 shot landing_road
+9.5 BSCombatHealth 99999
+9.7 BSTeleport -137500 52500 2995 -21
+12.3 BSCombatExpectDead 0
+12.4 BSCombatStatus
+12.5 shot landing_steeper
+12.7 BSAudioRecordStop landing_road
+12.8 BSAudioLog 0
+13.0 BSCombatHealth 99999
+13.3 BSTeleport 70750 -6750 16445 150
+13.5 BSLook 150 -40
+17.5 shot landing_waterfall
+27.0 BSWhere
+27.1 BSSwimStatus
+27.2 BSSwimExpect swimming 1
+27.3 BSSwimExpect entry fell
+27.4 BSCombatStatus
+27.5 BSCombatExpectDead 0
+27.7 BSLook 330 10
+28.4 shot landing_pool
+29.1 BSTeleport -137500 52500 1295 -21
+29.3 BSLook -21 -18
+31.8 BSGlideGrant 1
+32.0 BSTeleport -137500 52500 3295 -21
+32.4 BSGlideBegin
+32.7 BSGlideExpect gliding 1
+33.5 shot landing_wing
+34.0 BSGlideTo -137500 52500 1200
+52.5 BSGlideStatus
+52.6 BSCombatStatus
+52.7 BSCombatExpectDead 0
+53.0 BSGlideEnd
+53.4 BSTeleport -137500 52500 1295 -21
+54.5 BSCombatHealth 99999
+55.0 BSTeleport -137500 52500 27295 -21
+55.2 BSLook -21 -42
+59.0 shot landing_high
+68.0 BSCombatStatus
+68.1 BSCombatExpectDead 1
+68.5 shot landing_death
+69.0 BSCombatRelease
+75.0 BSCombatExpectDead 0
+75.2 shot landing_return
+76.0 BSUIKey F1
+76.5 BSDevClick Story
+77.0 BSDevClick 06
+97.0 BSDevExpect at the_leap 4
+97.2 BSTeleport -137500 52500 1295 -21
+100.0 BSCombatStatus
+100.3 BSTeleport -137500 52500 5600 -21
+104.5 BSCombatExpectDead 0
+104.6 BSCombatStatus
+104.9 shot landing_story
+105.5 BSDev record ride off
+106.0 BSCombatHealth 99999
+106.5 BSTeleport -137500 52500 2795 -21
+109.5 BSCombatStatus
+110.0 BSCombatHealth 99999
+110.5 BSTeleport -137890 46204 2740 -38.3
+113.5 BSWhere
+113.6 BSSwimStatus
+113.7 BSSwimExpect swimming 0
+113.8 BSSwimExpect depth_over 30
+113.9 BSCombatStatus
+114.0 shot landing_stream
+114.5 BSDev reset
+115.1 BSSaveWipe
+116.0 quit

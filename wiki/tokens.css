@@ -1,0 +1,59 @@
+
+@font-face {
+  font-family: "Cinzel";
+  src: url("fonts/Cinzel-Latin.woff2") format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  
+  --bg: #0a0e1a;            
+  --bg-deep: #070a13;       
+  --bar: #0c111f;           
+  --panel: #111829;         
+  --panel-2: #172036;       
+  --line: #243150;          
+  --line-strong: #34456e;
+  --line-soft: rgba(154, 166, 189, .14);
+
+  --text: #eef1f7;
+  --bright: #ffffff;
+  --muted: #9aa6bd;
+  --faint: #8290aa;
+  --cream: #efe6d6;         
+
+  
+  --gold: #e0b35a;
+  --gold-soft: #f1d48a;
+  --gold-deep: #b98a30;
+  --gold-ink: #1a1408;
+  --gold-line: rgba(224, 179, 90, .42);
+  --gold-wash: rgba(224, 179, 90, .09);
+
+  
+  --sky: #4b8fdc;
+  --sky-soft: #8fc0ff;
+  --ember: #f0b37a;         
+  --rose: #d45f8a;
+
+  --display: "Cinzel", "Trajan Pro", Georgia, "Times New Roman", serif;
+  --sans: "Segoe UI", Inter, system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: "Cascadia Code", Consolas, "JetBrains Mono", "SFMono-Regular", Menlo, monospace;
+
+  
+  --stars:
+    radial-gradient(circle at 24px 36px, rgba(255, 255, 255, .8) 0 .7px, transparent 1.5px),
+    radial-gradient(circle at 121px 74px, rgba(255, 255, 255, .45) 0 .6px, transparent 1.3px),
+    radial-gradient(circle at 206px 22px, rgba(190, 214, 255, .8) 0 .8px, transparent 1.7px),
+    radial-gradient(circle at 292px 126px, rgba(255, 255, 255, .4) 0 .6px, transparent 1.3px),
+    radial-gradient(circle at 66px 171px, rgba(255, 228, 170, .7) 0 .7px, transparent 1.5px),
+    radial-gradient(circle at 168px 218px, rgba(255, 255, 255, .55) 0 .9px, transparent 1.9px),
+    radial-gradient(circle at 330px 250px, rgba(190, 214, 255, .65) 0 .7px, transparent 1.5px),
+    radial-gradient(circle at 252px 314px, rgba(255, 255, 255, .35) 0 .6px, transparent 1.3px),
+    radial-gradient(circle at 96px 302px, rgba(255, 255, 255, .5) 0 .6px, transparent 1.4px),
+    radial-gradient(circle at 344px 40px, rgba(255, 228, 170, .55) 0 .6px, transparent 1.4px);
+  --stars-size: 360px 360px;
+}

@@ -1,0 +1,56 @@
+0.5 BSUIScale 1.0
+0.7 BSNpcLog 1
+0.7 BSQuestLog 1
+0.9 BSSaveWipe
+1.6 BSAIZoom -2
+1.8 BSCombatLevel 6
+# Lamps: two lit, given up as the old build did, taken again: the other four lit, four of six.
+2.4 BSQuestStart lamps_on_the_skysteps
+2.8 BSQuestGoto ob_skysteps_lamp 1 140 0
+4.8 BSQuestUse
+5.4 BSQuestExpectSpent ob_skysteps_lamp 1 1
+6.2 BSQuestGoto ob_skysteps_lamp 2 140 0
+8.2 BSQuestUse
+8.8 BSQuestExpectSpent ob_skysteps_lamp 2 1
+9.0 BSQuestExpectCount lamps_on_the_skysteps o1 2
+9.4 BSQuestAbandonOld lamps_on_the_skysteps
+9.8 BSQuestExpectSpent ob_skysteps_lamp 2 1
+10.2 BSQuestStart lamps_on_the_skysteps
+10.6 BSQuestGoto ob_skysteps_lamp 3 140 0
+12.6 BSQuestUse
+13.2 BSQuestExpectSpent ob_skysteps_lamp 3 1
+14.0 BSQuestGoto ob_skysteps_lamp 4 140 0
+16.0 BSQuestUse
+16.6 BSQuestExpectSpent ob_skysteps_lamp 4 1
+17.4 BSQuestGoto ob_skysteps_lamp 5 140 0
+19.4 BSQuestUse
+20.0 BSQuestExpectSpent ob_skysteps_lamp 5 1
+20.8 BSQuestGoto ob_skysteps_lamp 6 140 0
+22.8 BSQuestUse
+23.4 BSQuestExpectSpent ob_skysteps_lamp 6 1
+23.6 BSQuestExpectCount lamps_on_the_skysteps o1 4
+23.8 BSQuestExpect lamps_on_the_skysteps active
+24.0 BSLook 35 -22
+24.4 shot quests_comb_oldsave_b1_01_six_lit_four_counted
+# The Dark Beacon lit from the deck, then given up as the old build did: the beacon burns on.
+25.0 BSQuestStart the_dark_beacon
+25.2 BSQuestCount the_dark_beacon o1 6
+25.4 BSQuestCount the_dark_beacon o2 1
+25.6 BSQuestGive it_beacon_lens 1
+25.8 BSTeleport 1340 23489 7850 0
+27.4 BSWhere
+27.6 BSQuestExpectReach ob_beacon_brazier 1
+27.8 BSQuestExpectFire ob_beacon_brazier 0
+28.0 BSLook 0 -10
+28.4 BSQuestUse
+29.4 BSQuestExpect the_dark_beacon ready
+29.6 BSQuestExpectWorld beacon_lit 1
+29.8 BSQuestAbandonOld the_dark_beacon
+30.2 BSQuestExpectWorld beacon_lit 1
+30.4 BSQuestExpectFire ob_beacon_brazier 1
+30.8 shot quests_comb_oldsave_b1_02_the_beacon_burns_for_no_quest
+31.2 BSQuestObjects 0
+31.6 BSSaveNow
+32.4 BSSaveDump
+32.8 BSSaveExpect section.quests yes
+33.2 quit

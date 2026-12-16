@@ -1,0 +1,87 @@
+# Online, the quest boards (piece H, lane light, 10 Dec 2026). The SECOND client's script (Vaenor, knight, level 8);
+# the first is online_boards_a.txt, which says what the test does. Vaenor stands beside Saelis at Dawnglade's board,
+# takes all three of his own notices (the second first, by a "Take all" whose window showed only that one may be
+# taken; then the other two), cuts the sweetgrass of the second for real, and hands it in for his own reward.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 8
+21.00 BSNetPlace -140000 52740 ground 90
+22.50 BSLook 90 -10
+27.00 BSUITarget none
+27.30 BSQuestUse
+29.00 BSBoardStatus bd_dawnglade
+29.20 BSBoardExpectShown bd_dawnglade 0
+29.40 BSNetRequests hb_open quest.board_done_Vaenor=1
+30.00 BSNetStartTogether 2
+# ---- 2. all three of his own
+# ("Take all" as a window that showed only the second place may be taken: only that one is, the first and third stay
+#  free; then "Take all" from the window: the other two. After Saelis's look (the meeting at 32.70), and each looked
+#  at once the server's word on it has come: a snapshot of his log, and his own board with the notices taken)
+32.70 BSNetStartTogether 2
+32.80 BSBoardAsk allmask bd_dawnglade 2
+32.90 BSNetSee hb_mask who=Vaenor qlog=q_board_dawnglade_2
+33.00 BSNetSeeWait hb_mask
+33.10 BSBoardWaitTaken bd_dawnglade 1
+33.20 BSBoardExpectShown bd_dawnglade 1
+33.40 BSBoardTakeAll 2
+36.00 BSNetSee hb_taken who=Vaenor qlog=q_board_dawnglade_2,q_board_dawnglade,q_board_dawnglade_3
+36.10 BSNetSeeWait hb_taken
+36.20 BSBoardWaitTaken bd_dawnglade 3
+# (the first notice's parcel, given with it, is said once in the chat)
+36.30 BSUIExpect chatcount.You_receive:_Notice_Board_Parcel. 1
+36.40 BSBoardExpectShown bd_dawnglade 3
+36.50 BSBoardStatus bd_dawnglade
+36.70 BSNetShot online_boards_02_vaenor_took_three
+37.00 BSNetStartTogether 2
+# (Saelis cuts his first three while Vaenor waits)
+38.00 BSNetStartTogether 2
+# ---- 4. his five bundles, cut for real; Saelis's count stays at three
+38.50 BSUITarget none
+39.00 BSBoardAsk thing bd_dawnglade 1 ob_sweetgrass
+41.00 BSQuestUse
+42.00 BSBoardAsk thing bd_dawnglade 2 ob_sweetgrass
+44.00 BSQuestUse
+45.00 BSBoardAsk thing bd_dawnglade 3 ob_sweetgrass
+47.00 BSQuestUse
+48.00 BSBoardAsk thing bd_dawnglade 4 ob_sweetgrass
+50.00 BSQuestUse
+51.00 BSBoardAsk thing bd_dawnglade 5 ob_sweetgrass
+53.00 BSQuestUse
+54.50 BSQuestExpect q_board_dawnglade_2 ready
+55.00 BSNetSee hb_cut5 who=Vaenor quests=q_board_dawnglade:a:0:-,q_board_dawnglade_2:r:1:o1.5,q_board_dawnglade_3:a:0:-
+55.10 BSNetSee hb_cut5_saelis who=Saelis quests=q_board_dawnglade_2:a:0:o1.3
+55.20 BSNetSeeWait hb_cut5_saelis
+55.40 BSNetRequests hb_cut quest.use_done_Vaenor=5
+56.00 BSNetShot online_boards_03_both_cutting
+# (he waits back at his place by the board, off the fifth patch's slope)
+56.30 BSNetPlace -140000 52740 ground 90
+57.00 BSNetStartTogether 2
+# (Saelis cuts his last two and hands his in while Vaenor waits; Vaenor's board kept before, and looked at after: the same)
+57.50 BSBoardRemember bd_dawnglade
+58.00 BSNetStartTogether 2
+58.40 BSBoardExpectSame bd_dawnglade
+# ---- 5. handed in for his own reward; a new notice in its place
+58.50 BSBoardRemember bd_dawnglade
+59.00 BSBoardAsk goto bd_dawnglade 2
+61.50 BSBoardAsk talk bd_dawnglade 2
+63.00 BSUIExpect quest open
+63.50 BSQuestYes
+# (his notice's 145 experience and 8 silver, as it offered him at level 8, said once, and each of his bundles once)
+65.00 BSSaveExpect experience 145
+65.10 BSUIExpect chatcount.You_receive:_Sweetgrass_Bundle. 5
+65.15 BSUIExpect chatcount.You_receive_8{coin}. 1
+65.20 BSUIExpect chatcount.You_gain_145_experience. 1
+65.50 BSBoardExpectOneNew bd_dawnglade
+65.70 BSBoardStatus bd_dawnglade
+66.00 BSNetShot online_boards_05_vaenor_handed_in
+67.00 BSNetStartTogether 2
+# (both have handed in; this look comes a second after Saelis's)
+69.00 BSNetSee hb_paid who=Vaenor qlog=q_board_dawnglade,q_board_dawnglade_3 silver=8 bag=0:it_board_parcel*1
+69.10 BSNetSeeWait hb_paid
+70.00 BSNetRequests hb_end quest.turnin_done_Vaenor=1 quest.board_done_Vaenor=3 quest.use_done_Vaenor=5
+73.00 BSNetStartTogether 2
+# (the last meeting, after Saelis's last snapshot, h_stale_log, is written on every machine)
+81.50 BSNetStartTogether 2
+83.50 quit

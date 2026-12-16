@@ -1,0 +1,5 @@
+# fx-next-10dec (lane fx): the SECOND client of online_aiplayers_perf (online_aiplayers_perf_a says what the test is).
+# Its hero stands where the game begins while the server measures its ticks.
+3.0 BSNetWatch 0
+# (The first client asks for the one snapshot after the measured 90 s; every machine writes it.)
+117.0 quit

@@ -1,0 +1,35 @@
+# What the figures' mark costs the render thread at Epic (lane light, task light-004, 3 Dec 2026). The mark draws every
+# pawn's meshes once more into the custom depth (Source/BrokenSky/Light/BSFigures.h); its card time was measured on
+# 2 Dec, this measures the frame and the render thread in the two places with the most figures: Dawnglade's square
+# (as perf_five_epic's place 1) and thirty riders at Gate Court (place 4). In each place: the mark on, off, on again.
+#   python Tools/Light/perf_builds.py --test l4_mark_cost_epic --windows "square: mark on,square: mark off,square: mark on again,riders: mark on,riders: mark off,riders: mark on again" light-4
+# Read: the six BSPerf lines in this order; the BSFigures lines say how many meshes carried the mark.
+0.2   BSGraphicsPreset 3
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+# --- 1. Dawnglade's square, looking at the fountain and the people round it.
+3.0   BSTeleport -138050 51200 1400 129
+5.5   BSLook 129 -10
+11.0  BSFigures
+11.5  BSPerf 8
+20.0  bs.Light.Figures 0
+21.0  BSFigures
+21.5  BSPerf 8
+30.0  bs.Light.Figures 1
+31.0  BSFigures
+31.5  BSPerf 8
+40.0  shot l4_mark_cost_square
+# --- 2. Thirty AI riders crossing Highcrown's Gate Court while the hero watches.
+41.0  BSDev place gate_court
+44.0  BSAIRideThrough pl_west_gate pl_gate_street 30
+50.0  BSFigures
+50.5  BSPerf 6
+57.0  bs.Light.Figures 0
+57.5  BSFigures
+58.0  BSPerf 6
+64.5  bs.Light.Figures 1
+65.0  BSFigures
+65.5  BSPerf 6
+72.0  shot l4_mark_cost_riders
+73.0  BSGraphicsReset
+74.0  quit

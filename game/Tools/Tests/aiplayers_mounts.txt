@@ -1,0 +1,54 @@
+# AI players on the mounts the design gives them, at Dawnglade's square on the zone. The stable has six mounts
+# (Config/DefaultGame.ini, +Mounts=: RidingHorse, WhiteStag, WarBoar, Wyrmling, DuskLizard, RiftStrider) and the
+# design gives 112 of the 130 AI players one of them (design/ai_players.json, "mount": mount_riding_horse ...).
+# BSAIMounts counts them (the roster, those in the zone now, those in the saddle) and looks at every rider with a
+# body: an error line for each who sits on another mount than his own. Those of the nearest forty who stand in the
+# square get on their own mounts where they stand (BSAISaddle), a fixed camera goes to a rider of each of the six
+# in turn (BSAIWatchRider; if nobody near rides one of them the log says so), then thirty are sent on a ride
+# (BSAIRide) and the riders on the road are counted again.
+# L_Zone is built on the machine and is not in Git. About 75 seconds.
+# Run: python Tools/run_batch.py --name mounts --test aiplayers_mounts --zone --timeout 900 --keep "BSAIMounts|BSAISaddle|BSAIWatchRider|BSAIRide|default mount|which the stable"
+# Expect: "BSAIMounts: RidingHorse 21 of the roster ... | WhiteStag 19 ... | WarBoar 21 ... | Wyrmling 16 ... |
+# DuskLizard 22 ... | RiftStrider 13 ... | no mount of his own ... 18 of the roster"; each "BSAIMounts: N riders with
+# a body looked at: N sit on the mount the design gives them, 0 on another" (at 16 s N is 5 or more); a
+# BSAIWatchRider line for each mount somebody near rides. No error lines.
+2.0 BSAIChatLog 1
+2.1 BSAISpawn 0
+2.5 BSAITeleport pl_dawnglade_square -350 -150
+2.6 BSLook 210 -14
+2.6 BSAIZoom -6
+# Ten minutes of the crowd's day at once, so that routines are under way.
+3.0 BSAIFastForward 600
+9.0 BSAIMounts 0
+9.4 BSAISaddle 40
+16.0 BSAIMounts 5
+16.4 shot aiplayers_mounts_01_the_square_in_the_saddle
+17.0 BSAIWatchRider RidingHorse 520 60
+18.0 shot aiplayers_mounts_02_a_riding_horse
+18.4 BSAIWatchRider WhiteStag 520 60
+19.4 shot aiplayers_mounts_03_a_white_stag
+19.8 BSAIWatchRider WarBoar 520 60
+20.8 shot aiplayers_mounts_04_a_war_boar
+21.2 BSAIWatchRider Wyrmling 520 60
+22.2 shot aiplayers_mounts_05_a_wyrmling
+22.6 BSAIWatchRider DuskLizard 520 60
+23.6 shot aiplayers_mounts_06_a_dusk_lizard
+24.0 BSAIWatchRider RiftStrider 560 60
+25.0 shot aiplayers_mounts_07_a_rift_strider
+25.4 BSCombatWatch player 2200 200 -35
+26.4 shot aiplayers_mounts_08_the_square_from_above
+27.0 BSAIWatchOff
+# Thirty are sent on a ride: at the Riftway Gate they come by in the saddle.
+27.4 BSAIRide 30
+28.0 BSAITeleport pl_riftway_gate 500 -200
+28.2 BSLook 75 -22
+45.0 BSAIMounts 0
+45.4 shot aiplayers_mounts_09_riders_at_the_gate
+46.0 BSAIWatchRider None 600 50
+47.0 shot aiplayers_mounts_10_a_rider_on_the_road
+60.0 BSAIWatchRider None 600 50
+61.0 shot aiplayers_mounts_11_a_rider_on_the_road
+61.4 BSAIWatchOff
+62.0 BSAIMounts 0
+62.4 BSAIPopulation
+64.0 quit

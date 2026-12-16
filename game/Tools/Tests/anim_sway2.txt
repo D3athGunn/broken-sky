@@ -1,0 +1,153 @@
+# Read: every BSSwayExpect line ends in yes (a NO is an error line too). under_min says the cloak was never level:
+1.0 BSSwayLog 1
+1.1 BSSway 1
+1.2 BSGear cl_knight 1
+1.4 BSTeleport 0 0 100 0
+1.6 BSSwayCam 90 560 130 110
+2.0 BSMount RidingHorse
+4.4 BSSwayMark
+5.0 BSSwayStatus
+5.1 BSSwayExpect cloak live 1 1
+5.2 BSSwayExpect cloak deep_max 0 10
+5.3 BSSwayExpect cloak rest 0 100
+5.4 shot anim_sway2_ride_01_rest_side
+5.5 BSSwayCam 150 430 210 110
+6.0 shot anim_sway2_ride_02_rest_behind
+6.1 BSSwayCam 90 560 130 110
+# ---- the trot: a third of the drive
+6.4 BSSwayMark
+6.5 BSDrive 0.37 0 0 4.5
+9.0 BSWhere
+9.1 BSSwayMark
+9.2 BSSlomo 0.1
+9.22 shot anim_sway2_trot_1
+9.32 shot anim_sway2_trot_2
+9.42 shot anim_sway2_trot_3
+9.52 shot anim_sway2_trot_4
+9.62 shot anim_sway2_trot_5
+9.72 shot anim_sway2_trot_6
+9.82 shot anim_sway2_trot_7
+9.92 shot anim_sway2_trot_8
+9.96 BSSwayStatus
+9.97 BSSwayExpect cloak under_min 15 90
+9.98 BSSwayExpect cloak deep_max 0 10
+10.0 BSSlomo 1
+13.4 BSSwayExpect cloak rest 0 1.5
+# ---- the gallop, from the side
+13.6 BSTeleport 0 0 100 0
+14.0 BSDrive 1 0 0 6.0
+16.4 BSWhere
+16.5 BSSwayMark
+16.6 BSSlomo 0.1
+16.62 shot anim_sway2_gallop_side_1
+16.72 shot anim_sway2_gallop_side_2
+16.82 shot anim_sway2_gallop_side_3
+16.92 shot anim_sway2_gallop_side_4
+17.02 shot anim_sway2_gallop_side_5
+17.12 shot anim_sway2_gallop_side_6
+17.22 shot anim_sway2_gallop_side_7
+17.32 shot anim_sway2_gallop_side_8
+# ---- from behind and above
+17.36 BSSwayCam 180 520 230 120
+17.42 shot anim_sway2_gallop_behind_1
+17.52 shot anim_sway2_gallop_behind_2
+17.62 shot anim_sway2_gallop_behind_3
+17.72 shot anim_sway2_gallop_behind_4
+17.82 shot anim_sway2_gallop_behind_5
+17.92 shot anim_sway2_gallop_behind_6
+# ---- as the player sees it: the game's own camera
+17.96 BSSwayCam 0 0 0 0
+18.02 shot anim_sway2_gallop_game_1
+18.12 shot anim_sway2_gallop_game_2
+18.16 BSSwayStatus
+18.17 BSSwayExpect cloak stream 0.95 1
+18.18 BSSwayExpect cloak under_min 12 75
+18.19 BSSwayExpect cloak under_max 12 75
+18.20 BSSwayExpect cloak_left under_min 12 75
+18.21 BSSwayExpect cloak_right under_min 12 75
+18.22 BSSwayExpect cloak deep_max 0 10
+18.24 BSSwayCam 90 560 130 110
+18.3 BSSlomo 1
+# ---- the stop: the drive ends at 20.0
+19.84 BSSlomo 0.1
+19.9 shot anim_sway2_stop_1
+20.05 shot anim_sway2_stop_2
+20.2 shot anim_sway2_stop_3
+20.35 shot anim_sway2_stop_4
+20.5 shot anim_sway2_stop_5
+20.65 shot anim_sway2_stop_6
+20.8 shot anim_sway2_stop_7
+20.95 shot anim_sway2_stop_8
+21.0 BSSlomo 1
+23.6 BSSwayStatus
+23.7 BSSwayExpect cloak rest 0 1.5
+23.8 BSSwayExpect cloak_left rest 0 1.5
+23.9 BSSwayExpect cloak_right rest 0 1.5
+24.0 BSSwayExpect cloak deep_max 0 10
+24.1 BSSwayExpect mount.tail rest 0 1.5
+24.2 shot anim_sway2_stop_9_rest
+# ---- for comparison, A: what the first hand-over proposed and could not run (travel 0.08, no weight, no stream)
+24.5 BSSwaySet Hero cloak* weight 0
+24.52 BSSwaySet Hero cloak* stream.from_cm_s 99999
+24.54 BSSwaySet Hero cloak* stream.full_cm_s 100000
+24.56 BSSwaySet Hero cloak* travel 0.08
+24.8 BSTeleport 0 0 100 0
+25.0 BSDrive 1 0 0 4.6
+27.5 BSSwayMark
+27.6 BSSlomo 0.1
+27.62 shot anim_sway2_a_travel008_side_1
+27.72 shot anim_sway2_a_travel008_side_2
+27.82 shot anim_sway2_a_travel008_side_3
+27.86 BSSwayCam 180 520 230 120
+27.92 shot anim_sway2_a_travel008_behind_1
+28.02 shot anim_sway2_a_travel008_behind_2
+28.06 BSSwayStatus
+28.08 BSSwayCam 90 560 130 110
+28.1 BSSlomo 1
+31.6 shot anim_sway2_a_travel008_rest
+31.8 BSSwayReload
+# ---- B: a steeper stream with a larger wave
+32.0 BSSwaySet Hero cloak* stream.under_deg 54 40
+32.02 BSSwaySet Hero cloak* stream.wave_deg 2 13
+32.3 BSTeleport 0 0 100 0
+32.5 BSDrive 1 0 0 4.6
+35.0 BSSwayMark
+35.1 BSSlomo 0.1
+35.12 shot anim_sway2_b_steeper_side_1
+35.22 shot anim_sway2_b_steeper_side_2
+35.32 shot anim_sway2_b_steeper_side_3
+35.42 shot anim_sway2_b_steeper_side_4
+35.46 BSSwayCam 180 520 230 120
+35.52 shot anim_sway2_b_steeper_behind_1
+35.62 shot anim_sway2_b_steeper_behind_2
+35.66 BSSwayStatus
+35.68 BSSwayCam 90 560 130 110
+35.7 BSSlomo 1
+39.2 shot anim_sway2_b_steeper_rest
+39.4 BSSwayReload
+# ---- C: lighter: less weight, a flatter stream with a small wave
+39.6 BSSwaySet Hero cloak* weight 0.05 0.3
+39.62 BSSwaySet Hero cloak* stream.under_deg 34 22
+39.64 BSSwaySet Hero cloak* stream.wave_deg 1 5
+39.9 BSTeleport 0 0 100 0
+40.1 BSDrive 1 0 0 4.6
+42.6 BSSwayMark
+42.7 BSSlomo 0.1
+42.72 shot anim_sway2_c_lighter_side_1
+42.82 shot anim_sway2_c_lighter_side_2
+42.92 shot anim_sway2_c_lighter_side_3
+42.96 BSSwayCam 180 520 230 120
+43.02 shot anim_sway2_c_lighter_behind_1
+43.12 shot anim_sway2_c_lighter_behind_2
+43.16 BSSwayStatus
+43.18 BSSwayCam 90 560 130 110
+43.2 BSSlomo 1
+46.8 shot anim_sway2_c_lighter_rest
+47.0 BSSwayReload
+# ---- out of the saddle, with the file's numbers again
+47.4 BSSwayMark
+47.6 BSDismount
+50.0 BSSwayExpect cloak deep_max 0 10
+51.2 BSSwayExpect cloak rest 0 100
+51.4 BSSwayCam 0 0 0 0
+51.8 quit

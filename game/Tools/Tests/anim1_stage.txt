@@ -1,0 +1,67 @@
+#! -Extra -BSSaveSlot=Test_anim1_stage
+0.50 BSUIScale 1.0
+0.70 BSAIOnline 0
+0.90 BSSaveWipe
+1.10 BSCombatClass cl_mage
+1.20 BSBody human m cl_mage
+1.30 BSGear class 0
+1.50 BSCombatHealth 999
+1.80 BSDev goto 72131 -48777 12
+11.80 BSTeleport 72131 -48777 17273 12.1
+12.30 BSLook 12 -12
+13.30 BSWhere
+13.60 BSDrive 1 0 0 6
+20.10 BSSwimStatus
+20.30 BSWhere
+20.50 shot anim1_stage_1_swimming_1_in_the_world
+20.70 BSSaveNow
+21.00 BSUITitle 1
+23.50 BSUIType Lantern
+24.10 BSUIKey Enter
+26.60 BSUIState
+26.80 shot anim1_stage_1_swimming_2_hero_list
+27.10 BSUIClick create.panel 0.5 0.4072
+29.60 BSUIState
+29.80 shot anim1_stage_1_swimming_2_new_hero
+30.20 BSUITitle 0
+31.00 BSSaveLoad
+35.00 BSWhere
+35.30 BSSwimStatus
+35.50 shot anim1_stage_1_swimming_3_loaded
+36.00 BSTeleport 72131 -48777 17273 12.1
+36.50 BSLook 12 -12
+36.80 BSMount
+39.80 BSWhere
+40.00 shot anim1_stage_2_riding_1_in_the_world
+40.20 BSSaveNow
+40.50 BSUITitle 1
+43.00 BSUIState
+43.20 shot anim1_stage_2_riding_2_hero_list
+43.60 BSUITitle 0
+44.40 BSSaveLoad
+48.40 BSWhere
+48.70 BSSwimStatus
+48.90 shot anim1_stage_2_riding_3_loaded
+49.20 BSDismount
+49.70 BSGlideGrant 1
+50.00 BSDev goto 82064 -42826 164.5 exact 20600
+60.00 BSTeleport 82064 -42826 20652 164.5
+60.50 BSLook 164.5 -16
+61.50 BSWhere
+61.90 BSGlideBegin
+62.00 BSDrive 1 0 0 2.5
+64.60 BSGlideStatus
+64.70 BSWhere
+64.90 shot anim1_stage_3_gliding_1_in_the_world
+65.10 BSSaveNow
+65.40 BSUITitle 1
+67.90 BSUIState
+68.10 shot anim1_stage_3_gliding_2_hero_list
+68.50 BSUITitle 0
+69.30 BSSaveLoad
+73.30 BSWhere
+73.60 BSSwimStatus
+73.80 shot anim1_stage_3_gliding_3_loaded
+74.10 BSGlideGrant 0
+74.40 BSSaveWipe
+74.90 quit

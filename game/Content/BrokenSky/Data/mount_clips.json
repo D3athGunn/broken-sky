@@ -1,0 +1,2077 @@
+{
+ "what": "The mounts' clips (and the same bodies' as wild creatures) and the heroes' riding clips: lengths and named times, written by assets/mounts/riding-horse/anim/source/scripts/bl_export.py, one entry per mount. Do not edit by hand.",
+ "units": "seconds from the clip's start; speeds are cm/s (the ground speed at which a gait's hooves stand still); a loop's hoof_down_* times are within one stride, which starts on the left hind hoof's touch-down",
+ "mounts": {
+  "RidingHorse": {
+   "folder": "/Game/BrokenSky/Mounts/RidingHorse/Animations",
+   "skeleton": "/Game/BrokenSky/Mounts/RidingHorse/SKEL_RidingHorse",
+   "clips": [
+    {
+     "name": "Idle",
+     "asset": "A_RidingHorse_Idle",
+     "seconds": 6.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Walk",
+     "asset": "A_RidingHorse_Walk",
+     "seconds": 0.9,
+     "loop": true,
+     "ground_speed_cm_s": 170.0,
+     "times": {
+      "hoof_down_LF_s": 0.225,
+      "hoof_down_RF_s": 0.675,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.45
+     }
+    },
+    {
+     "name": "Trot",
+     "asset": "A_RidingHorse_Trot",
+     "seconds": 0.6,
+     "loop": true,
+     "ground_speed_cm_s": 420.0,
+     "times": {
+      "hoof_down_LF_s": 0.3,
+      "hoof_down_RF_s": 0.0,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.3
+     }
+    },
+    {
+     "name": "Gallop",
+     "asset": "A_RidingHorse_Gallop",
+     "seconds": 0.5,
+     "loop": true,
+     "ground_speed_cm_s": 1150.0,
+     "times": {
+      "hoof_down_LF_s": 0.19,
+      "hoof_down_RF_s": 0.265,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.055
+     }
+    },
+    {
+     "name": "Back",
+     "asset": "A_RidingHorse_Back",
+     "seconds": 0.6,
+     "loop": true,
+     "ground_speed_cm_s": 200.0,
+     "times": {
+      "hoof_down_LF_s": 0.3,
+      "hoof_down_RF_s": 0.0,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.3
+     }
+    },
+    {
+     "name": "BendLeft",
+     "asset": "A_RidingHorse_BendLeft",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "BendRight",
+     "asset": "A_RidingHorse_BendRight",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "JumpStart",
+     "asset": "A_RidingHorse_JumpStart",
+     "seconds": 0.4,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "push_s": 0.1333
+     }
+    },
+    {
+     "name": "JumpAir",
+     "asset": "A_RidingHorse_JumpAir",
+     "seconds": 1.0,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "apex_s": 0.5,
+      "rising_s": 0.23
+     }
+    },
+    {
+     "name": "JumpLand",
+     "asset": "A_RidingHorse_JumpLand",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "touch_s": 0.0,
+      "hind_down_s": 0.08
+     }
+    },
+    {
+     "name": "Appear",
+     "asset": "A_RidingHorse_Appear",
+     "seconds": 0.7,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hoof_down_RF_s": 0.23,
+      "settled_s": 0.53
+     }
+    },
+    {
+     "name": "Graze",
+     "asset": "A_RidingHorse_Graze",
+     "seconds": 8.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Alert",
+     "asset": "A_RidingHorse_Alert",
+     "seconds": 4.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hoof_down_LF_s": 3.6
+     }
+    },
+    {
+     "name": "WalkLoose",
+     "asset": "A_RidingHorse_WalkLoose",
+     "seconds": 0.9333,
+     "loop": true,
+     "ground_speed_cm_s": 160.0,
+     "times": {
+      "hoof_down_LF_s": 0.2333,
+      "hoof_down_RF_s": 0.7,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.4667
+     }
+    },
+    {
+     "name": "Hit",
+     "asset": "A_RidingHorse_Hit",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "peak_s": 0.1
+     }
+    },
+    {
+     "name": "Death",
+     "asset": "A_RidingHorse_Death",
+     "seconds": 1.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "fold_s": 0.33,
+      "down_s": 0.99,
+      "still_s": 1.4
+     },
+     "ends": "lying on its left side: hold the last frame"
+    }
+   ],
+   "creature_clips": {
+    "idle": "Idle",
+    "graze": "Graze",
+    "alert": "Alert",
+    "walk": "WalkLoose",
+    "gallop": "Gallop",
+    "hit": "Hit",
+    "death": "Death"
+   },
+   "rider": {
+    "folder": "/Game/BrokenSky/Characters/Hero/Animations",
+    "clips": [
+     {
+      "name": "RideIdle",
+      "asset": "A_Hero_RideIdle",
+      "seconds": 4.0,
+      "loop": true,
+      "ground_speed_cm_s": 0.0,
+      "times": {},
+      "rides": "Idle"
+     },
+     {
+      "name": "RideWalk",
+      "asset": "A_Hero_RideWalk",
+      "seconds": 0.9,
+      "loop": true,
+      "ground_speed_cm_s": 0.0,
+      "times": {},
+      "rides": "Walk"
+     },
+     {
+      "name": "RideTrot",
+      "asset": "A_Hero_RideTrot",
+      "seconds": 0.6,
+      "loop": true,
+      "ground_speed_cm_s": 0.0,
+      "times": {},
+      "rides": "Trot"
+     },
+     {
+      "name": "RideGallop",
+      "asset": "A_Hero_RideGallop",
+      "seconds": 0.5,
+      "loop": true,
+      "ground_speed_cm_s": 0.0,
+      "times": {},
+      "rides": "Gallop"
+     },
+     {
+      "name": "RideJump",
+      "asset": "A_Hero_RideJump",
+      "seconds": 1.0,
+      "loop": false,
+      "ground_speed_cm_s": 0.0,
+      "times": {
+       "apex_s": 0.5
+      },
+      "rides": "JumpAir"
+     },
+     {
+      "name": "MountUp",
+      "asset": "A_Hero_MountUp",
+      "seconds": 0.7,
+      "loop": false,
+      "ground_speed_cm_s": 0.0,
+      "times": {
+       "push_off_s": 0.21,
+       "seated_s": 0.6
+      },
+      "rides": "Idle"
+     },
+     {
+      "name": "Dismount",
+      "asset": "A_Hero_Dismount",
+      "seconds": 0.8,
+      "loop": false,
+      "ground_speed_cm_s": 0.0,
+      "times": {
+       "land_s": 0.42,
+       "standing_s": 0.6
+      },
+      "rides": "Idle"
+     }
+    ]
+   }
+  },
+  "WhiteStag": {
+   "folder": "/Game/BrokenSky/Mounts/WhiteStag/Animations",
+   "skeleton": "/Game/BrokenSky/Mounts/WhiteStag/SKEL_WhiteStag",
+   "clips": [
+    {
+     "name": "Idle",
+     "asset": "A_WhiteStag_Idle",
+     "seconds": 6.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Walk",
+     "asset": "A_WhiteStag_Walk",
+     "seconds": 0.8667,
+     "loop": true,
+     "ground_speed_cm_s": 160.0,
+     "times": {
+      "hoof_down_LF_s": 0.2167,
+      "hoof_down_RF_s": 0.65,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.4333
+     }
+    },
+    {
+     "name": "Trot",
+     "asset": "A_WhiteStag_Trot",
+     "seconds": 0.6,
+     "loop": true,
+     "ground_speed_cm_s": 420.0,
+     "times": {
+      "hoof_down_LF_s": 0.3,
+      "hoof_down_RF_s": 0.0,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.3
+     }
+    },
+    {
+     "name": "Gallop",
+     "asset": "A_WhiteStag_Gallop",
+     "seconds": 0.5,
+     "loop": true,
+     "ground_speed_cm_s": 1150.0,
+     "times": {
+      "hoof_down_LF_s": 0.18,
+      "hoof_down_RF_s": 0.23,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.02
+     }
+    },
+    {
+     "name": "Back",
+     "asset": "A_WhiteStag_Back",
+     "seconds": 0.6,
+     "loop": true,
+     "ground_speed_cm_s": 180.0,
+     "times": {
+      "hoof_down_LF_s": 0.3,
+      "hoof_down_RF_s": 0.0,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.3
+     }
+    },
+    {
+     "name": "BendLeft",
+     "asset": "A_WhiteStag_BendLeft",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "BendRight",
+     "asset": "A_WhiteStag_BendRight",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "JumpStart",
+     "asset": "A_WhiteStag_JumpStart",
+     "seconds": 0.4,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "push_s": 0.1333
+     }
+    },
+    {
+     "name": "JumpAir",
+     "asset": "A_WhiteStag_JumpAir",
+     "seconds": 1.0,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "apex_s": 0.5,
+      "rising_s": 0.23
+     }
+    },
+    {
+     "name": "JumpLand",
+     "asset": "A_WhiteStag_JumpLand",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "touch_s": 0.0,
+      "hind_down_s": 0.08
+     }
+    },
+    {
+     "name": "Appear",
+     "asset": "A_WhiteStag_Appear",
+     "seconds": 0.7,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hoof_down_RF_s": 0.23,
+      "settled_s": 0.53
+     }
+    },
+    {
+     "name": "Graze",
+     "asset": "A_WhiteStag_Graze",
+     "seconds": 8.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Alert",
+     "asset": "A_WhiteStag_Alert",
+     "seconds": 4.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hoof_down_LF_s": 3.6
+     }
+    },
+    {
+     "name": "WalkLoose",
+     "asset": "A_WhiteStag_WalkLoose",
+     "seconds": 0.9,
+     "loop": true,
+     "ground_speed_cm_s": 150.0,
+     "times": {
+      "hoof_down_LF_s": 0.225,
+      "hoof_down_RF_s": 0.675,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.45
+     }
+    },
+    {
+     "name": "Hit",
+     "asset": "A_WhiteStag_Hit",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "peak_s": 0.1
+     }
+    },
+    {
+     "name": "Death",
+     "asset": "A_WhiteStag_Death",
+     "seconds": 1.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "fold_s": 0.33,
+      "down_s": 0.99,
+      "still_s": 1.4
+     },
+     "ends": "lying on its left side: hold the last frame"
+    },
+    {
+     "name": "DeathBare",
+     "asset": "A_WhiteStag_DeathBare",
+     "seconds": 1.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "fold_s": 0.33,
+      "down_s": 0.99,
+      "still_s": 1.4
+     },
+     "ends": "lying on its left side, for the body without what grows on its head: hold the last frame"
+    }
+   ],
+   "creature_clips": {
+    "idle": "Idle",
+    "browse": "Graze",
+    "alert": "Alert",
+    "walk": "WalkLoose",
+    "bound": "Gallop",
+    "hit": "Hit",
+    "death": "Death",
+    "variants": {
+     "Hind": {
+      "death": "DeathBare"
+     }
+    }
+   },
+   "rider": {
+    "uses_the_riding_set_of": "riding-horse"
+   }
+  },
+  "WarBoar": {
+   "folder": "/Game/BrokenSky/Mounts/WarBoar/Animations",
+   "skeleton": "/Game/BrokenSky/Mounts/WarBoar/SKEL_WarBoar",
+   "clips": [
+    {
+     "name": "Idle",
+     "asset": "A_WarBoar_Idle",
+     "seconds": 6.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Walk",
+     "asset": "A_WarBoar_Walk",
+     "seconds": 0.6,
+     "loop": true,
+     "ground_speed_cm_s": 160.0,
+     "times": {
+      "hoof_down_LF_s": 0.15,
+      "hoof_down_RF_s": 0.45,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.3
+     }
+    },
+    {
+     "name": "Trot",
+     "asset": "A_WarBoar_Trot",
+     "seconds": 0.4,
+     "loop": true,
+     "ground_speed_cm_s": 360.0,
+     "times": {
+      "hoof_down_LF_s": 0.2,
+      "hoof_down_RF_s": 0.0,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.2
+     }
+    },
+    {
+     "name": "Gallop",
+     "asset": "A_WarBoar_Gallop",
+     "seconds": 0.4,
+     "loop": true,
+     "ground_speed_cm_s": 830.0,
+     "times": {
+      "hoof_down_LF_s": 0.16,
+      "hoof_down_RF_s": 0.208,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.032
+     }
+    },
+    {
+     "name": "Back",
+     "asset": "A_WarBoar_Back",
+     "seconds": 0.5333,
+     "loop": true,
+     "ground_speed_cm_s": 130.0,
+     "times": {
+      "hoof_down_LF_s": 0.2667,
+      "hoof_down_RF_s": 0.0,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.2667
+     }
+    },
+    {
+     "name": "BendLeft",
+     "asset": "A_WarBoar_BendLeft",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "BendRight",
+     "asset": "A_WarBoar_BendRight",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "JumpStart",
+     "asset": "A_WarBoar_JumpStart",
+     "seconds": 0.4,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "push_s": 0.1333
+     }
+    },
+    {
+     "name": "JumpAir",
+     "asset": "A_WarBoar_JumpAir",
+     "seconds": 1.0,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "apex_s": 0.5,
+      "rising_s": 0.23
+     }
+    },
+    {
+     "name": "JumpLand",
+     "asset": "A_WarBoar_JumpLand",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "touch_s": 0.0,
+      "hind_down_s": 0.08
+     }
+    },
+    {
+     "name": "Appear",
+     "asset": "A_WarBoar_Appear",
+     "seconds": 0.7,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hoof_down_RF_s": 0.23,
+      "settled_s": 0.53
+     }
+    },
+    {
+     "name": "Graze",
+     "asset": "A_WarBoar_Graze",
+     "seconds": 8.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Alert",
+     "asset": "A_WarBoar_Alert",
+     "seconds": 4.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hoof_down_LF_s": 3.6
+     }
+    },
+    {
+     "name": "WalkLoose",
+     "asset": "A_WarBoar_WalkLoose",
+     "seconds": 0.6,
+     "loop": true,
+     "ground_speed_cm_s": 160.0,
+     "times": {
+      "hoof_down_LF_s": 0.15,
+      "hoof_down_RF_s": 0.45,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.3
+     }
+    },
+    {
+     "name": "Hit",
+     "asset": "A_WarBoar_Hit",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "peak_s": 0.1
+     }
+    },
+    {
+     "name": "Death",
+     "asset": "A_WarBoar_Death",
+     "seconds": 1.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "fold_s": 0.33,
+      "down_s": 0.99,
+      "still_s": 1.4
+     },
+     "ends": "lying on its left side: hold the last frame"
+    },
+    {
+     "name": "WalkSheep",
+     "asset": "A_WarBoar_WalkSheep",
+     "seconds": 0.6,
+     "loop": true,
+     "ground_speed_cm_s": 150.0,
+     "times": {
+      "hoof_down_LF_s": 0.15,
+      "hoof_down_RF_s": 0.45,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.3
+     }
+    },
+    {
+     "name": "Charge",
+     "asset": "A_WarBoar_Charge",
+     "seconds": 0.4,
+     "loop": true,
+     "ground_speed_cm_s": 830.0,
+     "times": {
+      "hoof_down_LF_s": 0.16,
+      "hoof_down_RF_s": 0.208,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.032
+     }
+    },
+    {
+     "name": "ChargeTell",
+     "asset": "A_WarBoar_ChargeTell",
+     "seconds": 0.8,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "paw_1_s": 0.22,
+      "paw_2_s": 0.52,
+      "go_s": 0.8
+     },
+     "ends": "head down, where Charge begins"
+    },
+    {
+     "name": "Gore",
+     "asset": "A_WarBoar_Gore",
+     "seconds": 0.8,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hit_s": 0.33
+     }
+    },
+    {
+     "name": "GrazeSheep",
+     "asset": "A_WarBoar_GrazeSheep",
+     "seconds": 8.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    }
+   ],
+   "creature_clips": {
+    "idle": "Idle",
+    "root": "Graze",
+    "walk": "WalkLoose",
+    "trot": "Trot",
+    "run": "Gallop",
+    "alert": "Alert",
+    "attack": "Gore",
+    "charge_tell": "ChargeTell",
+    "charge": "Charge",
+    "hit": "Hit",
+    "death": "Death",
+    "variants": {
+     "Sheep": {
+      "graze": "GrazeSheep",
+      "walk": "WalkSheep"
+     }
+    }
+   },
+   "rider": {
+    "folder": "/Game/BrokenSky/Characters/Hero/Animations",
+    "clips": [
+     {
+      "name": "RideIdle",
+      "asset": "A_Hero_WarBoar_RideIdle",
+      "seconds": 4.0,
+      "loop": true,
+      "ground_speed_cm_s": 0.0,
+      "times": {},
+      "rides": "Idle"
+     },
+     {
+      "name": "RideWalk",
+      "asset": "A_Hero_WarBoar_RideWalk",
+      "seconds": 0.9,
+      "loop": true,
+      "ground_speed_cm_s": 0.0,
+      "times": {},
+      "rides": "Walk"
+     },
+     {
+      "name": "RideTrot",
+      "asset": "A_Hero_WarBoar_RideTrot",
+      "seconds": 0.6,
+      "loop": true,
+      "ground_speed_cm_s": 0.0,
+      "times": {},
+      "rides": "Trot"
+     },
+     {
+      "name": "RideGallop",
+      "asset": "A_Hero_WarBoar_RideGallop",
+      "seconds": 0.5,
+      "loop": true,
+      "ground_speed_cm_s": 0.0,
+      "times": {},
+      "rides": "Gallop"
+     },
+     {
+      "name": "RideJump",
+      "asset": "A_Hero_WarBoar_RideJump",
+      "seconds": 1.0,
+      "loop": false,
+      "ground_speed_cm_s": 0.0,
+      "times": {
+       "apex_s": 0.5
+      },
+      "rides": "JumpAir"
+     },
+     {
+      "name": "MountUp",
+      "asset": "A_Hero_WarBoar_MountUp",
+      "seconds": 0.7,
+      "loop": false,
+      "ground_speed_cm_s": 0.0,
+      "times": {
+       "push_off_s": 0.21,
+       "seated_s": 0.6
+      },
+      "rides": "Idle"
+     },
+     {
+      "name": "Dismount",
+      "asset": "A_Hero_WarBoar_Dismount",
+      "seconds": 0.8,
+      "loop": false,
+      "ground_speed_cm_s": 0.0,
+      "times": {
+       "land_s": 0.42,
+       "standing_s": 0.6
+      },
+      "rides": "Idle"
+     }
+    ]
+   }
+  },
+  "Wyrmling": {
+   "folder": "/Game/BrokenSky/Mounts/Wyrmling/Animations",
+   "skeleton": "/Game/BrokenSky/Mounts/Wyrmling/SKEL_Wyrmling",
+   "clips": [
+    {
+     "name": "Idle",
+     "asset": "A_Wyrmling_Idle",
+     "seconds": 6.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Walk",
+     "asset": "A_Wyrmling_Walk",
+     "seconds": 0.9333,
+     "loop": true,
+     "ground_speed_cm_s": 150.0,
+     "times": {
+      "hoof_down_LF_s": 0.3733,
+      "hoof_down_RF_s": 0.84,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.4667
+     }
+    },
+    {
+     "name": "Trot",
+     "asset": "A_Wyrmling_Trot",
+     "seconds": 0.6,
+     "loop": true,
+     "ground_speed_cm_s": 360.0,
+     "times": {
+      "hoof_down_LF_s": 0.3,
+      "hoof_down_RF_s": 0.0,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.3
+     }
+    },
+    {
+     "name": "Gallop",
+     "asset": "A_Wyrmling_Gallop",
+     "seconds": 0.4,
+     "loop": true,
+     "ground_speed_cm_s": 850.0,
+     "times": {
+      "hoof_down_LF_s": 0.2,
+      "hoof_down_RF_s": 0.0,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.2
+     }
+    },
+    {
+     "name": "Back",
+     "asset": "A_Wyrmling_Back",
+     "seconds": 0.7333,
+     "loop": true,
+     "ground_speed_cm_s": 120.0,
+     "times": {
+      "hoof_down_LF_s": 0.3667,
+      "hoof_down_RF_s": 0.0,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.3667
+     }
+    },
+    {
+     "name": "BendLeft",
+     "asset": "A_Wyrmling_BendLeft",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "BendRight",
+     "asset": "A_Wyrmling_BendRight",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "JumpStart",
+     "asset": "A_Wyrmling_JumpStart",
+     "seconds": 0.4,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "push_s": 0.1333
+     }
+    },
+    {
+     "name": "JumpAir",
+     "asset": "A_Wyrmling_JumpAir",
+     "seconds": 1.0,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "apex_s": 0.5,
+      "rising_s": 0.23
+     }
+    },
+    {
+     "name": "JumpLand",
+     "asset": "A_Wyrmling_JumpLand",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "touch_s": 0.0,
+      "hind_down_s": 0.08
+     }
+    },
+    {
+     "name": "Appear",
+     "asset": "A_Wyrmling_Appear",
+     "seconds": 0.7,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hoof_down_RF_s": 0.23,
+      "settled_s": 0.53
+     }
+    },
+    {
+     "name": "Alert",
+     "asset": "A_Wyrmling_Alert",
+     "seconds": 4.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "WalkLoose",
+     "asset": "A_Wyrmling_WalkLoose",
+     "seconds": 0.8667,
+     "loop": true,
+     "ground_speed_cm_s": 170.0,
+     "times": {
+      "hoof_down_LF_s": 0.3467,
+      "hoof_down_RF_s": 0.78,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.4333
+     }
+    },
+    {
+     "name": "Hit",
+     "asset": "A_Wyrmling_Hit",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "peak_s": 0.1
+     }
+    },
+    {
+     "name": "Death",
+     "asset": "A_Wyrmling_Death",
+     "seconds": 1.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "fold_s": 0.33,
+      "down_s": 0.99,
+      "still_s": 1.4
+     },
+     "ends": "lying on its left side: hold the last frame"
+    },
+    {
+     "name": "Bask",
+     "asset": "A_Wyrmling_Bask",
+     "seconds": 8.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Bite",
+     "asset": "A_Wyrmling_Bite",
+     "seconds": 0.8,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hit_s": 0.33
+     }
+    },
+    {
+     "name": "TailSweep",
+     "asset": "A_Wyrmling_TailSweep",
+     "seconds": 1.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "go_s": 0.7,
+      "hit_s": 0.8,
+      "swept_s": 0.9
+     }
+    },
+    {
+     "name": "EmberSpit",
+     "asset": "A_Wyrmling_EmberSpit",
+     "seconds": 1.7,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "go_s": 1.0,
+      "fire_s": 1.07
+     }
+    }
+   ],
+   "creature_clips": {
+    "idle": "Idle",
+    "bask": "Bask",
+    "walk": "WalkLoose",
+    "trot": "Trot",
+    "run": "Gallop",
+    "alert": "Alert",
+    "attack": "Bite",
+    "bite": "Bite",
+    "tail sweep": "TailSweep",
+    "spit": "EmberSpit",
+    "hit": "Hit",
+    "death": "Death"
+   },
+   "rider": {
+    "uses_the_riding_set_of": "riding-horse"
+   }
+  },
+  "RiftStrider": {
+   "folder": "/Game/BrokenSky/Mounts/RiftStrider/Animations",
+   "skeleton": "/Game/BrokenSky/Mounts/RidingHorse/SKEL_RidingHorse",
+   "clips": [
+    {
+     "name": "Idle",
+     "asset": "A_RiftStrider_Idle",
+     "seconds": 6.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Walk",
+     "asset": "A_RiftStrider_Walk",
+     "seconds": 1.2,
+     "loop": true,
+     "ground_speed_cm_s": 120.0,
+     "times": {
+      "hoof_down_LF_s": 0.3,
+      "hoof_down_RF_s": 0.9,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.6
+     }
+    },
+    {
+     "name": "Trot",
+     "asset": "A_RiftStrider_Trot",
+     "seconds": 0.6,
+     "loop": true,
+     "ground_speed_cm_s": 450.0,
+     "times": {
+      "hoof_down_LF_s": 0.15,
+      "hoof_down_RF_s": 0.45,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.3
+     }
+    },
+    {
+     "name": "Gallop",
+     "asset": "A_RiftStrider_Gallop",
+     "seconds": 0.5,
+     "loop": true,
+     "ground_speed_cm_s": 850.0,
+     "times": {
+      "hoof_down_LF_s": 0.18,
+      "hoof_down_RF_s": 0.26,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.08
+     }
+    },
+    {
+     "name": "Back",
+     "asset": "A_RiftStrider_Back",
+     "seconds": 0.8667,
+     "loop": true,
+     "ground_speed_cm_s": 80.0,
+     "times": {
+      "hoof_down_LF_s": 0.4333,
+      "hoof_down_RF_s": 0.0,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.4333
+     }
+    },
+    {
+     "name": "BendLeft",
+     "asset": "A_RiftStrider_BendLeft",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "BendRight",
+     "asset": "A_RiftStrider_BendRight",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "JumpStart",
+     "asset": "A_RiftStrider_JumpStart",
+     "seconds": 0.4,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "push_s": 0.1333
+     }
+    },
+    {
+     "name": "JumpAir",
+     "asset": "A_RiftStrider_JumpAir",
+     "seconds": 1.0,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "apex_s": 0.5,
+      "rising_s": 0.23
+     }
+    },
+    {
+     "name": "JumpLand",
+     "asset": "A_RiftStrider_JumpLand",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "touch_s": 0.0,
+      "hind_down_s": 0.08
+     }
+    },
+    {
+     "name": "Appear",
+     "asset": "A_RiftStrider_Appear",
+     "seconds": 0.7,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hoof_down_RF_s": 0.23,
+      "settled_s": 0.53
+     }
+    },
+    {
+     "name": "Alert",
+     "asset": "A_RiftStrider_Alert",
+     "seconds": 4.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "WalkLoose",
+     "asset": "A_RiftStrider_WalkLoose",
+     "seconds": 1.1333,
+     "loop": true,
+     "ground_speed_cm_s": 150.0,
+     "times": {
+      "hoof_down_LF_s": 0.2833,
+      "hoof_down_RF_s": 0.85,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.5667
+     }
+    },
+    {
+     "name": "Hit",
+     "asset": "A_RiftStrider_Hit",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "peak_s": 0.1
+     }
+    },
+    {
+     "name": "Death",
+     "asset": "A_RiftStrider_Death",
+     "seconds": 1.8,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "fold_s": 0.2,
+      "down_s": 1.2,
+      "still_s": 1.65
+     },
+     "ends": "couched upright on its folded legs, the head sunk: hold the last frame"
+    },
+    {
+     "name": "Scrape",
+     "asset": "A_RiftStrider_Scrape",
+     "seconds": 8.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Strike",
+     "asset": "A_RiftStrider_Strike",
+     "seconds": 1.0,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hit_s": 0.4
+     }
+    },
+    {
+     "name": "Stamp",
+     "asset": "A_RiftStrider_Stamp",
+     "seconds": 2.1,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "go_s": 1.2,
+      "hit_s": 1.3
+     }
+    },
+    {
+     "name": "Flare",
+     "asset": "A_RiftStrider_Flare",
+     "seconds": 2.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "go_s": 1.5,
+      "hit_s": 1.6
+     }
+    }
+   ],
+   "creature_clips": {
+    "idle": "Idle",
+    "scrape": "Scrape",
+    "walk": "WalkLoose",
+    "run": "Trot",
+    "gallop": "Gallop",
+    "alert": "Alert",
+    "rumble": "Alert",
+    "attack": "Strike",
+    "stamp": "Stamp",
+    "flare": "Flare",
+    "hit": "Hit",
+    "death": "Death"
+   },
+   "rider": {
+    "uses_the_riding_set_of": "riding-horse"
+   }
+  },
+  "Humanoid": {
+   "folder": "/Game/BrokenSky/Mounts/Humanoid/Animations",
+   "skeleton": "/Game/BrokenSky/Characters/Hero/SKEL_Hero",
+   "clips": [
+    {
+     "name": "Idle",
+     "asset": "A_Humanoid_Idle",
+     "seconds": 11.6,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Walk",
+     "asset": "A_Humanoid_Walk",
+     "seconds": 1.1333,
+     "loop": true,
+     "ground_speed_cm_s": 160.0,
+     "times": {}
+    },
+    {
+     "name": "Trot",
+     "asset": "A_Humanoid_Trot",
+     "seconds": 0.5667,
+     "loop": true,
+     "ground_speed_cm_s": 600.0,
+     "times": {}
+    },
+    {
+     "name": "Back",
+     "asset": "A_Humanoid_Back",
+     "seconds": 0.5667,
+     "loop": true,
+     "ground_speed_cm_s": 360.0,
+     "times": {}
+    },
+    {
+     "name": "Attack",
+     "asset": "A_Humanoid_Attack",
+     "seconds": 1.2,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hit_s": 0.5333
+     }
+    },
+    {
+     "name": "Shot",
+     "asset": "A_Humanoid_Shot",
+     "seconds": 1.1,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hit_s": 0.5667
+     }
+    },
+    {
+     "name": "Hit",
+     "asset": "A_Humanoid_Hit",
+     "seconds": 0.4667,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Death",
+     "asset": "A_Humanoid_Death",
+     "seconds": 1.4,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Whistle",
+     "asset": "A_Humanoid_Whistle",
+     "seconds": 1.4,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    }
+   ],
+   "creature_clips": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "run": "Trot",
+    "attack": "Attack",
+    "hit": "Hit",
+    "death": "Death",
+    "pick swing": "Attack",
+    "sledge swing": "Attack",
+    "aimed shot": "Shot",
+    "call": "Whistle"
+   },
+   "rider": {},
+   "made_by": "game/Tools/Combat/make_humanoid_body.py (the heroes' clips; not from a mount's export)"
+  },
+  "HumanoidShot": {
+   "folder": "/Game/BrokenSky/Mounts/Humanoid/Animations",
+   "skeleton": "/Game/BrokenSky/Characters/Hero/SKEL_Hero",
+   "clips": [
+    {
+     "name": "Idle",
+     "asset": "A_Humanoid_Idle",
+     "seconds": 11.6,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Walk",
+     "asset": "A_Humanoid_Walk",
+     "seconds": 1.1333,
+     "loop": true,
+     "ground_speed_cm_s": 160.0,
+     "times": {}
+    },
+    {
+     "name": "Trot",
+     "asset": "A_Humanoid_Trot",
+     "seconds": 0.5667,
+     "loop": true,
+     "ground_speed_cm_s": 600.0,
+     "times": {}
+    },
+    {
+     "name": "Back",
+     "asset": "A_Humanoid_Back",
+     "seconds": 0.5667,
+     "loop": true,
+     "ground_speed_cm_s": 360.0,
+     "times": {}
+    },
+    {
+     "name": "Attack",
+     "asset": "A_Humanoid_Attack",
+     "seconds": 1.2,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hit_s": 0.5333
+     }
+    },
+    {
+     "name": "Shot",
+     "asset": "A_Humanoid_Shot",
+     "seconds": 1.1,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hit_s": 0.5667
+     }
+    },
+    {
+     "name": "Hit",
+     "asset": "A_Humanoid_Hit",
+     "seconds": 0.4667,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Death",
+     "asset": "A_Humanoid_Death",
+     "seconds": 1.4,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Whistle",
+     "asset": "A_Humanoid_Whistle",
+     "seconds": 1.4,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    }
+   ],
+   "creature_clips": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "run": "Trot",
+    "attack": "Shot",
+    "hit": "Hit",
+    "death": "Death",
+    "pick swing": "Attack",
+    "sledge swing": "Attack",
+    "aimed shot": "Shot",
+    "call": "Whistle"
+   },
+   "rider": {},
+   "made_by": "game/Tools/Combat/make_humanoid_body.py (the heroes' clips; not from a mount's export)"
+  },
+  "Driftstone": {
+   "folder": "/Game/BrokenSky/Mounts/Driftstone/Animations",
+   "skeleton": "/Game/BrokenSky/Mounts/Driftstone/SKEL_Driftstone",
+   "clips": [
+    {
+     "name": "Idle",
+     "asset": "A_Driftstone_Idle",
+     "seconds": 4.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Calm",
+     "asset": "A_Driftstone_Calm",
+     "seconds": 16.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Alert",
+     "asset": "A_Driftstone_Alert",
+     "seconds": 4.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Walk",
+     "asset": "A_Driftstone_Walk",
+     "seconds": 4.0,
+     "loop": true,
+     "ground_speed_cm_s": 250.0,
+     "times": {}
+    },
+    {
+     "name": "Trot",
+     "asset": "A_Driftstone_Trot",
+     "seconds": 2.0,
+     "loop": true,
+     "ground_speed_cm_s": 450.0,
+     "times": {}
+    },
+    {
+     "name": "BendLeft",
+     "asset": "A_Driftstone_BendLeft",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "BendRight",
+     "asset": "A_Driftstone_BendRight",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "additive": "reference pose"
+    },
+    {
+     "name": "Attack",
+     "asset": "A_Driftstone_Attack",
+     "seconds": 0.9,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hit_s": 0.4
+     },
+     "layered": "reference pose"
+    },
+    {
+     "name": "Toss",
+     "asset": "A_Driftstone_Toss",
+     "seconds": 1.8,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "go_s": 0.8,
+      "fire_s": 0.9,
+      "regrown_s": 1.6
+     },
+     "layered": "reference pose"
+    },
+    {
+     "name": "Hit",
+     "asset": "A_Driftstone_Hit",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "peak_s": 0.1
+     },
+     "layered": "reference pose"
+    },
+    {
+     "name": "Death",
+     "asset": "A_Driftstone_Death",
+     "seconds": 2.4,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "dark_s": 0.1,
+      "down_s": 0.7,
+      "still_s": 1.8
+     },
+     "ends": "everything lying on the ground, the rune dark: hold the last frame"
+    }
+   ],
+   "creature_clips": {
+    "idle": "Calm",
+    "calm": "Calm",
+    "alert": "Alert",
+    "angry": "Idle",
+    "walk": "Walk",
+    "run": "Trot",
+    "attack": "Attack",
+    "toss": "Toss",
+    "hit": "Hit",
+    "death": "Death",
+    "dead": "Death"
+   },
+   "rider": {},
+   "made_by": "assets/mounts/driftstone/source/scripts/bl_export.py (a body of its own, not a mount)"
+  },
+  "GreyWolf": {
+   "folder": "/Game/BrokenSky/Mounts/GreyWolf/Animations",
+   "skeleton": "/Game/BrokenSky/Mounts/GreyWolf/SKEL_GreyWolf",
+   "clips": [
+    {
+     "name": "Idle",
+     "asset": "A_GreyWolf_Idle",
+     "seconds": 6.0,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Walk",
+     "asset": "A_GreyWolf_Walk",
+     "seconds": 0.6667,
+     "loop": true,
+     "ground_speed_cm_s": 140.0,
+     "times": {
+      "hoof_down_LF_s": 0.1667,
+      "hoof_down_RF_s": 0.5,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.3333
+     }
+    },
+    {
+     "name": "Trot",
+     "asset": "A_GreyWolf_Trot",
+     "seconds": 0.5333,
+     "loop": true,
+     "ground_speed_cm_s": 240.0,
+     "times": {
+      "hoof_down_LF_s": 0.2667,
+      "hoof_down_RF_s": 0.0,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.2667
+     }
+    },
+    {
+     "name": "Hit",
+     "asset": "A_GreyWolf_Hit",
+     "seconds": 0.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "peak_s": 0.1
+     }
+    },
+    {
+     "name": "Death",
+     "asset": "A_GreyWolf_Death",
+     "seconds": 1.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "fold_s": 0.33,
+      "down_s": 0.99,
+      "still_s": 1.4
+     },
+     "ends": "lying on its left side: hold the last frame"
+    },
+    {
+     "name": "Run",
+     "asset": "A_GreyWolf_Run",
+     "seconds": 0.3667,
+     "loop": true,
+     "ground_speed_cm_s": 700.0,
+     "times": {
+      "hoof_down_LF_s": 0.1833,
+      "hoof_down_RF_s": 0.1467,
+      "hoof_down_LH_s": 0.0,
+      "hoof_down_RH_s": 0.0293
+     }
+    },
+    {
+     "name": "LookRound",
+     "asset": "A_GreyWolf_LookRound",
+     "seconds": 4.0,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "ends": "on the idle's first frame"
+    },
+    {
+     "name": "Lunge",
+     "asset": "A_GreyWolf_Lunge",
+     "seconds": 1.6,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "go_s": 0.6,
+      "up_s": 0.72,
+      "land_s": 1.02,
+      "hit_s": 1.1,
+      "down_s": 1.12
+     },
+     "ends": "standing on its rest spots; in place: the game moves it the 6 m from go_s to land_s"
+    },
+    {
+     "name": "Bite",
+     "asset": "A_GreyWolf_Bite",
+     "seconds": 0.8,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "hit_s": 0.33
+     }
+    },
+    {
+     "name": "Howl",
+     "asset": "A_GreyWolf_Howl",
+     "seconds": 3.6,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "howl_s": 0.55,
+      "howl_end_s": 3.05
+     }
+    },
+    {
+     "name": "Dead",
+     "asset": "A_GreyWolf_Dead",
+     "seconds": 0.0667,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "ends": "lying on its left side: the Death's last frame"
+    }
+   ],
+   "creature_clips": {
+    "idle": "Idle",
+    "look": "LookRound",
+    "walk": "Walk",
+    "trot": "Trot",
+    "run": "Run",
+    "attack": "Bite",
+    "lunge": "Lunge",
+    "hit": "Hit",
+    "howl": "Howl",
+    "death": "Death",
+    "dead": "Dead"
+   },
+   "rider": {},
+   "made_by": "assets/mounts/grey-wolf/anim/export/clips.json, by the rule of the riding horse's anim bl_export.py (a body of its own, not a mount; wolf-001)"
+  },
+  "Demon": {
+   "folder": "/Game/BrokenSky/Mounts/Demon/Animations",
+   "skeleton": "/Game/BrokenSky/Mounts/Demon/SKEL_Demon",
+   "clips": [
+    {
+     "name": "Idle",
+     "asset": "A_Demon_Idle",
+     "seconds": 11.3333,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Walk",
+     "asset": "A_Demon_Walk",
+     "seconds": 1.5667,
+     "loop": true,
+     "ground_speed_cm_s": 141.0,
+     "times": {
+      "foot_down_L_s": 0.0,
+      "foot_down_R_s": 0.8
+     }
+    },
+    {
+     "name": "WalkStart",
+     "asset": "A_Demon_WalkStart",
+     "seconds": 0.7667,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {},
+     "ground_cm": [
+      0.0,
+      0.69,
+      1.46,
+      2.31,
+      3.25,
+      4.29,
+      5.41,
+      6.63,
+      7.95,
+      9.35,
+      10.81,
+      12.45,
+      14.2,
+      16.16,
+      18.27,
+      20.53,
+      22.92,
+      25.46,
+      28.17,
+      31.07,
+      34.14,
+      37.39,
+      40.66,
+      43.81
+     ],
+     "ground_side_cm": [
+      0.0,
+      0.28,
+      0.58,
+      0.89,
+      1.21,
+      1.53,
+      1.84,
+      2.15,
+      2.45,
+      2.71,
+      2.96,
+      3.15,
+      3.33,
+      3.46,
+      3.53,
+      3.52,
+      3.46,
+      3.33,
+      3.13,
+      2.87,
+      2.53,
+      2.14,
+      1.67,
+      1.14
+     ],
+     "ground_fps": 30.0
+    },
+    {
+     "name": "WalkStop",
+     "asset": "A_Demon_WalkStop",
+     "seconds": 1.9333,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "long_s": 0.0364,
+      "short_s": 0.8193
+     },
+     "ground_cm": [
+      0.0,
+      5.36,
+      10.86,
+      16.32,
+      21.79,
+      27.4,
+      32.98,
+      38.51,
+      44.06,
+      49.64,
+      55.23,
+      60.87,
+      66.47,
+      71.99,
+      77.38,
+      82.63,
+      87.75,
+      92.88,
+      97.86,
+      102.39,
+      106.45,
+      110.51,
+      115.01,
+      119.49,
+      124.12,
+      128.73,
+      133.21,
+      137.5,
+      141.69,
+      145.69,
+      149.44,
+      153.05,
+      156.56,
+      159.95,
+      163.15,
+      166.23,
+      169.19,
+      172.01,
+      174.69,
+      177.25,
+      179.7,
+      182.07,
+      184.27,
+      186.08,
+      187.93,
+      189.74,
+      191.47,
+      193.11,
+      194.65,
+      196.07,
+      197.36,
+      198.56,
+      199.69,
+      200.76,
+      201.76,
+      202.67,
+      203.49,
+      204.23,
+      204.89
+     ],
+     "ground_side_cm": [
+      0.0,
+      -0.11,
+      -0.31,
+      -0.57,
+      -0.84,
+      -1.06,
+      -1.22,
+      -1.32,
+      -1.34,
+      -1.28,
+      -1.16,
+      -0.98,
+      -0.74,
+      -0.49,
+      -0.21,
+      0.09,
+      0.44,
+      0.8,
+      1.15,
+      1.57,
+      2.03,
+      2.03,
+      2.32,
+      2.67,
+      3.01,
+      3.33,
+      3.7,
+      4.08,
+      4.45,
+      4.81,
+      5.18,
+      5.49,
+      5.75,
+      5.91,
+      6.0,
+      6.01,
+      5.92,
+      5.74,
+      5.47,
+      5.09,
+      4.61,
+      4.03,
+      3.39,
+      2.4,
+      1.83,
+      1.22,
+      0.57,
+      -0.15,
+      -0.92,
+      -1.72,
+      -2.56,
+      -3.41,
+      -4.25,
+      -5.07,
+      -5.88,
+      -6.66,
+      -7.43,
+      -8.17,
+      -8.88
+     ],
+     "ground_fps": 30.0
+    },
+    {
+     "name": "Awakening",
+     "asset": "A_Demon_Awakening",
+     "seconds": 13.3,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "rise_s": 2.8,
+      "stand_s": 4.6,
+      "roar_s": 5.6,
+      "roar_end_s": 7.8,
+      "grab_s": 9.4,
+      "drawn_s": 9.97,
+      "fight_s": 10.6
+     }
+    },
+    {
+     "name": "Attack",
+     "asset": "A_Demon_Attack",
+     "seconds": 4.4,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "go_s": 1.1,
+      "hit_s": 1.467,
+      "hit2_s": 2.433,
+      "sweep_s": 2.9
+     }
+    },
+    {
+     "name": "Fireball",
+     "asset": "A_Demon_Fireball",
+     "seconds": 4.7333,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "appear_s": 0.567,
+      "hold_s": 1.1,
+      "go_s": 1.8,
+      "fire_s": 1.8
+     }
+    },
+    {
+     "name": "Stomp",
+     "asset": "A_Demon_Stomp",
+     "seconds": 6.5,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "raise_s": 1.633,
+      "go_s": 2.2,
+      "hit_s": 2.767
+     },
+     "rate": 1.5
+    },
+    {
+     "name": "Death",
+     "asset": "A_Demon_Death",
+     "seconds": 4.9667,
+     "loop": false,
+     "ground_speed_cm_s": 0.0,
+     "times": {
+      "tremble_s": 0.0,
+      "throw_s": 1.833,
+      "knees_s": 2.0,
+      "sword_down_s": 2.4,
+      "fall_s": 3.2,
+      "face_s": 3.933,
+      "still_s": 4.133
+     }
+    },
+    {
+     "name": "Kneel",
+     "asset": "A_Demon_Kneel",
+     "seconds": 0.0333,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    },
+    {
+     "name": "Dead",
+     "asset": "A_Demon_Dead",
+     "seconds": 0.0333,
+     "loop": true,
+     "ground_speed_cm_s": 0.0,
+     "times": {}
+    }
+   ],
+   "creature_clips": {
+    "idle": "Idle",
+    "walk": "Walk",
+    "attack": "Attack",
+    "fireball": "Fireball",
+    "stomp": "Stomp",
+    "awaken": "Awakening",
+    "kneel": "Kneel",
+    "death": "Death",
+    "dead": "Dead",
+    "walk_start": "WalkStart",
+    "walk_stop": "WalkStop"
+   },
+   "rider": {},
+   "feet": {
+    "about": "The feet that hold the floor while he stands and walks (UBSMountAnimInstance, the standing feet): each leg's two bones, its ankle and its toe joint, and the toe joint's height while the foot stands.",
+    "toe_rest_cm": 7.3,
+    "legs": [
+     [
+      "LeftUpLeg",
+      "LeftLeg",
+      "LeftFoot",
+      "LeftToeBase"
+     ],
+     [
+      "RightUpLeg",
+      "RightLeg",
+      "RightFoot",
+      "RightToeBase"
+     ]
+    ]
+   },
+   "made_by": "assets/creatures/demon/anim/export/clips.json, by the wolf's rule (a body of its own, not a mount; demon-001)"
+  }
+ }
+}

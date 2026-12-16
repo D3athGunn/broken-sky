@@ -1,0 +1,13 @@
+# Online: a new hero's start armour and what the other window shows of it (task armour-swap-001, piece B, lane gear):
+# the SECOND client's script (Vaenor, a draconid man, knight). The first client's script (online_armour_a.txt, Saelis)
+# says what the test proves, places both heroes, turns both cameras and writes every line. This one begins together
+# with it (BSNetStartTogether: the two scripts' times are one clock) and takes off his jerkin while the two stand
+# face to face (43 s), and his boots while he is 756 m off, out of her window (56.5 s). It is started 6 s after the
+# first, and stays until the first has written its last line.
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_armour -Headless -Port 7830
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+43.00 BSBagUnequip chest
+56.50 BSBagUnequip feet
+80.00 quit

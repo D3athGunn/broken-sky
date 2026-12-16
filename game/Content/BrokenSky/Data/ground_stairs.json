@@ -1,0 +1,54 @@
+{
+ "_about": [
+  "Flights of stairs whose treads are seen and not felt (their collision is a ramp): the ground fit (D029) puts feet on the",
+  "treads by these numbers. Written by Tools/Ground/stairs_from_highcrown.py from the city's layout (hc_plan.py and hc_court.py);",
+  "do not edit by hand: run the tool again when the layout is written again. Centimetres and degrees, the world's.",
+  "head_cm: the middle of the head edge at the top tread's level. down_yaw_deg: the level way down the flight.",
+  "Tread k below the head lies from riser k - 1 to its own nosing, nose_out_cm out over riser k."
+ ],
+ "layout_written_utc": "2026-11-21T10:06:24Z",
+ "stairs": [
+  {
+   "name": "highcrown_terrace_1",
+   "head_cm": [
+    98893.0,
+    -40647.0,
+    20600.0
+   ],
+   "down_yaw_deg": 167.154,
+   "steps": 100,
+   "rise_cm": 30.0,
+   "going_cm": 52.0,
+   "width_cm": 1400.0,
+   "nose_out_cm": 4.0
+  },
+  {
+   "name": "highcrown_terrace_2",
+   "head_cm": [
+    102197.0,
+    -41400.0,
+    21900.0
+   ],
+   "down_yaw_deg": 167.151,
+   "steps": 44,
+   "rise_cm": 30.0,
+   "going_cm": 52.0,
+   "width_cm": 1200.0,
+   "nose_out_cm": 4.0
+  },
+  {
+   "name": "highcrown_terrace_3",
+   "head_cm": [
+    104919.0,
+    -42021.0,
+    23300.0
+   ],
+   "down_yaw_deg": 167.152,
+   "steps": 47,
+   "rise_cm": 30.0,
+   "going_cm": 52.0,
+   "width_cm": 850.0,
+   "nose_out_cm": 4.0
+  }
+ ]
+}

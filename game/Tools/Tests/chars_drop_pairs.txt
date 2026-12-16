@@ -1,0 +1,286 @@
+# pig-fall-003: the pieces that leave the hand in the death fall, before (bs.OldWay.DeathDrop 1) and after, the same cameras.
+# Written by Tools/Heroes/make_chars_tests.py --drop: change that, not this file.
+# Run (one window, about 5 minutes): python Tools/run_batch.py --name chars_drop_pairs --test chars_drop_pairs --zone
+#      --size 1920x1080 --timeout 900 --keep "rror|BSCombatExpectDead|BSGearExpect|Gear: "
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+# ---- WarPigMan, cl_knight
+1.00 BSCombatClass cl_knight
+1.10 BSCombatLevel 5
+1.20 BSDev goto -63250 31750 180
+1.80 BSBody warpig m cl_knight
+1.90 BSGear class 1
+3.90 BSCombatClear
+4.00 BSCombatHealth 999
+4.10 BSDev goto -63250 31750 180
+4.70 bs.OldWay.DeathDrop 1
+4.80 BSGear class 1
+4.90 BSSwayCam 100 330 136 60
+6.70 BSCombatDieNow
+8.90 BSCombatExpectDead 1
+8.95 BSGearExpect drop held
+9.00 BSSwayCam 100 330 136 60
+9.80 shot drop_WarPigMan_knight_before_lying_side
+10.10 BSSwayCam -75 170 420 0
+11.30 shot drop_WarPigMan_knight_before_lying_above
+11.60 BSSwayCam -35 430 120 25
+12.80 shot drop_WarPigMan_knight_before_lying_left
+13.10 BSSwayCam 100 330 136 60
+13.90 BSCombatRelease
+14.02 BSGearExpect drop held
+15.50 BSGearExpect drop held
+15.55 shot drop_WarPigMan_knight_before_stands
+15.85 BSCombatClear
+15.95 BSCombatHealth 999
+16.05 BSDev goto -63250 31750 180
+16.65 bs.OldWay.DeathDrop 0
+16.75 BSGear class 1
+16.85 BSSwayCam 100 330 136 60
+18.65 BSCombatDieNow
+20.85 BSCombatExpectDead 1
+20.90 BSGearExpect drop lying 1
+20.95 BSSwayCam 100 330 136 60
+21.75 shot drop_WarPigMan_knight_after_lying_side
+22.05 BSSwayCam -75 170 420 0
+23.25 shot drop_WarPigMan_knight_after_lying_above
+23.55 BSSwayCam -35 430 120 25
+24.75 shot drop_WarPigMan_knight_after_lying_left
+25.05 BSSwayCam 100 330 136 60
+25.85 BSCombatRelease
+25.97 BSGearExpect drop picking 1
+27.45 BSGearExpect drop held
+27.50 shot drop_WarPigMan_knight_after_stands
+# ---- HumanWoman, cl_archer
+27.80 BSCombatClass cl_archer
+27.90 BSCombatLevel 5
+28.00 BSDev goto -63250 31750 180
+28.60 BSBody human f cl_archer
+28.70 BSGear class 1
+30.70 BSCombatClear
+30.80 BSCombatHealth 999
+30.90 BSDev goto -63250 31750 180
+31.50 bs.OldWay.DeathDrop 1
+31.60 BSGear class 1
+31.70 BSSwayCam 100 330 114 60
+33.50 BSCombatDieNow
+35.70 BSCombatExpectDead 1
+35.75 BSGearExpect drop held
+35.80 BSSwayCam 100 330 114 60
+36.60 shot drop_HumanWoman_archer_before_lying_side
+36.90 BSSwayCam -75 170 420 0
+38.10 shot drop_HumanWoman_archer_before_lying_above
+38.40 BSSwayCam -35 430 120 25
+39.60 shot drop_HumanWoman_archer_before_lying_left
+39.90 BSSwayCam 100 330 114 60
+40.70 BSCombatRelease
+40.82 BSGearExpect drop held
+42.30 BSGearExpect drop held
+42.35 shot drop_HumanWoman_archer_before_stands
+42.65 BSCombatClear
+42.75 BSCombatHealth 999
+42.85 BSDev goto -63250 31750 180
+43.45 bs.OldWay.DeathDrop 0
+43.55 BSGear class 1
+43.65 BSSwayCam 100 330 114 60
+45.45 BSCombatDieNow
+47.65 BSCombatExpectDead 1
+47.70 BSGearExpect drop lying 1
+47.75 BSSwayCam 100 330 114 60
+48.55 shot drop_HumanWoman_archer_after_lying_side
+48.85 BSSwayCam -75 170 420 0
+50.05 shot drop_HumanWoman_archer_after_lying_above
+50.35 BSSwayCam -35 430 120 25
+51.55 shot drop_HumanWoman_archer_after_lying_left
+51.85 BSSwayCam 100 330 114 60
+52.65 BSCombatRelease
+52.77 BSGearExpect drop picking 1
+54.25 BSGearExpect drop held
+54.30 shot drop_HumanWoman_archer_after_stands
+# ---- OrcMan, cl_mage
+54.60 BSCombatClass cl_mage
+54.70 BSCombatLevel 5
+54.80 BSDev goto -63250 31750 180
+55.40 BSBody orc m cl_mage
+55.50 BSGear class 1
+57.50 BSCombatClear
+57.60 BSCombatHealth 999
+57.70 BSDev goto -63250 31750 180
+58.30 bs.OldWay.DeathDrop 1
+58.40 BSGear class 1
+58.50 BSSwayCam 100 330 141 60
+60.30 BSCombatDieNow
+62.50 BSCombatExpectDead 1
+62.55 BSGearExpect drop held
+62.60 BSSwayCam 100 330 141 60
+63.40 shot drop_OrcMan_mage_before_lying_side
+63.70 BSSwayCam -75 170 420 0
+64.90 shot drop_OrcMan_mage_before_lying_above
+65.20 BSSwayCam -35 430 120 25
+66.40 shot drop_OrcMan_mage_before_lying_left
+66.70 BSSwayCam 100 330 141 60
+67.50 BSCombatRelease
+67.62 BSGearExpect drop held
+69.10 BSGearExpect drop held
+69.15 shot drop_OrcMan_mage_before_stands
+69.45 BSCombatClear
+69.55 BSCombatHealth 999
+69.65 BSDev goto -63250 31750 180
+70.25 bs.OldWay.DeathDrop 0
+70.35 BSGear class 1
+70.45 BSSwayCam 100 330 141 60
+72.25 BSCombatDieNow
+74.45 BSCombatExpectDead 1
+74.50 BSGearExpect drop lying 1
+74.55 BSSwayCam 100 330 141 60
+75.35 shot drop_OrcMan_mage_after_lying_side
+75.65 BSSwayCam -75 170 420 0
+76.85 shot drop_OrcMan_mage_after_lying_above
+77.15 BSSwayCam -35 430 120 25
+78.35 shot drop_OrcMan_mage_after_lying_left
+78.65 BSSwayCam 100 330 141 60
+79.45 BSCombatRelease
+79.57 BSGearExpect drop picking 1
+81.05 BSGearExpect drop held
+81.10 shot drop_OrcMan_mage_after_stands
+# ---- DarkElfWoman, cl_skirmisher
+81.40 BSCombatClass cl_skirmisher
+81.50 BSCombatLevel 5
+81.60 BSDev goto -63250 31750 180
+82.20 BSBody dark_elf f cl_skirmisher
+82.30 BSGear class 1
+84.30 BSCombatClear
+84.40 BSCombatHealth 999
+84.50 BSDev goto -63250 31750 180
+85.10 bs.OldWay.DeathDrop 1
+85.20 BSGear class 1
+85.30 BSSwayCam 100 330 129 60
+87.10 BSCombatDieNow
+89.30 BSCombatExpectDead 1
+89.35 BSGearExpect drop held
+89.40 BSSwayCam 100 330 129 60
+90.20 shot drop_DarkElfWoman_skirmisher_before_lying_side
+90.50 BSSwayCam -75 170 420 0
+91.70 shot drop_DarkElfWoman_skirmisher_before_lying_above
+92.00 BSSwayCam -35 430 120 25
+93.20 shot drop_DarkElfWoman_skirmisher_before_lying_left
+93.50 BSSwayCam 100 330 129 60
+94.30 BSCombatRelease
+94.42 BSGearExpect drop held
+95.90 BSGearExpect drop held
+95.95 shot drop_DarkElfWoman_skirmisher_before_stands
+96.25 BSCombatClear
+96.35 BSCombatHealth 999
+96.45 BSDev goto -63250 31750 180
+97.05 bs.OldWay.DeathDrop 0
+97.15 BSGear class 1
+97.25 BSSwayCam 100 330 129 60
+99.05 BSCombatDieNow
+101.25 BSCombatExpectDead 1
+101.30 BSGearExpect drop lying 1
+101.35 BSSwayCam 100 330 129 60
+102.15 shot drop_DarkElfWoman_skirmisher_after_lying_side
+102.45 BSSwayCam -75 170 420 0
+103.65 shot drop_DarkElfWoman_skirmisher_after_lying_above
+103.95 BSSwayCam -35 430 120 25
+105.15 shot drop_DarkElfWoman_skirmisher_after_lying_left
+105.45 BSSwayCam 100 330 129 60
+106.25 BSCombatRelease
+106.37 BSGearExpect drop picking 1
+107.85 BSGearExpect drop held
+107.90 shot drop_DarkElfWoman_skirmisher_after_stands
+# ---- LightElfMan, cl_mender
+108.20 BSCombatClass cl_mender
+108.30 BSCombatLevel 5
+108.40 BSDev goto -63250 31750 180
+109.00 BSBody light_elf m cl_mender
+109.10 BSGear class 1
+111.10 BSCombatClear
+111.20 BSCombatHealth 999
+111.30 BSDev goto -63250 31750 180
+111.90 bs.OldWay.DeathDrop 1
+112.00 BSGear class 1
+112.10 BSSwayCam 100 330 132 60
+113.90 BSCombatDieNow
+116.10 BSCombatExpectDead 1
+116.15 BSGearExpect drop held
+116.20 BSSwayCam 100 330 132 60
+117.00 shot drop_LightElfMan_mender_before_lying_side
+117.30 BSSwayCam -75 170 420 0
+118.50 shot drop_LightElfMan_mender_before_lying_above
+118.80 BSSwayCam -35 430 120 25
+120.00 shot drop_LightElfMan_mender_before_lying_left
+120.30 BSSwayCam 100 330 132 60
+121.10 BSCombatRelease
+121.22 BSGearExpect drop held
+122.70 BSGearExpect drop held
+122.75 shot drop_LightElfMan_mender_before_stands
+123.05 BSCombatClear
+123.15 BSCombatHealth 999
+123.25 BSDev goto -63250 31750 180
+123.85 bs.OldWay.DeathDrop 0
+123.95 BSGear class 1
+124.05 BSSwayCam 100 330 132 60
+125.85 BSCombatDieNow
+128.05 BSCombatExpectDead 1
+128.10 BSGearExpect drop lying 1
+128.15 BSSwayCam 100 330 132 60
+128.95 shot drop_LightElfMan_mender_after_lying_side
+129.25 BSSwayCam -75 170 420 0
+130.45 shot drop_LightElfMan_mender_after_lying_above
+130.75 BSSwayCam -35 430 120 25
+131.95 shot drop_LightElfMan_mender_after_lying_left
+132.25 BSSwayCam 100 330 132 60
+133.05 BSCombatRelease
+133.17 BSGearExpect drop picking 1
+134.65 BSGearExpect drop held
+134.70 shot drop_LightElfMan_mender_after_stands
+# ---- DraconidWoman, cl_knight
+135.00 BSCombatClass cl_knight
+135.10 BSCombatLevel 5
+135.20 BSDev goto -63250 31750 180
+135.80 BSBody draconid f cl_knight
+135.90 BSGear class 1
+137.90 BSCombatClear
+138.00 BSCombatHealth 999
+138.10 BSDev goto -63250 31750 180
+138.70 bs.OldWay.DeathDrop 1
+138.80 BSGear class 1
+138.90 BSSwayCam 100 330 128 60
+140.70 BSCombatDieNow
+142.90 BSCombatExpectDead 1
+142.95 BSGearExpect drop held
+143.00 BSSwayCam 100 330 128 60
+143.80 shot drop_DraconidWoman_knight_before_lying_side
+144.10 BSSwayCam -75 170 420 0
+145.30 shot drop_DraconidWoman_knight_before_lying_above
+145.60 BSSwayCam -35 430 120 25
+146.80 shot drop_DraconidWoman_knight_before_lying_left
+147.10 BSSwayCam 100 330 128 60
+147.90 BSCombatRelease
+148.02 BSGearExpect drop held
+149.50 BSGearExpect drop held
+149.55 shot drop_DraconidWoman_knight_before_stands
+149.85 BSCombatClear
+149.95 BSCombatHealth 999
+150.05 BSDev goto -63250 31750 180
+150.65 bs.OldWay.DeathDrop 0
+150.75 BSGear class 1
+150.85 BSSwayCam 100 330 128 60
+152.65 BSCombatDieNow
+154.85 BSCombatExpectDead 1
+154.90 BSGearExpect drop lying 1
+154.95 BSSwayCam 100 330 128 60
+155.75 shot drop_DraconidWoman_knight_after_lying_side
+156.05 BSSwayCam -75 170 420 0
+157.25 shot drop_DraconidWoman_knight_after_lying_above
+157.55 BSSwayCam -35 430 120 25
+158.75 shot drop_DraconidWoman_knight_after_lying_left
+159.05 BSSwayCam 100 330 128 60
+159.85 BSCombatRelease
+159.97 BSGearExpect drop picking 1
+161.45 BSGearExpect drop held
+161.50 shot drop_DraconidWoman_knight_after_stands
+161.80 bs.OldWay.DeathDrop 0
+161.90 BSSwayCam 0 0 0 0
+162.40 quit

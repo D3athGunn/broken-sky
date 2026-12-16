@@ -1,0 +1,31 @@
+# The Lantern Wood with the trees' wind on and off, twice each, in one start (lane light, task light-006 step 0, 4 Dec
+# 2026). perf_lantern_wood_kinds gave 52.5 fps as it was and 61.6 without the trees' wind; a profile of the same view
+# found the frame held by the render thread on a machine whose processors were nearly all busy, so this one turns the
+# wind on and off twice to tell the wind's cost from the machine's noise. Run it with BROKEN_SKY_MCP_PORT=0, so that the
+# GPU lock quiets this checkout's editor too.
+#   python Tools/Light/perf_builds.py --test perf_lantern_wood_wind --windows "wind on,wind off,wind on again,wind off again" <build> [<build> ...]
+0.2   BSGraphicsPreset 3
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+1.0   BSAIClear
+1.5   BSLight
+3.0   BSTeleport 36000 -7000 5200 -41
+5.0   BSLook -41 -6
+# window 1: wind on
+10.0  BSPerf 8
+18.5  BSPerfCount
+# window 2: wind off
+18.9  BSFoliage wpo Tree_ -1
+22.0  BSPerf 8
+30.5  BSPerfCount
+# window 3: wind on again
+30.9  BSFoliage wpo Tree_ 9000
+34.0  BSPerf 8
+42.5  BSPerfCount
+# window 4: wind off again
+42.9  BSFoliage wpo Tree_ -1
+46.0  BSPerf 8
+54.5  BSPerfCount
+54.9  BSFoliage wpo Tree_ 9000
+55.5  BSGraphicsReset
+56.5  quit

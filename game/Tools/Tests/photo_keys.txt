@@ -1,0 +1,84 @@
+# Read: every "BSPhotoExpect ...: yes" (a NO is an error line); "BSPhotoShot photo_keys_still: written ... 3840 x 2160";
+# Look: photo_keys_01 (the interface, with plates, a bubble, a number), photo_keys_02 (the same frame's kind with
+0.5 BSUIScale 1.0
+# Since 30 Nov 2026 riding is A Mount of Your Own's: this test rides as a player without the quest, by the test's switch.
+0.6 BSQuestRiding 1
+1.0 BSAISpawn 40
+1.2 BSAITeleport pl_five_hands_fountain 450 -350
+1.4 BSLook 140 -22
+2.0 BSPhotoState
+2.2 BSPerf 5
+# ---- the interface with everything on it: plates, a target, a bubble, numbers, news
+8.0 BSUIClickPlate nearest
+8.3 BSUIBubble Is the interface on? It is.
+8.4 BSUIHit 128 dealt target
+8.5 BSUIHit 64 taken player
+8.6 BSUIToast Photo: a toast to hide
+8.7 BSUIError A red line to hide
+9.0 BSPhotoState
+9.1 BSPhotoExpect interface shown
+9.2 shot photo_keys_01_the_interface
+# ---- Alt+Z, through the game's input as the keyboard would
+10.2 BSPhotoKey
+# News, a bubble and numbers that begin while it is hidden must not be drawn either.
+11.0 BSUIBubble Nobody reads this bubble.
+11.1 BSUIHit 256 crit target
+11.2 BSUIHit 32 heal player
+11.3 BSUIBanner The Riftway: A Place To Hide
+11.4 BSUIError A red line nobody reads
+11.6 BSPhotoState
+11.7 BSPhotoExpect interface hidden
+11.8 BSUIState
+12.0 shot photo_keys_02_hidden
+# ---- Alt+Z again: everything that was drawn is drawn again, and the chat says how it came back
+13.0 BSPhotoKey
+14.0 BSPhotoState
+14.1 BSPhotoExpect interface back
+14.2 BSPhotoExpect hint 1
+14.4 shot photo_keys_03_back
+# ---- a second time: no second line. Keys still work while it is hidden: the hero walks, H calls the mount.
+15.4 BSPhotoKey
+16.2 BSPhotoExpect interface hidden
+16.3 BSWhere
+16.4 BSDrive 1 0 0 1.5
+18.2 BSUIKey H
+21.0 BSWhere
+21.2 BSPhotoExpect interface hidden
+21.4 shot photo_keys_02b_hidden_and_mounted
+# ---- Escape brings it back too, and opens no menu under it
+22.4 BSUIKey Escape
+23.2 BSPhotoExpect interface shown
+23.3 BSPhotoExpect hint 1
+23.4 BSUIExpect part.pause hidden
+23.6 BSUIKey H
+# ---- the photo camera: beside the hero, he at the left third, a pose frozen, the background soft
+26.0 BSPhotoExpect camera off
+26.2 BSPhotoCamHero 420 35 10 32
+26.4 BSPhotoLookAtHero 10 0.36 0.52
+26.6 BSPhotoDof -1 2.0 36
+26.8 BSPhotoPose Cheer 0.7
+28.5 BSPhotoExpect time still
+28.6 BSPhotoExpect camera on
+28.8 BSPhotoState
+29.0 shot photo_keys_04_the_photo_camera_in_the_window
+30.0 BSPhotoShot photo_keys_still -1
+36.0 BSPhotoExpect stills 1
+# the same with the depth of field off, a wide lens, tilted
+36.2 BSPhotoDof 0 2.8 36
+36.4 BSPhotoFov 70
+36.5 BSPhotoRoll 8
+36.6 BSPhotoLookAtHero 0 0.5 0.5
+37.0 BSPhotoShot photo_keys_still_wide_no_dof -1
+43.0 BSPhotoExpect stills 2
+# ---- off: the hero's own camera, time runs, nothing left behind
+43.2 BSPhotoOff
+43.6 BSPhotoExpect camera off
+43.7 BSPhotoExpect time runs
+43.8 BSPhotoExpect clean yes
+43.9 BSPhotoExpect interface shown
+44.0 BSPhotoState
+44.5 BSLook 140 -22
+45.0 shot photo_keys_05_after
+46.0 BSPerf 5
+52.0 BSWhere
+52.5 quit

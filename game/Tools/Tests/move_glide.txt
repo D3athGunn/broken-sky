@@ -1,0 +1,59 @@
+# Pictures: move_glide_*.png (the stand-in: two flat halves of a wing beside the tipped falling pose).
+
+1.0 BSGlideLog 1
+1.0 BSGlideStatus
+
+# 1. No glider: Space in the air does nothing, keep this first drop survivable.
+1.5 BSTeleport -9000 -9000 1800 45
+1.6 BSGlideBegin
+1.8 BSGlideExpect gliding 0
+3.5 BSWhere
+
+# 2. With the glider: a jump on flat ground opens nothing (too low).
+4.0 BSGlideGrant 1
+4.2 shot move_glide_01_with_the_glider_nothing_shows
+4.5 BSJump
+4.9 BSGlideBegin
+5.0 BSGlideExpect gliding 0
+
+# 3. From 60 m: cruise straight for 8 s along the floor's diagonal.
+6.0 BSTeleport -9000 -9000 6092 45
+6.1 BSLook 45 -15
+6.3 BSGlideBegin
+6.5 BSGlideExpect gliding 1
+7.5 shot move_glide_02_cruise
+8.0 BSWhere
+12.0 BSWhere
+14.0 BSGlideStatus
+
+# 4. A turn to the right with the keys (A and D as BSDrive's turn), 6 s: the bank.
+14.5 BSDrive 0 0 1 6
+17.0 shot move_glide_03_bank_right
+17.1 BSGlideStatus
+20.0 BSWhere
+
+# 5. The dive (forward held) 3 s, then the flare (back held) 3 s, both in a turn: the floor is small.
+21.0 BSDrive 1 0 1 3
+23.5 BSGlideStatus
+23.6 shot move_glide_04_dive
+24.5 BSDrive -1 0 -1 3
+27.0 BSGlideStatus
+27.1 shot move_glide_05_flare
+
+# 6. Close it in the air and open it again (Space twice), then steer by itself to the floor's middle and land.
+28.0 BSGlideEnd
+28.1 BSGlideExpect ended closed
+28.2 BSGlideBegin
+28.3 BSGlideExpect gliding 0
+28.9 BSGlideBegin
+29.1 BSGlideExpect gliding 1
+29.5 BSGlideTo 0 0 0
+34.0 BSGlideStatus
+34.1 shot move_glide_06_coming_down
+70.0 BSGlideStatus
+70.1 BSGlideExpect ended landed
+70.2 BSGlideExpect landed_near 60,0,0
+70.3 BSWhere
+70.5 BSAnim
+70.6 shot move_glide_07_landed
+72.0 quit

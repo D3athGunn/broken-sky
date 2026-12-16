@@ -1,0 +1,207 @@
+# polish-001 (quests-002 part 5): Sheafton's five small quests, on the zone, as a level 5 knight. Each is taken from
+# its giver (the offer's picture), done the way a player does it, and handed in (the hand-in's picture; the reward read).
+#   An Early Riser (Dobbek Earlyriser): Grubbek asleep in Oatfield Copse. Flour for the Gate Court (Hollis Grist): a sack
+#   to Zhaari in Highcrown. Mushrooms for the Pot (Saarith): eight brown mushrooms. Clover Wanders (Orla Hayward): the old
+#   cart horse led home. Hides for the Harness (Pell Furrowby): ten stags and hinds, a Deer Hide from each.
+# Every BSBagExpect, BSQuestExpect* and BSUIExpect line writes an Error when it is not so.
+# TEST COMMANDS a player does not have: the hero put somewhere (BSNpcGoto, BSQuestGoto, BSAITeleportXY), creatures called
+# and killed (BSCombatSpawn, BSCombatKillTarget), a led animal put ahead of him (BSQuestLedHere), the purse set (before each
+# hand-in, so that the reward can be read).
+# Run: python Tools/run_batch.py --name gear_sheafton --test gear_sheafton --zone --timeout 900 --keep "BSBagExpect|BSQuestExpect|BSUIExpect|BSQuestUse|quest drop|BSNpcKey|BSQuestLedHere|rror"
+#! -Extra -BSSaveSlot=Test_sheafton
+0.5 BSUIScale 1.0
+0.6 BSUIHelpForget 0
+0.7 BSSaveWipe
+0.8 BSAIClear
+0.9 BSAIOnline 0
+1.0 BSQuestLog 1
+1.1 BSNpcLog 1
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 5
+1.4 BSQuestReset
+1.5 BSBagMoneySet 100
+# an_early_riser: someone lost is found asleep in the grass, and the answer is "Fine, let him lie there and rest."
+1.6 BSNpcGoto dobbek 260
+3.6 BSNpcKey
+4.8 BSUIExpect quest open
+5.2 shot gear_sheafton_01_riser_offer
+5.6 BSQuestAccept
+6.8 BSQuestExpect an_early_riser active
+7.0 BSQuestLog 1
+7.2 BSNpcGoto grubbek 450
+9.2 BSUIShow all 0
+9.4 BSCamBehind -40 -25
+10.2 shot gear_sheafton_02_riser_asleep
+10.6 BSCamBehind -35 30
+11.6 shot gear_sheafton_03_riser_asleep_side
+12.0 BSUIShow all 1
+12.4 BSNpcGoto grubbek 200
+14.4 BSNpcKey
+15.6 BSUIState
+16.0 shot gear_sheafton_04_riser_found
+16.4 BSQuestExpect an_early_riser ready
+16.8 BSUIKey Escape
+17.2 BSBagMoneySet 100
+17.4 BSNpcGoto dobbek 260
+19.4 BSQuestExpectPersonMark npc_dobbek turnin
+19.6 BSNpcKey
+20.8 BSUIExpect quest open
+21.2 shot gear_sheafton_05_riser_handin
+21.6 BSQuestComplete 0
+23.0 BSQuestExpect an_early_riser done
+23.2 BSBagExpect silver 110
+23.4 BSNpcGoto hollis 260
+25.4 BSNpcKey
+26.6 BSUIExpect quest open
+27.0 shot gear_sheafton_06_flour_offer
+27.4 BSQuestAccept
+28.6 BSQuestExpect flour_for_the_gate active
+28.8 BSBagExpect count.it_sheafton_flour 1
+# Zhaari in the Gate Court: the sack handed over, and she rewards
+29.0 BSBagMoneySet 100
+29.2 BSNpcGoto zhaari 260
+31.2 BSNpcKey
+32.4 BSUIState
+32.8 shot gear_sheafton_07_flour_zhaari
+33.2 BSQuestExpect flour_for_the_gate ready
+33.4 BSQuestComplete 0
+34.8 BSQuestExpect flour_for_the_gate done
+35.0 BSBagExpect silver 110
+35.2 BSBagExpect count.it_sheafton_flour 0
+35.4 BSUIKey Escape
+35.8 BSNpcGoto saarith 260
+37.8 BSNpcKey
+39.0 BSUIExpect quest open
+39.4 shot gear_sheafton_08_mushrooms_offer
+39.8 BSQuestAccept
+41.0 BSQuestExpect mushrooms_for_the_pot active
+41.2 BSQuestGoto ob_copse_mushroom 1 450 0
+43.4 BSQuestExpectThingMark ob_copse_mushroom
+43.6 BSUIShow all 0
+43.8 BSCamBehind -40 25
+44.6 shot gear_sheafton_09_mushrooms_thing
+45.0 BSCamBehind -10 0
+45.2 BSUIShow all 1
+45.6 BSQuestGoto ob_copse_mushroom 1 130 0
+47.0 shot gear_sheafton_10_mushrooms_prompt
+47.4 BSQuestUse
+48.8 BSQuestExpectCount q_mushrooms_for_the_pot o1 1
+49.0 BSQuestGoto ob_copse_mushroom 2 130 0
+50.4 BSQuestUse
+51.8 BSQuestExpectCount q_mushrooms_for_the_pot o1 2
+52.0 BSQuestGoto ob_copse_mushroom 3 130 0
+53.4 BSQuestUse
+54.8 BSQuestExpectCount q_mushrooms_for_the_pot o1 3
+55.0 BSQuestGoto ob_copse_mushroom 4 130 0
+56.4 BSQuestUse
+57.8 BSQuestExpectCount q_mushrooms_for_the_pot o1 4
+58.0 BSQuestGoto ob_copse_mushroom 5 130 0
+59.4 BSQuestUse
+60.8 BSQuestExpectCount q_mushrooms_for_the_pot o1 5
+61.0 BSQuestGoto ob_copse_mushroom 6 130 0
+62.4 BSQuestUse
+63.8 BSQuestExpectCount q_mushrooms_for_the_pot o1 6
+64.0 BSQuestGoto ob_copse_mushroom 7 130 0
+65.4 BSQuestUse
+66.8 BSQuestExpectCount q_mushrooms_for_the_pot o1 7
+67.0 BSQuestGoto ob_copse_mushroom 8 130 0
+68.4 BSQuestUse
+69.8 BSQuestExpectCount q_mushrooms_for_the_pot o1 8
+70.0 BSQuestExpect mushrooms_for_the_pot ready
+70.2 BSBagMoneySet 100
+70.4 BSNpcGoto saarith 260
+72.4 BSQuestExpectPersonMark npc_saarith turnin
+72.6 BSNpcKey
+73.8 BSUIExpect quest open
+74.2 shot gear_sheafton_11_mushrooms_handin
+74.6 BSQuestComplete 0
+76.0 BSQuestExpect mushrooms_for_the_pot done
+76.2 BSBagExpect silver 110
+76.4 BSBagExpect count.it_skystep_honeycake 1
+76.6 BSBagExpect count.it_copse_mushroom 0
+76.8 BSNpcGoto orla 260
+78.8 BSNpcKey
+80.0 BSUIExpect quest open
+80.4 shot gear_sheafton_12_clover_offer
+80.8 BSQuestAccept
+82.0 BSQuestExpect clover_wanders active
+82.2 BSQuestGoto cr_clover 1 600 0
+84.6 BSUIShow all 0
+85.0 shot gear_sheafton_13_clover_found
+85.4 BSUIShow all 1
+85.8 BSQuestGoto cr_clover 1 150 0
+87.8 shot gear_sheafton_14_clover_prompt
+88.2 BSQuestUse
+89.4 BSQuestExpectCount q_clover_wanders o1 1
+89.6 BSQuestExpectLed cr_clover 1 1
+90.0 BSUIKeyDown W
+93.0 BSUIKeyUp W
+93.6 BSCamBehind -25 160
+94.6 shot gear_sheafton_15_clover_follows
+95.0 BSCamBehind -10 0
+# a test's hand: the hero and the animal are put at the hamlet's edge, as if he had led her there
+95.4 BSAITeleportXY 5000 -54000
+98.4 BSQuestLedHere cr_clover 300
+100.4 BSQuestExpect clover_wanders ready
+100.8 BSBagMoneySet 100
+101.0 BSNpcGoto orla 260
+103.0 BSQuestExpectPersonMark npc_orla turnin
+103.2 BSNpcKey
+104.4 BSUIExpect quest open
+104.8 shot gear_sheafton_16_clover_handin
+105.2 BSQuestComplete 0
+106.6 BSQuestExpect clover_wanders done
+106.8 BSBagExpect silver 110
+107.0 BSNpcGoto pell 260
+109.0 BSNpcKey
+110.2 BSUIExpect quest open
+110.6 shot gear_sheafton_17_hides_offer
+111.0 BSQuestAccept
+112.2 BSQuestExpect hides_for_the_harness active
+112.4 BSCombatSpawn cr_dapple_stag 700 0
+113.2 BSCombatTargetNearest cr_dapple_stag 3000
+113.4 BSCombatKillTarget
+114.4 BSQuestExpectCount q_hides_for_the_harness o1 1
+114.6 shot gear_sheafton_18_hides_first
+115.0 BSCombatSpawn cr_dapple_stag 700 -150
+115.8 BSCombatTargetNearest cr_dapple_stag 3000
+116.0 BSCombatKillTarget
+117.0 BSCombatSpawn cr_dapple_stag 700 300
+117.8 BSCombatTargetNearest cr_dapple_stag 3000
+118.0 BSCombatKillTarget
+119.0 BSCombatSpawn cr_dapple_stag 700 0
+119.8 BSCombatTargetNearest cr_dapple_stag 3000
+120.0 BSCombatKillTarget
+121.0 BSCombatSpawn cr_dapple_stag 700 150
+121.8 BSCombatTargetNearest cr_dapple_stag 3000
+122.0 BSCombatKillTarget
+123.0 BSCombatSpawn cr_dapple_stag 700 -300
+123.8 BSCombatTargetNearest cr_dapple_stag 3000
+124.0 BSCombatKillTarget
+125.0 BSCombatSpawn cr_pale_hind 700 0
+125.8 BSCombatTargetNearest cr_pale_hind 3000
+126.0 BSCombatKillTarget
+127.0 BSCombatSpawn cr_pale_hind 700 -150
+127.8 BSCombatTargetNearest cr_pale_hind 3000
+128.0 BSCombatKillTarget
+129.0 BSCombatSpawn cr_pale_hind 700 300
+129.8 BSCombatTargetNearest cr_pale_hind 3000
+130.0 BSCombatKillTarget
+131.0 BSCombatSpawn cr_pale_hind 700 0
+131.8 BSCombatTargetNearest cr_pale_hind 3000
+132.0 BSCombatKillTarget
+133.0 BSQuestExpectCount q_hides_for_the_harness o1 10
+133.2 BSBagExpect count.it_deer_hide 10
+133.4 BSQuestExpect hides_for_the_harness ready
+133.6 BSBagMoneySet 100
+133.8 BSNpcGoto pell 260
+135.8 BSQuestExpectPersonMark npc_pell turnin
+136.0 BSNpcKey
+137.2 BSUIExpect quest open
+137.6 shot gear_sheafton_19_hides_handin
+138.0 BSQuestComplete 0
+139.4 BSQuestExpect hides_for_the_harness done
+139.6 BSBagExpect silver 118
+139.8 BSBagExpect count.it_skystep_honeycake 3
+140.0 BSBagExpect count.it_deer_hide 0
+140.2 quit

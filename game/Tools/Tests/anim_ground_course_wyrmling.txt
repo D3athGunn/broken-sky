@@ -1,0 +1,305 @@
+# Read: every BSGroundExpect and BSSwimExpect line; BSRiderFitCheck (sole to tread, fist to rein end); BSGroundNose (how far the
+1.00 BSGroundLog 1
+1.10 BSGroundStair 2000 -3000 0 0 20 30 52 500 1
+1.20 BSGroundSlab 2000 -5400 0 0 20 0 1500 600
+1.30 BSGroundSlab 2000 -8000 175 0 0 20 1500 1000
+1.40 BSGroundSlab 0 1500 0 0 90 0 400 800
+1.50 BSSwimPool 0 5000 1200 25
+1.60 BSSwimPool 0 9000 1500 95
+2.10 BSBody light_elf m None
+2.50 BSSwayCam 90 620 130 110
+# ---- getting on and off on the level
+2.60 BSTeleport 0 -1500 100 0
+3.20 BSWhere
+3.25 BSMount Wyrmling
+3.40 shot anim_ground_course_wyrmling_on_level_1
+3.55 shot anim_ground_course_wyrmling_on_level_2
+3.70 shot anim_ground_course_wyrmling_on_level_3
+3.85 shot anim_ground_course_wyrmling_on_level_4
+4.00 shot anim_ground_course_wyrmling_on_level_5
+5.35 BSGroundBones
+5.40 BSRiderFitCheck level_wyrmling
+5.45 BSWhere
+5.50 BSDismount
+5.65 shot anim_ground_course_wyrmling_off_level_1
+5.80 shot anim_ground_course_wyrmling_off_level_2
+5.95 shot anim_ground_course_wyrmling_off_level_3
+6.10 shot anim_ground_course_wyrmling_off_level_4
+6.25 shot anim_ground_course_wyrmling_off_level_5
+7.20 BSWhere
+7.25 BSMount Wyrmling
+# ---- the level: a walk, a trot, a gallop, a turn on the spot both ways
+9.75 BSTeleport 0 -1500 130 0
+10.55 BSGroundMark 1
+10.60 BSDrive 0.15 0 0 4.50
+13.60 BSGroundStatus
+13.65 BSGroundExpect mount gap_max 0 2
+13.70 BSGroundExpect mount under_max -50 2
+13.75 BSGroundExpect mount short_max 0 3
+13.80 BSGroundExpect mount settle_max 0 0.05
+13.85 BSGroundExpect mount planted 10 100000
+13.90 BSStop
+14.20 BSTeleport 0 -1500 130 0
+15.00 BSGroundMark 1
+15.05 BSDrive 0.45 0 0 4.00
+16.45 shot anim_ground_course_wyrmling_trot_level_1
+16.55 shot anim_ground_course_wyrmling_trot_level_2
+16.65 shot anim_ground_course_wyrmling_trot_level_3
+16.75 shot anim_ground_course_wyrmling_trot_level_4
+16.85 shot anim_ground_course_wyrmling_trot_level_5
+16.95 shot anim_ground_course_wyrmling_trot_level_6
+17.52 BSGroundStatus
+17.57 BSGroundExpect mount gap_max 0 2
+17.62 BSGroundExpect mount under_max -50 2
+17.67 BSGroundExpect mount short_max 0 3
+17.72 BSGroundExpect mount settle_max 0 0.05
+17.77 BSGroundExpect mount planted 10 100000
+17.82 BSStop
+18.12 BSTeleport 0 -1500 130 0
+18.92 BSGroundMark 1
+18.97 BSDrive 1 0 0 4.10
+20.57 shot anim_ground_course_wyrmling_gallop_level_1
+20.67 shot anim_ground_course_wyrmling_gallop_level_2
+20.77 shot anim_ground_course_wyrmling_gallop_level_3
+20.87 shot anim_ground_course_wyrmling_gallop_level_4
+20.97 shot anim_ground_course_wyrmling_gallop_level_5
+21.07 shot anim_ground_course_wyrmling_gallop_level_6
+21.54 BSGroundStatus
+21.59 BSGroundExpect mount gap_max 0 2
+21.64 BSGroundExpect mount under_max -50 2
+21.69 BSGroundExpect mount short_max 0 3
+21.74 BSGroundExpect mount settle_max 0 0.05
+21.79 BSGroundExpect mount planted 10 100000
+21.84 BSStop
+22.14 BSWhere
+22.19 BSTeleport 0 -1500 130 0
+22.99 BSGroundMark 1
+23.04 BSDrive 0 0 1 3.90
+24.04 shot anim_ground_course_wyrmling_turn_spot_1
+24.14 shot anim_ground_course_wyrmling_turn_spot_2
+24.24 shot anim_ground_course_wyrmling_turn_spot_3
+24.34 shot anim_ground_course_wyrmling_turn_spot_4
+24.44 shot anim_ground_course_wyrmling_turn_spot_5
+24.54 shot anim_ground_course_wyrmling_turn_spot_6
+25.41 BSGroundStatus
+25.46 BSGroundExpect mount gap_max 0 2
+25.51 BSGroundExpect mount under_max -50 2
+25.56 BSGroundExpect mount short_max 0 3
+25.61 BSGroundExpect mount planted 10 100000
+25.66 BSStop
+25.96 BSTeleport 0 -1500 130 0
+26.76 BSGroundMark 1
+26.81 BSDrive 0 0 -1 3.90
+29.21 BSGroundStatus
+29.26 BSGroundExpect mount gap_max 0 2
+29.31 BSGroundExpect mount under_max -50 2
+29.36 BSGroundExpect mount short_max 0 3
+29.41 BSGroundExpect mount planted 10 100000
+29.46 BSStop
+# ---- a jump standing and at a gallop: the landing's weight, the feet on the ground after it
+29.76 BSTeleport 0 -1500 130 0
+30.56 BSGroundMark 1
+30.61 BSJump
+30.86 shot anim_ground_course_wyrmling_jump_standing_1
+31.01 shot anim_ground_course_wyrmling_jump_standing_2
+31.16 shot anim_ground_course_wyrmling_jump_standing_3
+31.31 shot anim_ground_course_wyrmling_jump_standing_4
+31.46 shot anim_ground_course_wyrmling_jump_standing_5
+31.61 shot anim_ground_course_wyrmling_jump_standing_6
+31.76 shot anim_ground_course_wyrmling_jump_standing_7
+31.91 shot anim_ground_course_wyrmling_jump_standing_8
+32.66 BSGroundStatus
+32.71 BSGroundExpect mount sink_max 2 16.5
+32.76 BSGroundExpect mount gap_max 0 2
+32.81 BSTeleport 0 -1500 130 0
+33.61 BSGroundMark 1
+33.66 BSDrive 1 0 0 3.2
+34.86 BSJump
+35.11 shot anim_ground_course_wyrmling_jump_gallop_1
+35.26 shot anim_ground_course_wyrmling_jump_gallop_2
+35.41 shot anim_ground_course_wyrmling_jump_gallop_3
+35.56 shot anim_ground_course_wyrmling_jump_gallop_4
+35.71 shot anim_ground_course_wyrmling_jump_gallop_5
+35.86 shot anim_ground_course_wyrmling_jump_gallop_6
+36.01 shot anim_ground_course_wyrmling_jump_gallop_7
+36.16 shot anim_ground_course_wyrmling_jump_gallop_8
+36.81 BSGroundExpect mount sink_max 2 16.5
+36.86 BSGroundExpect mount gap_max 0 2
+36.91 BSStop
+# ---- a fall off the ledge six metres high at a trot
+37.31 BSTeleport 3650 -3000 750 0
+38.21 BSGroundMark 1
+38.26 BSDrive 0.45 0 0 3.2
+39.51 shot anim_ground_course_wyrmling_fall_1
+39.66 shot anim_ground_course_wyrmling_fall_2
+39.81 shot anim_ground_course_wyrmling_fall_3
+39.96 shot anim_ground_course_wyrmling_fall_4
+40.11 shot anim_ground_course_wyrmling_fall_5
+40.26 shot anim_ground_course_wyrmling_fall_6
+40.41 shot anim_ground_course_wyrmling_fall_7
+40.56 shot anim_ground_course_wyrmling_fall_8
+40.71 shot anim_ground_course_wyrmling_fall_9
+40.86 shot anim_ground_course_wyrmling_fall_10
+41.51 BSGroundStatus
+41.56 BSGroundExpect mount sink_max 8 16.5
+41.61 BSWhere
+41.66 BSStop
+# ---- the slope of 20 degrees: a trot up, a walk down; a slab rolled 20 degrees: a walk along it (the slope across)
+42.06 BSTeleport 2300 -5400 240 0
+42.86 BSGroundMark 1
+42.91 BSDrive 0.45 0 0 3.70
+44.01 shot anim_ground_course_wyrmling_slope_up_1
+44.11 shot anim_ground_course_wyrmling_slope_up_2
+44.21 shot anim_ground_course_wyrmling_slope_up_3
+44.31 shot anim_ground_course_wyrmling_slope_up_4
+44.41 shot anim_ground_course_wyrmling_slope_up_5
+44.51 shot anim_ground_course_wyrmling_slope_up_6
+45.08 BSGroundStatus
+45.13 BSGroundExpect mount gap_max 0 2
+45.18 BSGroundExpect mount under_max -50 2
+45.23 BSGroundExpect mount short_max 0 3
+45.28 BSGroundExpect mount settle_max 0 0.05
+45.33 BSGroundExpect mount planted 10 100000
+45.38 BSGroundExpect mount pitch 16.6 18.6
+45.43 BSGroundExpect mount pitch_err 0 2
+45.48 BSStop
+45.78 BSTeleport 3200 -5400 580 180
+46.58 BSGroundMark 1
+46.63 BSDrive 0.15 0 0 4.50
+48.13 shot anim_ground_course_wyrmling_slope_down_1
+48.23 shot anim_ground_course_wyrmling_slope_down_2
+48.33 shot anim_ground_course_wyrmling_slope_down_3
+48.43 shot anim_ground_course_wyrmling_slope_down_4
+48.53 shot anim_ground_course_wyrmling_slope_down_5
+48.63 shot anim_ground_course_wyrmling_slope_down_6
+49.60 BSGroundStatus
+49.65 BSGroundExpect mount gap_max 0 2
+49.70 BSGroundExpect mount under_max -50 2
+49.75 BSGroundExpect mount short_max 0 3
+49.80 BSGroundExpect mount settle_max 0 0.05
+49.85 BSGroundExpect mount planted 10 100000
+49.90 BSGroundExpect mount pitch -16.0 -13.5
+49.95 BSGroundExpect mount pitch_err 0 2
+50.00 BSStop
+50.30 BSSwayCam 0 620 130 110
+50.40 BSTeleport 2300 -8000 320 0
+51.20 BSGroundMark 1
+51.25 BSDrive 0.15 0 0 5.10
+53.05 shot anim_ground_course_wyrmling_slope_across_1
+53.15 shot anim_ground_course_wyrmling_slope_across_2
+53.25 shot anim_ground_course_wyrmling_slope_across_3
+53.35 shot anim_ground_course_wyrmling_slope_across_4
+53.45 shot anim_ground_course_wyrmling_slope_across_5
+53.55 shot anim_ground_course_wyrmling_slope_across_6
+54.82 BSGroundStatus
+54.87 BSGroundExpect mount gap_max 0 2
+54.92 BSGroundExpect mount under_max -50 2
+54.97 BSGroundExpect mount short_max 0 3
+55.02 BSGroundExpect mount settle_max 0 0.05
+55.07 BSGroundExpect mount planted 10 100000
+55.12 BSGroundExpect mount roll_err 0 2
+55.17 BSStop
+55.47 BSSwayCam 90 620 130 110
+# ---- getting off and on again on the slope of 20 degrees, facing up it
+55.57 BSTeleport 2600 -5400 360 0
+56.57 BSWhere
+56.62 BSDismount
+56.77 shot anim_ground_course_wyrmling_off_slope_1
+56.92 shot anim_ground_course_wyrmling_off_slope_2
+57.07 shot anim_ground_course_wyrmling_off_slope_3
+57.22 shot anim_ground_course_wyrmling_off_slope_4
+57.37 shot anim_ground_course_wyrmling_off_slope_5
+58.32 BSWhere
+58.37 BSGroundMark 1
+58.77 BSGroundExpect hero gap_max 0 2
+58.82 BSMount Wyrmling
+58.97 shot anim_ground_course_wyrmling_on_slope_1
+59.12 shot anim_ground_course_wyrmling_on_slope_2
+59.27 shot anim_ground_course_wyrmling_on_slope_3
+59.42 shot anim_ground_course_wyrmling_on_slope_4
+59.57 shot anim_ground_course_wyrmling_on_slope_5
+60.92 BSRiderFitCheck slope_wyrmling
+60.97 BSWhere
+61.02 BSGroundMark 1
+61.52 BSGroundExpect mount gap_max 0 2
+61.57 BSGroundExpect mount pitch 16.6 18.6
+61.62 BSDismount
+# ---- at a wall: getting on facing it (75 cm off), then with it at his right hand (60 cm off), and off again
+63.22 BSSwayCam 90 620 130 110
+63.32 BSTeleport -75 1500 100 0
+64.02 BSMount Wyrmling
+65.62 shot anim_ground_course_wyrmling_on_facing_wall_1
+65.92 BSGroundNose
+65.97 BSWhere
+66.02 BSDismount
+67.42 BSWhere
+67.47 BSSwayCam 180 620 130 110
+67.57 BSTeleport -60 1500 100 -90
+68.27 BSMount Wyrmling
+69.87 shot anim_ground_course_wyrmling_on_wall_at_right_1
+70.17 BSGroundNose
+70.22 BSWhere
+70.27 BSDismount
+71.67 BSWhere
+# ---- a ride into the wall at a trot: where the head stands when the capsule has stopped
+71.72 BSSwayCam 90 620 130 110
+71.82 BSTeleport -600 1500 100 0
+72.42 BSMount Wyrmling
+74.42 BSDrive 0.45 0 0 2.4
+77.02 shot anim_ground_course_wyrmling_into_wall_1
+77.32 BSGroundNose
+77.37 BSWhere
+77.42 BSStop
+# ---- a ford of 25 cm at a walk and a trot, water of 95 cm at a walk: still mounted, the feet on the bed
+77.72 BSSwayCam 90 620 130 110
+77.82 BSTeleport -500 5000 130 0
+78.62 BSGroundMark 1
+78.67 BSDrive 0.15 0 0 4.50
+80.17 shot anim_ground_course_wyrmling_ford_walk_1
+80.27 shot anim_ground_course_wyrmling_ford_walk_2
+80.37 shot anim_ground_course_wyrmling_ford_walk_3
+80.47 shot anim_ground_course_wyrmling_ford_walk_4
+80.57 shot anim_ground_course_wyrmling_ford_walk_5
+80.67 shot anim_ground_course_wyrmling_ford_walk_6
+81.64 BSGroundStatus
+81.69 BSGroundExpect mount gap_max 0 2
+81.74 BSGroundExpect mount under_max -50 2
+81.79 BSGroundExpect mount short_max 0 3
+81.84 BSGroundExpect mount planted 10 100000
+81.89 BSStop
+82.19 BSSwimExpect mounted 1
+82.24 BSTeleport -500 5000 130 0
+83.04 BSGroundMark 1
+83.09 BSDrive 0.45 0 0 3.90
+84.29 shot anim_ground_course_wyrmling_ford_trot_1
+84.39 shot anim_ground_course_wyrmling_ford_trot_2
+84.49 shot anim_ground_course_wyrmling_ford_trot_3
+84.59 shot anim_ground_course_wyrmling_ford_trot_4
+84.69 shot anim_ground_course_wyrmling_ford_trot_5
+84.79 shot anim_ground_course_wyrmling_ford_trot_6
+85.46 BSGroundStatus
+85.51 BSGroundExpect mount gap_max 0 2
+85.56 BSGroundExpect mount under_max -50 2
+85.61 BSGroundExpect mount short_max 0 3
+85.66 BSGroundExpect mount planted 10 100000
+85.71 BSStop
+86.01 BSSwimExpect mounted 1
+86.06 BSTeleport -600 9000 130 0
+86.86 BSGroundMark 1
+86.91 BSDrive 0.15 0 0 5.10
+89.11 shot anim_ground_course_wyrmling_deep_walk_1
+89.21 shot anim_ground_course_wyrmling_deep_walk_2
+89.31 shot anim_ground_course_wyrmling_deep_walk_3
+89.41 shot anim_ground_course_wyrmling_deep_walk_4
+89.51 shot anim_ground_course_wyrmling_deep_walk_5
+89.61 shot anim_ground_course_wyrmling_deep_walk_6
+90.48 BSGroundStatus
+90.53 BSGroundExpect mount gap_max 0 2
+90.58 BSGroundExpect mount under_max -50 2
+90.63 BSGroundExpect mount short_max 0 3
+90.68 BSGroundExpect mount planted 10 100000
+90.73 BSStop
+91.03 BSSwimStatus
+91.08 BSWhere
+91.13 BSDismount
+92.73 quit

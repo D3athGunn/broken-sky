@@ -1,0 +1,77 @@
+# A Mount of Your Own as the design has it (server-004, 30 Nov 2026):
+#   1. riding is the quest's: a new hero's H key calls no mount and says where the first one comes from;
+#   2. a hero of level 2 who has done the three quests before it finds the quiet mark over Oswin, and Oswin says the
+#      level he waits for; at level 3 the quest is offered;
+#   3. Oswin's own words are spoken at the paddock gate and when the lap begins (they never were);
+#   4. once a mount is chosen, H, the bar's button and Oswin's Whistle all call that mount and send it off again.
+# What to keep: every Expect "yes"; the People lines with Oswin's words; the BSWhere lines (mount=WhiteStag).
+# TEST COMMANDS a player does not have: BSNpcGoto and BSQuestGoto (he is put there), BSQuestDone and BSCombatLevel (the
+# stage), BSQuestCount (the sweetgrass counted as cut), BSQuestChoose (the click on the window's second row), BSBagGive
+# (the whistle before the hand-in gives it).
+# NOT PROVEN HERE: the lap ridden and the hand-in (quests_zone_mount and quests_comb_road ride it).
+# About 66 seconds of game time, 7 pictures (Saved/Tests/quests_mount_own_*.png).
+# Run (PowerShell): python Tools/run_batch.py --name mount_own --test quests_mount_own --zone --timeout 500 --keep "Expect.*: |People .*Oswin|BSWhere|waits for level|no mount yet"
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.0 BSNpcLog 1
+# 1. A new hero at the stable: H calls nothing.
+2.0 BSNpcGoto oswin 500
+4.5 BSQuestExpectRiding 0
+4.7 BSUIKey H
+5.3 shot quests_mount_own_01_no_mount_yet
+7.0 BSCombatExpectMount 0
+# 2. The three quests before it done, level 2: no quest yet, but Oswin says so.
+7.2 BSQuestDone the_reeves_welcome
+7.3 BSQuestDone know_your_neighbours
+7.4 BSQuestDone supper_round
+7.6 BSCombatLevel 2
+8.4 BSQuestMarkers
+8.6 BSQuestExpect a_mount_of_your_own unavailable
+8.8 BSNpcGoto oswin 250
+11.0 BSNpcTalk oswin
+12.2 shot quests_mount_own_02_oswin_names_the_level
+12.8 BSNpcBye 0
+13.2 BSCombatLevel 3
+14.0 BSQuestExpect a_mount_of_your_own available
+14.2 BSNpcTalk oswin
+15.2 BSQuestYes
+15.6 BSQuestExpect a_mount_of_your_own active
+15.8 BSNpcBye 0
+# 3. The sweetgrass counted; at the gate Oswin says his words for the paddock, and the window opens.
+16.2 BSQuestCount a_mount_of_your_own o1 4
+16.6 BSQuestGoto ob_paddock_gate 1 150 0
+19.0 BSQuestUse
+20.6 BSQuestExpectSaying say_npc_oswin
+20.8 shot quests_mount_own_03_oswin_at_the_paddock
+21.0 BSQuestExpectRiding 0
+22.0 BSQuestChoose 2
+22.6 BSQuestExpectMount WhiteStag
+22.8 BSQuestExpectRiding 1
+# The lap begins: his words for it.
+24.4 BSQuestExpectSaying say_npc_oswin
+24.6 shot quests_mount_own_04_oswin_at_the_lap
+# 4. H calls the chosen mount and sends it off.
+31.0 BSUIKey H
+35.0 BSCombatExpectMount 1
+35.2 BSWhere
+35.4 shot quests_mount_own_05_h_calls_the_stag
+36.0 BSUIKey H
+39.5 BSCombatExpectMount 0
+# Oswin's Whistle does the same, and stays in the bag.
+40.0 BSBagGive it_oswins_whistle 1
+40.5 BSBagUse it_oswins_whistle Done
+44.5 BSCombatExpectMount 1
+44.7 BSWhere
+44.9 shot quests_mount_own_06_the_whistle_calls_it
+45.2 BSBagExpect count.it_oswins_whistle 1
+45.3 BSBagExpect cooling.it_oswins_whistle 0
+45.5 BSBagUse it_oswins_whistle Done
+49.0 BSCombatExpectMount 0
+# The bar's button too (it called the riding horse whatever was chosen).
+49.5 BSUIClick mountbar 0.28 0.5
+53.5 BSCombatExpectMount 1
+53.7 BSWhere
+53.9 shot quests_mount_own_07_the_bars_button
+54.5 BSUIClick mountbar 0.28 0.5
+58.0 BSCombatExpectMount 0
+59.0 quit

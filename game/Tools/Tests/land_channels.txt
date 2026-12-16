@@ -1,0 +1,29 @@
+# Actual play camera. Keep both passes in the same place and light.
+0.2 BSGraphicsPreset 3
+0.3 BSGraphics
+0.4 BSUIShow all 0
+0.5 BSUIOwnPlate 0
+0.6 BSAIClear
+0.7 BSDev time own
+1 BSTeleport -135220 48465 1308 -141.13
+1.5 BSLook -141.13 -17
+1.7 BSCombatWatch player 575 -141.13 -17
+4.3 shot land_mill_stream
+4.6 BSCombatWatchOff
+5 BSTeleport 74545 -26664 16721 107.22
+5.5 BSLook 107.22 -17
+5.7 BSCombatWatch player 575 107.22 -17
+8.3 shot land_river_plateau
+8.6 BSCombatWatchOff
+9 BSTeleport 48504 4549 -9360 137.73
+9.5 BSLook 137.73 -17
+9.7 BSCombatWatch player 575 137.73 -17
+12.3 shot land_river_rift
+12.6 BSCombatWatchOff
+13 BSDev goto 47893 -23525 -35
+18 BSLook -35 -10
+18.15 BSCombatWatch player 520 -35 -14
+20.5 BSPerf 6
+27.1 BSCombatWatchOff
+28 BSGraphicsReset
+28.4 quit

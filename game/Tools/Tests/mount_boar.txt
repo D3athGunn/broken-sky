@@ -1,0 +1,48 @@
+# Getting on and off the war boar, riding it and its jump, in the standalone game on L_Dev, with the short clips in
+# slow motion (BSSlomo 0.1) so that several pictures fall inside one clip.
+# Run: python Tools/run_batch.py --name boar --test mount_boar --keep "^BSAnim|^BSWhere|^BSSlomo"
+# Expect: after BSMount WarBoar the BSAnim line names the boar's own getting-on clip playing; BSWhere while riding
+# says mount=WarBoar and a speed up to 830; after BSDismount a clip plays, and the last BSWhere says mount=none with
+# the hero on his feet beside the boar's place. No error lines.
+1.0   BSTeleport 0 -2500 110 0
+1.2   BSLook 150 -8
+1.5   BSAnim
+3.0   BSMount WarBoar
+3.2   BSAnim
+3.22  BSSlomo 0.1
+3.25  shot mount_boar_01_getting_on
+3.45  shot mount_boar_02_getting_on
+3.65  shot mount_boar_03_getting_on
+3.85  shot mount_boar_04_getting_on
+4.05  shot mount_boar_05_getting_on
+4.3   BSSlomo 1
+5.5   BSAnim
+5.6   BSWhere
+5.7   shot mount_boar_06_seated
+6.0   BSLook 90 -8
+6.1   BSDrive 1 0 0 3
+7.6   BSWhere
+7.7   shot mount_boar_07_the_run_from_the_side
+8.0   BSJump
+8.02  BSSlomo 0.1
+8.15  shot mount_boar_08_jump_rising
+8.4   shot mount_boar_09_jump_top
+8.65  shot mount_boar_10_jump_falling
+8.9   shot mount_boar_11_jump_landing
+9.0   BSSlomo 1
+10.6  BSWhere
+11.0  BSLook 150 -8
+11.5  BSDismount
+11.7  BSAnim
+11.72 BSSlomo 0.1
+11.75 shot mount_boar_12_getting_off
+11.95 shot mount_boar_13_getting_off
+12.15 shot mount_boar_14_getting_off
+12.35 shot mount_boar_15_getting_off
+12.55 shot mount_boar_16_getting_off
+12.75 shot mount_boar_17_getting_off
+12.9  BSSlomo 1
+14.0  BSAnim
+14.1  BSWhere
+14.2  shot mount_boar_18_on_foot_again
+14.6  quit

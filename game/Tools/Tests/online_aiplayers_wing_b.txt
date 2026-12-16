@@ -1,0 +1,18 @@
+# Online, piece N, the wing (lane fx): the SECOND client of Tools/Online/run_online.ps1 -Test online_aiplayers_wing (the
+# first, online_aiplayers_wing_a, says what the test is). This window answers each of the server's words (see, count) by
+# itself.
+3.0 BSNetWatch 0
+23.0 BSNetStartTogether 2
+24.0 BSNetPlace 83729 -41125 20592 -135
+30.5 BSNetStartTogether 2
+38.4 BSAINetRide watch 800 -120 wing
+66.0 BSAINetRide unwatch
+# To the green, well before the gliders are there (this machine draws nothing for 9 s and more while it loads the place). The
+# server stopped sending it their bodies on the way; it gets them anew in the air, has them under the open wing as they come
+# into sight, and sees them land.
+67.0 BSNetPlace -125500 45500 ground 35
+120.0 BSNetStartTogether 2
+# (Before the first hero's: his picture is of both windows.)
+121.0 BSAINetRide watch 900 -120 wing
+180.5 BSAINetSee last near=100 server=all named=all dressed=all tall=all wearing=all
+190.0 quit

@@ -1,0 +1,39 @@
+# Run: python Tools/UI/comb_batch.py --name dev ui_comb_devmove   (the zone, -BSLoading, -BSLoadingShots)
+#! -Extra -BSLoading
+#! -Extra -BSLoadingShots=ui_comb_devmove
+1.0 BSUIScale 1.0
+6.0 BSWhere
+6.5 BSUIKey F1
+7.5 BSDevExpect panel 1
+7.1 BSDevClick Places
+7.6 BSDevExpect page Places
+7.8 shot ui_comb_devmove_a_the_panel
+# 1. Gate Court, far from the start: the screen comes first, he is moved behind it.
+8.5 BSDevClick Highcrown court
+8.8 BSLoadingExpect up yes
+36.0 BSLoadingExpect up no
+36.1 BSLoadingExpect covers 1
+36.2 BSLoadingExpect ready.1 yes
+36.3 BSLoadingExpect place.1 some
+36.4 BSLoadingExpect logo.1 logo_woo_g
+36.5 BSUIExpect bannersunder 0
+36.6 BSDevExpect at gate_court 5
+36.7 BSWhere
+36.8 BSUIState
+37.0 shot ui_comb_devmove_b_after_gate_court
+# 2. The Long Look, open land far again.
+37.4 BSUIKey F1
+38.0 BSDevClick The Long Look
+38.3 BSLoadingExpect up yes
+66.0 BSLoadingExpect up no
+66.1 BSLoadingExpect covers 2
+66.2 BSLoadingExpect ready.2 yes
+66.3 BSLoadingExpect place.2 some
+66.4 BSUIExpect bannersunder 0
+66.5 BSDevExpect at long_look 5
+66.6 BSWhere
+66.8 shot ui_comb_devmove_c_after_the_long_look
+68.0 BSDevExpect panel 0
+68.2 BSLoadingState
+68.5 BSUIExpect bannersunder 0
+69.0 quit

@@ -1,0 +1,14 @@
+# A test's graphics settings are not the player's, part 2 of 2: a start with the saved settings (-BSUserSettings)
+# after part 1 quit at Low finds the defaults.
+# Run: see settings_not_kept_1.txt (settings_saved_3 before them leaves the saved settings at the defaults).
+#! -Extra -BSUserSettings
+0.5  BSUIScale 1.0
+3.0  BSGraphics
+3.2  BSGraphicsExpect preset 3
+3.3  BSGraphicsExpect scale 0
+3.4  BSGraphicsExpect cap 0
+3.5  BSGraphicsExpect vsync 0
+3.6  BSCVarExpect r.ViewDistanceScale 1.0
+3.7  BSCVarExpect r.ScreenPercentage 0
+3.8  BSCVarExpect t.MaxFPS 0
+4.5  quit

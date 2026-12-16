@@ -1,0 +1,19 @@
+# Single player (online piece N, lane fx, 12 Dec 2026): the control of aiplayers_bench_ride. One who sits on a bench rides off
+# from it the way it was before the mend: the mount asked for while he still rises. His body must be in the wrong place in the
+# saddle; if it is not, aiplayers_bench_ride proves nothing.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/aiplayers_bench_ride_old.txt -Map /Game/BrokenSky/Maps/L_Zone
+2.0 BSAIChatLog 1
+2.1 BSAISpawn 0
+2.5 BSAITeleport pl_five_hands_fountain -1100 500
+2.6 BSLook -24 -10
+2.6 BSAIZoom -3
+3.0 BSAIFastForward 600
+8.0 BSAISendToSeat
+30.0 BSAISeats
+33.0 BSAIBenchRide old
+38.0 BSAIBenchRide saddle fault
+38.1 BSAIWatchRider None 620 60
+39.5 shot aiplayers_bench_ride_old_01_in_the_saddle
+41.0 BSAIBenchRide off
+44.0 BSAIWatchOff
+45.0 quit

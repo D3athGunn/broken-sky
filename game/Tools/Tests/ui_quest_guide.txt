@@ -1,0 +1,34 @@
+# Run on L_Zone. Local delivery, walking, automatic advancement, selection change and the longer road.
+#! -Extra -BSSaveSlot=Test_AstraQuestRoute
+#! -Extra -RenderOffscreen
+0.40 BSSaveWipe
+0.60 BSUIScale 1
+0.70 BSUIDebug 1
+1.00 BSQuestReset
+1.40 BSNpcGoto wenna 600
+3.50 BSQuestStart supper_round
+4.20 BSUIKey L
+5.05 BSUIClick log 0.19 0.183
+5.80 BSUIKey L
+6.10 BSUIMinimap 3
+6.80 BSDrive 1 0 0 0.9
+8.00 BSWhere
+8.50 shot quest6_minimap
+9.10 BSUIKey M
+10.10 BSUIMapClick Tobin
+10.35 BSUIExpectMark Tobin pinned supper_round
+10.65 BSUIMapClick Tobin
+11.20 BSUIKey M
+11.80 BSQuestCount supper_round o1 1
+12.60 BSQuestReset
+13.00 BSQuestStart word_for_highcrown
+13.90 BSUIKey L
+14.70 BSUIClick log 0.19 0.183
+15.30 BSUIKey L
+16.50 BSQuestCount word_for_highcrown o1 1
+17.50 BSWhere
+17.70 BSUIKey M
+19.20 shot quest6_map
+19.90 BSUIKey M
+20.80 BSSaveWipe
+21.00 quit

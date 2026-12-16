@@ -1,0 +1,40 @@
+# Online, piece Z (lane gear, 12 Dec 2026): somebody joins while AI players are in a party, and one of them comes back in
+# another's party. Three players, the third one late:
+#   pwsh -File Tools/Online/run_third.ps1 -Test online_party_join -Port 7824 -Headless -ThirdWhen 'filler 2 of it'
+# The FIRST client's script (Saelis); Vaenor is online_party_join_b.txt, Linneth, who joins late, online_party_join_c.txt.
+#  1. Saelis asks two AI players into her party. Only when both are in it the third client starts: when she stands there, she sees both with
+#     their units of combat, and nobody else of the crowd with one.
+#  2. Both are struck dead, and Saelis leaves her party while they lie there: the party is no more, and no client has a unit
+#     for either.
+#  3. Vaenor asks one of them into his party: the same one that all three clients saw lie there has a unit again, alive, on
+#     each of them (nobody is shown the old death), and is of Vaenor's party alone.
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80
+2.0 EnableCheats
+2.2 BSUIDebug 1
+3.0 BSNetWatch 0
+20.0 BSNetPlace -138010 51480 ground 30
+26.0 BSAINetParty units 0
+27.0 BSAINetParty invite 1
+28.0 BSAINetParty in 1
+29.0 BSAINetParty invite 2
+30.0 BSAINetParty in 2
+30.5 BSPartyExpect members 3
+# (The third client starts now, and comes to this line when its world is there.)
+31.0 BSNetStartTogether 3
+36.0 BSAINetParty units 2
+37.0 BSNetStartTogether 3
+37.5 BSAINetParty fall 1
+37.6 BSAINetParty fall 2
+38.0 BSAINetParty dead 1
+38.2 BSAINetParty dead 2
+38.4 BSNetStartTogether 3
+38.5 BSUISay "/leave"
+39.0 BSPartyExpect members 0
+39.5 BSAINetParty units 0
+41.0 BSNetStartTogether 3
+# (Vaenor asks him.)
+46.0 BSAINetParty units 1 again
+46.5 BSPartyExpect members 0
+47.0 BSNetRequests j_taken party.filler_taken_Saelis=2 party.filler_taken_Vaenor=1 party_test.fall_Saelis=2
+48.0 BSNetStartTogether 3
+58.0 quit

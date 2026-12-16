@@ -1,0 +1,61 @@
+# Read: 'BSFeetLow cr_grey_wolf rest|walk|run' (cm over the floor per quarter), 'BSFeetTrack cr_grey_wolf' (least and most),
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+0.80 BSCombatLog 1
+1.00 BSTeleport 0 -2500 110 0
+1.30 BSCombatSpawn cr_grey_wolf 4000 0
+3.80 BSFeetStance cr_grey_wolf Idle
+3.90 BSFeetWatch cr_grey_wolf 330 90 40 0
+5.40 BSFeetLow cr_grey_wolf rest
+5.50 shot wolf_body_1_left
+6.00 BSFeetWatch cr_grey_wolf 330 180 40 0
+6.50 shot wolf_body_2_front
+7.00 BSFeetWatch cr_grey_wolf 330 270 40 0
+7.50 shot wolf_body_3_right
+8.00 BSFeetWatch cr_grey_wolf 330 0 40 0
+8.50 shot wolf_body_4_behind
+9.00 BSFeetWatch cr_grey_wolf 140 90 3.4 50
+9.50 shot wolf_body_5_fore_paws
+# The walk: it follows the hero, who walks slowly west from 35 m before it.
+10.00 BSCombatFollow cr_grey_wolf 1
+10.10 BSTeleport 3500 -2500 110 180
+10.20 BSFeetWatch cr_grey_wolf 300 90 3.4 0
+10.30 BSFeetTrack cr_grey_wolf 4
+10.40 BSDrive 0.3 0 0 5
+12.00 shot wolf_body_6_walk_a
+12.50 BSFeetLow cr_grey_wolf walk
+12.60 shot wolf_body_7_walk_b
+15.20 BSStop
+# The run: the hero runs on west and the wolf keeps up.
+15.40 BSFeetWatch cr_grey_wolf 420 90 20 0
+15.50 BSFeetTrack cr_grey_wolf 4
+15.60 BSDrive 1 0 0 6
+17.50 shot wolf_body_8_run_a
+18.20 BSFeetLow cr_grey_wolf run
+18.30 shot wolf_body_9_run_b
+21.80 BSStop
+22.00 BSCombatFollow cr_grey_wolf 0
+22.10 BSFeetWatchOff
+22.20 BSCombatClear
+# A fight: a wolf 9 m before a Knight who cannot die; it bites and lunges; then it is killed.
+22.60 BSTeleport 0 -2500 110 0
+22.80 BSCombatHealth 999
+23.00 BSCombatSpawn cr_grey_wolf 900 0
+23.20 BSFeetWatch cr_grey_wolf 650 90 70 0
+23.40 BSCombatTargetNearest cr_grey_wolf
+23.50 BSCombatAuto 1
+23.95 shot wolf_body_09b_lunge_tell
+24.40 shot wolf_body_09c_lunge_air
+25.00 shot wolf_body_10_fight_a
+26.20 shot wolf_body_11_fight_b
+27.40 shot wolf_body_12_fight_c
+28.60 shot wolf_body_13_fight_d
+30.00 BSCombatExpectFight 1
+30.20 BSCombatAuto 0
+30.30 BSCombatKillTarget
+30.90 shot wolf_body_14_dying
+33.50 BSCombatExpectKilled cr_grey_wolf 1
+33.60 shot wolf_body_15_lying
+34.20 BSFeetWatchOff
+35.00 quit

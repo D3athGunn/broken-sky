@@ -1,0 +1,34 @@
+# Online, piece F (lane fx, 9 Dec 2026): the AI players on the server. The FIRST client of Tools/Online/run_online.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers -Port 7820            (two windows: ask first)
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers -Port 7820 -Headless  (no window: a dry run)
+# The server runs the crowd as its own (its setting bOnServer, on by default since 12 Dec; the line "# server:" below asks for 80 of them). Its bodies
+# near the two heroes are the server's characters, which every client gets; each client puts them in the crowd's
+# clothes, height and colours from its own copy of the roster (Source/BrokenSky/AIPlayers/BSAIPlayerOnline.cpp).
+# What a pass needs, on this client and on the other (online_aiplayers_b): BSAINetSee "yes" each time: more than 10 AI
+# bodies within 60 m, every one the server's (a bot's player state), named in the roster, dressed here, at his height
+# and wearing the crowd's clothes, and some of the same bodies moved between two lines (the server walks them). The other
+# client's hero goes far away and comes back meanwhile (online_aiplayers_b): the bodies sent to it anew are dressed again.
+# The server writes an error line if one of its AI players rides or glides untold, or does what a switch has shut (piece N). The server writes its own line every 10 s ("AI players
+# (server): ... nearest ..."): the names and what they wear there are the ones the clients' lines name.
+# What is not online yet stays shut on the server (the wing, sitting, emotes, chat, the party's fight): nobody glides,
+# sits or speaks in this test, and the server's line counts each time one was asked for. (Riding: online_aiplayers_ride.) BSNetPerf measures the server's ticks with the crowd near both heroes.
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80
+3.0 BSNetWatch 0
+25.0 BSAINetSee first near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all
+26.0 BSNetShot online_aiplayers_1_crowd
+# The server's ticks with the crowd near both heroes, for 12 s (its line: BSNetPerf crowd ... median_ms p99_ms).
+28.0 BSNetPerf crowd 12
+45.0 BSAINetSee later near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all moved_over=0
+46.0 BSNetShot online_aiplayers_2_later
+# While the other hero is away (it goes at 48.5 s, its line "away" at 60 s says none of its bodies is left there, and it
+# comes back at 75 s), this window keeps the bodies it had: more than 10 of the very bodies of its line "later" are still
+# within 60 m (kept_near; the server's crowd stays for this hero, only the far one is no longer sent them).
+# online_aiplayers_check.py needs this line after the other's line "away" and before its way back (the clients' clocks
+# differ by a few seconds: this one is about 4.5 s ahead).
+70.0 BSAINetSee during near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all since=later kept_near_over=10
+# The other hero is back (its line "back" at 86 s): both windows again, with the bodies sent to it anew. The same tag
+# on both clients, so online_aiplayers_check.py holds the two "back" lines against each other.
+87.0 BSAINetSee back near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all
+88.0 BSNetShot online_aiplayers_3_back
+90.0 BSNetSee end
+94.0 quit

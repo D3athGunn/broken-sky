@@ -1,0 +1,15 @@
+# Online, piece N (lane gear, 12 Dec 2026): the SECOND client of online_aiplayers_emote (online_aiplayers_emote_a says what
+# the test is). It writes its own BSAINetEmoteSee lines when the first client's script asks the server for them; its hero
+# goes far away and comes back while the AI player dances.
+3.0 BSNetWatch 0
+25.0 BSNetStartTogether 2
+27.0 BSNetStartTogether 2
+29.0 BSAINetEmoteWatch 420 -25
+72.0 BSNetStartTogether 2
+72.4 BSAINetEmoteWatch 0
+72.5 BSNetPlace -81647 -8136 ground 300
+91.0 BSNetStartTogether 2
+92.0 BSNetPlace -137662 52600 ground -21
+101.0 BSAINetEmoteWatch 420 -25
+121.0 BSAINetEmoteWatch 0
+139.0 quit

@@ -1,0 +1,20 @@
+# heroes: Saelis,warpig,f,cl_mage | Vaenor,warpig,m,cl_knight
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+6.00 BSNetPlace -60000 34500 ground 90
+6.30 BSNetPlaceOther -60060 34857 ground -90
+7.20 BSNetWatch 1 320 140 160
+7.40 BSNetWatchOther 1 320 140 160
+11.00 BSNetSee pig_woman who=Saelis race=warpig body=SK_WarPigWoman body_parts=5 body_covered=4
+11.20 BSNetSee pig_man who=Vaenor race=warpig body=SK_WarPigMan body_parts=5 body_covered=4
+11.50 BSNetSeeWait pig_woman
+11.70 BSNetSeeWait pig_man
+12.00 BSWornParts 1 4
+12.50 BSNetStartTogether 2
+13.00 BSNetShot online_pigs_01_front
+13.50 BSNetWatch 1 320 140 90
+13.70 BSNetWatchOther 1 320 140 90
+16.00 BSNetShot online_pigs_02_side
+17.00 BSNetWatch 0
+20.00 quit

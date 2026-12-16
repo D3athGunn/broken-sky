@@ -1,0 +1,34 @@
+# Round 13 of the look, the light and the grade towards the target: variant G, the whole way. Written by Tools/Look/make_look13_files.py.
+# No checks: the pictures are the result (Saved/Tests/look13_g_*.png), laid beside the other variants' view by view.
+# The interface is hidden; the hero is mounted from 03 on. BSPerf at 09 (Gate Court).
+# Run: python Tools/run_batch.py --name look13_g --test look13_g --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+0.5  BSUIShow all 0
+# 01_dawnglade_square: the tour's first picture: the square's earth, the houses, the meadow, the mountain, the sky
+9.5  BSLook -21 -8
+13.5  BSWhere
+13.9  shot look13_g_01_dawnglade_square
+# 03_a_rider_in_the_sun: the hero and his mount close, lit from the front: skin not orange, the cloak's blue, the horse's coat
+14.6  BSTeleport -60000 34500 3222 157.5
+15.2  BSMount RidingHorse
+18.1  BSPhotoCamHero 700 25 60 40
+18.3  BSPhotoLookAtHero 80 0.5 0.55
+22.1  BSWhere
+22.5  shot look13_g_03_a_rider_in_the_sun
+# 04_a_rider_against_the_light: the same with the sun behind him: the face and the armour in shade, not black, not grey
+23.2  BSPhotoOff
+23.4  BSTeleport -60000 34500 3222 -22.5
+26.7  BSPhotoCamHero 700 25 60 40
+26.9  BSPhotoLookAtHero 80 0.5 0.55
+30.7  BSWhere
+31.1  shot look13_g_04_a_rider_against_the_light
+# 09_gate_court_the_thumbnail: the thumbnail's framing: the cream stone, the blue roofs and banners, the rider
+31.8  BSPhotoOff
+32.0  BSTeleport 88264 -36992 17611 -85.1
+32.6  BSMount RidingHorse
+35.3  BSPhotoCam 87626 -36641 17551 -45.1 6.6 0 72
+35.5  BSPhotoLookAtHero 0 0.70 0.68
+35.8  BSPerf 3
+39.3  BSWhere
+39.7  shot look13_g_09_gate_court_the_thumbnail
+40.4  BSPhotoOff
+40.9  quit

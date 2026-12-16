@@ -1,0 +1,131 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+# The stage: the first two quests count as handed in.
+1.7 BSQuestDone the_reeves_welcome
+1.8 BSQuestDone know_your_neighbours
+# The Sixth Chair: offered by Hobrek; the chair stands at the inn's door until the inn has an inside; the tale takes about a minute.
+2.6 BSNpcGoto hobrek 800
+4.8 BSNpcWalkTo hobrek 250
+8.1 BSNpcTalk hobrek
+9.1 BSQuestYes
+9.5 BSQuestExpect the_sixth_chair active
+10.3 BSQuestGoto ob_sixth_chair 1 80 0
+12.1 BSLook 35 -22
+12.5 shot quests_zone_village_01_the_sixth_chair
+12.9 BSQuestUse
+13.3 BSQuestExpectCount the_sixth_chair o1 0
+16.9 BSQuestExpectSeated ob_sixth_chair
+17.0 BSQuestExpectCount the_sixth_chair o1 1
+17.2 BSQuestExpectSaying sc_sixth_chair_tale
+25.2 shot quests_zone_village_02_the_tale
+81.2 BSQuestExpect the_sixth_chair ready
+82.0 BSNpcGoto hobrek 800
+84.2 BSNpcWalkTo hobrek 250
+87.5 BSNpcTalk hobrek
+88.5 BSQuestYes
+88.9 BSQuestExpect the_sixth_chair done
+89.1 BSQuestDone the_sixth_chair
+# What the Sky Dropped: offered by Kazrith; five of the eight shards in the west field.
+89.9 BSNpcGoto kazrith 800
+92.1 BSNpcWalkTo kazrith 250
+95.3 BSNpcTalk kazrith
+96.3 BSQuestYes
+96.7 BSQuestExpect what_the_sky_dropped active
+97.5 BSQuestGoto ob_sky_shard 1 130 0
+99.3 BSLook 35 -22
+99.7 shot quests_zone_village_03_a_sky_shard
+100.1 BSQuestUse
+100.9 BSQuestGoto ob_sky_shard 2 130 0
+102.9 BSQuestUse
+103.7 BSQuestGoto ob_sky_shard 3 130 0
+105.7 BSQuestUse
+106.5 BSQuestGoto ob_sky_shard 4 130 0
+108.5 BSQuestUse
+109.3 BSQuestGoto ob_sky_shard 5 130 0
+111.3 BSQuestUse
+111.9 BSQuestExpect what_the_sky_dropped ready
+112.7 BSNpcGoto kazrith 800
+114.9 BSNpcWalkTo kazrith 250
+118.2 BSNpcTalk kazrith
+119.2 shot quests_zone_village_04_kazrith_hand_in
+120.2 BSQuestYes
+120.6 BSQuestExpect what_the_sky_dropped done
+120.8 BSQuestDone what_the_sky_dropped
+# A Banner to Stand Under: the hero is put into a guild by the AI players' test command (in play a recruiter's whisper
+# answered with /accept does it); the ledger stands at the Bannerhouse's door and is approached from its free side.
+121.6 BSNpcGoto yrvane 800
+123.8 BSNpcWalkTo yrvane 250
+127.1 BSNpcTalk yrvane
+128.1 BSQuestYes
+128.5 BSQuestExpect a_banner_to_stand_under active
+128.9 BSAIGuild "Five Hands"
+129.7 BSQuestGoto ob_guild_ledger 1 80 166
+131.5 BSLook 201 -22
+131.9 shot quests_zone_village_05_the_ledger
+132.3 BSQuestUse
+132.9 BSQuestExpect a_banner_to_stand_under ready
+133.7 BSNpcGoto yrvane 800
+135.9 BSNpcWalkTo yrvane 250
+139.2 BSNpcTalk yrvane
+140.2 BSQuestYes
+140.6 BSQuestExpect a_banner_to_stand_under done
+140.8 BSQuestDone a_banner_to_stand_under
+# Supper Round: three baskets from Wenna; the mill, the windmill, then the stable, where Oswin takes the last and the quest.
+141.6 BSNpcGoto wenna 800
+143.8 BSNpcWalkTo wenna 250
+147.1 BSNpcTalk wenna
+148.1 BSQuestYes
+148.5 BSQuestExpect supper_round active
+148.7 BSQuestExpectItem it_supper_basket 3
+149.5 BSNpcGoto tobin 500
+151.7 BSNpcWalkTo tobin 250
+154.3 BSNpcTalk tobin
+# Dursh is approached to 2.5 m: five metres before him the hero stands among the windmill's sails, which come down
+# to the ground there, and cannot take a step (seen in the zone on 17 Nov).
+155.1 BSNpcGoto dursh 250
+157.3 BSNpcWalkTo dursh 250
+159.3 BSNpcTalk dursh
+160.3 shot quests_zone_village_06_supper_for_dursh
+160.7 BSQuestExpectItem it_supper_basket 1
+161.5 BSNpcGoto oswin 800
+163.7 BSNpcWalkTo oswin 250
+167.0 BSNpcTalk oswin
+168.0 shot quests_zone_village_07_oswin_hand_in
+169.0 BSQuestYes
+169.4 BSQuestExpect supper_round done
+169.6 BSQuestDone supper_round
+170.0 BSQuestNo
+# Home Before Dark: offered by Uumek in the pasture; the lamb is found at the wood's edge (combat's own Lost Lamb) and
+# led on foot to Uumek, 350 m in a straight line. The hero runs 6 m/s and the lamb 5.2: run all the way and she is
+# 40 m behind and stops to eat (seen in the zone on 17 Nov). So he goes in three legs and stands after each until she
+# is with him. Since wolf-001 two Grey Wolves come out three times on the way; he fights each two (escort_home).
+170.8 BSNpcGoto uumek 800
+173.0 BSNpcWalkTo uumek 250
+176.3 BSNpcTalk uumek
+177.3 BSQuestYes
+177.7 BSQuestExpect home_before_dark active
+178.5 BSQuestGoto cr_lost_lamb 1 150 0
+180.3 BSLook 35 -22
+180.7 shot quests_zone_village_08_the_lost_lamb
+181.1 BSQuestUse
+181.7 BSQuestExpectCount home_before_dark o1 1
+182.1 BSQuestFight cr_grey_wolf 2 90 -137691 90771
+274.1 BSQuestExpectLed cr_lost_lamb 1 1
+274.5 BSQuestFight cr_grey_wolf 2 90 -133723 82700
+366.5 BSQuestExpectLed cr_lost_lamb 1 1
+366.9 BSQuestFight cr_grey_wolf 2 90 -129314 73729
+458.9 BSQuestExpectLed cr_lost_lamb 1 1
+459.3 BSNpcWalkTo uumek 300
+493.3 BSQuestObjects 0
+493.7 BSQuestExpect home_before_dark ready
+493.9 BSQuestExpectAmbushes home_before_dark 3
+494.1 BSWhere
+494.3 shot quests_zone_village_09_the_lamb_home
+494.9 BSNpcTalk uumek
+496.1 BSQuestYes
+496.5 BSQuestExpect home_before_dark done
+497.1 BSQuestStatus 1
+497.5 quit

@@ -1,0 +1,65 @@
+# pictures: "the dirt texture must be made a little more visible, because now it is hard to see." The views of
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+# ---- 1. pl_west_gate_day: Highcrown's West Gate from the bridge's end (the gate bridge)
+0.80 BSPhotoOff
+1.10 BSDev goto 78000 -37250 0
+11.10 BSWhere
+11.40 BSPhotoCamOver 78500 -37250 450 0 0 0 50
+11.50 BSPhotoLookAt 84000 -37250 18300 0.5 0.5
+11.60 BSDev time own
+13.00 BSWhere
+13.40 shot castle_dust_gate_bridge
+# ---- 2. pl_gate_court_day: Gate Court inside the West Gate (paving to the walls' feet)
+13.60 BSPhotoOff
+13.90 BSDev goto 85600 -39900 0
+23.90 BSWhere
+24.20 BSPhotoCamOver 86000 -39600 600 0 0 0 50
+24.30 BSPhotoLookAtOver 88300 -38225 100 0.5 0.5
+24.40 BSDev time own
+25.80 BSWhere
+26.20 shot castle_dust_gate_court
+# ---- 3. the west wall close, from above the meadow's grass: 7 m from the wall, 4 m over the ground, at the point
+#      castle_surface.txt's sweep looks at
+26.30 BSPhotoOff
+26.40 ShowFlag.LightFunctions 0
+26.60 BSDev goto 80300 -40100 0
+36.60 BSWhere
+36.90 BSPhotoCamOver 80310 -40093 400 0 0 0 50
+37.00 BSPhotoLookAtOver 80606 -40727 180 0.5 0.5
+37.10 BSDev time own
+38.50 BSWhere
+38.90 shot castle_dust_wall
+39.00 ShowFlag.LightFunctions 2
+# ---- 4. l8_great_stair: the great stair from Gate Street, and the GPU's time there
+39.10 BSPhotoOff
+39.20 ShowFlag.LightFunctions 0
+39.40 BSDev goto 89600 -38750 0
+49.40 BSWhere
+49.70 BSPhotoCamOver 89600 -38750 250 0 0 0 60
+49.80 BSPhotoLookAt 97500 -40400 19000 0.5 0.5
+49.90 BSDev time own
+51.30 BSWhere
+51.70 shot castle_dust_great_stair
+51.90 BSPerf 6
+58.30 BSPerf 6
+64.70 BSPerf 6
+71.20 BSWhere
+71.30 BSPhotoOff
+71.60 BSDev goto 97000 -40750 0
+81.60 BSWhere
+81.90 BSPhotoCam 97000 -40750 20050 0 0 0 55
+82.00 BSPhotoLookAt 100100 -40450 21000 0.5 0.5
+82.10 BSDev time own
+83.50 BSWhere
+83.90 shot castle_dust_stair_max
+# ---- 6. the stair gate's wall close (8 m), in the castle's shade
+84.10 BSPhotoCamOver 99200 -40420 220 0 0 0 50
+84.20 BSPhotoLookAt 100000 -40440 21000 0.5 0.5
+84.30 BSDev time own
+85.70 BSWhere
+86.10 shot castle_dust_stair_gate
+86.30 ShowFlag.LightFunctions 2
+87.30 quit

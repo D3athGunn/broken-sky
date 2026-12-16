@@ -1,0 +1,44 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_build_check
+# Read: "script ran to its end: True", five pictures, no error lines; the BSFarTrees line counts the level's trees.
+0.50  BSUIScale 1.0
+1.00  BSSaveWipe
+5.40  shot build_check_1_title
+5.80  BSUIType Lantern
+6.40  BSUIKey Enter
+9.80  BSUIClick create.panel 0.5 0.4072
+11.30 BSUIClick create.panel 0.425 0.147
+12.30 BSUIClick create.panel 0.5 0.3831
+13.30 BSUIType Auven
+16.70 BSUIClick select.enter 0.5 0.5
+23.50 BSUIState
+24.00 shot build_check_2_in_the_world
+# ---- the Long Look, with the photo camera of the before-and-after list
+24.50 BSDev goto -89700 -45300 0
+29.50 BSPhotoCamOver -89300 -45300 220 0 0 0 50
+29.60 BSPhotoLookAt 100000 -41000 22000 0.5 0.5
+29.70 BSDev time own
+30.00 BSFarTrees
+33.00 shot build_check_3_long_look
+33.50 BSPhotoOff
+# ---- one skill: the Knight's Hew on a Furrow Boar, through the game's own camera
+33.70 BSCombatWatchOff
+33.80 BSCombatEscape
+33.90 BSCombatClear
+34.00 BSCombatClass cl_knight
+34.10 BSBody human m cl_knight
+34.20 BSCombatLevel 10
+34.30 BSCombatHealth 999
+34.50 BSDev goto -60000 34500 180
+38.50 BSStop
+38.60 BSCombatSpawn cr_furrow_boar 250 0
+39.60 BSCombatTargetNearest cr_furrow_boar 3000
+39.70 BSCombatFaceTarget
+40.00 BSCombatWatch player 300 0 80
+40.70 BSCombatWatchOff
+40.75 BSLook 165 -14
+41.35 BSCombatUse 1
+41.75 shot build_check_4_skill
+42.25 shot build_check_5_skill_a_moment_later
+45.00 BSCombatStatus
+46.00 quit

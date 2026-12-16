@@ -1,0 +1,303 @@
+#! -Extra -BSSaveSlot=Test_AstraLegacy
+# Read: every "BSDevExpect ...: yes", "BSQuestExpect", "BSBagExpect" and "BSPhotoExpect" line; any NO is an error line.
+6.00 BSDevStatus
+6.20 BSWhere
+6.50 BSUIKey F1
+7.50 BSDevExpect panel 1
+7.60 BSDevExpect page Progression
+7.70 BSDevClick Places
+8.00 shot devtools_01_places
+# ---- Places: a deck's top, open land facing a far point, an exact height, a quest's thing
+8.50 BSDev place gate_court
+14.00 BSDevExpect idle
+14.10 BSDevExpect at gate_court 3
+14.20 BSWhere
+14.50 shot devtools_02_gate_court
+15.00 BSDev place long_look
+21.00 BSDevExpect at long_look 3
+21.10 BSWhere
+21.50 shot devtools_03_long_look
+22.00 BSDev place the_leap
+28.00 BSDevExpect at the_leap 3
+28.10 BSWhere
+28.50 BSDev place inn
+34.00 BSDevExpect at inn 5
+34.10 BSWhere
+34.50 shot devtools_04_the_sixth_chair
+# ---- Hero: class, level, race and sex (the War Pig too, the sixth race since the swap of the heroes), the whole gear, the bag
+35.00 BSDevClick Progression
+35.50 BSDevExpect page Progression
+36.00 BSDev class cl_mage
+37.00 BSDevExpect class cl_mage
+37.20 BSDev level 6
+38.00 BSDevExpect level 6
+38.20 BSDev race warpig m
+39.50 BSDevExpect race warpig m
+39.60 BSBodies
+39.80 BSDev race warpig f
+41.10 BSDevExpect race warpig f
+41.20 BSDev race dark_elf f
+42.50 BSDevExpect race dark_elf f
+42.60 BSBodies
+43.00 BSDev gear
+44.50 BSBagExpect worn.main_hand it_cradled_orb_staff
+44.60 BSBagExpect worn.back it_roadwardens_cloak
+44.70 BSBagExpect worn.hands it_wyrmscale_gloves
+45.00 BSDev bag
+46.50 BSBagExpect count.it_millwheel_loaf 10
+46.60 BSBagExpect silver 500
+47.00 shot devtools_05_hero_page
+# ---- Mounts: each of the six, from the back of the one before (off, then on), then off
+47.50 BSDevClick Places
+48.00 BSDev mount RidingHorse
+51.00 BSDevExpect mount RidingHorse
+51.50 shot devtools_06_riding_horse
+52.00 BSDev mount WhiteStag
+56.00 BSDevExpect mount WhiteStag
+56.20 BSDev mount WarBoar
+60.20 BSDevExpect mount WarBoar
+60.40 BSDev mount Wyrmling
+64.40 BSDevExpect mount Wyrmling
+64.60 BSDev mount DuskLizard
+68.60 BSDevExpect mount DuskLizard
+68.80 BSDev mount RiftStrider
+72.80 BSDevExpect mount RiftStrider
+73.00 shot devtools_06b_rift_strider
+73.20 BSDev dismount
+75.50 BSDevExpect mount none
+# ---- Quests: a key step at a thing on a tower, a take that goes to a field, a ready
+76.00 BSDevClick Progression
+76.50 shot devtools_07_quests_page
+77.00 BSDev quest q_the_dark_beacon key
+82.50 BSDevExpect idle
+82.60 BSQuestExpect q_the_dark_beacon active
+82.70 BSQuestExpectCount q_the_dark_beacon o1 6
+82.80 BSQuestExpectItem it_beacon_lens 1
+82.90 BSQuestExpectReach ob_beacon_brazier 1
+83.00 BSWhere
+83.50 shot devtools_08_beacon_key_step
+84.00 BSDev quest q_furrows_and_tusks take
+90.50 BSDevExpect idle
+90.60 BSQuestExpect q_furrows_and_tusks active
+90.70 BSDevExpect at pl_barley_field 30
+91.00 shot devtools_09_furrows_taken
+91.50 BSDev quest q_furrows_and_tusks ready
+95.50 BSQuestExpect q_furrows_and_tusks ready
+95.70 BSDev quest q_furrows_and_tusks take
+101.40 BSQuestExpect q_furrows_and_tusks active
+101.45 BSQuestExpectCount q_furrows_and_tusks o1 0
+101.60 BSWhere
+# ---- Creatures: a boss's spot, a kind in front of him
+102.00 BSDevClick Mobs and party
+102.50 BSDev place brugga
+108.50 BSDevExpect at brugga 5
+108.60 BSDevExpect creature cr_foreman_brugga 40
+108.70 BSWhere
+109.00 shot devtools_10_brugga
+109.60 BSDevClick Places
+110.00 BSDev place barley
+116.00 BSDevExpect at barley 5
+116.50 BSDevClick Mobs and party
+117.00 BSDev spawn cr_cliff_wyrmling 1
+118.50 BSDevExpect creature cr_cliff_wyrmling 15
+119.00 shot devtools_11_wyrmling
+119.50 BSCombatClear
+# ---- Party
+120.00 BSDevClick Mobs and party
+120.50 BSDev party cl_mender
+122.50 BSDevExpect party 1
+122.70 BSDev party cl_knight
+124.50 BSDevExpect party 2
+125.00 shot devtools_12_party
+# ---- Time and light: two lights and back
+125.50 BSDevClick Time
+126.00 BSDevClick Golden hour
+127.50 BSDevExpect sun 12
+128.00 shot devtools_13_golden_hour
+128.50 BSDevClick Dusk
+130.00 BSDevExpect sun 6
+130.50 shot devtools_14_dusk
+131.00 BSDevClick Night
+132.50 BSDevExpect sun 26
+133.00 shot devtools_15_last_light
+133.50 BSDevClick Original light
+135.00 BSDevExpect sun own
+135.50 shot devtools_16_own_light
+# ---- Camera and photo
+136.00 BSDevClick Time
+136.50 BSDev photo close
+138.50 BSPhotoExpect camera on
+139.00 shot devtools_17_photo_close
+139.50 BSDev photo off
+140.50 BSPhotoExpect camera off
+140.70 BSDev ui 0
+142.00 BSDevExpect ui 0
+142.50 shot devtools_18_interface_hidden
+143.00 BSDev ui 1
+144.00 BSDevExpect ui 1
+# ---- Cheats: god, flight, speed
+144.50 BSDevClick Progression
+145.00 BSDev god 1
+145.50 BSDevExpect god 1
+145.60 BSCombatHealth 10
+146.10 BSDevExpect god 1
+146.20 BSDevExpect blow 100000 alive
+146.50 BSDev god 0
+147.00 BSDevExpect god 0
+147.50 BSDev fly 1
+148.00 BSDevExpect fly 1
+148.10 BSWhere
+148.20 BSLook 7.9 25
+148.30 BSDrive 1 0 0 3
+151.50 BSWhere
+151.70 shot devtools_19_flying
+152.00 BSDev fly 0
+152.50 BSDevExpect fly 0
+154.50 BSWhere
+# He has landed from the flight: the panel must still be open (the packaged check build of 17:02 found it closed here, by
+# a key or a click nobody in the test sent; the answer says what closed it and whether Windows held that key).
+154.60 BSDevExpect panel 1
+154.70 BSDev speed 3
+155.10 BSDevExpect speed 3
+155.30 BSDev speed 1
+155.70 BSDevExpect speed 1
+# ---- Story 09 resets the hero and closes the panel
+156.00 BSDevClick Story
+156.50 shot devtools_20_tour_page
+157.00 BSDevClick 09
+164.50 BSDevExpect idle
+164.60 BSDevExpect at long_look 5
+164.70 BSDevExpect level 10
+164.80 BSDevExpect panel 0
+165.00 shot devtools_21_tour_stop_4
+# ---- Escape closes the panel; the menu does not open under it
+165.50 BSUIKey F1
+166.50 BSDevExpect panel 1
+167.00 BSUIKey Escape
+168.00 BSDevExpect panel 0
+168.10 BSUIState
+168.20 BSDevExpect window menu 0
+168.50 BSDev reset
+169.00 BSDev dismount
+172.00 BSDevExpect mount none
+172.10 BSUIKey F1
+172.60 BSDevExpect panel 1
+172.70 BSDevClick Progression
+173.10 BSDevExpect page Progression
+173.30 BSDev stamina 1
+173.70 BSDevExpect stamina 1
+174.00 shot devtools_22_endless_stamina
+174.30 BSDev race warpig m
+176.00 BSDevExpect race warpig m
+176.10 BSDevExpect stamina 1
+176.50 BSUIKey F1
+177.00 BSDevExpect panel 0
+177.20 BSDev goto -91000 -2500 0
+182.00 BSDevExpect idle
+182.10 BSDevExpect stamina 1
+182.20 BSWhere
+182.50 BSDev mount RidingHorse
+186.00 BSDevExpect mount RidingHorse
+186.10 BSGallopLog 1
+186.20 BSGallopExpect charge 0.99 1.01
+186.30 BSLook 0 -12
+186.50 BSDrive 1 0 0.124 1
+187.00 BSGallopKey down
+187.00 BSDrive 1 0 0.248 62
+187.60 BSGallopExpect state galloping 0
+197.00 BSGallopExpect charge 0.99 1.01
+197.10 BSGallopExpect state galloping 0
+207.00 BSGallopExpect charge 0.99 1.01
+207.10 BSGallopExpect state galloping 0
+207.20 BSWhere
+217.00 BSGallopExpect charge 0.99 1.01
+217.10 BSGallopExpect state galloping 0
+227.00 BSGallopExpect charge 0.99 1.01
+227.10 BSGallopExpect state galloping 0
+227.20 BSWhere
+237.00 shot devtools_23_endless_gallop
+238.00 BSGallopExpect charge 0.99 1.01
+238.10 BSGallopExpect state galloping 0
+247.00 BSGallopExpect state galloping 0
+247.10 BSGallopExpect charge 0.99 1.01
+247.20 BSGallopStatus endless_60s
+247.30 BSWhere
+247.50 BSDrive 1 0 0.124 3
+247.60 BSGallopKey up
+248.00 BSGallopExpect state ready 0
+248.10 BSGallopExpect lasted 59.5 61.5
+248.20 BSGallopExpect charge 0.99 1.01
+# the button off: the gallop spends its charge as before
+248.50 BSUIKey F1
+249.00 BSDevExpect panel 1
+249.10 BSDev stamina 0
+249.60 BSDevExpect stamina 0
+250.00 BSUIKey F1
+250.50 BSDevExpect panel 0
+250.60 BSGallopExpect charge 0.99 1.01
+251.00 BSGallopKey down
+251.00 BSDrive 1 0 0.248 12
+251.60 BSGallopExpect state galloping 0
+256.00 BSGallopExpect charge 0.45 0.58
+256.10 shot devtools_24_gallop_spends
+261.40 BSGallopExpect state recovering 0
+261.45 BSGallopKey up
+261.50 BSGallopExpect lasted 9.8 10.2
+261.55 BSGallopExpect charge 0 0.07
+261.60 BSGallopStatus spent
+261.70 BSWhere
+# Back to normal takes it off
+262.00 BSDev stamina 1
+262.20 BSDevExpect stamina 1
+262.40 BSDev reset
+262.80 BSDevExpect stamina 0
+# ---- The reviewer's read of DEVTOOLS4 (wave 5): what an owner clicking through the panel could meet
+# A class asked for in the saddle (he rides the riding horse of the stamina's ride) waits for his feet and is made on the body it was asked for.
+263.00 BSDev class cl_mage
+268.00 BSDevExpect mount none
+268.10 BSDevExpect class cl_mage
+# The speed's baseline: x3, then another hand sets his run speed (as a class or a mount that set it would), then x2 and x1
+# work from that body's own 700 cm/s (before the mend: x2 gave twice his old speed and x1 gave that old speed back).
+268.50 BSDev speed 3
+268.70 BSDev test run 700
+268.90 BSDev speed 2
+269.10 BSDevExpect speed 2 1400
+269.30 BSDev speed 1
+269.50 BSDevExpect speed 1 700
+269.70 BSDev test run 600
+# God mode on a unit the game itself had made undying: off again, the game's flag stays (before: the panel took it off).
+270.00 BSDev test undying 1
+270.20 BSDev god 1
+270.40 BSDevExpect god 1
+270.60 BSDev god 0
+270.80 BSDevExpect god 0
+271.00 BSDevExpect undying 1
+271.20 BSDev test undying 0
+271.40 BSDevExpect undying 0
+# Flight switched off while a teleport holds him in the air with no ground (5 km over the Riftway): when the hold gives up he
+# is back where he was and not flying (before: the hold gave back the flight he had when it began).
+272.00 BSDev fly 1
+274.00 BSDevExpect fly 1
+274.20 BSDev goto -60000 34500 0 top 500000
+277.20 BSDev fly 0
+289.50 BSDevExpect fly 0
+289.60 BSWhere
+# A test's blow with a misspelt or missing word is no blow (before: the misspelt one killed him).
+289.70 BSDevExpect refused blow 100000 daed
+289.80 BSDevExpect refused blow
+289.90 BSDevExpect refused blow 100000
+# A place's line: only BSQuestGoto <thing> <point from 1> <cm from 0> [<yaw>] is taken, and the move runs the checked values.
+290.00 BSDevExpect placeline 1 BSQuestGoto ob_sixth_chair 1 300 0
+290.10 BSDevExpect placeline 0 BSQuestGoto ob_sixth_chair 0 300 0
+290.20 BSDevExpect placeline 0 BSQuestGoto ob_sixth_chair 1 300 0 BSDev reset
+290.30 BSDevExpect placeline 0 BSQuestGoto ob_sixth_chair 1 -50 0
+# A class asked for in the saddle, and he dies while it waits for his feet: it is not made on the dead body (before: he got
+# off dead and was made a knight). Back to normal took god mode's flag off his unit: the blow kills him (the last blow).
+290.50 BSDev mount RidingHorse
+294.50 BSDevExpect mount RidingHorse
+294.70 BSDev class cl_knight
+294.71 BSDevExpect blow 100000 dead
+302.00 BSDevExpect class cl_mage
+302.50 BSDevStatus
+303.00 BSDevExpect total 86
+303.50 quit

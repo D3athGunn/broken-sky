@@ -1,0 +1,45 @@
+# astra-land-001. A short check of the new plantings, high haze and shoreline.
+# Run in L_Zone under the GPU lock. Use the normal game light. The 3.8 reference
+# shots predate the separate shade change of 12 December.
+# BSForestThinExpect checks removals in this scatter. BSWorldFillExpect checks
+# total placed rows, including at least 4,200 blocking instances.
+# The hero's view of the river looks across the flat stones below Highcrown.
+0.2 BSGraphicsPreset 3
+0.35 BSUIShow all 0
+0.5 BSUIOwnPlate 0
+0.7 BSDev time own
+1.2 BSDev goto 40375 -9725 -27
+6.5 BSPhotoCam 29200 -5500 20200 0 0 0 61
+6.7 BSPhotoLookAtOver 46000 -18600 300 0.5 0.5
+9.2 shot land_steps
+10 BSPerf 6
+17 BSForestThinExpect all
+17.3 BSWorldFillExpect 72000 4200
+17.6 BSPhotoOff
+18 BSDev goto -136097 32069 -90
+23.5 BSPhotoCamOver -136097 35069 3000 0 0 0 55
+23.7 BSPhotoLookAtOver -136097 24069 0 0.5 0.5
+26.2 shot land_canopy
+27 BSPerf 6
+33.7 BSPhotoOff
+34 BSDev goto 11885 -53765 -119
+39.5 BSPhotoCamOver 11885 -53765 250 -119.1 8 0 65
+41.9 shot land_sheafton
+42.5 BSPerf 6
+49.2 BSDev time dawn
+50.45 BSDevExpect sun 18
+52.95 shot land_dawn
+53.25 BSDev time noon
+54.50 BSDevExpect sun 52
+57.0 shot land_noon
+57.3 BSDev time dusk
+58.55 BSDevExpect sun 6
+61.05 shot land_dusk
+61.3 BSDev time own
+61.6 BSPhotoOff
+62.0 BSDev goto 72131 -48777 12
+67.5 BSPhotoCamOver 72131 -48777 970 12.2 -15.7 0 60
+70.0 shot land_river
+70.3 BSPhotoOff
+70.8 BSGraphicsReset
+71.3 quit

@@ -1,0 +1,41 @@
+# Effects, the furrow boar's Tusk Rush, seen from the side: earth thrown back from its fore paws in beats while
+# its warning bar fills (0.8 s), a pale streak and a trail of dust along its 8 m charge, and where it strikes the
+# knight a burst, a hold of 90 ms for both and a medium tremble of the camera (the hero is struck: the player's
+# own hits and the hits he takes are the only ones that tremble). The boar is put 6.2 m before him, inside the
+# distance at which it attacks and between the rush's 4 and 8 m, so it opens with the rush at once.
+# The game is slowed to a twentieth for the pictures: one every tenth of a second of the game's time.
+# About 6 seconds of game time, a minute and a half of real time.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_rush.txt -Width 1920 -Height 1080 -TimeoutSeconds 420
+1.0 BSCombatLog 1
+1.0 BSVfxLog 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 232 -14
+1.5 BSAIZoom -2
+1.6 BSCombatClass cl_knight
+2.0 BSCombatSpawn cr_furrow_boar 620 0
+2.05 BSSlomo 0.05
+2.1 shot vfx_rush_01
+2.2 shot vfx_rush_02
+2.3 shot vfx_rush_03
+2.4 shot vfx_rush_04
+2.5 shot vfx_rush_05
+2.6 shot vfx_rush_06
+2.7 shot vfx_rush_07
+2.8 shot vfx_rush_08
+2.9 shot vfx_rush_09
+3.0 shot vfx_rush_10
+3.1 shot vfx_rush_11
+3.2 shot vfx_rush_12
+3.3 shot vfx_rush_13
+3.4 shot vfx_rush_14
+3.5 shot vfx_rush_15
+3.6 shot vfx_rush_16
+3.7 shot vfx_rush_17
+3.8 shot vfx_rush_18
+3.9 shot vfx_rush_19
+4.0 shot vfx_rush_20
+4.1 BSSlomo 1
+5.0 BSCombatStatus
+5.2 BSVfxStats 0
+5.4 BSAIZoom 2
+6.0 quit

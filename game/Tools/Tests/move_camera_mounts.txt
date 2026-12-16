@@ -1,0 +1,179 @@
+0.5 BSCamLog 1
+0.8 BSCamWheel -2
+
+# Wyrmling
+1.0 BSTeleport 6000 6000 110 -115
+1.1 BSLook -115 -8
+1.3 BSMount Wyrmling
+#    At a trot: the left drag to his face; the mount trots on its own way.
+3.2 BSCamMark
+3.3 BSDrive 0.5 0 0 6.2
+3.9 BSCamPress left
+4.1 BSCamDrag 180 0 0.8
+5.2 BSCamExpect offset_near 180 8
+5.2 BSCamExpect runs_own_way 2
+5.2 BSCamExpect peak_turn_under 20
+5.25 shot cam2_wyrmling_1_face_at_a_trot
+5.5 BSCamRelease left
+#    The right button, the camera at his face: the mount wheels round at its own rate and bends into the turn.
+5.7 BSCamMark
+5.8 BSCamPress right
+6.35 shot cam2_wyrmling_2_wheeling
+6.75 shot cam2_wyrmling_3_wheeling
+7.9 BSCamExpect steered 1
+7.9 BSCamExpect steer_seconds 0.9 1.7
+7.9 BSCamExpect steer_rate_own 3
+7.9 BSCamExpect peak_turn_under 240
+7.9 BSCamExpect peak_turn_over 150
+7.9 BSCamExpect peak_bend_over 0.8
+7.9 BSCamExpect heading_at_camera 3
+#    A right drag: it follows the camera.
+8.0 BSCamDrag -90 0 0.9
+8.55 shot cam2_wyrmling_4_right_drag
+8.95 BSCamExpect heading_at_camera 8
+9.1 BSCamRelease right
+9.2 BSCamStatus
+9.3 BSStop
+10.0 BSDismount
+
+# RiftStrider
+13.0 BSTeleport 6000 6000 110 -115
+13.1 BSLook -115 -8
+13.3 BSMount RiftStrider
+#    At a trot: the left drag to his face; the mount trots on its own way.
+15.2 BSCamMark
+15.3 BSDrive 0.5 0 0 6.2
+15.9 BSCamPress left
+16.1 BSCamDrag 180 0 0.8
+17.2 BSCamExpect offset_near 180 8
+17.2 BSCamExpect runs_own_way 2
+17.2 BSCamExpect peak_turn_under 20
+17.25 shot cam2_rift_strider_1_face_at_a_trot
+17.5 BSCamRelease left
+#    The right button, the camera at his face: the mount wheels round at its own rate and bends into the turn.
+17.7 BSCamMark
+17.8 BSCamPress right
+18.35 shot cam2_rift_strider_2_wheeling
+18.75 shot cam2_rift_strider_3_wheeling
+19.9 BSCamExpect steered 1
+19.9 BSCamExpect steer_seconds 0.9 1.7
+19.9 BSCamExpect steer_rate_own 3
+19.9 BSCamExpect peak_turn_under 240
+19.9 BSCamExpect peak_turn_over 150
+19.9 BSCamExpect peak_bend_over 0.8
+19.9 BSCamExpect heading_at_camera 3
+#    A right drag: it follows the camera.
+20.0 BSCamDrag -90 0 0.9
+20.55 shot cam2_rift_strider_4_right_drag
+20.95 BSCamExpect heading_at_camera 8
+21.1 BSCamRelease right
+21.2 BSCamStatus
+21.3 BSStop
+22.0 BSDismount
+
+# WarBoar
+25.0 BSTeleport 6000 6000 110 -115
+25.1 BSLook -115 -8
+25.3 BSMount WarBoar
+#    At a trot: the left drag to his face; the mount trots on its own way.
+27.2 BSCamMark
+27.3 BSDrive 0.5 0 0 6.2
+27.9 BSCamPress left
+28.1 BSCamDrag 180 0 0.8
+29.2 BSCamExpect offset_near 180 8
+29.2 BSCamExpect runs_own_way 2
+29.2 BSCamExpect peak_turn_under 20
+29.25 shot cam2_war_boar_1_face_at_a_trot
+29.5 BSCamRelease left
+#    The right button, the camera at his face: the mount wheels round at its own rate and bends into the turn.
+29.7 BSCamMark
+29.8 BSCamPress right
+30.35 shot cam2_war_boar_2_wheeling
+30.75 shot cam2_war_boar_3_wheeling
+31.9 BSCamExpect steered 1
+31.9 BSCamExpect steer_seconds 0.9 1.7
+31.9 BSCamExpect steer_rate_own 3
+31.9 BSCamExpect peak_turn_under 240
+31.9 BSCamExpect peak_turn_over 150
+31.9 BSCamExpect peak_bend_over 0.8
+31.9 BSCamExpect heading_at_camera 3
+#    A right drag: it follows the camera.
+32.0 BSCamDrag -90 0 0.9
+32.55 shot cam2_war_boar_4_right_drag
+32.95 BSCamExpect heading_at_camera 8
+33.1 BSCamRelease right
+33.2 BSCamStatus
+33.3 BSStop
+34.0 BSDismount
+
+# WhiteStag
+37.0 BSTeleport 6000 6000 110 -115
+37.1 BSLook -115 -8
+37.3 BSMount WhiteStag
+#    At a trot: the left drag to his face; the mount trots on its own way.
+39.2 BSCamMark
+39.3 BSDrive 0.5 0 0 6.2
+39.9 BSCamPress left
+40.1 BSCamDrag 180 0 0.8
+41.2 BSCamExpect offset_near 180 8
+41.2 BSCamExpect runs_own_way 2
+41.2 BSCamExpect peak_turn_under 20
+41.25 shot cam2_white_stag_1_face_at_a_trot
+41.5 BSCamRelease left
+#    The right button, the camera at his face: the mount wheels round at its own rate and bends into the turn.
+41.7 BSCamMark
+41.8 BSCamPress right
+42.35 shot cam2_white_stag_2_wheeling
+42.75 shot cam2_white_stag_3_wheeling
+43.9 BSCamExpect steered 1
+43.9 BSCamExpect steer_seconds 0.9 1.7
+43.9 BSCamExpect steer_rate_own 3
+43.9 BSCamExpect peak_turn_under 240
+43.9 BSCamExpect peak_turn_over 150
+43.9 BSCamExpect peak_bend_over 0.8
+43.9 BSCamExpect heading_at_camera 3
+#    A right drag: it follows the camera.
+44.0 BSCamDrag -90 0 0.9
+44.55 shot cam2_white_stag_4_right_drag
+44.95 BSCamExpect heading_at_camera 8
+45.1 BSCamRelease right
+45.2 BSCamStatus
+45.3 BSStop
+46.0 BSDismount
+
+# DuskLizard
+49.0 BSTeleport 6000 6000 110 -115
+49.1 BSLook -115 -8
+49.3 BSMount DuskLizard
+#    At a trot: the left drag to his face; the mount trots on its own way.
+51.2 BSCamMark
+51.3 BSDrive 0.5 0 0 6.2
+51.9 BSCamPress left
+52.1 BSCamDrag 180 0 0.8
+53.2 BSCamExpect offset_near 180 8
+53.2 BSCamExpect runs_own_way 2
+53.2 BSCamExpect peak_turn_under 20
+53.25 shot cam2_dusk_lizard_1_face_at_a_trot
+53.5 BSCamRelease left
+#    The right button, the camera at his face: the mount wheels round at its own rate and bends into the turn.
+53.7 BSCamMark
+53.8 BSCamPress right
+54.35 shot cam2_dusk_lizard_2_wheeling
+54.75 shot cam2_dusk_lizard_3_wheeling
+55.9 BSCamExpect steered 1
+55.9 BSCamExpect steer_seconds 0.9 1.7
+55.9 BSCamExpect steer_rate_own 3
+55.9 BSCamExpect peak_turn_under 240
+55.9 BSCamExpect peak_turn_over 150
+55.9 BSCamExpect peak_bend_over 0.8
+55.9 BSCamExpect heading_at_camera 3
+#    A right drag: it follows the camera.
+56.0 BSCamDrag -90 0 0.9
+56.55 shot cam2_dusk_lizard_4_right_drag
+56.95 BSCamExpect heading_at_camera 8
+57.1 BSCamRelease right
+57.2 BSCamStatus
+57.3 BSStop
+58.0 BSDismount
+
+61.5 quit

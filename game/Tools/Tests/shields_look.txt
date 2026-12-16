@@ -1,0 +1,215 @@
+# Read: every BSBagExpect ends in yes; each BSGear line names the shield's own mesh SM_Shield_<Tier>_<N> with its item in
+# Run: python Tools/run_batch.py --name shields --test shields_look --timeout 600 --keep 'BSGear gear|BSBagExpect|NO SUCH|no mesh|rror'
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+1.00 BSTeleport 0 -2500 110 0
+1.10 BSCombatClass cl_knight
+1.50 BSBagExpect worn.off_hand it_watchmans_shield
+# it_watchmans_shield: SM_Shield_Common_1, tier 1, 64 cm
+1.70 BSBagGive it_watchmans_shield 1
+1.80 BSBagUse it_watchmans_shield Done
+1.90 BSBagExpect worn.off_hand it_watchmans_shield
+2.10 BSGear None 1
+4.30 BSGear
+4.40 BSCombatWatch player 360 150 -3
+4.80 shot shields_look_1_watchmans_shield_drawn_front_left
+4.90 BSCombatWatch player 360 210 -3
+5.30 shot shields_look_1_watchmans_shield_drawn_front_right
+5.40 BSCombatWatch player 360 90 -3
+5.80 shot shields_look_1_watchmans_shield_drawn_side_a
+5.90 BSCombatWatch player 360 270 -3
+6.30 shot shields_look_1_watchmans_shield_drawn_side_b
+6.40 BSGear None 0
+8.80 BSGear
+8.90 BSCombatWatch player 360 20 -3
+9.30 shot shields_look_1_watchmans_shield_stowed_behind
+9.40 BSCombatWatch player 360 90 -3
+9.80 shot shields_look_1_watchmans_shield_stowed_side_a
+9.90 BSCombatWatch player 360 270 -3
+10.30 shot shields_look_1_watchmans_shield_stowed_side_b
+# it_greenband_shield: SM_Shield_Common_2, tier 1, 75 cm
+10.50 BSBagGive it_greenband_shield 1
+10.60 BSBagUse it_greenband_shield Done
+10.70 BSBagExpect worn.off_hand it_greenband_shield
+10.80 BSBagTake it_watchmans_shield 1
+11.00 BSGear None 1
+13.20 BSGear
+13.30 BSCombatWatch player 360 150 -3
+13.70 shot shields_look_2_greenband_shield_drawn_front_left
+13.80 BSCombatWatch player 360 210 -3
+14.20 shot shields_look_2_greenband_shield_drawn_front_right
+14.30 BSCombatWatch player 360 90 -3
+14.70 shot shields_look_2_greenband_shield_drawn_side_a
+14.80 BSCombatWatch player 360 270 -3
+15.20 shot shields_look_2_greenband_shield_drawn_side_b
+15.30 BSGear None 0
+17.70 BSGear
+17.80 BSCombatWatch player 360 20 -3
+18.20 shot shields_look_2_greenband_shield_stowed_behind
+18.30 BSCombatWatch player 360 90 -3
+18.70 shot shields_look_2_greenband_shield_stowed_side_a
+18.80 BSCombatWatch player 360 270 -3
+19.20 shot shields_look_2_greenband_shield_stowed_side_b
+# it_crossbound_kite: SM_Shield_Common_3, tier 1, 100 cm
+19.40 BSBagGive it_crossbound_kite 1
+19.50 BSBagUse it_crossbound_kite Done
+19.60 BSBagExpect worn.off_hand it_crossbound_kite
+19.70 BSBagTake it_greenband_shield 1
+19.90 BSGear None 1
+22.10 BSGear
+22.20 BSCombatWatch player 360 150 -3
+22.60 shot shields_look_3_crossbound_kite_drawn_front_left
+22.70 BSCombatWatch player 360 210 -3
+23.10 shot shields_look_3_crossbound_kite_drawn_front_right
+23.20 BSCombatWatch player 360 90 -3
+23.60 shot shields_look_3_crossbound_kite_drawn_side_a
+23.70 BSCombatWatch player 360 270 -3
+24.10 shot shields_look_3_crossbound_kite_drawn_side_b
+24.20 BSGear None 0
+26.60 BSGear
+26.70 BSCombatWatch player 360 20 -3
+27.10 shot shields_look_3_crossbound_kite_stowed_behind
+27.20 BSCombatWatch player 360 90 -3
+27.60 shot shields_look_3_crossbound_kite_stowed_side_a
+27.70 BSCombatWatch player 360 270 -3
+28.10 shot shields_look_3_crossbound_kite_stowed_side_b
+# it_paleleaf_ward: SM_Shield_Medium_1, tier 2, 100 cm
+28.30 BSBagGive it_paleleaf_ward 1
+28.40 BSBagUse it_paleleaf_ward Done
+28.50 BSBagExpect worn.off_hand it_paleleaf_ward
+28.60 BSBagTake it_crossbound_kite 1
+28.80 BSGear None 1
+31.00 BSGear
+31.10 BSCombatWatch player 360 150 -3
+31.50 shot shields_look_4_paleleaf_ward_drawn_front_left
+31.60 BSCombatWatch player 360 210 -3
+32.00 shot shields_look_4_paleleaf_ward_drawn_front_right
+32.10 BSCombatWatch player 360 90 -3
+32.50 shot shields_look_4_paleleaf_ward_drawn_side_a
+32.60 BSCombatWatch player 360 270 -3
+33.00 shot shields_look_4_paleleaf_ward_drawn_side_b
+33.10 BSGear None 0
+35.50 BSGear
+35.60 BSCombatWatch player 360 20 -3
+36.00 shot shields_look_4_paleleaf_ward_stowed_behind
+36.10 BSCombatWatch player 360 90 -3
+36.50 shot shields_look_4_paleleaf_ward_stowed_side_a
+36.60 BSCombatWatch player 360 270 -3
+37.00 shot shields_look_4_paleleaf_ward_stowed_side_b
+# it_tuskring_shield: SM_Shield_Medium_2, tier 2, 85 cm
+37.20 BSBagGive it_tuskring_shield 1
+37.30 BSBagUse it_tuskring_shield Done
+37.40 BSBagExpect worn.off_hand it_tuskring_shield
+37.50 BSBagTake it_paleleaf_ward 1
+37.70 BSGear None 1
+39.90 BSGear
+40.00 BSCombatWatch player 360 150 -3
+40.40 shot shields_look_5_tuskring_shield_drawn_front_left
+40.50 BSCombatWatch player 360 210 -3
+40.90 shot shields_look_5_tuskring_shield_drawn_front_right
+41.00 BSCombatWatch player 360 90 -3
+41.40 shot shields_look_5_tuskring_shield_drawn_side_a
+41.50 BSCombatWatch player 360 270 -3
+41.90 shot shields_look_5_tuskring_shield_drawn_side_b
+42.00 BSGear None 0
+44.40 BSGear
+44.50 BSCombatWatch player 360 20 -3
+44.90 shot shields_look_5_tuskring_shield_stowed_behind
+45.00 BSCombatWatch player 360 90 -3
+45.40 shot shields_look_5_tuskring_shield_stowed_side_a
+45.50 BSCombatWatch player 360 270 -3
+45.90 shot shields_look_5_tuskring_shield_stowed_side_b
+# it_nightvane_shield: SM_Shield_Medium_3, tier 2, 90 cm
+46.10 BSBagGive it_nightvane_shield 1
+46.20 BSBagUse it_nightvane_shield Done
+46.30 BSBagExpect worn.off_hand it_nightvane_shield
+46.40 BSBagTake it_tuskring_shield 1
+46.60 BSGear None 1
+48.80 BSGear
+48.90 BSCombatWatch player 360 150 -3
+49.30 shot shields_look_6_nightvane_shield_drawn_front_left
+49.40 BSCombatWatch player 360 210 -3
+49.80 shot shields_look_6_nightvane_shield_drawn_front_right
+49.90 BSCombatWatch player 360 90 -3
+50.30 shot shields_look_6_nightvane_shield_drawn_side_a
+50.40 BSCombatWatch player 360 270 -3
+50.80 shot shields_look_6_nightvane_shield_drawn_side_b
+50.90 BSGear None 0
+53.30 BSGear
+53.40 BSCombatWatch player 360 20 -3
+53.80 shot shields_look_6_nightvane_shield_stowed_behind
+53.90 BSCombatWatch player 360 90 -3
+54.30 shot shields_look_6_nightvane_shield_stowed_side_a
+54.40 BSCombatWatch player 360 270 -3
+54.80 shot shields_look_6_nightvane_shield_stowed_side_b
+# it_eaglewall_shield: SM_Shield_Unique_1, tier 3, 120 cm
+55.00 BSBagGive it_eaglewall_shield 1
+55.10 BSBagUse it_eaglewall_shield Done
+55.20 BSBagExpect worn.off_hand it_eaglewall_shield
+55.30 BSBagTake it_nightvane_shield 1
+55.50 BSGear None 1
+57.70 BSGear
+57.80 BSCombatWatch player 360 150 -3
+58.20 shot shields_look_7_eaglewall_shield_drawn_front_left
+58.30 BSCombatWatch player 360 210 -3
+58.70 shot shields_look_7_eaglewall_shield_drawn_front_right
+58.80 BSCombatWatch player 360 90 -3
+59.20 shot shields_look_7_eaglewall_shield_drawn_side_a
+59.30 BSCombatWatch player 360 270 -3
+59.70 shot shields_look_7_eaglewall_shield_drawn_side_b
+59.80 BSGear None 0
+62.20 BSGear
+62.30 BSCombatWatch player 360 20 -3
+62.70 shot shields_look_7_eaglewall_shield_stowed_behind
+62.80 BSCombatWatch player 360 90 -3
+63.20 shot shields_look_7_eaglewall_shield_stowed_side_a
+63.30 BSCombatWatch player 360 270 -3
+63.70 shot shields_look_7_eaglewall_shield_stowed_side_b
+# it_shattered_sky_shield: SM_Shield_Unique_2, tier 3, 100 cm
+63.90 BSBagGive it_shattered_sky_shield 1
+64.00 BSBagUse it_shattered_sky_shield Done
+64.10 BSBagExpect worn.off_hand it_shattered_sky_shield
+64.20 BSBagTake it_eaglewall_shield 1
+64.40 BSGear None 1
+66.60 BSGear
+66.70 BSCombatWatch player 360 150 -3
+67.10 shot shields_look_8_shattered_sky_shield_drawn_front_left
+67.20 BSCombatWatch player 360 210 -3
+67.60 shot shields_look_8_shattered_sky_shield_drawn_front_right
+67.70 BSCombatWatch player 360 90 -3
+68.10 shot shields_look_8_shattered_sky_shield_drawn_side_a
+68.20 BSCombatWatch player 360 270 -3
+68.60 shot shields_look_8_shattered_sky_shield_drawn_side_b
+68.70 BSGear None 0
+71.10 BSGear
+71.20 BSCombatWatch player 360 20 -3
+71.60 shot shields_look_8_shattered_sky_shield_stowed_behind
+71.70 BSCombatWatch player 360 90 -3
+72.10 shot shields_look_8_shattered_sky_shield_stowed_side_a
+72.20 BSCombatWatch player 360 270 -3
+72.60 shot shields_look_8_shattered_sky_shield_stowed_side_b
+# it_tidegrasp_shield: SM_Shield_Unique_3, tier 3, 90 cm
+72.80 BSBagGive it_tidegrasp_shield 1
+72.90 BSBagUse it_tidegrasp_shield Done
+73.00 BSBagExpect worn.off_hand it_tidegrasp_shield
+73.10 BSBagTake it_shattered_sky_shield 1
+73.30 BSGear None 1
+75.50 BSGear
+75.60 BSCombatWatch player 360 150 -3
+76.00 shot shields_look_9_tidegrasp_shield_drawn_front_left
+76.10 BSCombatWatch player 360 210 -3
+76.50 shot shields_look_9_tidegrasp_shield_drawn_front_right
+76.60 BSCombatWatch player 360 90 -3
+77.00 shot shields_look_9_tidegrasp_shield_drawn_side_a
+77.10 BSCombatWatch player 360 270 -3
+77.50 shot shields_look_9_tidegrasp_shield_drawn_side_b
+77.60 BSGear None 0
+80.00 BSGear
+80.10 BSCombatWatch player 360 20 -3
+80.50 shot shields_look_9_tidegrasp_shield_stowed_behind
+80.60 BSCombatWatch player 360 90 -3
+81.00 shot shields_look_9_tidegrasp_shield_stowed_side_a
+81.10 BSCombatWatch player 360 270 -3
+81.50 shot shields_look_9_tidegrasp_shield_stowed_side_b
+81.70 BSCombatWatchOff
+82.20 quit

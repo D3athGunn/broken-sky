@@ -1,0 +1,78 @@
+# Read: python Tools/Effects/life_seen.py <log> Saved/Tests <out> --ref k9a_=k9a_ref --ref k9b_=k9b_ref --ref k9c_=k9c_ref --ref k9d_=k9d_ref --ref k9e_=k9e_ref
+1.00 BSVfxLog 1
+1.20 BSTeleport -3000 -3000 100 180
+1.40 BSLook 180 -2
+2.00 BSVfxWorld 1
+# ---- A. Petals and leaves from two crowns 3.8 m up, 6 to 8 m from the camera, drifting down across the near field.
+14.00 shot k9a_ref
+14.20 BSVfxStand life_petals 0 -250 380 4500
+14.20 BSVfxStand life_leaves 100 250 380 4500
+20.00 BSVfxLifeProbe k9a_1 80
+20.00 shot k9a_1
+20.50 BSVfxLifeProbe k9a_2 80
+20.50 shot k9a_2
+21.00 BSVfxLifeProbe k9a_3 80
+21.00 shot k9a_3
+21.50 BSVfxLifeProbe k9a_4 80
+21.50 shot k9a_4
+21.80 BSVfxStandClear
+21.80 BSVfxLifeOn 0
+22.00 BSVfxLifeOn 1
+# ---- B. Motes in the sun 6 to 9 m from the camera.
+24.00 shot k9b_ref
+24.20 BSVfxStand life_motes 0 -150 0 3000
+24.20 BSVfxStand life_motes 250 200 0 3000
+29.00 BSVfxLifeProbe k9b_1 80
+29.00 shot k9b_1
+29.50 BSVfxLifeProbe k9b_2 80
+29.50 shot k9b_2
+30.00 BSVfxLifeProbe k9b_3 80
+30.00 shot k9b_3
+30.20 BSVfxStandClear
+30.20 BSVfxLifeOn 0
+30.40 BSVfxLifeOn 1
+# ---- C. Dragonflies 7 to 11 m from the camera, low over the ground.
+32.00 shot k9c_ref
+32.20 BSVfxStand life_dragonflies 100 -200 0 3000
+32.20 BSVfxStand life_dragonflies 400 250 0 3000
+35.00 BSVfxLifeProbe k9c_1 80
+35.00 shot k9c_1
+35.50 BSVfxLifeProbe k9c_2 80
+35.50 shot k9c_2
+36.00 BSVfxLifeProbe k9c_3 80
+36.00 shot k9c_3
+36.20 BSVfxStandClear
+36.20 BSVfxLifeOn 0
+36.40 BSVfxLifeOn 1
+# ---- D. Fireflies 7 to 10 m from the camera (they need shade: on this sunny level some may be refused; Lantern Wood is their test).
+38.00 shot k9d_ref
+38.20 BSVfxStand life_fireflies 100 -200 0 3000
+38.20 BSVfxStand life_fireflies 300 250 0 3000
+43.00 BSVfxLifeProbe k9d_1 80
+43.00 shot k9d_1
+43.50 BSVfxLifeProbe k9d_2 80
+43.50 shot k9d_2
+44.00 BSVfxLifeProbe k9d_3 80
+44.00 shot k9d_3
+44.20 BSVfxStandClear
+44.20 BSVfxLifeOn 0
+44.40 BSVfxLifeOn 1
+# ---- E. Birds circling over two places 40 and 50 m ahead, a flock 47 m ahead and to the right (not behind the hero); the camera looking up 10 degrees.
+45.00 BSLook 180 10
+47.00 shot k9e_ref
+47.20 BSVfxStand life_birds_high 4000 -1500 0 40000
+47.20 BSVfxStand life_birds_high 5000 1500 300 40000
+47.20 BSVfxStand life_flock 4000 2500 0 200000
+53.00 BSVfxLifeProbe k9e_1 80
+53.00 shot k9e_1
+53.50 BSVfxLifeProbe k9e_2 80
+53.50 shot k9e_2
+54.00 BSVfxLifeProbe k9e_3 80
+54.00 shot k9e_3
+57.00 BSVfxLifeProbe k9e_4 80
+57.00 shot k9e_4
+57.50 BSVfxLifeProbe k9e_5 80
+57.50 shot k9e_5
+58.00 BSVfxLife
+58.20 BSVfxWorld
+58.40 quit

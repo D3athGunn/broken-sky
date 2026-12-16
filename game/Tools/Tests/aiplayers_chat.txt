@@ -1,0 +1,40 @@
+# AI players, chat test: prepared lines at the intended pace, no repeats, and the reactions to the player.
+# The player stands in the square for two and a half minutes. About 160 seconds: run it with a longer timeout.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/aiplayers_chat.txt -TimeoutSeconds 420
+1.0 BSAIChatLog 1
+1.1 BSAISpawn 80
+1.3 BSAITeleport pl_five_hands_fountain 450 -350
+1.4 BSLook 140 -28
+1.4 BSAIZoom -8
+2.0 BSAIPopulation
+# The player walks up to the people at the fountain: someone in front turns, waves and says hello.
+3.0 BSDrive 1 0 0 1.2
+8.0 BSAIEmote wave
+10.0 BSAIDebug 1
+12.0 shot aiplayers_chat_01_greeted
+12.5 BSAIDebug 0
+# A talking circle near the player, and the scenes of the design (a dance, a trade, a guild meeting) start by themselves.
+13.0 BSAIGather
+# A whispered group invite, accepted: the hero follows the player.
+20.0 BSAIInvite
+24.0 BSAIAccept
+26.0 BSDrive 1 0 0.4 3
+30.0 BSAIPopulation
+31.0 BSAILeave
+# The player joins a guild of the design by name and hears its channel; members who log in and out get a system line.
+32.0 BSAIGuild Five_Hands
+# The crowd changes quickly for a while: one leaves and one comes in every few seconds.
+33.0 BSAISessions 3 6
+40.0 BSAIDebug 1
+45.0 shot aiplayers_chat_02_circle
+45.5 BSAIDebug 0
+75.0 BSAISessions 180 360
+75.5 BSAIPopulation
+76.0 BSAIChatReport 75
+# A stretch at the design's own pace, nothing forced.
+150.0 BSAIChatReport 74
+150.5 BSAIChatReport 150
+151.0 BSAIPopulation
+151.5 BSAIStats 0
+152.0 BSAIChatDump 0
+153.0 quit

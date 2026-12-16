@@ -1,0 +1,105 @@
+# Run: python Tools/run_batch.py --name shell_bribe --test quests_shell_bribe --zone --timeout 600 --keep "BSShell|BSSwindle|BSQuest|Quests:|People:|BSTextLookup|BSLanguage" --last 80
+#! -Extra -BSSaveSlot=Test_shell_bribe
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSQuestReset
+1.6 BSCombatClass cl_mage
+1.8 BSCombatLevel 7
+2.0 BSQuestHoldCredits 1
+2.2 BSBagMoney 40
+2.3 BSShellWait 90
+2.4 BSNpcGoto npc_tam_quickley 200
+# a round walked away from (Escape while the cups move): the stake stays on the table, and the round leaves nothing behind
+4.0 BSShellPlay
+6.6 BSUIKey Escape
+7.6 BSShellExpectIdle
+7.8 BSShellExpect 1 10
+8.0 BSQuestExpectSilver 30
+# a save in the middle of a round, loaded: the round is over, the purse and the tally are the save's
+8.4 BSShellPlay
+10.0 BSSaveNow
+10.4 BSSaveLoad
+13.4 BSShellExpectIdle
+13.6 BSShellExpect 2 20
+13.8 BSQuestExpectSilver 20
+14.2 BSNpcGoto npc_tam_quickley 200
+# a round played to its end
+15.0 BSShellPlay
+23.0 BSShellPick 1
+24.4 shot shell_b01_empty_again
+27.0 BSShellExpect 3 30
+27.2 BSQuestExpectSilver 10
+27.4 BSNpcGoto npc_hobb_coyle 230
+28.6 BSNpcTalk npc_hobb_coyle
+29.4 BSQuestAccept
+29.8 BSQuestExpect q_ten_silver_a_go active
+30.2 BSNpcGoto npc_tam_quickley 220
+31.2 BSNpcTalk npc_tam_quickley
+31.6 BSQuestExpectCount q_ten_silver_a_go o1 1
+32.6 BSSwindleExpect fled
+41.6 BSNpcGoto npc_tam_quickley 200
+42.6 BSNpcTalk npc_tam_quickley
+43.1 BSUILookAtHero 40 -10
+43.6 shot shell_b02_his_plea
+44.0 BSQuestAnswer 1
+44.6 BSSwindleExpect bribed
+44.8 BSQuestExpectSilver 75
+45.0 BSQuestExpectCount q_ten_silver_a_go o2 1
+45.4 BSUILookAtHero 30 -12
+47.4 shot shell_b03_he_walks_back
+# a save while he walks back: loaded, he sits at his table at once
+48.0 BSSaveNow
+48.4 BSSaveLoad
+51.0 BSSwindleExpect bribed
+51.2 BSQuestExpectSilver 75
+51.4 BSNpcGoto npc_tam_quickley 300
+52.2 BSUILookAtHero 30 -14
+53.2 shot shell_b04_back_at_his_cups
+# he will not talk to the hero again
+53.6 BSNpcGoto npc_tam_quickley 200
+54.6 BSNpcTalk npc_tam_quickley
+55.6 shot shell_b05_no_talk
+56.0 BSQuestExpect q_ten_silver_a_go active
+56.2 BSQuestExpectCount q_ten_silver_a_go o3 0
+# given up and taken again: he runs and begs again, but the purse he paid from stays empty (paid once a game)
+56.4 BSQuestAbandon q_ten_silver_a_go
+57.0 BSSwindleExpect table
+57.4 BSNpcGoto npc_hobb_coyle 230
+58.4 BSNpcTalk npc_hobb_coyle
+59.2 BSQuestAccept
+59.6 BSNpcGoto npc_tam_quickley 220
+60.6 BSNpcTalk npc_tam_quickley
+61.2 BSSwindleExpect fled
+70.6 BSNpcGoto npc_tam_quickley 200
+71.6 BSNpcTalk npc_tam_quickley
+72.4 BSQuestAnswer 1
+73.0 BSQuestExpectSilver 75
+73.2 BSQuestExpectCount q_ten_silver_a_go o2 1
+# back to the three: he ran off with the money; a pear
+73.6 BSNpcGoto npc_hobb_coyle 230
+74.6 BSNpcTalk npc_hobb_coyle
+75.6 shot shell_b06_upset
+76.0 BSQuestComplete 0
+76.8 BSQuestExpect q_ten_silver_a_go done
+77.0 BSQuestExpectSilver 75
+77.2 BSQuestExpectItem it_terrace_pear 1
+77.4 BSQuestExpectItem it_skystep_honeycake 0
+77.6 BSSwindleExpect bribed
+78.0 BSNpcStatus 0
+# the texts have their translation (looked up only, no picture; the log stays in Saved/); then back to English by name,
+# as the game ships more than two now (a second 'next' would not come back)
+78.2 BSLanguage next
+78.4 BSTextLookup The_Shell_Game 1
+78.5 BSTextLookup Click_a_cup 1
+78.6 BSTextLookup Take_his_65_silver 1
+78.7 BSTextLookup Call_the_watch 1
+78.8 BSTextLookup Ten_Silver_a_Go 1
+78.9 BSTextLookup Never_seen_you_before_in_my_life. 1
+79.0 BSTextLookup Tell_Hobb_Coyle_that_Tam_Quickley_got_away 1
+79.05 BSTextLookup Empty! 1
+79.1 BSTextLookup You_lift_the_middle_cup._Empty. 1
+79.2 BSLanguage en
+79.4 BSLanguageExpect en
+79.8 quit

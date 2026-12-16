@@ -1,0 +1,50 @@
+# Run: python Tools/run_batch.py --name dog_far --test quests_dog_lead_far --zone --timeout 600 --keep "BSStable|Stable:|BSQuestWalk" --last 80
+#! -Extra -BSSaveSlot=Test_dog_far
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSQuestReset
+1.6 BSCombatClass cl_knight
+1.8 BSCombatLevel 3
+2.0 BSQuestHoldCredits 1
+2.6 BSTeleport -58600 34550 3000 180
+5.0 BSStable
+5.4 BSStableGoto wood_dog 600 0
+5.8 BSUILookAtHero 20 -14
+# It takes the lead at a walk.
+6.2 BSDev test run 240
+6.4 BSQuestWalkXY -59475 32775 150 10
+10.8 BSStable
+11.0 BSStableExpectAhead wood_dog 250 0 0 350
+# 1. He is about 50 m on along its trail, and stands. It is far behind him; it comes on, passes him and stands before him.
+11.4 BSDev goto -59475 27500 270
+# (The walk he was on ends here: a walk still running would take him back up the trail.)
+11.5 BSQuestWalkXY -59475 27500 150 2
+12.2 BSStable
+12.4 BSStableExpectAhead wood_dog -3600
+12.6 BSUILookAtHero 200 -14
+13.0 shot dogf_01_the_hero_far_before_it
+17.0 BSStable
+21.6 BSStable
+21.8 BSStableExpectAhead wood_dog 150 0 0 450 20
+22.0 BSUILookAtHero 20 -14
+22.4 shot dogf_02_it_came_on_and_stands_before_him
+# 2. He runs on at full speed down the trail's last 20 m, beside its end and Colm and on, and does not stop. It comes
+#    to its end and sits.
+23.0 BSStableLead wood_dog 30
+23.2 BSDev test run 600
+# (Two walks, the second given before the first ends, so that he never slows: down the trail to its last bend but
+# one, then straight on along the trail's line there, which takes him by the trail's end and Colm 1.5 to 2 m to their
+# west, on the outside of the last bend. On the inside of a bend his place along the trail runs ahead of his feet.)
+23.4 BSQuestWalkXY -59760 26230 60 8
+25.3 BSQuestWalkXY -60483 25300 100 8
+26.4 BSStable
+28.4 BSStable
+28.6 BSStableExpectTrail wood_dog sit 18
+# (At least 100 cm: the test's legs give him 600 cm/s in one frame from a stand, and the dog comes up to speed from 3 m;
+# measured 123 cm at the nearest. What this part is for is the other bound: he in front 0 times to the moment it sits.)
+28.8 BSStableExpectLead wood_dog 100 0 1800 1000
+29.2 BSUILookAtHero 160 -20
+29.6 shot dogf_03_it_sits_at_its_trails_end
+30.0 quit

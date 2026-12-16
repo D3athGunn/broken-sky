@@ -1,0 +1,764 @@
+# pig-fall-002: the lowest joint over the ground through the fall, all twelve bodies; the War Pigs with the death fix and as before.
+# Written by Tools/Heroes/make_chars_tests.py --death-ground: change that, not this file.
+# Run (no window, no graphics card, about six minutes): pwsh -File Tools/run_game.ps1 -Test Tools/Tests/chars_death_ground.txt -TimeoutSeconds 600
+# Then: python Tools/Heroes/make_chars_tests.py --check-ground
+#! -Extra -nullrhi
+0.40 BSAIClear
+1.00 BSCombatClass cl_knight
+1.10 BSCombatLevel 5
+# ---- HumanMan
+1.20 BSBody human m cl_knight
+1.30 BSGear class 1
+3.30 BSCombatClear
+3.40 BSCombatHealth 999
+3.50 bs.OldWay.DeathFix 0
+3.60 BSGear class 1
+4.10 BSGearExpect ground -100..100
+4.20 BSSlomo 0.25
+4.30 BSCombatDieNow
+4.35 BSGearExpect ground -5..25
+4.40 BSGearExpect ground -5..25
+4.45 BSGearExpect ground -5..25
+4.50 BSGearExpect ground -5..25
+4.55 BSGearExpect ground -5..25
+4.60 BSGearExpect ground -5..25
+4.60 BSGearExpect death none,none,none
+4.65 BSGearExpect ground -5..25
+4.70 BSGearExpect ground -5..25
+4.75 BSGearExpect ground -5..25
+4.80 BSGearExpect ground -5..25
+4.85 BSGearExpect ground -5..25
+4.90 BSGearExpect ground 0..60
+4.95 BSGearExpect ground 0..60
+5.00 BSGearExpect ground 0..60
+5.05 BSGearExpect ground 0..60
+5.10 BSGearExpect ground 0..60
+5.15 BSGearExpect ground 0..60
+5.20 BSGearExpect ground 0..60
+5.25 BSGearExpect ground 0..60
+5.30 BSGearExpect ground 0..60
+5.35 BSGearExpect ground 0..60
+5.40 BSGearExpect ground 0..60
+5.45 BSGearExpect ground 0..60
+5.50 BSGearExpect ground 0..60
+5.55 BSGearExpect ground 0..60
+5.60 BSGearExpect ground 0..60
+5.65 BSGearExpect ground 0..60
+5.70 BSGearExpect ground 0..60
+5.80 BSSlomo 1
+6.30 BSCombatExpectDead 1
+6.35 BSGearExpect ground 3..25
+6.35 BSGearExpect fall -40,42,0
+6.35 BSGearExpect death none,none,none
+6.40 BSSlomo 0.05
+6.45 BSCombatRelease
+6.50 BSGearExpect ground -35..25
+6.55 BSGearExpect ground -35..25
+6.61 BSGearExpect ground -35..25
+6.70 BSGearExpect ground -35..25
+6.80 BSGearExpect ground -35..25
+6.90 BSSlomo 1
+8.10 BSGearExpect death none,none,none
+# ---- HumanWoman
+8.20 BSBody human f cl_knight
+8.30 BSGear class 1
+10.30 BSCombatClear
+10.40 BSCombatHealth 999
+10.50 bs.OldWay.DeathFix 0
+10.60 BSGear class 1
+11.10 BSGearExpect ground -100..100
+11.20 BSSlomo 0.25
+11.30 BSCombatDieNow
+11.35 BSGearExpect ground -5..25
+11.40 BSGearExpect ground -5..25
+11.45 BSGearExpect ground -5..25
+11.50 BSGearExpect ground -5..25
+11.55 BSGearExpect ground -5..25
+11.60 BSGearExpect ground -5..25
+11.60 BSGearExpect death none,none,none
+11.65 BSGearExpect ground -5..25
+11.70 BSGearExpect ground -5..25
+11.75 BSGearExpect ground -5..25
+11.80 BSGearExpect ground -5..25
+11.85 BSGearExpect ground -5..25
+11.90 BSGearExpect ground 0..60
+11.95 BSGearExpect ground 0..60
+12.00 BSGearExpect ground 0..60
+12.05 BSGearExpect ground 0..60
+12.10 BSGearExpect ground 0..60
+12.15 BSGearExpect ground 0..60
+12.20 BSGearExpect ground 0..60
+12.25 BSGearExpect ground 0..60
+12.30 BSGearExpect ground 0..60
+12.35 BSGearExpect ground 0..60
+12.40 BSGearExpect ground 0..60
+12.45 BSGearExpect ground 0..60
+12.50 BSGearExpect ground 0..60
+12.55 BSGearExpect ground 0..60
+12.60 BSGearExpect ground 0..60
+12.65 BSGearExpect ground 0..60
+12.70 BSGearExpect ground 0..60
+12.80 BSSlomo 1
+13.30 BSCombatExpectDead 1
+13.35 BSGearExpect ground 3..25
+13.35 BSGearExpect fall -40,42,0
+13.35 BSGearExpect death none,none,none
+13.40 BSSlomo 0.05
+13.45 BSCombatRelease
+13.50 BSGearExpect ground -35..25
+13.55 BSGearExpect ground -35..25
+13.61 BSGearExpect ground -35..25
+13.70 BSGearExpect ground -35..25
+13.80 BSGearExpect ground -35..25
+13.90 BSSlomo 1
+15.10 BSGearExpect death none,none,none
+# ---- LightElfMan
+15.20 BSBody light_elf m cl_knight
+15.30 BSGear class 1
+17.30 BSCombatClear
+17.40 BSCombatHealth 999
+17.50 bs.OldWay.DeathFix 0
+17.60 BSGear class 1
+18.10 BSGearExpect ground -100..100
+18.20 BSSlomo 0.25
+18.30 BSCombatDieNow
+18.35 BSGearExpect ground -5..25
+18.40 BSGearExpect ground -5..25
+18.45 BSGearExpect ground -5..25
+18.50 BSGearExpect ground -5..25
+18.55 BSGearExpect ground -5..25
+18.60 BSGearExpect ground -5..25
+18.60 BSGearExpect death none,none,none
+18.65 BSGearExpect ground -5..25
+18.70 BSGearExpect ground -5..25
+18.75 BSGearExpect ground -5..25
+18.80 BSGearExpect ground -5..25
+18.85 BSGearExpect ground -5..25
+18.90 BSGearExpect ground 0..60
+18.95 BSGearExpect ground 0..60
+19.00 BSGearExpect ground 0..60
+19.05 BSGearExpect ground 0..60
+19.10 BSGearExpect ground 0..60
+19.15 BSGearExpect ground 0..60
+19.20 BSGearExpect ground 0..60
+19.25 BSGearExpect ground 0..60
+19.30 BSGearExpect ground 0..60
+19.35 BSGearExpect ground 0..60
+19.40 BSGearExpect ground 0..60
+19.45 BSGearExpect ground 0..60
+19.50 BSGearExpect ground 0..60
+19.55 BSGearExpect ground 0..60
+19.60 BSGearExpect ground 0..60
+19.65 BSGearExpect ground 0..60
+19.70 BSGearExpect ground 0..60
+19.80 BSSlomo 1
+20.30 BSCombatExpectDead 1
+20.35 BSGearExpect ground 3..25
+20.35 BSGearExpect fall -40,42,0
+20.35 BSGearExpect death none,none,none
+20.40 BSSlomo 0.05
+20.45 BSCombatRelease
+20.50 BSGearExpect ground -35..25
+20.55 BSGearExpect ground -35..25
+20.61 BSGearExpect ground -35..25
+20.70 BSGearExpect ground -35..25
+20.80 BSGearExpect ground -35..25
+20.90 BSSlomo 1
+22.10 BSGearExpect death none,none,none
+# ---- LightElfWoman
+22.20 BSBody light_elf f cl_knight
+22.30 BSGear class 1
+24.30 BSCombatClear
+24.40 BSCombatHealth 999
+24.50 bs.OldWay.DeathFix 0
+24.60 BSGear class 1
+25.10 BSGearExpect ground -100..100
+25.20 BSSlomo 0.25
+25.30 BSCombatDieNow
+25.35 BSGearExpect ground -5..25
+25.40 BSGearExpect ground -5..25
+25.45 BSGearExpect ground -5..25
+25.50 BSGearExpect ground -5..25
+25.55 BSGearExpect ground -5..25
+25.60 BSGearExpect ground -5..25
+25.60 BSGearExpect death none,none,none
+25.65 BSGearExpect ground -5..25
+25.70 BSGearExpect ground -5..25
+25.75 BSGearExpect ground -5..25
+25.80 BSGearExpect ground -5..25
+25.85 BSGearExpect ground -5..25
+25.90 BSGearExpect ground 0..60
+25.95 BSGearExpect ground 0..60
+26.00 BSGearExpect ground 0..60
+26.05 BSGearExpect ground 0..60
+26.10 BSGearExpect ground 0..60
+26.15 BSGearExpect ground 0..60
+26.20 BSGearExpect ground 0..60
+26.25 BSGearExpect ground 0..60
+26.30 BSGearExpect ground 0..60
+26.35 BSGearExpect ground 0..60
+26.40 BSGearExpect ground 0..60
+26.45 BSGearExpect ground 0..60
+26.50 BSGearExpect ground 0..60
+26.55 BSGearExpect ground 0..60
+26.60 BSGearExpect ground 0..60
+26.65 BSGearExpect ground 0..60
+26.70 BSGearExpect ground 0..60
+26.80 BSSlomo 1
+27.30 BSCombatExpectDead 1
+27.35 BSGearExpect ground 3..25
+27.35 BSGearExpect fall -40,42,0
+27.35 BSGearExpect death none,none,none
+27.40 BSSlomo 0.05
+27.45 BSCombatRelease
+27.50 BSGearExpect ground -35..25
+27.55 BSGearExpect ground -35..25
+27.61 BSGearExpect ground -35..25
+27.70 BSGearExpect ground -35..25
+27.80 BSGearExpect ground -35..25
+27.90 BSSlomo 1
+29.10 BSGearExpect death none,none,none
+# ---- DarkElfMan
+29.20 BSBody dark_elf m cl_knight
+29.30 BSGear class 1
+31.30 BSCombatClear
+31.40 BSCombatHealth 999
+31.50 bs.OldWay.DeathFix 0
+31.60 BSGear class 1
+32.10 BSGearExpect ground -100..100
+32.20 BSSlomo 0.25
+32.30 BSCombatDieNow
+32.35 BSGearExpect ground -5..25
+32.40 BSGearExpect ground -5..25
+32.45 BSGearExpect ground -5..25
+32.50 BSGearExpect ground -5..25
+32.55 BSGearExpect ground -5..25
+32.60 BSGearExpect ground -5..25
+32.60 BSGearExpect death none,none,none
+32.65 BSGearExpect ground -5..25
+32.70 BSGearExpect ground -5..25
+32.75 BSGearExpect ground -5..25
+32.80 BSGearExpect ground -5..25
+32.85 BSGearExpect ground -5..25
+32.90 BSGearExpect ground 0..60
+32.95 BSGearExpect ground 0..60
+33.00 BSGearExpect ground 0..60
+33.05 BSGearExpect ground 0..60
+33.10 BSGearExpect ground 0..60
+33.15 BSGearExpect ground 0..60
+33.20 BSGearExpect ground 0..60
+33.25 BSGearExpect ground 0..60
+33.30 BSGearExpect ground 0..60
+33.35 BSGearExpect ground 0..60
+33.40 BSGearExpect ground 0..60
+33.45 BSGearExpect ground 0..60
+33.50 BSGearExpect ground 0..60
+33.55 BSGearExpect ground 0..60
+33.60 BSGearExpect ground 0..60
+33.65 BSGearExpect ground 0..60
+33.70 BSGearExpect ground 0..60
+33.80 BSSlomo 1
+34.30 BSCombatExpectDead 1
+34.35 BSGearExpect ground 3..25
+34.35 BSGearExpect fall -40,42,0
+34.35 BSGearExpect death none,none,none
+34.40 BSSlomo 0.05
+34.45 BSCombatRelease
+34.50 BSGearExpect ground -35..25
+34.55 BSGearExpect ground -35..25
+34.61 BSGearExpect ground -35..25
+34.70 BSGearExpect ground -35..25
+34.80 BSGearExpect ground -35..25
+34.90 BSSlomo 1
+36.10 BSGearExpect death none,none,none
+# ---- DarkElfWoman
+36.20 BSBody dark_elf f cl_knight
+36.30 BSGear class 1
+38.30 BSCombatClear
+38.40 BSCombatHealth 999
+38.50 bs.OldWay.DeathFix 0
+38.60 BSGear class 1
+39.10 BSGearExpect ground -100..100
+39.20 BSSlomo 0.25
+39.30 BSCombatDieNow
+39.35 BSGearExpect ground -5..25
+39.40 BSGearExpect ground -5..25
+39.45 BSGearExpect ground -5..25
+39.50 BSGearExpect ground -5..25
+39.55 BSGearExpect ground -5..25
+39.60 BSGearExpect ground -5..25
+39.60 BSGearExpect death none,none,none
+39.65 BSGearExpect ground -5..25
+39.70 BSGearExpect ground -5..25
+39.75 BSGearExpect ground -5..25
+39.80 BSGearExpect ground -5..25
+39.85 BSGearExpect ground -5..25
+39.90 BSGearExpect ground 0..60
+39.95 BSGearExpect ground 0..60
+40.00 BSGearExpect ground 0..60
+40.05 BSGearExpect ground 0..60
+40.10 BSGearExpect ground 0..60
+40.15 BSGearExpect ground 0..60
+40.20 BSGearExpect ground 0..60
+40.25 BSGearExpect ground 0..60
+40.30 BSGearExpect ground 0..60
+40.35 BSGearExpect ground 0..60
+40.40 BSGearExpect ground 0..60
+40.45 BSGearExpect ground 0..60
+40.50 BSGearExpect ground 0..60
+40.55 BSGearExpect ground 0..60
+40.60 BSGearExpect ground 0..60
+40.65 BSGearExpect ground 0..60
+40.70 BSGearExpect ground 0..60
+40.80 BSSlomo 1
+41.30 BSCombatExpectDead 1
+41.35 BSGearExpect ground 3..25
+41.35 BSGearExpect fall -40,42,0
+41.35 BSGearExpect death none,none,none
+41.40 BSSlomo 0.05
+41.45 BSCombatRelease
+41.50 BSGearExpect ground -35..25
+41.55 BSGearExpect ground -35..25
+41.61 BSGearExpect ground -35..25
+41.70 BSGearExpect ground -35..25
+41.80 BSGearExpect ground -35..25
+41.90 BSSlomo 1
+43.10 BSGearExpect death none,none,none
+# ---- OrcMan
+43.20 BSBody orc m cl_knight
+43.30 BSGear class 1
+45.30 BSCombatClear
+45.40 BSCombatHealth 999
+45.50 bs.OldWay.DeathFix 0
+45.60 BSGear class 1
+46.10 BSGearExpect ground -100..100
+46.20 BSSlomo 0.25
+46.30 BSCombatDieNow
+46.35 BSGearExpect ground -5..25
+46.40 BSGearExpect ground -5..25
+46.45 BSGearExpect ground -5..25
+46.50 BSGearExpect ground -5..25
+46.55 BSGearExpect ground -5..25
+46.60 BSGearExpect ground -5..25
+46.60 BSGearExpect death none,none,none
+46.65 BSGearExpect ground -5..25
+46.70 BSGearExpect ground -5..25
+46.75 BSGearExpect ground -5..25
+46.80 BSGearExpect ground -5..25
+46.85 BSGearExpect ground -5..25
+46.90 BSGearExpect ground 0..60
+46.95 BSGearExpect ground -7..60/LeftHand+LeftHandThumb1+LeftHandThumb2+LeftHandThumb3+LeftHandIndex1+LeftHandIndex2+LeftHandIndex3+LeftHandMiddle1+LeftHandMiddle2+LeftHandMiddle3+LeftHandRing1+LeftHandRing2+LeftHandRing3+LeftHandPinky1+LeftHandPinky2+LeftHandPinky3
+47.00 BSGearExpect ground -7..60/LeftHand+LeftHandThumb1+LeftHandThumb2+LeftHandThumb3+LeftHandIndex1+LeftHandIndex2+LeftHandIndex3+LeftHandMiddle1+LeftHandMiddle2+LeftHandMiddle3+LeftHandRing1+LeftHandRing2+LeftHandRing3+LeftHandPinky1+LeftHandPinky2+LeftHandPinky3
+47.05 BSGearExpect ground -7..60/LeftHand+LeftHandThumb1+LeftHandThumb2+LeftHandThumb3+LeftHandIndex1+LeftHandIndex2+LeftHandIndex3+LeftHandMiddle1+LeftHandMiddle2+LeftHandMiddle3+LeftHandRing1+LeftHandRing2+LeftHandRing3+LeftHandPinky1+LeftHandPinky2+LeftHandPinky3
+47.10 BSGearExpect ground -7..60/LeftHand+LeftHandThumb1+LeftHandThumb2+LeftHandThumb3+LeftHandIndex1+LeftHandIndex2+LeftHandIndex3+LeftHandMiddle1+LeftHandMiddle2+LeftHandMiddle3+LeftHandRing1+LeftHandRing2+LeftHandRing3+LeftHandPinky1+LeftHandPinky2+LeftHandPinky3
+47.15 BSGearExpect ground 0..60
+47.20 BSGearExpect ground 0..60
+47.25 BSGearExpect ground 0..60
+47.30 BSGearExpect ground 0..60
+47.35 BSGearExpect ground 0..60
+47.40 BSGearExpect ground 0..60
+47.45 BSGearExpect ground 0..60
+47.50 BSGearExpect ground 0..60
+47.55 BSGearExpect ground 0..60
+47.60 BSGearExpect ground 0..60
+47.65 BSGearExpect ground 0..60
+47.70 BSGearExpect ground 0..60
+47.80 BSSlomo 1
+48.30 BSCombatExpectDead 1
+48.35 BSGearExpect ground 3..25
+48.35 BSGearExpect fall -40,42,0
+48.35 BSGearExpect death none,none,none
+48.40 BSSlomo 0.05
+48.45 BSCombatRelease
+48.50 BSGearExpect ground -35..25
+48.55 BSGearExpect ground -35..25
+48.61 BSGearExpect ground -35..25
+48.70 BSGearExpect ground -35..25
+48.80 BSGearExpect ground -35..25
+48.90 BSSlomo 1
+50.10 BSGearExpect death none,none,none
+# ---- OrcWoman
+50.20 BSBody orc f cl_knight
+50.30 BSGear class 1
+52.30 BSCombatClear
+52.40 BSCombatHealth 999
+52.50 bs.OldWay.DeathFix 0
+52.60 BSGear class 1
+53.10 BSGearExpect ground -100..100
+53.20 BSSlomo 0.25
+53.30 BSCombatDieNow
+53.35 BSGearExpect ground -5..25
+53.40 BSGearExpect ground -5..25
+53.45 BSGearExpect ground -5..25
+53.50 BSGearExpect ground -5..25
+53.55 BSGearExpect ground -5..25
+53.60 BSGearExpect ground -5..25
+53.60 BSGearExpect death none,none,none
+53.65 BSGearExpect ground -5..25
+53.70 BSGearExpect ground -5..25
+53.75 BSGearExpect ground -5..25
+53.80 BSGearExpect ground -5..25
+53.85 BSGearExpect ground -5..25
+53.90 BSGearExpect ground 0..60
+53.95 BSGearExpect ground 0..60
+54.00 BSGearExpect ground 0..60
+54.05 BSGearExpect ground 0..60
+54.10 BSGearExpect ground 0..60
+54.15 BSGearExpect ground 0..60
+54.20 BSGearExpect ground 0..60
+54.25 BSGearExpect ground 0..60
+54.30 BSGearExpect ground 0..60
+54.35 BSGearExpect ground 0..60
+54.40 BSGearExpect ground 0..60
+54.45 BSGearExpect ground 0..60
+54.50 BSGearExpect ground 0..60
+54.55 BSGearExpect ground 0..60
+54.60 BSGearExpect ground 0..60
+54.65 BSGearExpect ground 0..60
+54.70 BSGearExpect ground 0..60
+54.80 BSSlomo 1
+55.30 BSCombatExpectDead 1
+55.35 BSGearExpect ground 3..25
+55.35 BSGearExpect fall -40,42,0
+55.35 BSGearExpect death none,none,none
+55.40 BSSlomo 0.05
+55.45 BSCombatRelease
+55.50 BSGearExpect ground -35..25
+55.55 BSGearExpect ground -35..25
+55.61 BSGearExpect ground -35..25
+55.70 BSGearExpect ground -35..25
+55.80 BSGearExpect ground -35..25
+55.90 BSSlomo 1
+57.10 BSGearExpect death none,none,none
+# ---- DraconidMan
+57.20 BSBody draconid m cl_knight
+57.30 BSGear class 1
+59.30 BSCombatClear
+59.40 BSCombatHealth 999
+59.50 bs.OldWay.DeathFix 0
+59.60 BSGear class 1
+60.10 BSGearExpect ground -100..100
+60.20 BSSlomo 0.25
+60.30 BSCombatDieNow
+60.35 BSGearExpect ground -5..25
+60.40 BSGearExpect ground -5..25
+60.45 BSGearExpect ground -5..25
+60.50 BSGearExpect ground -5..25
+60.55 BSGearExpect ground -5..25
+60.60 BSGearExpect ground -5..25
+60.60 BSGearExpect death none,none,none
+60.65 BSGearExpect ground -5..25
+60.70 BSGearExpect ground -5..25
+60.75 BSGearExpect ground -5..25
+60.80 BSGearExpect ground -5..25
+60.85 BSGearExpect ground -5..25
+60.90 BSGearExpect ground -5..60/Tail1+Tail2+Tail3+Tail4+Tail5+LeftHand+LeftHandThumb1+LeftHandThumb2+LeftHandThumb3+LeftHandIndex1+LeftHandIndex2+LeftHandIndex3+LeftHandMiddle1+LeftHandMiddle2+LeftHandMiddle3+LeftHandRing1+LeftHandRing2+LeftHandRing3+LeftHandPinky1+LeftHandPinky2+LeftHandPinky3
+60.95 BSGearExpect ground -5..60/Tail1+Tail2+Tail3+Tail4+Tail5+LeftHand+LeftHandThumb1+LeftHandThumb2+LeftHandThumb3+LeftHandIndex1+LeftHandIndex2+LeftHandIndex3+LeftHandMiddle1+LeftHandMiddle2+LeftHandMiddle3+LeftHandRing1+LeftHandRing2+LeftHandRing3+LeftHandPinky1+LeftHandPinky2+LeftHandPinky3
+61.00 BSGearExpect ground -5..60/Tail1+Tail2+Tail3+Tail4+Tail5+LeftHand+LeftHandThumb1+LeftHandThumb2+LeftHandThumb3+LeftHandIndex1+LeftHandIndex2+LeftHandIndex3+LeftHandMiddle1+LeftHandMiddle2+LeftHandMiddle3+LeftHandRing1+LeftHandRing2+LeftHandRing3+LeftHandPinky1+LeftHandPinky2+LeftHandPinky3
+61.05 BSGearExpect ground 0..60
+61.10 BSGearExpect ground 0..60
+61.15 BSGearExpect ground 0..60
+61.20 BSGearExpect ground 0..60
+61.25 BSGearExpect ground 0..60
+61.30 BSGearExpect ground 0..60
+61.35 BSGearExpect ground -7..60/Tail3+Tail4
+61.40 BSGearExpect ground -7..60/Tail3+Tail4
+61.45 BSGearExpect ground -7..60/Tail3+Tail4
+61.50 BSGearExpect ground -7..60/Tail3+Tail4
+61.55 BSGearExpect ground 0..60
+61.60 BSGearExpect ground 0..60
+61.65 BSGearExpect ground 0..60
+61.70 BSGearExpect ground 0..60
+61.80 BSSlomo 1
+62.30 BSCombatExpectDead 1
+62.35 BSGearExpect ground 3..25
+62.35 BSGearExpect fall -40,42,0
+62.35 BSGearExpect death none,none,none
+62.40 BSSlomo 0.05
+62.45 BSCombatRelease
+62.50 BSGearExpect ground -35..25
+62.55 BSGearExpect ground -35..25
+62.61 BSGearExpect ground -35..25
+62.70 BSGearExpect ground -35..25
+62.80 BSGearExpect ground -35..25
+62.90 BSSlomo 1
+64.10 BSGearExpect death none,none,none
+# ---- DraconidWoman
+64.20 BSBody draconid f cl_knight
+64.30 BSGear class 1
+66.30 BSCombatClear
+66.40 BSCombatHealth 999
+66.50 bs.OldWay.DeathFix 0
+66.60 BSGear class 1
+67.10 BSGearExpect ground -100..100
+67.20 BSSlomo 0.25
+67.30 BSCombatDieNow
+67.35 BSGearExpect ground -5..25
+67.40 BSGearExpect ground -5..25
+67.45 BSGearExpect ground -5..25
+67.50 BSGearExpect ground -5..25
+67.55 BSGearExpect ground -5..25
+67.60 BSGearExpect ground -5..25
+67.60 BSGearExpect death none,none,none
+67.65 BSGearExpect ground -5..25
+67.70 BSGearExpect ground -5..25
+67.75 BSGearExpect ground -5..25
+67.80 BSGearExpect ground -5..25
+67.85 BSGearExpect ground -5..25
+67.90 BSGearExpect ground 0..60
+67.95 BSGearExpect ground 0..60
+68.00 BSGearExpect ground 0..60
+68.05 BSGearExpect ground 0..60
+68.10 BSGearExpect ground 0..60
+68.15 BSGearExpect ground 0..60
+68.20 BSGearExpect ground 0..60
+68.25 BSGearExpect ground 0..60
+68.30 BSGearExpect ground 0..60
+68.35 BSGearExpect ground -2..60/Tail3+Tail4
+68.40 BSGearExpect ground -2..60/Tail3+Tail4
+68.45 BSGearExpect ground -2..60/Tail3+Tail4
+68.50 BSGearExpect ground -2..60/Tail3+Tail4
+68.55 BSGearExpect ground 0..60
+68.60 BSGearExpect ground 0..60
+68.65 BSGearExpect ground 0..60
+68.70 BSGearExpect ground 0..60
+68.80 BSSlomo 1
+69.30 BSCombatExpectDead 1
+69.35 BSGearExpect ground 3..25
+69.35 BSGearExpect fall -65,38,0
+69.35 BSGearExpect death none,none,none
+69.40 BSSlomo 0.05
+69.45 BSCombatRelease
+69.50 BSGearExpect ground -35..25
+69.55 BSGearExpect ground -35..25
+69.61 BSGearExpect ground -35..25
+69.70 BSGearExpect ground -35..25
+69.80 BSGearExpect ground -35..25
+69.90 BSSlomo 1
+71.10 BSGearExpect death none,none,none
+# ---- WarPigMan
+71.20 BSBody warpig m cl_knight
+71.30 BSGear class 1
+73.30 BSCombatClear
+73.40 BSCombatHealth 999
+73.50 bs.OldWay.DeathFix 0
+73.60 BSGear class 1
+74.10 BSGearExpect ground -100..100
+74.20 BSSlomo 0.25
+74.30 BSCombatDieNow
+74.35 BSGearExpect ground -5..25
+74.40 BSGearExpect ground -5..25
+74.45 BSGearExpect ground -5..25
+74.50 BSGearExpect ground -5..25
+74.55 BSGearExpect ground -5..25
+74.60 BSGearExpect ground -5..25
+74.60 BSGearExpect death none,PigRightMan,PigLiftMan
+74.65 BSGearExpect ground -5..25
+74.70 BSGearExpect ground -5..25
+74.75 BSGearExpect ground -5..25
+74.80 BSGearExpect ground -5..25
+74.85 BSGearExpect ground -5..25
+74.90 BSGearExpect ground 0..60
+74.95 BSGearExpect ground 0..60
+75.00 BSGearExpect ground 0..60
+75.05 BSGearExpect ground 0..60
+75.10 BSGearExpect ground 0..60
+75.15 BSGearExpect ground 0..60
+75.20 BSGearExpect ground 0..60
+75.25 BSGearExpect ground 0..60
+75.30 BSGearExpect ground 0..60
+75.35 BSGearExpect ground 0..60
+75.40 BSGearExpect ground 0..60
+75.45 BSGearExpect ground 0..60
+75.50 BSGearExpect ground 0..60
+75.55 BSGearExpect ground 0..60
+75.60 BSGearExpect ground 0..60
+75.65 BSGearExpect ground 0..60
+75.70 BSGearExpect ground 0..60
+75.80 BSSlomo 1
+76.30 BSCombatExpectDead 1
+76.35 BSGearExpect ground 3..25
+76.35 BSGearExpect fall -40,70,0
+76.35 BSGearExpect death none,PigRightMan,PigLiftMan
+76.40 BSSlomo 0.05
+76.45 BSCombatRelease
+76.50 BSGearExpect ground -35..25
+76.55 BSGearExpect ground -35..25
+76.61 BSGearExpect ground -35..25
+76.70 BSGearExpect ground -35..25
+76.80 BSGearExpect ground -35..25
+76.90 BSSlomo 1
+78.10 BSGearExpect death none,none,none
+78.20 BSCombatClear
+78.30 BSCombatHealth 999
+78.40 BSSlomo 0.25
+78.50 BSCombatDieNow
+79.00 BSCombatRelease
+79.03 BSGearExpect death none,PigRightMan,PigLiftMan
+79.10 BSGearExpect death none,PigRightMan,PigLiftMan
+79.50 BSSlomo 1
+80.50 BSGearExpect death none,none,none
+80.60 BSCombatClear
+80.70 BSCombatHealth 999
+80.80 bs.OldWay.DeathFix 1
+80.90 BSGear class 1
+81.40 BSGearExpect ground -100..100
+81.50 BSSlomo 0.25
+81.60 BSCombatDieNow
+81.65 BSGearExpect ground -100..100
+81.70 BSGearExpect ground -100..100
+81.75 BSGearExpect ground -100..100
+81.80 BSGearExpect ground -100..100
+81.85 BSGearExpect ground -100..100
+81.90 BSGearExpect ground -100..100
+81.90 BSGearExpect death none,PigRightMan,PigLiftMan
+81.95 BSGearExpect ground -100..100
+82.00 BSGearExpect ground -100..100
+82.05 BSGearExpect ground -100..100
+82.10 BSGearExpect ground -100..100
+82.15 BSGearExpect ground -100..100
+82.20 BSGearExpect ground -100..100
+82.25 BSGearExpect ground -100..100
+82.30 BSGearExpect ground -100..100
+82.35 BSGearExpect ground -100..100
+82.40 BSGearExpect ground -100..100
+82.45 BSGearExpect ground -100..100
+82.50 BSGearExpect ground -100..100
+82.55 BSGearExpect ground -100..100
+82.60 BSGearExpect ground -100..100
+82.65 BSGearExpect ground -100..100
+82.70 BSGearExpect ground -100..100
+82.75 BSGearExpect ground -100..100
+82.80 BSGearExpect ground -100..100
+82.85 BSGearExpect ground -100..100
+82.90 BSGearExpect ground -100..100
+82.95 BSGearExpect ground -100..100
+83.00 BSGearExpect ground -100..100
+83.10 BSSlomo 1
+83.60 BSCombatExpectDead 1
+83.65 BSGearExpect ground -60..-5
+83.65 BSGearExpect fall -40,70,0
+83.65 BSGearExpect death none,PigRightMan,PigLiftMan
+83.70 BSSlomo 0.05
+83.75 BSCombatRelease
+83.80 BSGearExpect ground -100..100
+83.85 BSGearExpect ground -100..100
+83.91 BSGearExpect ground -100..100
+84.00 BSGearExpect ground -100..100
+84.10 BSGearExpect ground -100..100
+84.20 BSSlomo 1
+85.40 BSGearExpect death none,none,none
+# ---- WarPigWoman
+85.50 BSBody warpig f cl_knight
+85.60 BSGear class 1
+87.60 BSCombatClear
+87.70 BSCombatHealth 999
+87.80 bs.OldWay.DeathFix 0
+87.90 BSGear class 1
+88.40 BSGearExpect ground -100..100
+88.50 BSSlomo 0.25
+88.60 BSCombatDieNow
+88.65 BSGearExpect ground -5..25
+88.70 BSGearExpect ground -5..25
+88.75 BSGearExpect ground -5..25
+88.80 BSGearExpect ground -5..25
+88.85 BSGearExpect ground -5..25
+88.90 BSGearExpect ground -5..25
+88.90 BSGearExpect death none,PigRightWoman,PigLiftWoman
+88.95 BSGearExpect ground -5..25
+89.00 BSGearExpect ground -5..25
+89.05 BSGearExpect ground -5..25
+89.10 BSGearExpect ground -5..25
+89.15 BSGearExpect ground -5..25
+89.20 BSGearExpect ground 0..60
+89.25 BSGearExpect ground 0..60
+89.30 BSGearExpect ground 0..60
+89.35 BSGearExpect ground 0..60
+89.40 BSGearExpect ground 0..60
+89.45 BSGearExpect ground 0..60
+89.50 BSGearExpect ground 0..60
+89.55 BSGearExpect ground 0..60
+89.60 BSGearExpect ground 0..60
+89.65 BSGearExpect ground 0..60
+89.70 BSGearExpect ground 0..60
+89.75 BSGearExpect ground 0..60
+89.80 BSGearExpect ground 0..60
+89.85 BSGearExpect ground 0..60
+89.90 BSGearExpect ground 0..60
+89.95 BSGearExpect ground 0..60
+90.00 BSGearExpect ground 0..60
+90.10 BSSlomo 1
+90.60 BSCombatExpectDead 1
+90.65 BSGearExpect ground 3..25
+90.65 BSGearExpect fall -40,70,0
+90.65 BSGearExpect death none,PigRightWoman,PigLiftWoman
+90.70 BSSlomo 0.05
+90.75 BSCombatRelease
+90.80 BSGearExpect ground -35..25
+90.85 BSGearExpect ground -35..25
+90.91 BSGearExpect ground -35..25
+91.00 BSGearExpect ground -35..25
+91.10 BSGearExpect ground -35..25
+91.20 BSSlomo 1
+92.40 BSGearExpect death none,none,none
+92.50 BSCombatClear
+92.60 BSCombatHealth 999
+92.70 BSSlomo 0.25
+92.80 BSCombatDieNow
+93.30 BSCombatRelease
+93.33 BSGearExpect death none,PigRightWoman,PigLiftWoman
+93.40 BSGearExpect death none,PigRightWoman,PigLiftWoman
+93.80 BSSlomo 1
+94.80 BSGearExpect death none,none,none
+94.90 BSCombatClear
+95.00 BSCombatHealth 999
+95.10 bs.OldWay.DeathFix 1
+95.20 BSGear class 1
+95.70 BSGearExpect ground -100..100
+95.80 BSSlomo 0.25
+95.90 BSCombatDieNow
+95.95 BSGearExpect ground -100..100
+96.00 BSGearExpect ground -100..100
+96.05 BSGearExpect ground -100..100
+96.10 BSGearExpect ground -100..100
+96.15 BSGearExpect ground -100..100
+96.20 BSGearExpect ground -100..100
+96.20 BSGearExpect death none,PigRightWoman,PigLiftWoman
+96.25 BSGearExpect ground -100..100
+96.30 BSGearExpect ground -100..100
+96.35 BSGearExpect ground -100..100
+96.40 BSGearExpect ground -100..100
+96.45 BSGearExpect ground -100..100
+96.50 BSGearExpect ground -100..100
+96.55 BSGearExpect ground -100..100
+96.60 BSGearExpect ground -100..100
+96.65 BSGearExpect ground -100..100
+96.70 BSGearExpect ground -100..100
+96.75 BSGearExpect ground -100..100
+96.80 BSGearExpect ground -100..100
+96.85 BSGearExpect ground -100..100
+96.90 BSGearExpect ground -100..100
+96.95 BSGearExpect ground -100..100
+97.00 BSGearExpect ground -100..100
+97.05 BSGearExpect ground -100..100
+97.10 BSGearExpect ground -100..100
+97.15 BSGearExpect ground -100..100
+97.20 BSGearExpect ground -100..100
+97.25 BSGearExpect ground -100..100
+97.30 BSGearExpect ground -100..100
+97.40 BSSlomo 1
+97.90 BSCombatExpectDead 1
+97.95 BSGearExpect ground -60..-5
+97.95 BSGearExpect fall -40,70,0
+97.95 BSGearExpect death none,PigRightWoman,PigLiftWoman
+98.00 BSSlomo 0.05
+98.05 BSCombatRelease
+98.10 BSGearExpect ground -100..100
+98.15 BSGearExpect ground -100..100
+98.21 BSGearExpect ground -100..100
+98.30 BSGearExpect ground -100..100
+98.40 BSGearExpect ground -100..100
+98.50 BSSlomo 1
+99.70 BSGearExpect death none,none,none
+99.80 bs.OldWay.DeathFix 0
+99.90 quit

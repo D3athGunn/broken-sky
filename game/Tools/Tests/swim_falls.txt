@@ -1,0 +1,65 @@
+
+1.0 BSSwimLog 1
+1.0 BSGlideGrant 0
+
+# 0. The water's data: deep above the boom, below it, and in the pool.
+2.0 BSSwimWater 74146 -14038
+2.0 BSSwimWater 74252 -11861
+2.1 BSSwimWater 73640 -10280
+2.1 BSSwimWater 70750 -6750
+2.2 BSSwimExpect deep_at 74146,-14038
+2.2 BSSwimExpect deep_at 74252,-11861
+2.2 BSSwimExpect deep_at 70750,-6750
+
+# 1. Above the boom: put in 39 m above the lip (14 m above the boom); he swims downstream, the current helps, and
+#    the boom holds him however he swims.
+3.0 BSTeleport 74146 -14038 16460 80
+3.1 BSLook 80 -20
+4.5 BSSwimExpect swimming 1
+4.5 BSSwimExpect held 0
+4.5 BSSwimExpect lip_over 36
+4.6 BSSwimStatus
+5.0 shot swim_falls_01_afloat_above_the_boom
+5.5 BSDrive 1 0 0 12
+18.0 BSSwimStatus
+18.0 BSSwimExpect swimming 1
+18.0 BSSwimExpect held 1
+18.0 BSSwimExpect lip_over 23.5
+18.0 BSSwimExpect lip_under 26.5
+18.0 BSSwimExpect speed_under 40
+18.1 BSLook 88 -25
+18.3 shot swim_falls_02_held_at_the_boom
+# 1b. Put 2 m past the boom's line (a push, a correction: less than BoomJumpCm, 3 m): he stays held and is put back
+#     onto the line, not taken for one who went afloat below it (the judge's read of light-005).
+18.6 BSTeleport 74779 -12494 16395 80
+19.0 BSSwimStatus
+21.5 BSSwimStatus
+21.6 BSSwimExpect held 1
+21.6 BSSwimExpect lip_over 24.0
+
+# 2. Below the boom: put in 17 m above the lip (8 m below the boom: a jump of more than 3 m, so his side of the boom
+#    is decided again), doing nothing. The current carries him to the lip and over it; he falls into the pool.
+23.0 BSTeleport 74252 -11861 16455 102
+23.1 BSLook 102 -20
+24.5 BSSwimExpect swimming 1
+24.5 BSSwimExpect held 0
+24.5 BSSwimExpect lip_under 18
+24.6 BSSwimStatus
+24.8 shot swim_falls_03_afloat_below_the_boom
+28.0 BSSwimStatus
+28.0 BSSwimExpect lip_under 10
+28.1 BSWhere
+31.0 BSSwimStatus
+31.1 BSWhere
+35.0 BSWhere
+35.0 BSSwimExpect swimming 0
+35.0 BSSwimExpect ended nowater
+39.0 BSWhere
+47.0 BSSwimStatus
+47.0 BSSwimExpect swimming 1
+47.0 BSSwimExpect entry fell
+47.0 BSSwimExpect depth_over 100
+47.1 BSWhere
+47.2 BSLook -51 35
+47.5 shot swim_falls_04_in_the_pool_looking_up_at_the_fall
+48.5 quit

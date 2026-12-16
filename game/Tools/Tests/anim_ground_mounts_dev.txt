@@ -1,0 +1,575 @@
+# Read: every BSGroundExpect line ends in yes; BSRiderFitCheck (sole to tread, fist to rein end) on the flight.
+# Strips: python Tools/Tests/anim_ground_sheets.py review/anim --only mounts
+1.00 BSGroundLog 1
+1.10 BSGroundStair 2000 -3000 0 0 20 30 52 500 1
+1.20 BSGroundStair 2000 -4200 0 0 30 15 30 500 0
+1.30 BSGroundSlab 2000 -5400 0 0 20 0 1500 600
+1.40 BSGroundSlab 2000 -6600 85 0 0 12 1500 800
+1.90 BSTeleport 1500 -3000 100 0
+2.40 BSSwayCam 90 620 130 110
+# ---- WhiteStag
+2.50 BSTeleport 1500 -3000 100 0
+3.00 BSMount WhiteStag
+7.00 BSGroundBones
+9.10 BSTeleport 0 -1500 130 0
+9.90 BSGroundMark 1
+9.95 BSDrive 0.15 0 0 4.50
+12.95 BSGroundStatus
+13.00 BSGroundExpect mount gap_max 0 2
+13.05 BSGroundExpect mount under_max -50 2
+13.10 BSGroundExpect mount short_max 0 3
+13.15 BSGroundExpect mount settle_max 0 0.05
+13.20 BSGroundExpect mount planted 10 100000
+13.25 BSStop
+13.55 BSTeleport 2150 -3000 245 0
+14.35 BSGroundMark 1
+14.40 BSDrive 0.15 0 0 5.30
+16.40 shot anim_ground_mounts_dev_whitestag_walk_up_1
+16.50 shot anim_ground_mounts_dev_whitestag_walk_up_2
+16.60 shot anim_ground_mounts_dev_whitestag_walk_up_3
+16.70 shot anim_ground_mounts_dev_whitestag_walk_up_4
+16.80 shot anim_ground_mounts_dev_whitestag_walk_up_5
+16.90 shot anim_ground_mounts_dev_whitestag_walk_up_6
+17.00 shot anim_ground_mounts_dev_whitestag_walk_up_7
+17.10 shot anim_ground_mounts_dev_whitestag_walk_up_8
+18.17 BSGroundStatus
+18.22 BSGroundExpect mount gap_max 0 2
+18.27 BSGroundExpect mount under_max -50 2
+18.32 BSGroundExpect mount short_max 0 3
+18.37 BSGroundExpect mount settle_max 0 0.05
+18.42 BSGroundExpect mount planted 10 100000
+18.47 BSGroundExpect mount pitch 22.3 24.9
+18.52 BSGroundExpect mount pitch_err 0 2.5
+18.57 BSGroundExpect mount drop_max 0 36
+18.62 BSStop
+18.92 BSTeleport 2150 -3000 245 0
+19.72 BSGroundMark 1
+19.77 BSDrive 0.37 0 0 3.0
+21.07 BSRiderFitCheck stair_whitestag
+21.12 BSGroundStatus
+21.17 BSGroundExpect mount gap_max 0 2
+21.22 BSGroundExpect mount under_max -50 2
+21.27 BSGroundExpect mount short_max 0 3
+21.32 BSGroundExpect mount settle_max 0 0.05
+21.37 BSGroundExpect mount planted 10 100000
+21.42 BSGroundExpect mount pitch 22.3 24.9
+21.47 BSGroundExpect mount pitch_err 0 2.5
+21.52 BSStop
+21.82 BSTeleport 2900 -3000 680 180
+22.62 BSGroundMark 1
+22.67 BSDrive 0.15 0 0 5.30
+24.67 shot anim_ground_mounts_dev_whitestag_walk_down_1
+24.77 shot anim_ground_mounts_dev_whitestag_walk_down_2
+24.87 shot anim_ground_mounts_dev_whitestag_walk_down_3
+24.97 shot anim_ground_mounts_dev_whitestag_walk_down_4
+25.07 shot anim_ground_mounts_dev_whitestag_walk_down_5
+25.17 shot anim_ground_mounts_dev_whitestag_walk_down_6
+25.27 shot anim_ground_mounts_dev_whitestag_walk_down_7
+25.37 shot anim_ground_mounts_dev_whitestag_walk_down_8
+26.44 BSGroundStatus
+26.49 BSGroundExpect mount gap_max 0 2
+26.54 BSGroundExpect mount under_max -50 2
+26.59 BSGroundExpect mount short_max 0 3
+26.64 BSGroundExpect mount settle_max 0 0.05
+26.69 BSGroundExpect mount planted 10 100000
+26.74 BSGroundExpect mount pitch -21.3 -18.7
+26.79 BSGroundExpect mount pitch_err 0 2.5
+26.84 BSStop
+27.14 BSTeleport 2300 -5400 240 0
+27.94 BSGroundMark 1
+27.99 BSDrive 0.37 0 0 3.70
+30.19 BSGroundStatus
+30.24 BSGroundExpect mount gap_max 0 2
+30.29 BSGroundExpect mount under_max -50 2
+30.34 BSGroundExpect mount short_max 0 3
+30.39 BSGroundExpect mount settle_max 0 0.05
+30.44 BSGroundExpect mount planted 10 100000
+30.49 BSGroundExpect mount pitch 16.6 18.6
+30.54 BSGroundExpect mount pitch_err 0 2
+30.59 BSStop
+30.89 BSTeleport 2300 -6600 215 0
+31.69 BSGroundMark 1
+31.74 BSDrive 0.15 0 0 5.30
+35.54 BSGroundStatus
+35.59 BSGroundExpect mount gap_max 0 2
+35.64 BSGroundExpect mount under_max -50 2
+35.69 BSGroundExpect mount short_max 0 3
+35.74 BSGroundExpect mount settle_max 0 0.05
+35.79 BSGroundExpect mount planted 10 100000
+35.84 BSGroundExpect mount roll_err 0 2
+35.89 BSStop
+36.19 BSTeleport 1800 -4200 130 0
+36.99 BSGroundMark 1
+37.04 BSDrive 0.15 0 0 6.00
+41.54 BSGroundStatus
+41.59 BSGroundExpect mount gap_max 0 2
+41.64 BSGroundExpect mount under_max -50 2
+41.69 BSGroundExpect mount short_max 0 3
+41.74 BSGroundExpect mount settle_max 0 0.05
+41.79 BSGroundExpect mount planted 10 100000
+41.84 BSGroundExpect mount pitch 15 25
+41.89 BSStop
+42.19 BSTeleport 0 -1500 130 0
+42.99 BSGroundMark 1
+43.04 BSDrive 1 0 0 4.10
+45.64 BSGroundStatus
+45.69 BSGroundExpect mount gap_max 0 2
+45.74 BSGroundExpect mount under_max -50 2
+45.79 BSGroundExpect mount short_max 0 3
+45.84 BSGroundExpect mount settle_max 0 0.05
+45.89 BSGroundExpect mount planted 10 100000
+45.94 BSStop
+46.24 BSDismount
+# ---- WarBoar
+49.84 BSTeleport 1500 -3000 100 0
+50.34 BSMount WarBoar
+54.34 BSGroundBones
+56.44 BSTeleport 0 -1500 130 0
+57.24 BSGroundMark 1
+57.29 BSDrive 0.15 0 0 4.50
+60.29 BSGroundStatus
+60.34 BSGroundExpect mount gap_max 0 2
+60.39 BSGroundExpect mount under_max -50 2
+60.44 BSGroundExpect mount short_max 0 3
+60.49 BSGroundExpect mount settle_max 0 0.05
+60.54 BSGroundExpect mount planted 10 100000
+60.59 BSStop
+60.89 BSTeleport 2150 -3000 245 0
+61.69 BSGroundMark 1
+61.74 BSDrive 0.15 0 0 5.30
+63.74 shot anim_ground_mounts_dev_warboar_walk_up_1
+63.84 shot anim_ground_mounts_dev_warboar_walk_up_2
+63.94 shot anim_ground_mounts_dev_warboar_walk_up_3
+64.04 shot anim_ground_mounts_dev_warboar_walk_up_4
+64.14 shot anim_ground_mounts_dev_warboar_walk_up_5
+64.24 shot anim_ground_mounts_dev_warboar_walk_up_6
+64.34 shot anim_ground_mounts_dev_warboar_walk_up_7
+64.44 shot anim_ground_mounts_dev_warboar_walk_up_8
+65.51 BSGroundStatus
+65.56 BSGroundExpect mount gap_max 0 2
+65.61 BSGroundExpect mount under_max -50 2
+65.66 BSGroundExpect mount short_max 0 3
+65.71 BSGroundExpect mount settle_max 0 0.05
+65.76 BSGroundExpect mount planted 10 100000
+65.81 BSGroundExpect mount pitch 22.3 24.9
+65.86 BSGroundExpect mount pitch_err 0 2.5
+65.91 BSGroundExpect mount drop_max 0 36
+65.96 BSStop
+66.26 BSTeleport 2150 -3000 245 0
+67.06 BSGroundMark 1
+67.11 BSDrive 0.45 0 0 3.0
+68.41 BSRiderFitCheck stair_warboar
+68.46 BSGroundStatus
+68.51 BSGroundExpect mount gap_max 0 2
+68.56 BSGroundExpect mount under_max -50 2
+68.61 BSGroundExpect mount short_max 0 3
+68.66 BSGroundExpect mount settle_max 0 0.05
+68.71 BSGroundExpect mount planted 10 100000
+68.76 BSGroundExpect mount pitch 22.3 24.9
+68.81 BSGroundExpect mount pitch_err 0 2.5
+68.86 BSStop
+69.16 BSTeleport 2900 -3000 680 180
+69.96 BSGroundMark 1
+70.01 BSDrive 0.15 0 0 5.30
+72.01 shot anim_ground_mounts_dev_warboar_walk_down_1
+72.11 shot anim_ground_mounts_dev_warboar_walk_down_2
+72.21 shot anim_ground_mounts_dev_warboar_walk_down_3
+72.31 shot anim_ground_mounts_dev_warboar_walk_down_4
+72.41 shot anim_ground_mounts_dev_warboar_walk_down_5
+72.51 shot anim_ground_mounts_dev_warboar_walk_down_6
+72.61 shot anim_ground_mounts_dev_warboar_walk_down_7
+72.71 shot anim_ground_mounts_dev_warboar_walk_down_8
+73.78 BSGroundStatus
+73.83 BSGroundExpect mount gap_max 0 2
+73.88 BSGroundExpect mount under_max -50 2
+73.93 BSGroundExpect mount short_max 0 3
+73.98 BSGroundExpect mount settle_max 0 0.05
+74.03 BSGroundExpect mount planted 10 100000
+74.08 BSGroundExpect mount pitch -21.3 -18.7
+74.13 BSGroundExpect mount pitch_err 0 2.5
+74.18 BSStop
+74.48 BSTeleport 2300 -5400 240 0
+75.28 BSGroundMark 1
+75.33 BSDrive 0.45 0 0 3.70
+77.53 BSGroundStatus
+77.58 BSGroundExpect mount gap_max 0 2
+77.63 BSGroundExpect mount under_max -50 2
+77.68 BSGroundExpect mount short_max 0 3
+77.73 BSGroundExpect mount settle_max 0 0.05
+77.78 BSGroundExpect mount planted 10 100000
+77.83 BSGroundExpect mount pitch 16.6 18.6
+77.88 BSGroundExpect mount pitch_err 0 2
+77.93 BSStop
+78.23 BSTeleport 2300 -6600 215 0
+79.03 BSGroundMark 1
+79.08 BSDrive 0.15 0 0 5.30
+82.88 BSGroundStatus
+82.93 BSGroundExpect mount gap_max 0 2
+82.98 BSGroundExpect mount under_max -50 2
+83.03 BSGroundExpect mount short_max 0 3
+83.08 BSGroundExpect mount settle_max 0 0.05
+83.13 BSGroundExpect mount planted 10 100000
+83.18 BSGroundExpect mount roll_err 0 2
+83.23 BSStop
+83.53 BSTeleport 1800 -4200 130 0
+84.33 BSGroundMark 1
+84.38 BSDrive 0.15 0 0 6.00
+88.88 BSGroundStatus
+88.93 BSGroundExpect mount gap_max 0 2
+88.98 BSGroundExpect mount under_max -50 2
+89.03 BSGroundExpect mount short_max 0 3
+89.08 BSGroundExpect mount settle_max 0 0.05
+89.13 BSGroundExpect mount planted 10 100000
+89.18 BSGroundExpect mount pitch 15 25
+89.23 BSStop
+89.53 BSTeleport 0 -1500 130 0
+90.33 BSGroundMark 1
+90.38 BSDrive 1 0 0 4.10
+92.98 BSGroundStatus
+93.03 BSGroundExpect mount gap_max 0 2
+93.08 BSGroundExpect mount under_max -50 2
+93.13 BSGroundExpect mount short_max 0 3
+93.18 BSGroundExpect mount settle_max 0 0.05
+93.23 BSGroundExpect mount planted 10 100000
+93.28 BSStop
+93.58 BSDismount
+# ---- Wyrmling
+97.18 BSTeleport 1500 -3000 100 0
+97.68 BSMount Wyrmling
+101.68 BSGroundBones
+103.78 BSTeleport 0 -1500 130 0
+104.58 BSGroundMark 1
+104.63 BSDrive 0.15 0 0 4.50
+107.63 BSGroundStatus
+107.68 BSGroundExpect mount gap_max 0 2
+107.73 BSGroundExpect mount under_max -50 2
+107.78 BSGroundExpect mount short_max 0 3
+107.83 BSGroundExpect mount settle_max 0 0.05
+107.88 BSGroundExpect mount planted 10 100000
+107.93 BSStop
+108.23 BSTeleport 2150 -3000 245 0
+109.03 BSGroundMark 1
+109.08 BSDrive 0.15 0 0 5.30
+111.08 shot anim_ground_mounts_dev_wyrmling_walk_up_1
+111.18 shot anim_ground_mounts_dev_wyrmling_walk_up_2
+111.28 shot anim_ground_mounts_dev_wyrmling_walk_up_3
+111.38 shot anim_ground_mounts_dev_wyrmling_walk_up_4
+111.48 shot anim_ground_mounts_dev_wyrmling_walk_up_5
+111.58 shot anim_ground_mounts_dev_wyrmling_walk_up_6
+111.68 shot anim_ground_mounts_dev_wyrmling_walk_up_7
+111.78 shot anim_ground_mounts_dev_wyrmling_walk_up_8
+112.85 BSGroundStatus
+112.90 BSGroundExpect mount gap_max 0 2
+112.95 BSGroundExpect mount under_max -50 2
+113.00 BSGroundExpect mount short_max 0 3
+113.05 BSGroundExpect mount settle_max 0 0.05
+113.10 BSGroundExpect mount planted 10 100000
+113.15 BSGroundExpect mount pitch 22.3 24.9
+113.20 BSGroundExpect mount pitch_err 0 2.5
+113.25 BSGroundExpect mount drop_max 0 36
+113.30 BSStop
+113.60 BSTeleport 2150 -3000 245 0
+114.40 BSGroundMark 1
+114.45 BSDrive 0.45 0 0 3.0
+115.75 BSRiderFitCheck stair_wyrmling
+115.80 BSGroundStatus
+115.85 BSGroundExpect mount gap_max 0 2
+115.90 BSGroundExpect mount under_max -50 2
+115.95 BSGroundExpect mount short_max 0 3
+116.00 BSGroundExpect mount settle_max 0 0.05
+116.05 BSGroundExpect mount planted 10 100000
+116.10 BSGroundExpect mount pitch 22.3 24.9
+116.15 BSGroundExpect mount pitch_err 0 2.5
+116.20 BSStop
+116.50 BSTeleport 2900 -3000 680 180
+117.30 BSGroundMark 1
+117.35 BSDrive 0.15 0 0 5.30
+119.35 shot anim_ground_mounts_dev_wyrmling_walk_down_1
+119.45 shot anim_ground_mounts_dev_wyrmling_walk_down_2
+119.55 shot anim_ground_mounts_dev_wyrmling_walk_down_3
+119.65 shot anim_ground_mounts_dev_wyrmling_walk_down_4
+119.75 shot anim_ground_mounts_dev_wyrmling_walk_down_5
+119.85 shot anim_ground_mounts_dev_wyrmling_walk_down_6
+119.95 shot anim_ground_mounts_dev_wyrmling_walk_down_7
+120.05 shot anim_ground_mounts_dev_wyrmling_walk_down_8
+121.12 BSGroundStatus
+121.17 BSGroundExpect mount gap_max 0 2
+121.22 BSGroundExpect mount under_max -50 2
+121.27 BSGroundExpect mount short_max 0 3
+121.32 BSGroundExpect mount settle_max 0 0.05
+121.37 BSGroundExpect mount planted 10 100000
+121.42 BSGroundExpect mount pitch -21.3 -18.7
+121.47 BSGroundExpect mount pitch_err 0 2.5
+121.52 BSStop
+121.82 BSTeleport 2300 -5400 240 0
+122.62 BSGroundMark 1
+122.67 BSDrive 0.45 0 0 3.70
+124.87 BSGroundStatus
+124.92 BSGroundExpect mount gap_max 0 2
+124.97 BSGroundExpect mount under_max -50 2
+125.02 BSGroundExpect mount short_max 0 3
+125.07 BSGroundExpect mount settle_max 0 0.05
+125.12 BSGroundExpect mount planted 10 100000
+125.17 BSGroundExpect mount pitch 16.6 18.6
+125.22 BSGroundExpect mount pitch_err 0 2
+125.27 BSStop
+125.57 BSTeleport 2300 -6600 215 0
+126.37 BSGroundMark 1
+126.42 BSDrive 0.15 0 0 5.30
+130.22 BSGroundStatus
+130.27 BSGroundExpect mount gap_max 0 2
+130.32 BSGroundExpect mount under_max -50 2
+130.37 BSGroundExpect mount short_max 0 3
+130.42 BSGroundExpect mount settle_max 0 0.05
+130.47 BSGroundExpect mount planted 10 100000
+130.52 BSGroundExpect mount roll_err 0 2
+130.57 BSStop
+130.87 BSTeleport 1800 -4200 130 0
+131.67 BSGroundMark 1
+131.72 BSDrive 0.15 0 0 6.00
+136.22 BSGroundStatus
+136.27 BSGroundExpect mount gap_max 0 2
+136.32 BSGroundExpect mount under_max -50 2
+136.37 BSGroundExpect mount short_max 0 3
+136.42 BSGroundExpect mount settle_max 0 0.05
+136.47 BSGroundExpect mount planted 10 100000
+136.52 BSGroundExpect mount pitch 15 25
+136.57 BSStop
+136.87 BSTeleport 0 -1500 130 0
+137.67 BSGroundMark 1
+137.72 BSDrive 1 0 0 4.10
+140.32 BSGroundStatus
+140.37 BSGroundExpect mount gap_max 0 2
+140.42 BSGroundExpect mount under_max -50 2
+140.47 BSGroundExpect mount short_max 0 3
+140.52 BSGroundExpect mount settle_max 0 0.05
+140.57 BSGroundExpect mount planted 10 100000
+140.62 BSStop
+140.92 BSDismount
+# ---- DuskLizard
+144.52 BSTeleport 1500 -3000 100 0
+145.02 BSMount DuskLizard
+149.02 BSGroundBones
+151.12 BSTeleport 0 -1500 130 0
+151.92 BSGroundMark 1
+151.97 BSDrive 0.15 0 0 4.50
+154.97 BSGroundStatus
+155.02 BSGroundExpect mount gap_max 0 2
+155.07 BSGroundExpect mount under_max -50 2
+155.12 BSGroundExpect mount short_max 0 3
+155.17 BSGroundExpect mount settle_max 0 0.05
+155.22 BSGroundExpect mount planted 10 100000
+155.27 BSStop
+155.57 BSTeleport 2150 -3000 245 0
+156.37 BSGroundMark 1
+156.42 BSDrive 0.15 0 0 5.30
+158.42 shot anim_ground_mounts_dev_dusklizard_walk_up_1
+158.52 shot anim_ground_mounts_dev_dusklizard_walk_up_2
+158.62 shot anim_ground_mounts_dev_dusklizard_walk_up_3
+158.72 shot anim_ground_mounts_dev_dusklizard_walk_up_4
+158.82 shot anim_ground_mounts_dev_dusklizard_walk_up_5
+158.92 shot anim_ground_mounts_dev_dusklizard_walk_up_6
+159.02 shot anim_ground_mounts_dev_dusklizard_walk_up_7
+159.12 shot anim_ground_mounts_dev_dusklizard_walk_up_8
+160.19 BSGroundStatus
+160.24 BSGroundExpect mount gap_max 0 2
+160.29 BSGroundExpect mount under_max -50 2
+160.34 BSGroundExpect mount short_max 0 3
+160.39 BSGroundExpect mount settle_max 0 0.05
+160.44 BSGroundExpect mount planted 10 100000
+160.49 BSGroundExpect mount pitch 22.3 24.9
+160.54 BSGroundExpect mount pitch_err 0 2.5
+160.59 BSGroundExpect mount drop_max 0 36
+160.64 BSStop
+160.94 BSTeleport 2150 -3000 245 0
+161.74 BSGroundMark 1
+161.79 BSDrive 0.45 0 0 3.0
+163.09 BSRiderFitCheck stair_dusklizard
+163.14 BSGroundStatus
+163.19 BSGroundExpect mount gap_max 0 2
+163.24 BSGroundExpect mount under_max -50 2
+163.29 BSGroundExpect mount short_max 0 3
+163.34 BSGroundExpect mount settle_max 0 0.05
+163.39 BSGroundExpect mount planted 10 100000
+163.44 BSGroundExpect mount pitch 22.3 24.9
+163.49 BSGroundExpect mount pitch_err 0 2.5
+163.54 BSStop
+163.84 BSTeleport 2900 -3000 680 180
+164.64 BSGroundMark 1
+164.69 BSDrive 0.15 0 0 5.30
+166.69 shot anim_ground_mounts_dev_dusklizard_walk_down_1
+166.79 shot anim_ground_mounts_dev_dusklizard_walk_down_2
+166.89 shot anim_ground_mounts_dev_dusklizard_walk_down_3
+166.99 shot anim_ground_mounts_dev_dusklizard_walk_down_4
+167.09 shot anim_ground_mounts_dev_dusklizard_walk_down_5
+167.19 shot anim_ground_mounts_dev_dusklizard_walk_down_6
+167.29 shot anim_ground_mounts_dev_dusklizard_walk_down_7
+167.39 shot anim_ground_mounts_dev_dusklizard_walk_down_8
+168.46 BSGroundStatus
+168.51 BSGroundExpect mount gap_max 0 2
+168.56 BSGroundExpect mount under_max -50 2
+168.61 BSGroundExpect mount short_max 0 3
+168.66 BSGroundExpect mount settle_max 0 0.05
+168.71 BSGroundExpect mount planted 10 100000
+168.76 BSGroundExpect mount pitch -21.3 -18.7
+168.81 BSGroundExpect mount pitch_err 0 2.5
+168.86 BSStop
+169.16 BSTeleport 2300 -5400 240 0
+169.96 BSGroundMark 1
+170.01 BSDrive 0.45 0 0 3.70
+172.21 BSGroundStatus
+172.26 BSGroundExpect mount gap_max 0 2
+172.31 BSGroundExpect mount under_max -50 2
+172.36 BSGroundExpect mount short_max 0 3
+172.41 BSGroundExpect mount settle_max 0 0.05
+172.46 BSGroundExpect mount planted 10 100000
+172.51 BSGroundExpect mount pitch 16.6 18.6
+172.56 BSGroundExpect mount pitch_err 0 2
+172.61 BSStop
+172.91 BSTeleport 2300 -6600 215 0
+173.71 BSGroundMark 1
+173.76 BSDrive 0.15 0 0 5.30
+177.56 BSGroundStatus
+177.61 BSGroundExpect mount gap_max 0 2
+177.66 BSGroundExpect mount under_max -50 2
+177.71 BSGroundExpect mount short_max 0 3
+177.76 BSGroundExpect mount settle_max 0 0.05
+177.81 BSGroundExpect mount planted 10 100000
+177.86 BSGroundExpect mount roll_err 0 2
+177.91 BSStop
+178.21 BSTeleport 1800 -4200 130 0
+179.01 BSGroundMark 1
+179.06 BSDrive 0.15 0 0 6.00
+183.56 BSGroundStatus
+183.61 BSGroundExpect mount gap_max 0 2
+183.66 BSGroundExpect mount under_max -50 2
+183.71 BSGroundExpect mount short_max 0 3
+183.76 BSGroundExpect mount settle_max 0 0.05
+183.81 BSGroundExpect mount planted 10 100000
+183.86 BSGroundExpect mount pitch 15 25
+183.91 BSStop
+184.21 BSTeleport 0 -1500 130 0
+185.01 BSGroundMark 1
+185.06 BSDrive 1 0 0 4.10
+187.66 BSGroundStatus
+187.71 BSGroundExpect mount gap_max 0 2
+187.76 BSGroundExpect mount under_max -50 2
+187.81 BSGroundExpect mount short_max 0 3
+187.86 BSGroundExpect mount settle_max 0 0.05
+187.91 BSGroundExpect mount planted 10 100000
+187.96 BSStop
+188.26 BSDismount
+# ---- RiftStrider
+191.86 BSTeleport 1500 -3000 100 0
+192.36 BSMount RiftStrider
+196.36 BSGroundBones
+198.46 BSTeleport 0 -1500 130 0
+199.26 BSGroundMark 1
+199.31 BSDrive 0.15 0 0 4.50
+202.31 BSGroundStatus
+202.36 BSGroundExpect mount gap_max 0 2
+202.41 BSGroundExpect mount under_max -50 2
+202.46 BSGroundExpect mount short_max 0 3
+202.51 BSGroundExpect mount settle_max 0 0.05
+202.56 BSGroundExpect mount planted 10 100000
+202.61 BSStop
+202.91 BSTeleport 2150 -3000 245 0
+203.71 BSGroundMark 1
+203.76 BSDrive 0.15 0 0 5.30
+205.76 shot anim_ground_mounts_dev_riftstrider_walk_up_1
+205.86 shot anim_ground_mounts_dev_riftstrider_walk_up_2
+205.96 shot anim_ground_mounts_dev_riftstrider_walk_up_3
+206.06 shot anim_ground_mounts_dev_riftstrider_walk_up_4
+206.16 shot anim_ground_mounts_dev_riftstrider_walk_up_5
+206.26 shot anim_ground_mounts_dev_riftstrider_walk_up_6
+206.36 shot anim_ground_mounts_dev_riftstrider_walk_up_7
+206.46 shot anim_ground_mounts_dev_riftstrider_walk_up_8
+207.53 BSGroundStatus
+207.58 BSGroundExpect mount gap_max 0 2
+207.63 BSGroundExpect mount under_max -50 2
+207.68 BSGroundExpect mount short_max 0 3
+207.73 BSGroundExpect mount settle_max 0 0.05
+207.78 BSGroundExpect mount planted 10 100000
+207.83 BSGroundExpect mount pitch 22.3 24.9
+207.88 BSGroundExpect mount pitch_err 0 2.5
+207.93 BSGroundExpect mount drop_max 0 36
+207.98 BSStop
+208.28 BSTeleport 2150 -3000 245 0
+209.08 BSGroundMark 1
+209.13 BSDrive 0.53 0 0 3.0
+210.43 BSRiderFitCheck stair_riftstrider
+210.48 BSGroundStatus
+210.53 BSGroundExpect mount gap_max 0 2
+210.58 BSGroundExpect mount under_max -50 2
+210.63 BSGroundExpect mount short_max 0 3
+210.68 BSGroundExpect mount settle_max 0 0.05
+210.73 BSGroundExpect mount planted 10 100000
+210.78 BSGroundExpect mount pitch 22.3 24.9
+210.83 BSGroundExpect mount pitch_err 0 2.5
+210.88 BSStop
+211.18 BSTeleport 2900 -3000 680 180
+211.98 BSGroundMark 1
+212.03 BSDrive 0.15 0 0 5.30
+214.03 shot anim_ground_mounts_dev_riftstrider_walk_down_1
+214.13 shot anim_ground_mounts_dev_riftstrider_walk_down_2
+214.23 shot anim_ground_mounts_dev_riftstrider_walk_down_3
+214.33 shot anim_ground_mounts_dev_riftstrider_walk_down_4
+214.43 shot anim_ground_mounts_dev_riftstrider_walk_down_5
+214.53 shot anim_ground_mounts_dev_riftstrider_walk_down_6
+214.63 shot anim_ground_mounts_dev_riftstrider_walk_down_7
+214.73 shot anim_ground_mounts_dev_riftstrider_walk_down_8
+215.80 BSGroundStatus
+215.85 BSGroundExpect mount gap_max 0 2
+215.90 BSGroundExpect mount under_max -50 2
+215.95 BSGroundExpect mount short_max 0 3
+216.00 BSGroundExpect mount settle_max 0 0.05
+216.05 BSGroundExpect mount planted 10 100000
+216.10 BSGroundExpect mount pitch -21.3 -18.7
+216.15 BSGroundExpect mount pitch_err 0 2.5
+216.20 BSStop
+216.50 BSTeleport 2300 -5400 240 0
+217.30 BSGroundMark 1
+217.35 BSDrive 0.53 0 0 3.70
+219.55 BSGroundStatus
+219.60 BSGroundExpect mount gap_max 0 2
+219.65 BSGroundExpect mount under_max -50 2
+219.70 BSGroundExpect mount short_max 0 3
+219.75 BSGroundExpect mount settle_max 0 0.05
+219.80 BSGroundExpect mount planted 10 100000
+219.85 BSGroundExpect mount pitch 16.6 18.6
+219.90 BSGroundExpect mount pitch_err 0 2
+219.95 BSStop
+220.25 BSTeleport 2300 -6600 215 0
+221.05 BSGroundMark 1
+221.10 BSDrive 0.15 0 0 5.30
+224.90 BSGroundStatus
+224.95 BSGroundExpect mount gap_max 0 2
+225.00 BSGroundExpect mount under_max -50 2
+225.05 BSGroundExpect mount short_max 0 3
+225.10 BSGroundExpect mount settle_max 0 0.05
+225.15 BSGroundExpect mount planted 10 100000
+225.20 BSGroundExpect mount roll_err 0 2
+225.25 BSStop
+225.55 BSTeleport 1800 -4200 130 0
+226.35 BSGroundMark 1
+226.40 BSDrive 0.15 0 0 6.00
+230.90 BSGroundStatus
+230.95 BSGroundExpect mount gap_max 0 2
+231.00 BSGroundExpect mount under_max -50 2
+231.05 BSGroundExpect mount short_max 0 3
+231.10 BSGroundExpect mount settle_max 0 0.05
+231.15 BSGroundExpect mount planted 10 100000
+231.20 BSGroundExpect mount pitch 15 25
+231.25 BSStop
+231.55 BSTeleport 0 -1500 130 0
+232.35 BSGroundMark 1
+232.40 BSDrive 1 0 0 4.10
+235.00 BSGroundStatus
+235.05 BSGroundExpect mount gap_max 0 2
+235.10 BSGroundExpect mount under_max -50 2
+235.15 BSGroundExpect mount short_max 0 3
+235.20 BSGroundExpect mount settle_max 0 0.05
+235.25 BSGroundExpect mount planted 10 100000
+235.30 BSStop
+235.60 BSDismount
+239.20 quit

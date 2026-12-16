@@ -1,0 +1,44 @@
+# Run: pwsh -Command "& Tools/run_game.ps1 -Test Tools/Tests/ui_save_1.txt -Width 1920 -Height 1080 -Extra '-BSTitle','-BSSaveSlot=Test_ui_save'"
+# Read: "Save: written to 'Test_ui_save' ...", the BSSaveDump lines, BSWhere before the quit.
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui_save
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSSaveWipe
+2.0 BSUIState
+2.2 BSSaveExpect continue grey
+2.3 BSUIExpect titlebody new
+2.4 shot ui_save_1_01_title_no_saved_hero
+# New hero: a dark elf man (the second portrait of the first row), a Skirmisher (the fifth class), named Vaenor.
+3.2 BSUIClick title.login 0.5 0.171
+4.0 BSUIClick create.panel 0.275 0.147
+4.4 BSUIClick create.panel 0.5 0.6434
+4.8 BSUIType Vaenor
+5.6 BSUIClick select.enter 0.5 0.5
+6.4 BSUIState
+# A known place on the test level, a walk of two seconds, a quest (asked for a save; quests have no section yet).
+6.6 BSTeleport 3000 -3000 100 180
+7.0 BSDrive 1 0 0 2.0
+9.6 BSQuestStart the_reeves_welcome
+# Loot as a kill gives it, silver, and the tusks dragged from the first slot to the tenth.
+10.0 BSUIGive it_boar_tusk 3
+10.2 BSUIGive it_emberwing_blade 1
+10.4 BSUIMoney 12
+10.6 BSUIKey B
+11.4 BSUIDrag bag 0.150 0.272 0.850 0.430
+11.8 BSCombatLevel 3
+12.0 BSSaveNote colour blue
+12.6 shot ui_save_1_02_hero_with_loot
+13.4 BSUIKey B
+# On a mount: the save puts him on foot where the mount stands.
+13.6 BSMount
+17.0 BSWhere
+17.2 BSSaveNow
+17.4 BSSaveDump
+17.6 BSUIState
+17.8 shot ui_save_1_03_saved_on_a_mount
+# Out by "Quit the game" and Yes: leaving saves once more.
+18.6 BSUIKey Escape
+19.4 BSUIClick pause 0.5 0.663
+20.2 BSUIClick quit 0.273 0.755
+# No quit here: Yes in the question's window leaves the game (the save is written on leaving); if it does not, the run's time limit ends the game and the test is not clean (a quit line here was never reached, so the run never counted as run to its end).

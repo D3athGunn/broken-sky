@@ -1,0 +1,63 @@
+# chars-update-002: the War Pig man's nape and the Watchman's (Ord6) collar from behind, standing, running, in a strike,
+# falling, lying and standing up again (the knight's start set is the Watchman's). The cameras are chars_look's nape
+# camera (from behind, a little to the side) and two more behind him.
+# Run (one window, about a minute): python Tools/run_batch.py --name chars_pig_collar --test chars_pig_collar --zone
+#      --size 1920x1080 --timeout 300 --keep "rror|BSWhere|BSCombatExpectDead|BSWorn|BSAnim"
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+1.00 BSCombatClear
+1.10 BSCombatClass cl_knight
+1.20 BSCombatLevel 5
+1.30 BSDev goto -60000 34500 180
+1.90 BSBody warpig m cl_knight
+2.00 BSGear class 0
+2.10 BSCombatHealth 999
+2.20 BSWornStatus
+2.30 BSSwayCam 160 100 168 164
+5.30 shot chars_pig_collar_standing_nape
+5.40 BSSwayCam 180 100 175 160
+6.20 shot chars_pig_collar_standing_back
+6.30 BSSwayCam 200 100 168 164
+7.10 shot chars_pig_collar_standing_other_side
+7.20 BSSwayCam 180 130 185 160
+7.50 BSDrive 1 0 0 2.6
+8.90 BSSlomo 0.1
+8.92 shot chars_pig_collar_run_1
+9.32 shot chars_pig_collar_run_2
+9.72 BSSlomo 1
+9.82 BSWhere
+11.20 BSDev goto -60000 34500 180
+11.80 BSSwayCam 170 120 175 160
+12.10 BSCombatSpawn cr_grandmother_tusk 700 0
+12.70 BSCombatTargetNearest cr_grandmother_tusk 2000
+12.80 BSCombatFaceTarget
+13.10 BSCombatUse 1
+13.25 BSSlomo 0.1
+13.26 BSAnim
+13.27 shot chars_pig_collar_strike_1
+13.67 shot chars_pig_collar_strike_2
+14.07 shot chars_pig_collar_strike_3
+14.47 BSSlomo 1
+14.57 BSWhere
+15.87 BSCombatFaceTarget
+16.07 BSCombatUse 2
+16.22 BSSlomo 0.1
+16.23 BSAnim
+16.24 shot chars_pig_collar_skill2_1
+16.64 shot chars_pig_collar_skill2_2
+17.04 BSSlomo 1
+17.14 BSSwayCam 160 160 150 120
+17.64 BSCombatHealth 1
+17.94 shot chars_pig_collar_fall_1
+18.44 shot chars_pig_collar_fall_2
+18.94 shot chars_pig_collar_fall_3
+19.44 BSWhere
+22.44 BSCombatExpectDead 1
+22.54 shot chars_pig_collar_lying
+22.64 BSCombatRelease
+22.94 BSSwayCam 160 100 168 164
+24.94 shot chars_pig_collar_stands_again
+25.04 BSCombatClear
+25.34 BSSwayCam 0 0 0 0
+25.84 quit

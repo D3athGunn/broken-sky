@@ -1,0 +1,79 @@
+# The flora lane's views of round 6C (22 Nov 2026): the new kinds where they stand. The two thumbnail candidates (the
+# watchtower's view of the fall, the photo's still 03; Gate Court), the tour's stops that round 6 dresses (beside the
+# watchtower, the Long Look, Lantern Wood, the plateau river, Highcrown's gate, the Riftway, Dawnglade), the copper
+# beeches at the Riftway's bend, a blossom stand by the road out of Dawnglade, the pass along the road. No checks: the
+# pictures are the result (Saved/Tests/flora_round6_*.png), each beside the same view BEFORE. The interface is hidden.
+# BSPerf beside other games says nothing: the rate counts only from Tools/quiet_rates.sh. About 105 s of game time.
+# Run: python Tools/run_batch.py --name flora6c --test flora_round6 --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+0.5 BSUIShow all 0
+# 01 the fall from the watchtower: the photo's still 03 (Tools/Look/make_look11_files.py, its stop 06)
+3.0 BSCombatClear
+3.2 BSAITeleportXY 1500 22000
+3.4 BSAIFace -23
+6.5 BSPhotoCam -600 23350 6950 -23 0 0 48
+6.7 BSPhotoLookAt 72700 -8100 3000 0.60 0.47
+10.5 BSWhere
+10.9 shot flora_round6_01_the_fall_from_the_watchtower
+# 02 beside the watchtower (the tour's 11)
+11.5 BSPhotoOff
+11.7 BSTeleport 50 23150 6752 -26.7
+15.0 BSLook -26.7 -1.9
+15.4 BSPerf 3
+19.0 BSWhere
+19.4 shot flora_round6_02_beside_the_watchtower
+# 03 the Long Look (the tour's 10): heather in the slab's cracks
+20.0 BSTeleport -90250 -45500 25237 7.9
+23.5 BSLook 7.9 -8.9
+27.5 BSWhere
+27.9 shot flora_round6_03_the_long_look
+# 04 Lantern Wood (the tour's 12): birches on the left of the climb, copper ferns beneath
+28.5 BSTeleport 36000 -7000 5200 -41.0
+32.0 BSLook -41.0 13.2
+36.0 BSWhere
+36.4 shot flora_round6_04_lantern_wood
+# 05 the plateau river (the tour's 13): reeds and mossy boulders at three points of the near bank
+37.0 BSTeleport 80074 -63386 18023 -26.6
+40.5 BSLook -26.6 -12.0
+44.5 BSWhere
+44.9 shot flora_round6_05_the_plateau_river
+# 06 Highcrown's gate, the approach (the tour's 15): columns, flowering bushes, flower patches, white blossom
+45.5 BSTeleport 80000 -37250 17536 0
+49.0 BSLook 0 -4
+49.4 BSPerf 3
+53.0 BSWhere
+53.4 shot flora_round6_06_highcrowns_gate
+# 07 Gate Court, the thumbnail's framing (Tools/Look/make_look11_files.py, its stop 09)
+54.0 BSTeleport 88264 -36992 17611 -85.1
+54.6 BSMount RidingHorse
+57.5 BSPhotoCam 87626 -36641 17551 -45.1 6.6 0 72
+57.7 BSPhotoLookAtHero 0 0.70 0.68
+61.5 BSWhere
+61.9 shot flora_round6_07_gate_court_the_thumbnail
+# 08 the Riftway as in the tour (its 02 and 09): flower patches instead of ribbons, copper beeches in the groves
+62.5 BSPhotoOff
+62.7 BSDismount
+62.9 BSTeleport -60000 34500 3222 -11.7
+66.5 BSLook -11.7 -6
+66.9 BSPerf 3
+70.5 BSWhere
+70.9 shot flora_round6_08_the_riftway
+# 09 the three copper beeches at the Riftway's bend, from the road 60 m before them
+71.5 BSAITeleportXY -50500 32100
+75.0 BSLook -33.7 -3
+79.0 BSWhere
+79.4 shot flora_round6_09_the_bends_copper_beeches
+# 10 a blossom stand by the Riftway out of Dawnglade, from the road 45 m before it
+80.0 BSAITeleportXY -94700 43100
+83.5 BSLook -48.7 -4
+87.5 BSWhere
+87.9 shot flora_round6_10_blossom_by_the_road
+# 11 Dawnglade as the tour ends (its last stop)
+88.5 BSTeleport -139250 53500 1453 160.0
+92.0 BSLook 160.0 -10.0
+96.0 BSWhere
+96.4 shot flora_round6_11_dawnglade
+# 12 the pass along the road (flora_views 07): autumn trees as accents, pines among the firs, heather at the rock
+97.0 BSAITeleportXY -2150 17858
+100.5 BSLook -23 -4
+104.5 BSWhere
+104.9 shot flora_round6_12_the_pass

@@ -1,0 +1,41 @@
+# Combat, a herd: five Meadow Horses graze in a camp 30 m across. They lift their heads at a rider within
+# 20 m, gallop their loop round the camp (by itself every two to four minutes, here asked for), and when one
+# is shot they all run to the camp's far side. About 40 seconds.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_herd.txt
+1.0 BSCombatLog 1
+1.0 BSCombatDebug 1
+# From the east half of the floor, so that 25 m past the camp is still floor.
+1.2 BSTeleport 2000 -5000 100 180
+1.4 BSLook 190 -16
+1.4 BSAIZoom -3
+1.6 BSCombatClass cl_archer
+2.0 BSCombatCamp cr_meadow_horse 5 1500 4500
+5.0 BSCombatStatus
+5.2 shot combat_herd_01_grazing
+# A rider comes within 20 m of the nearer ones.
+5.4 BSMount
+7.5 BSDrive 1 0 0 1.6
+10.0 BSCombatStatus
+10.2 shot combat_herd_02_a_rider_is_watched
+10.4 BSDismount
+# The camera looks along the camp from here on, with a longer lens.
+11.8 BSLook 180 -10
+11.9 FOV 50
+# The herd's loop.
+12.5 BSCombatHerdRun
+14.0 shot combat_herd_03_the_loop
+15.0 BSCombatStatus
+16.0 shot combat_herd_03b_the_loop
+# 15 m nearer first: after its loop the herd may stand out of bowshot (30 m).
+21.0 BSDrive 1 0 0 2.5
+24.0 BSCombatStatus
+# One is shot: they all run.
+24.2 BSCombatTab 0
+24.3 BSCombatFaceTarget
+24.4 BSCombatUse 1
+24.5 BSCombatAuto 0
+26.0 BSCombatStatus
+26.2 shot combat_herd_04_the_herd_runs
+32.0 BSCombatStatus
+32.2 shot combat_herd_05_the_far_side
+33.0 quit

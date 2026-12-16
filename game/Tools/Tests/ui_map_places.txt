@@ -1,0 +1,29 @@
+# The map's arrow at six places far apart, on the test level: the hero is only said to stand there (BSUIMapAt),
+# so this shows where the painting puts each place, not where the built zone has it. The zone's own test is
+# ui_zone_map.txt. After each move BSUIState says where the arrow is on the picture and how far the place's own
+# point is from it (0 px here, by construction); the pictures show whether the painting has the place there.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/ui_map_places.txt -Width 1920 -Height 1080
+0.5 BSUIScale 1.0
+1.0 BSAISpawn 6
+2.5 BSUIKey M
+3.5 BSUIMapAt -153500 57000 1
+4.3 BSUIState
+4.5 shot ui_map_places_01_valley_gate
+5.5 BSUIMapAt -137500 52500 1
+6.3 BSUIState
+6.5 shot ui_map_places_02_dawnglade_square
+7.5 BSUIMapAt -8125 19150 1
+8.3 BSUIState
+8.5 shot ui_map_places_03_the_watchs_post
+9.5 BSUIMapAt 34500 -6000 1
+10.3 BSUIState
+10.5 shot ui_map_places_04_lamplighters_camp
+11.5 BSUIMapAt 84000 -37250 1
+12.3 BSUIState
+12.5 shot ui_map_places_05_highcrowns_west_gate
+13.5 BSUIMapAt -90000 -45500 1
+14.3 BSUIState
+14.5 shot ui_map_places_06_the_long_look
+15.5 BSUIMapAt 0 0 0
+15.7 BSUIKey Escape
+16.5 quit

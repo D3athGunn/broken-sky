@@ -1,0 +1,82 @@
+# The quests' section of the save, the first of three starts on one test slot (Test_quests_save). On the test
+# level with the whole zone on its floor a hero takes and hands in The Reeve's Welcome by play (5 silver, once),
+# takes Know Your Neighbours, and is then given a log a player would have after some hours: counts in the middle
+# of quests, baskets half delivered, two of six lamps lit, the beacon lit, the White Stag chosen, the lamb found,
+# a title earned. Then the game is saved and left. quests_save_2.txt is the next start.
+# What to read: the BSSaveDump lines (the section "quests"), the last BSQuestStatus.
+# Run: pwsh -Command "& Tools/run_game.ps1 -Test Tools/Tests/quests_save_1.txt -Width 1920 -Height 1080 -TimeoutSeconds 900 -Extra '-BSSaveSlot=Test_quests_save'"
+0.5 BSUIScale 1.0
+0.7 BSNpcLog 1
+0.7 BSQuestLog 1
+1.0 BSSaveWipe
+1.2 BSNpcStart all
+1.4 BSNpcClass cl_knight
+# By play: taken from Hegga, handed in to the Reeve, who offers the next in the same breath.
+2.0 BSNpcGoto hegga 250
+3.2 BSNpcTalk hegga
+4.2 BSQuestYes
+4.6 BSQuestExpect the_reeves_welcome active
+5.0 BSNpcGoto maera 250
+6.2 BSNpcTalk maera
+7.2 BSQuestYes
+7.6 BSQuestExpect the_reeves_welcome done
+7.8 BSQuestExpectSilver 5
+8.6 BSQuestYes
+9.0 BSQuestExpect know_your_neighbours active
+# The rest of the log by the test commands and the keys' code: it is the saving that is tested.
+9.4 BSQuestCount know_your_neighbours o1 1
+9.6 BSQuestCount know_your_neighbours o2 1
+10.0 BSQuestStart furrows_and_tusks
+10.2 BSQuestCount furrows_and_tusks o1 3
+10.6 BSQuestStart supper_round
+10.8 BSQuestExpectItem it_supper_basket 3
+11.0 BSNpcGoto tobin 250
+12.2 BSNpcTalk tobin
+13.0 BSQuestExpectItem it_supper_basket 2
+13.2 BSNpcBye 0
+13.6 BSQuestStart lamps_on_the_skysteps
+14.0 BSQuestGoto ob_skysteps_lamp 1 130
+15.4 BSQuestUse
+16.0 BSQuestGoto ob_skysteps_lamp 2 130
+17.4 BSQuestUse
+17.8 BSQuestExpectCount lamps_on_the_skysteps o1 2
+18.2 BSQuestStart the_dark_beacon
+18.4 BSQuestCount the_dark_beacon o1 6
+18.6 BSQuestCount the_dark_beacon o2 1
+18.8 BSQuestGive it_beacon_lens 1
+19.2 BSQuestGoto ob_beacon_brazier 1 150
+20.6 BSQuestUse
+21.0 BSQuestExpect the_dark_beacon ready
+21.2 BSQuestExpectWorld beacon_lit 1
+21.4 BSQuestExpectWorld beacon_dark 0
+21.8 BSQuestStart a_mount_of_your_own
+22.0 BSQuestCount a_mount_of_your_own o1 4
+22.2 BSQuestGive it_sweetgrass_bundle 4
+22.6 BSQuestGoto ob_paddock_gate 1 150
+24.0 BSQuestUseAt ob_paddock_gate 1
+24.8 BSQuestChoose 2
+25.2 BSQuestExpectMount WhiteStag
+25.6 BSQuestStart home_before_dark
+26.0 BSQuestGoto cr_lost_lamb 1 160
+28.0 BSQuestUse
+28.6 BSQuestExpectCount home_before_dark o1 1
+# A title: The Glide Home counted by the test command and handed in to the Reeve by play (30 silver, the Windborne).
+29.0 BSQuestStart the_glide_home
+29.2 BSQuestFinish the_glide_home
+29.6 BSNpcGoto maera 250
+30.8 BSNpcTalk maera
+31.8 BSQuestYes
+32.2 BSQuestExpect the_glide_home done
+32.4 BSQuestExpectTitles 1
+32.6 BSQuestExpectSilver 35
+# Gliding: First Wind counts as handed in by the test command, which keeps what a quest unlocks: the glider is his.
+# The glide has no section of its own in the save, so the quests' "unlocks" must bring the wing back at the next start.
+32.7 BSQuestDone first_wind
+33.0 BSNpcBye 0
+33.2 BSGlideExpect has 1
+33.4 BSQuestStatus 1
+33.8 shot quests_save_1_01_before_leaving
+34.6 BSSaveNow
+34.8 BSSaveDump
+35.2 BSSaveExpect section.quests yes
+35.6 quit

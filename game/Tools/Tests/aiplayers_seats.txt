@@ -1,0 +1,140 @@
+# AI players on the level's seats, at Dawnglade's fountain on the zone. The seats are the quests' table
+# (Content/BrokenSky/Data/seats.json through UBSQuestSubsystem): six benches of two spots, twelve spots on the
+# fountain's ring, and the Sixth Chair, which is its quest's and which no AI player takes. One who is to sit at a
+# place with seats, and now and then one who only stands about there, walks to a free spot, sits down with the
+# clips the player's hero sits with (SitSeatDown, SitSeat, SitSeatUp), stays 20 to 90 s and goes on with his day.
+# Never more than half of the seats at once and never more than half of one thing's spots; never the spot the player
+# is on or walks to; never two on one spot; nobody stands on a bench or on the ring.
+#   1. Three minutes of the village's own day (after ten minutes run at once): how many sit, pictures from the
+#      player's eye level and from the side.
+#   2. A test's hand: an orc man, a human woman and a draconid are sent to seats and looked at from the side.
+#   3. The Sixth Chair and the player's own spot are refused; the player sits on the ring among them.
+#   4. A race: an AI player walks to a seat, the player takes it, the AI player gives it up.
+# TEST COMMANDS a player does not have: BSAIFastForward, BSAISendToSeat, BSAISitPlayer, BSAISeatRace, the cameras.
+# F is BSQuestUse (the key's own code). L_Zone is built on the machine and is not in Git. About 340 seconds.
+# Run: python Tools/run_batch.py --name seats --test aiplayers_seats --zone --timeout 900 --keep "AI seats: [0-9]|BSAISeats|BSAIExpect|BSAISendToSeat|BSAISeatRace|BSAIWatchSeat|BSQuestExpectSeated|BSAIStats seats"
+# Expect: "AI seats: 33 seats of the level on 12 things; an AI player may take 29 of them (...), never more than 14
+# at once ...; kept for its quest: ob_sixth_chair; kept free for a clear view: fountain_seat_03, fountain_seat_04,
+# fountain_seat_05" (25, 21 and 10 on 8 things until Gate Court's four benches came into seats.json, e9fd311 of 21 Nov
+# 2026: hc_bench_1 to 4, two seats each, at pl_gate_court; 24 and 12 before the fountain's view was kept clear: the three
+# seats of the ring that face the square's south are the player's alone, ClearViews in Config/DefaultGame.ini); three lines
+# "BSAIExpectClearView: yes, 0 AI players stand or sit inside a view kept clear"; every BSAIExpectSeats and BSAIExpectRace line "yes"; the two
+# refusals "is kept for its quest" and "is the player's"; "BSAISeats since the last reset" with nothing on a top,
+# no two on one spot, nobody at a kept seat, nobody at the player's seat. No error lines.
+2.0 BSAIChatLog 1
+2.0 BSAISeatLog 1
+2.1 BSAISpawn 0
+# Twelve metres from the fountain, the player's own camera on it.
+2.5 BSAITeleport pl_five_hands_fountain -1100 500
+2.6 BSLook -24 -10
+2.6 BSAIZoom -3
+# Ten minutes of the crowd's day at once, so that routines are under way.
+3.0 BSAIFastForward 600
+9.0 BSAISeats 1
+9.2 BSAIStats 0
+
+# ---- 1. The village's own day.
+10.0 shot aiplayers_seats_01_the_fountain_at_the_start
+30.0 BSAISeats
+30.2 shot aiplayers_seats_02_the_fountain_after_twenty_seconds
+31.0 BSAIWatchSeat 480 30 165
+32.5 shot aiplayers_seats_03_a_sitter_from_a_players_eye_level
+33.0 BSAIWatchSeat 430 90 90
+34.0 shot aiplayers_seats_04_that_sitter_from_the_side
+34.5 BSAIWatchSeat 420 15 140
+35.5 shot aiplayers_seats_05_that_sitter_from_the_front
+36.0 BSAIWatchOff
+36.2 BSAITeleport pl_five_hands_fountain -1100 500
+36.3 BSLook -24 -10
+60.0 BSAISeats
+60.2 shot aiplayers_seats_06_the_fountain_after_a_minute
+61.0 BSAITeleport pl_five_hands_fountain 900 -900
+61.1 BSLook 135 -10
+90.0 BSAISeats
+90.2 shot aiplayers_seats_07_the_fountain_from_the_other_side
+120.0 BSAISeats
+120.1 BSAIExpectClearView
+120.2 shot aiplayers_seats_08_after_two_minutes
+121.0 BSAIWatchSeat 480 -30 165
+122.5 shot aiplayers_seats_09_a_sitter_from_a_players_eye_level
+123.0 BSAIWatchSeat 430 -90 90
+124.0 shot aiplayers_seats_10_that_sitter_from_his_other_side
+124.5 BSAIWatchOff
+124.7 BSAITeleport pl_five_hands_fountain -1100 500
+124.8 BSLook -24 -10
+150.0 BSAISeats
+150.2 shot aiplayers_seats_11_after_two_and_a_half_minutes
+180.0 BSAISeats
+180.2 BSAIExpectSeats 1
+180.4 shot aiplayers_seats_12_after_three_minutes
+# From above: nobody on the ring's top or in the basin.
+180.5 BSAIExpectClearView
+181.0 BSCombatWatch player 1600 0 -80
+182.0 shot aiplayers_seats_13_the_square_from_above
+# The fountain from the square's south side, a person's eye 19 m from its middle: the view the settings keep clear (ClearViews).
+182.2 BSAILookFrom -138500 53650 200 -138500 51750 -330
+182.8 shot aiplayers_seats_28_the_fountain_from_the_squares_south
+
+# ---- 2. Three bodies sent to seats by a test's hand (each stays 90 s), each looked at from the side when he is down
+# (49 s after the send: the nearest orc man stood 55.8 m off on 22 Nov and sat down after 40 s).
+183.0 BSAIWatchOff
+183.2 BSAISendToSeat None orc_male
+183.4 BSAISendToSeat None human_female
+183.6 BSAISendToSeat None draconid
+232.0 BSAISeats
+232.5 BSAIWatchSeat 430 90 90 orc_male
+233.5 shot aiplayers_seats_14_an_orc_man_from_the_side
+234.0 BSAIWatchSeat 420 15 140 orc_male
+235.0 shot aiplayers_seats_15_the_orc_man_from_the_front
+235.5 BSAIWatchSeat 430 90 90 human_female
+236.5 shot aiplayers_seats_16_a_human_woman_from_the_side
+237.0 BSAIWatchSeat 420 15 140 human_female
+238.0 shot aiplayers_seats_17_the_human_woman_from_the_front
+238.5 BSAIWatchSeat 430 90 90 draconid
+239.5 shot aiplayers_seats_18_a_draconid_from_the_side
+240.0 BSAIWatchSeat 420 -150 150 draconid
+241.0 shot aiplayers_seats_19_the_draconid_from_behind
+241.5 BSAIWatchSeat 480 35 165 orc_male
+243.0 shot aiplayers_seats_20_the_orc_man_from_a_players_eye_level
+243.5 BSAIWatchSeat 480 35 165 draconid
+245.0 shot aiplayers_seats_21_the_draconid_from_a_players_eye_level
+245.5 BSAIWatchOff
+
+# ---- 3. The Sixth Chair is nobody's but the player's; the player sits on the ring and his spot is refused too.
+246.0 BSAISendToSeat ob_sixth_chair
+247.0 BSAISitPlayer fountain_seat 180
+248.5 BSQuestUse
+249.5 BSAISendToSeat player
+252.0 BSQuestExpectSeated fountain_seat
+252.2 BSAISendToSeat player
+252.5 BSLook 200 -8
+253.5 shot aiplayers_seats_22_the_player_on_the_ring
+254.0 BSLook 20 -8
+255.0 shot aiplayers_seats_23_the_player_on_the_ring_other_side
+# Forty seconds seated among them: nobody comes to his spot.
+295.0 BSAISeats
+295.2 BSQuestExpectSeated fountain_seat
+295.4 BSAIExpectSeats 1
+295.6 shot aiplayers_seats_24_still_seated_after_forty_seconds
+296.0 BSDrive 1 0 0 0.3
+298.0 BSQuestExpectSeated none
+
+# ---- 4. A race for one seat: the AI player walks to it, the player takes it, the AI player gives it up.
+299.0 BSAITeleport pl_five_hands_fountain -1100 500
+300.0 BSAISeatRace
+300.4 BSQuestUse
+301.5 shot aiplayers_seats_25_the_race
+305.0 BSAIExpectRace
+305.2 BSAISeats
+305.5 BSLook 200 -8
+306.5 shot aiplayers_seats_26_the_player_has_the_seat
+307.0 BSDrive 1 0 0 0.3
+309.0 BSQuestExpectSeated none
+
+# ---- The end: three more quarters of a minute of the day, then the checks over the whole run.
+355.0 BSAISeats
+355.1 BSAIExpectClearView
+355.2 BSAIExpectSeats 1
+355.4 BSAIStats 0
+355.6 shot aiplayers_seats_27_the_end
+357.0 quit

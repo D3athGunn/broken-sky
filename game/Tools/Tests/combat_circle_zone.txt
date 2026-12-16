@@ -1,0 +1,14 @@
+# Run: python Tools/run_batch.py --name circle --test combat_circle --timeout 600 --last 60 --keep "BSCombatCircle"
+# Read: "BSCombatCircle <class> <part>: yes, ..." for every part; the last line "BSCombatCircle: done, N yes and 0 NO
+1.0 BSCombatLog 1
+1.0 BSAIClear
+1.2 BSDev goto -60000 34500 180
+4.0 BSStop
+4.2 BSCombatClear
+4.4 BSLook 200 -22
+4.4 BSAIZoom -4
+5.0 BSCombatClass cl_knight
+5.1 BSCombatLevel 4
+6.0 BSCombatCircle all 10 combat_circle_zone 1 0 0.3
+# The test ends the game three seconds after its last line; this is the longest it may take.
+420 quit

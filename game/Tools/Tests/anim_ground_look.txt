@@ -1,0 +1,338 @@
+# Read: the BSGroundExpect lines of each stretch. Strips: python Tools/Tests/anim_ground_sheets.py review/anim
+3.00 BSGroundLog 1
+3.10 BSGroundTrace 1
+3.20 BSGround 1
+# ---- the hero on foot: a walk up, a walk down, a run up
+3.30 BSSwayCam 90 420 100 90
+3.40 BSTeleport 96376 -39990 19200 -12.8
+4.90 BSGroundMark 1
+4.95 BSDrive 0.4 0 0 4.50
+6.45 shot anim_ground_look_hero_walk_up_1
+6.50 shot anim_ground_look_hero_walk_up_2
+6.55 shot anim_ground_look_hero_walk_up_3
+6.60 shot anim_ground_look_hero_walk_up_4
+6.65 shot anim_ground_look_hero_walk_up_5
+6.70 shot anim_ground_look_hero_walk_up_6
+6.75 shot anim_ground_look_hero_walk_up_7
+6.80 shot anim_ground_look_hero_walk_up_8
+6.85 shot anim_ground_look_hero_walk_up_9
+6.90 shot anim_ground_look_hero_walk_up_10
+6.95 shot anim_ground_look_hero_walk_up_11
+7.00 shot anim_ground_look_hero_walk_up_12
+7.05 shot anim_ground_look_hero_walk_up_13
+7.10 shot anim_ground_look_hero_walk_up_14
+7.15 shot anim_ground_look_hero_walk_up_15
+7.20 shot anim_ground_look_hero_walk_up_16
+7.92 BSGroundStatus
+7.97 BSGroundExpect hero gap_max 0 2
+8.02 BSGroundExpect hero under_max -50 2
+8.07 BSGroundExpect hero short_max 0 3
+8.12 BSGroundExpect hero settle_max 0 0.05
+8.17 BSGroundExpect hero planted 10 100000
+8.22 BSStop
+8.52 BSTeleport 97257 -40127 19715 167.2
+10.02 BSGroundMark 1
+10.07 BSDrive 0.4 0 0 4.50
+11.57 shot anim_ground_look_hero_walk_down_1
+11.62 shot anim_ground_look_hero_walk_down_2
+11.67 shot anim_ground_look_hero_walk_down_3
+11.72 shot anim_ground_look_hero_walk_down_4
+11.77 shot anim_ground_look_hero_walk_down_5
+11.82 shot anim_ground_look_hero_walk_down_6
+11.87 shot anim_ground_look_hero_walk_down_7
+11.92 shot anim_ground_look_hero_walk_down_8
+11.97 shot anim_ground_look_hero_walk_down_9
+12.02 shot anim_ground_look_hero_walk_down_10
+12.07 shot anim_ground_look_hero_walk_down_11
+12.12 shot anim_ground_look_hero_walk_down_12
+12.17 shot anim_ground_look_hero_walk_down_13
+12.22 shot anim_ground_look_hero_walk_down_14
+12.27 shot anim_ground_look_hero_walk_down_15
+12.32 shot anim_ground_look_hero_walk_down_16
+13.04 BSGroundStatus
+13.09 BSGroundExpect hero gap_max 0 2
+13.14 BSGroundExpect hero under_max -50 2
+13.19 BSGroundExpect hero short_max 0 3
+13.24 BSGroundExpect hero settle_max 0 0.05
+13.29 BSGroundExpect hero planted 10 100000
+13.34 BSStop
+13.64 BSTeleport 96376 -39990 19200 -12.8
+15.14 BSGroundMark 1
+15.19 BSDrive 1 0 0 3.90
+16.39 shot anim_ground_look_hero_run_up_1
+16.44 shot anim_ground_look_hero_run_up_2
+16.49 shot anim_ground_look_hero_run_up_3
+16.54 shot anim_ground_look_hero_run_up_4
+16.59 shot anim_ground_look_hero_run_up_5
+16.64 shot anim_ground_look_hero_run_up_6
+16.69 shot anim_ground_look_hero_run_up_7
+16.74 shot anim_ground_look_hero_run_up_8
+16.79 shot anim_ground_look_hero_run_up_9
+16.84 shot anim_ground_look_hero_run_up_10
+16.89 shot anim_ground_look_hero_run_up_11
+16.94 shot anim_ground_look_hero_run_up_12
+16.99 shot anim_ground_look_hero_run_up_13
+17.04 shot anim_ground_look_hero_run_up_14
+17.09 shot anim_ground_look_hero_run_up_15
+17.14 shot anim_ground_look_hero_run_up_16
+17.56 BSGroundStatus
+17.61 BSGroundExpect hero gap_max 0 2
+17.66 BSGroundExpect hero under_max -50 2
+17.71 BSGroundExpect hero short_max 0 3
+17.76 BSGroundExpect hero settle_max 0 0.05
+17.81 BSGroundExpect hero planted 10 100000
+17.86 BSStop
+18.16 BSTeleport 97257 -40127 19715 167.2
+19.66 BSGroundMark 1
+19.71 BSDrive 1 0 0 3.90
+20.91 shot anim_ground_look_hero_run_down_1
+20.96 shot anim_ground_look_hero_run_down_2
+21.01 shot anim_ground_look_hero_run_down_3
+21.06 shot anim_ground_look_hero_run_down_4
+21.11 shot anim_ground_look_hero_run_down_5
+21.16 shot anim_ground_look_hero_run_down_6
+21.21 shot anim_ground_look_hero_run_down_7
+21.26 shot anim_ground_look_hero_run_down_8
+21.31 shot anim_ground_look_hero_run_down_9
+21.36 shot anim_ground_look_hero_run_down_10
+21.41 shot anim_ground_look_hero_run_down_11
+21.46 shot anim_ground_look_hero_run_down_12
+21.51 shot anim_ground_look_hero_run_down_13
+21.56 shot anim_ground_look_hero_run_down_14
+21.61 shot anim_ground_look_hero_run_down_15
+21.66 shot anim_ground_look_hero_run_down_16
+22.08 BSGroundStatus
+22.13 BSGroundExpect hero gap_max 0 2
+22.18 BSGroundExpect hero under_max -50 2
+22.23 BSGroundExpect hero short_max 0 3
+22.28 BSGroundExpect hero settle_max 0 0.05
+22.33 BSGroundExpect hero planted 10 100000
+22.38 BSStop
+# ---- the riding horse: a walk up, a trot up, a walk down, a stop on the flight, the flight's foot and its head
+22.68 BSTeleport 96376 -39990 19200 -12.8
+24.18 BSMount RidingHorse
+28.18 BSSwayCam 90 640 130 110
+28.28 BSGroundBones
+28.38 BSTeleport 96376 -39990 19245 -12.8
+29.88 BSGroundMark 1
+29.93 BSDrive 0.15 0 0 5.50
+32.13 shot anim_ground_look_horse_walk_up_1
+32.18 shot anim_ground_look_horse_walk_up_2
+32.23 shot anim_ground_look_horse_walk_up_3
+32.28 shot anim_ground_look_horse_walk_up_4
+32.33 shot anim_ground_look_horse_walk_up_5
+32.38 shot anim_ground_look_horse_walk_up_6
+32.43 shot anim_ground_look_horse_walk_up_7
+32.48 shot anim_ground_look_horse_walk_up_8
+32.53 shot anim_ground_look_horse_walk_up_9
+32.58 shot anim_ground_look_horse_walk_up_10
+32.63 shot anim_ground_look_horse_walk_up_11
+32.68 shot anim_ground_look_horse_walk_up_12
+32.73 shot anim_ground_look_horse_walk_up_13
+32.78 shot anim_ground_look_horse_walk_up_14
+32.83 shot anim_ground_look_horse_walk_up_15
+32.88 shot anim_ground_look_horse_walk_up_16
+33.90 BSGroundStatus
+33.95 BSGroundExpect mount gap_max 0 2
+34.00 BSGroundExpect mount under_max -50 2
+34.05 BSGroundExpect mount short_max 0 3
+34.10 BSGroundExpect mount settle_max 0 0.05
+34.15 BSGroundExpect mount planted 10 100000
+34.20 BSGroundExpect mount pitch 22.3 24.9
+34.25 BSGroundExpect mount pitch_err 0 2.5
+34.30 BSStop
+# ---- the same with the body true to the flight's pitch, the rider as he was and the neck with the body (the first hand-over)
+34.60 BSGroundSet body_pitch_scale 1.271
+34.65 BSGroundSet rider_upright_scale 0.765
+34.70 BSGroundSet neck_level_scale 0
+34.75 BSTeleport 96376 -39990 19245 -12.8
+36.25 BSGroundMark 1
+36.30 BSDrive 0.15 0 0 5.50
+38.50 shot anim_ground_look_horse_walk_up_true_1
+38.55 shot anim_ground_look_horse_walk_up_true_2
+38.60 shot anim_ground_look_horse_walk_up_true_3
+38.65 shot anim_ground_look_horse_walk_up_true_4
+38.70 shot anim_ground_look_horse_walk_up_true_5
+38.75 shot anim_ground_look_horse_walk_up_true_6
+38.80 shot anim_ground_look_horse_walk_up_true_7
+38.85 shot anim_ground_look_horse_walk_up_true_8
+38.90 shot anim_ground_look_horse_walk_up_true_9
+38.95 shot anim_ground_look_horse_walk_up_true_10
+39.00 shot anim_ground_look_horse_walk_up_true_11
+39.05 shot anim_ground_look_horse_walk_up_true_12
+39.10 shot anim_ground_look_horse_walk_up_true_13
+39.15 shot anim_ground_look_horse_walk_up_true_14
+39.20 shot anim_ground_look_horse_walk_up_true_15
+39.25 shot anim_ground_look_horse_walk_up_true_16
+40.27 BSGroundStatus
+40.32 BSGroundExpect mount gap_max 0 2
+40.37 BSGroundExpect mount under_max -50 2
+40.42 BSGroundExpect mount short_max 0 3
+40.47 BSGroundExpect mount settle_max 0 0.05
+40.52 BSGroundExpect mount planted 10 100000
+40.57 BSStop
+40.87 BSGroundSet body_pitch_scale 1.5
+40.92 BSTeleport 97257 -40127 19750 167.2
+42.42 BSGroundMark 1
+42.47 BSDrive 0.15 0 0 5.50
+44.67 shot anim_ground_look_horse_walk_down_true_1
+44.72 shot anim_ground_look_horse_walk_down_true_2
+44.77 shot anim_ground_look_horse_walk_down_true_3
+44.82 shot anim_ground_look_horse_walk_down_true_4
+44.87 shot anim_ground_look_horse_walk_down_true_5
+44.92 shot anim_ground_look_horse_walk_down_true_6
+44.97 shot anim_ground_look_horse_walk_down_true_7
+45.02 shot anim_ground_look_horse_walk_down_true_8
+45.07 shot anim_ground_look_horse_walk_down_true_9
+45.12 shot anim_ground_look_horse_walk_down_true_10
+45.17 shot anim_ground_look_horse_walk_down_true_11
+45.22 shot anim_ground_look_horse_walk_down_true_12
+45.27 shot anim_ground_look_horse_walk_down_true_13
+45.32 shot anim_ground_look_horse_walk_down_true_14
+45.37 shot anim_ground_look_horse_walk_down_true_15
+45.42 shot anim_ground_look_horse_walk_down_true_16
+46.44 BSGroundStatus
+46.49 BSGroundExpect mount gap_max 0 2
+46.54 BSGroundExpect mount under_max -50 2
+46.59 BSGroundExpect mount short_max 0 3
+46.64 BSGroundExpect mount settle_max 0 0.05
+46.69 BSGroundExpect mount planted 10 100000
+46.74 BSStop
+47.04 BSGroundSet body_pitch_scale 1
+47.09 BSGroundSet rider_upright_scale 1
+47.14 BSGroundSet neck_level_scale 1
+47.19 BSTeleport 96376 -39990 19245 -12.8
+48.69 BSGroundMark 1
+48.74 BSDrive 0.36 0 0 4.30
+50.04 shot anim_ground_look_horse_trot_up_1
+50.09 shot anim_ground_look_horse_trot_up_2
+50.14 shot anim_ground_look_horse_trot_up_3
+50.19 shot anim_ground_look_horse_trot_up_4
+50.24 shot anim_ground_look_horse_trot_up_5
+50.29 shot anim_ground_look_horse_trot_up_6
+50.34 shot anim_ground_look_horse_trot_up_7
+50.39 shot anim_ground_look_horse_trot_up_8
+50.44 shot anim_ground_look_horse_trot_up_9
+50.49 shot anim_ground_look_horse_trot_up_10
+50.54 shot anim_ground_look_horse_trot_up_11
+50.59 shot anim_ground_look_horse_trot_up_12
+50.64 shot anim_ground_look_horse_trot_up_13
+50.69 shot anim_ground_look_horse_trot_up_14
+50.74 shot anim_ground_look_horse_trot_up_15
+50.79 shot anim_ground_look_horse_trot_up_16
+51.51 BSGroundStatus
+51.56 BSGroundExpect mount gap_max 0 2
+51.61 BSGroundExpect mount under_max -50 2
+51.66 BSGroundExpect mount short_max 0 3
+51.71 BSGroundExpect mount settle_max 0 0.05
+51.76 BSGroundExpect mount planted 10 100000
+51.81 BSGroundExpect mount pitch 22.3 24.9
+51.86 BSGroundExpect mount pitch_err 0 2.5
+51.91 BSStop
+52.21 BSTeleport 97257 -40127 19750 167.2
+53.71 BSGroundMark 1
+53.76 BSDrive 0.15 0 0 5.50
+55.96 shot anim_ground_look_horse_walk_down_1
+56.01 shot anim_ground_look_horse_walk_down_2
+56.06 shot anim_ground_look_horse_walk_down_3
+56.11 shot anim_ground_look_horse_walk_down_4
+56.16 shot anim_ground_look_horse_walk_down_5
+56.21 shot anim_ground_look_horse_walk_down_6
+56.26 shot anim_ground_look_horse_walk_down_7
+56.31 shot anim_ground_look_horse_walk_down_8
+56.36 shot anim_ground_look_horse_walk_down_9
+56.41 shot anim_ground_look_horse_walk_down_10
+56.46 shot anim_ground_look_horse_walk_down_11
+56.51 shot anim_ground_look_horse_walk_down_12
+56.56 shot anim_ground_look_horse_walk_down_13
+56.61 shot anim_ground_look_horse_walk_down_14
+56.66 shot anim_ground_look_horse_walk_down_15
+56.71 shot anim_ground_look_horse_walk_down_16
+57.73 BSGroundStatus
+57.78 BSGroundExpect mount gap_max 0 2
+57.83 BSGroundExpect mount under_max -50 2
+57.88 BSGroundExpect mount short_max 0 3
+57.93 BSGroundExpect mount settle_max 0 0.05
+57.98 BSGroundExpect mount planted 10 100000
+58.03 BSStop
+58.33 BSTeleport 96376 -39990 19245 -12.8
+59.83 BSGroundMark 1
+59.88 BSDrive 0.36 0 0 1.6
+61.38 shot anim_ground_look_horse_stop_1
+61.43 shot anim_ground_look_horse_stop_2
+61.48 shot anim_ground_look_horse_stop_3
+61.53 shot anim_ground_look_horse_stop_4
+61.58 shot anim_ground_look_horse_stop_5
+61.63 shot anim_ground_look_horse_stop_6
+61.68 shot anim_ground_look_horse_stop_7
+61.73 shot anim_ground_look_horse_stop_8
+61.78 shot anim_ground_look_horse_stop_9
+61.83 shot anim_ground_look_horse_stop_10
+61.88 shot anim_ground_look_horse_stop_11
+61.93 shot anim_ground_look_horse_stop_12
+61.98 shot anim_ground_look_horse_stop_13
+62.03 shot anim_ground_look_horse_stop_14
+62.08 shot anim_ground_look_horse_stop_15
+62.13 shot anim_ground_look_horse_stop_16
+62.78 BSGroundStatus
+62.83 BSGroundExpect mount gap_max 0 2
+62.88 BSGroundExpect mount under_max -50 2
+62.93 BSGroundExpect mount short_max 0 3
+62.98 BSGroundExpect mount settle_max 0 0.05
+63.03 BSGroundExpect mount planted 10 100000
+63.08 BSStop
+63.38 BSTeleport 93579 -39435 17740 -12.8
+64.88 BSGroundMark 1
+64.93 BSDrive 0.15 0 0 6.10
+65.93 shot anim_ground_look_horse_foot_1
+66.08 shot anim_ground_look_horse_foot_2
+66.23 shot anim_ground_look_horse_foot_3
+66.38 shot anim_ground_look_horse_foot_4
+66.53 shot anim_ground_look_horse_foot_5
+66.68 shot anim_ground_look_horse_foot_6
+66.83 shot anim_ground_look_horse_foot_7
+66.98 shot anim_ground_look_horse_foot_8
+67.13 shot anim_ground_look_horse_foot_9
+67.28 shot anim_ground_look_horse_foot_10
+67.43 shot anim_ground_look_horse_foot_11
+67.58 shot anim_ground_look_horse_foot_12
+67.73 shot anim_ground_look_horse_foot_13
+67.88 shot anim_ground_look_horse_foot_14
+68.03 shot anim_ground_look_horse_foot_15
+68.18 shot anim_ground_look_horse_foot_16
+69.50 BSGroundStatus
+69.55 BSGroundExpect mount gap_max 0 2
+69.60 BSGroundExpect mount under_max -50 2
+69.65 BSGroundExpect mount short_max 0 3
+69.70 BSGroundExpect mount settle_max 0 0.05
+69.75 BSGroundExpect mount planted 10 100000
+69.80 BSStop
+70.10 BSTeleport 98600 -40580 20565 -12.8
+71.60 BSGroundMark 1
+71.65 BSDrive 0.15 0 0 6.10
+72.65 shot anim_ground_look_horse_head_1
+72.80 shot anim_ground_look_horse_head_2
+72.95 shot anim_ground_look_horse_head_3
+73.10 shot anim_ground_look_horse_head_4
+73.25 shot anim_ground_look_horse_head_5
+73.40 shot anim_ground_look_horse_head_6
+73.55 shot anim_ground_look_horse_head_7
+73.70 shot anim_ground_look_horse_head_8
+73.85 shot anim_ground_look_horse_head_9
+74.00 shot anim_ground_look_horse_head_10
+74.15 shot anim_ground_look_horse_head_11
+74.30 shot anim_ground_look_horse_head_12
+74.45 shot anim_ground_look_horse_head_13
+74.60 shot anim_ground_look_horse_head_14
+74.75 shot anim_ground_look_horse_head_15
+74.90 shot anim_ground_look_horse_head_16
+76.22 BSGroundStatus
+76.27 BSGroundExpect mount gap_max 0 2
+76.32 BSGroundExpect mount under_max -50 2
+76.37 BSGroundExpect mount short_max 0 3
+76.42 BSGroundExpect mount settle_max 0 0.05
+76.47 BSGroundExpect mount planted 10 100000
+76.52 BSStop
+76.82 BSGroundCost
+76.92 BSGroundWho
+77.02 quit

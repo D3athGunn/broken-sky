@@ -1,0 +1,150 @@
+# Read: a 'BSWhere ...' before every place (falling=0, the camera's yaw the place's, its pitch the start pitch), one
+0.50 BSUIScale 1.0
+1.00 BSUIShow all 0
+# ---- 01 Dawnglade's square
+3.00 BSAITeleportXY -139250 53500
+3.10 BSAIFace -21
+3.20 BSLook -21 -18
+4.60 BSUIShow all 0
+12.50 BSWhere
+13.00 shot playeye_01_dawnglade_square
+13.30 BSUIShow all 1
+14.50 shot playeye_01_dawnglade_square_ui
+14.80 BSUIShow all 0
+# ---- 02 The road out of Dawnglade, mounted
+15.30 BSAITeleportXY -128500 51500
+15.40 BSAIFace -14
+15.50 BSLook -14 -18
+15.60 BSMount
+16.90 BSUIShow all 0
+21.30 BSWhere
+21.80 shot playeye_02_road_out_of_dawnglade_mounted
+# ---- m1 A ride along the road through the meadow
+22.30 BSAITeleportXY -108500 46625
+22.40 BSAIFace -14
+22.50 BSLook -14 -18
+23.90 BSUIShow all 0
+26.50 BSWhere
+26.80 BSDrive 1 0 0 6.3
+28.80 shot playeye_m1_ride_through_the_meadow_1
+29.30 shot playeye_m1_ride_through_the_meadow_2
+29.80 shot playeye_m1_ride_through_the_meadow_3
+30.30 shot playeye_m1_ride_through_the_meadow_4
+30.80 shot playeye_m1_ride_through_the_meadow_5
+31.30 shot playeye_m1_ride_through_the_meadow_6
+31.80 shot playeye_m1_ride_through_the_meadow_7
+32.30 shot playeye_m1_ride_through_the_meadow_8
+32.55 BSWhere
+33.10 BSStop
+# ---- 03 The edge of the Barley Field
+33.40 BSDismount
+35.40 BSAITeleportXY -115000 37000
+35.50 BSAIFace -90
+35.60 BSLook -90 -18
+37.00 BSUIShow all 0
+41.40 BSWhere
+41.90 shot playeye_03_barley_field_edge
+# ---- 04 The open meadow, on foot
+42.40 BSAITeleportXY -99000 38500
+42.50 BSAIFace -50
+42.60 BSLook -50 -18
+44.00 BSUIShow all 0
+48.40 BSWhere
+48.90 shot playeye_04_open_meadow_on_foot
+49.20 BSUIShow all 1
+50.40 shot playeye_04_open_meadow_on_foot_ui
+50.70 BSUIShow all 0
+# ---- 05 The Riftway with the great fall ahead
+51.20 BSAITeleportXY -60000 34500
+51.30 BSAIFace -11.7
+51.40 BSLook -11.7 -18
+52.80 BSUIShow all 0
+57.20 BSWhere
+57.70 shot playeye_05_riftway_fall_ahead
+# ---- 06 Beside the watchtower
+58.20 BSAITeleportXY 50 23150
+58.30 BSAIFace -26.7
+58.40 BSLook -26.7 -18
+59.80 BSUIShow all 0
+64.20 BSWhere
+64.70 shot playeye_06_beside_the_watchtower
+# ---- 07 Lantern Wood's path, in the wood
+65.20 BSAITeleportXY 40375 -9725
+65.30 BSAIFace -27.1
+65.40 BSLook -27.1 -18
+66.80 BSUIShow all 0
+71.20 BSWhere
+71.70 shot playeye_07_lantern_wood_path
+# ---- m2 A walk through the wood
+72.20 BSAITeleportXY 37600 -8300
+72.30 BSAIFace -27.1
+72.40 BSLook -27.1 -18
+73.80 BSUIShow all 0
+76.40 BSWhere
+76.70 BSDrive 0.3 0 0 6.3
+78.70 shot playeye_m2_walk_through_the_wood_1
+79.20 shot playeye_m2_walk_through_the_wood_2
+79.70 shot playeye_m2_walk_through_the_wood_3
+80.20 shot playeye_m2_walk_through_the_wood_4
+80.70 shot playeye_m2_walk_through_the_wood_5
+81.20 shot playeye_m2_walk_through_the_wood_6
+81.70 shot playeye_m2_walk_through_the_wood_7
+82.20 shot playeye_m2_walk_through_the_wood_8
+82.45 BSWhere
+83.00 BSStop
+# ---- 08 The mill stream's bank
+83.30 BSAITeleportXY -131018 54159
+83.40 BSAIFace -138
+83.50 BSLook -138 -18
+84.90 BSUIShow all 0
+89.30 BSWhere
+89.80 shot playeye_08_mill_stream_bank
+# ---- 09 The Falls Bridge from the road
+90.30 BSAITeleportXY 65500 -35721
+90.40 BSAIFace -9
+90.50 BSLook -9 -18
+91.90 BSUIShow all 0
+96.30 BSWhere
+96.80 shot playeye_09_falls_bridge_from_the_road
+# ---- 10 Highcrown's gate
+97.30 BSTeleport 80000 -37250 17536 0
+97.40 BSAIFace 0
+97.50 BSLook 0 -18
+98.90 BSUIShow all 0
+103.30 BSWhere
+103.80 shot playeye_10_highcrowns_gate
+# ---- 11 Gate Court
+104.30 BSTeleport 86827 -37896 17700 -12.8
+104.40 BSAIFace -12.8
+104.50 BSLook -12.8 -18
+105.90 BSUIShow all 0
+110.30 BSWhere
+110.80 shot playeye_11_gate_court
+111.10 BSUIShow all 1
+112.30 shot playeye_11_gate_court_ui
+112.60 BSUIShow all 0
+# ---- 12 The top of the great stair
+113.10 BSTeleport 99039 -40680 20720 167.2
+113.20 BSAIFace 167.2
+113.30 BSLook 167.2 -18
+114.70 BSUIShow all 0
+119.10 BSWhere
+119.60 shot playeye_12_top_of_the_great_stair
+# ---- 13 The Long Look
+120.10 BSAITeleportXY -90250 -45500
+120.20 BSAIFace 7.9
+120.30 BSLook 7.9 -18
+121.70 BSUIShow all 0
+126.10 BSWhere
+126.60 shot playeye_13_the_long_look
+# ---- 14 The pass
+127.10 BSAITeleportXY -2500 17950
+127.20 BSAIFace -20
+127.30 BSLook -20 -18
+128.70 BSUIShow all 0
+133.10 BSWhere
+133.60 shot playeye_14_the_pass
+# ---- the end: the interface back, time running, nothing left behind
+134.60 BSUIShow all 1
+134.90 BSWhere
+136.10 quit

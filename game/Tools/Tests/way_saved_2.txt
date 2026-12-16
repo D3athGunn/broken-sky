@@ -1,0 +1,28 @@
+# A hero's way about, saved by the realm server (piece U): the second visit (way_saved_1.txt was the first). He stands where he
+# left and faces the same way, with the sign, the stone, the blessing's time and the button's rest; then he is put high in the
+# air and opens his wing: what is written of him there is the last ground he stood on, and he leaves in the air.
+2.0 EnableCheats
+8.0 BSNetSee back who=self x_over=-126150 x_under=-125850 y_over=45350 y_under=45650 yaw_over=120 yaw_under=150 mode=walking
+8.1 BSTravelExpect has travel_lamplighters
+8.2 BSTravelExpect unlocked 2
+8.3 BSRuneExpect found 1
+8.4 BSRuneExpect count 1
+8.5 BSRuneExpect has vigour
+8.6 BSRuneExpect left vigour,200,580
+8.7 BSReturnExpect refused cooldown
+# The glider is his again, by the quests of his record alone; with it he flies below.
+8.8 BSGlideExpect has 1
+9.0 BSReturnStatus
+9.2 BSNetShot way_saved_2_back
+# ---- what he leaves with: the last ground, not the air
+10.0 BSNetUndying 1
+10.5 BSNetPlace -124000 44000 ground 20
+16.0 BSNetSee last_ground who=self
+16.5 BSNetPlace -110000 30000 30000 20
+17.3 BSGlideBegin
+20.0 BSGlideExpect gliding 1
+20.1 BSNetSee in_the_air who=self glide=1
+36.0 BSGlideExpect gliding 1
+36.1 BSNetSee still_in_the_air who=self glide=1
+# He leaves the realm by himself: everything above has been looked at, however slow the machine is.
+37.0 open /Engine/Maps/Entry

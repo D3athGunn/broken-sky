@@ -1,0 +1,82 @@
+# Effects, the knight's other three skills at level 4, on Grandmother Tusk (she outlives them): Shield Rush (dust and
+# a white streak behind him, a white ring where the shield hits, a star over her head while she is stunned), Ringing
+# Blow (a glint on the point, the bright trail, a star of cracks, a ring) and Stand Fast (the shield before him for
+# six seconds, a flash when she strikes it); then a critical Hew beside a plain one, and a miss by hand.
+# About 15 seconds of game time, a minute and a half of real time.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_knight.txt -Width 1920 -Height 1080 -TimeoutSeconds 420
+1.0 BSCombatLog 1
+1.0 BSVfxLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 186 -13
+1.5 BSCombatLevel 4
+2.00 BSCombatClass cl_knight
+2.10 BSCombatHealth 999
+# ---- Shield Rush at Grandmother Tusk 11.5 m off (too far for her to have seen him): he is carried there in 0.45 s, the blow and the stun on arrival.
+2.20 BSCombatSpawn cr_grandmother_tusk 1150 0
+2.50 BSCombatTargetNearest cr_grandmother_tusk 3000
+2.60 BSCombatFaceTarget
+2.74 BSSlomo 0.1
+2.80 BSCombatUse 2
+2.82 BSCombatAuto 0
+2.90 shot vfx_knight_01_shield_rush_carried
+3.02 shot vfx_knight_02_shield_rush_carried
+3.14 shot vfx_knight_03_shield_rush_carried
+3.28 shot vfx_knight_04_shield_rush_the_ring
+3.38 shot vfx_knight_05_shield_rush_the_ring
+3.56 shot vfx_knight_06_stunned
+3.66 BSSlomo 1
+# ---- Ringing Blow: 0.6 s of wind-up (a glint on the point), the bright trail, the star of cracks, the ring.
+4.00 BSCombatHealth 999
+4.10 BSCombatFaceTarget
+4.24 BSSlomo 0.1
+4.30 BSCombatUse 3
+4.32 BSCombatAuto 0
+4.72 shot vfx_knight_07_ringing_wind_up
+4.83 shot vfx_knight_08_ringing_trail
+4.92 shot vfx_knight_09_ringing_blow
+5.02 shot vfx_knight_10_ringing_ring_and_crack
+5.18 shot vfx_knight_11_ringing_after
+5.28 BSSlomo 1
+# ---- Stand Fast: the shield stands before him for six seconds and flashes when she strikes it.
+5.80 BSCombatHealth 999
+5.94 BSSlomo 0.1
+6.00 BSCombatUse 4
+6.02 BSCombatAuto 0
+6.12 shot vfx_knight_12_stand_fast_begins
+6.22 BSSlomo 1
+7.16 BSSlomo 0.1
+7.20 shot vfx_knight_13_guarding
+7.27 BSSlomo 1
+8.36 BSSlomo 0.1
+8.40 shot vfx_knight_14_guarding
+8.47 BSSlomo 1
+9.56 BSSlomo 0.1
+9.60 shot vfx_knight_15_guarding
+9.67 BSSlomo 1
+# ---- A critical hit: every blow is one for this Hew. Then the same Hew, not critical, for the eye to compare.
+10.20 BSVfxCritChance 1
+10.30 BSCombatHealth 999
+10.40 BSCombatFaceTarget
+10.54 BSSlomo 0.1
+10.60 BSCombatUse 1
+10.62 BSCombatAuto 0
+11.05 shot vfx_knight_16_critical_hew
+11.14 shot vfx_knight_17_critical_hew_after
+11.24 BSSlomo 1
+11.40 BSVfxCritChance 0.05
+11.90 BSCombatFaceTarget
+12.04 BSSlomo 0.1
+12.10 BSCombatUse 1
+12.12 BSCombatAuto 0
+12.55 shot vfx_knight_18_plain_hew
+12.64 shot vfx_knight_19_plain_hew_after
+12.74 BSSlomo 1
+# ---- A miss, by hand (a real one is in vfx_archer: the boar's rush misses him as he leaps back).
+13.24 BSSlomo 0.1
+13.30 BSVfxPlay miss impact 300 1
+13.36 shot vfx_knight_20_a_miss
+13.46 shot vfx_knight_21_a_miss_later
+13.56 BSSlomo 1
+14.00 BSCombatStatus
+14.20 BSVfxStats 0
+14.50 quit

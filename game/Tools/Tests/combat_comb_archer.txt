@@ -1,0 +1,19 @@
+# The comb (22 Nov 2026): every skill of the Archer, then the plain attack, used once by a level 4 archer on each of
+# the ten bodies he can be (five races, two sexes), each use checked against classes.json, effects.json and
+# audio.json by BSCombatComb (Source/BrokenSky/Combat/BSCombatComb.h). The creatures are Cliff Wyrmlings, stunned
+# where the comb puts them so that they stand; a skill that holds (a stun, a root, a slow) is used on one that is free.
+# Written by Tools/Tests/make_combat_comb.py. About 4 minutes of game time on L_Dev.
+# Run: python Tools/run_batch.py --name comb --test combat_comb_archer --timeout 900 --keep "BSCombatComb"
+# Read: "BSCombatComb cl_archer <body> <skill>: <check>: yes, ..." for every check; a NO is an error line; the last
+# line "BSCombatComb cl_archer: done, N yes and M NO on 10 bodies" names every NO. Then the pictures, one a use.
+1.0 BSCombatLog 1
+1.0 BSVfxLog 1
+1.0 BSAudioLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 205 -22
+1.4 BSAIZoom -3
+2.0 BSCombatClass cl_archer
+2.1 BSCombatLevel 4
+3.0 BSCombatComb cl_archer 4 cr_cliff_wyrmling all combat_comb_archer 1
+# The comb ends the game three seconds after its last line; this is the longest it may take.
+840 quit

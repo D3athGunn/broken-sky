@@ -1,0 +1,107 @@
+# AI players on the glide home, from Highcrown's Leap to Dawnglade's Landing Green on the zone. One with a body
+# (within 160 m of the player) flies with the wing every hero has: the move lane's glide component flies him, with
+# the open wing and the glide clips. He jumps at the Leap's mark, the wing opens when the drop is under him, he
+# steers down the map's glide line by himself, lands on his feet and folds the wing. One far from the player has
+# no body and is carried down the line unseen; when he comes into sight he is in the air with his wing open.
+# Nobody is ever in the air with no wing: BSAIGliders says so with an error line.
+#   1. The jump: three are sent from the Leap one after another (BSAIGlide), the player stands behind the mark.
+#   2. In the air: a camera flies with the first, beside him, under him and behind him.
+#   3. From the ground under the line near its end: they pass overhead (they come into sight in the air there).
+#   4. The landing: a camera flies with one of them down to the grass, and stays while he folds the wing.
+#   5. By itself: the roster's own gliders (design/ai_players.json, the step "glide") in ten minutes run at once.
+# TEST COMMANDS a player does not have: BSAIGlide, BSAIGoToLeap, BSAIUnderGlide, BSAIWatchGlider, BSAIFastForward.
+# L_Zone is built on the machine and is not in Git. About 250 seconds.
+# Run: python Tools/run_batch.py --name gliders --test aiplayers_gliders --zone --timeout 900 --keep "BSAIGlide|BSAIGliders|AI gliders|BSAIUnderGlide|BSAIWatchGlider|BSAIGoToLeap|Glide began|Glide ended|BSAIStats seats"
+# Expect: "BSAIGlide: 3 AI players begin the glide home"; three "Glide began" lines at the Leap and, later, more
+# where they come into sight; "AI gliders: <name> is down at ... (landed)" for each; every BSAIGliders line with
+# "in the air with no wing: 0". No error lines.
+2.0 BSAIChatLog 1
+2.1 BSAISpawn 0
+
+# ---- 1. The jump.
+2.5 BSAIGoToLeap 900 450
+2.7 BSAIZoom -2
+4.0 shot aiplayers_gliders_01_the_leap
+# A camera that goes with the first of them from the mark: his run to the wall's open edge, the jump, the wing.
+5.0 BSAIGlide 3
+5.25 BSAIWatchGlider 750 50 140
+5.5 shot aiplayers_gliders_02_at_the_mark
+5.9 shot aiplayers_gliders_03_the_run
+6.3 shot aiplayers_gliders_04_the_run
+6.7 shot aiplayers_gliders_05_the_jump
+7.1 shot aiplayers_gliders_06_over_the_edge
+7.5 shot aiplayers_gliders_07_the_wing_opens
+7.9 shot aiplayers_gliders_08_the_wing_open
+8.0 BSAIGliders
+# The second, from behind him.
+11.25 BSAIWatchGlider 800 140 220
+11.6 shot aiplayers_gliders_09a_the_second_at_the_mark
+12.4 shot aiplayers_gliders_09b_the_second_runs
+12.9 shot aiplayers_gliders_09c_the_second_jumps
+13.4 shot aiplayers_gliders_09d_the_seconds_wing
+14.0 BSAIGliders
+
+# ---- 2. In the air: a camera flies with the nearest of them (the third, who has just jumped).
+19.5 BSAIWatchGlider 900 90 60
+20.5 shot aiplayers_gliders_10_from_beside
+21.0 BSAIWatchGlider 700 55 150
+22.0 shot aiplayers_gliders_11_from_the_front_quarter
+22.5 BSAIWatchGlider 120 0 -900
+23.5 shot aiplayers_gliders_12_from_below
+24.0 BSAIWatchGlider 800 180 250
+25.0 shot aiplayers_gliders_13_from_behind
+25.5 BSAIGliders
+26.0 BSAIWatchGlider 1500 110 -100
+27.0 shot aiplayers_gliders_14_from_beside_and_behind
+30.0 BSAIGliders
+
+# ---- 3. From the ground under the line, 140 m before its end: they come into sight in the air and pass overhead.
+31.0 BSAIUnderGlide 0.94 0 28
+31.5 BSAIZoom -6
+60.0 BSAIGliders
+80.0 BSAIGliders
+90.0 BSAIGliders
+90.5 shot aiplayers_gliders_20_under_the_line
+94.0 shot aiplayers_gliders_21_under_the_line
+97.0 shot aiplayers_gliders_22_under_the_line
+100.0 BSAIGliders
+100.5 shot aiplayers_gliders_23_under_the_line
+103.0 shot aiplayers_gliders_24_under_the_line
+106.0 shot aiplayers_gliders_25_under_the_line
+109.0 shot aiplayers_gliders_26_under_the_line
+110.0 BSAIGliders
+112.0 shot aiplayers_gliders_27_under_the_line
+115.0 shot aiplayers_gliders_28_under_the_line
+118.0 shot aiplayers_gliders_29_under_the_line
+120.0 BSAIGliders
+
+# ---- 4. The landing: a camera flies with the nearest glider down to the grass.
+121.0 BSAIWatchGlider 800 50 120
+122.0 shot aiplayers_gliders_30_coming_down
+125.0 shot aiplayers_gliders_31_coming_down
+128.0 shot aiplayers_gliders_32_coming_down
+130.0 BSAIGliders
+131.0 shot aiplayers_gliders_33_coming_down
+134.0 shot aiplayers_gliders_34_coming_down
+137.0 shot aiplayers_gliders_35_coming_down
+140.0 BSAIGliders
+140.5 shot aiplayers_gliders_36_coming_down
+144.0 shot aiplayers_gliders_37_coming_down
+148.0 shot aiplayers_gliders_38_coming_down
+150.0 BSAIGliders
+152.0 shot aiplayers_gliders_39_coming_down
+156.0 shot aiplayers_gliders_40_coming_down
+160.0 BSAIGliders
+160.5 shot aiplayers_gliders_41_on_the_green
+161.0 BSAIWatchOff
+161.5 BSAIUnderGlide 1.0 600 4
+163.0 shot aiplayers_gliders_42_the_green_from_the_players_eye
+
+# ---- 5. By itself: ten minutes of the roster's own day at once, then the line as it is.
+165.0 BSAIFastForward 600
+172.0 BSAIGliders
+175.0 BSAIStats 0
+200.0 BSAIGliders
+230.0 BSAIGliders
+230.5 shot aiplayers_gliders_43_the_green_later
+232.0 quit

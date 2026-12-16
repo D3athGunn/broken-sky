@@ -1,0 +1,73 @@
+# Read: "script ran to its end: True" with 0 error lines and every picture saved.
+0.60 BSAIClear
+0.70 BSUIScale 1.0
+0.80 BSUIHelpForget 0
+0.90 BSCombatClass cl_knight
+1.00 BSBody human m cl_knight
+1.10 BSCombatLevel 8
+1.20 BSBagMoney 300
+# ---- 1. Bolka: opens at the top; the wheel takes the list to its foot
+1.50 BSUIHover off 0 0
+1.70 BSNpcGoto bolka 280
+7.70 BSNpcTalk bolka
+9.20 BSUIExpect vendor open
+9.30 BSUIHover off 0 0
+9.60 BSUIState
+9.80 shot ui_trade_scroll_1_bolka_opens
+10.10 BSUIHover vendor 0.5 0.187
+11.00 BSUIExpect tooltip Drover's_Sword
+11.20 BSUIHover off 0 0
+11.50 BSUIWheel vendor 0.5 0.4 -99
+11.80 BSUIHover off 0 0
+12.20 shot ui_trade_scroll_2_bolka_wheeled_down
+12.50 BSUIHover vendor 0.5 0.187
+13.40 BSUIExpect tooltip Whetstone
+13.60 BSUIHover off 0 0
+13.80 BSUIKey Escape
+14.30 BSUIExpect vendor closed
+# ---- 2. Ossenka: opens at the top, not where Bolka's list was left
+14.60 BSNpcGoto ossenka 280
+20.60 BSNpcTalk ossenka
+22.10 BSUIExpect vendor open
+22.20 BSUIHover off 0 0
+22.50 BSUIState
+22.70 shot ui_trade_scroll_3_ossenka_opens
+23.00 BSUIHover vendor 0.5 0.187
+23.90 BSUIExpect tooltip Road_Biscuit
+24.10 BSUIHover off 0 0
+24.40 BSUIWheel vendor 0.5 0.4 -99
+24.70 BSUIHover off 0 0
+25.10 shot ui_trade_scroll_4_ossenka_wheeled_down
+25.40 BSUIHover vendor 0.5 0.187
+26.30 BSUIExpect tooltip Forester's_Trousers
+26.50 BSUIHover off 0 0
+26.70 BSUIKey Escape
+27.20 BSUIExpect vendor closed
+# ---- 3. Bolka again: opens at the top again
+27.50 BSNpcGoto bolka 280
+33.50 BSNpcTalk bolka
+35.00 BSUIExpect vendor open
+35.10 BSUIHover off 0 0
+35.40 BSUIState
+35.60 shot ui_trade_scroll_5_bolka_opens_again
+35.90 BSUIHover vendor 0.5 0.187
+36.80 BSUIExpect tooltip Drover's_Sword
+# ---- 4. Bolka at once again, his own list left at its foot: opens at the top
+37.00 BSUIHover off 0 0
+37.30 BSUIWheel vendor 0.5 0.4 -99
+37.60 BSUIHover off 0 0
+38.00 BSUIHover vendor 0.5 0.187
+38.90 BSUIExpect tooltip Whetstone
+39.10 BSUIHover off 0 0
+39.30 BSUIKey Escape
+39.80 BSUIExpect vendor closed
+40.20 BSNpcTalk bolka
+41.70 BSUIExpect vendor open
+41.80 BSUIHover off 0 0
+42.10 shot ui_trade_scroll_6_bolka_at_once_again
+42.40 BSUIHover vendor 0.5 0.187
+43.30 BSUIExpect tooltip Drover's_Sword
+43.50 BSUIHover off 0 0
+43.70 BSUIKey Escape
+44.20 BSUIExpect vendor closed
+45.00 quit

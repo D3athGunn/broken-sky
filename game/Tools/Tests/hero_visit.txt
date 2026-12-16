@@ -1,0 +1,248 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_visit
+#! -Extra -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bEnabled=False
+#! -Extra -BENCHMARK
+#! -Extra -FPS=24
+# Written by Tools/Heroes/hero_visit.py. Use the zone and a private save.
+0.10000 BSUIScale 1.0
+0.30000 BSUIStage StageTurnSpeed=60
+0.60000 BSSaveWipe
+5.40000 BSUIType Lantern
+6.00000 BSUIKey Enter
+9.40000 BSUIClick create.panel 0.5 0.4072
+11.00000 BSUIType Auven
+12.00000 BSWeaponFx 1
+12.50000 BSUIClick create.panel 0.275 0.2337
+13.00000 BSUIClick create.panel 0.5 0.3831
+13.20000 BSUIHover screen 0.5 0.5
+14.80000 BSUIState
+15.00000 shot hero_visit_knight
+15.52083 shot hero_visit_turn_00000
+15.56250 shot hero_visit_turn_00001
+15.60417 shot hero_visit_turn_00002
+15.64583 shot hero_visit_turn_00003
+15.68750 shot hero_visit_turn_00004
+15.72917 shot hero_visit_turn_00005
+15.77083 shot hero_visit_turn_00006
+15.81250 shot hero_visit_turn_00007
+15.85417 shot hero_visit_turn_00008
+15.89583 shot hero_visit_turn_00009
+15.93750 shot hero_visit_turn_00010
+15.97917 shot hero_visit_turn_00011
+16.02083 shot hero_visit_turn_00012
+16.06250 shot hero_visit_turn_00013
+16.10417 shot hero_visit_turn_00014
+16.14583 shot hero_visit_turn_00015
+16.18750 shot hero_visit_turn_00016
+16.22917 shot hero_visit_turn_00017
+16.27083 shot hero_visit_turn_00018
+16.31250 shot hero_visit_turn_00019
+16.35417 shot hero_visit_turn_00020
+16.39583 shot hero_visit_turn_00021
+16.43750 shot hero_visit_turn_00022
+16.47917 shot hero_visit_turn_00023
+16.52083 shot hero_visit_turn_00024
+16.56250 shot hero_visit_turn_00025
+16.60417 shot hero_visit_turn_00026
+16.64583 shot hero_visit_turn_00027
+16.68750 shot hero_visit_turn_00028
+16.72917 shot hero_visit_turn_00029
+16.77083 shot hero_visit_turn_00030
+16.81250 shot hero_visit_turn_00031
+16.85417 shot hero_visit_turn_00032
+16.89583 shot hero_visit_turn_00033
+16.93750 shot hero_visit_turn_00034
+16.97917 shot hero_visit_turn_00035
+17.02083 shot hero_visit_turn_00036
+17.06250 shot hero_visit_turn_00037
+17.10417 shot hero_visit_turn_00038
+17.14583 shot hero_visit_turn_00039
+17.18750 shot hero_visit_turn_00040
+17.22917 shot hero_visit_turn_00041
+17.27083 shot hero_visit_turn_00042
+17.31250 shot hero_visit_turn_00043
+17.35417 shot hero_visit_turn_00044
+17.39583 shot hero_visit_turn_00045
+17.43750 shot hero_visit_turn_00046
+17.47917 shot hero_visit_turn_00047
+17.52083 shot hero_visit_turn_00048
+17.56250 shot hero_visit_turn_00049
+17.60417 shot hero_visit_turn_00050
+17.64583 shot hero_visit_turn_00051
+17.68750 shot hero_visit_turn_00052
+17.72917 shot hero_visit_turn_00053
+17.77083 shot hero_visit_turn_00054
+17.81250 shot hero_visit_turn_00055
+17.85417 shot hero_visit_turn_00056
+17.89583 shot hero_visit_turn_00057
+17.93750 shot hero_visit_turn_00058
+17.97917 shot hero_visit_turn_00059
+18.02083 shot hero_visit_turn_00060
+18.06250 shot hero_visit_turn_00061
+18.10417 shot hero_visit_turn_00062
+18.14583 shot hero_visit_turn_00063
+18.18750 shot hero_visit_turn_00064
+18.22917 shot hero_visit_turn_00065
+18.27083 shot hero_visit_turn_00066
+18.31250 shot hero_visit_turn_00067
+18.35417 shot hero_visit_turn_00068
+18.39583 shot hero_visit_turn_00069
+18.43750 shot hero_visit_turn_00070
+18.47917 shot hero_visit_turn_00071
+18.52083 shot hero_visit_turn_00072
+18.56250 shot hero_visit_turn_00073
+18.60417 shot hero_visit_turn_00074
+18.64583 shot hero_visit_turn_00075
+18.68750 shot hero_visit_turn_00076
+18.72917 shot hero_visit_turn_00077
+18.77083 shot hero_visit_turn_00078
+18.81250 shot hero_visit_turn_00079
+18.85417 shot hero_visit_turn_00080
+18.89583 shot hero_visit_turn_00081
+18.93750 shot hero_visit_turn_00082
+18.97917 shot hero_visit_turn_00083
+19.02083 shot hero_visit_turn_00084
+19.06250 shot hero_visit_turn_00085
+19.10417 shot hero_visit_turn_00086
+19.14583 shot hero_visit_turn_00087
+19.18750 shot hero_visit_turn_00088
+19.22917 shot hero_visit_turn_00089
+19.27083 shot hero_visit_turn_00090
+19.31250 shot hero_visit_turn_00091
+19.35417 shot hero_visit_turn_00092
+19.39583 shot hero_visit_turn_00093
+19.43750 shot hero_visit_turn_00094
+19.47917 shot hero_visit_turn_00095
+19.52083 shot hero_visit_turn_00096
+19.56250 shot hero_visit_turn_00097
+19.60417 shot hero_visit_turn_00098
+19.64583 shot hero_visit_turn_00099
+19.68750 shot hero_visit_turn_00100
+19.72917 shot hero_visit_turn_00101
+19.77083 shot hero_visit_turn_00102
+19.81250 shot hero_visit_turn_00103
+19.85417 shot hero_visit_turn_00104
+19.89583 shot hero_visit_turn_00105
+19.93750 shot hero_visit_turn_00106
+19.97917 shot hero_visit_turn_00107
+20.02083 shot hero_visit_turn_00108
+20.06250 shot hero_visit_turn_00109
+20.10417 shot hero_visit_turn_00110
+20.14583 shot hero_visit_turn_00111
+20.18750 shot hero_visit_turn_00112
+20.22917 shot hero_visit_turn_00113
+20.27083 shot hero_visit_turn_00114
+20.31250 shot hero_visit_turn_00115
+20.35417 shot hero_visit_turn_00116
+20.39583 shot hero_visit_turn_00117
+20.43750 shot hero_visit_turn_00118
+20.47917 shot hero_visit_turn_00119
+20.52083 shot hero_visit_turn_00120
+20.56250 shot hero_visit_turn_00121
+20.60417 shot hero_visit_turn_00122
+20.64583 shot hero_visit_turn_00123
+20.68750 shot hero_visit_turn_00124
+20.72917 shot hero_visit_turn_00125
+20.77083 shot hero_visit_turn_00126
+20.81250 shot hero_visit_turn_00127
+20.85417 shot hero_visit_turn_00128
+20.89583 shot hero_visit_turn_00129
+20.93750 shot hero_visit_turn_00130
+20.97917 shot hero_visit_turn_00131
+21.02083 shot hero_visit_turn_00132
+21.06250 shot hero_visit_turn_00133
+21.10417 shot hero_visit_turn_00134
+21.14583 shot hero_visit_turn_00135
+21.18750 shot hero_visit_turn_00136
+21.22917 shot hero_visit_turn_00137
+21.27083 shot hero_visit_turn_00138
+21.31250 shot hero_visit_turn_00139
+21.35417 shot hero_visit_turn_00140
+21.39583 shot hero_visit_turn_00141
+21.43750 shot hero_visit_turn_00142
+21.47917 shot hero_visit_turn_00143
+22.00000 BSUIClick create.panel 0.875 0.147
+22.35000 BSUIClick create.panel 0.5 0.4482
+22.60000 BSUIHover screen 0.5 0.5
+27.70000 BSUIState
+27.80000 shot hero_visit_bow
+28.10000 BSUIClick create.panel 0.875 0.147
+28.45000 BSUIClick create.panel 0.5 0.3831
+28.70000 BSUIHover screen 0.5 0.5
+33.80000 BSUIState
+33.90000 shot hero_visit_shield
+34.20000 BSUIClick create.panel 0.425 0.147
+34.55000 BSUIClick create.panel 0.5 0.5133
+34.80000 BSUIHover screen 0.5 0.5
+39.90000 BSUIState
+40.00000 shot hero_visit_staff
+40.30000 BSUIClick create.panel 0.425 0.147
+40.65000 BSUIClick create.panel 0.5 0.6434
+40.90000 BSUIHover screen 0.5 0.5
+46.00000 BSUIState
+46.10000 shot hero_visit_blades
+46.40000 BSUIClick select.enter 0.5 0.5
+49.40000 BSUIShow all 0
+49.50000 BSUIOwnPlate 0
+49.70000 BSTeleport -60000 34500 3239 180
+50.10000 BSLook 180 -6
+50.40000 BSBagExpect worn.main_hand it_needle_daggers
+50.60000 BSBody warpig m
+51.10000 BSGear None 1
+51.40000 BSSwayCam 25 355 112 98
+51.80000 BSGear
+52.00000 shot hero_visit_grip
+52.40000 BSCombatClass cl_archer
+53.10000 BSBagGive it_whitestag_bow 1
+53.30000 BSBagUse it_whitestag_bow Done
+53.50000 BSBagExpect worn.main_hand it_whitestag_bow
+53.70000 BSBody warpig m
+53.90000 BSWorn it_dawnsun_breastplate 1
+54.00000 BSWorn it_dawnsun_gauntlets 1
+54.10000 BSWorn it_dawnsun_greaves 1
+54.20000 BSWorn it_dawnsun_sabatons 1
+54.35000 BSGear None 0
+54.55000 BSSwayCam 180 355 112 98
+54.95000 BSWornStatus
+55.10000 BSGear
+55.20000 BSBackCarryCheck fit=Uni4
+55.30000 shot hero_visit_archer_back
+55.40000 BSGear None 1
+55.65000 BSSwayCam 310 382 108 103
+56.10000 BSGear
+56.40000 shot hero_visit_archer_grip
+56.70000 BSCombatClass cl_knight
+57.40000 BSBagGive it_gilded_lion_blade 1
+57.60000 BSBagUse it_gilded_lion_blade Done
+57.80000 BSBagExpect worn.main_hand it_gilded_lion_blade
+58.00000 BSBagGive it_eaglewall_shield 1
+58.20000 BSBagUse it_eaglewall_shield Done
+58.40000 BSBagExpect worn.off_hand it_eaglewall_shield
+58.60000 BSBody warpig m
+58.80000 BSWorn it_dawnsun_breastplate 1
+58.90000 BSWorn it_dawnsun_gauntlets 1
+59.00000 BSWorn it_dawnsun_greaves 1
+59.10000 BSWorn it_dawnsun_sabatons 1
+59.25000 BSGear None 0
+59.45000 BSSwayCam 180 355 112 98
+59.85000 BSWornStatus
+60.00000 BSGear
+60.10000 BSBackCarryCheck fit=Uni4
+60.20000 shot hero_visit_knight_back
+60.35000 BSSwayCam 135 355 112 98
+60.75000 shot hero_visit_knight_turn
+60.85000 BSSwayCam 0 355 112 98
+61.25000 shot hero_visit_knight_front
+61.40000 BSBody dark_elf f
+61.60000 BSWorn it_dawnsun_breastplate 1
+61.70000 BSWorn it_dawnsun_gauntlets 1
+61.80000 BSWorn it_dawnsun_greaves 1
+61.90000 BSWorn it_dawnsun_sabatons 1
+62.10000 BSGear None 1
+62.35000 BSSwayCam 310 382 108 103
+62.80000 BSGear
+63.10000 shot hero_visit_knight_grip
+63.40000 BSSwayCam 0 0 0 0
+63.60000 BSSaveWipe
+63.80000 BSSaveSlot none
+64.10000 quit

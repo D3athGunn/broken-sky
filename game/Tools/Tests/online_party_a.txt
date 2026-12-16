@@ -1,0 +1,219 @@
+# Online, piece G: parties of real players (Party/BSPartySubsystem.h). The FIRST client's script (Saelis, mage); the
+# second is online_party_b.txt (Vaenor, knight). Lane gear's ports are 7830-7839:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_party -Port 7830 -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_party -Port 7831 -Lag 200 -Loss 5
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_party -Port 7832              (two windows: ask first)
+# The server holds the parties and plays their rules; a client asks and is told. With two players a party is full at two
+# here (the test's own cap, below), and an invite lapses after 10 s (single player's 60 s otherwise). The rules with more
+# players (six and a seventh refused, the leader passing, one gone) are BSPartyRulesCheck's, on each client. (After a
+# no the same one may be asked again at once here: the wait of 30 s is online_group_three's.)
+#  1. No party yet: a cheater's requests are refused and counted (an answer to an invite he has not got, a leave with
+#     no party, himself, a name nobody has, malformed ones: no hero or no name, a yes of 2, an invite number of 0, a
+#     request number of 0).
+#  2. Saelis asks Vaenor by name: he declines (both are told). Asked again (in other letters' case), a second ask while that one waits is
+#     refused; Vaenor accepts. Both have the party, Saelis leading; each window has one frame, the other's.
+#  3. A member's requests the rules refuse: Vaenor asks (he does not lead), answers no invite; Saelis asks him again (full).
+#  4. Both take the boar quest. Saelis strikes a boar first and a blow from nobody ends it: the kill is shared, the
+#     experience in equal parts, each counts it for his quest, the loot is Saelis's turn. A second boar: Vaenor's turn.
+#     A third with Vaenor 115 m away (beyond the party's 100 m, near enough to see it): Saelis's alone. A fourth that
+#     Saelis strikes and then stands far from: Vaenor's alone (the experience and the loot go only to those near).
+#  5. The lamb and its pack (Saelis's own): Vaenor, of his party, sees them. He leaves: he sees none. Asked again by
+#     his target, he joins after the pack came out and sees it again. Saelis's bolt and Vaenor's Shield Toll strike the
+#     wolves (the server counts a blow of his on a unit that is one hero's own). He leaves in the fight: none again.
+#  6. An invite that nobody answers lapses; a late yes, though it names that invite, is refused.
+#  7. A flood of one request, replayed: what is past the credit is refused as too fast, the rest by the rules.
+# What a pass needs: run_online.ps1's PASS.
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:InviteLapseSeconds=10 -ini:Game:[/Script/BrokenSky.BSPartySettings]:MostMembersForTests=2 -ini:Game:[/Script/BrokenSky.BSPartySettings]:AskAgainSeconds=0
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+3.10 BSDev time noon
+3.20 BSPartyRulesCheck
+# ---- 1. no party yet: a cheater's requests
+6.00 BSNetPlace -60000 34500 ground 180
+6.30 BSNetPlaceOther -59700 34700 ground 180
+7.00 BSLook 180 -12
+7.50 BSNetAsk party.answer 1 1 1 9
+8.00 BSNetAsk party.leave 1 2
+8.50 BSNetAsk party.invite 1 3 t:Saelis
+9.00 BSNetAsk party.invite 1 4 t:Nobody_Here
+9.50 BSNetAsk party.invite 1 5 6
+10.00 BSNetAsk party.invite 1
+10.50 BSNetAsk party.answer 1 6 2 1
+10.70 BSNetAsk party.answer 1 7 1 0
+10.90 BSNetAsk party.leave 1 0
+12.00 BSNetRequests p_cheats party.refused_no_invite_Saelis=1 party.refused_no_party_Saelis=1 party.refused_self_Saelis=1 party.refused_no_such_hero_Saelis=1 party.refused_form_Saelis=5 party.refused_fast_Saelis=0 party.invite_taken_Saelis=0
+12.20 BSNetSent p_heard party.invite=4 party.answer=3 party.leave=2 heard.party.refused_no_invite=1 heard.party.refused_no_party=1 heard.party.refused_self=1 heard.party.refused_no_such_hero=1 heard.party.refused_form=5 heard.party.bad_notice=0
+12.40 BSUIExpect party 0
+12.50 BSPartyExpect members 0
+# ---- 2. asked by name: declined; asked again, a second ask while it waits refused; taken
+13.00 BSNetStartTogether 2
+13.50 BSUISay "/invite Vaenor"
+# (Vaenor's script sees the invite and declines it before the next meeting.)
+16.00 BSNetStartTogether 2
+16.20 BSNetRequests p_declined party.invite_taken_Saelis=1 party.invited_Vaenor=1 party.invite_sent_Saelis=1 party.declined_asked_Vaenor=1 party.declined_Saelis=1 party.you_declined_Vaenor=1
+16.50 BSUISay "/invite vaenor"
+17.50 BSUISay "/invite Vaenor"
+18.50 BSNetRequests p_waiting party.invite_taken_Saelis=2 party.invited_Vaenor=2 party.refused_waiting_Saelis=1
+19.00 BSNetStartTogether 2
+# (Vaenor accepts.)
+21.00 BSPartyExpect members 2
+21.20 BSPartyExpect leader Saelis
+21.30 BSPartyExpect member Vaenor
+21.40 BSUIExpect party 1
+21.50 BSUIExpect leader player
+21.60 BSNetStartTogether 2
+21.80 BSNetShot online_party_02_frames
+# ---- 3. a member's requests that the rules refuse
+# (Vaenor asks, though he does not lead, and answers no invite, before the next meeting.)
+22.50 BSUISay "/invite Vaenor"
+24.00 BSNetStartTogether 2
+24.20 BSNetRequests p_member party.refused_full_Saelis=1 party.refused_not_leader_Vaenor=1 party.refused_no_invite_Vaenor=1 party.accepted_Vaenor=1 party.joined_Saelis=1 party.you_joined_Vaenor=1
+24.40 BSNetSent p_heard_full heard.party.refused_full=1 heard.party.joined=1 heard.party.declined=1 heard.party.refused_waiting=1
+# ---- 4. the boar quest, and a boar Saelis strikes first: the party's kill
+25.00 BSNetPlace -122450 35150 ground 150
+25.30 BSNetPlaceOther -122450 35300 ground 150
+26.00 BSLook 150 -12
+26.20 BSNetGive quest q_the_reeves_welcome
+30.50 BSNpcTalk hesta
+32.00 BSUIExpect quest open
+32.50 BSQuestYes
+34.00 BSQuestExpect furrows_and_tusks active
+34.50 BSNetStartTogether 2
+35.00 BSNetPlace -60000 34500 ground 180
+35.30 BSNetPlaceOther -59700 34900 ground 180
+36.00 BSLook 180 -12
+38.00 BSNetSpawn cr_furrow_boar 1500 0
+41.00 BSNetUnit p_boar1 Furrow_Boar dead=0 kind=cr_furrow_boar
+41.50 BSCombatTargetNearest cr_furrow_boar 4000
+42.00 BSCombatUse 1
+45.50 BSNetUnit p_boar1_struck Furrow_Boar hp_under=60 combat=1
+45.60 BSNetSeeWait p_boar1_struck
+46.00 BSNetHurt Furrow_Boar 100000
+48.00 BSNetUnit p_boar1_dead Furrow_Boar dead=1
+48.50 BSNetRequests p_kill1 party.kill_shared_Saelis=1 party.kill_shared_Vaenor=1 party.kill_owned_Saelis=1 party.kill_owned_Vaenor=0 party.loot_turn_Saelis=1 party.loot_turn_Vaenor=0 party.kill_xp_Saelis=6 party.kill_xp_Vaenor=6
+48.70 BSNetSee p_kill1_a who=Saelis quests=q_furrows_and_tusks:a:0:o1.1,q_the_reeves_welcome:d:1:-
+48.80 BSNetSee p_kill1_b who=Vaenor quests=q_furrows_and_tusks:a:0:o1.1,q_the_reeves_welcome:d:1:-
+48.90 BSNetSeeWait p_kill1_b
+49.00 BSNetShot online_party_03_shared_kill
+49.50 BSCombatEscape
+# (A second boar, a little way on: the loot is Vaenor's turn.)
+50.00 BSNetPlace -63000 34500 ground 180
+50.30 BSNetPlaceOther -62700 34900 ground 180
+51.00 BSLook 180 -12
+53.00 BSNetSpawn cr_furrow_boar 1500 0
+56.00 BSNetUnit p_boar2 Furrow_Boar dead=0 kind=cr_furrow_boar
+56.50 BSCombatTargetNearest cr_furrow_boar 4000
+57.00 BSCombatUse 1
+60.50 BSNetUnit p_boar2_struck Furrow_Boar hp_under=60 combat=1
+60.60 BSNetSeeWait p_boar2_struck
+61.00 BSNetHurt Furrow_Boar 100000 living
+63.00 BSNetRequests p_kill2 party.kill_shared_Saelis=2 party.kill_shared_Vaenor=2 party.kill_owned_Saelis=2 party.loot_turn_Saelis=1 party.loot_turn_Vaenor=1 party.kill_xp_Vaenor=12
+63.20 BSNetSee p_kill2_b who=Vaenor quests=q_furrows_and_tusks:a:0:o1.2,q_the_reeves_welcome:d:1:-
+63.30 BSNetSeeWait p_kill2_b
+63.50 BSCombatEscape
+# (A third with Vaenor 115 m away: beyond the party's 100 m from where it dies, within the 150 m a creature is sent
+# to a client from. The kill is Saelis's alone.)
+64.00 BSNetPlace -66000 34500 ground 180
+64.30 BSNetPlaceOther -54500 34900 ground 180
+65.00 BSLook 180 -12
+67.00 BSNetSpawn cr_furrow_boar 1500 0
+70.00 BSNetUnit p_boar3 Furrow_Boar dead=0 kind=cr_furrow_boar
+70.50 BSCombatTargetNearest cr_furrow_boar 4000
+71.00 BSCombatUse 1
+74.50 BSNetUnit p_boar3_struck Furrow_Boar hp_under=60 combat=1
+74.60 BSNetSeeWait p_boar3_struck
+75.00 BSNetHurt Furrow_Boar 100000 living
+77.00 BSNetRequests p_kill3 party.kill_shared_Vaenor=2 party.kill_owned_Saelis=2 party.kill_xp_Vaenor=12
+77.20 BSNetSee p_kill3_a who=Saelis quests=q_furrows_and_tusks:a:0:o1.3,q_the_reeves_welcome:d:1:-
+77.30 BSNetSee p_kill3_b who=Vaenor quests=q_furrows_and_tusks:a:0:o1.2,q_the_reeves_welcome:d:1:-
+77.40 BSNetSeeWait p_kill3_b
+77.50 BSUIExpect party 1
+77.60 BSNetShot online_party_04_far_member
+77.80 BSCombatEscape
+# (A fourth that Saelis strikes first and then stands some 135 m from when it dies, Vaenor beside it: Saelis is beyond
+# the party's 100 m, so Vaenor alone takes the experience, at the share for Saelis's level, the loot (his turn) and its
+# count for his quest. Saelis takes no experience; his own quest counts it as its owner's, stage 3's rule.)
+78.00 BSNetPlace -69000 34500 ground 180
+78.30 BSNetPlaceOther -68700 34900 ground 180
+79.00 BSLook 180 -12
+81.00 BSNetSpawn cr_furrow_boar 1500 0
+84.00 BSNetUnit p_boar4 Furrow_Boar dead=0 kind=cr_furrow_boar
+84.50 BSCombatTargetNearest cr_furrow_boar 4000
+85.00 BSCombatUse 1
+88.50 BSNetUnit p_boar4_struck Furrow_Boar hp_under=60 combat=1
+88.60 BSNetSeeWait p_boar4_struck
+# (The blow at once, from Vaenor's word: the boar runs after Saelis, and past its leash it would go home whole and
+# nobody's. BSNetHurt strikes the living boar nearest the hero who asks, and near Saelis's new place an earlier boar may
+# have come back by then, 45 s after it died.)
+89.00 BSNetPlace -55500 34500 ground 180
+89.05 BSNetOther BSNetHurt Furrow_Boar 100000 living
+91.00 BSNetRequests p_kill4 party.kill_shared_Vaenor=3 party.kill_shared_Saelis=2 party.kill_owned_Saelis=2 party.loot_turn_Vaenor=2 party.loot_turn_Saelis=1 party.kill_xp_Vaenor=24 party.kill_xp_Saelis=12
+91.20 BSNetSee p_kill4_a who=Saelis quests=q_furrows_and_tusks:a:0:o1.4,q_the_reeves_welcome:d:1:-
+91.30 BSNetSee p_kill4_b who=Vaenor quests=q_furrows_and_tusks:a:0:o1.3,q_the_reeves_welcome:d:1:-
+91.40 BSNetSeeWait p_kill4_b
+91.60 BSCombatEscape
+# ---- 5. the lamb and its pack, Saelis's own: seen by his party's member, by nobody outside it
+92.00 BSNetStartTogether 2
+92.20 BSNetGive level 12
+92.50 BSNetPlace -127750 65220 ground -90
+92.80 BSNetPlaceOther -127500 65220 ground -120
+93.50 BSLook -90 -12
+99.00 BSNpcTalk npc_uumek
+100.50 BSUIExpect quest open
+101.00 BSQuestYes
+103.00 BSNetPlace -141220 97500 ground 0
+103.30 BSNetPlaceOther -141220 97800 ground -30
+104.00 BSLook 0 -20
+111.00 BSQuestExpectAnimals cr_lost_lamb 1
+111.50 BSQuestUse
+113.50 BSQuestExpectCount q_home_before_dark o1 1
+114.00 BSNetPlace -136000 94000 ground 20
+114.30 BSNetPlaceOther -136100 94110 ground 20
+115.00 BSLook 20 -12
+118.00 BSNetGive led cr_lost_lamb
+121.00 BSQuestExpectAnimals cr_grey_wolf 2
+# (Vaenor's window has them too.)
+121.50 BSNetStartTogether 2
+121.70 BSNetShot online_party_05_the_pack_seen_by_both
+# (Vaenor leaves the party: after the engine's own wait for what is no longer sent him, he has none of them.)
+123.00 BSPartyExpect members 0
+130.50 BSQuestExpectAnimals cr_grey_wolf 2
+131.00 BSNetStartTogether 2
+131.20 BSNetShot online_party_06_outside_sees_none
+# (Asked again by his target, not his name; he joins after the pack came out and has it again.)
+131.50 BSUITarget Vaenor
+131.80 BSUISay "/invite"
+135.00 BSPartyExpect members 2
+140.00 BSNetStartTogether 2
+140.20 BSNetShot online_party_07_joined_sees_again
+140.50 BSCombatTargetNearest cr_grey_wolf 4000
+140.70 BSCombatExpectTarget cr_grey_wolf
+140.90 BSCombatUse 1
+141.60 BSCombatAuto 0
+142.00 BSNetStartTogether 2
+# (Vaenor beats his shield the moment a wolf of Saelis's stands within 2.5 m of him on the server: his ring takes it now.)
+144.30 BSNetStartTogether 2
+150.00 BSNetRequests p_toll combat.started_sk_shield_toll_Vaenor=1 combat.ring_released_sk_shield_toll_Vaenor=1 combat.ring_picked_own_Vaenor_over=0 combat.hit_own_Vaenor_over=0 combat.hit_own_Saelis_over=0 party.accepted_Vaenor=2 party.left_asked_Vaenor=1 party.ended_Saelis=1
+# (He leaves in the fight.)
+150.50 BSNetStartTogether 2
+152.00 BSPartyExpect members 0
+159.50 BSNetStartTogether 2
+159.70 BSNetRequests p_left party.left_asked_Vaenor=2 party.ended_Saelis=2 party.you_left_Vaenor=2 party.refused_no_party_Vaenor=0
+# ---- 6. an invite nobody answers lapses
+160.00 BSUISay "/invite Vaenor"
+# (Vaenor sees it, and leaves it; 10 s later both are told it lapsed; his late yes is refused.)
+174.00 BSNetStartTogether 2
+174.20 BSNetRequests p_lapsed party.lapsed_Saelis=1 party.invite_lapsed_Vaenor=1 party.refused_no_invite_Vaenor=2 party.invite_taken_Saelis=4 party.refused_fast_Vaenor=0 party.refused_fast_Saelis=0
+174.40 BSNetSent p_heard_end heard.party.lapsed=1 heard.party.ended=2 heard.party.invite_sent=2 heard.party.bad_notice=0
+# ---- 7. a flood: twelve leaves at once, each with the same number (a replay). The server takes what his credit allows
+# (6 at once: his last request was 15 s before) and refuses each of those as asked by one in no party; it refuses the
+# rest as too fast. Nothing changes. On a clean line it is exactly 6 and 6, all twelve answered; where packets are lost
+# the twelve may come in two parts, so only the bounds are judged there.
+175.00 BSNetAsk party.leave 12 41
+177.00 BSNetRequests p_flood party.refused_fast_Saelis_over=3 party.refused_fast_Saelis_under=9 party.refused_no_party_Saelis_over=4 party.refused_fast_Saelis_clean=6 party.refused_no_party_Saelis_clean=7 party.invite_taken_Saelis=4 party.ended_Saelis=2
+177.20 BSNetSent p_heard_flood party.leave=12 heard.party.refused_fast_over=3 heard.party.refused_no_party_over=2 heard.party.refused_fast_clean=6 heard.party.refused_no_party_clean=6 heard.party.bad_notice=0
+177.40 BSPartyExpect members 0
+177.50 BSNetStartTogether 2
+178.00 quit

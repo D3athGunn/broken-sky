@@ -1,0 +1,123 @@
+# polish-002, part 2 (lane gear): the interface's small things, on the zone, as a level 3 knight. Every BSUIExpect,
+# BSUIBarExpect, BSQuestExpect and BSUITargetNames line writes an Error when it is not so.
+#  1. Every creature's and person's name fits the target frame's row (BSUITargetNames 0: none still cut).
+#  2. The Hunter's Pie's tooltip by the bag keeps its margin from the picture's foot (tooltipfoot clear; picture).
+#  3. Corran's offer: no bubble over him while his window is open, though he is made to speak then (BSUIBubble over the
+#     target), nor after the quest is taken; what he says after the window closed has its bubble (pictures: the window,
+#     the tracker with its backing).
+#  4. One wolf for the hunter's quest: a pelt and meat, both in one toast (picture).
+#  5. Three things given within a moment: one toast of three rows; a fourth right after (the rows' cap) waits for its own
+#     toast, which comes up when the first has had its 2.1 s; a fifth given 2.4 s after the fourth was received does not
+#     join the fourth's toast though that came up a moment ago (the judge's read: the moment is from the receiving). A
+#     toast of two rows with nothing behind it stays its whole 2.8 s.
+#  6. A refusal said every 0.4 s: its red line stays 4 s from its first showing, then is gone while it keeps coming (and
+#     BSUIBarExpect error says none then); another refusal in the silence shows at once with its own words; a pause of
+#     two seconds shows the first again.
+#  7. A Greater Driftstone targeted: its whole name in the frame, no text cut (picture).
+# TEST COMMANDS a player does not have: the hero put somewhere (BSNpcGoto, BSDev goto), creatures called and killed
+# (BSCombatSpawn, BSCombatKillTarget), things given (BSBagGive), a refusal said (BSUIError), time slowed (BSSlomo).
+# About 80 seconds of script; pictures Saved/Tests/polish2_ui_*.png.
+# Run: python Tools/run_batch.py --name p2ui --test gear_polish2_ui --zone --timeout 600 --keep "BSUIExpect|BSUIBarExpect|BSQuestExpect|BSUITargetNames|BSUICuts|rror"
+#! -Extra -BSSaveSlot=Test_polish2_ui
+0.5 BSUIScale 1.0
+0.6 BSUIHelpForget 0
+0.7 BSSaveWipe
+0.8 BSAIClear
+0.9 BSAIOnline 0
+1.0 BSQuestLog 1
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 3
+1.4 BSQuestReset
+1.5 BSBagMoneySet 0
+# ---- 1. The names.
+1.8 BSUITargetNames 0
+# ---- 2. The pie's tooltip at the bag's foot.
+2.0 BSBagGive it_hunters_pie 3
+2.2 BSNpcGoto corran 520
+6.0 BSUIWindow bag 1
+6.8 BSUIHover bag 0.150 0.272
+7.6 BSUIExpect tooltip Hunter's_Pie
+7.7 BSUIExpect tooltipfoot clear
+7.8 shot polish2_ui_01_pie_tooltip
+8.2 BSUIHover off
+8.4 BSUIWindow bag 0
+# ---- 3. The offer, and the tracker.
+8.8 BSNpcGoto corran 260
+10.8 BSNpcKey
+12.0 BSUIExpect quest open
+12.1 BSUIBubble Welcome
+12.2 BSUIExpect bubbleover.npc_corran no
+12.4 shot polish2_ui_02_offer
+12.8 BSQuestAccept
+14.0 BSQuestExpect a_hunters_share active
+14.2 BSUIExpect bubbleover.npc_corran no
+14.4 shot polish2_ui_03_tracker
+14.5 BSUIBubble Aye
+14.6 BSUIExpect bubbleover.npc_corran yes
+# ---- 4. One wolf: a pelt and meat in one toast.
+14.8 BSCombatSpawn cr_grey_wolf 700 0
+15.6 BSCombatTargetNearest cr_grey_wolf 3000
+15.8 BSCombatKillTarget 0
+16.3 BSUIExpect toasthas.Wolf_Pelt yes
+16.4 BSUIExpect toasthas.Wolf_Meat yes
+16.6 shot polish2_ui_04_wolf_loot
+# ---- 5. Three things within a moment, a fourth at the rows' cap, a fifth after the fourth's moment, a lone toast.
+20.00 BSBagGive it_millwheel_loaf 2
+20.03 BSBagGive it_minor_mending_draught 1
+20.06 BSBagGive it_boar_tusk 1
+20.10 BSBagGive it_road_biscuit 1
+20.50 BSUIExpect toastrows 3
+20.55 BSUIExpect toasthas.Millwheel_Loaf yes
+20.60 BSUIExpect toasthas.Boar_Tusk yes
+20.65 BSUIExpect toasthas.Road_Biscuit no
+20.9 shot polish2_ui_05_three_rows
+21.95 BSUIExpect toastrows 3
+22.35 BSUIExpect toastrows 1
+22.40 BSUIExpect toasthas.Road_Biscuit yes
+22.50 BSBagGive it_hunters_pie 1
+22.70 BSUIExpect toastrows 1
+22.75 BSUIExpect toasthas.Hunter's_Pie no
+23.60 BSUIExpect toasthas.Hunter's_Pie yes
+26.00 BSBagGive it_millwheel_loaf 1
+26.03 BSBagGive it_boar_tusk 1
+28.60 BSUIExpect toastrows 2
+29.10 BSUIExpect toastrows 0
+# ---- 6. A refusal said on and on, another in its silence, and the first again after a pause.
+31.0 BSUIError Refused
+31.4 BSUIError Refused
+31.8 BSUIError Refused
+32.0 BSUIBarExpect errorline shown
+32.2 BSUIError Refused
+32.6 BSUIError Refused
+33.0 BSUIError Refused
+33.4 BSUIError Refused
+33.8 BSUIError Refused
+34.2 BSUIError Refused
+34.6 BSUIError Refused
+34.7 BSUIBarExpect errorline shown
+35.0 BSUIError Refused
+35.4 BSUIError Refused
+35.5 BSUIBarExpect errorline gone
+35.8 BSUIError Refused
+36.2 BSUIError Refused
+36.6 BSUIError Refused
+36.8 BSUIBarExpect errorline gone
+36.85 BSUIBarExpect error none
+37.0 BSUIError Another
+37.1 BSUIBarExpect errorline shown
+37.15 BSUIBarExpect error Another
+39.2 BSUIBarExpect errorline gone
+39.4 BSUIError Refused
+39.5 BSUIBarExpect errorline shown
+39.55 BSUIBarExpect error Refused
+# ---- 7. A Greater Driftstone targeted.
+42.0 BSDev goto -71989 -1322 -20
+45.0 BSUICuts start
+45.2 BSSlomo 0.1
+45.4 BSCombatSpawn cr_greater_driftstone 900 200
+46.0 BSCombatTargetNearest cr_greater_driftstone 3000
+46.8 shot polish2_ui_06_target
+47.0 BSUICuts expect 0 0
+47.2 BSSlomo 1
+47.4 BSCombatKillTarget 0
+49.0 quit

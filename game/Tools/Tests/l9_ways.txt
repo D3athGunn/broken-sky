@@ -1,0 +1,104 @@
+# light-009: the two ways up the southern cliff, ridden whole, up and down, and two creatures that go up behind a walker.
+# Written by Tools/Light/make_ways_test.py; see its notes. Run in a packaged build:
+#   python Tools/Light/fire_sweep.py run <build> l9_ways:600 --out Saved/Light/l9/ways_<build>
+0.15  ShowFlag.LightFunctions 0
+0.5   BSUIScale 1.0
+0.8   BSAIOnline 0
+1.0   BSCombatClass cl_knight
+1.2   BSCombatLevel 6
+1.4   BSDev time noon
+# --- cliff_zigzag, riding up
+3.5  BSTeleport 77761 7539 4112 -40
+5.0  BSMount RidingHorse
+7.5  BSLook -40 -10
+7.7  BSCombatExpectMount 1
+7.9  BSFollowWay cliff_zigzag 700
+8.0  BSDrive 1 0 0 80
+28.0  BSWhere
+48.0  BSWhere
+68.0  BSWhere
+88.0  BSWhere
+89.0  BSFollowWayExpect 300
+89.2  BSCombatExpectMount 1
+89.4  BSDrive 0 0 0 0
+89.6  BSFollowWay off
+89.9  BSDismount
+91.4  BSWhere
+# --- cliff_zigzag, riding down
+91.9  BSTeleport 101633 3851 17994 143
+93.4  BSMount RidingHorse
+95.9  BSLook 143 -10
+96.1  BSCombatExpectMount 1
+96.3  BSFollowWay cliff_zigzag 700 down
+96.4  BSDrive 1 0 0 80
+116.4  BSWhere
+136.4  BSWhere
+156.4  BSWhere
+176.4  BSWhere
+177.4  BSFollowWayExpect 300
+177.6  BSCombatExpectMount 1
+177.8  BSDrive 0 0 0 0
+178.0  BSFollowWay off
+178.3  BSDismount
+179.8  BSWhere
+# --- cliff_ramp, riding up
+180.3  BSTeleport 169597 40206 4000 -144
+181.8  BSMount RidingHorse
+184.3  BSLook -144 -10
+184.5  BSCombatExpectMount 1
+184.7  BSFollowWay cliff_ramp 700
+184.8  BSDrive 1 0 0 80
+204.8  BSWhere
+224.8  BSWhere
+244.8  BSWhere
+264.8  BSWhere
+265.8  BSFollowWayExpect 300
+266.0  BSCombatExpectMount 1
+266.2  BSDrive 0 0 0 0
+266.4  BSFollowWay off
+266.7  BSDismount
+268.2  BSWhere
+# --- cliff_ramp, riding down
+268.7  BSTeleport 110495 9597 17606 49
+270.2  BSMount RidingHorse
+272.7  BSLook 49 -10
+272.9  BSCombatExpectMount 1
+273.1  BSFollowWay cliff_ramp 700 down
+273.2  BSDrive 1 0 0 80
+293.2  BSWhere
+313.2  BSWhere
+333.2  BSWhere
+353.2  BSWhere
+354.2  BSFollowWayExpect 300
+354.4  BSCombatExpectMount 1
+354.6  BSDrive 0 0 0 0
+354.8  BSFollowWay off
+355.1  BSDismount
+356.6  BSWhere
+# --- a boar goes up the ramp after a walker
+357.1  BSTeleport 165010 37188 5083 -142
+358.1  BSLook -142 -10
+358.6  BSCombatHealth 5000
+358.8  BSCombatSpawn cr_furrow_boar -600 0
+361.8  BSCombatExpectNear cr_furrow_boar 700
+361.9  BSCombatStatus
+362.1  BSFollowWay cliff_ramp 700
+362.2  BSDrive 0.6 0 0 8
+370.5  BSWhere
+370.6  BSCombatExpectNear cr_furrow_boar 800
+370.7  BSCombatStatus
+370.9  BSFollowWay off
+371.2  BSCombatClear
+# --- the Lost Lamb follows a runner up the zigzag
+372.7  BSTeleport 82381 5231 5338 30
+373.7  BSLook 30 -10
+374.2  BSCombatSpawn cr_lost_lamb -300 0
+375.7  BSCombatFollow cr_lost_lamb 1
+376.2  BSFollowWay cliff_zigzag 700
+376.3  BSDrive 1 0 0 12
+388.6  BSWhere
+391.6  BSCombatExpectNear cr_lost_lamb 700
+391.7  BSCombatStatus
+391.9  BSFollowWay off
+392.2  BSCombatClear
+393.7  quit

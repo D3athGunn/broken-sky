@@ -1,0 +1,11 @@
+# The control (-BSOnlineEndOldWay): the connection is lost, nothing is said, and his save is written over.
+# Written by make_online_end.py: change it there.
+1.00 EnableCheats
+3.00 BSOnlineEndExpect reason lost
+3.10 BSOnlineEndExpect window down
+3.20 BSOnlineEndExpect title down
+3.30 BSOnlineEndExpect save runs
+5.00 shot online_end_before
+95.00 BSOnlineEndSlot changed
+96.00 BSSaveExpect level 1
+97.00 quit

@@ -1,0 +1,48 @@
+# The comb (22 Nov 2026): a potion and food. A level 4 knight (200 health) drinks the Minor Mending Draught at 100
+# health (the design: "40 health, 60 s cooldown"), cannot drink the second at once, needs neither when whole, eats a
+# Millwheel Loaf at 40 health out of a fight (the design: "health over 10 s, out of combat"; the game gives the whole
+# of his health over the 10 s, FoodHealShare 1, beside his own breath of 8% a second, RegenShare), and cannot eat in a fight; a
+# meal begun before a fight stops when the fight begins. About 20 seconds on L_Dev.
+# Run: python Tools/run_batch.py --name comb --test combat_comb_items --keep "BSBag|eats|drinks|stops"
+# Read: every BSBagUse line with the answer it expects (Done, OnCooldown, NotNeeded, InCombat) and no error line;
+# BSBagExpect health 73 after the draught ("heals Saelis for 40": 103 + 40, and 0.2 s of breath at 16 a second),
+# 58 two seconds into the meal (43 + 2 x (20 + 16) = 115 of 200).
+1.0 BSCombatLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 205 -22
+1.4 BSAIZoom -3
+1.6 BSCombatClass cl_knight
+1.7 BSCombatLevel 4
+2.0 BSBagGive it_minor_mending_draught 2
+2.1 BSBagGive it_millwheel_loaf 2
+2.2 BSBagGive it_rimside_tea 1
+# The draught: 40 at once, then not again for 60 s.
+3.0 BSCombatHealth 100
+3.2 BSBagUse it_minor_mending_draught Done
+3.4 BSBagExpect health 73
+3.5 BSBagExpect cooling.it_minor_mending_draught 1
+3.6 BSBagUse it_minor_mending_draught OnCooldown
+3.7 BSBagExpect count.it_minor_mending_draught 1
+3.9 shot combat_comb_items_01_draught
+# Whole: the meal is not needed.
+4.6 BSCombatHealth 200
+4.8 BSBagUse it_millwheel_loaf NotNeeded
+# A meal out of a fight.
+5.0 BSCombatHealth 40
+5.2 BSBagUse it_millwheel_loaf Done
+6.2 shot combat_comb_items_02_eating
+7.2 BSBagExpect health 58
+8.5 BSCombatStatus
+# A meal begun, then a fight: it stops; and no meal in a fight.
+10.0 BSCombatHealth 40
+10.2 BSBagUse it_rimside_tea Done
+10.6 BSCombatSpawn cr_furrow_boar 300 0
+11.6 BSCombatTab 0
+11.7 BSCombatFaceTarget
+11.8 BSCombatUse 1
+12.2 BSBagUse it_millwheel_loaf InCombat
+12.4 shot combat_comb_items_03_meal_in_a_fight
+13.5 BSCombatStatus
+14.0 BSBagExpect count.it_millwheel_loaf 1
+15.0 BSCombatClear
+16.0 quit

@@ -1,0 +1,69 @@
+# The interface on combat: the action bar from the class's skills, the target frame from combat's target, the
+# cast bar, cooldown sweeps, floating numbers, creatures' name plates, the Combat tab, experience and loot in
+# the chat, death with its countdown and standing up again, a level gained. A knight of level 4 and boars.
+# About 43 seconds of game time. Every picture is Saved/Tests/ui_combat_*.png.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/ui_combat.txt -Width 1920 -Height 1080
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.0 BSAISpawn 20
+1.2 BSTeleport -2500 -2500 100 180
+1.4 BSLook 215 -24
+1.4 BSAIZoom -3
+1.5 BSCombatClass cl_knight
+1.6 BSCombatLevel 4
+2.0 BSCombatSpawn cr_furrow_boar 1500 0
+2.9 BSUIState
+# Tab takes the boar: the target frame comes up with its name in red, its kind and level. Too far for a sword:
+# the slots that need reach are dimmed with red keys, and pressing one gives the red line.
+3.2 BSCombatTab 0
+3.6 BSCombatUse 1
+3.8 BSUIState
+4.0 shot ui_combat_01_targeted_out_of_range
+# Walk up and fight: a blow with a cast time, a skill this stage has not built, one that guards, auto-attack.
+4.8 BSDrive 1 0 0 2.0
+7.3 BSCombatFaceTarget
+7.4 BSCombatUse 3
+7.65 shot ui_combat_02_casting
+8.6 BSCombatFaceTarget
+8.7 BSCombatUse 2
+9.0 BSCombatUse 4
+9.2 BSCombatAuto 1
+9.6 BSUIState
+9.8 shot ui_combat_03_cooldowns
+10.8 BSCombatFaceTarget
+10.9 BSCombatUse 1
+11.3 shot ui_combat_04_fighting
+12.2 BSCombatFaceTarget
+12.3 BSCombatUse 1
+13.3 BSCombatFaceTarget
+13.4 BSCombatUse 1
+# The boar is dead by now, or soon: auto-attack goes on by itself.
+19.0 BSUIState
+19.2 shot ui_combat_05_after_the_kill
+20.0 BSUITab combat
+20.6 shot ui_combat_06_combat_tab
+21.4 BSUITab general
+# A click on a slot goes to combat like its key: the target is dead, so the red line says so.
+21.7 BSUIClick actionbar 0.056 0.42
+22.1 BSUIState
+# A calm creature: a yellow name, and a click on its name plate makes it the target of combat too.
+22.4 BSCombatSpawn cr_glade_sheep 700 -350
+23.4 BSUIClickPlate Glade Sheep
+23.8 BSUIState
+24.1 shot ui_combat_07_calm_creature
+# Escape clears the target.
+24.9 BSUIKey Escape
+25.4 BSUIState
+# Death: a sliver of health and a boar at arm's length. The toast counts down to standing again.
+25.9 BSCombatSpawn cr_furrow_boar 450 0
+26.4 BSCombatTab 0
+26.6 BSCombatHealth 9
+32.4 BSUIState
+32.6 shot ui_combat_08_dead
+39.5 BSUIState
+39.7 shot ui_combat_09_stands_again
+# A level gained: the banner, the lines, the number.
+40.5 BSUIGainExperience 400
+41.2 shot ui_combat_10_level_up
+42.0 BSUIState
+42.5 quit

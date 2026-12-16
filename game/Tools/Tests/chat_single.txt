@@ -1,0 +1,35 @@
+# Single player's chat, as it was before whispers, party, guild and emote lines went through a server (online piece M,
+# lane gear, 12 Dec 2026): the same lines, at once, in his own window. Each is typed as the player types it. Run it with
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/chat_single.txt -Map /Game/BrokenSky/Maps/L_Zone -Extra -NullRHI
+# (no window opens; nothing is drawn).
+#! -Extra -RenderOffscreen
+2.0 BSNpcGoto yrvane 300
+6.0 BSUITarget none
+6.2 BSUISay "/s A plain line."
+6.4 BSUISay "/e dances a little jig."
+6.6 BSUISay "/wave"
+7.0 BSUITarget Yrvane
+7.4 BSUISay "/bow"
+# (Asked in the frame after the next line: nothing here waits for a server.)
+7.5 BSUIExpect chathas.You_bow_to_Yrvane. yes
+8.0 BSUIExpect chathas.A_plain_line. yes
+8.1 BSUIExpect chathas.dances_a_little_jig. yes
+8.2 BSUIExpect chathas.You_wave. yes
+9.0 BSUISay "/g hello guild"
+9.5 BSUIExpect chathas.You_are_not_in_a_guild. yes
+10.0 BSUISay "/w Nobodyhere are you there?"
+10.5 BSUIExpect chathas.No_player_named_Nobodyhere_is_in_the_zone. yes
+# (Six AI players have names of two words. A name is whole at its space, or where what is typed can be no such name.)
+10.6 BSUIExpect whispername.Corin waits
+10.6 BSUIExpect whispername.Corin_are_you_there? Corin
+10.7 BSUIExpect whispername.Sir_ waits
+10.7 BSUIExpect whispername.sir_lo waits
+10.7 BSUIExpect whispername.sir_loaf waits
+10.8 BSUIExpect whispername.sir_loaf_are_you_there? Sir_Loaf
+10.8 BSUIExpect whispername.Sir_hello Sir
+10.8 BSUIExpect whispername.Petra_h waits
+10.9 BSUIExpect whispername.Petra_hello Petra
+10.9 BSUIExpect whispername.Petra_Holloway_hello Petra_Holloway
+11.0 BSUISay "/p For my party."
+11.5 BSUIExpect chathas.For_my_party. yes
+12.0 quit

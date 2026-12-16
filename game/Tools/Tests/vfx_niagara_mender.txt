@@ -1,0 +1,174 @@
+# The Niagara effects of the mender's skills, seen at their moments (written by Tools/VFX/make_look_test.py).
+# Each skill as in the capture list's shot: the Riftway road, the same boars, the camera behind the hero.
+# What to keep: BSVfxNiagara lines, Effects: Niagara lines, every Error. Pictures: Saved/Tests/vfx_niagara_mender_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name vfxlook --test vfx_niagara_mender --zone --timeout 900 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSDev goto -60000 34500 180
+3.90 BSVfxNiagara -1
+# dawn_spark
+4.00 BSSlomo 1
+4.10 BSCombatWatchOff
+4.20 BSCombatEscape
+4.30 BSCombatClear
+4.40 BSCombatClass cl_mender
+4.50 BSBody human m cl_mender
+4.60 BSCombatLevel 10
+4.70 BSCombatBranch a
+4.80 BSCombatHealth 999
+5.00 BSDev goto -60000 34500 180
+7.00 BSStop
+7.10 BSCombatSpawn cr_furrow_boar 2000 0
+8.10 BSCombatTargetNearest cr_furrow_boar 3000
+8.20 BSCombatFaceTarget
+8.50 BSLook 165 -14
+8.90 BSSlomo 0.1
+8.92 BSCombatUse 1
+8.970 shot vfx_niagara_mender_1_dawn_spark_01_005
+9.220 shot vfx_niagara_mender_1_dawn_spark_02_030
+9.480 shot vfx_niagara_mender_1_dawn_spark_03_056
+9.540 shot vfx_niagara_mender_1_dawn_spark_04_062
+9.620 shot vfx_niagara_mender_1_dawn_spark_05_070
+9.820 shot vfx_niagara_mender_1_dawn_spark_06_090
+9.920 shot vfx_niagara_mender_1_dawn_spark_07_100
+10.000 shot vfx_niagara_mender_1_dawn_spark_08_108
+10.120 shot vfx_niagara_mender_1_dawn_spark_09_120
+10.20 BSSlomo 1
+10.50 BSVfxNiagara -1
+# mending_light
+10.60 BSSlomo 1
+10.70 BSCombatWatchOff
+10.80 BSCombatEscape
+10.90 BSCombatClear
+11.00 BSCombatClass cl_mender
+11.10 BSBody human m cl_mender
+11.20 BSCombatLevel 10
+11.30 BSCombatBranch a
+11.40 BSCombatHealth 999
+11.60 BSDev goto -60000 34500 180
+13.60 BSStop
+13.70 BSCombatSpawn cr_furrow_boar 400 0
+14.70 BSCombatTargetNearest cr_furrow_boar 3000
+14.80 BSCombatFaceTarget
+14.90 BSCombatHealth 40
+15.20 BSLook 165 -14
+15.60 BSSlomo 0.1
+15.62 BSCombatUse 2
+16.120 shot vfx_niagara_mender_2_mending_light_01_050
+16.820 shot vfx_niagara_mender_2_mending_light_02_120
+17.520 shot vfx_niagara_mender_2_mending_light_03_190
+17.670 shot vfx_niagara_mender_2_mending_light_04_205
+17.820 shot vfx_niagara_mender_2_mending_light_05_220
+18.120 shot vfx_niagara_mender_2_mending_light_06_250
+18.620 shot vfx_niagara_mender_2_mending_light_07_300
+18.70 BSSlomo 1
+19.00 BSVfxNiagara -1
+# quiet_ground
+19.10 BSSlomo 1
+19.20 BSCombatWatchOff
+19.30 BSCombatEscape
+19.40 BSCombatClear
+19.50 BSCombatClass cl_mender
+19.60 BSBody human m cl_mender
+19.70 BSCombatLevel 10
+19.80 BSCombatBranch a
+19.90 BSCombatHealth 999
+20.10 BSDev goto -60000 34500 180
+22.10 BSStop
+22.20 BSCombatSpawn cr_furrow_boar 250 0
+23.20 BSCombatTargetNearest cr_furrow_boar 3000
+23.30 BSCombatFaceTarget
+23.60 BSLook 165 -14
+24.00 BSSlomo 0.1
+24.02 BSCombatUse 3
+24.120 shot vfx_niagara_mender_3_quiet_ground_01_010
+24.320 shot vfx_niagara_mender_3_quiet_ground_02_030
+24.620 shot vfx_niagara_mender_3_quiet_ground_03_060
+25.220 shot vfx_niagara_mender_3_quiet_ground_04_120
+26.220 shot vfx_niagara_mender_3_quiet_ground_05_220
+28.020 shot vfx_niagara_mender_3_quiet_ground_06_400
+28.10 BSSlomo 1
+28.40 BSVfxNiagara -1
+# warding_glow
+28.50 BSSlomo 1
+28.60 BSCombatWatchOff
+28.70 BSCombatEscape
+28.80 BSCombatClear
+28.90 BSCombatClass cl_mender
+29.00 BSBody human m cl_mender
+29.10 BSCombatLevel 10
+29.20 BSCombatBranch a
+29.30 BSCombatHealth 999
+29.50 BSDev goto -60000 34500 180
+31.50 BSStop
+31.60 BSCombatSpawn cr_furrow_boar 400 0
+32.60 BSCombatTargetNearest cr_furrow_boar 3000
+32.70 BSCombatFaceTarget
+32.80 BSCombatHealth 40
+33.10 BSLook 165 -14
+33.50 BSSlomo 0.1
+33.52 BSCombatUse 4
+33.600 shot vfx_niagara_mender_4_warding_glow_01_008
+33.770 shot vfx_niagara_mender_4_warding_glow_02_025
+34.120 shot vfx_niagara_mender_4_warding_glow_03_060
+35.020 shot vfx_niagara_mender_4_warding_glow_04_150
+36.520 shot vfx_niagara_mender_4_warding_glow_05_300
+36.60 BSSlomo 1
+36.90 BSVfxNiagara -1
+# glimmer
+37.00 BSSlomo 1
+37.10 BSCombatWatchOff
+37.20 BSCombatEscape
+37.30 BSCombatClear
+37.40 BSCombatClass cl_mender
+37.50 BSBody human m cl_mender
+37.60 BSCombatLevel 10
+37.70 BSCombatBranch a
+37.80 BSCombatHealth 999
+38.00 BSDev goto -60000 34500 180
+40.00 BSStop
+40.10 BSCombatSpawn cr_furrow_boar 400 0
+41.10 BSCombatTargetNearest cr_furrow_boar 3000
+41.20 BSCombatFaceTarget
+41.30 BSCombatHealth 40
+41.60 BSLook 165 -14
+42.00 BSSlomo 0.1
+42.02 BSCombatUse 5
+42.120 shot vfx_niagara_mender_5_glimmer_01_010
+42.320 shot vfx_niagara_mender_5_glimmer_02_030
+42.520 shot vfx_niagara_mender_5_glimmer_03_050
+42.820 shot vfx_niagara_mender_5_glimmer_04_080
+42.90 BSSlomo 1
+43.20 BSVfxNiagara -1
+# first_light
+43.30 BSSlomo 1
+43.40 BSCombatWatchOff
+43.50 BSCombatEscape
+43.60 BSCombatClear
+43.70 BSCombatClass cl_mender
+43.80 BSBody human m cl_mender
+43.90 BSCombatLevel 10
+44.00 BSCombatBranch a
+44.10 BSCombatHealth 999
+44.30 BSDev goto -60000 34500 180
+46.30 BSStop
+46.40 BSCombatSpawn cr_furrow_boar 350 -200
+46.50 BSCombatSpawn cr_furrow_boar 400 0
+46.60 BSCombatSpawn cr_furrow_boar 350 200
+47.60 BSCombatTargetNearest cr_furrow_boar 3000
+47.70 BSCombatFaceTarget
+48.00 BSLook 165 -14
+48.40 BSSlomo 0.1
+48.42 BSCombatUse 6
+48.720 shot vfx_niagara_mender_6_first_light_01_030
+49.120 shot vfx_niagara_mender_6_first_light_02_070
+49.270 shot vfx_niagara_mender_6_first_light_03_085
+49.370 shot vfx_niagara_mender_6_first_light_04_095
+49.470 shot vfx_niagara_mender_6_first_light_05_105
+49.620 shot vfx_niagara_mender_6_first_light_06_120
+49.920 shot vfx_niagara_mender_6_first_light_07_150
+50.00 BSSlomo 1
+50.30 BSVfxNiagara -1
+50.80 quit

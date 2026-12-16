@@ -1,0 +1,100 @@
+# sfx-001 part 2 (6 Dec 2026, lane fx): the rules of the skills' own sounds, read from the sound system's counters.
+#   A  a cast heard while it lasts: Rune Bolt's gather starts with the cast and fades as it ends (out.cast.ended), and
+#      its loose follows
+#   B  a cast broken (Escape 0.4 s into it): the gather fades sooner (out.cast.broken) and nothing is loosed
+#   C  Ringing Blow broken 0.2 s into its cast: the swing that waited for its blow is not played (out.broken.combat)
+#   D  no stacking: five Hew swings asked for in one frame; the kind "swing" lets one start and turns the others away
+#      (its gap between starts, out.limit.kind.swing)
+#   E  others far off: ten AI players fight three Cragbacks 25 m from the hero; their skills sound as their far selves
+#      (out.skill.far: quieter and cut short), and so do none of the hero's own
+# On the Riftway road east of Dawnglade, the capture's place for the skills (open ground: on the square of Highcrown the
+# fountain stood between the hero and his boar, "not in line of sight"). A party member follows the player until he has
+# something to fight, and level 10 heroes killed ten boars, wolves, driftstones and wyrmlings in a few seconds; so the
+# far party is set on three Cragbacks (1800 health each) before the hero walks 25 m away, and stays at its fight.
+# Run: python Tools/run_batch.py --name sfx1_rules --test sfx1_rules --zone --sound --timeout 300 --keep "BSAudioExpect|BSAudioStatus|BSAudioCount|out\.|rror"
+#! -Extra -BSSaveSlot=Test_sfx1ru
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSSaveWipe
+1.2 BSCombatClass cl_mage
+1.3 BSCombatLevel 10
+1.35 BSCombatHealth 999
+1.4 BSAudioLog 1
+1.5 BSCombatLog 1
+2.0 BSDev goto -60000 34500 180
+4.0 BSStop
+# ---- A: a cast that ends as it should
+4.1 BSCombatClear
+4.2 BSCombatSpawn cr_furrow_boar 1500 0
+5.0 BSCombatTargetNearest cr_furrow_boar 3000
+5.1 BSCombatFaceTarget
+5.5 BSAudioReset
+5.6 BSCombatUse 1
+# (the boar is taken away after the bolt is loosed, 1.5 s into the cast: else the Mage casts at it again)
+7.4 BSCombatClear
+9.0 BSAudioExpect player.skill.rune-bolt-gather 1 1
+9.0 BSAudioExpect out.cast.ended 1 1
+9.0 BSAudioExpect out.cast.broken 0 0
+9.0 BSAudioExpect player.skill.rune-bolt-loose 1 1
+# ---- B: the same cast broken
+9.5 BSCombatClear
+9.7 BSCombatSpawn cr_furrow_boar 1500 0
+10.5 BSCombatTargetNearest cr_furrow_boar 3000
+10.6 BSCombatFaceTarget
+11.0 BSAudioReset
+11.1 BSCombatUse 1
+11.5 BSCombatEscape
+12.0 BSCombatClear
+14.0 BSAudioExpect player.skill.rune-bolt-gather 1 1
+14.0 BSAudioExpect out.cast.broken 1 1
+14.0 BSAudioExpect out.cast.ended 0 0
+14.0 BSAudioExpect player.skill.rune-bolt-loose 0 0
+# ---- C: a blow's swing that waits for a blow that will not come
+14.5 BSCombatClass cl_knight
+14.6 BSCombatLevel 10
+14.7 BSCombatHealth 999
+15.0 BSCombatClear
+15.2 BSCombatSpawn cr_furrow_boar 250 0
+16.0 BSCombatTargetNearest cr_furrow_boar 3000
+16.1 BSCombatFaceTarget
+16.5 BSAudioReset
+16.6 BSCombatUse 3
+16.8 BSCombatEscape
+19.0 BSAudioExpect out.cast.broken 1 1
+19.0 BSAudioExpect out.broken.combat 1 3
+19.0 BSAudioExpect player.skill.ringing-blow-swing 0 0
+# ---- D: one kind of sound does not stack
+19.5 BSCombatClear
+20.0 BSAudioReset
+20.1 BSAudioPlay skill.hew-swing
+20.1 BSAudioPlay skill.hew-swing
+20.1 BSAudioPlay skill.hew-swing
+20.1 BSAudioPlay skill.hew-swing
+20.1 BSAudioPlay skill.hew-swing
+21.0 BSAudioExpect out.limit.kind.swing 2 4
+# ---- E: others' skills far off
+22.0 BSAIPartyOf cl_knight 10
+22.2 BSAIPartyOf cl_archer 10
+22.4 BSAIPartyOf cl_mage 10
+22.6 BSAIPartyOf cl_mender 10
+22.8 BSAIPartyOf cl_skirmisher 10
+23.0 BSAIPartyOf cl_knight 10
+23.2 BSAIPartyOf cl_archer 10
+23.4 BSAIPartyOf cl_mage 10
+23.6 BSAIPartyOf cl_mender 10
+23.8 BSAIPartyOf cl_skirmisher 10
+25.0 BSAIPartyHere
+# (half a second apart: the helper looks 0.25 s later for the one new creature of its kind beside its member)
+25.5 BSAIPartyFoeOn 1 cr_cragback 300 1
+26.0 BSAIPartyFoeOn 5 cr_cragback 300 1
+26.5 BSAIPartyFoeOn 9 cr_cragback 300 1
+26.8 BSAIPartyFight 1
+27.2 BSDev goto -57500 34500 180
+28.5 BSStop
+28.7 BSAudioReset
+45.0 BSAudioExpect out.skill.far 5 100000
+45.0 BSAudioExpect player.skill 0 0
+45.1 BSAudioStatus
+45.3 BSAIPartyFight
+45.6 shot sfx1_rules_far
+47.0 quit

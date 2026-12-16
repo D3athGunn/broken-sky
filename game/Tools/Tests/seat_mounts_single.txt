@@ -1,0 +1,225 @@
+# Single player: a mount called from a seat (light-seat-mount, lane light, 12 Dec 2026). Written by make_seat_mounts.py.
+# Until 12 Dec 2026 a hero who called his mount while he sat was sunk into it in his own window: the seat's end, a moment after
+# the mount had his body, wrote the body's place on foot to it in the saddle, stopped the clip of getting on, and left the
+# seat's lift on his body after the ride (Quests/BSQuestSeats.cpp, EndSeat).
+# For a light elf and an orc (their legs are longer and shorter than the seat's clips were made for: one is raised, one let
+# down), each of the six mounts: he sits on a bench, calls it, rides, gets off. BSSeatWatchRide looks at every frame: his
+# body on the mount's own place for a rider, the clip of getting on playing. BSSeatExpectFeet: his body and his toes
+# where they were before he sat. Then the same called in each other phase of the seat: on his way to the bench, in the last
+# step onto it, while he sits down and while he gets up.
+# Run: python Tools/run_batch.py --name seat_mounts --test seat_mounts_single --zone --timeout 900 --keep "BSSeat|seated on"
+# What a pass needs: a clean run (a check that fails is an error line).
+1.00 BSQuestLog 1
+2.00 BSAIClear
+# ---- the body of a man of the light_elf
+2.50 BSBody light_elf m
+4.00 BSQuestSeatGoto bench_2 500
+4.70 BSQuestSeatGoto bench_2 500
+10.30 BSDrive 1 0 0 0.3
+11.80 BSQuestSeatGoto bench_2 500
+12.50 BSQuestSeatGoto bench_2 500
+14.10 BSSeatRememberRest Saelis 1
+14.30 BSQuestSeatGoto bench_2 180
+15.90 BSQuestUse
+20.90 BSQuestExpectSeated bench_2
+21.30 BSSeatWatchRide Saelis 2.5 RidingHorse
+21.40 BSMount RidingHorse
+23.40 BSQuestExpectSeated none
+23.50 BSDrive 1 0 0 0.8
+25.50 BSDismount
+27.50 BSSeatExpectBody Saelis 5
+27.90 BSQuestSeatGoto bench_2 500
+28.60 BSQuestSeatGoto bench_2 500
+30.20 BSSeatExpectFeet Saelis 8
+30.60 BSQuestSeatGoto bench_2 180
+32.20 BSQuestUse
+37.20 BSQuestExpectSeated bench_2
+37.60 BSSeatWatchRide Saelis 2.5 WhiteStag
+37.70 BSMount WhiteStag
+39.70 BSQuestExpectSeated none
+39.80 BSDrive 1 0 0 0.8
+41.80 BSDismount
+43.80 BSSeatExpectBody Saelis 5
+44.20 BSQuestSeatGoto bench_2 500
+44.90 BSQuestSeatGoto bench_2 500
+46.50 BSSeatExpectFeet Saelis 8
+46.90 BSQuestSeatGoto bench_2 180
+48.50 BSQuestUse
+53.50 BSQuestExpectSeated bench_2
+53.90 BSSeatWatchRide Saelis 2.5 WarBoar
+54.00 BSMount WarBoar
+56.00 BSQuestExpectSeated none
+56.10 BSDrive 1 0 0 0.8
+58.10 BSDismount
+60.10 BSSeatExpectBody Saelis 5
+60.50 BSQuestSeatGoto bench_2 500
+61.20 BSQuestSeatGoto bench_2 500
+62.80 BSSeatExpectFeet Saelis 8
+63.20 BSQuestSeatGoto bench_2 180
+64.80 BSQuestUse
+69.80 BSQuestExpectSeated bench_2
+70.20 BSSeatWatchRide Saelis 2.5 Wyrmling
+70.30 BSMount Wyrmling
+72.30 BSQuestExpectSeated none
+72.40 BSDrive 1 0 0 0.8
+74.40 BSDismount
+76.40 BSSeatExpectBody Saelis 5
+76.80 BSQuestSeatGoto bench_2 500
+77.50 BSQuestSeatGoto bench_2 500
+79.10 BSSeatExpectFeet Saelis 8
+79.50 BSQuestSeatGoto bench_2 180
+81.10 BSQuestUse
+86.10 BSQuestExpectSeated bench_2
+86.50 BSSeatWatchRide Saelis 2.5 DuskLizard
+86.60 BSMount DuskLizard
+88.60 BSQuestExpectSeated none
+88.70 BSDrive 1 0 0 0.8
+90.70 BSDismount
+92.70 BSSeatExpectBody Saelis 5
+93.10 BSQuestSeatGoto bench_2 500
+93.80 BSQuestSeatGoto bench_2 500
+95.40 BSSeatExpectFeet Saelis 8
+95.80 BSQuestSeatGoto bench_2 180
+97.40 BSQuestUse
+102.40 BSQuestExpectSeated bench_2
+102.80 BSSeatWatchRide Saelis 2.5 RiftStrider
+102.90 BSMount RiftStrider
+104.90 BSQuestExpectSeated none
+105.00 BSDrive 1 0 0 0.8
+107.00 BSDismount
+109.00 BSSeatExpectBody Saelis 5
+109.40 BSQuestSeatGoto bench_2 500
+110.10 BSQuestSeatGoto bench_2 500
+111.70 BSSeatExpectFeet Saelis 8
+# ---- the body of a man of the orc
+112.10 BSBody orc m
+113.60 BSQuestSeatGoto bench_2 500
+114.30 BSQuestSeatGoto bench_2 500
+119.90 BSDrive 1 0 0 0.3
+121.40 BSQuestSeatGoto bench_2 500
+122.10 BSQuestSeatGoto bench_2 500
+123.70 BSSeatRememberRest Saelis 1
+123.90 BSQuestSeatGoto bench_2 180
+125.50 BSQuestUse
+130.50 BSQuestExpectSeated bench_2
+130.90 BSSeatWatchRide Saelis 2.5 RidingHorse
+131.00 BSMount RidingHorse
+133.00 BSQuestExpectSeated none
+133.10 BSDrive 1 0 0 0.8
+135.10 BSDismount
+137.10 BSSeatExpectBody Saelis 5
+137.50 BSQuestSeatGoto bench_2 500
+138.20 BSQuestSeatGoto bench_2 500
+139.80 BSSeatExpectFeet Saelis 8
+140.20 BSQuestSeatGoto bench_2 180
+141.80 BSQuestUse
+146.80 BSQuestExpectSeated bench_2
+147.20 BSSeatWatchRide Saelis 2.5 WhiteStag
+147.30 BSMount WhiteStag
+149.30 BSQuestExpectSeated none
+149.40 BSDrive 1 0 0 0.8
+151.40 BSDismount
+153.40 BSSeatExpectBody Saelis 5
+153.80 BSQuestSeatGoto bench_2 500
+154.50 BSQuestSeatGoto bench_2 500
+156.10 BSSeatExpectFeet Saelis 8
+156.50 BSQuestSeatGoto bench_2 180
+158.10 BSQuestUse
+163.10 BSQuestExpectSeated bench_2
+163.50 BSSeatWatchRide Saelis 2.5 WarBoar
+163.60 BSMount WarBoar
+165.60 BSQuestExpectSeated none
+165.70 BSDrive 1 0 0 0.8
+167.70 BSDismount
+169.70 BSSeatExpectBody Saelis 5
+170.10 BSQuestSeatGoto bench_2 500
+170.80 BSQuestSeatGoto bench_2 500
+172.40 BSSeatExpectFeet Saelis 8
+172.80 BSQuestSeatGoto bench_2 180
+174.40 BSQuestUse
+179.40 BSQuestExpectSeated bench_2
+179.80 BSSeatWatchRide Saelis 2.5 Wyrmling
+179.90 BSMount Wyrmling
+181.90 BSQuestExpectSeated none
+182.00 BSDrive 1 0 0 0.8
+184.00 BSDismount
+186.00 BSSeatExpectBody Saelis 5
+186.40 BSQuestSeatGoto bench_2 500
+187.10 BSQuestSeatGoto bench_2 500
+188.70 BSSeatExpectFeet Saelis 8
+189.10 BSQuestSeatGoto bench_2 180
+190.70 BSQuestUse
+195.70 BSQuestExpectSeated bench_2
+196.10 BSSeatWatchRide Saelis 2.5 DuskLizard
+196.20 BSMount DuskLizard
+198.20 BSQuestExpectSeated none
+198.30 BSDrive 1 0 0 0.8
+200.30 BSDismount
+202.30 BSSeatExpectBody Saelis 5
+202.70 BSQuestSeatGoto bench_2 500
+203.40 BSQuestSeatGoto bench_2 500
+205.00 BSSeatExpectFeet Saelis 8
+205.40 BSQuestSeatGoto bench_2 180
+207.00 BSQuestUse
+212.00 BSQuestExpectSeated bench_2
+212.40 BSSeatWatchRide Saelis 2.5 RiftStrider
+212.50 BSMount RiftStrider
+214.50 BSQuestExpectSeated none
+214.60 BSDrive 1 0 0 0.8
+216.60 BSDismount
+218.60 BSSeatExpectBody Saelis 5
+219.00 BSQuestSeatGoto bench_2 500
+219.70 BSQuestSeatGoto bench_2 500
+221.30 BSSeatExpectFeet Saelis 8
+221.70 BSBody light_elf m
+227.20 BSDrive 1 0 0 0.3
+228.70 BSQuestSeatGoto bench_2 500
+229.40 BSQuestSeatGoto bench_2 500
+231.00 BSSeatRememberRest Saelis 1
+# ---- called on his way to the bench
+231.20 BSQuestSeatGoto bench_2 180
+232.80 BSSeatWatchRide Saelis 1.5 RidingHorse
+232.82 BSQuestUse
+232.92 BSSeatExpectPhase walking 8 RidingHorse
+235.92 BSQuestExpectSeated none
+236.02 BSDismount
+238.02 BSSeatExpectBody Saelis 5
+238.42 BSQuestSeatGoto bench_2 500
+239.12 BSQuestSeatGoto bench_2 500
+240.72 BSSeatExpectFeet Saelis 8
+# ---- called in the last step onto it
+241.12 BSQuestSeatGoto bench_2 180
+242.72 BSSeatWatchRide Saelis 1.5 RidingHorse
+242.74 BSQuestUse
+242.84 BSSeatExpectPhase easing 8 RidingHorse
+245.84 BSQuestExpectSeated none
+245.94 BSDismount
+247.94 BSSeatExpectBody Saelis 5
+248.34 BSQuestSeatGoto bench_2 500
+249.04 BSQuestSeatGoto bench_2 500
+250.64 BSSeatExpectFeet Saelis 8
+# ---- called while he sits down
+251.04 BSQuestSeatGoto bench_2 180
+252.64 BSSeatWatchRide Saelis 1.5 RidingHorse
+252.66 BSQuestUse
+252.76 BSSeatExpectPhase down 8 RidingHorse
+255.76 BSQuestExpectSeated none
+255.86 BSDismount
+257.86 BSSeatExpectBody Saelis 5
+258.26 BSQuestSeatGoto bench_2 500
+258.96 BSQuestSeatGoto bench_2 500
+260.56 BSSeatExpectFeet Saelis 8
+# ---- called while he gets up
+260.96 BSQuestSeatGoto bench_2 180
+262.56 BSSeatWatchRide Saelis 1.5 RidingHorse
+262.58 BSQuestUse
+267.68 BSQuestExpectSeated bench_2
+267.88 BSDrive 1 0 0 0.1
+267.90 BSSeatExpectPhase rising 8 RidingHorse
+270.90 BSQuestExpectSeated none
+271.00 BSDismount
+273.00 BSSeatExpectBody Saelis 5
+273.40 BSQuestSeatGoto bench_2 500
+274.10 BSQuestSeatGoto bench_2 500
+275.70 BSSeatExpectFeet Saelis 8
+276.10 quit

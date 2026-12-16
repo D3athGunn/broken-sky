@@ -1,0 +1,175 @@
+# The look's round 15, the probes and the clouds' shadow test (BEFORE: the zone as the base holds it). Written by Tools/Look/make_look15_files.py.
+# No checks: the pictures are the result (Saved/Tests/look15_0_*.png), laid out and measured by Tools/Look/look15.py sheets.
+# Run: python Tools/run_batch.py --name look15_0 --test look15_0 --zone --timeout 720 --keep "^BSWhere|^BSPerf"
+0.50 BSUIScale 1.0
+1.00 BSUIShow all 0
+# ---- 06_bannerhouse_front
+3.00 BSAITeleportXY -143450 54115
+3.10 BSAIFace 180
+3.20 BSLook 180 -18
+4.60 BSUIShow all 0
+12.50 BSWhere
+13.00 shot look15_0_06_bannerhouse_front_base
+13.30 BSPerf 3
+16.60 ShowFlag.LightFunctions 0
+18.00 shot look15_0_06_bannerhouse_front_ref
+18.30 ShowFlag.LightFunctions 2
+# ---- 04_open_meadow
+18.80 BSAITeleportXY -99000 38500
+18.90 BSAIFace -50
+19.00 BSLook -50 -18
+20.40 BSUIShow all 0
+24.80 BSWhere
+25.30 shot look15_0_04_open_meadow_base
+25.60 BSPerf 3
+28.90 ShowFlag.LightFunctions 0
+30.30 shot look15_0_04_open_meadow_ref
+30.60 r.DistanceFieldShadowing 0
+32.10 shot look15_0_04_open_meadow_nodf
+32.40 r.DistanceFieldShadowing 1
+32.60 r.Shadow.Virtual.UseFarShadowCulling 0
+34.60 shot look15_0_04_open_meadow_allfar
+34.90 BSPerf 2
+37.20 r.Shadow.Virtual.UseFarShadowCulling 1
+37.40 r.ContactShadows.OverrideNonShadowCastingIntensity 0
+38.60 shot look15_0_04_open_meadow_grass0
+38.90 r.ContactShadows.OverrideNonShadowCastingIntensity 0.5
+40.10 shot look15_0_04_open_meadow_grass50
+40.40 r.ContactShadows.OverrideNonShadowCastingIntensity 0.8
+41.60 shot look15_0_04_open_meadow_grass80
+41.90 r.ContactShadows.OverrideNonShadowCastingIntensity -1
+41.95 r.ContactShadows 0
+43.10 shot look15_0_04_open_meadow_nocontact
+43.30 r.ContactShadows 1
+43.40 ShowFlag.LightFunctions 2
+# ---- 05_riftway
+43.90 BSAITeleportXY -60000 34500
+44.00 BSAIFace -11.7
+44.10 BSLook -11.7 -18
+45.50 BSUIShow all 0
+49.90 BSWhere
+50.40 shot look15_0_05_riftway_base
+50.70 BSPerf 3
+54.00 ShowFlag.LightFunctions 0
+55.40 shot look15_0_05_riftway_ref
+55.70 r.DistanceFieldShadowing 0
+57.20 shot look15_0_05_riftway_nodf
+57.50 r.DistanceFieldShadowing 1
+57.70 r.Shadow.Virtual.UseFarShadowCulling 0
+59.70 shot look15_0_05_riftway_allfar
+60.00 BSPerf 2
+62.30 r.Shadow.Virtual.UseFarShadowCulling 1
+62.50 r.ContactShadows.OverrideNonShadowCastingIntensity 0
+63.70 shot look15_0_05_riftway_grass0
+64.00 r.ContactShadows.OverrideNonShadowCastingIntensity 0.5
+65.20 shot look15_0_05_riftway_grass50
+65.50 r.ContactShadows.OverrideNonShadowCastingIntensity 0.8
+66.70 shot look15_0_05_riftway_grass80
+67.00 r.ContactShadows.OverrideNonShadowCastingIntensity -1
+67.05 r.ContactShadows 0
+68.20 shot look15_0_05_riftway_nocontact
+68.40 r.ContactShadows 1
+68.50 ShowFlag.LightFunctions 2
+# ---- 13_long_look
+69.00 BSAITeleportXY -90250 -45500
+69.10 BSAIFace 7.9
+69.20 BSLook 7.9 -18
+70.60 BSUIShow all 0
+75.00 BSWhere
+75.50 shot look15_0_13_long_look_base
+75.80 BSPerf 3
+79.10 ShowFlag.LightFunctions 0
+80.50 shot look15_0_13_long_look_ref
+80.80 r.DistanceFieldShadowing 0
+82.30 shot look15_0_13_long_look_nodf
+82.60 r.DistanceFieldShadowing 1
+82.80 r.Shadow.Virtual.UseFarShadowCulling 0
+84.80 shot look15_0_13_long_look_allfar
+85.10 BSPerf 2
+87.40 r.Shadow.Virtual.UseFarShadowCulling 1
+87.60 r.ContactShadows.OverrideNonShadowCastingIntensity 0
+88.80 shot look15_0_13_long_look_grass0
+89.10 r.ContactShadows.OverrideNonShadowCastingIntensity 0.5
+90.30 shot look15_0_13_long_look_grass50
+90.60 r.ContactShadows.OverrideNonShadowCastingIntensity 0.8
+91.80 shot look15_0_13_long_look_grass80
+92.10 r.ContactShadows.OverrideNonShadowCastingIntensity -1
+92.15 r.ContactShadows 0
+93.30 shot look15_0_13_long_look_nocontact
+93.50 r.ContactShadows 1
+93.60 ShowFlag.LightFunctions 2
+# ---- 41_feet_on_foot
+94.10 BSAITeleportXY -99000 38500
+94.20 BSAIFace -50
+94.30 BSLook -50 -42
+95.70 BSUIShow all 0
+100.10 BSWhere
+100.60 shot look15_0_41_feet_on_foot_base
+100.90 BSPerf 3
+104.20 ShowFlag.LightFunctions 0
+105.60 shot look15_0_41_feet_on_foot_ref
+105.90 r.ContactShadows.OverrideNonShadowCastingIntensity 0
+107.10 shot look15_0_41_feet_on_foot_grass0
+107.40 r.ContactShadows.OverrideNonShadowCastingIntensity 0.5
+108.60 shot look15_0_41_feet_on_foot_grass50
+108.90 r.ContactShadows.OverrideNonShadowCastingIntensity 0.8
+110.10 shot look15_0_41_feet_on_foot_grass80
+110.40 r.ContactShadows.OverrideNonShadowCastingIntensity 0.5
+110.45 r.ContactShadows.OverrideLength 0.1
+111.60 shot look15_0_41_feet_on_foot_len10
+111.80 r.ContactShadows.OverrideLength -1
+111.90 r.ContactShadows.OverrideNonShadowCastingIntensity -1
+111.95 r.ContactShadows 0
+113.10 shot look15_0_41_feet_on_foot_nocontact
+113.30 r.ContactShadows 1
+113.40 ShowFlag.LightFunctions 2
+# ---- 42_feet_mounted
+113.90 BSAITeleportXY -108500 46625
+114.00 BSAIFace -14
+114.10 BSLook -14 -36
+114.20 BSMount
+115.50 BSUIShow all 0
+119.90 BSWhere
+120.40 shot look15_0_42_feet_mounted_base
+120.70 BSPerf 3
+124.00 ShowFlag.LightFunctions 0
+125.40 shot look15_0_42_feet_mounted_ref
+125.70 r.ContactShadows.OverrideNonShadowCastingIntensity 0
+126.90 shot look15_0_42_feet_mounted_grass0
+127.20 r.ContactShadows.OverrideNonShadowCastingIntensity 0.5
+128.40 shot look15_0_42_feet_mounted_grass50
+128.70 r.ContactShadows.OverrideNonShadowCastingIntensity 0.8
+129.90 shot look15_0_42_feet_mounted_grass80
+130.20 r.ContactShadows.OverrideNonShadowCastingIntensity 0.5
+130.25 r.ContactShadows.OverrideLength 0.1
+131.40 shot look15_0_42_feet_mounted_len10
+131.60 r.ContactShadows.OverrideLength -1
+131.70 r.ContactShadows.OverrideNonShadowCastingIntensity -1
+131.75 r.ContactShadows 0
+132.90 shot look15_0_42_feet_mounted_nocontact
+133.10 r.ContactShadows 1
+133.20 ShowFlag.LightFunctions 2
+133.70 BSDismount
+# ---- 31_the_plain_from_above: the clouds' shadows on, on 20 s later, off
+135.70 BSPhotoOff
+135.90 BSTeleport -60000 34500 3222 80
+139.20 BSPhotoCam -260000 140000 120000 -15 -32 0 90
+143.20 BSWhere
+143.60 shot look15_0_31_the_plain_from_above_a
+163.60 shot look15_0_31_the_plain_from_above_b
+164.10 ShowFlag.LightFunctions 0
+166.10 shot look15_0_31_the_plain_from_above_off
+166.60 ShowFlag.LightFunctions 2
+# ---- 32_the_plain_from_the_long_look: the clouds' shadows on, on 20 s later, off
+168.70 BSPhotoOff
+168.90 BSTeleport -89300 -45300 25100 83
+172.20 BSPhotoCam -89900 -45350 25276 83 -14 0 75
+176.20 BSWhere
+176.60 shot look15_0_32_the_plain_from_the_long_look_a
+196.60 shot look15_0_32_the_plain_from_the_long_look_b
+197.10 ShowFlag.LightFunctions 0
+199.10 shot look15_0_32_the_plain_from_the_long_look_off
+199.60 ShowFlag.LightFunctions 2
+201.70 BSPhotoOff
+202.20 BSUIShow all 1
+203.20 quit

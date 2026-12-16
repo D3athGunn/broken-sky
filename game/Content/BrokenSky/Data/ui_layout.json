@@ -1,0 +1,1336 @@
+{
+ "about": "World of Oldcraft: The Broken Sky. Layout sheet at 1920 x 1080, direction 'Cloak and thread'. Written by source/scripts/layout.py; the reference page reads the same data.",
+ "reference": [
+  1920,
+  1080
+ ],
+ "safe_margin": 24,
+ "anchors": {
+  "TL": [
+   0,
+   0
+  ],
+  "TC": [
+   0.5,
+   0
+  ],
+  "TR": [
+   1,
+   0
+  ],
+  "ML": [
+   0,
+   0.5
+  ],
+  "MC": [
+   0.5,
+   0.5
+  ],
+  "MR": [
+   1,
+   0.5
+  ],
+  "BL": [
+   0,
+   1
+  ],
+  "BC": [
+   0.5,
+   1
+  ],
+  "BR": [
+   1,
+   1
+  ]
+ },
+ "anchor_rule": "The anchor names a point of the screen and the same point of the group (Unreal: Anchors and Alignment both set to the anchor's value; Position = offset). Offsets and sizes are multiplied by the scale s; see tokens.json, scale.",
+ "window": {
+  "header": 52,
+  "title": "heading, centred, 16 px from the top",
+  "close": "close_normal, 24 px, 14 px from the top right corner",
+  "rule": "1 px thread.400 at 26 percent under the header",
+  "padding": 20,
+  "footer": "buttons 40 px high, right-aligned, 10 px apart, 20 px from the bottom",
+  "row": "list row 48 px: icon 40 at x 4, name (body.bold) at x 54 y 6, sub-line (small, ivory.dim) at y 26, price right-aligned (small.bold + coin 18 px)"
+ },
+ "screen": {
+  "title": {
+   "scrim": "none over the view. A gradient of cloak.950 from 0 to 55 percent over the bottom 300 px and from 40 percent to 0 over the top 260 px seats the lettering; the middle is untouched."
+  },
+  "loading": {
+   "scrim": "cloak.950 from 0 to 80 percent over the bottom 340 px"
+  },
+  "modal": {
+   "scrim": "cloak.950 at scrim.modal over the whole view behind settings and the pause menu; the HUD hides. Other windows have no scrim and do not pause."
+  }
+ },
+ "groups": {
+  "hud.player": {
+   "anchor": "TL",
+   "offset": [
+    24,
+    16
+   ],
+   "size": [
+    316,
+    100
+   ],
+   "what": "The player's unit frame.",
+   "parts": {
+    "plate": [
+     38,
+     24,
+     278,
+     70
+    ],
+    "ring": [
+     0,
+     20,
+     76,
+     76
+    ],
+    "portrait": [
+     4,
+     24,
+     68,
+     68
+    ],
+    "finial": [
+     29,
+     1,
+     18,
+     24
+    ],
+    "level": [
+     52,
+     70,
+     30,
+     30
+    ],
+    "name": [
+     90,
+     31,
+     200,
+     20
+    ],
+    "health": [
+     88,
+     54,
+     216,
+     16
+    ],
+    "resource": [
+     88,
+     74,
+     216,
+     10
+    ]
+   },
+   "pieces": {
+    "plate": "plate_hud",
+    "ring": "ring_portrait_76",
+    "finial": "orn_finial",
+    "level": "badge_level",
+    "health": "bar_track_16 + bar_fill_12_tint",
+    "resource": "bar_track_10 + bar_fill_6_tint"
+   },
+   "type": {
+    "name": "unit.name",
+    "level": "tiny",
+    "health": "bar.value"
+   }
+  },
+  "hud.target": {
+   "anchor": "TL",
+   "offset": [
+    364,
+    40
+   ],
+   "size": [
+    286,
+    70
+   ],
+   "what": "The target's unit frame; hidden with no target. The name takes the who.* colour of the target.",
+   "parts": {
+    "plate": [
+     0,
+     0,
+     250,
+     70
+    ],
+    "ring": [
+     222,
+     5,
+     60,
+     60
+    ],
+    "portrait": [
+     225,
+     8,
+     54,
+     54
+    ],
+    "name": [
+     14,
+     7,
+     160,
+     20
+    ],
+    "level": [
+     176,
+     8,
+     34,
+     18
+    ],
+    "health": [
+     14,
+     30,
+     200,
+     16
+    ],
+    "resource": [
+     14,
+     50,
+     200,
+     10
+    ]
+   },
+   "pieces": {
+    "plate": "plate_hud",
+    "ring": "ring_portrait_60"
+   },
+   "type": {
+    "name": "unit.name",
+    "level": "small.bold"
+   }
+  },
+  "hud.party": {
+   "anchor": "TL",
+   "offset": [
+    24,
+    132
+   ],
+   "size": [
+    204,
+    48
+   ],
+   "what": "One party frame; up to four, stacked downward.",
+   "parts": {
+    "plate": [
+     20,
+     4,
+     184,
+     40
+    ],
+    "ring": [
+     0,
+     4,
+     40,
+     40
+    ],
+    "portrait": [
+     2,
+     6,
+     36,
+     36
+    ],
+    "name": [
+     48,
+     7,
+     140,
+     16
+    ],
+    "health": [
+     48,
+     27,
+     146,
+     10
+    ]
+   },
+   "repeat": {
+    "count": 4,
+    "pitch": [
+     0,
+     56
+    ]
+   },
+   "pieces": {
+    "plate": "plate_hud",
+    "ring": "ring_portrait_40"
+   },
+   "type": {
+    "name": "small.bold"
+   }
+  },
+  "hud.buffs": {
+   "anchor": "TL",
+   "offset": [
+    78,
+    118
+   ],
+   "size": [
+    284,
+    196
+   ],
+   "what": "Active effects under the hero. Benefits come first, then harmful effects with a red edge. Timers are below the icons.",
+   "parts": {
+    "icon": [
+     0,
+     0,
+     28,
+     28
+    ],
+    "time": [
+     -4,
+     30,
+     36,
+     14
+    ]
+   },
+   "repeat": {
+    "count": 8,
+    "pitch": [
+     34,
+     0
+    ]
+   }
+  },
+  "hud.target.effects": {
+   "anchor": "TL",
+   "offset": [
+    368,
+    136
+   ],
+   "size": [
+    284,
+    196
+   ],
+   "what": "The selected unit's effects. Allow room under the frame for the name of a cast.",
+   "parts": {
+    "icon": [
+     0,
+     0,
+     28,
+     28
+    ],
+    "time": [
+     -4,
+     30,
+     36,
+     14
+    ]
+   },
+   "repeat": {
+    "count": 8,
+    "pitch": [
+     34,
+     0
+    ]
+   }
+  },
+  "hud.minimap": {
+   "anchor": "TR",
+   "offset": [
+    -24,
+    14
+   ],
+   "size": [
+    208,
+    256
+   ],
+   "what": "The minimap with the zone's name and the clock.",
+   "parts": {
+    "finial": [
+     95,
+     0,
+     18,
+     24
+    ],
+    "ring": [
+     6,
+     19,
+     196,
+     196
+    ],
+    "map": [
+     12,
+     25,
+     184,
+     184
+    ],
+    "zone": [
+     26,
+     205,
+     156,
+     26
+    ],
+    "clock": [
+     64,
+     236,
+     80,
+     18
+    ]
+   },
+   "pieces": {
+    "ring": "ring_minimap_196",
+    "finial": "orn_finial",
+    "zone": "plate_hud",
+    "map": "mask_disc"
+   },
+   "type": {
+    "zone": "label",
+    "clock": "small.bold"
+   },
+   "notes": "North is up; the player's arrow turns. 1 map pixel is 60 cm at the default zoom; three zoom steps with the mouse wheel over the map."
+  },
+  "hud.tracker": {
+   "anchor": "TR",
+   "offset": [
+    -24,
+    288
+   ],
+   "size": [
+    280,
+    360
+   ],
+   "what": "The quest tracker: text on the world, no plate. Behind it a shade that fades to the left: cloak.950 from 50 percent at the screen's edge to nothing 34 px left of the text, its top and bottom 14 px feathered. Up to five quests. A title has orn_bullet before it; its lines are indented 18 px; 10 px between quests.",
+   "type": {
+    "heading": "label",
+    "title": "tracker.title",
+    "line": "tracker.line"
+   }
+  },
+  "hud.actionbar": {
+   "anchor": "BC",
+   "offset": [
+    0,
+    -18
+   ],
+   "size": [
+    718,
+    76
+   ],
+   "what": "The action bar: twelve slots, keys 1 to 0, minus and equals.",
+   "parts": {
+    "plate": [
+     0,
+     0,
+     718,
+     64
+    ],
+    "slot": [
+     14,
+     6,
+     52,
+     52
+    ],
+    "xp": [
+     14,
+     69,
+     690,
+     6
+    ],
+    "star_left": [
+     -8,
+     20,
+     16,
+     24
+    ],
+    "star_right": [
+     710,
+     20,
+     16,
+     24
+    ]
+   },
+   "repeat": {
+    "part": "slot",
+    "count": 12,
+    "pitch": [
+     58,
+     0
+    ]
+   },
+   "pieces": {
+    "plate": "plate_hud",
+    "slot": "slot_normal + icon at 46 px + slot_line",
+    "xp": "bar_track_6 + bar_fill_2_tint",
+    "star_left": "orn_star",
+    "star_right": "orn_star"
+   },
+   "type": {
+    "key": "tiny",
+    "cooldown": "cooldown",
+    "count": "tiny"
+   },
+   "notes": "Key label top right of the slot, 3 px in; stack count bottom right. The icon is 46 px, inset 3 px."
+  },
+  "hud.cast": {
+   "anchor": "BC",
+   "offset": [
+    0,
+    -128
+   ],
+   "size": [
+    300,
+    38
+   ],
+   "what": "The cast bar; shown only while casting.",
+   "parts": {
+    "label": [
+     0,
+     0,
+     300,
+     18
+    ],
+    "track": [
+     0,
+     20,
+     300,
+     16
+    ]
+   },
+   "pieces": {
+    "track": "bar_track_16 + bar_fill_12_tint (cast) + bar_head"
+   },
+   "type": {
+    "label": "small.bold"
+   }
+  },
+  "hud.mountbar": {
+   "anchor": "BC",
+   "offset": [
+    431,
+    -30
+   ],
+   "size": [
+    112,
+    56
+   ],
+   "what": "The small bar: mount and glider.",
+   "parts": {
+    "plate": [
+     0,
+     0,
+     112,
+     56
+    ],
+    "slot": [
+     9,
+     6,
+     44,
+     44
+    ]
+   },
+   "repeat": {
+    "part": "slot",
+    "count": 2,
+    "pitch": [
+     50,
+     0
+    ]
+   },
+   "pieces": {
+    "plate": "plate_hud",
+    "slot": "slot_normal at 44 px"
+   }
+  },
+  "hud.chat": {
+   "anchor": "BL",
+   "offset": [
+    24,
+    -24
+   ],
+   "size": [
+    400,
+    230
+   ],
+   "what": "The chat: tabs, the log, the input line.",
+   "parts": {
+    "tabs": [
+     0,
+     0,
+     400,
+     24
+    ],
+    "log": [
+     0,
+     28,
+     400,
+     168
+    ],
+    "input": [
+     0,
+     200,
+     400,
+     30
+    ]
+   },
+   "pieces": {
+    "log": "plate_inset at plate.chat opacity while the pointer is over the chat or the input is open; none otherwise",
+    "input": "input_normal / input_focus"
+   },
+   "type": {
+    "line": "chat",
+    "tab": "label"
+   },
+   "notes": "Eight lines show. Enter opens the input; the channel's name stands before the caret in its colour."
+  },
+  "hud.menu": {
+   "anchor": "BR",
+   "offset": [
+    -24,
+    -24
+   ],
+   "size": [
+    252,
+    44
+   ],
+   "what": "The round menu buttons: character, quests, map, bag, settings.",
+   "parts": {
+    "button": [
+     0,
+     0,
+     44,
+     44
+    ]
+   },
+   "repeat": {
+    "part": "button",
+    "count": 5,
+    "pitch": [
+     52,
+     0
+    ]
+   },
+   "pieces": {
+    "button": "icon at 38 px through mask_disc + ring_button_44"
+   }
+  },
+  "hud.error": {
+   "anchor": "TC",
+   "offset": [
+    0,
+    150
+   ],
+   "size": [
+    600,
+    22
+   ],
+   "what": "One line for 'cannot do that' messages, chat.error colour, 2 s.",
+   "type": {
+    "line": "body.bold"
+   }
+  },
+  "hud.banner": {
+   "anchor": "TC",
+   "offset": [
+    0,
+    6
+   ],
+   "size": [
+    236,
+    58
+   ],
+   "what": "A place's title and a level's (3 Dec 2026: no longer big in the middle, over the hero). At the very top, centred, between the player's frame and the minimap, clear of the target's frame at 1600 x 900 design pixels and above the toast. Behind each line a soft plate of cloak.950 as wide as its words, 6 px wider on each side and fading over 12 px across and 6 px down. A name too wide for the group is drawn smaller (to 60 percent), then ends in an ellipsis.",
+   "parts": {
+    "sub": [
+     0,
+     0,
+     236,
+     16
+    ],
+    "name": [
+     0,
+     17,
+     236,
+     28
+    ],
+    "rule": [
+     58,
+     47,
+     120,
+     9
+    ]
+   },
+   "pieces": {
+    "rule": "orn_rule"
+   },
+   "type": {
+    "sub": "banner.top.sub",
+    "name": "banner.top.name"
+   }
+  },
+  "hud.toast": {
+   "anchor": "TC",
+   "offset": [
+    0,
+    96
+   ],
+   "size": [
+    440,
+    60
+   ],
+   "what": "Viewpoint discovery, and other small news (a quest finished).",
+   "parts": {
+    "plate": [
+     0,
+     0,
+     440,
+     60
+    ],
+    "icon": [
+     12,
+     10,
+     40,
+     40
+    ],
+    "title": [
+     64,
+     9,
+     364,
+     20
+    ],
+    "line": [
+     64,
+     32,
+     364,
+     18
+    ]
+   },
+   "pieces": {
+    "plate": "plate_hud",
+    "icon": "icon_ui_viewpoint + slot_line"
+   },
+   "type": {
+    "title": "label",
+    "line": "body"
+   }
+  },
+  "hud.levelup": {
+   "anchor": "MC",
+   "offset": [
+    0,
+    -236
+   ],
+   "size": [
+    700,
+    150
+   ],
+   "what": "Level up. Not drawn by the game: since 3 Dec 2026 a level's title is drawn as a place's, in hud.banner at the top.",
+   "parts": {
+    "sub": [
+     0,
+     0,
+     700,
+     26
+    ],
+    "words": [
+     0,
+     34,
+     700,
+     50
+    ],
+    "rule": [
+     190,
+     92,
+     320,
+     24
+    ],
+    "gains": [
+     0,
+     122,
+     700,
+     22
+    ]
+   },
+   "pieces": {
+    "rule": "orn_rule"
+   },
+   "type": {
+    "sub": "banner.sub",
+    "words": "banner.level",
+    "gains": "body"
+   }
+  },
+  "hud.tooltip": {
+   "anchor": "BR",
+   "offset": [
+    -24,
+    -84
+   ],
+   "size": [
+    300,
+    0
+   ],
+   "what": "A tooltip. With the mouse it sits 16 px right of and below the pointer and flips at the screen's edge; with the keyboard it sits here. Width 300, height by content.",
+   "pieces": {
+    "plate": "plate_tooltip"
+   },
+   "type": {
+    "title": "body.bold",
+    "line": "small",
+    "flavour": "small italic"
+   }
+  },
+  "world.nameplate": {
+   "anchor": "over the head, 28 px above the top of the capsule on screen",
+   "size": [
+    160,
+    40
+   ],
+   "what": "A name plate. Centred. Its size does not change with distance up to 4000 cm; it fades out from 4000 to 5000 cm (a target's and a quest giver's stay to 8000 cm).",
+   "parts": {
+    "marker": [
+     60,
+     -52,
+     40,
+     40
+    ],
+    "name": [
+     0,
+     0,
+     160,
+     18
+    ],
+    "sub": [
+     0,
+     18,
+     160,
+     14
+    ],
+    "health": [
+     20,
+     34,
+     120,
+     10
+    ]
+   },
+   "pieces": {
+    "marker": "marker_quest_available / _turnin / _inactive / marker_runestone_blue",
+    "health": "bar_track_10 + bar_fill_6_tint"
+   },
+   "type": {
+    "name": "plate.name",
+    "sub": "plate.sub"
+   },
+   "rows": {
+    "player": "name in who.player; '<Guild>' under it in who.guild; the level before the name in ivory.dim",
+    "party member": "as a player, name in who.party",
+    "person": "name in who.npc; the role under it in ivory.dim ('Stable master'); a quest marker above",
+    "creature, calm": "name in who.neutral, the level before it; no bar",
+    "creature, fought or hostile": "name in who.hostile; the health bar shows (fill who.hostile)",
+    "the target": "scale 1.15, a 1 px thread.300 line round the bar",
+    "dead": "name in who.dead, no bar"
+   }
+  },
+  "world.bubble": {
+   "anchor": "over the head, above the name plate",
+   "size": [
+    260,
+    0
+   ],
+   "what": "A chat bubble: plate_tooltip, at most 260 px wide and three lines, with bubble_tail under its middle. Text: body in the channel's colour. Say only (and a party line within 2000 cm).",
+   "pieces": {
+    "plate": "plate_tooltip",
+    "tail": "bubble_tail"
+   }
+  },
+  "world.combat_text": {
+   "anchor": "the target's chest on screen, then up",
+   "what": "Floating combat text. See motion damage.number.",
+   "type": {
+    "hit": "combat",
+    "crit": "combat.crit",
+    "miss": "combat at 22 px, italic"
+   },
+   "colour": {
+    "dealt": "hit.dealt",
+    "crit": "hit.crit",
+    "taken (over the player)": "hit.taken",
+    "heal": "hit.heal",
+    "miss, dodge, block": "hit.miss",
+    "experience": "hit.xp"
+   }
+  },
+  "world.selection": {
+   "anchor": "the ground under the unit",
+   "what": "ring_select_tint as a decal, 1.3 times the capsule's width, in the unit's who.* colour."
+  },
+  "win.left": {
+   "anchor": "TL",
+   "offset": [
+    248,
+    132
+   ],
+   "size": [
+    440,
+    620
+   ],
+   "what": "The place of a window opened by talking to someone: quest offer, quest turn-in, vendor, trainer, stable, guild hall.",
+   "pieces": {
+    "plate": "plate_window"
+   }
+  },
+  "win.character": {
+   "anchor": "TL",
+   "offset": [
+    24,
+    132
+   ],
+   "size": [
+    440,
+    620
+   ],
+   "what": "Character (C) alone. The hero stays in view in the middle. Beside a merchant use win.left2.",
+   "pieces": {
+    "plate": "plate_window"
+   }
+  },
+  "win.quest": {
+   "anchor": "TL",
+   "offset": [
+    248,
+    132
+   ],
+   "size": [
+    680,
+    844
+   ],
+   "what": "The quest window of a person (offer, reminder, hand-in), at win.left's place. This is the room it may grow into. It is drawn as win.left is (440 by 620) and grows with the quest's words, so that no text is cut and none is made smaller (2 Dec 2026): downwards first, as far as the action bar (the prompt is not shown while it is open); then wider, 60 at a time, for a text that needs still more rows.",
+   "pieces": {
+    "plate": "plate_window"
+   }
+  },
+  "win.left2": {
+   "anchor": "TL",
+   "offset": [
+    700,
+    132
+   ],
+   "size": [
+    440,
+    620
+   ],
+   "what": "A second window beside the first (the character sheet beside a vendor).",
+   "pieces": {
+    "plate": "plate_window"
+   }
+  },
+  "win.bag": {
+   "anchor": "BR",
+   "offset": [
+    -24,
+    -84
+   ],
+   "size": [
+    286,
+    316
+   ],
+   "what": "The bag: five by four slots of 44 px, 6 px apart, the money line under them.",
+   "parts": {
+    "slot": [
+     21,
+     64,
+     44,
+     44
+    ],
+    "money": [
+     20,
+     270,
+     246,
+     26
+    ]
+   },
+   "repeat": {
+    "part": "slot",
+    "count": 20,
+    "pitch": [
+     50,
+     0
+    ],
+    "wrap": 5,
+    "wrap_pitch": [
+     0,
+     50
+    ]
+   },
+   "pieces": {
+    "plate": "plate_window"
+   }
+  },
+  "win.log": {
+   "anchor": "MC",
+   "offset": [
+    0,
+    -10
+   ],
+   "size": [
+    880,
+    600
+   ],
+   "what": "The quest log: the list at the left (300 wide), the open quest at the right.",
+   "parts": {
+    "list": [
+     20,
+     64,
+     300,
+     516
+    ],
+    "sheet": [
+     336,
+     64,
+     524,
+     516
+    ]
+   },
+   "pieces": {
+    "plate": "plate_window",
+    "list": "plate_inset",
+    "sheet": "plate_stone"
+   }
+  },
+  "win.map": {
+   "anchor": "MC",
+   "offset": [
+    0,
+    0
+   ],
+   "size": [
+    1276,
+    852
+   ],
+   "what": "The zone map (key M). The map picture is drawn at 1216 x 760, so the window fits the 1600 x 900 design space of 1280 x 720.",
+   "parts": {
+    "map": [
+     30,
+     64,
+     1216,
+     760
+    ]
+   },
+   "pieces": {
+    "plate": "plate_window",
+    "map": "zone_map"
+   },
+   "notes": "A point of the zone plan (1600 x 1000) times 0.76 is a point of the picture. Place names in banner.sub (Highcrown in heading size 26), ivory with the outline shadow. Pins: pip_*. A found viewpoint shows its number in tiny under its star."
+  },
+  "win.settings": {
+   "anchor": "MC",
+   "offset": [
+    0,
+    0
+   ],
+   "size": [
+    900,
+    640
+   ],
+   "what": "Settings: tabs Graphics, Sound, Controls. A row is 44 px: label at the left (body), control at the right (260 wide).",
+   "pieces": {
+    "plate": "plate_window"
+   }
+  },
+  "win.pause": {
+   "anchor": "MC",
+   "offset": [
+    0,
+    0
+   ],
+   "size": [
+    360,
+    498
+   ],
+   "what": "The pause menu (Escape): six buttons of 300 x 44, 10 px apart; the second, Return to the village, is 58 high, with a small line under its words (hud-001).",
+   "pieces": {
+    "plate": "plate_window"
+   }
+  },
+  "title.logo": {
+   "anchor": "TC",
+   "offset": [
+    0,
+    52
+   ],
+   "size": [
+    760,
+    190
+   ],
+   "what": "The title.",
+   "pieces": {
+    "logo": "logo_title"
+   }
+  },
+  "title.login": {
+   "anchor": "BL",
+   "offset": [
+    96,
+    -116
+   ],
+   "size": [
+    380,
+    304
+   ],
+   "what": "The login plate: Name, Password (any text is accepted), Enter the world.",
+   "parts": {
+    "name_label": [
+     28,
+     34,
+     324,
+     16
+    ],
+    "name": [
+     28,
+     54,
+     324,
+     40
+    ],
+    "password_label": [
+     28,
+     110,
+     324,
+     16
+    ],
+    "password": [
+     28,
+     130,
+     324,
+     40
+    ],
+    "remember": [
+     28,
+     184,
+     324,
+     20
+    ],
+    "enter": [
+     28,
+     226,
+     324,
+     50
+    ]
+   },
+   "pieces": {
+    "plate": "plate_window",
+    "name": "input_normal",
+    "enter": "button_primary_*"
+   },
+   "type": {
+    "label": "label",
+    "field": "body",
+    "enter": "button.large"
+   }
+  },
+  "title.version": {
+   "anchor": "BL",
+   "offset": [
+    96,
+    -56
+   ],
+   "size": [
+    700,
+    18
+   ],
+   "what": "Version and credits line.",
+   "type": {
+    "line": "small"
+   }
+  },
+  "title.corner": {
+   "anchor": "BR",
+   "offset": [
+    -96,
+    -56
+   ],
+   "size": [
+    436,
+    40
+   ],
+   "what": "Settings, Credits, Quit: three buttons of 138 x 40.",
+   "parts": {
+    "button": [
+     0,
+     0,
+     138,
+     40
+    ]
+   },
+   "repeat": {
+    "part": "button",
+    "count": 3,
+    "pitch": [
+     149,
+     0
+    ]
+   },
+   "pieces": {
+    "button": "button_*"
+   }
+  },
+  "select.list": {
+   "anchor": "TR",
+   "offset": [
+    -64,
+    150
+   ],
+   "size": [
+    380,
+    520
+   ],
+   "what": "Character select: the list of the player's characters.",
+   "pieces": {
+    "plate": "plate_window"
+   }
+  },
+  "select.name": {
+   "anchor": "BC",
+   "offset": [
+    0,
+    -150
+   ],
+   "size": [
+    700,
+    70
+   ],
+   "what": "The chosen character's name and line, over the scene.",
+   "parts": {
+    "name": [
+     0,
+     0,
+     700,
+     44
+    ],
+    "line": [
+     0,
+     46,
+     700,
+     22
+    ]
+   },
+   "type": {
+    "name": "banner.level at 36 px",
+    "line": "banner.sub at 15 px"
+   }
+  },
+  "select.enter": {
+   "anchor": "BC",
+   "offset": [
+    0,
+    -64
+   ],
+   "size": [
+    320,
+    54
+   ],
+   "what": "Enter the world.",
+   "pieces": {
+    "button": "button_primary_*"
+   }
+  },
+  "select.back": {
+   "anchor": "BL",
+   "offset": [
+    64,
+    -64
+   ],
+   "size": [
+    170,
+    44
+   ],
+   "what": "Back to the title.",
+   "pieces": {
+    "button": "button_*"
+   }
+  },
+  "create.panel": {
+   "anchor": "ML",
+   "offset": [
+    64,
+    0
+   ],
+   "size": [
+    440,
+    830
+   ],
+   "what": "Character creation: race, sex, six sliders, the name.",
+   "pieces": {
+    "plate": "plate_window"
+   }
+  },
+  "create.info": {
+   "anchor": "TR",
+   "offset": [
+    -64,
+    150
+   ],
+   "size": [
+    380,
+    330
+   ],
+   "what": "The chosen race in a few lines.",
+   "pieces": {
+    "plate": "plate_window",
+    "sheet": "plate_stone"
+   }
+  },
+  "loading.logo": {
+   "anchor": "TC",
+   "offset": [
+    0,
+    44
+   ],
+   "size": [
+    440,
+    110
+   ],
+   "what": "The title, small.",
+   "pieces": {
+    "logo": "logo_title"
+   }
+  },
+  "loading.zone": {
+   "anchor": "BC",
+   "offset": [
+    0,
+    -148
+   ],
+   "size": [
+    1400,
+    66
+   ],
+   "what": "Where the player is going.",
+   "type": {
+    "name": "banner.zone"
+   }
+  },
+  "loading.tip": {
+   "anchor": "BC",
+   "offset": [
+    0,
+    -104
+   ],
+   "size": [
+    1000,
+    28
+   ],
+   "what": "One tip line.",
+   "type": {
+    "line": "tip"
+   }
+  },
+  "loading.bar": {
+   "anchor": "BC",
+   "offset": [
+    0,
+    -64
+   ],
+   "size": [
+    800,
+    10
+   ],
+   "what": "The progress bar.",
+   "pieces": {
+    "track": "bar_track_10 + bar_fill_6_tint (cast) + bar_head"
+   }
+  }
+ }
+}

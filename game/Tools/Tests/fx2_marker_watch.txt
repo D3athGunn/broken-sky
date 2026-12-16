@@ -1,0 +1,29 @@
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 0
+0.8 BSUIHelpForget 0
+1.0 BSAIOnline 80
+1.4 BSQuestStart the_reeves_welcome
+2.0 BSAITeleportXY -139100 52900
+2.6 BSLook -23 -6
+8.0 BSAIPopulation
+# ---- a minute with the rules of before
+8.4 BSUIOldPlates 1
+8.6 BSAIRideThrough pl_west_gate pl_gate_street 12
+9.0 BSUIWatch Maera
+9.0 BSUIPlates 1
+30.0 shot fx2_marker_watch_01_before
+38.0 BSAIRideThrough pl_west_gate pl_gate_street 12
+55.0 shot fx2_marker_watch_02_before
+69.0 BSUIWatchReport 1000000 1000000 1000000 1000000
+69.2 BSUIPlates
+# ---- a minute with the game's own rules
+69.6 BSUIOldPlates 0
+69.8 BSAIRideThrough pl_west_gate pl_gate_street 12
+70.2 BSUIWatch Maera
+70.2 BSUIPlates 1
+91.0 shot fx2_marker_watch_03_after
+99.0 BSAIRideThrough pl_west_gate pl_gate_street 12
+116.0 shot fx2_marker_watch_04_after
+130.2 BSUIWatchReport 1000000 0 0 2
+130.4 BSUIPlates
+131.5 quit

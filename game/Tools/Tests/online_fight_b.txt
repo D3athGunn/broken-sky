@@ -1,0 +1,9 @@
+# Online, stage 3, the shared fight (task online-003): the SECOND client's script (Vaenor, knight). The first
+# client's script (online_fight_a.txt) sets the scene, fights and tells this client what to do (BSNetOther): take the
+# boar as his target, die by a test's blow, and be released by his player before the wait is over. This script only
+# sets the camera and quits well after the first one has finished.
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_fight
+2.00 EnableCheats
+3.00 BSNetWatch 0
+22.50 BSLook 180 -12
+178.00 quit

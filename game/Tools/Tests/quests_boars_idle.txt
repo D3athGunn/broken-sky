@@ -1,0 +1,65 @@
+# Furrows and Tusks, the boars' new place (server-004 part 6, 30 Nov 2026): a new hero of level 1 of each class is put
+# in the middle of the barley field's camp (moved to x=-114629 y=31374, radius 24 m) and only stands for twelve seconds.
+# The level 1 boars must not kill him in that time. What to keep: every BSCombatExpectDead line ("yes") and the
+# BSCombatStatus lines (his health as he arrives, full, and after the twelve seconds); BSCombatExpectNear: a live boar
+# stands within the camp's 24 m of him as he arrives.
+# TEST COMMANDS a player does not have: BSCombatClass, BSCombatLevel, BSAITeleportXY, BSNpcGoto.
+# About 95 seconds of game time, 5 pictures (Saved/Tests/quests_boars_idle_*.png).
+# Run (PowerShell): python Tools/run_batch.py --name boars --test quests_boars_idle --zone --timeout 500 --keep "BSCombatExpectDead|BSCombatStatus|health"
+1.0 BSCombatLog 1
+# knight
+2.0 BSNpcGoto oswin 500
+5.5 BSCombatClass cl_knight
+5.7 BSCombatLevel 1
+6.5 BSAITeleportXY -114629 31374
+6.7 BSLook 200 -30
+7.7 BSCombatStatus
+7.8 BSCombatExpectNear cr_furrow_boar 2400
+18.3 shot quests_boars_idle_01_knight_after_twelve_seconds
+18.6 BSCombatStatus
+18.7 BSCombatExpectDead 0
+# archer
+20.0 BSNpcGoto oswin 500
+23.5 BSCombatClass cl_archer
+23.7 BSCombatLevel 1
+24.5 BSAITeleportXY -114629 31374
+24.7 BSLook 200 -30
+25.7 BSCombatStatus
+25.8 BSCombatExpectNear cr_furrow_boar 2400
+36.3 shot quests_boars_idle_02_archer_after_twelve_seconds
+36.6 BSCombatStatus
+36.7 BSCombatExpectDead 0
+# mage
+38.0 BSNpcGoto oswin 500
+41.5 BSCombatClass cl_mage
+41.7 BSCombatLevel 1
+42.5 BSAITeleportXY -114629 31374
+42.7 BSLook 200 -30
+43.7 BSCombatStatus
+43.8 BSCombatExpectNear cr_furrow_boar 2400
+54.3 shot quests_boars_idle_03_mage_after_twelve_seconds
+54.6 BSCombatStatus
+54.7 BSCombatExpectDead 0
+# mender
+56.0 BSNpcGoto oswin 500
+59.5 BSCombatClass cl_mender
+59.7 BSCombatLevel 1
+60.5 BSAITeleportXY -114629 31374
+60.7 BSLook 200 -30
+61.7 BSCombatStatus
+61.8 BSCombatExpectNear cr_furrow_boar 2400
+72.3 shot quests_boars_idle_04_mender_after_twelve_seconds
+72.6 BSCombatStatus
+72.7 BSCombatExpectDead 0
+# skirmisher
+74.0 BSNpcGoto oswin 500
+77.5 BSCombatClass cl_skirmisher
+77.7 BSCombatLevel 1
+78.5 BSAITeleportXY -114629 31374
+78.7 BSLook 200 -30
+79.7 BSCombatStatus
+79.8 BSCombatExpectNear cr_furrow_boar 2400
+90.3 shot quests_boars_idle_05_skirmisher_after_twelve_seconds
+90.6 BSCombatStatus
+90.7 BSCombatExpectDead 0
+93.0 quit

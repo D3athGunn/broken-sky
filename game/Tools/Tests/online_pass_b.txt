@@ -1,0 +1,26 @@
+# Online, two heroes who run past one another: the SECOND client of online_pass (see online_pass_a.txt).
+26.0 BSNetPlace -135301 52660 ground 183.8
+28.3 BSNetStartTogether 2
+28.5 BSDrive 1 0 0 3.2
+33.0 BSNetPlace -135302 52675 ground 183.8
+35.3 BSNetStartTogether 2
+35.5 BSDrive 1 0 0 3.2
+40.0 BSNetPlace -135303 52690 ground 183.8
+42.3 BSNetStartTogether 2
+42.5 BSDrive 1 0 0 3.2
+47.0 BSNetPlace -135304 52705 ground 183.8
+49.3 BSNetStartTogether 2
+49.5 BSDrive 1 0 0 3.2
+54.0 BSNetPlace -135301 52660 ground 183.8
+56.3 BSNetStartTogether 2
+56.5 BSDrive 1 0 0 3.2
+61.0 BSNetPlace -135302 52675 ground 183.8
+63.3 BSNetStartTogether 2
+63.5 BSDrive 1 0 0 3.2
+68.0 BSNetPlace -135303 52690 ground 183.8
+70.3 BSNetStartTogether 2
+70.5 BSDrive 1 0 0 3.2
+75.0 BSNetPlace -135304 52705 ground 183.8
+77.3 BSNetStartTogether 2
+77.5 BSDrive 1 0 0 3.2
+99.0 quit

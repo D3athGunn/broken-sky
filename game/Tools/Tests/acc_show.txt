@@ -1,0 +1,103 @@
+# The accessories in the game (acc-001, 4 Dec 2026), on the test level with Dawnglade's people, as a knight of level 8:
+#   1 Kazrith the shard master's window with his new stock (his five accessories first), the bag beside it;
+#   2 three tooltips: a plain one (the Shardset Ring, his first ware), a trade-off (the Rimcutter's Ring, in the bag's
+#     first slot: health and damage for armour) and one with a special effect (Cragback's Ring, the second slot:
+#     health back on a kill);
+#   3 the character window with a ring, a neck, a belt and a trinket worn (the new ring place is the fifth on the right);
+#   4 the wide bag (the Traveller's Pack) full of accessories: their own icons in the game.
+# Every tooltip's lines are in the log too (BSTipShow). Every BSUIExpect and BSBagExpect writes an Error line when it is
+# not so. Clicks are shares of the window: ware n at 0.5, 0.187 + 0.084 n; a bag slot (286 x 316) at 0.150 + 0.175 c,
+# 0.272 + 0.158 r. About 26 seconds; 6 pictures Saved/Tests/acc_show_*.png.
+# Run: python Tools/run_batch.py --name acc_show --test acc_show --timeout 300 --keep 'BSUIExpect|BSBagExpect|BSTipShow|rror'
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSNpcStart dawnglade
+1.2 BSNpcClass cl_knight
+1.3 BSCombatClass cl_knight
+1.4 BSCombatLevel 8
+1.5 BSBagMoney 400
+1.6 BSNpcGoto kazrith 280
+# ---- 1. Kazrith's stock.
+2.8 BSNpcTalk kazrith
+3.9 BSUIExpect vendor open
+3.9 BSUIExpect bag open
+4.0 BSUIState
+4.2 shot acc_show_01_kazrith_stock
+# ---- 2. Three tooltips: his first ware, then two rings in the bag.
+4.8 BSUIHover vendor 0.5 0.187
+5.8 BSUIState
+6.0 shot acc_show_02_tooltip_plain
+6.4 BSUIHover off
+6.6 BSBagGive it_rimcutters_ring 1
+6.7 BSBagGive it_cragbacks_ring 1
+6.8 BSBagExpect count.it_rimcutters_ring 1
+6.8 BSBagExpect count.it_cragbacks_ring 1
+7.2 BSUIHover bag 0.150 0.272
+8.2 BSUIState
+8.4 shot acc_show_03_tooltip_tradeoff
+8.8 BSUIHover bag 0.325 0.272
+9.8 BSUIState
+10.0 shot acc_show_04_tooltip_special
+10.4 BSUIHover off
+10.5 BSTipShow it_shardset_ring
+10.6 BSTipShow it_rimcutters_ring
+10.7 BSTipShow it_cragbacks_ring
+11.0 BSUIKey Escape
+# ---- 3. Worn: a ring, a neck, a belt and a trinket, in the character window.
+11.6 BSBagUse it_cragbacks_ring
+11.7 BSBagGive it_foremans_chain 1
+11.8 BSBagUse it_foremans_chain
+11.9 BSBagGive it_bruggas_ironbound_belt 1
+12.0 BSBagUse it_bruggas_ironbound_belt
+12.1 BSBagGive it_cragheart_shard 1
+12.2 BSBagUse it_cragheart_shard
+12.4 BSBagExpect worn.ring it_cragbacks_ring
+12.4 BSBagExpect worn.neck it_foremans_chain
+12.4 BSBagExpect worn.belt it_bruggas_ironbound_belt
+12.4 BSBagExpect worn.trinket it_cragheart_shard
+12.6 BSUIWindow character 1
+12.7 BSUIWindow bag 1
+13.6 BSUIState
+13.8 shot acc_show_05_character_worn
+# ---- 4. The wide bag full of accessories.
+14.4 BSUIKey Escape
+14.6 BSBagTake it_rimcutters_ring 9
+14.8 BSBagGive it_travellers_pack 1
+15.0 BSBagUse it_travellers_pack
+15.4 BSBagGive it_shardset_ring 1
+15.45 BSBagGive it_wire_bound_shard 1
+15.5 BSBagGive it_liftstone_pendant 1
+15.55 BSBagGive it_setters_loupe 1
+15.6 BSBagGive it_riftglass_ring 1
+15.65 BSBagGive it_good_leather_belt 1
+15.7 BSBagGive it_copper_band 1
+15.75 BSBagGive it_bannerhouse_sash 1
+15.8 BSBagGive it_silkweave_girdle 1
+15.85 BSBagGive it_rimside_locket 1
+15.9 BSBagGive it_milestone_ring 1
+15.95 BSBagGive it_peddlers_lucky_knot 1
+16.0 BSBagGive it_lamplighters_torc 1
+16.05 BSBagGive it_lampbearers_girdle 1
+16.1 BSBagGive it_whitehorn_pendant 1
+16.15 BSBagGive it_crownwater_ring 1
+16.2 BSBagGive it_spireglass_pendant 1
+16.25 BSBagGive it_blue_roof_bell 1
+16.3 BSBagGive it_highcrown_signet 1
+16.35 BSBagGive it_reeves_badge 1
+16.4 BSBagGive it_neighbours_ring 1
+16.45 BSBagGive it_tusk_toggle 1
+16.5 BSBagGive it_kitchen_cord 1
+16.55 BSBagGive it_sixth_chair_ring 1
+16.6 BSBagGive it_stirrup_charm 1
+16.65 BSBagGive it_drift_pebble 1
+16.7 BSBagGive it_tine_pendant 1
+16.75 BSBagGive it_wyrmling_scale_ring 1
+16.8 BSBagGive it_shadefang_charm 1
+16.85 BSBagGive it_humming_lodestone 1
+16.9 BSBagGive it_rimcutters_ring 1
+17.4 BSBagExpect slots 48
+17.5 BSUIWindow bag 1
+18.6 BSUIState
+18.8 shot acc_show_06_bag_of_accessories
+19.6 BSUIKey Escape
+20.0 quit

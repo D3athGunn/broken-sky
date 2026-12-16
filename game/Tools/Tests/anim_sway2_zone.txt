@@ -1,0 +1,195 @@
+# Read: every BSSwayExpect line ends in yes; each BSSwayWatch line says whom the camera went with and how fast he
+2.0 BSSwayLog 1
+2.1 BSAISpawn 0
+2.3 BSGear cl_knight 1
+2.5 BSAITeleport pl_riftway_gate 0 0
+12.0 BSWhere
+12.2 BSSwayWho
+# ---- the hero's cloak along the road: a run, seen from his right and a little behind
+12.5 BSSwayCam 115 470 140 100
+13.0 BSSwayMark
+13.1 BSDrive 1 0 0 3.2
+15.0 BSSlomo 0.1
+15.02 shot anim_sway2_zone_run_1
+15.12 shot anim_sway2_zone_run_2
+15.22 shot anim_sway2_zone_run_3
+15.32 shot anim_sway2_zone_run_4
+15.42 shot anim_sway2_zone_run_5
+15.52 shot anim_sway2_zone_run_6
+15.62 shot anim_sway2_zone_run_7
+15.72 shot anim_sway2_zone_run_8
+15.76 BSSwayStatus
+15.8 BSSlomo 1
+# ---- a turn at a run, from behind
+16.4 BSSwayCam 180 430 190 100
+16.6 BSDrive 1 0 1 2.6
+17.6 BSSlomo 0.1
+17.62 shot anim_sway2_zone_turn_1
+17.72 shot anim_sway2_zone_turn_2
+17.82 shot anim_sway2_zone_turn_3
+17.92 shot anim_sway2_zone_turn_4
+18.02 shot anim_sway2_zone_turn_5
+18.12 shot anim_sway2_zone_turn_6
+18.22 shot anim_sway2_zone_turn_7
+18.32 shot anim_sway2_zone_turn_8
+18.4 BSSlomo 1
+# ---- the stop: the drive ends at 19.2
+18.9 BSSwayCam 115 470 140 100
+19.14 BSSlomo 0.1
+19.2 shot anim_sway2_zone_stop_1
+19.3 shot anim_sway2_zone_stop_2
+19.4 shot anim_sway2_zone_stop_3
+19.5 shot anim_sway2_zone_stop_4
+19.6 shot anim_sway2_zone_stop_5
+19.7 shot anim_sway2_zone_stop_6
+19.8 shot anim_sway2_zone_stop_7
+19.9 shot anim_sway2_zone_stop_8
+20.0 BSSlomo 1
+22.4 BSSwayStatus
+22.5 BSSwayExpect cloak rest 0 1.5
+22.6 BSSwayExpect cloak deep_max 0 10
+# ---- the hero at the gallop on the road
+23.0 BSMount RidingHorse
+25.6 BSSwayCam 110 620 150 110
+25.8 BSDrive 1 0 0 5.5
+28.3 BSSwayMark
+28.4 BSSlomo 0.1
+28.42 shot anim_sway2_zone_gallop_1
+28.52 shot anim_sway2_zone_gallop_2
+28.62 shot anim_sway2_zone_gallop_3
+28.72 shot anim_sway2_zone_gallop_4
+28.82 shot anim_sway2_zone_gallop_5
+28.92 shot anim_sway2_zone_gallop_6
+29.02 shot anim_sway2_zone_gallop_7
+29.12 shot anim_sway2_zone_gallop_8
+29.16 BSSwayCam 0 0 0 0
+29.22 shot anim_sway2_zone_gallop_game_1
+29.32 shot anim_sway2_zone_gallop_game_2
+29.36 BSSwayStatus
+29.37 BSSwayExpect cloak stream 0.9 1
+29.38 BSSwayExpect cloak under_min 12 75
+29.39 BSSwayExpect cloak deep_max 0 10
+29.4 BSSlomo 1
+34.4 BSSwayExpect cloak rest 0 1.5
+34.5 BSWhere
+34.6 BSDismount
+# ---- among the people and the AI players at Dawnglade's square
+37.2 BSAITeleport pl_dawnglade_square 600 400
+45.0 BSSwayWho
+45.1 BSSwayCost
+45.2 BSSwaySeen
+# a draconid's tail
+46.4 BSSwayWatch Draconid tail 100 420 120 90 2
+46.8 BSSlomo 0.1
+46.82 shot anim_sway2_zone_tail_1
+46.92 shot anim_sway2_zone_tail_2
+47.02 shot anim_sway2_zone_tail_3
+47.12 shot anim_sway2_zone_tail_4
+47.22 shot anim_sway2_zone_tail_5
+47.32 shot anim_sway2_zone_tail_6
+47.42 shot anim_sway2_zone_tail_7
+47.52 shot anim_sway2_zone_tail_8
+47.56 BSSwayStatus
+47.6 BSSlomo 1
+47.7 BSSwaySeen
+# an elf's hair
+48.9 BSSwayWatch Elf hair 100 250 150 140 2
+49.3 BSSlomo 0.1
+49.32 shot anim_sway2_zone_hair_1
+49.42 shot anim_sway2_zone_hair_2
+49.52 shot anim_sway2_zone_hair_3
+49.62 shot anim_sway2_zone_hair_4
+49.72 shot anim_sway2_zone_hair_5
+49.82 shot anim_sway2_zone_hair_6
+49.92 shot anim_sway2_zone_hair_7
+50.02 shot anim_sway2_zone_hair_8
+50.06 BSSwayStatus
+50.1 BSSlomo 1
+50.2 BSSwaySeen
+# an AI player in a cloak (the light elf man is the one hero body with a cloak)
+51.4 BSSwayWatch SK_LightElfM cloak 115 430 130 100 2
+51.8 BSSlomo 0.1
+51.82 shot anim_sway2_zone_aicloak_1
+51.92 shot anim_sway2_zone_aicloak_2
+52.02 shot anim_sway2_zone_aicloak_3
+52.12 shot anim_sway2_zone_aicloak_4
+52.22 shot anim_sway2_zone_aicloak_5
+52.32 shot anim_sway2_zone_aicloak_6
+52.42 shot anim_sway2_zone_aicloak_7
+52.52 shot anim_sway2_zone_aicloak_8
+52.56 BSSwayStatus
+52.6 BSSlomo 1
+# ---- a warden of the Watch: at the gate, where Hegga and her wardens are
+53.0 BSSwayCam 0 0 0 0
+53.2 BSNpcGoto hegga 900
+58.0 BSSwaySeen
+59.2 BSSwayWatch TownWarden cloak 120 420 120 100 2
+59.6 BSSlomo 0.1
+59.62 shot anim_sway2_zone_warden_1
+59.72 shot anim_sway2_zone_warden_2
+59.82 shot anim_sway2_zone_warden_3
+59.92 shot anim_sway2_zone_warden_4
+60.02 shot anim_sway2_zone_warden_5
+60.12 shot anim_sway2_zone_warden_6
+60.22 shot anim_sway2_zone_warden_7
+60.32 shot anim_sway2_zone_warden_8
+60.36 BSSwayStatus
+60.4 BSSlomo 1
+# ---- AI riders: ten set off on a ride; the camera goes with the nearest horse that moves
+60.6 BSSwayCam 0 0 0 0
+60.8 BSAITeleport pl_riftway_gate 0 0
+61.0 BSAIRide 10
+70.0 BSSwaySeen
+71.2 BSSwayWatch SK_RidingHorse tail 100 640 150 110 2
+71.6 BSSlomo 0.1
+71.62 shot anim_sway2_zone_airider_1
+71.72 shot anim_sway2_zone_airider_2
+71.82 shot anim_sway2_zone_airider_3
+71.92 shot anim_sway2_zone_airider_4
+72.02 shot anim_sway2_zone_airider_5
+72.12 shot anim_sway2_zone_airider_6
+72.22 shot anim_sway2_zone_airider_7
+72.32 shot anim_sway2_zone_airider_8
+72.36 BSSwayStatus
+72.4 BSSlomo 1
+# ---- what could snap: a draconid hero put 8 m ahead in the middle of a run; then getting on a mount
+72.6 BSSwayCam 0 0 0 0
+72.8 BSBody draconid m
+73.4 BSGear cl_knight 1
+73.6 BSSwayCam 100 430 110 100
+74.0 BSDrive 1 0 0 3.0
+75.6 BSSlomo 0.1
+75.62 shot anim_sway2_zone_jolt_1
+75.7 BSSwayMark
+75.72 BSSwayJolt 800
+75.74 shot anim_sway2_zone_jolt_2
+75.84 shot anim_sway2_zone_jolt_3
+75.94 shot anim_sway2_zone_jolt_4
+76.04 shot anim_sway2_zone_jolt_5
+76.08 BSSwayStatus
+76.1 BSSwayExpect tail offset_max 0 30
+76.12 BSSlomo 1
+79.6 BSSwayExpect tail rest 0 1.5
+79.8 BSSwayCam 100 560 130 110
+80.0 BSSwayMark
+80.2 BSMount RidingHorse
+80.22 BSSlomo 0.1
+80.3 shot anim_sway2_zone_mount_1
+80.5 shot anim_sway2_zone_mount_2
+80.7 shot anim_sway2_zone_mount_3
+80.9 shot anim_sway2_zone_mount_4
+81.1 shot anim_sway2_zone_mount_5
+81.3 shot anim_sway2_zone_mount_6
+81.5 shot anim_sway2_zone_mount_7
+81.7 shot anim_sway2_zone_mount_8
+81.74 BSSwayStatus
+81.8 BSSlomo 1
+# counted afresh once he sits: the clip that swings him into the saddle carries the tail through the horse's back
+# (17 cm on 21 Nov), and the tail's narrow limits do not let it go round
+83.2 BSSwayMark
+84.5 BSSwayExpect tail rest 0 1.5
+84.6 BSSwayExpect tail deep_max 0 10
+84.7 shot anim_sway2_zone_mount_9_rest
+84.9 BSDismount
+87.5 BSSwayCam 0 0 0 0
+88.0 quit

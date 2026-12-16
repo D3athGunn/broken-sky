@@ -1,0 +1,26 @@
+# Furrows and Tusks as a new hero meets it: a level 1 knight (level 2 if he did the two village quests first) at the
+# edge of a camp of eight boars that stroll and rush, as the barley field has them, six to kill. The hero is played by
+# the test's hands (BSQuestFight): the nearest boar, into reach, every skill that is ready, out of a rush's line at its
+# tell, rest between fights. What to read: the BSQuestFight lines (how long each boar took, health lost, the lowest
+# health, rushes stepped out of) and whether he lived. An Error here is a finding about balance, not a broken test.
+# About 320 seconds of game time at most.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/quests_balance.txt -Width 1920 -Height 1080 -TimeoutSeconds 600
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.0 BSCombatLog 1
+1.2 BSNpcStart pl_barley_field
+1.4 BSCombatClass cl_knight
+1.6 BSTeleport -6000 0 100 0
+1.8 BSAIZoom -3
+2.0 BSQuestStart furrows_and_tusks
+# The camp: eight boars within 40 m of a point 60 m east of the hero, so that he stands at its edge.
+2.4 BSCombatCamp cr_furrow_boar 8 4000 6000
+4.0 BSCombatStatus
+4.4 BSQuestFight cr_furrow_boar 6 300 0 0
+30.0 shot quests_balance_01_level_1_knight
+120.0 BSQuestStatus 0
+120.2 shot quests_balance_02_two_minutes_in
+306.0 BSQuestStatus 0
+306.2 BSCombatStatus
+306.4 shot quests_balance_03_the_end
+307.0 quit

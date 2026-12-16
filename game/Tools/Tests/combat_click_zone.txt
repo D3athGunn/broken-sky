@@ -1,0 +1,15 @@
+# Run: python Tools/run_batch.py --name click --test combat_click_zone --zone --timeout 600 --last 60 --keep "BSCombatClickTest|Interface: a left click|attack is over|Click"
+# Read: "BSCombatClickTest <case>: yes, ..." for every case; the last line "BSCombatClickTest: done, N yes and 0 NO".
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSUIDebug 1
+1.4 BSUIHelpForget 0
+1.8 BSQuestDone the_reeves_welcome
+2.0 BSAIClear
+2.2 BSAITeleportXY -143400 54300
+2.8 BSLook 194 -8
+4.0 BSStop
+4.2 BSCombatClear
+5.0 BSCombatClickTest combat_click 1 0
+# The test ends the game three seconds after its last line; this is the longest it may take.
+150 quit

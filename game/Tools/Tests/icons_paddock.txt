@@ -1,0 +1,192 @@
+0.40 BSAIClear
+0.50 BSUIScale 1.0
+0.60 BSUIOwnPlate 0
+0.65 BSUIHelpForget 0
+0.70 BSDev time own
+1.00 BSQuestDone the_reeves_welcome
+1.10 BSQuestDone know_your_neighbours
+1.20 BSQuestDone supper_round
+1.30 BSCombatLevel 3
+2.00 BSQuestStart a_mount_of_your_own
+2.40 BSQuestCount a_mount_of_your_own o1 4
+3.00 BSGroundGo -121150 47880 180
+5.00 BSWhere
+5.20 BSLook 180 -4
+9.00 BSUIMarks
+9.50 shot ic_paddock_still
+10.00 BSUIIconWatch 14 paddock_turn
+10.20 BSLook 180 -4
+10.30 BSLook 179 -4
+10.40 BSLook 178 -4
+10.50 BSLook 177 -4
+10.60 BSLook 176 -4
+10.70 BSLook 175 -4
+10.80 BSLook 174 -4
+10.90 BSLook 173 -4
+11.00 BSLook 172 -4
+11.10 BSLook 171 -4
+11.20 BSLook 170 -4
+11.30 BSLook 169 -4
+11.40 BSLook 168 -4
+11.50 BSLook 167 -4
+11.60 BSLook 166 -4
+11.70 BSLook 165 -4
+11.80 BSLook 164 -4
+11.90 BSLook 163 -4
+12.00 BSLook 162 -4
+12.10 BSLook 161 -4
+12.20 BSLook 160 -4
+12.30 BSLook 159 -4
+12.40 BSLook 158 -4
+12.50 BSLook 157 -4
+12.60 BSLook 156 -4
+12.70 BSLook 155 -4
+12.80 BSLook 154 -4
+12.90 BSLook 153 -4
+13.00 BSLook 152 -4
+13.10 BSLook 151 -4
+13.20 BSLook 150 -4
+13.30 BSLook 151 -4
+13.40 BSLook 152 -4
+13.50 BSLook 153 -4
+13.60 BSLook 154 -4
+13.70 BSLook 155 -4
+13.80 BSLook 156 -4
+13.90 BSLook 157 -4
+14.00 BSLook 158 -4
+14.10 BSLook 159 -4
+14.20 BSLook 160 -4
+14.30 BSLook 161 -4
+14.40 BSLook 162 -4
+14.50 BSLook 163 -4
+14.60 BSLook 164 -4
+14.70 BSLook 165 -4
+14.80 BSLook 166 -4
+14.90 BSLook 167 -4
+15.00 BSLook 168 -4
+15.10 BSLook 169 -4
+15.20 BSLook 170 -4
+15.30 BSLook 171 -4
+15.40 BSLook 172 -4
+15.50 BSLook 173 -4
+15.60 BSLook 174 -4
+15.70 BSLook 175 -4
+15.80 BSLook 176 -4
+15.90 BSLook 177 -4
+16.00 BSLook 178 -4
+16.10 BSLook 179 -4
+16.20 BSLook 180 -4
+16.30 BSLook -179 -4
+16.40 BSLook -178 -4
+16.50 BSLook -177 -4
+16.60 BSLook -176 -4
+16.70 BSLook -175 -4
+16.80 BSLook -174 -4
+16.90 BSLook -173 -4
+17.00 BSLook -172 -4
+17.10 BSLook -171 -4
+17.20 BSLook -170 -4
+17.30 BSLook -169 -4
+17.40 BSLook -168 -4
+17.50 BSLook -167 -4
+17.60 BSLook -166 -4
+17.70 BSLook -165 -4
+17.80 BSLook -164 -4
+17.90 BSLook -163 -4
+18.00 BSLook -162 -4
+18.10 BSLook -161 -4
+18.20 BSLook -160 -4
+18.30 BSLook -159 -4
+18.40 BSLook -158 -4
+18.50 BSLook -157 -4
+18.60 BSLook -156 -4
+18.70 BSLook -155 -4
+18.80 BSLook -154 -4
+18.90 BSLook -153 -4
+19.00 BSLook -152 -4
+19.10 BSLook -151 -4
+19.20 BSLook -150 -4
+19.30 BSLook -150 -4
+19.40 BSLook -151 -4
+19.50 BSLook -152 -4
+19.60 BSLook -153 -4
+19.70 BSLook -154 -4
+19.80 BSLook -155 -4
+19.90 BSLook -156 -4
+20.00 BSLook -157 -4
+20.10 BSLook -158 -4
+20.20 BSLook -159 -4
+20.30 BSLook -160 -4
+20.40 BSLook -161 -4
+20.50 BSLook -162 -4
+20.60 BSLook -163 -4
+20.70 BSLook -164 -4
+20.80 BSLook -165 -4
+20.90 BSLook -166 -4
+21.00 BSLook -167 -4
+21.10 BSLook -168 -4
+21.20 BSLook -169 -4
+21.30 BSLook -170 -4
+21.40 BSLook -171 -4
+21.50 BSLook -172 -4
+21.60 BSLook -173 -4
+21.70 BSLook -174 -4
+21.80 BSLook -175 -4
+21.90 BSLook -176 -4
+22.00 BSLook -177 -4
+22.10 BSLook -178 -4
+22.20 BSLook -179 -4
+24.50 BSUIIconWatch 20 paddock_still
+45.50 BSLook 156 -4
+45.65 shot ic_paddock_f00
+46.00 BSLook 158 -4
+46.15 shot ic_paddock_f01
+46.50 BSLook 160 -4
+46.65 shot ic_paddock_f02
+47.00 BSLook 162 -4
+47.15 shot ic_paddock_f03
+47.50 BSLook 164 -4
+47.65 shot ic_paddock_f04
+48.00 BSLook 166 -4
+48.15 shot ic_paddock_f05
+48.50 BSLook 168 -4
+48.65 shot ic_paddock_f06
+49.00 BSLook 170 -4
+49.15 shot ic_paddock_f07
+49.50 BSLook 172 -4
+49.65 shot ic_paddock_f08
+50.00 BSLook 174 -4
+50.15 shot ic_paddock_f09
+50.50 BSLook 176 -4
+50.65 shot ic_paddock_f10
+51.00 BSLook 178 -4
+51.15 shot ic_paddock_f11
+51.50 BSLook 180 -4
+51.65 shot ic_paddock_f12
+52.00 BSLook -178 -4
+52.15 shot ic_paddock_f13
+52.50 BSLook -176 -4
+52.65 shot ic_paddock_f14
+53.00 BSLook -174 -4
+53.15 shot ic_paddock_f15
+53.50 BSLook -172 -4
+53.65 shot ic_paddock_f16
+54.00 BSLook -170 -4
+54.15 shot ic_paddock_f17
+54.50 BSLook -168 -4
+54.65 shot ic_paddock_f18
+55.00 BSLook -166 -4
+55.15 shot ic_paddock_f19
+55.50 BSLook -164 -4
+55.65 shot ic_paddock_f20
+56.00 BSLook -162 -4
+56.15 shot ic_paddock_f21
+56.50 BSLook -160 -4
+56.65 shot ic_paddock_f22
+57.00 BSLook -158 -4
+57.15 shot ic_paddock_f23
+57.50 BSLook 180 -20
+58.50 BSGroundGo -121600 47900 180
+60.50 BSLook 180 -4
+61.50 shot ic_paddock_near
+62.50 quit

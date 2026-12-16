@@ -1,0 +1,58 @@
+# Read: `script ran to its end: True`, eight BSPerf lines a start.
+0.2   BSGraphicsPreset 3
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+1.2   ShowFlag.LightFunctions 0
+1.5   BSDev time own
+3.0   BSTeleport 83203 108096 2438 -81
+11.0  BSLook -81 -8
+14.0  BSPerf 8
+22.5  BSPerfCount
+22.6  shot perf_l9_01
+# window 2: Epic, the zigzag's first turn
+23.0  BSTeleport 98320 9575 9141 -137
+31.0  BSLook -137 -6
+34.0  BSPerf 8
+42.5  BSPerfCount
+42.6  shot perf_l9_02
+# window 3: Epic, the south edge
+43.0  BSTeleport 91000 120000 2623 90
+51.0  BSLook 90 -6
+54.0  BSPerf 8
+62.5  BSPerfCount
+62.6  shot perf_l9_03
+# window 4: Epic, the ramp's middle
+63.0  BSTeleport 138203 27684 12488 -131
+71.0  BSLook -131 -6
+74.0  BSPerf 8
+82.5  BSPerfCount
+82.6  shot perf_l9_04
+83.0  BSGraphicsPreset 0
+83.5  BSGraphics
+84.0  BSTeleport 83203 108096 2438 -81
+92.0  BSLook -81 -8
+95.0  BSPerf 8
+103.5 BSPerfCount
+103.6 shot perf_l9_05
+# window 6: Low, the zigzag's first turn
+104.0 BSTeleport 98320 9575 9141 -137
+112.0 BSLook -137 -6
+115.0 BSPerf 8
+123.5 BSPerfCount
+123.6 shot perf_l9_06
+# window 7: Low, the south edge
+124.0 BSTeleport 91000 120000 2623 90
+132.0 BSLook 90 -6
+135.0 BSPerf 8
+143.5 BSPerfCount
+143.6 shot perf_l9_07
+# window 8: Low, the ramp's middle
+144.0 BSTeleport 138203 27684 12488 -131
+152.0 BSLook -131 -6
+155.0 BSPerf 8
+163.5 BSPerfCount
+163.6 shot perf_l9_08
+164.0 BSGraphicsPreset 3
+164.5 ShowFlag.LightFunctions 2
+165.0 quit

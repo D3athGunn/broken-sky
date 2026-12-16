@@ -1,0 +1,16 @@
+# Online, piece OO (lane light, 14 Dec 2026): the film of the beasts that a player sees from afar. The FIRST client's script.
+# Played twice by Tools/Online/film_two.py, the old way (-ServerArgs '-ExecCmds="bs.OldWay.ServerSleep 2"') and the new. Both
+# heroes stand 80 m from the middle of the barley field's camp, as in online_creature_live. Each window looks at the field from
+# over its own hero through a long lens, so that a beast 55 m away can be seen at all.
+2.00 EnableCheats
+3.00 BSNetWatch 0
+8.00 BSNetPlace -106629 31374 ground 180
+8.50 BSNetPlaceOther -106629 32574 ground 180
+20.00 BSPhotoCamOver -107100 31374 330 180 -4 0 22
+30.00 BSNetUnit film_1 Furrow_Boar
+32.00 shot online_creature_film_a_32
+50.00 shot online_creature_film_a_50
+68.00 shot online_creature_film_a_68
+76.00 BSNetUnit film_2 Furrow_Boar
+78.00 BSNetStartTogether 2
+80.00 quit

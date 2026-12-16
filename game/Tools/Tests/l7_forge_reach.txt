@@ -1,0 +1,188 @@
+0.3    BSUIScale 1.0
+0.5    BSUIShow all 0
+0.8    BSCombatClass cl_knight
+0.9    BSBody human m cl_knight
+1.2    BSAIClear
+1.4    BSGraphicsPreset 3
+1.7    fx.EnableNiagaraLightRendering
+1.9    ShowFlag.LightFunctions 0
+2.1    fx.EnableNiagaraLightRendering
+2.3    BSVfxPlaces
+2.8    BSAITeleportXY -137300 53000
+5.3    BSWhere
+5.6    BSLook 128 -12
+6.8    shot l7r_max_at_a
+7.4    shot l7r_max_at_b
+8.0    shot l7r_max_at_c
+8.6    shot l7r_max_at_d
+9.2    fx.EnableNiagaraLightRendering 0
+10.4   shot l7r_max_at_nofxlight
+10.9   ShowFlag.Niagara 0
+12.1   shot l7r_max_at_nofx
+12.6   ShowFlag.Niagara 2
+12.7   fx.EnableNiagaraLightRendering 1
+12.8   ShowFlag.PointLights 0
+14.2   shot l7r_max_at_nopoint
+14.7   ShowFlag.PointLights 2
+15.0   BSLook 38 -12
+16.2   shot l7r_max_left_a
+16.8   shot l7r_max_left_b
+17.4   shot l7r_max_left_c
+18.0   shot l7r_max_left_d
+18.6   fx.EnableNiagaraLightRendering 0
+19.8   shot l7r_max_left_nofxlight
+20.3   ShowFlag.Niagara 0
+21.5   shot l7r_max_left_nofx
+22.0   ShowFlag.Niagara 2
+22.1   fx.EnableNiagaraLightRendering 1
+22.2   ShowFlag.PointLights 0
+23.6   shot l7r_max_left_nopoint
+24.1   ShowFlag.PointLights 2
+24.4   BSLook -142 -12
+25.6   shot l7r_max_right_a
+26.2   shot l7r_max_right_b
+26.8   shot l7r_max_right_c
+27.4   shot l7r_max_right_d
+28.0   fx.EnableNiagaraLightRendering 0
+29.2   shot l7r_max_right_nofxlight
+29.7   ShowFlag.Niagara 0
+30.9   shot l7r_max_right_nofx
+31.4   ShowFlag.Niagara 2
+31.5   fx.EnableNiagaraLightRendering 1
+31.6   ShowFlag.PointLights 0
+33.0   shot l7r_max_right_nopoint
+33.5   ShowFlag.PointLights 2
+34.0   BSAITeleportXY -139778 56168
+36.5   BSWhere
+36.8   BSLook 128 -12
+38.0   shot l7r_d15_at_a
+38.6   shot l7r_d15_at_b
+39.2   shot l7r_d15_at_c
+39.8   shot l7r_d15_at_d
+40.4   fx.EnableNiagaraLightRendering 0
+41.6   shot l7r_d15_at_nofxlight
+42.1   ShowFlag.Niagara 0
+43.3   shot l7r_d15_at_nofx
+43.8   ShowFlag.Niagara 2
+43.9   fx.EnableNiagaraLightRendering 1
+44.0   ShowFlag.PointLights 0
+45.4   shot l7r_d15_at_nopoint
+45.9   ShowFlag.PointLights 2
+46.2   BSLook 38 -12
+47.4   shot l7r_d15_left_a
+48.0   shot l7r_d15_left_b
+48.6   shot l7r_d15_left_c
+49.2   shot l7r_d15_left_d
+49.8   fx.EnableNiagaraLightRendering 0
+51.0   shot l7r_d15_left_nofxlight
+51.5   ShowFlag.Niagara 0
+52.7   shot l7r_d15_left_nofx
+53.2   ShowFlag.Niagara 2
+53.3   fx.EnableNiagaraLightRendering 1
+53.4   ShowFlag.PointLights 0
+54.8   shot l7r_d15_left_nopoint
+55.3   ShowFlag.PointLights 2
+55.6   BSLook -142 -12
+56.8   shot l7r_d15_right_a
+57.4   shot l7r_d15_right_b
+58.0   shot l7r_d15_right_c
+58.6   shot l7r_d15_right_d
+59.2   fx.EnableNiagaraLightRendering 0
+60.4   shot l7r_d15_right_nofxlight
+60.9   ShowFlag.Niagara 0
+62.1   shot l7r_d15_right_nofx
+62.6   ShowFlag.Niagara 2
+62.7   fx.EnableNiagaraLightRendering 1
+62.8   ShowFlag.PointLights 0
+64.2   shot l7r_d15_right_nopoint
+64.7   ShowFlag.PointLights 2
+65.2   BSAITeleportXY -138854 54986
+67.7   BSWhere
+68.0   BSLook 128 -12
+69.2   shot l7r_d30_at_a
+69.8   shot l7r_d30_at_b
+70.4   shot l7r_d30_at_c
+71.0   shot l7r_d30_at_d
+71.6   fx.EnableNiagaraLightRendering 0
+72.8   shot l7r_d30_at_nofxlight
+73.3   ShowFlag.Niagara 0
+74.5   shot l7r_d30_at_nofx
+75.0   ShowFlag.Niagara 2
+75.1   fx.EnableNiagaraLightRendering 1
+75.2   ShowFlag.PointLights 0
+76.6   shot l7r_d30_at_nopoint
+77.1   ShowFlag.PointLights 2
+77.4   BSLook 38 -12
+78.6   shot l7r_d30_left_a
+79.2   shot l7r_d30_left_b
+79.8   shot l7r_d30_left_c
+80.4   shot l7r_d30_left_d
+81.0   fx.EnableNiagaraLightRendering 0
+82.2   shot l7r_d30_left_nofxlight
+82.7   ShowFlag.Niagara 0
+83.9   shot l7r_d30_left_nofx
+84.4   ShowFlag.Niagara 2
+84.5   fx.EnableNiagaraLightRendering 1
+84.6   ShowFlag.PointLights 0
+86.0   shot l7r_d30_left_nopoint
+86.5   ShowFlag.PointLights 2
+86.8   BSLook -142 -12
+88.0   shot l7r_d30_right_a
+88.6   shot l7r_d30_right_b
+89.2   shot l7r_d30_right_c
+89.8   shot l7r_d30_right_d
+90.4   fx.EnableNiagaraLightRendering 0
+91.6   shot l7r_d30_right_nofxlight
+92.1   ShowFlag.Niagara 0
+93.3   shot l7r_d30_right_nofx
+93.8   ShowFlag.Niagara 2
+93.9   fx.EnableNiagaraLightRendering 1
+94.0   ShowFlag.PointLights 0
+95.4   shot l7r_d30_right_nopoint
+95.9   ShowFlag.PointLights 2
+96.4   BSAITeleportXY -134541 49473
+98.9   BSWhere
+99.2   BSLook 128 -12
+100.4  shot l7r_d100_at_a
+101.0  shot l7r_d100_at_b
+101.6  shot l7r_d100_at_c
+102.2  shot l7r_d100_at_d
+102.8  fx.EnableNiagaraLightRendering 0
+104.0  shot l7r_d100_at_nofxlight
+104.5  ShowFlag.Niagara 0
+105.7  shot l7r_d100_at_nofx
+106.2  ShowFlag.Niagara 2
+106.3  fx.EnableNiagaraLightRendering 1
+106.4  ShowFlag.PointLights 0
+107.8  shot l7r_d100_at_nopoint
+108.3  ShowFlag.PointLights 2
+108.6  BSLook 38 -12
+109.8  shot l7r_d100_left_a
+110.4  shot l7r_d100_left_b
+111.0  shot l7r_d100_left_c
+111.6  shot l7r_d100_left_d
+112.2  fx.EnableNiagaraLightRendering 0
+113.4  shot l7r_d100_left_nofxlight
+113.9  ShowFlag.Niagara 0
+115.1  shot l7r_d100_left_nofx
+115.6  ShowFlag.Niagara 2
+115.7  fx.EnableNiagaraLightRendering 1
+115.8  ShowFlag.PointLights 0
+117.2  shot l7r_d100_left_nopoint
+117.7  ShowFlag.PointLights 2
+118.0  BSLook -142 -12
+119.2  shot l7r_d100_right_a
+119.8  shot l7r_d100_right_b
+120.4  shot l7r_d100_right_c
+121.0  shot l7r_d100_right_d
+121.6  fx.EnableNiagaraLightRendering 0
+122.8  shot l7r_d100_right_nofxlight
+123.3  ShowFlag.Niagara 0
+124.5  shot l7r_d100_right_nofx
+125.0  ShowFlag.Niagara 2
+125.1  fx.EnableNiagaraLightRendering 1
+125.2  ShowFlag.PointLights 0
+126.6  shot l7r_d100_right_nopoint
+127.1  ShowFlag.PointLights 2
+128.1  BSLight
+128.6  quit

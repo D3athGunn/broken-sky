@@ -1,0 +1,29 @@
+#! -Extra -BSLanguage=ru
+# villages-001: the hamlets' names in the second language, read from the game's own lines and not from pictures
+0.5   BSUIScale 1.0
+0.8   BSAIOnline 0
+1.0   BSCombatClass cl_knight
+1.2   BSLanguageExpect ru
+1.3   BSTextLookup Sheafton 1
+1.4   BSTextLookup Hewnwood 1
+1.5   BSTextLookup Fleecefold 1
+1.6   BSTextLookup The_Rope_Bridge 1
+1.7   BSTextLookup Sheafton_Notice_Board 1
+1.8   BSTextLookup Hewnwood_Notice_Board 1
+1.9   BSTextLookup Fleecefold_Notice_Board 1
+2.0   BSDev goto 10025 -57100 -123
+9.0   BSUIState
+9.5   BSQuestGoto ob_sheafton_notice_board 1 220 241
+11.0  BSBoardStatus bd_sheafton
+12.0  BSDev goto -60750 -8650 -100
+19.0  BSUIState
+19.5  BSQuestGoto ob_hewnwood_notice_board 1 220 256
+21.0  BSBoardStatus bd_hewnwood
+22.0  BSDev goto 113575 92850 49
+29.0  BSUIState
+29.5  BSQuestGoto ob_fleecefold_notice_board 1 220 54
+31.0  BSBoardStatus bd_fleecefold
+32.0  BSAITeleport pl_rope_bridge 0 0
+38.0  BSUIState
+38.5  BSUICuts expect 0 0
+39.0  quit

@@ -1,0 +1,38 @@
+#     Vaenor: his standing feet's slide.
+# Run: pwsh -File Tools/Online/run_online.ps1 -Test demon_online_stomp -Port 7793
+2.0 EnableCheats
+3.0 BSNetWatch 0
+20.0 BSDemonSet 31 0 0
+21.0 BSNetPlace -81647 -8136 ground 300
+47.0 BSDemonExpect stones 5
+47.2 BSDemonMeasure 1
+47.5 BSDemonUse
+48.0 BSDemonWait 1 0 60
+48.2 BSDemonExpect inarena 1
+48.5 BSDemonWaitPhase rising 60
+54.5 BSNetPlaceOther -107830 -105342 ground 280.6
+54.7 BSDemonWaitPhase fighting 60
+# (Until the stomp's blow has struck: the wind-up is over on this machine.)
+54.9 BSDemonWaitAbility ab_demon_stomp 60 after
+55.2 BSNetShot demon_online_stomp_a_ring
+# (His stomp is over 2 s after its blow; the measure closes it then.)
+57.6 BSDemonExpect stompmade 1
+57.7 BSDemonExpect ringtoe 2
+57.75 BSDemonExpect ringlag -1,100
+57.8 BSDemonExpect ringoff 15
+57.85 BSDemonExpect slide 15
+57.87 BSDemonExpect drawn 10,30
+# (What this client's player saw of the start: about a second of the kneel once his body was before him, and no step
+# before his Awakening clip was over.)
+57.88 BSDemonExpect kneel 0.8,1.5
+57.89 BSDemonExpect heldstill 1
+57.9 BSDemonMeasured
+# (4.3 s after the blow: he is on his way to Saelis.)
+59.2 BSDemonExpect phase fighting
+59.3 BSDemonExpect untouchable 0
+59.33 BSDemonExpect foe 1
+# (The server's and both clients' own line of him, held against each other: alive, in a fight, the same state and
+# the same target, Saelis, word for word. A run passes only with such a line: Tools/Online/net_see.py.)
+59.4 BSNetUnit s_next_foe The_Demon dead=0 combat=1 kind=cr_demon state=Fight
+59.5 BSNetShot demon_online_stomp_a_next
+60.5 quit

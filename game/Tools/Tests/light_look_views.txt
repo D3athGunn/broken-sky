@@ -1,0 +1,134 @@
+# Run: python Tools/run_batch.py --name light_look --test light_look_views --zone --alone --timeout 300
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+0.80 BSPhotoOff
+1.10 BSDev goto -140900 54200 0
+5.10 BSWhere
+5.40 BSPhotoCamOver -140200 53600 450 0 0 0 50
+5.50 BSPhotoLookAt -136000 50000 2500 0.5 0.5
+5.60 BSDev time own
+7.00 BSWhere
+7.40 shot light_look_views_vp1_dawnglade_square_day
+7.50 BSPhotoOff
+7.80 BSDev goto -135600 50300 0
+11.80 BSWhere
+12.10 BSPhotoCamOver -136000 50500 600 0 0 0 50
+12.20 BSPhotoLookAtOver -138500 51750 250 0.5 0.5
+12.30 BSDev time own
+13.70 BSWhere
+14.10 shot light_look_views_pl_five_hands_fountain_day
+14.20 BSPhotoOff
+14.40 BSCombatWatchOff
+14.50 BSCombatClear
+14.80 BSDev goto -60000 34500 165
+18.80 BSCombatClass cl_skirmisher
+18.90 BSBody human m cl_skirmisher
+19.00 BSGear class 0
+19.10 BSCombatHealth 999
+19.40 BSLook 165 -28
+20.40 BSCombatSpawn cr_furrow_boar 200 70
+21.00 BSWhere
+21.30 BSCombatWatch player 430 165 -30
+21.40 BSDev time own
+22.80 BSWhere
+23.20 shot light_look_views_lt_road_boar_day
+23.30 BSCombatWatchOff
+23.40 BSCombatClear
+23.50 BSPhotoOff
+23.80 BSDev goto -8000 20000 0
+29.80 BSWhere
+30.10 BSPhotoCamOver -8000 20000 5000 0 0 0 50
+30.20 BSPhotoLookAtOver 20000 6000 0 0.5 0.5
+30.30 BSDev time own
+31.90 BSWhere
+32.30 shot light_look_views_tr_fields_east_plain
+32.40 BSPhotoOff
+32.70 BSDev goto -61700 34900 0
+38.70 BSWhere
+39.00 BSPhotoCamOver -61700 34900 260 0 0 0 50
+39.10 BSPhotoLookAtOver -30000 26800 300 0.5 0.5
+39.20 BSDev time own
+40.80 BSWhere
+41.20 shot light_look_views_tr_road_riders_eye
+41.30 BSPhotoOff
+41.60 BSCombatWatchOff
+41.70 BSCombatClear
+42.00 BSDev goto -137420 51920 135
+46.00 BSCombatClass cl_mage
+46.10 BSBody human m cl_mage
+46.20 BSGear class 0
+46.50 BSLook 135 -18
+47.10 BSWhere
+47.40 BSCombatWatch player 650 135 -18
+47.50 BSDev time own
+48.90 BSWhere
+49.30 shot light_look_views_l4_contrast_square
+49.40 BSCombatWatchOff
+49.60 BSPhotoOff
+49.90 BSCombatWatchOff
+50.00 BSCombatClear
+50.30 BSDev goto 80500 -40500 -65
+60.30 BSCombatClass cl_mage
+60.40 BSBody human m cl_mage
+60.50 BSGear class 0
+60.80 BSLook -65 4
+61.40 BSWhere
+61.70 BSCombatWatch player 550 -65 4
+61.80 BSDev time own
+63.20 BSWhere
+63.60 shot light_look_views_l4_castle_wall
+63.70 BSCombatWatchOff
+63.90 BSPhotoOff
+64.20 BSCombatWatchOff
+64.50 BSDev goto -138500 55200 0
+68.50 BSWhere
+68.80 BSPhotoCamOver -138500 55200 2600 0 0 0 60
+68.90 BSPhotoLookAtOver -138500 51400 0 0.5 0.5
+69.00 BSDev time own
+70.40 BSWhere
+70.80 shot light_look_views_l5_square_above
+71.00 BSPhotoOff
+71.30 BSCombatWatchOff
+71.40 BSCombatClear
+71.70 BSDev goto -136097 32069 -90
+75.70 BSCombatClass cl_mage
+75.80 BSBody human m cl_mage
+75.90 BSGear class 0
+76.20 BSLook -90 -4
+76.80 BSWhere
+77.10 BSCombatWatch player 450 -90 -4
+77.20 BSDev time own
+78.60 BSWhere
+79.00 shot light_look_views_l5_woods_max
+79.10 BSCombatWatchOff
+79.30 BSPhotoOff
+79.60 BSCombatWatchOff
+79.90 BSDev goto -138560 49950 0
+83.90 BSWhere
+84.20 BSPhotoCam -138560 49950 1580 0 0 0 60
+84.30 BSPhotoLookAt -138374 50536 1440 0.5 0.5
+84.40 BSDev time own
+85.80 BSWhere
+86.20 shot light_look_views_l6_fountain_post
+86.40 BSPhotoOff
+86.70 BSCombatWatchOff
+87.00 BSDev goto -59925 -3719 0
+91.00 BSWhere
+91.30 BSPhotoCamOver -59925 -3719 5000 0 0 0 60
+91.40 BSPhotoLookAtOver -60750 -8650 0 0.5 0.5
+91.50 BSDev time own
+92.90 BSWhere
+93.30 shot light_look_views_v1_hewnwood_above
+93.50 BSPhotoOff
+93.80 BSCombatWatchOff
+94.10 BSDev goto 71565 -48368 0
+104.10 BSWhere
+104.40 BSPhotoCam 71565 -48368 17526 0 0 0 70
+104.50 BSPhotoLookAt 72186 -49108 17267 0.5 0.5
+104.60 BSDev time own
+106.00 BSWhere
+106.40 shot light_look_views_l8_river_bank
+107.00 BSWhere
+108.10 quit

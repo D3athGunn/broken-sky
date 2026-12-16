@@ -1,0 +1,36 @@
+# Views for judging the zone's light and grade that the tour does not have: the ploughed field, the Riftway looking
+# back into the sun, the Lantern Wood looking into the sun through the trees, the hero close in Dawnglade's square, the
+# forge yard, the fountain. No checks: the pictures are the result (Saved/Tests/look_views_*.png). The sun stands in
+# the west-south-west (seen at yaw 157.5), 22 degrees up. About 60 seconds of game time, 8 pictures.
+# Run: python Tools/run_batch.py --name look --test look_views --zone --timeout 600 --keep "^BSWhere"
+0.5 BSUIScale 1.0
+1.0 BSAIPopulation 80
+2.0 BSAITeleportXY -115000 30500
+2.6 BSLook 200 -12
+6.0 BSWhere
+6.4 shot look_views_01_the_ploughed_field
+7.0 BSLook 20 -6
+9.4 shot look_views_02_the_field_towards_highcrown
+10.0 BSAITeleportXY -105000 46000
+10.6 BSLook 157 4
+14.0 BSWhere
+14.4 shot look_views_03_the_riftway_into_the_sun
+15.0 BSAITeleportXY 36000 -7000
+15.6 BSLook 157 8
+19.0 BSWhere
+19.4 shot look_views_04_the_lantern_wood_into_the_sun
+20.0 BSAITeleportXY -138900 52700
+20.6 BSLook -67 -6
+24.0 BSWhere
+24.4 shot look_views_05_the_fountain_from_the_square
+25.0 BSAIZoom -3
+25.4 BSLook 110 -4
+28.0 shot look_views_06_the_hero_close
+29.0 BSAIZoom 3
+29.4 BSAITeleportXY -140035 56094
+30.0 BSLook -150 -8
+33.4 shot look_views_07_the_forge
+34.0 BSAITeleportXY -151686 47662
+34.6 BSLook 157 14
+38.0 shot look_views_08_the_windmill_into_the_sun
+39.0 quit

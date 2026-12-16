@@ -1,0 +1,48 @@
+# ramp: deeper than the mount wades (125 cm, BSSwimComponent::MountSwimDepth) the water takes him off at once
+1.00 BSSwimPool 0 5000 1200 25
+1.10 BSSwimPool 0 9000 1500 95
+1.20 BSSwimPool 6000 -6000 1500 170
+1.30 BSSwimRamp 7700 -6000 180 230 14 600
+# ---- a ford of 25 cm
+2.00 BSTeleport -2200 5000 110 0
+3.00 BSCamBehind -12
+3.10 BSCamPlace mark 1 ford_bank_on_foot
+6.00 BSMount RidingHorse
+8.00 BSDrive 0.3 0 0 4.5
+13.00 BSSwimStatus
+13.05 BSSwimExpect mounted 1
+13.20 BSDismount
+14.70 BSSwimStatus
+14.80 BSCamBehind -12
+14.90 BSCamPlace expect 1 off_in_the_ford
+17.60 shot mount_camera_water_dev_1_ford
+# ---- water of 95 cm: the mount wades it
+18.50 BSTeleport -2700 9000 110 0
+19.50 BSCamBehind -12
+19.60 BSCamPlace mark 1 pool_bank_on_foot
+22.50 BSMount RidingHorse
+24.50 BSDrive 0.3 0 0 5
+30.00 BSSwimStatus
+30.05 BSSwimExpect mounted 1
+30.20 BSDismount
+31.70 BSSwimStatus
+31.80 BSCamBehind -12
+31.90 BSCamPlace expect 1 off_in_the_pool
+34.60 shot mount_camera_water_dev_2_pool
+# ---- water of 170 cm down a ramp: the water takes him off the mount. Afloat, the swimmer's own camera is 25 cm
+# higher (BSSwimComponent CameraRise), so the mark is taken afloat on foot in the same water before the ride
+35.50 BSTeleport 5200 -6000 110 0
+37.50 BSSwimExpect swimming 1
+37.60 BSCamBehind -12
+37.70 BSCamPlace mark 1 afloat_on_foot
+41.50 BSTeleport 7650 -6000 320 180
+43.50 BSMount RidingHorse
+45.50 BSDrive 0.36 0 0 3.5
+49.50 BSSwimStatus
+49.55 BSSwimExpect mounted 0
+49.60 BSSwimExpect swimming 1
+49.70 BSCamBehind -12
+49.80 BSCamPlace expect 1 taken_off_by_deep_water
+52.60 shot mount_camera_water_dev_3_deep
+53.00 BSWhere
+53.50 quit

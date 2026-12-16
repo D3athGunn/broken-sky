@@ -1,0 +1,154 @@
+0.5 BSUIScale 1.0
+1.0 BSUIDebug 0
+1.2 BSAIOnline 0
+2.0 BSUICuts start 0 0
+# ---- The Reeve's Welcome
+3.0 BSQuestReset
+3.2 BSQuestStart the_reeves_welcome
+3.5 BSUIWindow log 1
+4.3 BSUIWindow log 0
+4.6 BSQuestShow the_reeves_welcome offer
+5.4 BSQuestShow the_reeves_welcome reminder
+6.2 BSQuestShow the_reeves_welcome handin
+7.0 BSQuestShow the_reeves_welcome none
+# ---- Know Your Neighbours
+7.4 BSQuestReset
+7.6 BSQuestStart know_your_neighbours
+7.9 BSUIWindow log 1
+8.7 BSUIWindow log 0
+9.0 BSQuestShow know_your_neighbours offer
+9.8 BSQuestShow know_your_neighbours reminder
+10.6 BSQuestShow know_your_neighbours handin
+11.4 BSQuestShow know_your_neighbours none
+# ---- Furrows and Tusks
+11.8 BSQuestReset
+12.0 BSQuestStart furrows_and_tusks
+12.3 BSUIWindow log 1
+13.1 BSUIWindow log 0
+13.4 BSQuestShow furrows_and_tusks offer
+14.2 BSQuestShow furrows_and_tusks reminder
+15.0 BSQuestShow furrows_and_tusks handin
+15.8 BSQuestShow furrows_and_tusks none
+# ---- What the Sky Dropped
+16.2 BSQuestReset
+16.4 BSQuestStart what_the_sky_dropped
+16.7 BSUIWindow log 1
+17.5 BSUIWindow log 0
+17.8 BSQuestShow what_the_sky_dropped offer
+18.6 BSQuestShow what_the_sky_dropped reminder
+19.4 BSQuestShow what_the_sky_dropped handin
+20.2 BSQuestShow what_the_sky_dropped none
+# ---- Supper Round
+20.6 BSQuestReset
+20.8 BSQuestStart supper_round
+21.1 BSUIWindow log 1
+21.9 BSUIWindow log 0
+22.2 BSQuestShow supper_round offer
+23.0 BSQuestShow supper_round reminder
+23.8 BSQuestShow supper_round handin
+24.6 BSQuestShow supper_round none
+# ---- The Sixth Chair
+25.0 BSQuestReset
+25.2 BSQuestStart the_sixth_chair
+25.5 BSUIWindow log 1
+26.3 BSUIWindow log 0
+26.6 BSQuestShow the_sixth_chair offer
+27.4 BSQuestShow the_sixth_chair reminder
+28.2 BSQuestShow the_sixth_chair handin
+29.0 BSQuestShow the_sixth_chair none
+# ---- Home Before Dark
+29.4 BSQuestReset
+29.6 BSQuestStart home_before_dark
+29.9 BSUIWindow log 1
+30.7 BSUIWindow log 0
+31.0 BSQuestShow home_before_dark offer
+31.8 BSQuestShow home_before_dark reminder
+32.6 BSQuestShow home_before_dark handin
+33.4 BSQuestShow home_before_dark none
+# ---- A Banner to Stand Under
+33.8 BSQuestReset
+34.0 BSQuestStart a_banner_to_stand_under
+34.3 BSUIWindow log 1
+35.1 BSUIWindow log 0
+35.4 BSQuestShow a_banner_to_stand_under offer
+36.2 BSQuestShow a_banner_to_stand_under reminder
+37.0 BSQuestShow a_banner_to_stand_under handin
+37.8 BSQuestShow a_banner_to_stand_under none
+# ---- A Mount of Your Own
+38.2 BSQuestReset
+38.4 BSQuestStart a_mount_of_your_own
+38.7 BSUIWindow log 1
+39.5 BSUIWindow log 0
+39.8 BSQuestShow a_mount_of_your_own offer
+40.6 BSQuestShow a_mount_of_your_own reminder
+41.4 BSQuestShow a_mount_of_your_own handin
+42.2 BSQuestShow a_mount_of_your_own none
+# ---- Word for Highcrown
+42.6 BSQuestReset
+42.8 BSQuestStart word_for_highcrown
+43.1 BSUIWindow log 1
+43.9 BSUIWindow log 0
+44.2 BSQuestShow word_for_highcrown offer
+45.0 BSQuestShow word_for_highcrown reminder
+45.8 BSQuestShow word_for_highcrown handin
+46.6 BSQuestShow word_for_highcrown none
+# ---- Thin the Rim
+47.0 BSQuestReset
+47.2 BSQuestStart thin_the_rim
+47.5 BSUIWindow log 1
+48.3 BSUIWindow log 0
+48.6 BSQuestShow thin_the_rim offer
+49.4 BSQuestShow thin_the_rim reminder
+50.2 BSQuestShow thin_the_rim handin
+51.0 BSQuestShow thin_the_rim none
+# ---- The Long Look
+51.4 BSQuestReset
+51.6 BSQuestStart the_long_look
+51.9 BSUIWindow log 1
+52.5 shot fx2_quest_texts_1_the_log
+52.7 BSUIWindow log 0
+53.0 BSQuestShow the_long_look offer
+53.6 shot fx2_quest_texts_2_the_longest_offer
+53.8 BSQuestShow the_long_look reminder
+54.6 BSQuestShow the_long_look handin
+55.2 shot fx2_quest_texts_3_its_hand_in
+55.4 BSQuestShow the_long_look none
+# ---- The Dark Beacon
+55.8 BSQuestReset
+56.0 BSQuestStart the_dark_beacon
+56.3 BSUIWindow log 1
+57.1 BSUIWindow log 0
+57.4 BSQuestShow the_dark_beacon offer
+58.2 BSQuestShow the_dark_beacon reminder
+59.0 BSQuestShow the_dark_beacon handin
+59.8 BSQuestShow the_dark_beacon none
+# ---- Lamps on the Skysteps
+60.2 BSQuestReset
+60.4 BSQuestStart lamps_on_the_skysteps
+60.7 BSUIWindow log 1
+61.5 BSUIWindow log 0
+61.8 BSQuestShow lamps_on_the_skysteps offer
+62.6 BSQuestShow lamps_on_the_skysteps reminder
+63.4 BSQuestShow lamps_on_the_skysteps handin
+64.2 BSQuestShow lamps_on_the_skysteps none
+# ---- First Wind
+64.6 BSQuestReset
+64.8 BSQuestStart first_wind
+65.1 BSUIWindow log 1
+65.9 BSUIWindow log 0
+66.2 BSQuestShow first_wind offer
+67.0 BSQuestShow first_wind reminder
+67.8 BSQuestShow first_wind handin
+68.6 BSQuestShow first_wind none
+# ---- The Glide Home
+69.0 BSQuestReset
+69.2 BSQuestStart the_glide_home
+69.5 BSUIWindow log 1
+70.3 BSUIWindow log 0
+70.6 BSQuestShow the_glide_home offer
+71.4 BSQuestShow the_glide_home reminder
+72.2 BSQuestShow the_glide_home handin
+73.0 BSQuestShow the_glide_home none
+73.9 BSUICuts expect 0 0
+74.4 BSQuestReset
+74.9 quit

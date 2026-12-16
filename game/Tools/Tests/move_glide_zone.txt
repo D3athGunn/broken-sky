@@ -1,0 +1,75 @@
+# Pictures: move_zone_*.png, the zone from the air (the video's shots). The hero is a stand-in between two plain sheets.
+
+2.0 BSGlideLog 1
+2.0 BSGlideGrant 1
+
+# ---- 1. The practice glide: off the Practice Step on the Wallwalk's inner side (the layout's open parapet), down
+# into Gate Court: 54 m away and 31.5 m lower. Too steep for a straight glide: the wing circles slowly down.
+3.0 BSTeleport 83729 -41125 20592 32.4
+3.05 BSLook 32.4 -22
+4.0 shot move_zone_01_on_the_practice_step
+4.5 BSGlideBegin
+4.6 BSDrive 1 0 0 2.5
+4.7 BSGlideTo 88290 -38228 17349
+7.5 BSGlideExpect gliding 1
+8.0 shot move_zone_02_practice_over_gate_court
+8.1 BSGlideStatus
+16.0 shot move_zone_03_practice_circling_down
+26.0 shot move_zone_04_practice_low
+26.1 BSGlideStatus
+52.0 BSGlideStatus
+52.1 BSGlideExpect landed_in pl_gate_court
+52.2 BSWhere
+52.4 shot move_zone_05_practice_landed_in_gate_court
+
+# ---- 2. The glide home: off the Leap's ledge on the west wall, down the map's glide line, onto the Landing Green.
+56.0 BSTeleport 82064 -42826 20652 164.5
+56.4 BSLook 164.5 -16
+58.0 shot move_zone_10_on_the_leap
+58.1 BSWhere
+# The wing is armed and he runs off the ledge: it opens when the drop is under him.
+58.5 BSGlideBegin
+58.6 BSDrive 1 0 0 3.2
+62.5 BSGlideExpect gliding 1
+62.6 BSGlideHome
+62.7 BSWhere
+63.5 shot move_zone_11_off_the_wall
+# A look back at the city he left (the picture is taken before the camera swings behind him again).
+70.0 BSLook 5 -4
+70.0 shot move_zone_12_highcrown_behind
+77.0 shot move_zone_13_over_the_rim
+# The rift on his left.
+88.0 BSLook 120 -24
+88.0 shot move_zone_14_the_rift_on_the_left
+96.0 shot move_zone_15_over_the_riftway
+96.1 BSGlideStatus
+108.0 BSLook 25 -3
+108.0 shot move_zone_16_highcrown_and_the_fall_far_behind
+120.0 shot move_zone_17_the_plain_ahead
+120.1 BSGlideStatus
+134.0 shot move_zone_18_half_way
+134.1 BSWhere
+148.0 shot move_zone_19_dawnglade_ahead
+148.1 BSGlideStatus
+160.0 shot move_zone_20_the_windmill_and_the_roofs
+172.0 shot move_zone_21_over_the_village_fields
+172.1 BSGlideStatus
+182.0 shot move_zone_22_coming_down_to_the_green
+190.0 shot move_zone_23_the_last_metres
+190.1 BSGlideStatus
+198.0 shot move_zone_24_touch_down
+230.0 BSGlideStatus
+230.1 BSGlideExpect ended landed
+230.2 BSGlideExpect landed_near 150,-127500,47000
+230.3 BSGlideExpect landed_near 150,-127500,47000
+230.4 BSWhere
+230.5 BSAnim
+230.8 shot move_zone_25_landed_on_the_green
+
+# ---- 3. Off the happy path: on a mount no wing opens.
+232.0 BSMount
+234.5 BSJump
+234.8 BSGlideBegin
+235.0 BSGlideExpect gliding 0
+235.5 BSDismount
+238.0 quit

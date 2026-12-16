@@ -1,0 +1,438 @@
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+# TownApronDraconidF: npc_ossenka at x=-0 y=-0, facing yaw 225; brought in alone, so nobody stands in front
+1.10 BSNpcClear
+1.30 BSNpcStart npc_ossenka
+1.50 BSTeleport -1300 -0 104 0
+3.10 BSNpcStatus 0
+3.50 BSTeleport -920 919 104 315
+4.10 BSCombatWatch player -840 315 0
+4.50 shot assembly_npcs_01_TownApronDraconidF_npc_ossenka_1_side
+4.90 BSTeleport 919 919 104 225
+5.50 BSCombatWatch player -840 225 0
+5.90 shot assembly_npcs_01_TownApronDraconidF_npc_ossenka_2_behind
+6.30 BSTeleport -1300 -0 104 0
+6.90 BSCombatWatch player -840 0 0
+7.30 shot assembly_npcs_01_TownApronDraconidF_npc_ossenka_3_front_quarter
+# TownApronHumanF: npc_wenna at x=0 y=0, facing yaw 82; brought in alone, so nobody stands in front
+7.70 BSNpcClear
+7.90 BSNpcStart npc_wenna
+8.10 BSTeleport -1300 0 104 0
+9.70 BSNpcStatus 0
+10.10 BSTeleport 1288 -178 104 172
+10.70 BSCombatWatch player -840 172 0
+11.10 shot assembly_npcs_02_TownApronHumanF_npc_wenna_1_side
+11.50 BSTeleport -179 -1287 104 82
+12.10 BSCombatWatch player -840 82 0
+12.50 shot assembly_npcs_02_TownApronHumanF_npc_wenna_2_behind
+12.90 BSTeleport 1037 785 104 217
+13.50 BSCombatWatch player -840 217 0
+13.90 shot assembly_npcs_02_TownApronHumanF_npc_wenna_3_front_quarter
+# TownApronHumanM: npc_tobin at x=-0 y=0, facing yaw 260; brought in alone, so nobody stands in front
+14.30 BSNpcClear
+14.50 BSNpcStart npc_tobin
+14.70 BSTeleport -1300 0 104 0
+16.30 BSNpcStatus 0
+16.70 BSTeleport -1279 235 104 350
+17.30 BSCombatWatch player -840 350 0
+17.70 shot assembly_npcs_03_TownApronHumanM_npc_tobin_1_side
+18.10 BSTeleport 234 1279 104 260
+18.70 BSCombatWatch player -840 260 0
+19.10 shot assembly_npcs_03_TownApronHumanM_npc_tobin_2_behind
+19.50 BSTeleport -1070 -738 104 35
+20.10 BSCombatWatch player -840 35 0
+20.50 shot assembly_npcs_03_TownApronHumanM_npc_tobin_3_front_quarter
+# TownApronLightElfF: npc_lissane at x=-0 y=0, facing yaw 149; brought in alone, so nobody stands in front
+20.90 BSNpcClear
+21.10 BSNpcStart npc_lissane
+21.30 BSTeleport -1300 0 104 0
+22.90 BSNpcStatus 0
+23.30 BSTeleport 671 1113 104 239
+23.90 BSCombatWatch player -840 239 0
+24.30 shot assembly_npcs_04_TownApronLightElfF_npc_lissane_1_side
+24.70 BSTeleport 1113 -671 104 149
+25.30 BSCombatWatch player -840 149 0
+25.70 shot assembly_npcs_04_TownApronLightElfF_npc_lissane_2_behind
+26.10 BSTeleport -313 1262 104 284
+26.70 BSCombatWatch player -840 284 0
+27.10 shot assembly_npcs_04_TownApronLightElfF_npc_lissane_3_front_quarter
+# TownApronLightElfM: npc_orimel at x=0 y=-0, facing yaw 82; brought in alone, so nobody stands in front
+27.50 BSNpcClear
+27.70 BSNpcStart npc_orimel
+27.90 BSTeleport -1300 -0 104 0
+29.50 BSNpcStatus 0
+29.90 BSTeleport 1289 -172 104 172
+30.50 BSCombatWatch player -840 172 0
+30.90 shot assembly_npcs_05_TownApronLightElfM_npc_orimel_1_side
+31.30 BSTeleport -172 -1289 104 82
+31.90 BSCombatWatch player -840 82 0
+32.30 shot assembly_npcs_05_TownApronLightElfM_npc_orimel_2_behind
+32.70 BSTeleport 1033 789 104 217
+33.30 BSCombatWatch player -840 217 0
+33.70 shot assembly_npcs_05_TownApronLightElfM_npc_orimel_3_front_quarter
+# TownApronOldHumanM: npc_oswin at x=-0 y=0, facing yaw 135; brought in alone, so nobody stands in front
+34.10 BSNpcClear
+34.30 BSNpcStart npc_oswin
+34.50 BSTeleport -1300 0 104 0
+36.10 BSNpcStatus 0
+36.50 BSTeleport 919 920 104 225
+37.10 BSCombatWatch player -840 225 0
+37.50 shot assembly_npcs_06_TownApronOldHumanM_npc_oswin_1_side
+37.90 BSTeleport 919 -919 104 135
+38.50 BSCombatWatch player -840 135 0
+38.90 shot assembly_npcs_06_TownApronOldHumanM_npc_oswin_2_behind
+39.30 BSTeleport -0 1300 104 270
+39.90 BSCombatWatch player -840 270 0
+40.30 shot assembly_npcs_06_TownApronOldHumanM_npc_oswin_3_front_quarter
+# TownApronOrcF: npc_bolka at x=-0 y=-0, facing yaw 300; brought in alone, so nobody stands in front
+40.70 BSNpcClear
+40.90 BSNpcStart npc_bolka
+41.10 BSTeleport -1300 -0 104 0
+42.70 BSNpcStatus 0
+43.10 BSTeleport -1120 -660 104 30
+43.70 BSCombatWatch player -840 30 0
+44.10 shot assembly_npcs_07_TownApronOrcF_npc_bolka_1_side
+44.50 BSTeleport -660 1120 104 300
+45.10 BSCombatWatch player -840 300 0
+45.50 shot assembly_npcs_07_TownApronOrcF_npc_bolka_2_behind
+45.90 BSTeleport -326 -1259 104 76
+46.50 BSCombatWatch player -840 76 0
+46.90 shot assembly_npcs_07_TownApronOrcF_npc_bolka_3_front_quarter
+# TownApronOrcM: npc_dursh at x=-0 y=-0, facing yaw 219; brought in alone, so nobody stands in front
+47.30 BSNpcClear
+47.50 BSNpcStart npc_dursh
+47.70 BSTeleport -1300 -0 104 0
+49.30 BSNpcStatus 0
+49.70 BSTeleport -816 1011 104 309
+50.30 BSCombatWatch player -840 309 0
+50.70 shot assembly_npcs_08_TownApronOrcM_npc_dursh_1_side
+51.10 BSTeleport 1012 816 104 219
+51.70 BSCombatWatch player -840 219 0
+52.10 shot assembly_npcs_08_TownApronOrcM_npc_dursh_2_behind
+52.50 BSTeleport -1293 138 104 354
+53.10 BSCombatWatch player -840 354 0
+53.50 shot assembly_npcs_08_TownApronOrcM_npc_dursh_3_front_quarter
+# TownManDraconidM: npc_kiiren at x=-0 y=-0, facing yaw 133; brought in alone, so nobody stands in front
+53.90 BSNpcClear
+54.10 BSNpcStart npc_kiiren
+54.30 BSTeleport -1300 -0 104 0
+55.90 BSNpcStatus 0
+56.30 BSTeleport 952 885 104 223
+56.90 BSCombatWatch player -840 223 0
+57.30 shot assembly_npcs_09_TownManDraconidM_npc_kiiren_1_side
+57.70 BSTeleport 885 -952 104 133
+58.30 BSCombatWatch player -840 133 0
+58.70 shot assembly_npcs_09_TownManDraconidM_npc_kiiren_2_behind
+59.10 BSTeleport 48 1299 104 268
+59.70 BSCombatWatch player -840 268 0
+60.10 shot assembly_npcs_09_TownManDraconidM_npc_kiiren_3_front_quarter
+# TownManHumanM: npc_alder at x=-0 y=0, facing yaw 223; brought in alone, so nobody stands in front
+60.50 BSNpcClear
+60.70 BSNpcStart npc_alder
+60.90 BSTeleport -1300 0 104 0
+62.50 BSNpcStatus 0
+62.90 BSTeleport -890 948 104 313
+63.50 BSCombatWatch player -840 313 0
+63.90 shot assembly_npcs_10_TownManHumanM_npc_alder_1_side
+64.30 BSTeleport 947 890 104 223
+64.90 BSCombatWatch player -840 223 0
+65.30 shot assembly_npcs_10_TownManHumanM_npc_alder_2_behind
+65.70 BSTeleport -1300 41 104 358
+66.30 BSCombatWatch player -840 358 0
+66.70 shot assembly_npcs_10_TownManHumanM_npc_alder_3_front_quarter
+# TownManHumanMBlue: npc_bram at x=0 y=0, facing yaw 353; brought in alone, so nobody stands in front
+67.10 BSNpcClear
+67.30 BSNpcStart npc_bram
+67.50 BSTeleport -1300 0 104 0
+69.10 BSNpcStatus 0
+69.50 BSTeleport -151 -1291 104 83
+70.10 BSCombatWatch player -840 83 0
+70.50 shot assembly_npcs_11_TownManHumanMBlue_npc_bram_1_side
+70.90 BSTeleport -1291 152 104 353
+71.50 BSCombatWatch player -840 353 0
+71.90 shot assembly_npcs_11_TownManHumanMBlue_npc_bram_2_behind
+72.30 BSTeleport 806 -1020 104 128
+72.90 BSCombatWatch player -840 128 0
+73.30 shot assembly_npcs_11_TownManHumanMBlue_npc_bram_3_front_quarter
+# TownManLightElfM: npc_saevan at x=-0 y=0, facing yaw 32; brought in alone, so nobody stands in front
+73.70 BSNpcClear
+73.90 BSNpcStart npc_saevan
+74.10 BSTeleport -1300 0 104 0
+75.70 BSNpcStatus 0
+76.10 BSTeleport 681 -1107 104 122
+76.70 BSCombatWatch player -840 122 0
+77.10 shot assembly_npcs_12_TownManLightElfM_npc_saevan_1_side
+77.50 BSTeleport -1107 -681 104 32
+78.10 BSCombatWatch player -840 32 0
+78.50 shot assembly_npcs_12_TownManLightElfM_npc_saevan_2_behind
+78.90 BSTeleport 1265 -301 104 167
+79.50 BSCombatWatch player -840 167 0
+79.90 shot assembly_npcs_12_TownManLightElfM_npc_saevan_3_front_quarter
+# TownManOldDraconidM: npc_jhaveth at x=-0 y=-0, facing yaw 80; brought in alone, so nobody stands in front
+80.30 BSNpcClear
+80.50 BSNpcStart npc_jhaveth
+80.70 BSTeleport -1300 -0 104 0
+82.30 BSNpcStatus 0
+82.70 BSTeleport 1281 -222 104 170
+83.30 BSCombatWatch player -840 170 0
+83.70 shot assembly_npcs_13_TownManOldDraconidM_npc_jhaveth_1_side
+84.10 BSTeleport -222 -1282 104 80
+84.70 BSCombatWatch player -840 80 0
+85.10 shot assembly_npcs_13_TownManOldDraconidM_npc_jhaveth_2_behind
+85.50 BSTeleport 1062 749 104 215
+86.10 BSCombatWatch player -840 215 0
+86.50 shot assembly_npcs_13_TownManOldDraconidM_npc_jhaveth_3_front_quarter
+# TownManOrcM: npc_burrok at x=-0 y=-0, facing yaw 253; brought in alone, so nobody stands in front
+86.90 BSNpcClear
+87.10 BSNpcStart npc_burrok
+87.30 BSTeleport -1300 -0 104 0
+88.90 BSNpcStatus 0
+89.30 BSTeleport -1246 371 104 343
+89.90 BSCombatWatch player -840 343 0
+90.30 shot assembly_npcs_14_TownManOrcM_npc_burrok_1_side
+90.70 BSTeleport 371 1246 104 253
+91.30 BSCombatWatch player -840 253 0
+91.70 shot assembly_npcs_14_TownManOrcM_npc_burrok_2_behind
+92.10 BSTeleport -1144 -618 104 28
+92.70 BSCombatWatch player -840 28 0
+93.10 shot assembly_npcs_14_TownManOrcM_npc_burrok_3_front_quarter
+# TownRobeDarkElfF: npc_ilyra at x=-0 y=-0, facing yaw 297; brought in alone, so nobody stands in front
+93.50 BSNpcClear
+93.70 BSNpcStart npc_ilyra
+93.90 BSTeleport -1300 -0 104 0
+95.50 BSNpcStatus 0
+95.90 BSTeleport -1163 -582 104 27
+96.50 BSCombatWatch player -840 27 0
+96.90 shot assembly_npcs_15_TownRobeDarkElfF_npc_ilyra_1_side
+97.30 BSTeleport -582 1162 104 297
+97.90 BSCombatWatch player -840 297 0
+98.30 shot assembly_npcs_15_TownRobeDarkElfF_npc_ilyra_2_behind
+98.70 BSTeleport -411 -1234 104 72
+99.30 BSCombatWatch player -840 72 0
+99.70 shot assembly_npcs_15_TownRobeDarkElfF_npc_ilyra_3_front_quarter
+# TownRobeDarkElfM: npc_kazrith at x=0 y=-0, facing yaw 276; brought in alone, so nobody stands in front
+100.10 BSNpcClear
+100.30 BSNpcStart npc_kazrith
+100.50 BSTeleport -1300 -0 104 0
+102.10 BSNpcStatus 0
+102.50 BSTeleport -1292 -143 104 6
+103.10 BSCombatWatch player -840 6 0
+103.50 shot assembly_npcs_16_TownRobeDarkElfM_npc_kazrith_1_side
+103.90 BSTeleport -142 1292 104 276
+104.50 BSCombatWatch player -840 276 0
+104.90 shot assembly_npcs_16_TownRobeDarkElfM_npc_kazrith_2_behind
+105.30 BSTeleport -812 -1015 104 51
+105.90 BSCombatWatch player -840 51 0
+106.30 shot assembly_npcs_16_TownRobeDarkElfM_npc_kazrith_3_front_quarter
+# TownRobeDraconidF: npc_saavi at x=0 y=1, facing yaw 288; brought in alone, so nobody stands in front
+106.70 BSNpcClear
+106.90 BSNpcStart npc_saavi
+107.10 BSTeleport -1300 1 104 0
+108.70 BSNpcStatus 0
+109.10 BSTeleport -1233 -410 104 18
+109.70 BSCombatWatch player -840 18 0
+110.10 shot assembly_npcs_17_TownRobeDraconidF_npc_saavi_1_side
+110.50 BSTeleport -410 1234 104 288
+111.10 BSCombatWatch player -840 288 0
+111.50 shot assembly_npcs_17_TownRobeDraconidF_npc_saavi_2_behind
+111.90 BSTeleport -582 -1162 104 63
+112.50 BSCombatWatch player -840 63 0
+112.90 shot assembly_npcs_17_TownRobeDraconidF_npc_saavi_3_front_quarter
+# TownRobeOldHumanF: npc_maera at x=0 y=0, facing yaw 18; brought in alone, so nobody stands in front
+113.30 BSNpcClear
+113.50 BSNpcStart npc_maera
+113.70 BSTeleport -1300 0 104 0
+115.30 BSNpcStatus 0
+115.70 BSTeleport 411 -1233 104 108
+116.30 BSCombatWatch player -840 108 0
+116.70 shot assembly_npcs_18_TownRobeOldHumanF_npc_maera_1_side
+117.10 BSTeleport -1233 -410 104 18
+117.70 BSCombatWatch player -840 18 0
+118.10 shot assembly_npcs_18_TownRobeOldHumanF_npc_maera_2_behind
+118.50 BSTeleport 1163 -582 104 153
+119.10 BSCombatWatch player -840 153 0
+119.50 shot assembly_npcs_18_TownRobeOldHumanF_npc_maera_3_front_quarter
+# TownRobeOldHumanFCream: npc_edda at x=0 y=0, facing yaw 262; brought in alone, so nobody stands in front
+119.90 BSNpcClear
+120.10 BSNpcStart npc_edda
+120.30 BSTeleport -1300 0 104 0
+121.90 BSNpcStatus 0
+122.30 BSTeleport -1287 183 104 352
+122.90 BSCombatWatch player -840 352 0
+123.30 shot assembly_npcs_19_TownRobeOldHumanFCream_npc_edda_1_side
+123.70 BSTeleport 183 1287 104 262
+124.30 BSCombatWatch player -840 262 0
+124.70 shot assembly_npcs_19_TownRobeOldHumanFCream_npc_edda_2_behind
+125.10 BSTeleport -1040 -781 104 37
+125.70 BSCombatWatch player -840 37 0
+126.10 shot assembly_npcs_19_TownRobeOldHumanFCream_npc_edda_3_front_quarter
+# TownRobeOldHumanM: npc_wystan at x=-0 y=-0, facing yaw 153; brought in alone, so nobody stands in front
+126.50 BSNpcClear
+126.70 BSNpcStart npc_wystan
+126.90 BSTeleport -1300 -0 104 0
+128.50 BSNpcStatus 0
+128.90 BSTeleport 582 1162 104 243
+129.50 BSCombatWatch player -840 243 0
+129.90 shot assembly_npcs_20_TownRobeOldHumanM_npc_wystan_1_side
+130.30 BSTeleport 1162 -582 104 153
+130.90 BSCombatWatch player -840 153 0
+131.30 shot assembly_npcs_20_TownRobeOldHumanM_npc_wystan_2_behind
+131.70 BSTeleport -410 1233 104 288
+132.30 BSCombatWatch player -840 288 0
+132.70 shot assembly_npcs_20_TownRobeOldHumanM_npc_wystan_3_front_quarter
+# TownWardenDraconidM: npc_vethaan at x=0 y=0, facing yaw 224; brought in alone, so nobody stands in front
+133.10 BSNpcClear
+133.30 BSNpcStart npc_vethaan
+133.50 BSTeleport -1300 0 104 0
+135.10 BSNpcStatus 0
+135.50 BSTeleport -894 943 104 314
+136.10 BSCombatWatch player -840 314 0
+136.50 shot assembly_npcs_21_TownWardenDraconidM_npc_vethaan_1_side
+136.90 BSTeleport 943 895 104 224
+137.50 BSCombatWatch player -840 224 0
+137.90 shot assembly_npcs_21_TownWardenDraconidM_npc_vethaan_2_behind
+138.30 BSTeleport -1299 34 104 358
+138.90 BSCombatWatch player -840 358 0
+139.30 shot assembly_npcs_21_TownWardenDraconidM_npc_vethaan_3_front_quarter
+# TownWardenHumanX: npc_road_warden at x=-85 y=-160, facing yaw 360; brought in alone, so nobody stands in front
+139.70 BSNpcClear
+139.90 BSNpcStart npc_road_warden
+140.10 BSTeleport -1385 -160 104 0
+141.70 BSNpcStatus 0
+142.10 BSTeleport -85 -1460 104 90
+142.70 BSCombatWatch player -840 90 0
+143.10 shot assembly_npcs_22_TownWardenHumanX_npc_road_warden_1_side
+143.50 BSTeleport -1385 -160 104 0
+144.10 BSCombatWatch player -840 0 0
+144.50 shot assembly_npcs_22_TownWardenHumanX_npc_road_warden_2_behind
+144.90 BSTeleport 834 -1079 104 135
+145.50 BSCombatWatch player -840 135 0
+145.90 shot assembly_npcs_22_TownWardenHumanX_npc_road_warden_3_front_quarter
+# TownWardenLightElfM: npc_ithren at x=0 y=0, facing yaw 40; brought in alone, so nobody stands in front
+146.30 BSNpcClear
+146.50 BSNpcStart npc_ithren
+146.70 BSTeleport -1300 0 104 0
+148.30 BSNpcStatus 0
+148.70 BSTeleport 843 -990 104 130
+149.30 BSCombatWatch player -840 130 0
+149.70 shot assembly_npcs_23_TownWardenLightElfM_npc_ithren_1_side
+150.10 BSTeleport -990 -842 104 40
+150.70 BSCombatWatch player -840 40 0
+151.10 shot assembly_npcs_23_TownWardenLightElfM_npc_ithren_2_behind
+151.50 BSTeleport 1296 -104 104 175
+152.10 BSCombatWatch player -840 175 0
+152.50 shot assembly_npcs_23_TownWardenLightElfM_npc_ithren_3_front_quarter
+# TownWardenOrcF: npc_hegga at x=0 y=0, facing yaw 146; brought in alone, so nobody stands in front
+152.90 BSNpcClear
+153.10 BSNpcStart npc_hegga
+153.30 BSTeleport -1300 0 104 0
+154.90 BSNpcStatus 0
+155.30 BSTeleport 722 1082 104 236
+155.90 BSCombatWatch player -840 236 0
+156.30 shot assembly_npcs_24_TownWardenOrcF_npc_hegga_1_side
+156.70 BSTeleport 1082 -721 104 146
+157.30 BSCombatWatch player -840 146 0
+157.70 shot assembly_npcs_24_TownWardenOrcF_npc_hegga_2_behind
+158.10 BSTeleport -254 1275 104 281
+158.70 BSCombatWatch player -840 281 0
+159.10 shot assembly_npcs_24_TownWardenOrcF_npc_hegga_3_front_quarter
+# TownWardenOrcM: npc_rugan at x=0 y=-0, facing yaw 214; brought in alone, so nobody stands in front
+159.50 BSNpcClear
+159.70 BSNpcStart npc_rugan
+159.90 BSTeleport -1300 -0 104 0
+161.50 BSNpcStatus 0
+161.90 BSTeleport -721 1081 104 304
+162.50 BSCombatWatch player -840 304 0
+162.90 shot assembly_npcs_25_TownWardenOrcM_npc_rugan_1_side
+163.30 BSTeleport 1082 721 104 214
+163.90 BSCombatWatch player -840 214 0
+164.30 shot assembly_npcs_25_TownWardenOrcM_npc_rugan_2_behind
+164.70 BSTeleport -1274 255 104 349
+165.30 BSCombatWatch player -840 349 0
+165.70 shot assembly_npcs_25_TownWardenOrcM_npc_rugan_3_front_quarter
+# TownWomanDarkElfF: npc_kessith at x=0 y=0, facing yaw 256; brought in alone, so nobody stands in front
+166.10 BSNpcClear
+166.30 BSNpcStart npc_kessith
+166.50 BSTeleport -1300 0 104 0
+168.10 BSNpcStatus 0
+168.50 BSTeleport -1261 315 104 346
+169.10 BSCombatWatch player -840 346 0
+169.50 shot assembly_npcs_26_TownWomanDarkElfF_npc_kessith_1_side
+169.90 BSTeleport 315 1262 104 256
+170.50 BSCombatWatch player -840 256 0
+170.90 shot assembly_npcs_26_TownWomanDarkElfF_npc_kessith_2_behind
+171.30 BSTeleport -1114 -669 104 31
+171.90 BSCombatWatch player -840 31 0
+172.30 shot assembly_npcs_26_TownWomanDarkElfF_npc_kessith_3_front_quarter
+# TownWomanDraconidF: npc_zhaari at x=0 y=0, facing yaw 217; brought in alone, so nobody stands in front
+172.70 BSNpcClear
+172.90 BSNpcStart npc_zhaari
+173.10 BSTeleport -1300 0 104 0
+174.70 BSNpcStatus 0
+175.10 BSTeleport -777 1042 104 307
+175.70 BSCombatWatch player -840 307 0
+176.10 shot assembly_npcs_27_TownWomanDraconidF_npc_zhaari_1_side
+176.50 BSTeleport 1042 777 104 217
+177.10 BSCombatWatch player -840 217 0
+177.50 shot assembly_npcs_27_TownWomanDraconidF_npc_zhaari_2_behind
+177.90 BSTeleport -1286 188 104 352
+178.50 BSCombatWatch player -840 352 0
+178.90 shot assembly_npcs_27_TownWomanDraconidF_npc_zhaari_3_front_quarter
+# TownWomanHumanF: npc_hesta at x=-0 y=-0, facing yaw 330; brought in alone, so nobody stands in front
+179.30 BSNpcClear
+179.50 BSNpcStart npc_hesta
+179.70 BSTeleport -1300 -0 104 0
+181.30 BSNpcStatus 0
+181.70 BSTeleport -652 -1125 104 60
+182.30 BSCombatWatch player -840 60 0
+182.70 shot assembly_npcs_28_TownWomanHumanF_npc_hesta_1_side
+183.10 BSTeleport -1125 652 104 330
+183.70 BSCombatWatch player -840 330 0
+184.10 shot assembly_npcs_28_TownWomanHumanF_npc_hesta_2_behind
+184.50 BSTeleport 334 -1256 104 105
+185.10 BSCombatWatch player -840 105 0
+185.50 shot assembly_npcs_28_TownWomanHumanF_npc_hesta_3_front_quarter
+# TownWomanLightElfF: npc_maelith at x=-0 y=0, facing yaw 56; brought in alone, so nobody stands in front
+185.90 BSNpcClear
+186.10 BSNpcStart npc_maelith
+186.30 BSTeleport -1300 0 104 0
+187.90 BSNpcStatus 0
+188.30 BSTeleport 1084 -717 104 146
+188.90 BSCombatWatch player -840 146 0
+189.30 shot assembly_npcs_29_TownWomanLightElfF_npc_maelith_1_side
+189.70 BSTeleport -718 -1084 104 56
+190.30 BSCombatWatch player -840 56 0
+190.70 shot assembly_npcs_29_TownWomanLightElfF_npc_maelith_2_behind
+191.10 BSTeleport 1274 260 104 192
+191.70 BSCombatWatch player -840 192 0
+192.10 shot assembly_npcs_29_TownWomanLightElfF_npc_maelith_3_front_quarter
+# TownWomanOldOrcF: npc_hulma at x=-0 y=0, facing yaw 126; brought in alone, so nobody stands in front
+192.50 BSNpcClear
+192.70 BSNpcStart npc_hulma
+192.90 BSTeleport -1300 0 104 0
+194.50 BSNpcStatus 0
+194.90 BSTeleport 1058 755 104 216
+195.50 BSCombatWatch player -840 216 0
+195.90 shot assembly_npcs_30_TownWomanOldOrcF_npc_hulma_1_side
+196.30 BSTeleport 755 -1058 104 126
+196.90 BSCombatWatch player -840 126 0
+197.30 shot assembly_npcs_30_TownWomanOldOrcF_npc_hulma_2_behind
+197.70 BSTeleport 214 1282 104 260
+198.30 BSCombatWatch player -840 260 0
+198.70 shot assembly_npcs_30_TownWomanOldOrcF_npc_hulma_3_front_quarter
+# TownWomanOrcF: npc_vosha at x=0 y=-0, facing yaw 315; brought in alone, so nobody stands in front
+199.10 BSNpcClear
+199.30 BSNpcStart npc_vosha
+199.50 BSTeleport -1300 -0 104 0
+201.10 BSNpcStatus 0
+201.50 BSTeleport -919 -920 104 45
+202.10 BSCombatWatch player -840 45 0
+202.50 shot assembly_npcs_31_TownWomanOrcF_npc_vosha_1_side
+202.90 BSTeleport -919 919 104 315
+203.50 BSCombatWatch player -840 315 0
+203.90 shot assembly_npcs_31_TownWomanOrcF_npc_vosha_2_behind
+204.30 BSTeleport 0 -1300 104 90
+204.90 BSCombatWatch player -840 90 0
+205.30 shot assembly_npcs_31_TownWomanOrcF_npc_vosha_3_front_quarter
+206.30 quit

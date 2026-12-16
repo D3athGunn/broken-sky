@@ -1,0 +1,147 @@
+# Read: each BSBody and BSGear line; the pictures Saved/Tests/assembly_heroes_*.png.
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+# light_elf m, a knight, weapons stowed
+1.30 BSTeleport 0 -2500 110 0
+1.40 BSBody light_elf m
+1.50 BSGear cl_knight 0
+1.60 BSLook 0 -6
+2.80 BSGear
+3.30 BSCombatWatch player 470 90 -3
+3.70 shot assembly_heroes_01_light_elf_m_1_side
+4.20 BSCombatWatch player 470 0 -3
+4.60 shot assembly_heroes_01_light_elf_m_2_behind
+5.10 BSCombatWatch player 470 135 -3
+5.50 shot assembly_heroes_01_light_elf_m_3_front_quarter
+# light_elf f, a knight, weapons stowed
+6.10 BSTeleport 0 -2500 110 0
+6.20 BSBody light_elf f
+6.30 BSGear cl_knight 0
+6.40 BSLook 0 -6
+7.60 BSGear
+8.10 BSCombatWatch player 470 90 -3
+8.50 shot assembly_heroes_02_light_elf_f_1_side
+9.00 BSCombatWatch player 470 0 -3
+9.40 shot assembly_heroes_02_light_elf_f_2_behind
+9.90 BSCombatWatch player 470 135 -3
+10.30 shot assembly_heroes_02_light_elf_f_3_front_quarter
+# human m, a knight, weapons stowed
+10.90 BSTeleport 0 -2500 110 0
+11.00 BSBody human m
+11.10 BSGear cl_knight 0
+11.20 BSLook 0 -6
+12.40 BSGear
+12.90 BSCombatWatch player 470 90 -3
+13.30 shot assembly_heroes_03_human_m_1_side
+13.80 BSCombatWatch player 470 0 -3
+14.20 shot assembly_heroes_03_human_m_2_behind
+14.70 BSCombatWatch player 470 135 -3
+15.10 shot assembly_heroes_03_human_m_3_front_quarter
+# human f, a knight, weapons stowed
+15.70 BSTeleport 0 -2500 110 0
+15.80 BSBody human f
+15.90 BSGear cl_knight 0
+16.00 BSLook 0 -6
+17.20 BSGear
+17.70 BSCombatWatch player 470 90 -3
+18.10 shot assembly_heroes_04_human_f_1_side
+18.60 BSCombatWatch player 470 0 -3
+19.00 shot assembly_heroes_04_human_f_2_behind
+19.50 BSCombatWatch player 470 135 -3
+19.90 shot assembly_heroes_04_human_f_3_front_quarter
+# orc m, a knight, weapons stowed
+20.50 BSTeleport 0 -2500 110 0
+20.60 BSBody orc m
+20.70 BSGear cl_knight 0
+20.80 BSLook 0 -6
+22.00 BSGear
+22.50 BSCombatWatch player 470 90 -3
+22.90 shot assembly_heroes_05_orc_m_1_side
+23.40 BSCombatWatch player 470 0 -3
+23.80 shot assembly_heroes_05_orc_m_2_behind
+24.30 BSCombatWatch player 470 135 -3
+24.70 shot assembly_heroes_05_orc_m_3_front_quarter
+# orc f, a knight, weapons stowed
+25.30 BSTeleport 0 -2500 110 0
+25.40 BSBody orc f
+25.50 BSGear cl_knight 0
+25.60 BSLook 0 -6
+26.80 BSGear
+27.30 BSCombatWatch player 470 90 -3
+27.70 shot assembly_heroes_06_orc_f_1_side
+28.20 BSCombatWatch player 470 0 -3
+28.60 shot assembly_heroes_06_orc_f_2_behind
+29.10 BSCombatWatch player 470 135 -3
+29.50 shot assembly_heroes_06_orc_f_3_front_quarter
+# dark_elf m, a knight, weapons stowed
+30.10 BSTeleport 0 -2500 110 0
+30.20 BSBody dark_elf m
+30.30 BSGear cl_knight 0
+30.40 BSLook 0 -6
+31.60 BSGear
+32.10 BSCombatWatch player 470 90 -3
+32.50 shot assembly_heroes_07_dark_elf_m_1_side
+33.00 BSCombatWatch player 470 0 -3
+33.40 shot assembly_heroes_07_dark_elf_m_2_behind
+33.90 BSCombatWatch player 470 135 -3
+34.30 shot assembly_heroes_07_dark_elf_m_3_front_quarter
+# dark_elf f, a knight, weapons stowed
+34.90 BSTeleport 0 -2500 110 0
+35.00 BSBody dark_elf f
+35.10 BSGear cl_knight 0
+35.20 BSLook 0 -6
+36.40 BSGear
+36.90 BSCombatWatch player 470 90 -3
+37.30 shot assembly_heroes_08_dark_elf_f_1_side
+37.80 BSCombatWatch player 470 0 -3
+38.20 shot assembly_heroes_08_dark_elf_f_2_behind
+38.70 BSCombatWatch player 470 135 -3
+39.10 shot assembly_heroes_08_dark_elf_f_3_front_quarter
+# draconid m, a knight, weapons stowed
+39.70 BSTeleport 0 -2500 110 0
+39.80 BSBody draconid m
+39.90 BSGear cl_knight 0
+40.00 BSLook 0 -6
+41.20 BSGear
+41.70 BSCombatWatch player 470 90 -3
+42.10 shot assembly_heroes_09_draconid_m_1_side
+42.60 BSCombatWatch player 470 0 -3
+43.00 shot assembly_heroes_09_draconid_m_2_behind
+43.50 BSCombatWatch player 470 135 -3
+43.90 shot assembly_heroes_09_draconid_m_3_front_quarter
+# draconid f, a knight, weapons stowed
+44.50 BSTeleport 0 -2500 110 0
+44.60 BSBody draconid f
+44.70 BSGear cl_knight 0
+44.80 BSLook 0 -6
+46.00 BSGear
+46.50 BSCombatWatch player 470 90 -3
+46.90 shot assembly_heroes_10_draconid_f_1_side
+47.40 BSCombatWatch player 470 0 -3
+47.80 shot assembly_heroes_10_draconid_f_2_behind
+48.30 BSCombatWatch player 470 135 -3
+48.70 shot assembly_heroes_10_draconid_f_3_front_quarter
+# draconid m with nothing on the back (a sword at the hip): the tail's root
+49.30 BSTeleport 0 -2500 110 0
+49.40 BSBody draconid m
+49.50 BSGear it_watchmans_sword 0
+50.70 BSGear
+51.20 BSCombatWatch player 470 90 -3
+51.60 shot assembly_heroes_11_draconid_m_bare_back_1_side
+52.10 BSCombatWatch player 470 0 -3
+52.50 shot assembly_heroes_11_draconid_m_bare_back_2_behind
+53.00 BSCombatWatch player 470 135 -3
+53.40 shot assembly_heroes_11_draconid_m_bare_back_3_front_quarter
+# draconid f with nothing on the back (a sword at the hip): the tail's root
+54.00 BSTeleport 0 -2500 110 0
+54.10 BSBody draconid f
+54.20 BSGear it_watchmans_sword 0
+55.40 BSGear
+55.90 BSCombatWatch player 470 90 -3
+56.30 shot assembly_heroes_11_draconid_f_bare_back_1_side
+56.80 BSCombatWatch player 470 0 -3
+57.20 shot assembly_heroes_11_draconid_f_bare_back_2_behind
+57.70 BSCombatWatch player 470 135 -3
+58.10 shot assembly_heroes_11_draconid_f_bare_back_3_front_quarter
+59.10 quit

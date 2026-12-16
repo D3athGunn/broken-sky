@@ -1,0 +1,78 @@
+2.0 BSNetStartTogether 2
+5.0 BSHandsDo back
+# ---- 1 the chat opens while he turns right, and the key is let go in it
+5.9 BSHandsTrace D 400
+6.0 BSHandsDo down:D
+7.0 BSHandsDo tap:Enter
+7.6 BSHandsDo up:D
+8.2 BSHandsDo tap:Escape
+9.0 BSHandsExpectFree 2
+12.0 BSHandsDo down:D up:D
+# ---- 2 the same, all of it in one long frame
+13.0 BSHandsDo sleep:0.6 down:D tap:Enter up:D
+14.0 BSHandsDo tap:Escape
+14.6 BSHandsExpectFree 2
+17.6 BSHandsDo down:D up:D
+# ---- 3 the key goes down in the same long frame in which the chat opens, and is let go a second later
+18.5 BSHandsDo down:E tap:Enter
+19.5 BSHandsDo up:E
+20.0 BSHandsDo tap:Escape
+20.6 BSHandsExpectFree 2
+23.6 BSHandsDo down:E up:E
+# ---- 4 another program has the keyboard when the key is let go
+24.5 BSHandsDo down:D
+25.3 BSHandsDo away
+25.9 BSHandsDo up:D
+26.4 BSHandsDo back
+27.0 BSHandsExpectFree 2
+30.0 BSHandsDo down:D up:D
+# ---- 5 the same, the key goes down in the very frame in which the other program comes
+31.0 BSHandsDo down:D away
+31.6 BSHandsDo up:D
+32.2 BSHandsDo back
+32.8 BSHandsExpectFree 2
+35.8 BSHandsDo down:D up:D
+# ---- 6 the pause menu opens while he walks, and the key is let go in it
+36.6 BSHandsDo down:W down:D
+37.4 BSHandsDo tap:Escape
+38.0 BSHandsDo up:W up:D
+38.6 BSHandsDo tap:Escape
+39.2 BSHandsExpectFree 2
+42.2 BSHandsDo down:D up:D down:W up:W
+# ---- 7 the right mouse button is held, the camera turns, another program comes
+43.0 BSHandsDo down:RightMouseButton
+43.6 BSHandsDo away
+44.2 BSHandsDo up:RightMouseButton
+44.8 BSHandsDo back
+45.4 BSHandsExpectFree 2
+48.4 BSHandsDo down:RightMouseButton up:RightMouseButton
+# ---- 8 the right mouse button with the chat
+49.0 BSHandsDo down:RightMouseButton down:D
+49.6 BSHandsDo tap:Enter
+50.2 BSHandsDo up:D up:RightMouseButton
+50.8 BSHandsDo tap:Escape
+51.4 BSHandsExpectFree 2
+54.4 BSHandsDo down:RightMouseButton up:RightMouseButton
+# ---- 9 the key is let go and nobody tells the game: an overlay took it, or the window hung for seconds
+55.0 BSHandsDo down:D
+55.8 BSHandsDo lose:D
+56.4 BSHandsExpectFree 2
+59.4 BSHandsDo down:D up:D
+# ---- 10 he is really held: a key that the hands hold goes on
+60.0 BSHandsDo down:W
+61.0 BSHandsExpectWalks
+61.6 BSHandsDo up:W
+62.2 BSHandsExpectFree 1
+# ---- 11 a long frame while the key is held, and the hand lets it go in that frame
+64.2 BSHandsDo down:D
+65.0 BSHandsDo sleep:1.5 up:D
+65.6 BSHandsExpectFree 2
+# ---- 12 the same long frame, and its release never comes
+# (the long frame sets the script's clock half a second on, and the watch needs a fifth of a second: so a full second)
+68.6 BSHandsDo down:D
+69.4 BSHandsDo sleep:1.5 lose:D
+70.5 BSHandsExpectFree 2
+73.0 BSHandsDo down:D up:D
+74.2 BSHandsFuzz 11 800
+76.2 BSHandsExpectFree 2
+80.2 quit

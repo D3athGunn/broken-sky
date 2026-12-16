@@ -1,0 +1,36 @@
+# AI players on the zone itself: the design's 80 on the zone plan's routes, with bodies, on L_Zone's terrain.
+# L_Zone is built on the machine and is not in Git: this test needs it in Content/BrokenSky/Maps.
+# Pictures in Dawnglade's square, on the Riftway and at the pass. About 75 seconds after the level is up.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/aiplayers_zone_walk.txt -Map /Game/BrokenSky/Maps/L_Zone -TimeoutSeconds 900
+2.0 BSAIDebug 1
+2.0 BSAIChatLog 1
+2.1 BSAISpawn 0
+2.5 BSAITeleport pl_dawnglade_square 1500 900
+2.6 BSLook 210 -24
+2.6 BSAIZoom -12
+4.0 BSAIPopulation
+14.0 shot aiplayers_zone_01_square
+14.2 BSAINear 4000
+14.5 BSAIDebug 0
+16.0 shot aiplayers_zone_02_square_plain
+16.2 BSAIDebug 1
+# The Riftway outside the village: riders and walkers on the road.
+16.5 BSAIRide 10
+17.0 BSAITeleport pl_riftway_gate 1500 -800
+17.1 BSLook 160 -20
+30.0 shot aiplayers_zone_03_riftway
+30.2 BSAIPopulation
+30.4 BSAIStats 1
+# Rimside camp, by the rift's rim (the red lines are the cliff edges of the data).
+31.0 BSAITeleport pl_rimside_camp -1200 -900
+31.1 BSLook 30 -22
+45.0 shot aiplayers_zone_04_rimside
+45.2 BSAIStats 1
+# The pass by the watchtower.
+46.0 BSAITeleport pl_watch_post -900 -700
+46.1 BSLook 35 -20
+60.0 shot aiplayers_zone_05_watch_post
+60.2 BSAIPopulation
+60.4 BSAIStats 0
+61.0 BSAIChatDump 0
+62.0 quit

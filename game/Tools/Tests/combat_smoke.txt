@@ -1,0 +1,48 @@
+# Combat, smoke test: a boar is spawned, targeted three ways (Tab, a click, Escape between), fought with the
+# knight's first skill and auto-attack until it dies; experience and loot come in; the corpse lies there.
+# About 30 seconds. Names, health and the target's ring are drawn (BSCombatDebug) so the pictures can be read.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_smoke.txt
+1.0 BSCombatLog 1
+1.0 BSCombatDebug 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 215 -24
+1.4 BSAIZoom -3
+# 15 m ahead: outside the boar's warning distance (10 m).
+2.0 BSCombatSpawn cr_furrow_boar 1500 0
+3.0 BSCombatStatus
+3.2 BSCombatTab 0
+3.4 BSCombatEscape
+3.6 BSCombatClickNearest
+# Too far for a sword.
+3.8 BSCombatUse 1
+4.0 shot combat_smoke_01_targeted
+# Walk up: the boar warns at 10 m and attacks at 6 m.
+4.2 BSDrive 1 0 0 1.6
+6.0 BSLook 225 -26
+6.6 BSCombatFaceTarget
+6.7 BSCombatUse 1
+7.05 BSAnim
+7.1 shot combat_smoke_02_fighting
+7.8 BSCombatFaceTarget
+7.9 BSCombatUse 1
+8.9 BSCombatFaceTarget
+9.0 BSCombatUse 1
+9.2 BSCombatStatus
+10.0 BSCombatFaceTarget
+10.1 BSCombatUse 1
+11.1 BSCombatFaceTarget
+11.2 BSCombatUse 1
+12.2 BSCombatFaceTarget
+12.3 BSCombatUse 1
+13.3 BSCombatFaceTarget
+13.4 BSCombatUse 1
+14.5 BSCombatUse 1
+15.0 BSCombatStatus
+15.2 shot combat_smoke_03_corpse
+# Out of combat the hero's health comes back.
+24.0 BSCombatStatus
+# The design's own camps are read (they have no ground under them on this level, so no bodies).
+24.2 BSCombatClear
+24.3 BSCombatDesignCamps
+24.6 BSCombatStatus
+25.0 quit

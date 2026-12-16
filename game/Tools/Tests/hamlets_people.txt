@@ -1,0 +1,149 @@
+# Read: BSNpcStatus (who has a body, where), BSUIState (the place's name: PlaceName), BSLanterns (the lights lit),
+0.3   BSUIScale 1.0
+0.5   BSUIShow all 1
+0.6   BSUIShow chat 0
+0.8   BSCombatClass cl_knight
+0.9   BSBody human m cl_knight
+# --- Sheafton: Orla at the well, then a word with her. The hero stands 3 m from her on the side of the way in (the
+# judge's look, 4 Dec: 3 m straight in front of her the camera stood behind the notice board; before that, when she
+# faced the well, the hero stood on the well's top).
+2.0   BSAITeleportXY 10317 -56740
+3.0   BSAIFace 268
+9.0   BSNpcStatus 0
+9.3   BSUIState
+9.6   shot hamlets_people_01_sheafton_orla
+10.0  BSNpcTalk npc_orla
+12.0  BSUIState
+12.3  shot hamlets_people_02_sheafton_talk
+12.8  BSNpcBye 0
+13.5  BSNpcGoto npc_hollis 450
+19.0  BSNpcStatus 0
+19.3  shot hamlets_people_03_sheafton_hollis
+# --- Hewnwood: Brakka in the log yard, Kuuthek at the smithy
+21.0  BSNpcGoto npc_brakka 350
+28.0  BSNpcStatus 0
+28.3  BSUIState
+28.6  shot hamlets_people_04_hewnwood_brakka
+29.0  BSNpcGoto npc_kuuthek 400
+34.0  shot hamlets_people_05_hewnwood_kuuthek
+# --- Fleecefold: Bettany at the fold, Gorra at the well; the sheep
+36.0  BSNpcGoto npc_bettany 400
+43.0  BSNpcStatus 0
+43.3  BSUIState
+43.6  shot hamlets_people_06_fleecefold_bettany
+44.0  BSNpcGoto npc_gorra 350
+49.0  shot hamlets_people_07_fleecefold_gorra
+49.5  BSNpcPatrols 0
+# --- at dusk in Fleecefold's middle: the lamps
+50.0  BSDev time dusk
+54.0  BSLanterns 0
+54.5  shot hamlets_people_08_fleecefold_dusk
+55.0  BSDev time own
+# --- the routes: the player put at each place of the AI routes
+56.0  BSAITeleport pl_rope_bridge
+60.0  BSWhere
+60.3  shot hamlets_people_09_rope_bridge
+61.0  BSAIStats 1
+# --- the judge's point 9 (villages-001): two AI riders are sent from the Lamplighters' camp to Fleecefold and
+# followed over the Rope Bridge. Its frame: the north-west posts at x=48419 y=1567 z=4669, yaw 66.25; the deck runs
+# 71 m on to the south-east posts 6.63 m lower, sagging 2 m in the middle, so the deck is at z=4669 at the north-west
+# posts, about 4139 in the middle and 4006 at the south-east posts. The hero stands on the north-west bank 7 m back
+# from the planks and 4.5 m to the side, then on the south-east bank the same. BSAINear names each rider with his
+# distance, his name plate's height and whether he is mounted (bodies are simulated in full within 45 m).
+# What this part does not prove: whether one of the two takes the bridge differs from run to run (after his first
+# step each goes on with his own day), and a walker's lane across a way is drawn anew at each start. That a far body
+# has the deck as its ground in every lane is the scan's to say, the same in every run: hamlets_bridge_ground.txt.
+62.0  BSAITeleportXY 47725 1108
+63.0  BSAIFace 66
+64.0  BSAIRideThrough pl_lamplighters_camp pl_fleecefold 2
+67.0  BSAINear 8000
+70.0  BSAINear 8000
+73.0  BSAINear 8000
+76.0  BSAINear 8000
+79.0  BSAINear 8000
+82.0  BSAINear 8000
+82.5  shot hamlets_people_10_bridge_north_bank_a
+85.0  BSAINear 8000
+88.0  BSAINear 8000
+91.0  BSAINear 8000
+91.5  shot hamlets_people_11_bridge_north_bank_b
+94.0  BSAINear 8000
+97.0  BSAINear 8000
+100.0 BSAINear 8000
+100.5 shot hamlets_people_12_bridge_north_bank_c
+103.0 BSAINear 8000
+106.0 BSAINear 8000
+109.0 BSAINear 8000
+109.5 shot hamlets_people_13_bridge_north_bank_d
+112.0 BSAINear 8000
+115.0 BSAINear 8000
+117.0 BSAITeleportXY 51972 8525
+118.0 BSAIFace 246
+119.0 BSAINear 8000
+122.0 BSAINear 8000
+124.5 shot hamlets_people_14_bridge_south_bank_a
+125.0 BSAINear 8000
+128.0 BSAINear 8000
+131.0 BSAINear 8000
+133.5 shot hamlets_people_15_bridge_south_bank_b
+134.0 BSAINear 8000
+137.0 BSAINear 8000
+140.0 BSAINear 8000
+142.5 shot hamlets_people_16_bridge_south_bank_c
+143.0 BSAINear 8000
+146.0 BSAINear 8000
+149.0 BSAINear 8000
+# --- Raathun: from Fleecefold to his stop at the bridge's south-east end (x=51400 y=8341) and back, 1046 m each way
+# at 4.2 m/s with a 12 s rest at each end, about 520 s for the round. The hero waits at the south-east bank; the game
+# runs at four times its speed while he waits (BSSlomo; the test's times are the game's).
+150.0 BSNpcPatrols 0
+151.0 BSSlomo 4
+# (the second rider, if he comes later: the south-east bank is watched on)
+155.0 BSAINear 8000
+160.0 BSAINear 8000
+165.0 BSAINear 8000
+170.0 BSAINear 8000
+170.0 BSNpcPatrols 0
+175.0 BSAINear 8000
+180.0 BSAINear 8000
+185.0 BSAINear 8000
+190.0 BSAINear 8000
+195.0 BSAINear 8000
+200.0 BSAINear 8000
+200.0 BSNpcPatrols 0
+205.0 BSAINear 8000
+210.0 BSAINear 8000
+215.0 BSAINear 8000
+220.0 BSAINear 8000
+225.0 BSAINear 8000
+230.0 BSAINear 8000
+230.0 BSNpcPatrols 0
+240.0 BSNpcPatrols 0
+250.0 BSNpcPatrols 0
+255.5 shot hamlets_people_17_raathun_at_the_bridge_a
+260.0 BSNpcPatrols 0
+265.5 shot hamlets_people_18_raathun_at_the_bridge_b
+270.0 BSNpcPatrols 0
+275.5 shot hamlets_people_19_raathun_at_the_bridge_c
+280.0 BSNpcPatrols 0
+290.0 BSNpcPatrols 0
+300.0 BSNpcPatrols 0
+330.0 BSNpcPatrols 0
+360.0 BSNpcPatrols 0
+390.0 BSNpcPatrols 0
+420.0 BSNpcPatrols 0
+450.0 BSNpcPatrols 0
+480.0 BSNpcPatrols 0
+520.0 BSNpcPatrols 0
+530.0 BSNpcPatrols 0
+540.0 BSNpcPatrols 0
+550.0 BSNpcPatrols 0
+560.0 BSNpcPatrols 0
+570.0 BSNpcPatrols 0
+580.0 BSNpcPatrols 0
+590.0 BSNpcPatrols 0
+600.0 BSNpcPatrols 0
+601.0 BSSlomo 1
+602.0 BSNpcPatrols 2
+603.0 BSAIStats 1
+604.0 quit

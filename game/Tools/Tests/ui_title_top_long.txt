@@ -1,0 +1,27 @@
+#! -Extra -BSWindowSettings
+0.5  BSUIScale 1.0
+1.0  BSCombatSpawn cr_glade_sheep 500 0
+2.6  BSUITarget nearest
+3.0  BSGraphicsWindow 2
+3.2  BSGraphicsSize 1920 1080
+5.0  BSUIPlaceTitle Dawnglade:Softhammer's Forge
+6.0  BSUIState
+6.2  BSUITitleCheck
+6.3  shot ui_title_top_long_01_longest_1920x1080
+9.8  BSUIScale 1.3
+10.4 BSUIPlaceTitle Dawnglade:Softhammer's Forge
+11.4 BSUIState
+11.6 BSUITitleCheck
+11.7 shot ui_title_top_long_02_longest_scale_1_3_1920x1080
+15.2 BSGraphicsSize 1280 720
+17.2 BSGraphicsExpect viewwidth 1280
+17.4 BSUIPlaceTitle the Riftway:The Wyrmling Shelf
+18.4 BSUIState
+18.6 BSUITitleCheck
+18.7 shot ui_title_top_long_03_scale_1_3_1280x720
+22.2 BSUIBanner Dawnglade:Softhammer's Forge by the Five Hands Fountain
+23.2 BSUITitleCheck
+23.3 shot ui_title_top_long_04_far_too_long_1280x720
+27.0 BSUIScale 1.0
+27.2 BSGraphicsSize 1920 1080
+29.0 quit

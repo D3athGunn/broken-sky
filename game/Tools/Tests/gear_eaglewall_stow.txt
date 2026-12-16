@@ -1,0 +1,69 @@
+# Read: every BSBagExpect ends in yes; each BSGear line names the shield's own mesh, never 'NO SUCH SOCKET' or 'no mesh'.
+# Run: python Tools/run_batch.py --name eaglewall --test gear_eaglewall_stow --timeout 300 --keep "BSGear gear|BSBagExpect|NO SUCH|no mesh|rror"
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+1.00 BSTeleport 0 -2500 110 0
+1.10 BSCombatClass cl_knight
+1.20 BSCamWheel 4
+# ---- the Eaglewall Shield
+1.70 BSBagGive it_eaglewall_shield 1
+1.80 BSBagUse it_eaglewall_shield Done
+1.90 BSBagExpect worn.off_hand it_eaglewall_shield
+2.10 BSGear None 0
+4.30 BSGear
+4.40 BSCamBehind -10 0
+5.40 shot gear_eaglewall_stow_1_eaglewall_game_camera
+5.50 BSCamBehind -25 0
+6.50 shot gear_eaglewall_stow_2_eaglewall_game_camera_higher
+6.60 BSCombatWatch player 360 90 -3
+7.10 shot gear_eaglewall_stow_3_eaglewall_side_a
+7.20 BSCombatWatch player 360 270 -3
+7.70 shot gear_eaglewall_stow_4_eaglewall_side_b
+7.80 BSCombatWatch player 360 20 -3
+8.30 shot gear_eaglewall_stow_5_eaglewall_behind
+8.40 BSCombatWatchOff
+# ---- the Crossbound Kite (100 cm)
+8.60 BSBagGive it_crossbound_kite 1
+8.70 BSBagUse it_crossbound_kite Done
+8.80 BSBagExpect worn.off_hand it_crossbound_kite
+9.00 BSGear None 0
+11.20 BSGear
+11.30 BSCamBehind -10 0
+12.30 shot gear_eaglewall_stow_6_kite_game_camera
+12.40 BSCombatWatch player 360 90 -3
+12.90 shot gear_eaglewall_stow_7_kite_side_a
+13.00 BSCombatWatchOff
+# ---- the Shattered Sky Shield (100 cm)
+13.20 BSBagGive it_shattered_sky_shield 1
+13.30 BSBagUse it_shattered_sky_shield Done
+13.40 BSBagExpect worn.off_hand it_shattered_sky_shield
+13.60 BSGear None 0
+15.80 BSGear
+15.90 BSCamBehind -10 0
+16.90 shot gear_eaglewall_stow_8_shattered_sky_game_camera
+17.00 BSCombatWatch player 360 90 -3
+17.50 shot gear_eaglewall_stow_9_shattered_sky_side_a
+17.60 BSCombatWatchOff
+# ---- the Watchman's Shield (round) on a mount
+17.80 BSBagGive it_watchmans_shield 1
+17.90 BSBagUse it_watchmans_shield Done
+18.00 BSBagExpect worn.off_hand it_watchmans_shield
+18.20 BSGear None 0
+19.00 BSDev mount RidingHorse
+22.00 BSCombatWatch player 450 90 -3
+22.60 shot gear_eaglewall_stow_10_round_mounted_side_a
+22.70 BSCombatWatch player 450 270 -3
+23.20 shot gear_eaglewall_stow_11_round_mounted_side_b
+23.30 BSCombatWatch player 450 20 5
+23.80 shot gear_eaglewall_stow_12_round_mounted_behind
+24.00 BSGear
+24.10 BSBagUse it_eaglewall_shield Done
+24.20 BSBagExpect worn.off_hand it_eaglewall_shield
+24.30 BSGear None 0
+25.50 BSGear
+25.60 BSCombatWatch player 450 90 -3
+26.20 shot gear_eaglewall_stow_13_eaglewall_mounted_side_a
+26.30 BSCombatWatch player 450 20 5
+26.80 shot gear_eaglewall_stow_14_eaglewall_mounted_behind
+27.00 BSCombatWatchOff
+27.50 quit

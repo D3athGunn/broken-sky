@@ -1,0 +1,15 @@
+# The frame rate on the ride and in the rift after the terrain material's round 10, for a quiet machine. Written by Tools/Look/make_look10_ground_files.py; no checks: the pictures are the result (Saved/Tests/<name>_*.png).
+# Run: python Tools/run_batch.py --name ground10perf --test look_ground10_perf --zone --timeout 600 --keep "^BSPerf|^BSWhere"   (two BSPerf lines: the ride as the tour's, 12 s; the rift's floor, 8 s)
+6.0  BSTeleport -60000 34500 3222 -11.7
+6.5  BSLook -11.7 -6
+9.5  BSMount
+12.5  BSDrive 1 0 0 16
+13.0  BSPerf 12
+26.0  shot look_ground10_perf_01_the_ride
+29.0  BSMount
+31.0  BSTeleport 65394 -3068 -9074 325.5
+31.5  BSLook 325.5 14
+37.0  BSWhere
+37.5  BSPerf 8
+46.5  shot look_ground10_perf_02_the_rifts_floor
+47.5  quit

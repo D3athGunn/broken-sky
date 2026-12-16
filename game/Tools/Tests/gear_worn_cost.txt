@@ -1,0 +1,65 @@
+# Read: each BSWornCost line (draws, triangles, frame, game, render and card times, by pass) beside the bare one; every
+0.50 BSUIShow all 0
+1.00 BSAISpawn 130
+1.30 BSLook 150 -32
+2.20 BSAILevel full
+17.00 BSWornCount
+17.20 BSWornCost as_dressed 5
+23.00 shot gear_worn_cost_0_as_dressed
+23.50 BSWornAll it_fieldhands_shirt 0
+23.55 BSWornAll it_fieldhands_gloves 0
+23.60 BSWornAll it_fieldhands_trousers 0
+23.65 BSWornAll it_fieldhands_boots 0
+23.70 BSWornAll it_roadwardens_cloak 0
+26.00 BSWornCount
+26.20 BSWornCost bare 5
+32.00 shot gear_worn_cost_1_bare
+32.50 BSWornAll it_fieldhands_gloves 1
+35.00 BSWornCost gloves 5
+41.00 shot gear_worn_cost_2_gloves
+41.50 BSWornAll it_fieldhands_gloves 0
+41.60 BSWornAll it_fieldhands_shirt 1
+44.00 BSWornCost shirts 5
+50.00 shot gear_worn_cost_3_shirts
+50.50 BSWornAll it_fieldhands_shirt 0
+50.60 BSWornAll it_roadwardens_cloak 1
+53.00 BSWornCost cloaks 5
+59.00 shot gear_worn_cost_4_cloaks
+59.50 BSWornShadow 0
+62.00 BSWornCost cloaks_no_shadow 5
+68.00 shot gear_worn_cost_5_cloaks_no_shadow
+68.50 BSWornShadow 1500
+68.60 BSWornAll it_fieldhands_gloves 1
+68.70 BSWornAll it_fieldhands_shirt 1
+71.00 BSWornCost all_three 5
+77.00 shot gear_worn_cost_6_all_three
+77.50 BSSwayCam 150 11000 1500 100
+80.00 BSWornCount
+80.20 BSWornCost approach 3
+80.30 BSSwayCam 150 10475 1428 100
+80.40 BSSwayCam 150 9950 1356 100
+80.50 BSSwayCam 150 9425 1285 100
+80.60 BSSwayCam 150 8900 1213 100
+80.70 BSSwayCam 150 8375 1142 100
+80.80 BSSwayCam 150 7850 1070 100
+80.90 BSSwayCam 150 7325 998 100
+81.00 BSSwayCam 150 6800 927 100
+81.10 BSSwayCam 150 6275 855 100
+81.20 BSSwayCam 150 5750 784 100
+81.30 BSSwayCam 150 5225 712 100
+81.40 BSSwayCam 150 4700 640 100
+81.50 BSSwayCam 150 4175 569 100
+81.60 BSSwayCam 150 3650 497 100
+81.70 BSSwayCam 150 3125 426 100
+81.80 BSSwayCam 150 2600 354 100
+81.90 BSSwayCam 150 2075 282 100
+82.00 BSSwayCam 150 1550 211 100
+82.10 BSSwayCam 150 1025 150 100
+82.20 BSSwayCam 150 500 150 100
+83.50 BSWornCount
+83.60 BSSwayCam 0 0 0 0
+84.00 BSWornAll it_fieldhands_gloves 0
+84.10 BSWornAll it_fieldhands_shirt 0
+84.20 BSWornAll it_roadwardens_cloak 0
+86.00 BSWornCost bare_again 5
+92.00 quit

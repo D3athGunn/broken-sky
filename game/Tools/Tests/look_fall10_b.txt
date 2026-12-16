@@ -1,0 +1,33 @@
+# The great fall from seven places, round 10 of the look (variant B: lean, no mist sheet and no tall shell). Written by Tools/Look/make_look10_files.py;
+# no checks: the pictures are the result (Saved/Tests/look_fall10_b_*.png). The BSPerf line is taken at the bank, 60 m off.
+# Run: cp Tools/Look/tests/look_fall10_b.txt Tools/Tests/ ; python Tools/run_batch.py --name look10 --test look_fall10_b --zone --timeout 600 --keep "^BSPerf"
+6.00 BSTeleport 65394 -3068 -9074 325.5
+6.50 BSLook 325.5 14.0
+10.60 BSWhere
+11.00 shot look_fall10_b_01_rift_floor_as_the_tour
+11.60 BSAITeleportXY 66090 -2785
+12.10 BSLook -38.7 20.0
+16.20 BSWhere
+16.60 shot look_fall10_b_02_rift_bank_60m
+17.20 BSPerf 5
+23.20 BSAITeleportXY 68081 -3319
+23.70 BSLook -45.8 4.0
+27.80 BSWhere
+28.20 shot look_fall10_b_03_rift_bank_40m_the_pool
+28.80 BSAITeleportXY 68081 -3319
+29.30 BSLook -50.0 30.0
+33.40 BSWhere
+33.80 shot look_fall10_b_04_rift_bank_40m_looking_up
+34.40 BSAITeleportXY 58184 1460
+34.90 BSLook -33.3 16.0
+39.00 BSWhere
+39.40 shot look_fall10_b_05_rift_floor_150m
+40.00 BSTeleport 50 23150 6752 -26.7
+40.50 BSLook -26.7 -1.9
+44.60 BSWhere
+45.00 shot look_fall10_b_06_riftway_watchtower_780m
+45.60 BSTeleport -90250 -45500 25237 7.9
+46.10 BSLook 7.9 -8.9
+50.20 BSWhere
+50.60 shot look_fall10_b_07_ledge_1700m
+51.20 quit

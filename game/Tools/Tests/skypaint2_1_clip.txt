@@ -1,0 +1,18 @@
+# The painted clouds' round 2, the sky in motion (AFTER: round 2's painted clouds). Written by Tools/Sky/make_skypaint2_files.py.
+# Filmed from outside by Tools/Sky/paint_clip.py record (the window's own capture, kept on top); segments counted back from the quit.
+# Run: python Tools/Sky/paint_clip.py record --out Saved/Rounds/clip_skypaint2_1.mkv -- python Tools/run_batch.py --name skypaint2_1_clip --test skypaint2_1_clip --zone --timeout 300 --keep "^BSPerf"
+0.5  BSUIShow all 0
+1.0  BSPhotoOff
+1.2  BSTeleport -60000 34500 3222 20
+2.0  BSLook 20 9
+6.0  shot skypaint2_1_clip_still
+8.0  BSDrive 0 0 0.0421 9.0
+12.0  BSPerf 3
+17.5  BSDrive 0 0 -0.1579 3.0
+21.0  BSStop
+21.2  BSLook 80 8
+22.0  BSMount
+24.0  BSDrive 1 0 0 10.0
+34.5  BSStop
+35.0  BSDismount
+36.0  quit

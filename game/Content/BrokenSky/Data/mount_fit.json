@@ -1,0 +1,64 @@
+{
+  "about": "How a rider fits each mount of the stable (Source/BrokenSky/Mounts/BSRiderFit.h, UBSMountComponent). Every place is in the seat's space, the rider socket's: X to the rider's left, Y forward, Z up, centimetres, the mount at rest; a left-hand place is mirrored in X for the right. Nothing here is measured against the ground or the world: the fit holds when the mount pitches and rolls. tread_left, tread_half: the middle of the top of the left stirrup's tread and half its bar's length along X between the iron's sides (the check line: the sole is on the tread within 1.5 cm of that bar). foot_left: where the sole under the ball of the left foot is put (on the tread, as near its middle as the mount's side lets a boot stand). knee_out: centimetres the knee is pushed out before the leg is solved. rein_left, rein_bone: where the mesh's rein ends on the left and the mount's bone that end moves with; from there a strap rein_width wide, rein_thick thick, of rein_colour (red, green, blue, 0 to 255) runs to the rider's fist (left out: the mount has no reins). hip_tip_down, hip_tip_out, hip_out: a weapon stowed at the hip points its tip this many degrees below level and this many out from straight back while he rides, its grip moved out by hip_out centimetres (left out: it hangs as on foot). Measured on the mounts' meshes with the scripts named in agents/reports/RIDER.md.",
+  "mounts": {
+    "RidingHorse": {
+      "tread_left": [31.2, 22.7, -57.8],
+      "tread_half": 4.5,
+      "foot_left": [31.2, 22.7, -57.8],
+      "knee_out": 4.0,
+      "rein_left": [3.5, 36.5, 11.0],
+      "rein_bone": "Spine2",
+      "rein_width": 2.4,
+      "rein_thick": 0.6,
+      "rein_colour": [122, 57, 29],
+      "hip_tip_down": 15.0,
+      "hip_tip_out": 18.0,
+      "hip_out": 0.0
+    },
+    "WhiteStag": {
+      "tread_left": [35.4, 19.3, -65.2],
+      "tread_half": 3.0,
+      "foot_left": [35.4, 19.3, -65.2],
+      "knee_out": 0.0,
+      "hip_tip_down": 15.0,
+      "hip_tip_out": 18.0,
+      "hip_out": 0.0
+    },
+    "WarBoar": {
+      "tread_left": [45.7, 20.2, -70.0],
+      "tread_half": 3.1,
+      "foot_left": [47.8, 20.2, -70.0],
+      "knee_out": 25.0,
+      "hip_tip_down": 15.0,
+      "hip_tip_out": 18.0,
+      "hip_out": 0.0
+    },
+    "Wyrmling": {
+      "tread_left": [30.9, 22.7, -57.6],
+      "tread_half": 3.3,
+      "foot_left": [32.6, 22.7, -57.6],
+      "knee_out": 3.0,
+      "hip_tip_down": 15.0,
+      "hip_tip_out": 18.0,
+      "hip_out": 0.0
+    },
+    "DuskLizard": {
+      "tread_left": [27.8, 21.6, -57.2],
+      "tread_half": 5.5,
+      "foot_left": [33.2, 21.6, -57.2],
+      "knee_out": 2.0,
+      "hip_tip_down": 15.0,
+      "hip_tip_out": 18.0,
+      "hip_out": 0.0
+    },
+    "RiftStrider": {
+      "tread_left": [31.4, 21.9, -56.6],
+      "tread_half": 3.2,
+      "foot_left": [32.9, 21.9, -56.6],
+      "knee_out": 3.0,
+      "hip_tip_down": 15.0,
+      "hip_tip_out": 18.0,
+      "hip_out": 0.0
+    }
+  }
+}

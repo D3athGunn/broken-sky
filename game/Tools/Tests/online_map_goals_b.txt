@@ -1,0 +1,19 @@
+# The minimap shows where every open quest wants its player to go, on a server too (task icons-001). The SECOND client's
+# script (Vaenor); the first is online_map_goals_a.txt (what the test does, and how to run it). He takes The Reeve's
+# Welcome from Hegga at the gate: its place is Maera's, at the fountain. Nothing of the other player's quests is on his
+# minimap: his own count of places stays one.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+21.00 BSNetPlace -153333 56889 ground -34
+22.00 BSLook -34 -12
+27.00 BSNpcTalk hegga
+28.50 BSUIExpect quest open
+29.00 BSQuestYes
+31.00 BSQuestExpect the_reeves_welcome active
+31.50 BSUIGoalCheck 0
+41.00 BSUIExpectMarks the_reeves_welcome 1
+41.10 BSUIExpectMarks supper_round 0
+50.00 BSUIGoalCheck 0
+70.00 quit

@@ -1,0 +1,63 @@
+# L_Dev, solo. Read status rows from the two visible units, including refresh, damage and expiry.
+0.5 BSCombatSaving 0
+0.6 BSCombatLog 1
+0.7 BSVfxCritChance 0
+0.8 BSCombatClear
+1 BSCombatClass cl_knight
+1.1 BSCombatLevel 6
+1.2 BSCombatHealth 999
+1.4 BSCombatSpawn cr_furrow_boar 570 0
+1.7 BSCombatTargetNearest cr_furrow_boar 1500
+1.8 BSCombatFaceTarget
+2 BSCombatUse 2
+2.4 BSCombatAuto 0
+2.45 BSCombatExpectStatus target stun 0.3 1
+3.6 BSCombatExpectStatus target stun -1 -1
+3.8 BSCombatUse 4
+4.1 BSCombatExpectStatus player guard 7.4 8
+4.2 BSCombatStrike 10
+4.5 BSCombatStatus
+5 BSCombatEscape
+5.1 BSCombatClear
+# At level six the Wall adds two seconds to Stand Fast. Let them finish before testing the ward.
+10.1 BSCombatExpectStatus player guard 1.5 2
+12.1 BSCombatExpectStatus player guard -1 -1
+12.4 BSCombatClass cl_mender
+12.6 BSCombatLevel 6
+12.8 BSCombatHealth 45
+13 BSCombatUse 4
+13.3 BSCombatExpectStatus player absorb 9.53 10 77
+13.6 BSCombatStrike 5
+13.7 BSCombatStatus
+13.8 BSCombatExpectStatus player absorb 8.95 9.4 72
+14 BSCombatStrike 90
+14.2 BSCombatExpectStatus player absorb -1 -1
+15 BSCombatUse 3
+16.7 BSCombatExpectStatus player healing 5 8
+17.1 BSCombatStatus
+25 BSCombatExpectStatus player healing -1 -1
+25.2 BSCombatClass cl_mage
+25.3 BSCombatLevel 6
+25.4 BSCombatHealth 999
+25.5 BSCombatSpawn cr_furrow_boar 350 0
+25.9 BSCombatTargetNearest cr_furrow_boar 1500
+26 BSCombatFaceTarget
+26.1 BSCombatUse 4
+26.3 BSCombatAuto 0
+27.1 BSCombatExpectStatus target root 3 4
+31.1 BSCombatExpectStatus target root -1 -1
+31.2 BSCombatExpectStatus target immune 2 4
+31.6 BSCombatEscape
+31.8 BSCombatClear
+32 BSCombatClass cl_skirmisher
+32.1 BSCombatLevel 6
+32.2 BSCombatHealth 999
+32.3 BSCombatSpawn cr_furrow_boar 180 0
+32.7 BSCombatTargetNearest cr_furrow_boar 1500
+32.8 BSCombatFaceTarget
+33 BSCombatUse 3
+33.1 BSCombatAuto 0
+34 BSCombatExpectStatus target slow 3 4
+34.2 BSCombatStatus
+38 BSCombatExpectStatus target slow -1 -1
+38.2 quit

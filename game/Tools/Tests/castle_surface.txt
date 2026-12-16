@@ -1,0 +1,131 @@
+# castle: it must be made three-dimensional... and on the whole castle in general... a noise texture of some dust or dirt".
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+# ---- 1. pl_west_gate_day: Highcrown's West Gate from the bridge's end (the gate bridge)
+0.80 BSPhotoOff
+1.10 BSDev goto 78000 -37250 0
+11.10 BSWhere
+11.40 BSPhotoCamOver 78500 -37250 450 0 0 0 50
+11.50 BSPhotoLookAt 84000 -37250 18300 0.5 0.5
+11.60 BSDev time own
+13.00 BSWhere
+13.40 shot castle_surface_gate_bridge
+13.60 BSPerf 6
+20.00 BSPerf 6
+26.40 BSPerf 6
+# ---- 2. pl_gate_court_day: Gate Court inside the West Gate
+33.00 BSPhotoOff
+33.30 BSDev goto 85600 -39900 0
+43.30 BSWhere
+43.60 BSPhotoCamOver 86000 -39600 600 0 0 0 50
+43.70 BSPhotoLookAtOver 88300 -38225 100 0.5 0.5
+43.80 BSDev time own
+45.20 BSWhere
+45.60 shot castle_surface_gate_court
+45.70 BSPhotoOff
+45.80 ShowFlag.LightFunctions 0
+46.00 BSCombatWatchOff
+46.10 BSCombatClear
+46.40 BSDev goto 80500 -40500 -65
+56.40 BSCombatClass cl_mage
+56.50 BSBody human m cl_mage
+56.60 BSGear class 0
+56.90 BSLook -65 4
+57.50 BSWhere
+57.80 BSCombatWatch player 550 -65 4
+57.90 BSDev time own
+59.30 BSWhere
+59.70 shot castle_surface_wall
+59.90 BSPerf 6
+66.30 BSPerf 6
+72.70 BSPerf 6
+# ---- 4. the same wall at a slant, closer: the joints' depth along it
+79.20 BSCombatWatch player 260 -35 10
+81.00 BSWhere
+81.40 shot castle_surface_wall_slant
+# ---- 4b. the judge's sweep (it asked for the camera moving across a corner and through the fade). First the camera
+#      turns round the hero from head on to a slant: the joints must not swim over the blocks, and the pilasters'
+#      corners must stay whole. Then it backs away from 17.5 m to 35.5 m, through the distance where the parallax fades
+#      (21 to 30 m), a long lens on the same blocks: nothing may jump where it ends.
+81.60 BSCombatWatch player 260 -65 10
+83.10 shot castle_surface_turn_1
+83.20 BSCombatWatch player 260 -55 10
+84.70 shot castle_surface_turn_2
+84.80 BSCombatWatch player 260 -45 10
+86.30 shot castle_surface_turn_3
+86.40 BSCombatWatch player 260 -35 10
+87.90 shot castle_surface_turn_4
+88.00 BSCombatWatch player 260 -25 10
+89.50 shot castle_surface_turn_5
+89.60 BSCombatWatch player 260 -15 10
+91.10 shot castle_surface_turn_6
+91.20 BSCombatWatch player 260 -5 10
+92.70 shot castle_surface_turn_7
+92.80 BSCombatWatchOff
+92.90 BSPhotoCamOver 79866 -39141 250 0 0 0 16
+93.00 BSPhotoLookAtOver 80606 -40727 250 0.5 0.5
+93.10 BSDev time own
+94.60 shot castle_surface_away_1
+94.80 BSPhotoCamOver 79739 -38869 250 0 0 0 16
+94.90 BSPhotoLookAtOver 80606 -40727 250 0.5 0.5
+95.00 BSDev time own
+96.50 shot castle_surface_away_2
+96.70 BSPhotoCamOver 79613 -38597 250 0 0 0 16
+96.80 BSPhotoLookAtOver 80606 -40727 250 0.5 0.5
+96.90 BSDev time own
+98.40 shot castle_surface_away_3
+98.60 BSPhotoCamOver 79486 -38325 250 0 0 0 16
+98.70 BSPhotoLookAtOver 80606 -40727 250 0.5 0.5
+98.80 BSDev time own
+100.30 shot castle_surface_away_4
+100.50 BSPhotoCamOver 79359 -38053 250 0 0 0 16
+100.60 BSPhotoLookAtOver 80606 -40727 250 0.5 0.5
+100.70 BSDev time own
+102.20 shot castle_surface_away_5
+102.40 BSPhotoCamOver 79232 -37781 250 0 0 0 16
+102.50 BSPhotoLookAtOver 80606 -40727 250 0.5 0.5
+102.60 BSDev time own
+104.10 shot castle_surface_away_6
+104.30 BSPhotoCamOver 79105 -37509 250 0 0 0 16
+104.40 BSPhotoLookAtOver 80606 -40727 250 0.5 0.5
+104.50 BSDev time own
+106.00 shot castle_surface_away_7
+106.20 BSPhotoOff
+106.30 BSCombatWatchOff
+106.40 ShowFlag.LightFunctions 2
+# ---- 5. l8_great_stair: the great stair from Gate Street
+106.50 BSPhotoOff
+106.60 ShowFlag.LightFunctions 0
+106.80 BSCombatWatchOff
+107.10 BSDev goto 89600 -38750 0
+117.10 BSWhere
+117.40 BSPhotoCamOver 89600 -38750 250 0 0 0 60
+117.50 BSPhotoLookAt 97500 -40400 19000 0.5 0.5
+117.60 BSDev time own
+119.00 BSWhere
+119.40 shot castle_surface_great_stair
+119.60 BSPerf 6
+126.00 BSPerf 6
+132.40 BSPerf 6
+138.90 BSWhere
+139.00 BSPhotoOff
+139.30 BSDev goto 97000 -40750 0
+149.30 BSWhere
+149.60 BSPhotoCam 97000 -40750 20050 0 0 0 55
+149.70 BSPhotoLookAt 100100 -40450 21000 0.5 0.5
+149.80 BSDev time own
+151.20 BSWhere
+151.60 shot castle_surface_stair_max
+151.80 BSPerf 6
+158.20 BSPerf 6
+164.60 BSPerf 6
+171.10 BSWhere
+171.30 BSPhotoCamOver 99200 -40420 220 0 0 0 50
+171.40 BSPhotoLookAt 100000 -40440 21000 0.5 0.5
+171.50 BSDev time own
+173.00 BSWhere
+173.40 shot castle_surface_stair_gate
+173.60 ShowFlag.LightFunctions 2
+174.60 quit

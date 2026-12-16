@@ -1,0 +1,44 @@
+# board-001: the sweetgrass of A Mount of Your Own, a sheaf of its own (SM_SweetgrassSheaf): seen from 25 m with its
+# glow, from 3 m with the F prompt ("Cut"), one cut by F counted; the four patches, the first by Oswin's stable, each
+# from 12 m; the ride posts stand only during the lap. A level 3 knight on the zone.
+# TEST COMMANDS a player does not have: the hero put somewhere (BSQuestGoto), the quests before it counted as done
+# (BSQuestDone), the quest taken and its steps counted by command (BSQuestStart, BSQuestCount).
+# What to keep: BSQuestExpect, BSQuestGoto. About 40 seconds of game time.
+# Run: python Tools/run_batch.py --name sheaf --test board_sheaf --zone --timeout 400 --keep "BSQuestExpect|BSQuestGoto" --last 40
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSQuestReset
+1.6 BSCombatClass cl_knight
+1.8 BSCombatLevel 3
+2.0 BSQuestDone q_supper_round
+2.2 BSQuestStart q_a_mount_of_your_own
+2.4 BSDev goto -125583 50071 0
+4.4 BSQuestExpectBodies ob_ride_post 0 0
+4.6 BSQuestGoto ob_sweetgrass 1 2500 0
+6.8 BSQuestExpectGlow ob_sweetgrass 1
+7.0 shot board_sheaf_01_patch_by_the_stable_25m
+7.4 BSQuestGoto ob_sweetgrass 1 300 0
+8.8 shot board_sheaf_02_f_prompt
+9.2 BSQuestUse
+10.4 BSQuestExpectCount q_a_mount_of_your_own o1 1
+10.6 shot board_sheaf_03_one_cut
+11.0 BSQuestGoto ob_sweetgrass 4 1200 0
+12.6 shot board_sheaf_04_patch_road
+13.0 BSQuestGoto ob_sweetgrass 7 1200 0
+14.6 shot board_sheaf_05_patch_barley
+15.0 BSQuestGoto ob_sweetgrass 10 1200 0
+16.6 shot board_sheaf_06_patch_meadow
+17.0 BSQuestGoto ob_sweetgrass 1 600 90
+18.6 shot board_sheaf_07_close
+# the lap: its posts stand only now
+19.0 BSQuestCount q_a_mount_of_your_own o1 4
+19.4 BSQuestCount q_a_mount_of_your_own o2 1
+20.0 BSQuestGoto ob_ride_post 1 1500 0
+22.0 BSQuestExpectBodies ob_ride_post 1
+22.2 BSQuestExpectThingMark ob_ride_post
+22.4 shot board_sheaf_08_ride_posts_during_the_lap
+22.8 BSQuestCount q_a_mount_of_your_own o3 4
+23.8 BSQuestExpectBodies ob_ride_post 0 0
+23.8 BSQuestExpectGlow ob_sweetgrass 0 0
+24.2 quit

@@ -1,0 +1,12 @@
+0.5  BSUIScale 1.0
+1.0  BSNpcStart dawnglade
+1.6  BSNpcGoto ossenka 280
+3.0  BSUIIconCheck
+3.5  BSUIToast A viewpoint found:The Sixth Chair's roof
+4.2  shot ui_icon_check_01_toast_with_its_icon
+8.5  BSUIGive it_boar_tusk 2
+9.2  shot ui_icon_check_02_loot_toast
+11.5 BSUITarget nearest
+12.0 BSUIState
+12.2 shot ui_icon_check_03_a_townsperson_targeted
+13.0 quit

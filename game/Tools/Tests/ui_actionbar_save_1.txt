@@ -1,0 +1,18 @@
+#! -Extra -BSSaveSlot=Test_actionbar
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.5 BSCombatClass cl_knight
+1.6 BSCombatLevel 4
+2.0 BSBagGive it_minor_mending_draught 2
+2.3 BSUIKey B
+2.7 BSUIExpect bag open
+3.0 BSUIDragTo bag 0.150 0.272 actionbar 0.3789 0.421
+3.3 BSUIDragTo actionbar 0.0557 0.421 actionbar 0.5405 0.421
+3.6 BSUIBarExpect layout own
+3.6 BSUIBarExpect place.1 none
+3.6 BSUIBarExpect place.5 it_minor_mending_draught
+3.6 BSUIBarExpect place.7 sk_hew
+3.7 BSUIBar
+3.8 BSSaveNow
+4.0 shot ui_actionbar_save_1_before_quitting
+5.0 quit

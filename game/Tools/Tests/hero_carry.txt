@@ -1,0 +1,506 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_carry
+#! -Extra -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bEnabled=False
+#! -Extra -RenderOffscreen
+#! -Extra -BENCHMARK
+#! -Extra -FPS=16
+# Written by Tools/Heroes/hero_carry_views.py. Run at 1600x900.
+0.10000 BSUIScale 1.0
+0.30000 BSUIStage StageTurnSpeed=0
+0.60000 BSSaveWipe
+5.40000 BSUIType Lantern
+6.00000 BSUIKey Enter
+9.40000 BSUIClick create.panel 0.5 0.4072
+11.00000 BSUIType Auven
+12.00000 BSWeaponFx 1
+12.25000 BSUIClick create.panel 0.425 0.147
+12.62500 BSUIClick create.panel 0.5 0.3831
+12.75000 BSUIHover screen 0.5 0.45
+15.50000 shot hero_carry_first_knight
+15.75000 BSUIClick create.panel 0.275 0.2337
+16.12500 BSUIClick create.panel 0.5 0.5133
+16.25000 BSUIHover screen 0.5 0.45
+19.00000 shot hero_carry_first_mage
+19.25000 BSUIClick create.panel 0.875 0.147
+19.62500 BSUIClick create.panel 0.5 0.6434
+19.75000 BSUIHover screen 0.5 0.45
+22.50000 shot hero_carry_first_skirmisher
+22.75000 BSUIClick create.panel 0.575 0.2337
+23.12500 BSUIClick create.panel 0.5 0.5783
+23.25000 BSUIHover screen 0.5 0.45
+26.00000 shot hero_carry_first_mender
+26.25000 BSUIClick create.panel 0.125 0.2337
+26.62500 BSUIClick create.panel 0.5 0.4482
+26.75000 BSUIHover screen 0.5 0.45
+29.50000 shot hero_carry_first_archer
+29.75000 BSUIClick create.panel 0.9 0.754
+30.25000 BSUIClick create.panel 0.9 0.754
+30.50000 BSUIHover screen 0.5 0.45
+31.75000 BSUIClick create.info 0.21579 1.4485
+31.87500 BSUIHover screen 0.5 0.45
+32.25000 shot hero_carry_arrow
+33.40000 BSUIClick create.info 0.40526 1.4485
+33.52500 BSUIHover screen 0.5 0.45
+36.05000 BSUIClick create.info 0.59474 1.4485
+36.17500 BSUIHover screen 0.5 0.45
+37.70000 BSUIClick create.info 0.78421 1.4485
+37.82500 BSUIHover screen 0.5 0.45
+39.35000 BSUIClick create.panel 0.875 0.147
+39.72500 BSUIClick create.panel 0.5 0.6434
+39.85000 BSUIHover screen 0.5 0.45
+42.72500 shot hero_carry_belt_warpig_m_front
+42.85000 BSUIPress screen 0.5 0.45
+42.97500 BSUIHover screen 0.640625 0.45
+43.22500 shot hero_carry_belt_warpig_m_side
+43.35000 BSUIHover screen 0.78125 0.45
+43.60000 shot hero_carry_belt_warpig_m_back
+43.72500 BSUIRelease
+43.78750 BSUIHover screen 0.5 0.45
+43.97500 BSUIClick create.panel 0.5 0.4482
+44.10000 BSUIHover screen 0.5 0.45
+47.10000 BSUIPress screen 0.5 0.45
+47.22500 BSUIHover screen 0.640625 0.45
+47.47500 shot hero_carry_bow_warpig_m_side
+47.60000 BSUIHover screen 0.78125 0.45
+47.85000 shot hero_carry_bow_warpig_m_back
+47.97500 BSUIRelease
+48.03750 BSUIHover screen 0.5 0.45
+48.22500 BSUIClick create.panel 0.5 0.3831
+48.35000 BSUIHover screen 0.5 0.45
+51.35000 BSUIPress screen 0.5 0.45
+51.47500 BSUIHover screen 0.640625 0.45
+51.72500 shot hero_carry_shield_warpig_m_side
+51.85000 BSUIHover screen 0.78125 0.45
+52.10000 shot hero_carry_shield_warpig_m_back
+52.22500 BSUIRelease
+52.28750 BSUIHover screen 0.5 0.45
+52.47500 BSUIClick create.panel 0.875 0.2337
+52.85000 BSUIClick create.panel 0.5 0.6434
+52.97500 BSUIHover screen 0.5 0.45
+55.85000 shot hero_carry_belt_warpig_f_front
+55.97500 BSUIPress screen 0.5 0.45
+56.10000 BSUIHover screen 0.640625 0.45
+56.35000 shot hero_carry_belt_warpig_f_side
+56.47500 BSUIHover screen 0.78125 0.45
+56.72500 shot hero_carry_belt_warpig_f_back
+56.85000 BSUIRelease
+56.91250 BSUIHover screen 0.5 0.45
+57.10000 BSUIClick create.panel 0.5 0.4482
+57.22500 BSUIHover screen 0.5 0.45
+60.22500 BSUIPress screen 0.5 0.45
+60.35000 BSUIHover screen 0.640625 0.45
+60.60000 shot hero_carry_bow_warpig_f_side
+60.72500 BSUIHover screen 0.78125 0.45
+60.97500 shot hero_carry_bow_warpig_f_back
+61.10000 BSUIRelease
+61.16250 BSUIHover screen 0.5 0.45
+61.35000 BSUIClick create.panel 0.5 0.3831
+61.47500 BSUIHover screen 0.5 0.45
+64.47500 BSUIPress screen 0.5 0.45
+64.60000 BSUIHover screen 0.640625 0.45
+64.85000 shot hero_carry_shield_warpig_f_side
+64.97500 BSUIHover screen 0.78125 0.45
+65.22500 shot hero_carry_shield_warpig_f_back
+65.35000 BSUIRelease
+65.41250 BSUIHover screen 0.5 0.45
+65.60000 BSUIClick create.panel 0.425 0.147
+65.97500 BSUIClick create.panel 0.5 0.6434
+66.10000 BSUIHover screen 0.5 0.45
+68.97500 shot hero_carry_belt_human_m_front
+69.10000 BSUIPress screen 0.5 0.45
+69.22500 BSUIHover screen 0.640625 0.45
+69.47500 shot hero_carry_belt_human_m_side
+69.60000 BSUIHover screen 0.78125 0.45
+69.85000 shot hero_carry_belt_human_m_back
+69.97500 BSUIRelease
+70.03750 BSUIHover screen 0.5 0.45
+70.22500 BSUIClick create.panel 0.5 0.4482
+70.35000 BSUIHover screen 0.5 0.45
+73.35000 BSUIPress screen 0.5 0.45
+73.47500 BSUIHover screen 0.640625 0.45
+73.72500 shot hero_carry_bow_human_m_side
+73.85000 BSUIHover screen 0.78125 0.45
+74.10000 shot hero_carry_bow_human_m_back
+74.22500 BSUIRelease
+74.28750 BSUIHover screen 0.5 0.45
+74.47500 BSUIClick create.panel 0.5 0.3831
+74.60000 BSUIHover screen 0.5 0.45
+77.60000 BSUIPress screen 0.5 0.45
+77.72500 BSUIHover screen 0.640625 0.45
+77.97500 shot hero_carry_shield_human_m_side
+78.10000 BSUIHover screen 0.78125 0.45
+78.35000 shot hero_carry_shield_human_m_back
+78.47500 BSUIRelease
+78.53750 BSUIHover screen 0.5 0.45
+78.72500 BSUIClick create.panel 0.425 0.2337
+79.10000 BSUIClick create.panel 0.5 0.6434
+79.22500 BSUIHover screen 0.5 0.45
+82.10000 shot hero_carry_belt_human_f_front
+82.22500 BSUIPress screen 0.5 0.45
+82.35000 BSUIHover screen 0.640625 0.45
+82.60000 shot hero_carry_belt_human_f_side
+82.72500 BSUIHover screen 0.78125 0.45
+82.97500 shot hero_carry_belt_human_f_back
+83.10000 BSUIRelease
+83.16250 BSUIHover screen 0.5 0.45
+83.35000 BSUIClick create.panel 0.5 0.4482
+83.47500 BSUIHover screen 0.5 0.45
+86.47500 BSUIPress screen 0.5 0.45
+86.60000 BSUIHover screen 0.640625 0.45
+86.85000 shot hero_carry_bow_human_f_side
+86.97500 BSUIHover screen 0.78125 0.45
+87.22500 shot hero_carry_bow_human_f_back
+87.35000 BSUIRelease
+87.41250 BSUIHover screen 0.5 0.45
+87.60000 BSUIClick create.panel 0.5 0.3831
+87.72500 BSUIHover screen 0.5 0.45
+90.72500 BSUIPress screen 0.5 0.45
+90.85000 BSUIHover screen 0.640625 0.45
+91.10000 shot hero_carry_shield_human_f_side
+91.22500 BSUIHover screen 0.78125 0.45
+91.47500 shot hero_carry_shield_human_f_back
+91.60000 BSUIRelease
+91.66250 BSUIHover screen 0.5 0.45
+91.85000 BSUIClick create.panel 0.125 0.147
+92.22500 BSUIClick create.panel 0.5 0.6434
+92.35000 BSUIHover screen 0.5 0.45
+95.22500 shot hero_carry_belt_light_elf_m_front
+95.35000 BSUIPress screen 0.5 0.45
+95.47500 BSUIHover screen 0.640625 0.45
+95.72500 shot hero_carry_belt_light_elf_m_side
+95.85000 BSUIHover screen 0.78125 0.45
+96.10000 shot hero_carry_belt_light_elf_m_back
+96.22500 BSUIRelease
+96.28750 BSUIHover screen 0.5 0.45
+96.47500 BSUIClick create.panel 0.5 0.4482
+96.60000 BSUIHover screen 0.5 0.45
+99.60000 BSUIPress screen 0.5 0.45
+99.72500 BSUIHover screen 0.640625 0.45
+99.97500 shot hero_carry_bow_light_elf_m_side
+100.10000 BSUIHover screen 0.78125 0.45
+100.35000 shot hero_carry_bow_light_elf_m_back
+100.47500 BSUIRelease
+100.53750 BSUIHover screen 0.5 0.45
+100.72500 BSUIClick create.panel 0.5 0.3831
+100.85000 BSUIHover screen 0.5 0.45
+103.85000 BSUIPress screen 0.5 0.45
+103.97500 BSUIHover screen 0.640625 0.45
+104.22500 shot hero_carry_shield_light_elf_m_side
+104.35000 BSUIHover screen 0.78125 0.45
+104.60000 shot hero_carry_shield_light_elf_m_back
+104.72500 BSUIRelease
+104.78750 BSUIHover screen 0.5 0.45
+104.97500 BSUIClick create.panel 0.125 0.2337
+105.35000 BSUIClick create.panel 0.5 0.6434
+105.47500 BSUIHover screen 0.5 0.45
+108.35000 shot hero_carry_belt_light_elf_f_front
+108.47500 BSUIPress screen 0.5 0.45
+108.60000 BSUIHover screen 0.640625 0.45
+108.85000 shot hero_carry_belt_light_elf_f_side
+108.97500 BSUIHover screen 0.78125 0.45
+109.22500 shot hero_carry_belt_light_elf_f_back
+109.35000 BSUIRelease
+109.41250 BSUIHover screen 0.5 0.45
+109.60000 BSUIClick create.panel 0.5 0.4482
+109.72500 BSUIHover screen 0.5 0.45
+112.72500 BSUIPress screen 0.5 0.45
+112.85000 BSUIHover screen 0.640625 0.45
+113.10000 shot hero_carry_bow_light_elf_f_side
+113.22500 BSUIHover screen 0.78125 0.45
+113.47500 shot hero_carry_bow_light_elf_f_back
+113.60000 BSUIRelease
+113.66250 BSUIHover screen 0.5 0.45
+113.85000 BSUIClick create.panel 0.5 0.3831
+113.97500 BSUIHover screen 0.5 0.45
+116.97500 BSUIPress screen 0.5 0.45
+117.10000 BSUIHover screen 0.640625 0.45
+117.35000 shot hero_carry_shield_light_elf_f_side
+117.47500 BSUIHover screen 0.78125 0.45
+117.72500 shot hero_carry_shield_light_elf_f_back
+117.85000 BSUIRelease
+117.91250 BSUIHover screen 0.5 0.45
+118.10000 BSUIClick create.panel 0.275 0.147
+118.47500 BSUIClick create.panel 0.5 0.6434
+118.60000 BSUIHover screen 0.5 0.45
+121.47500 shot hero_carry_belt_dark_elf_m_front
+121.60000 BSUIPress screen 0.5 0.45
+121.72500 BSUIHover screen 0.640625 0.45
+121.97500 shot hero_carry_belt_dark_elf_m_side
+122.10000 BSUIHover screen 0.78125 0.45
+122.35000 shot hero_carry_belt_dark_elf_m_back
+122.47500 BSUIRelease
+122.53750 BSUIHover screen 0.5 0.45
+122.72500 BSUIClick create.panel 0.5 0.4482
+122.85000 BSUIHover screen 0.5 0.45
+125.85000 BSUIPress screen 0.5 0.45
+125.97500 BSUIHover screen 0.640625 0.45
+126.22500 shot hero_carry_bow_dark_elf_m_side
+126.35000 BSUIHover screen 0.78125 0.45
+126.60000 shot hero_carry_bow_dark_elf_m_back
+126.72500 BSUIRelease
+126.78750 BSUIHover screen 0.5 0.45
+126.97500 BSUIClick create.panel 0.5 0.3831
+127.10000 BSUIHover screen 0.5 0.45
+130.10000 BSUIPress screen 0.5 0.45
+130.22500 BSUIHover screen 0.640625 0.45
+130.47500 shot hero_carry_shield_dark_elf_m_side
+130.60000 BSUIHover screen 0.78125 0.45
+130.85000 shot hero_carry_shield_dark_elf_m_back
+130.97500 BSUIRelease
+131.03750 BSUIHover screen 0.5 0.45
+131.22500 BSUIClick create.panel 0.275 0.2337
+131.60000 BSUIClick create.panel 0.5 0.6434
+131.72500 BSUIHover screen 0.5 0.45
+134.60000 shot hero_carry_belt_dark_elf_f_front
+134.72500 BSUIPress screen 0.5 0.45
+134.85000 BSUIHover screen 0.640625 0.45
+135.10000 shot hero_carry_belt_dark_elf_f_side
+135.22500 BSUIHover screen 0.78125 0.45
+135.47500 shot hero_carry_belt_dark_elf_f_back
+135.60000 BSUIRelease
+135.66250 BSUIHover screen 0.5 0.45
+135.85000 BSUIClick create.panel 0.5 0.4482
+135.97500 BSUIHover screen 0.5 0.45
+138.97500 BSUIPress screen 0.5 0.45
+139.10000 BSUIHover screen 0.640625 0.45
+139.35000 shot hero_carry_bow_dark_elf_f_side
+139.47500 BSUIHover screen 0.78125 0.45
+139.72500 shot hero_carry_bow_dark_elf_f_back
+139.85000 BSUIRelease
+139.91250 BSUIHover screen 0.5 0.45
+140.10000 BSUIClick create.panel 0.5 0.3831
+140.22500 BSUIHover screen 0.5 0.45
+143.22500 BSUIPress screen 0.5 0.45
+143.35000 BSUIHover screen 0.640625 0.45
+143.60000 shot hero_carry_shield_dark_elf_f_side
+143.72500 BSUIHover screen 0.78125 0.45
+143.97500 shot hero_carry_shield_dark_elf_f_back
+144.10000 BSUIRelease
+144.16250 BSUIHover screen 0.5 0.45
+144.35000 BSUIClick create.panel 0.575 0.147
+144.72500 BSUIClick create.panel 0.5 0.6434
+144.85000 BSUIHover screen 0.5 0.45
+147.72500 shot hero_carry_belt_orc_m_front
+147.85000 BSUIPress screen 0.5 0.45
+147.97500 BSUIHover screen 0.640625 0.45
+148.22500 shot hero_carry_belt_orc_m_side
+148.35000 BSUIHover screen 0.78125 0.45
+148.60000 shot hero_carry_belt_orc_m_back
+148.72500 BSUIRelease
+148.78750 BSUIHover screen 0.5 0.45
+148.97500 BSUIClick create.panel 0.5 0.4482
+149.10000 BSUIHover screen 0.5 0.45
+152.10000 BSUIPress screen 0.5 0.45
+152.22500 BSUIHover screen 0.640625 0.45
+152.47500 shot hero_carry_bow_orc_m_side
+152.60000 BSUIHover screen 0.78125 0.45
+152.85000 shot hero_carry_bow_orc_m_back
+152.97500 BSUIRelease
+153.03750 BSUIHover screen 0.5 0.45
+153.22500 BSUIClick create.panel 0.5 0.3831
+153.35000 BSUIHover screen 0.5 0.45
+156.35000 BSUIPress screen 0.5 0.45
+156.47500 BSUIHover screen 0.640625 0.45
+156.72500 shot hero_carry_shield_orc_m_side
+156.85000 BSUIHover screen 0.78125 0.45
+157.10000 shot hero_carry_shield_orc_m_back
+157.22500 BSUIRelease
+157.28750 BSUIHover screen 0.5 0.45
+157.47500 BSUIClick create.panel 0.575 0.2337
+157.85000 BSUIClick create.panel 0.5 0.6434
+157.97500 BSUIHover screen 0.5 0.45
+160.85000 shot hero_carry_belt_orc_f_front
+160.97500 BSUIPress screen 0.5 0.45
+161.10000 BSUIHover screen 0.640625 0.45
+161.35000 shot hero_carry_belt_orc_f_side
+161.47500 BSUIHover screen 0.78125 0.45
+161.72500 shot hero_carry_belt_orc_f_back
+161.85000 BSUIRelease
+161.91250 BSUIHover screen 0.5 0.45
+162.10000 BSUIClick create.panel 0.5 0.4482
+162.22500 BSUIHover screen 0.5 0.45
+165.22500 BSUIPress screen 0.5 0.45
+165.35000 BSUIHover screen 0.640625 0.45
+165.60000 shot hero_carry_bow_orc_f_side
+165.72500 BSUIHover screen 0.78125 0.45
+165.97500 shot hero_carry_bow_orc_f_back
+166.10000 BSUIRelease
+166.16250 BSUIHover screen 0.5 0.45
+166.35000 BSUIClick create.panel 0.5 0.3831
+166.47500 BSUIHover screen 0.5 0.45
+169.47500 BSUIPress screen 0.5 0.45
+169.60000 BSUIHover screen 0.640625 0.45
+169.85000 shot hero_carry_shield_orc_f_side
+169.97500 BSUIHover screen 0.78125 0.45
+170.22500 shot hero_carry_shield_orc_f_back
+170.35000 BSUIRelease
+170.41250 BSUIHover screen 0.5 0.45
+170.60000 BSUIClick create.panel 0.725 0.147
+170.97500 BSUIClick create.panel 0.5 0.6434
+171.10000 BSUIHover screen 0.5 0.45
+173.97500 shot hero_carry_belt_draconid_m_front
+174.10000 BSUIPress screen 0.5 0.45
+174.22500 BSUIHover screen 0.640625 0.45
+174.47500 shot hero_carry_belt_draconid_m_side
+174.60000 BSUIHover screen 0.78125 0.45
+174.85000 shot hero_carry_belt_draconid_m_back
+174.97500 BSUIRelease
+175.03750 BSUIHover screen 0.5 0.45
+175.22500 BSUIClick create.panel 0.5 0.4482
+175.35000 BSUIHover screen 0.5 0.45
+178.35000 BSUIPress screen 0.5 0.45
+178.47500 BSUIHover screen 0.640625 0.45
+178.72500 shot hero_carry_bow_draconid_m_side
+178.85000 BSUIHover screen 0.78125 0.45
+179.10000 shot hero_carry_bow_draconid_m_back
+179.22500 BSUIRelease
+179.28750 BSUIHover screen 0.5 0.45
+179.47500 BSUIClick create.panel 0.5 0.3831
+179.60000 BSUIHover screen 0.5 0.45
+182.60000 BSUIPress screen 0.5 0.45
+182.72500 BSUIHover screen 0.640625 0.45
+182.97500 shot hero_carry_shield_draconid_m_side
+183.10000 BSUIHover screen 0.78125 0.45
+183.35000 shot hero_carry_shield_draconid_m_back
+183.47500 BSUIRelease
+183.53750 BSUIHover screen 0.5 0.45
+183.72500 BSUIClick create.panel 0.725 0.2337
+184.10000 BSUIClick create.panel 0.5 0.6434
+184.22500 BSUIHover screen 0.5 0.45
+187.10000 shot hero_carry_belt_draconid_f_front
+187.22500 BSUIPress screen 0.5 0.45
+187.35000 BSUIHover screen 0.640625 0.45
+187.60000 shot hero_carry_belt_draconid_f_side
+187.72500 BSUIHover screen 0.78125 0.45
+187.97500 shot hero_carry_belt_draconid_f_back
+188.10000 BSUIRelease
+188.16250 BSUIHover screen 0.5 0.45
+188.35000 BSUIClick create.panel 0.5 0.4482
+188.47500 BSUIHover screen 0.5 0.45
+191.47500 BSUIPress screen 0.5 0.45
+191.60000 BSUIHover screen 0.640625 0.45
+191.85000 shot hero_carry_bow_draconid_f_side
+191.97500 BSUIHover screen 0.78125 0.45
+192.22500 shot hero_carry_bow_draconid_f_back
+192.35000 BSUIRelease
+192.41250 BSUIHover screen 0.5 0.45
+192.60000 BSUIClick create.panel 0.5 0.3831
+192.72500 BSUIHover screen 0.5 0.45
+195.72500 BSUIPress screen 0.5 0.45
+195.85000 BSUIHover screen 0.640625 0.45
+196.10000 shot hero_carry_shield_draconid_f_side
+196.22500 BSUIHover screen 0.78125 0.45
+196.47500 shot hero_carry_shield_draconid_f_back
+196.60000 BSUIRelease
+196.66250 BSUIHover screen 0.5 0.45
+196.85000 BSUIClick select.enter 0.5 0.5
+199.85000 BSUIShow all 0
+199.97500 BSUIOwnPlate 0
+200.22500 BSTeleport -60000 34500 3239 180
+200.60000 BSLook 180 -6
+200.85000 BSCombatClass cl_knight
+201.47500 BSBagGive it_gilded_lion_blade 1
+201.72500 BSBagUse it_gilded_lion_blade Done
+202.10000 BSBagGive it_eaglewall_shield 1
+202.35000 BSBagUse it_eaglewall_shield Done
+202.72500 BSBody light_elf f
+202.97500 BSWorn it_frostbloom_breastplate 1
+203.10000 BSWorn it_frostbloom_gauntlets 1
+203.22500 BSWorn it_frostbloom_greaves 1
+203.35000 BSWorn it_frostbloom_sabatons 1
+203.47500 BSGear None 0
+203.72500 BSSwayCam 90 360 112 102
+204.22500 shot hero_carry_eaglewall_side
+204.35000 BSSwayCam 180 360 112 102
+204.60000 shot hero_carry_eaglewall_back
+204.85000 BSWorn it_roadwardens_cloak 1
+205.22500 BSBackCarryCheck fit=Uni3
+205.35000 BSDrive 1 0 0 1.625
+205.47500 BSSwayCam 90 390 110 101
+206.10000 shot hero_carry_knight_run_side
+206.22500 BSSwayCam 180 390 110 101
+206.72500 shot hero_carry_knight_run_back
+207.47500 BSTeleport -60000 34500 3239 180
+207.60000 BSBody human m
+207.72500 BSBagGive it_watchmans_shield 1
+207.85000 BSBagUse it_watchmans_shield Done
+207.97500 BSWorn it_roadwardens_cloak 0
+208.10000 BSGear None 0
+208.22500 BSSwayCam 100 370 110 105
+208.35000 BSDrive 1 0 0 1.
+209.10000 shot hero_carry_profile_0
+209.60000 BSTeleport -60000 34500 3239 180
+209.72500 BSBody warpig f
+209.85000 BSBagGive it_greenband_shield 1
+209.97500 BSBagUse it_greenband_shield Done
+210.10000 BSWorn it_roadwardens_cloak 1
+210.22500 BSGear None 0
+210.35000 BSSwayCam 100 370 110 105
+210.47500 BSDrive 1 0 0 1.
+211.22500 shot hero_carry_profile_1
+211.72500 BSTeleport -60000 34500 3239 180
+211.85000 BSBody light_elf m
+211.97500 BSBagGive it_crossbound_kite 1
+212.10000 BSBagUse it_crossbound_kite Done
+212.22500 BSWorn it_roadwardens_cloak 0
+212.35000 BSGear None 0
+212.47500 BSSwayCam 100 370 110 105
+212.60000 BSDrive 1 0 0 1.
+213.35000 shot hero_carry_profile_2
+213.85000 BSTeleport -60000 34500 3239 180
+213.97500 BSBody dark_elf f
+214.10000 BSBagGive it_paleleaf_ward 1
+214.22500 BSBagUse it_paleleaf_ward Done
+214.35000 BSWorn it_roadwardens_cloak 1
+214.47500 BSGear None 0
+214.60000 BSSwayCam 100 370 110 105
+214.72500 BSDrive 1 0 0 1.
+215.47500 shot hero_carry_profile_3
+215.97500 BSTeleport -60000 34500 3239 180
+216.10000 BSBody orc m
+216.22500 BSBagGive it_tuskring_shield 1
+216.35000 BSBagUse it_tuskring_shield Done
+216.47500 BSWorn it_roadwardens_cloak 0
+216.60000 BSGear None 0
+216.72500 BSSwayCam 100 370 110 105
+216.85000 BSDrive 1 0 0 1.
+217.60000 shot hero_carry_profile_4
+218.10000 BSTeleport -60000 34500 3239 180
+218.22500 BSBody draconid f
+218.35000 BSBagGive it_nightvane_shield 1
+218.47500 BSBagUse it_nightvane_shield Done
+218.60000 BSWorn it_roadwardens_cloak 1
+218.72500 BSGear None 0
+218.85000 BSSwayCam 100 370 110 105
+218.97500 BSDrive 1 0 0 1.
+219.72500 shot hero_carry_profile_5
+220.22500 BSTeleport -60000 34500 3239 180
+220.35000 BSBody warpig m
+220.47500 BSBagGive it_shattered_sky_shield 1
+220.60000 BSBagUse it_shattered_sky_shield Done
+220.72500 BSWorn it_roadwardens_cloak 0
+220.85000 BSGear None 0
+220.97500 BSSwayCam 100 370 110 105
+221.10000 BSDrive 1 0 0 1.
+221.85000 shot hero_carry_profile_6
+222.35000 BSCombatClass cl_archer
+222.97500 BSBagGive it_shardglass_bow 1
+223.22500 BSBagUse it_shardglass_bow Done
+223.60000 BSBody warpig m
+223.85000 BSWorn it_frostbloom_breastplate 1
+223.97500 BSWorn it_frostbloom_gauntlets 1
+224.10000 BSWorn it_frostbloom_greaves 1
+224.22500 BSWorn it_frostbloom_sabatons 1
+224.35000 BSGear None 0
+224.60000 BSSwayCam 90 360 112 102
+224.97500 BSWorn it_roadwardens_cloak 1
+225.35000 BSBackCarryCheck fit=Uni3
+225.47500 BSDrive 1 0 0 1.625
+225.60000 BSSwayCam 90 390 110 101
+226.22500 shot hero_carry_archer_run_side
+226.35000 BSSwayCam 180 390 110 101
+226.85000 shot hero_carry_archer_run_back
+227.60000 BSSwayCam 0 0 0 0
+227.72500 BSSaveWipe
+227.85000 BSSaveSlot none
+228.10000 quit

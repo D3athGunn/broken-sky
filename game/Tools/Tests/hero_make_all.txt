@@ -1,0 +1,684 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_make_all
+# armour-swap-001, F0: every race, sex and class makes a hero through the window. Written by Tools/Heroes/make_title_tests.py: change that.
+# Run (one window): python Tools/run_batch.py --name hero_make_all --test hero_make_all --size 1920x1080 --timeout 900
+#      --keep "new hero enters|BSUIExpect|BSWornParts|rror" --last 80
+# Then: python Tools/Heroes/make_title_tests.py --check-all Saved/Rounds/hero_make_all.log
+0.00 BSUIDebug 0
+0.10 BSUIScale 1.0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+# ---- LightElfMan, cl_knight
+9.40 BSUIClick create.panel 0.5 0.4072
+10.40 BSUIClick create.panel 0.125 0.147
+10.90 BSUIClick create.panel 0.5 0.3831
+11.40 BSUIType Moda
+12.70 shot hero_make_all_LightElfMan
+13.10 BSUIState
+13.30 BSUIClick select.enter 0.5 0.5
+15.10 BSUIExpect body light_elf_man_cl_knight
+15.20 BSWornParts 0 4
+# ---- LightElfMan, cl_archer
+15.30 BSUITitle 1
+16.10 BSSaveWipe
+16.60 BSUIClick create.panel 0.5 0.4072
+17.60 BSUIClick create.panel 0.125 0.147
+18.10 BSUIClick create.panel 0.5 0.4482
+18.60 BSUIType Bimba
+19.00 BSUIState
+19.20 BSUIClick select.enter 0.5 0.5
+21.00 BSUIExpect body light_elf_man_cl_archer
+21.10 BSWornParts 0 4
+# ---- LightElfMan, cl_mage
+21.20 BSUITitle 1
+22.00 BSSaveWipe
+22.50 BSUIClick create.panel 0.5 0.4072
+23.50 BSUIClick create.panel 0.125 0.147
+24.00 BSUIClick create.panel 0.5 0.5133
+24.50 BSUIType Doola
+24.90 BSUIState
+25.10 BSUIClick select.enter 0.5 0.5
+26.90 BSUIExpect body light_elf_man_cl_mage
+27.00 BSWornParts 0 4
+# ---- LightElfMan, cl_mender
+27.10 BSUITitle 1
+27.90 BSSaveWipe
+28.40 BSUIClick create.panel 0.5 0.4072
+29.40 BSUIClick create.panel 0.125 0.147
+29.90 BSUIClick create.panel 0.5 0.5783
+30.40 BSUIType Merrel
+30.80 BSUIState
+31.00 BSUIClick select.enter 0.5 0.5
+32.80 BSUIExpect body light_elf_man_cl_mender
+32.90 BSWornParts 0 4
+# ---- LightElfMan, cl_skirmisher
+33.00 BSUITitle 1
+33.80 BSSaveWipe
+34.30 BSUIClick create.panel 0.5 0.4072
+35.30 BSUIClick create.panel 0.125 0.147
+35.80 BSUIClick create.panel 0.5 0.6434
+36.30 BSUIType Tobba
+36.70 BSUIState
+36.90 BSUIClick select.enter 0.5 0.5
+38.70 BSUIExpect body light_elf_man_cl_skirmisher
+38.80 BSWornParts 0 4
+# ---- LightElfWoman, cl_knight
+38.90 BSUITitle 1
+39.70 BSSaveWipe
+40.20 BSUIClick create.panel 0.5 0.4072
+41.20 BSUIClick create.panel 0.125 0.2337
+41.70 BSUIClick create.panel 0.5 0.3831
+42.20 BSUIType Hazely
+43.50 shot hero_make_all_LightElfWoman
+43.90 BSUIState
+44.10 BSUIClick select.enter 0.5 0.5
+45.90 BSUIExpect body light_elf_woman_cl_knight
+46.00 BSWornParts 0 4
+# ---- LightElfWoman, cl_archer
+46.10 BSUITitle 1
+46.90 BSSaveWipe
+47.40 BSUIClick create.panel 0.5 0.4072
+48.40 BSUIClick create.panel 0.125 0.2337
+48.90 BSUIClick create.panel 0.5 0.4482
+49.40 BSUIType Bombel
+49.80 BSUIState
+50.00 BSUIClick select.enter 0.5 0.5
+51.80 BSUIExpect body light_elf_woman_cl_archer
+51.90 BSWornParts 0 4
+# ---- LightElfWoman, cl_mage
+52.00 BSUITitle 1
+52.80 BSSaveWipe
+53.30 BSUIClick create.panel 0.5 0.4072
+54.30 BSUIClick create.panel 0.125 0.2337
+54.80 BSUIClick create.panel 0.5 0.5133
+55.30 BSUIType Duro
+55.70 BSUIState
+55.90 BSUIClick select.enter 0.5 0.5
+57.70 BSUIExpect body light_elf_woman_cl_mage
+57.80 BSWornParts 0 4
+# ---- LightElfWoman, cl_mender
+57.90 BSUITitle 1
+58.70 BSSaveWipe
+59.20 BSUIClick create.panel 0.5 0.4072
+60.20 BSUIClick create.panel 0.125 0.2337
+60.70 BSUIClick create.panel 0.5 0.5783
+61.20 BSUIType Hamby
+61.60 BSUIState
+61.80 BSUIClick select.enter 0.5 0.5
+63.60 BSUIExpect body light_elf_woman_cl_mender
+63.70 BSWornParts 0 4
+# ---- LightElfWoman, cl_skirmisher
+63.80 BSUITitle 1
+64.60 BSSaveWipe
+65.10 BSUIClick create.panel 0.5 0.4072
+66.10 BSUIClick create.panel 0.125 0.2337
+66.60 BSUIClick create.panel 0.5 0.6434
+67.10 BSUIType Mobro
+67.50 BSUIState
+67.70 BSUIClick select.enter 0.5 0.5
+69.50 BSUIExpect body light_elf_woman_cl_skirmisher
+69.60 BSWornParts 0 4
+# ---- DarkElfMan, cl_knight
+69.70 BSUITitle 1
+70.50 BSSaveWipe
+71.00 BSUIClick create.panel 0.5 0.4072
+72.00 BSUIClick create.panel 0.275 0.147
+72.50 BSUIClick create.panel 0.5 0.3831
+73.00 BSUIType Tuddo
+74.30 shot hero_make_all_DarkElfMan
+74.70 BSUIState
+74.90 BSUIClick select.enter 0.5 0.5
+76.70 BSUIExpect body dark_elf_man_cl_knight
+76.80 BSWornParts 0 4
+# ---- DarkElfMan, cl_archer
+76.90 BSUITitle 1
+77.70 BSSaveWipe
+78.20 BSUIClick create.panel 0.5 0.4072
+79.20 BSUIClick create.panel 0.275 0.147
+79.70 BSUIClick create.panel 0.5 0.4482
+80.20 BSUIType Bodwin
+80.60 BSUIState
+80.80 BSUIClick select.enter 0.5 0.5
+82.60 BSUIExpect body dark_elf_man_cl_archer
+82.70 BSWornParts 0 4
+# ---- DarkElfMan, cl_mage
+82.80 BSUITitle 1
+83.60 BSSaveWipe
+84.10 BSUIClick create.panel 0.5 0.4072
+85.10 BSUIClick create.panel 0.275 0.147
+85.60 BSUIClick create.panel 0.5 0.5133
+86.10 BSUIType Modaa
+86.50 BSUIState
+86.70 BSUIClick select.enter 0.5 0.5
+88.50 BSUIExpect body dark_elf_man_cl_mage
+88.60 BSWornParts 0 4
+# ---- DarkElfMan, cl_mender
+88.70 BSUITitle 1
+89.50 BSSaveWipe
+90.00 BSUIClick create.panel 0.5 0.4072
+91.00 BSUIClick create.panel 0.275 0.147
+91.50 BSUIClick create.panel 0.5 0.5783
+92.00 BSUIType Bimbaa
+92.40 BSUIState
+92.60 BSUIClick select.enter 0.5 0.5
+94.40 BSUIExpect body dark_elf_man_cl_mender
+94.50 BSWornParts 0 4
+# ---- DarkElfMan, cl_skirmisher
+94.60 BSUITitle 1
+95.40 BSSaveWipe
+95.90 BSUIClick create.panel 0.5 0.4072
+96.90 BSUIClick create.panel 0.275 0.147
+97.40 BSUIClick create.panel 0.5 0.6434
+97.90 BSUIType Doolaa
+98.30 BSUIState
+98.50 BSUIClick select.enter 0.5 0.5
+100.30 BSUIExpect body dark_elf_man_cl_skirmisher
+100.40 BSWornParts 0 4
+# ---- DarkElfWoman, cl_knight
+100.50 BSUITitle 1
+101.30 BSSaveWipe
+101.80 BSUIClick create.panel 0.5 0.4072
+102.80 BSUIClick create.panel 0.275 0.2337
+103.30 BSUIClick create.panel 0.5 0.3831
+103.80 BSUIType Merrela
+105.10 shot hero_make_all_DarkElfWoman
+105.50 BSUIState
+105.70 BSUIClick select.enter 0.5 0.5
+107.50 BSUIExpect body dark_elf_woman_cl_knight
+107.60 BSWornParts 0 4
+# ---- DarkElfWoman, cl_archer
+107.70 BSUITitle 1
+108.50 BSSaveWipe
+109.00 BSUIClick create.panel 0.5 0.4072
+110.00 BSUIClick create.panel 0.275 0.2337
+110.50 BSUIClick create.panel 0.5 0.4482
+111.00 BSUIType Tobbaa
+111.40 BSUIState
+111.60 BSUIClick select.enter 0.5 0.5
+113.40 BSUIExpect body dark_elf_woman_cl_archer
+113.50 BSWornParts 0 4
+# ---- DarkElfWoman, cl_mage
+113.60 BSUITitle 1
+114.40 BSSaveWipe
+114.90 BSUIClick create.panel 0.5 0.4072
+115.90 BSUIClick create.panel 0.275 0.2337
+116.40 BSUIClick create.panel 0.5 0.5133
+116.90 BSUIType Hazelya
+117.30 BSUIState
+117.50 BSUIClick select.enter 0.5 0.5
+119.30 BSUIExpect body dark_elf_woman_cl_mage
+119.40 BSWornParts 0 4
+# ---- DarkElfWoman, cl_mender
+119.50 BSUITitle 1
+120.30 BSSaveWipe
+120.80 BSUIClick create.panel 0.5 0.4072
+121.80 BSUIClick create.panel 0.275 0.2337
+122.30 BSUIClick create.panel 0.5 0.5783
+122.80 BSUIType Bombela
+123.20 BSUIState
+123.40 BSUIClick select.enter 0.5 0.5
+125.20 BSUIExpect body dark_elf_woman_cl_mender
+125.30 BSWornParts 0 4
+# ---- DarkElfWoman, cl_skirmisher
+125.40 BSUITitle 1
+126.20 BSSaveWipe
+126.70 BSUIClick create.panel 0.5 0.4072
+127.70 BSUIClick create.panel 0.275 0.2337
+128.20 BSUIClick create.panel 0.5 0.6434
+128.70 BSUIType Duroa
+129.10 BSUIState
+129.30 BSUIClick select.enter 0.5 0.5
+131.10 BSUIExpect body dark_elf_woman_cl_skirmisher
+131.20 BSWornParts 0 4
+# ---- HumanMan, cl_knight
+131.30 BSUITitle 1
+132.10 BSSaveWipe
+132.60 BSUIClick create.panel 0.5 0.4072
+133.60 BSUIClick create.panel 0.425 0.147
+134.10 BSUIClick create.panel 0.5 0.3831
+134.60 BSUIType Hambya
+135.90 shot hero_make_all_HumanMan
+136.30 BSUIState
+136.50 BSUIClick select.enter 0.5 0.5
+138.30 BSUIExpect body human_man_cl_knight
+138.40 BSWornParts 0 4
+# ---- HumanMan, cl_archer
+138.50 BSUITitle 1
+139.30 BSSaveWipe
+139.80 BSUIClick create.panel 0.5 0.4072
+140.80 BSUIClick create.panel 0.425 0.147
+141.30 BSUIClick create.panel 0.5 0.4482
+141.80 BSUIType Mobroa
+142.20 BSUIState
+142.40 BSUIClick select.enter 0.5 0.5
+144.20 BSUIExpect body human_man_cl_archer
+144.30 BSWornParts 0 4
+# ---- HumanMan, cl_mage
+144.40 BSUITitle 1
+145.20 BSSaveWipe
+145.70 BSUIClick create.panel 0.5 0.4072
+146.70 BSUIClick create.panel 0.425 0.147
+147.20 BSUIClick create.panel 0.5 0.5133
+147.70 BSUIType Tuddoa
+148.10 BSUIState
+148.30 BSUIClick select.enter 0.5 0.5
+150.10 BSUIExpect body human_man_cl_mage
+150.20 BSWornParts 0 4
+# ---- HumanMan, cl_mender
+150.30 BSUITitle 1
+151.10 BSSaveWipe
+151.60 BSUIClick create.panel 0.5 0.4072
+152.60 BSUIClick create.panel 0.425 0.147
+153.10 BSUIClick create.panel 0.5 0.5783
+153.60 BSUIType Bodwina
+154.00 BSUIState
+154.20 BSUIClick select.enter 0.5 0.5
+156.00 BSUIExpect body human_man_cl_mender
+156.10 BSWornParts 0 4
+# ---- HumanMan, cl_skirmisher
+156.20 BSUITitle 1
+157.00 BSSaveWipe
+157.50 BSUIClick create.panel 0.5 0.4072
+158.50 BSUIClick create.panel 0.425 0.147
+159.00 BSUIClick create.panel 0.5 0.6434
+159.50 BSUIType Modaaa
+159.90 BSUIState
+160.10 BSUIClick select.enter 0.5 0.5
+161.90 BSUIExpect body human_man_cl_skirmisher
+162.00 BSWornParts 0 4
+# ---- HumanWoman, cl_knight
+162.10 BSUITitle 1
+162.90 BSSaveWipe
+163.40 BSUIClick create.panel 0.5 0.4072
+164.40 BSUIClick create.panel 0.425 0.2337
+164.90 BSUIClick create.panel 0.5 0.3831
+165.40 BSUIType Bimbaaa
+166.70 shot hero_make_all_HumanWoman
+167.10 BSUIState
+167.30 BSUIClick select.enter 0.5 0.5
+169.10 BSUIExpect body human_woman_cl_knight
+169.20 BSWornParts 0 4
+# ---- HumanWoman, cl_archer
+169.30 BSUITitle 1
+170.10 BSSaveWipe
+170.60 BSUIClick create.panel 0.5 0.4072
+171.60 BSUIClick create.panel 0.425 0.2337
+172.10 BSUIClick create.panel 0.5 0.4482
+172.60 BSUIType Doolaaa
+173.00 BSUIState
+173.20 BSUIClick select.enter 0.5 0.5
+175.00 BSUIExpect body human_woman_cl_archer
+175.10 BSWornParts 0 4
+# ---- HumanWoman, cl_mage
+175.20 BSUITitle 1
+176.00 BSSaveWipe
+176.50 BSUIClick create.panel 0.5 0.4072
+177.50 BSUIClick create.panel 0.425 0.2337
+178.00 BSUIClick create.panel 0.5 0.5133
+178.50 BSUIType Merrelaa
+178.90 BSUIState
+179.10 BSUIClick select.enter 0.5 0.5
+180.90 BSUIExpect body human_woman_cl_mage
+181.00 BSWornParts 0 4
+# ---- HumanWoman, cl_mender
+181.10 BSUITitle 1
+181.90 BSSaveWipe
+182.40 BSUIClick create.panel 0.5 0.4072
+183.40 BSUIClick create.panel 0.425 0.2337
+183.90 BSUIClick create.panel 0.5 0.5783
+184.40 BSUIType Tobbaaa
+184.80 BSUIState
+185.00 BSUIClick select.enter 0.5 0.5
+186.80 BSUIExpect body human_woman_cl_mender
+186.90 BSWornParts 0 4
+# ---- HumanWoman, cl_skirmisher
+187.00 BSUITitle 1
+187.80 BSSaveWipe
+188.30 BSUIClick create.panel 0.5 0.4072
+189.30 BSUIClick create.panel 0.425 0.2337
+189.80 BSUIClick create.panel 0.5 0.6434
+190.30 BSUIType Hazelyaa
+190.70 BSUIState
+190.90 BSUIClick select.enter 0.5 0.5
+192.70 BSUIExpect body human_woman_cl_skirmisher
+192.80 BSWornParts 0 4
+# ---- OrcMan, cl_knight
+192.90 BSUITitle 1
+193.70 BSSaveWipe
+194.20 BSUIClick create.panel 0.5 0.4072
+195.20 BSUIClick create.panel 0.575 0.147
+195.70 BSUIClick create.panel 0.5 0.3831
+196.20 BSUIType Bombelaa
+197.50 shot hero_make_all_OrcMan
+197.90 BSUIState
+198.10 BSUIClick select.enter 0.5 0.5
+199.90 BSUIExpect body orc_man_cl_knight
+200.00 BSWornParts 0 4
+# ---- OrcMan, cl_archer
+200.10 BSUITitle 1
+200.90 BSSaveWipe
+201.40 BSUIClick create.panel 0.5 0.4072
+202.40 BSUIClick create.panel 0.575 0.147
+202.90 BSUIClick create.panel 0.5 0.4482
+203.40 BSUIType Duroaa
+203.80 BSUIState
+204.00 BSUIClick select.enter 0.5 0.5
+205.80 BSUIExpect body orc_man_cl_archer
+205.90 BSWornParts 0 4
+# ---- OrcMan, cl_mage
+206.00 BSUITitle 1
+206.80 BSSaveWipe
+207.30 BSUIClick create.panel 0.5 0.4072
+208.30 BSUIClick create.panel 0.575 0.147
+208.80 BSUIClick create.panel 0.5 0.5133
+209.30 BSUIType Hambyaa
+209.70 BSUIState
+209.90 BSUIClick select.enter 0.5 0.5
+211.70 BSUIExpect body orc_man_cl_mage
+211.80 BSWornParts 0 4
+# ---- OrcMan, cl_mender
+211.90 BSUITitle 1
+212.70 BSSaveWipe
+213.20 BSUIClick create.panel 0.5 0.4072
+214.20 BSUIClick create.panel 0.575 0.147
+214.70 BSUIClick create.panel 0.5 0.5783
+215.20 BSUIType Mobroaa
+215.60 BSUIState
+215.80 BSUIClick select.enter 0.5 0.5
+217.60 BSUIExpect body orc_man_cl_mender
+217.70 BSWornParts 0 4
+# ---- OrcMan, cl_skirmisher
+217.80 BSUITitle 1
+218.60 BSSaveWipe
+219.10 BSUIClick create.panel 0.5 0.4072
+220.10 BSUIClick create.panel 0.575 0.147
+220.60 BSUIClick create.panel 0.5 0.6434
+221.10 BSUIType Tuddoaa
+221.50 BSUIState
+221.70 BSUIClick select.enter 0.5 0.5
+223.50 BSUIExpect body orc_man_cl_skirmisher
+223.60 BSWornParts 0 4
+# ---- OrcWoman, cl_knight
+223.70 BSUITitle 1
+224.50 BSSaveWipe
+225.00 BSUIClick create.panel 0.5 0.4072
+226.00 BSUIClick create.panel 0.575 0.2337
+226.50 BSUIClick create.panel 0.5 0.3831
+227.00 BSUIType Bodwinaa
+228.30 shot hero_make_all_OrcWoman
+228.70 BSUIState
+228.90 BSUIClick select.enter 0.5 0.5
+230.70 BSUIExpect body orc_woman_cl_knight
+230.80 BSWornParts 0 4
+# ---- OrcWoman, cl_archer
+230.90 BSUITitle 1
+231.70 BSSaveWipe
+232.20 BSUIClick create.panel 0.5 0.4072
+233.20 BSUIClick create.panel 0.575 0.2337
+233.70 BSUIClick create.panel 0.5 0.4482
+234.20 BSUIType Modaaaa
+234.60 BSUIState
+234.80 BSUIClick select.enter 0.5 0.5
+236.60 BSUIExpect body orc_woman_cl_archer
+236.70 BSWornParts 0 4
+# ---- OrcWoman, cl_mage
+236.80 BSUITitle 1
+237.60 BSSaveWipe
+238.10 BSUIClick create.panel 0.5 0.4072
+239.10 BSUIClick create.panel 0.575 0.2337
+239.60 BSUIClick create.panel 0.5 0.5133
+240.10 BSUIType Bimbaaaa
+240.50 BSUIState
+240.70 BSUIClick select.enter 0.5 0.5
+242.50 BSUIExpect body orc_woman_cl_mage
+242.60 BSWornParts 0 4
+# ---- OrcWoman, cl_mender
+242.70 BSUITitle 1
+243.50 BSSaveWipe
+244.00 BSUIClick create.panel 0.5 0.4072
+245.00 BSUIClick create.panel 0.575 0.2337
+245.50 BSUIClick create.panel 0.5 0.5783
+246.00 BSUIType Doolaaaa
+246.40 BSUIState
+246.60 BSUIClick select.enter 0.5 0.5
+248.40 BSUIExpect body orc_woman_cl_mender
+248.50 BSWornParts 0 4
+# ---- OrcWoman, cl_skirmisher
+248.60 BSUITitle 1
+249.40 BSSaveWipe
+249.90 BSUIClick create.panel 0.5 0.4072
+250.90 BSUIClick create.panel 0.575 0.2337
+251.40 BSUIClick create.panel 0.5 0.6434
+251.90 BSUIType Merrelaaa
+252.30 BSUIState
+252.50 BSUIClick select.enter 0.5 0.5
+254.30 BSUIExpect body orc_woman_cl_skirmisher
+254.40 BSWornParts 0 4
+# ---- DraconidMan, cl_knight
+254.50 BSUITitle 1
+255.30 BSSaveWipe
+255.80 BSUIClick create.panel 0.5 0.4072
+256.80 BSUIClick create.panel 0.725 0.147
+257.30 BSUIClick create.panel 0.5 0.3831
+257.80 BSUIType Tobbaaaa
+259.10 shot hero_make_all_DraconidMan
+259.50 BSUIState
+259.70 BSUIClick select.enter 0.5 0.5
+261.50 BSUIExpect body draconid_man_cl_knight
+261.60 BSWornParts 1 4
+# ---- DraconidMan, cl_archer
+261.70 BSUITitle 1
+262.50 BSSaveWipe
+263.00 BSUIClick create.panel 0.5 0.4072
+264.00 BSUIClick create.panel 0.725 0.147
+264.50 BSUIClick create.panel 0.5 0.4482
+265.00 BSUIType Hazelyaaa
+265.40 BSUIState
+265.60 BSUIClick select.enter 0.5 0.5
+267.40 BSUIExpect body draconid_man_cl_archer
+267.50 BSWornParts 1 4
+# ---- DraconidMan, cl_mage
+267.60 BSUITitle 1
+268.40 BSSaveWipe
+268.90 BSUIClick create.panel 0.5 0.4072
+269.90 BSUIClick create.panel 0.725 0.147
+270.40 BSUIClick create.panel 0.5 0.5133
+270.90 BSUIType Bombelaaa
+271.30 BSUIState
+271.50 BSUIClick select.enter 0.5 0.5
+273.30 BSUIExpect body draconid_man_cl_mage
+273.40 BSWornParts 1 4
+# ---- DraconidMan, cl_mender
+273.50 BSUITitle 1
+274.30 BSSaveWipe
+274.80 BSUIClick create.panel 0.5 0.4072
+275.80 BSUIClick create.panel 0.725 0.147
+276.30 BSUIClick create.panel 0.5 0.5783
+276.80 BSUIType Duroaaa
+277.20 BSUIState
+277.40 BSUIClick select.enter 0.5 0.5
+279.20 BSUIExpect body draconid_man_cl_mender
+279.30 BSWornParts 1 4
+# ---- DraconidMan, cl_skirmisher
+279.40 BSUITitle 1
+280.20 BSSaveWipe
+280.70 BSUIClick create.panel 0.5 0.4072
+281.70 BSUIClick create.panel 0.725 0.147
+282.20 BSUIClick create.panel 0.5 0.6434
+282.70 BSUIType Hambyaaa
+283.10 BSUIState
+283.30 BSUIClick select.enter 0.5 0.5
+285.10 BSUIExpect body draconid_man_cl_skirmisher
+285.20 BSWornParts 1 4
+# ---- DraconidWoman, cl_knight
+285.30 BSUITitle 1
+286.10 BSSaveWipe
+286.60 BSUIClick create.panel 0.5 0.4072
+287.60 BSUIClick create.panel 0.725 0.2337
+288.10 BSUIClick create.panel 0.5 0.3831
+288.60 BSUIType Mobroaaa
+289.90 shot hero_make_all_DraconidWoman
+290.30 BSUIState
+290.50 BSUIClick select.enter 0.5 0.5
+292.30 BSUIExpect body draconid_woman_cl_knight
+292.40 BSWornParts 1 4
+# ---- DraconidWoman, cl_archer
+292.50 BSUITitle 1
+293.30 BSSaveWipe
+293.80 BSUIClick create.panel 0.5 0.4072
+294.80 BSUIClick create.panel 0.725 0.2337
+295.30 BSUIClick create.panel 0.5 0.4482
+295.80 BSUIType Tuddoaaa
+296.20 BSUIState
+296.40 BSUIClick select.enter 0.5 0.5
+298.20 BSUIExpect body draconid_woman_cl_archer
+298.30 BSWornParts 1 4
+# ---- DraconidWoman, cl_mage
+298.40 BSUITitle 1
+299.20 BSSaveWipe
+299.70 BSUIClick create.panel 0.5 0.4072
+300.70 BSUIClick create.panel 0.725 0.2337
+301.20 BSUIClick create.panel 0.5 0.5133
+301.70 BSUIType Bodwinaaa
+302.10 BSUIState
+302.30 BSUIClick select.enter 0.5 0.5
+304.10 BSUIExpect body draconid_woman_cl_mage
+304.20 BSWornParts 1 4
+# ---- DraconidWoman, cl_mender
+304.30 BSUITitle 1
+305.10 BSSaveWipe
+305.60 BSUIClick create.panel 0.5 0.4072
+306.60 BSUIClick create.panel 0.725 0.2337
+307.10 BSUIClick create.panel 0.5 0.5783
+307.60 BSUIType Modaaaaa
+308.00 BSUIState
+308.20 BSUIClick select.enter 0.5 0.5
+310.00 BSUIExpect body draconid_woman_cl_mender
+310.10 BSWornParts 1 4
+# ---- DraconidWoman, cl_skirmisher
+310.20 BSUITitle 1
+311.00 BSSaveWipe
+311.50 BSUIClick create.panel 0.5 0.4072
+312.50 BSUIClick create.panel 0.725 0.2337
+313.00 BSUIClick create.panel 0.5 0.6434
+313.50 BSUIType Bimbaaaaa
+313.90 BSUIState
+314.10 BSUIClick select.enter 0.5 0.5
+315.90 BSUIExpect body draconid_woman_cl_skirmisher
+316.00 BSWornParts 1 4
+# ---- WarPigMan, cl_knight
+316.10 BSUITitle 1
+316.90 BSSaveWipe
+317.40 BSUIClick create.panel 0.5 0.4072
+318.40 BSUIClick create.panel 0.875 0.147
+318.90 BSUIClick create.panel 0.5 0.3831
+319.40 BSUIType Doolaaaaa
+320.70 shot hero_make_all_WarPigMan
+321.10 BSUIState
+321.30 BSUIClick select.enter 0.5 0.5
+323.10 BSUIExpect body warpig_man_cl_knight
+323.20 BSWornParts 1 4
+# ---- WarPigMan, cl_archer
+323.30 BSUITitle 1
+324.10 BSSaveWipe
+324.60 BSUIClick create.panel 0.5 0.4072
+325.60 BSUIClick create.panel 0.875 0.147
+326.10 BSUIClick create.panel 0.5 0.4482
+326.60 BSUIType Merrelaaaa
+327.00 BSUIState
+327.20 BSUIClick select.enter 0.5 0.5
+329.00 BSUIExpect body warpig_man_cl_archer
+329.10 BSWornParts 1 4
+# ---- WarPigMan, cl_mage
+329.20 BSUITitle 1
+330.00 BSSaveWipe
+330.50 BSUIClick create.panel 0.5 0.4072
+331.50 BSUIClick create.panel 0.875 0.147
+332.00 BSUIClick create.panel 0.5 0.5133
+332.50 BSUIType Tobbaaaaa
+332.90 BSUIState
+333.10 BSUIClick select.enter 0.5 0.5
+334.90 BSUIExpect body warpig_man_cl_mage
+335.00 BSWornParts 1 4
+# ---- WarPigMan, cl_mender
+335.10 BSUITitle 1
+335.90 BSSaveWipe
+336.40 BSUIClick create.panel 0.5 0.4072
+337.40 BSUIClick create.panel 0.875 0.147
+337.90 BSUIClick create.panel 0.5 0.5783
+338.40 BSUIType Hazelyaaaa
+338.80 BSUIState
+339.00 BSUIClick select.enter 0.5 0.5
+340.80 BSUIExpect body warpig_man_cl_mender
+340.90 BSWornParts 1 4
+# ---- WarPigMan, cl_skirmisher
+341.00 BSUITitle 1
+341.80 BSSaveWipe
+342.30 BSUIClick create.panel 0.5 0.4072
+343.30 BSUIClick create.panel 0.875 0.147
+343.80 BSUIClick create.panel 0.5 0.6434
+344.30 BSUIType Bombelaaaa
+344.70 BSUIState
+344.90 BSUIClick select.enter 0.5 0.5
+346.70 BSUIExpect body warpig_man_cl_skirmisher
+346.80 BSWornParts 1 4
+# ---- WarPigWoman, cl_knight
+346.90 BSUITitle 1
+347.70 BSSaveWipe
+348.20 BSUIClick create.panel 0.5 0.4072
+349.20 BSUIClick create.panel 0.875 0.2337
+349.70 BSUIClick create.panel 0.5 0.3831
+350.20 BSUIType Duroaaaa
+351.50 shot hero_make_all_WarPigWoman
+351.90 BSUIState
+352.10 BSUIClick select.enter 0.5 0.5
+353.90 BSUIExpect body warpig_woman_cl_knight
+354.00 BSWornParts 1 4
+# ---- WarPigWoman, cl_archer
+354.10 BSUITitle 1
+354.90 BSSaveWipe
+355.40 BSUIClick create.panel 0.5 0.4072
+356.40 BSUIClick create.panel 0.875 0.2337
+356.90 BSUIClick create.panel 0.5 0.4482
+357.40 BSUIType Hambyaaaa
+357.80 BSUIState
+358.00 BSUIClick select.enter 0.5 0.5
+359.80 BSUIExpect body warpig_woman_cl_archer
+359.90 BSWornParts 1 4
+# ---- WarPigWoman, cl_mage
+360.00 BSUITitle 1
+360.80 BSSaveWipe
+361.30 BSUIClick create.panel 0.5 0.4072
+362.30 BSUIClick create.panel 0.875 0.2337
+362.80 BSUIClick create.panel 0.5 0.5133
+363.30 BSUIType Mobroaaaa
+363.70 BSUIState
+363.90 BSUIClick select.enter 0.5 0.5
+365.70 BSUIExpect body warpig_woman_cl_mage
+365.80 BSWornParts 1 4
+# ---- WarPigWoman, cl_mender
+365.90 BSUITitle 1
+366.70 BSSaveWipe
+367.20 BSUIClick create.panel 0.5 0.4072
+368.20 BSUIClick create.panel 0.875 0.2337
+368.70 BSUIClick create.panel 0.5 0.5783
+369.20 BSUIType Tuddoaaaa
+369.60 BSUIState
+369.80 BSUIClick select.enter 0.5 0.5
+371.60 BSUIExpect body warpig_woman_cl_mender
+371.70 BSWornParts 1 4
+# ---- WarPigWoman, cl_skirmisher
+371.80 BSUITitle 1
+372.60 BSSaveWipe
+373.10 BSUIClick create.panel 0.5 0.4072
+374.10 BSUIClick create.panel 0.875 0.2337
+374.60 BSUIClick create.panel 0.5 0.6434
+375.10 BSUIType Bodwinaaaa
+375.50 BSUIState
+375.70 BSUIClick select.enter 0.5 0.5
+377.50 BSUIExpect body warpig_woman_cl_skirmisher
+377.60 BSWornParts 1 4
+377.70 BSSaveWipe
+378.00 BSSaveSlot none
+378.40 quit

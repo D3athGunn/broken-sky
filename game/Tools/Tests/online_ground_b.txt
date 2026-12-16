@@ -1,0 +1,29 @@
+# Online, piece QQ (lane gear, 14 Dec 2026): the ground under another player's hero, asked for on another thread. The SECOND
+# client's script (Vaenor, who runs); the first is online_ground_a.txt, which says what the test does.
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetPlace -3700 21300 ground 105
+21.00 BSNetPlace -3700 21300 ground 105
+26.00 BSNetStartTogether 2
+26.50 BSDrive 1 0 0.35 9
+35.70 BSDrive 1 0 -0.5 7
+42.90 BSDrive 0.4 0 0.3 5
+50.60 BSNetStartTogether 2
+50.90 BSMount RidingHorse
+54.90 BSNetPlace -3700 21300 ground 105
+55.90 BSNetPlace -3700 21300 ground 105
+60.90 BSNetStartTogether 2
+61.40 BSDrive 1 0 0.35 9
+70.60 BSDrive 1 0 -0.5 7
+77.80 BSDrive 0.4 0 0.3 5
+85.50 BSNetStartTogether 2
+85.80 BSDismount
+89.80 BSNetPlace 92604 -39214 17740 -12.8
+90.80 BSNetPlace 92604 -39214 17740 -12.8
+95.80 BSNetStartTogether 2
+96.30 BSDrive 1 0 0 5
+101.50 BSNetPlace 97257 -40127 19715 167.2
+103.00 BSDrive 1 0 0 5
+109.70 BSNetStartTogether 2
+112.00 quit

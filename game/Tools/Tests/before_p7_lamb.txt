@@ -1,0 +1,13 @@
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.2 BSCombatLog 1
+1.5 BSCombatLevel 10
+2.0 BSQuestStart home_before_dark
+2.5 BSQuestGoto cr_lost_lamb 1 150 0
+5.5 BSQuestUse
+7.0 BSAITeleportXY -146250 87500
+11.0 BSQuestLedHere cr_lost_lamb 300
+11.8 BSCombatSpawn cr_driftstone 700 0
+30.0 BSQuestExpectLed cr_lost_lamb 1 1
+30.5 shot before_p7_02_a_driftstone_leaves_the_lamb_alone
+31.5 quit

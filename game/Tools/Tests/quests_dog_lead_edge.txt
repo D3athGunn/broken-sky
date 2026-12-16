@@ -1,0 +1,37 @@
+# Run: python Tools/run_batch.py --name dog_edge --test quests_dog_lead_edge --zone --timeout 600 --keep "BSStableLead|BSStableExpect|Stable:|BSQuestWalk|BSDev" --last 60
+#! -Extra -BSSaveSlot=Test_dog_edge
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSQuestReset
+1.6 BSCombatClass cl_knight
+1.8 BSCombatLevel 3
+2.0 BSQuestHoldCredits 1
+2.6 BSTeleport -58600 34550 3000 180
+5.0 BSStable
+5.4 BSStableGoto wood_dog 600 0
+5.8 BSUILookAtHero 20 -14
+6.0 BSStableLead wood_dog 45
+6.4 BSDev test run 600
+# 1. Down the trail with it, then off at a slant and on beside it, 12 m east. (Each walk is given before the one
+# before it ends: he does not stand between them.)
+6.6 BSQuestWalkXY -59475 31125 150 10
+11.4 BSQuestWalkXY -58275 30300 150 8
+14.0 BSQuestWalkXY -58275 28200 150 8
+15.6 BSStableExpectAhead wood_dog 150 0 0 450
+16.6 BSStableExpectAhead wood_dog 150 0 0 450
+# Back to the trail.
+17.2 BSQuestWalkXY -59475 27400 150 8
+# 2. He is put on the trail's end, and stands there.
+19.6 BSDev goto -60075 25625 0
+19.7 BSQuestWalkXY -60075 25625 150 1
+# (A line right after the walk: the script's clock jumps when a walk ends early.)
+20.4 BSStable
+27.0 BSStable
+27.4 BSStableExpectTrail wood_dog sit 18
+27.6 BSStableExpectTravel wood_dog 15 0 1800
+# (From before him: behind him the camera stood behind a fir's trunk.)
+28.0 BSUILookAtHero 160 -20
+28.4 shot doge_01_it_sits_beside_him_at_its_trails_end
+29.0 quit

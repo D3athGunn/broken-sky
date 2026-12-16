@@ -1,0 +1,141 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+# Every quest that wants a thing is put into the log by the test command, so that each thing has its name over it.
+1.7 BSQuestStart the_sixth_chair
+1.8 BSQuestStart a_banner_to_stand_under
+1.9 BSQuestStart what_the_sky_dropped
+2.0 BSQuestStart a_mount_of_your_own
+2.1 BSQuestStart home_before_dark
+2.2 BSQuestStart lamps_on_the_skysteps
+2.3 BSQuestStart the_dark_beacon
+2.4 BSQuestStart the_long_look
+3.0 BSQuestObjects 1
+# Each of the thirty: the hero is put 1.4 m from it, on the first of eight sides where he can stand (BSQuestGoto says
+# NO PLACE TO STAND, an error, if there is none), and two seconds later he must still be within the F key's reach.
+# Fifteen of them get a picture from a little further off.
+3.5 BSQuestGoto ob_sixth_chair 1 140 0
+5.5 BSQuestExpectReach ob_sixth_chair 1
+5.8 BSQuestGoto ob_sixth_chair 1 350 0
+7.4 BSLook 38 -20
+8.0 BSWhere
+8.2 shot quests_things_zone_01_the_sixth_chair_at_the_inn_door
+8.7 BSQuestGoto ob_guild_ledger 1 140 0
+10.7 BSQuestExpectReach ob_guild_ledger 1
+11.0 BSQuestGoto ob_guild_ledger 1 350 166
+12.6 BSLook 204 -20
+13.2 BSWhere
+13.4 shot quests_things_zone_02_the_ledger_at_the_bannerhouse_door
+13.9 BSQuestGoto ob_sky_shard 1 140 0
+15.9 BSQuestExpectReach ob_sky_shard 1
+16.2 BSQuestGoto ob_sky_shard 1 350 0
+17.8 BSLook 38 -20
+18.4 BSWhere
+18.6 shot quests_things_zone_03_a_sky_shard_in_the_west_field
+19.1 BSQuestGoto ob_sky_shard 2 140 0
+21.1 BSQuestExpectReach ob_sky_shard 2
+21.6 BSQuestGoto ob_sky_shard 3 140 0
+23.6 BSQuestExpectReach ob_sky_shard 3
+24.1 BSQuestGoto ob_sky_shard 4 140 0
+26.1 BSQuestExpectReach ob_sky_shard 4
+26.6 BSQuestGoto ob_sky_shard 5 140 0
+28.6 BSQuestExpectReach ob_sky_shard 5
+29.1 BSQuestGoto ob_sky_shard 6 140 0
+31.1 BSQuestExpectReach ob_sky_shard 6
+31.6 BSQuestGoto ob_sky_shard 7 140 0
+33.6 BSQuestExpectReach ob_sky_shard 7
+33.9 BSQuestGoto ob_sky_shard 7 350 0
+35.5 BSLook 38 -20
+36.1 BSWhere
+36.3 shot quests_things_zone_04_a_sky_shard_in_the_south_field
+36.8 BSQuestGoto ob_sky_shard 8 140 0
+38.8 BSQuestExpectReach ob_sky_shard 8
+39.3 BSQuestGoto ob_sweetgrass 1 140 0
+41.3 BSQuestExpectReach ob_sweetgrass 1
+41.6 BSQuestGoto ob_sweetgrass 1 350 0
+43.2 BSLook 38 -20
+43.8 BSWhere
+44.0 shot quests_things_zone_05_sweetgrass_in_the_meadow
+44.5 BSQuestGoto ob_sweetgrass 2 140 0
+46.5 BSQuestExpectReach ob_sweetgrass 2
+47.0 BSQuestGoto ob_sweetgrass 3 140 0
+49.0 BSQuestExpectReach ob_sweetgrass 3
+49.5 BSQuestGoto ob_sweetgrass 4 140 0
+51.5 BSQuestExpectReach ob_sweetgrass 4
+52.0 BSQuestGoto ob_sweetgrass 5 140 0
+54.0 BSQuestExpectReach ob_sweetgrass 5
+54.5 BSQuestGoto ob_sweetgrass 6 140 0
+56.5 BSQuestExpectReach ob_sweetgrass 6
+57.0 BSQuestGoto ob_paddock_gate 1 140 0
+59.0 BSQuestExpectReach ob_paddock_gate 1
+59.3 BSQuestGoto ob_paddock_gate 1 380 90
+60.9 BSLook 128 -20
+61.5 BSWhere
+61.7 shot quests_things_zone_06_the_paddock_gate
+62.2 BSQuestGoto ob_ride_post 1 140 0
+64.2 BSQuestExpectReach ob_ride_post 1
+64.5 BSQuestGoto ob_ride_post 1 600 167
+66.1 BSLook 205 -18
+66.7 BSWhere
+66.9 shot quests_things_zone_07_lap_post_1_riftway_gate
+67.4 BSQuestGoto ob_ride_post 2 140 0
+69.4 BSQuestExpectReach ob_ride_post 2
+69.7 BSQuestGoto ob_ride_post 2 500 0
+71.3 BSLook 38 -20
+71.9 BSWhere
+72.1 shot quests_things_zone_08_lap_post_2_first_milestone
+72.6 BSQuestGoto ob_ride_post 3 140 0
+74.6 BSQuestExpectReach ob_ride_post 3
+74.9 BSQuestGoto ob_ride_post 3 500 0
+76.5 BSLook 38 -20
+77.1 BSWhere
+77.3 shot quests_things_zone_09_lap_post_3_meadow_fence
+77.8 BSQuestGoto ob_ride_post 4 140 0
+79.8 BSQuestExpectReach ob_ride_post 4
+80.3 BSQuestGoto cr_lost_lamb 1 140 0
+82.3 BSQuestExpectReach cr_lost_lamb 1
+82.6 BSQuestGoto cr_lost_lamb 1 350 0
+84.2 BSLook 38 -20
+84.8 BSWhere
+85.0 shot quests_things_zone_10_the_lost_lamb_at_the_wood
+85.5 BSQuestGoto ob_spyglass 1 140 0
+87.5 BSQuestExpectReach ob_spyglass 1
+87.8 BSQuestGoto ob_spyglass 1 350 0
+89.4 BSLook 38 -20
+90.0 BSWhere
+90.2 shot quests_things_zone_11_the_spyglass_at_the_long_look
+90.7 BSQuestGoto ob_beacon_brazier 1 140 0
+92.7 BSQuestExpectReach ob_beacon_brazier 1
+93.0 BSQuestGoto ob_beacon_brazier 1 250 0
+94.6 BSLook 38 -40
+95.2 BSWhere
+95.4 shot quests_things_zone_12_the_brazier_on_kestrel_watch
+95.9 BSQuestGoto ob_skysteps_lamp 1 140 0
+97.9 BSQuestExpectReach ob_skysteps_lamp 1
+98.2 BSQuestGoto ob_skysteps_lamp 1 400 0
+99.8 BSLook 38 -20
+100.4 BSWhere
+100.6 shot quests_things_zone_13_lamp_1
+101.1 BSQuestGoto ob_skysteps_lamp 2 140 0
+103.1 BSQuestExpectReach ob_skysteps_lamp 2
+103.6 BSQuestGoto ob_skysteps_lamp 3 140 0
+105.6 BSQuestExpectReach ob_skysteps_lamp 3
+105.9 BSQuestGoto ob_skysteps_lamp 3 400 180
+107.5 BSLook 218 -20
+108.1 BSWhere
+108.3 shot quests_things_zone_14_lamp_3_oak_landing
+108.8 BSQuestGoto ob_skysteps_lamp 4 140 0
+110.8 BSQuestExpectReach ob_skysteps_lamp 4
+111.3 BSQuestGoto ob_skysteps_lamp 5 140 0
+113.3 BSQuestExpectReach ob_skysteps_lamp 5
+113.8 BSQuestGoto ob_skysteps_lamp 6 140 0
+115.8 BSQuestExpectReach ob_skysteps_lamp 6
+116.1 BSQuestGoto ob_skysteps_lamp 6 400 0
+117.7 BSLook 38 -20
+118.3 BSWhere
+118.5 shot quests_things_zone_15_lamp_6_bridgehead
+119.1 BSQuestObjects 1
+119.7 BSQuestStatus 1
+120.1 quit

@@ -1,0 +1,228 @@
+# Every skill of the skirmisher, each from its first moment to its last, with every effect off (written by Tools/VFX/make_colour_test.py; do not edit by hand).
+# Each skill on the Riftway road (camera: BSLook 165 -14), a picture every 0.12 s of its own time.
+# What to keep: BSVfxNiagara lines, every Error. Pictures: Saved/Tests/vfx_none_skirmisher_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name colour --test vfx_none_skirmisher --zone --timeout 1200 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSUIShow nameplates 0
+1.00 BSUIShow floating 0
+1.10 BSVfxShakeOn 0
+1.20 BSVfxHoldOn 0
+1.30 BSVfxCritChance 0
+1.40 BSDev goto -60000 34500 180
+1.50 BSVfxRowsOff ab_
+4.50 BSVfx 0
+# twin_cut
+4.60 BSSlomo 1
+4.70 BSCombatWatchOff
+4.80 BSCombatEscape
+4.90 BSCombatClear
+5.00 BSCombatClass cl_skirmisher
+5.10 BSBody human m cl_skirmisher
+5.20 BSCombatLevel 10
+5.30 BSCombatBranch a
+5.40 BSCombatHealth 999
+5.60 BSDev goto -60000 34500 180
+7.60 BSStop
+7.70 BSCombatSpawn cr_furrow_boar 250 0
+8.70 BSCombatTargetNearest cr_furrow_boar 3000
+8.80 BSCombatFaceTarget
+8.90 BSCombatTargetHealth 9999
+9.20 BSLook 165 -14
+9.60 BSSlomo 0.1
+9.63 shot vfx_none_skirmisher_1_twin_cut_00_before
+9.65 BSCombatUse 1
+9.690 shot vfx_none_skirmisher_1_twin_cut_01_004
+9.810 shot vfx_none_skirmisher_1_twin_cut_02_016
+9.930 shot vfx_none_skirmisher_1_twin_cut_03_028
+10.050 shot vfx_none_skirmisher_1_twin_cut_04_040
+10.170 shot vfx_none_skirmisher_1_twin_cut_05_052
+10.290 shot vfx_none_skirmisher_1_twin_cut_06_064
+10.410 shot vfx_none_skirmisher_1_twin_cut_07_076
+10.530 shot vfx_none_skirmisher_1_twin_cut_08_088
+10.61 BSSlomo 1
+10.91 BSVfxNiagara -1
+# slip_step
+11.01 BSSlomo 1
+11.11 BSCombatWatchOff
+11.21 BSCombatEscape
+11.31 BSCombatClear
+11.41 BSCombatClass cl_skirmisher
+11.51 BSBody human m cl_skirmisher
+11.61 BSCombatLevel 10
+11.71 BSCombatBranch a
+11.81 BSCombatHealth 999
+12.01 BSDev goto -60000 34500 180
+14.01 BSStop
+14.11 BSCombatSpawn cr_furrow_boar 600 0
+15.11 BSCombatTargetNearest cr_furrow_boar 3000
+15.21 BSCombatFaceTarget
+15.31 BSCombatTargetHealth 9999
+15.61 BSLook 165 -14
+16.01 BSSlomo 0.1
+16.04 shot vfx_none_skirmisher_2_slip_step_00_before
+16.06 BSCombatUse 2
+16.100 shot vfx_none_skirmisher_2_slip_step_01_004
+16.220 shot vfx_none_skirmisher_2_slip_step_02_016
+16.340 shot vfx_none_skirmisher_2_slip_step_03_028
+16.460 shot vfx_none_skirmisher_2_slip_step_04_040
+16.580 shot vfx_none_skirmisher_2_slip_step_05_052
+16.700 shot vfx_none_skirmisher_2_slip_step_06_064
+16.820 shot vfx_none_skirmisher_2_slip_step_07_076
+16.940 shot vfx_none_skirmisher_2_slip_step_08_088
+17.02 BSSlomo 1
+17.32 BSVfxNiagara -1
+# low_cut
+17.42 BSSlomo 1
+17.52 BSCombatWatchOff
+17.62 BSCombatEscape
+17.72 BSCombatClear
+17.82 BSCombatClass cl_skirmisher
+17.92 BSBody human m cl_skirmisher
+18.02 BSCombatLevel 10
+18.12 BSCombatBranch a
+18.22 BSCombatHealth 999
+18.42 BSDev goto -60000 34500 180
+20.42 BSStop
+20.52 BSCombatSpawn cr_furrow_boar 250 0
+21.52 BSCombatTargetNearest cr_furrow_boar 3000
+21.62 BSCombatFaceTarget
+21.72 BSCombatTargetHealth 9999
+22.02 BSLook 165 -14
+22.42 BSSlomo 0.1
+22.45 shot vfx_none_skirmisher_3_low_cut_00_before
+22.47 BSCombatUse 3
+22.510 shot vfx_none_skirmisher_3_low_cut_01_004
+22.630 shot vfx_none_skirmisher_3_low_cut_02_016
+22.750 shot vfx_none_skirmisher_3_low_cut_03_028
+22.870 shot vfx_none_skirmisher_3_low_cut_04_040
+22.990 shot vfx_none_skirmisher_3_low_cut_05_052
+23.110 shot vfx_none_skirmisher_3_low_cut_06_064
+23.230 shot vfx_none_skirmisher_3_low_cut_07_076
+23.350 shot vfx_none_skirmisher_3_low_cut_08_088
+23.470 shot vfx_none_skirmisher_3_low_cut_09_100
+23.590 shot vfx_none_skirmisher_3_low_cut_10_112
+23.67 BSSlomo 1
+23.97 BSVfxNiagara -1
+# six_cuts
+24.07 BSSlomo 1
+24.17 BSCombatWatchOff
+24.27 BSCombatEscape
+24.37 BSCombatClear
+24.47 BSCombatClass cl_skirmisher
+24.57 BSBody human m cl_skirmisher
+24.67 BSCombatLevel 10
+24.77 BSCombatBranch a
+24.87 BSCombatHealth 999
+25.07 BSDev goto -60000 34500 180
+27.07 BSStop
+27.17 BSCombatSpawn cr_furrow_boar 250 0
+28.17 BSCombatTargetNearest cr_furrow_boar 3000
+28.27 BSCombatFaceTarget
+28.37 BSCombatTargetHealth 9999
+28.67 BSLook 165 -14
+29.07 BSSlomo 0.1
+29.10 shot vfx_none_skirmisher_4_six_cuts_00_before
+29.12 BSCombatUse 4
+29.160 shot vfx_none_skirmisher_4_six_cuts_01_004
+29.280 shot vfx_none_skirmisher_4_six_cuts_02_016
+29.400 shot vfx_none_skirmisher_4_six_cuts_03_028
+29.520 shot vfx_none_skirmisher_4_six_cuts_04_040
+29.640 shot vfx_none_skirmisher_4_six_cuts_05_052
+29.760 shot vfx_none_skirmisher_4_six_cuts_06_064
+29.880 shot vfx_none_skirmisher_4_six_cuts_07_076
+30.000 shot vfx_none_skirmisher_4_six_cuts_08_088
+30.120 shot vfx_none_skirmisher_4_six_cuts_09_100
+30.240 shot vfx_none_skirmisher_4_six_cuts_10_112
+30.360 shot vfx_none_skirmisher_4_six_cuts_11_124
+30.480 shot vfx_none_skirmisher_4_six_cuts_12_136
+30.600 shot vfx_none_skirmisher_4_six_cuts_13_148
+30.720 shot vfx_none_skirmisher_4_six_cuts_14_160
+30.840 shot vfx_none_skirmisher_4_six_cuts_15_172
+30.960 shot vfx_none_skirmisher_4_six_cuts_16_184
+31.080 shot vfx_none_skirmisher_4_six_cuts_17_196
+31.200 shot vfx_none_skirmisher_4_six_cuts_18_208
+31.28 BSSlomo 1
+31.58 BSVfxNiagara -1
+# thrown_pair
+31.68 BSSlomo 1
+31.78 BSCombatWatchOff
+31.88 BSCombatEscape
+31.98 BSCombatClear
+32.08 BSCombatClass cl_skirmisher
+32.18 BSBody human m cl_skirmisher
+32.28 BSCombatLevel 10
+32.38 BSCombatBranch a
+32.48 BSCombatHealth 999
+32.68 BSDev goto -60000 34500 180
+34.68 BSStop
+34.78 BSCombatSpawn cr_furrow_boar 900 0
+35.78 BSCombatTargetNearest cr_furrow_boar 3000
+35.88 BSCombatFaceTarget
+35.98 BSCombatTargetHealth 9999
+36.28 BSLook 165 -14
+36.68 BSSlomo 0.1
+36.71 shot vfx_none_skirmisher_5_thrown_pair_00_before
+36.73 BSCombatUse 5
+36.770 shot vfx_none_skirmisher_5_thrown_pair_01_004
+36.890 shot vfx_none_skirmisher_5_thrown_pair_02_016
+37.010 shot vfx_none_skirmisher_5_thrown_pair_03_028
+37.130 shot vfx_none_skirmisher_5_thrown_pair_04_040
+37.250 shot vfx_none_skirmisher_5_thrown_pair_05_052
+37.370 shot vfx_none_skirmisher_5_thrown_pair_06_064
+37.490 shot vfx_none_skirmisher_5_thrown_pair_07_076
+37.610 shot vfx_none_skirmisher_5_thrown_pair_08_088
+37.730 shot vfx_none_skirmisher_5_thrown_pair_09_100
+37.850 shot vfx_none_skirmisher_5_thrown_pair_10_112
+37.970 shot vfx_none_skirmisher_5_thrown_pair_11_124
+38.090 shot vfx_none_skirmisher_5_thrown_pair_12_136
+38.210 shot vfx_none_skirmisher_5_thrown_pair_13_148
+38.29 BSSlomo 1
+38.59 BSVfxNiagara -1
+# turning_blades
+38.69 BSSlomo 1
+38.79 BSCombatWatchOff
+38.89 BSCombatEscape
+38.99 BSCombatClear
+39.09 BSCombatClass cl_skirmisher
+39.19 BSBody human m cl_skirmisher
+39.29 BSCombatLevel 10
+39.39 BSCombatBranch a
+39.49 BSCombatHealth 999
+39.69 BSDev goto -60000 34500 180
+41.69 BSStop
+41.79 BSCombatSpawn cr_furrow_boar 180 -120
+41.89 BSCombatSpawn cr_furrow_boar 220 0
+41.99 BSCombatSpawn cr_furrow_boar 180 120
+42.99 BSCombatTargetNearest cr_furrow_boar 3000
+43.09 BSCombatFaceTarget
+43.19 BSCombatTargetHealth 9999
+43.49 BSLook 165 -14
+43.89 BSSlomo 0.1
+43.92 shot vfx_none_skirmisher_6_turning_blades_00_before
+43.94 BSCombatUse 6
+43.980 shot vfx_none_skirmisher_6_turning_blades_01_004
+44.100 shot vfx_none_skirmisher_6_turning_blades_02_016
+44.220 shot vfx_none_skirmisher_6_turning_blades_03_028
+44.340 shot vfx_none_skirmisher_6_turning_blades_04_040
+44.460 shot vfx_none_skirmisher_6_turning_blades_05_052
+44.580 shot vfx_none_skirmisher_6_turning_blades_06_064
+44.700 shot vfx_none_skirmisher_6_turning_blades_07_076
+44.820 shot vfx_none_skirmisher_6_turning_blades_08_088
+44.940 shot vfx_none_skirmisher_6_turning_blades_09_100
+45.060 shot vfx_none_skirmisher_6_turning_blades_10_112
+45.180 shot vfx_none_skirmisher_6_turning_blades_11_124
+45.300 shot vfx_none_skirmisher_6_turning_blades_12_136
+45.420 shot vfx_none_skirmisher_6_turning_blades_13_148
+45.540 shot vfx_none_skirmisher_6_turning_blades_14_160
+45.660 shot vfx_none_skirmisher_6_turning_blades_15_172
+45.74 BSSlomo 1
+46.04 BSVfxNiagara -1
+46.24 BSVfxShakeOn 1
+46.34 BSVfxHoldOn 1
+46.44 BSVfxRowsOff none
+46.54 BSUIShow nameplates 1
+46.64 BSUIShow floating 1
+47.14 quit

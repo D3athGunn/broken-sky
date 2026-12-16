@@ -1,0 +1,25 @@
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSAIOnline 80
+2.0 BSAITeleportXY -139300 53050
+2.6 BSLook 200 -38
+2.8 BSAIZoom -5
+8.0 BSAIPopulation
+8.2 BSVfxLog 1
+8.4 BSVfxWorld 1
+40.0 shot fx2_skids_01_by_the_crier
+80.0 shot fx2_skids_02_by_the_crier
+120.0 shot fx2_skids_03_by_the_crier
+128.0 BSVfxWorld 0
+# A mount pulled up from a gallop on the Riftway road: it may still scrape the ground, with at most three scrapes laid
+# end to end (this part's check is newer than build-3-3, whose game does not know the counter "skidmarks").
+129.0 BSAIOnline 0
+129.5 BSTeleport -60000 34500 3200 -12
+130.5 BSLook -12 -32
+131.0 BSMount
+133.5 BSVfxWorld 1
+134.0 BSDrive 1 0 0 3.5
+139.5 shot fx2_skids_04_a_mount_pulled_up
+140.5 BSVfxWorld 0
+140.7 BSVfxWorldExpect skidmarks 0 3
+141.5 quit

@@ -1,0 +1,118 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.2 BSNpcStart dawnglade
+1.4 BSNpcClass cl_knight
+1.8 BSAIZoom -2
+# ---- 1. A reward into the bag and the purse.
+2.4 BSBagExpect silver 0
+2.6 BSNpcGoto hegga 250
+3.8 BSNpcTalk hegga
+4.8 BSQuestYes
+5.2 BSNpcGoto maera 250
+6.4 BSNpcTalk maera
+7.4 BSQuestYes
+7.8 BSQuestExpect the_reeves_welcome done
+8.0 BSQuestExpectItem it_millwheel_loaf 2
+8.1 BSBagExpect count.it_millwheel_loaf 2
+8.2 BSQuestExpectSilver 5
+8.3 BSBagExpect silver 5
+# The quest's accessory too (acc-001); out of the bag again, so the counts below are as they were made.
+8.35 BSQuestExpectItem it_reeves_badge 1
+8.4 BSBagTake it_reeves_badge 1
+# The Reeve offers Know Your Neighbours in the same breath.
+9.0 BSQuestYes
+9.4 BSQuestExpect know_your_neighbours active
+9.6 BSNpcBye 0
+# ---- 2. The bag filled to its last slot (one holds the loaves, nineteen take 380 tusks); the next reward waits.
+10.0 BSBagGive it_boar_tusk 380
+10.2 BSBagExpect used 20
+10.3 BSBagExpect waiting 0
+10.6 BSQuestFinish know_your_neighbours
+11.0 BSNpcGoto maera 250
+12.2 BSNpcTalk maera
+13.2 BSQuestYes
+13.6 BSQuestExpect know_your_neighbours done
+13.8 BSQuestExpectItem it_travellers_pack 1
+13.85 BSQuestExpectItem it_neighbours_ring 1
+13.9 BSBagExpect waiting 2
+14.0 BSQuestExpectSilver 10
+14.2 shot quests_bag_01_the_pack_waits
+14.8 BSNpcBye 0
+# Two stacks of tusks thrown away: the pack and the ring go into the free slots by themselves.
+15.2 BSBagTake it_boar_tusk 40
+15.6 BSBagExpect waiting 0
+15.7 BSBagExpect used 20
+15.8 BSQuestExpectItem it_travellers_pack 1
+# ---- 3. Quest items handed out into the full bag: they wait, they count, one is delivered from the waiting ones.
+16.2 BSQuestStart supper_round
+16.6 BSQuestExpectItem it_supper_basket 3
+16.7 BSBagExpect waiting 3
+17.0 BSNpcGoto tobin 280
+18.2 BSNpcTalk tobin
+19.0 BSQuestExpectCount supper_round o1 1
+19.1 BSQuestExpectItem it_supper_basket 2
+19.2 BSBagExpect waiting 2
+19.4 BSNpcBye 0
+# ---- 4. A reward of three: the draughts wait (two baskets, three draughts and the Tusk Toggle); the silver is in the purse.
+20.0 BSQuestStart furrows_and_tusks
+20.2 BSQuestFinish furrows_and_tusks
+20.6 BSNpcGoto hesta 280
+21.8 BSNpcTalk hesta
+22.8 BSQuestYes
+23.2 BSQuestExpect furrows_and_tusks done
+23.4 BSQuestExpectItem it_minor_mending_draught 3
+23.5 BSQuestExpectItem it_tusk_toggle 1
+23.6 BSBagExpect waiting 6
+23.8 BSQuestExpectSilver 18
+24.0 BSNpcBye 0
+# ---- 5. Given up: the two baskets he still has leave the bag.
+24.4 BSQuestAbandon supper_round
+24.8 BSQuestExpectItem it_supper_basket 0
+24.9 BSBagExpect waiting 4
+# ---- 6. Gathered things cannot be lost, are handed over at the hand-in, the reward comes in. Room is made first.
+25.2 BSBagTake it_boar_tusk 80
+25.6 BSBagExpect waiting 0
+25.8 BSQuestStart what_the_sky_dropped
+26.0 BSQuestGive it_sky_shard 5
+26.2 BSQuestCount what_the_sky_dropped o1 5
+26.4 BSQuestExpect what_the_sky_dropped ready
+26.5 BSQuestExpectItem it_sky_shard 5
+# The quests need the five; two taken out by another hand (as a thing thrown away) are put back; Ossenka buys none.
+26.55 BSQuestExpectNeeded it_sky_shard 5
+26.6 BSBagTake it_sky_shard 2
+26.65 BSQuestExpectItem it_sky_shard 5
+26.7 BSVendorSell npc_ossenka it_sky_shard -1 NotSellable
+26.75 BSQuestExpectItem it_sky_shard 5
+26.76 BSQuestExpectNeeded it_boar_tusk 0
+26.78 shot quests_bag_02_the_shards_stay
+26.8 BSNpcGoto kazrith 280
+28.0 BSNpcTalk kazrith
+29.0 BSQuestYes
+29.4 BSQuestExpect what_the_sky_dropped done
+29.6 BSQuestExpectItem it_sky_shard 0
+29.7 BSQuestExpectItem it_shard_charm 1
+29.75 BSQuestExpectNeeded it_sky_shard 0
+29.8 BSQuestExpectSilver 24
+30.2 BSBag
+# ---- 7. The Dark Beacon's weapon: five, one made for each class, and a knight gets only his own (weapons-001; no quest
+# offers a choice now). Corin is brought onto the test level.
+30.6 BSNpcBye 0
+30.8 BSNpcStart npc_corin
+31.0 BSQuestStart the_dark_beacon
+31.2 BSQuestFinish the_dark_beacon
+32.4 BSNpcGoto corin 280
+33.6 BSNpcTalk corin
+35.4 BSQuestComplete 0
+35.8 BSQuestExpect the_dark_beacon done
+36.0 BSQuestExpectItem it_emberwing_blade 1
+36.1 BSQuestExpectItem it_shardglass_bow 0
+36.1 BSQuestExpectItem it_emberwing_knives 0
+36.1 BSQuestExpectItem it_cradled_orb_staff 0
+36.1 BSQuestExpectItem it_dawnsun_staff 0
+36.2 BSQuestExpectSilver 49
+36.6 BSBag
+37.0 BSQuestStatus 0
+37.4 shot quests_bag_03_at_the_end
+38.0 quit

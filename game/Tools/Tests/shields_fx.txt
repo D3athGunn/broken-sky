@@ -1,0 +1,148 @@
+# Written by Tools/Gear/make_shield_tests.py from Tools/Gear/shields.py: the shields' own light, close up.
+# Read: every BSBagExpect ends in yes; the BSGear lines. Pictures Saved/Tests/shields_fx_*.png: drawn 1 to 4, 1.5 s
+# apart: the light on the shield's own parts (a stone, the bronze, the panes), breathing or moving, never leaving it;
+# stowed: quieter; low: the glow alone (the kraken: none); Tuskring: no light at all.
+# Run: python Tools/run_batch.py --name shields --test shields_fx --timeout 900 --keep 'BSGear gear|BSBagExpect|NO SUCH|no mesh|rror'
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.90 BSTeleport -3000 -3000 100 0
+1.00 BSCombatClass cl_knight
+1.20 sg.EffectsQuality 3
+# it_paleleaf_ward
+1.40 BSBagGive it_paleleaf_ward 1
+1.50 BSBagUse it_paleleaf_ward Done
+1.60 BSBagExpect worn.off_hand it_paleleaf_ward
+1.70 BSGear None 1
+4.00 BSGear
+4.10 BSSwayCam 295 190 120 100
+4.60 shot shields_fx_1_paleleaf_ward_drawn_1
+6.10 shot shields_fx_1_paleleaf_ward_drawn_2
+7.60 shot shields_fx_1_paleleaf_ward_drawn_3
+9.10 shot shields_fx_1_paleleaf_ward_drawn_4
+9.20 BSGear None 0
+11.70 BSSwayCam 180 220 140 125
+12.20 shot shields_fx_1_paleleaf_ward_stowed
+12.30 sg.EffectsQuality 1
+12.40 BSGear None 1
+14.80 BSGear
+14.90 BSSwayCam 295 190 120 100
+15.40 shot shields_fx_1_paleleaf_ward_low
+15.50 sg.EffectsQuality 3
+15.60 BSGear None 0
+18.00 BSGear
+# it_tuskring_shield
+18.20 BSBagGive it_tuskring_shield 1
+18.30 BSBagUse it_tuskring_shield Done
+18.40 BSBagExpect worn.off_hand it_tuskring_shield
+18.50 BSBagTake it_paleleaf_ward 1
+18.60 BSGear None 1
+20.90 BSGear
+21.00 BSSwayCam 295 190 120 100
+21.50 shot shields_fx_2_tuskring_shield_drawn_1
+23.00 shot shields_fx_2_tuskring_shield_drawn_2
+24.50 shot shields_fx_2_tuskring_shield_drawn_3
+26.00 shot shields_fx_2_tuskring_shield_drawn_4
+26.10 BSGear None 0
+28.60 BSSwayCam 180 220 140 125
+29.10 shot shields_fx_2_tuskring_shield_stowed
+29.20 sg.EffectsQuality 1
+29.30 BSGear None 1
+31.70 BSGear
+31.80 BSSwayCam 295 190 120 100
+32.30 shot shields_fx_2_tuskring_shield_low
+32.40 sg.EffectsQuality 3
+32.50 BSGear None 0
+34.90 BSGear
+# it_nightvane_shield
+35.10 BSBagGive it_nightvane_shield 1
+35.20 BSBagUse it_nightvane_shield Done
+35.30 BSBagExpect worn.off_hand it_nightvane_shield
+35.40 BSBagTake it_tuskring_shield 1
+35.50 BSGear None 1
+37.80 BSGear
+37.90 BSSwayCam 295 190 120 100
+38.40 shot shields_fx_3_nightvane_shield_drawn_1
+39.90 shot shields_fx_3_nightvane_shield_drawn_2
+41.40 shot shields_fx_3_nightvane_shield_drawn_3
+42.90 shot shields_fx_3_nightvane_shield_drawn_4
+43.00 BSGear None 0
+45.50 BSSwayCam 180 220 140 125
+46.00 shot shields_fx_3_nightvane_shield_stowed
+46.10 sg.EffectsQuality 1
+46.20 BSGear None 1
+48.60 BSGear
+48.70 BSSwayCam 295 190 120 100
+49.20 shot shields_fx_3_nightvane_shield_low
+49.30 sg.EffectsQuality 3
+49.40 BSGear None 0
+51.80 BSGear
+# it_eaglewall_shield
+52.00 BSBagGive it_eaglewall_shield 1
+52.10 BSBagUse it_eaglewall_shield Done
+52.20 BSBagExpect worn.off_hand it_eaglewall_shield
+52.30 BSBagTake it_nightvane_shield 1
+52.40 BSGear None 1
+54.70 BSGear
+54.80 BSSwayCam 295 190 120 100
+55.30 shot shields_fx_4_eaglewall_shield_drawn_1
+56.80 shot shields_fx_4_eaglewall_shield_drawn_2
+58.30 shot shields_fx_4_eaglewall_shield_drawn_3
+59.80 shot shields_fx_4_eaglewall_shield_drawn_4
+59.90 BSGear None 0
+62.40 BSSwayCam 180 220 140 125
+62.90 shot shields_fx_4_eaglewall_shield_stowed
+63.00 sg.EffectsQuality 1
+63.10 BSGear None 1
+65.50 BSGear
+65.60 BSSwayCam 295 190 120 100
+66.10 shot shields_fx_4_eaglewall_shield_low
+66.20 sg.EffectsQuality 3
+66.30 BSGear None 0
+68.70 BSGear
+# it_shattered_sky_shield
+68.90 BSBagGive it_shattered_sky_shield 1
+69.00 BSBagUse it_shattered_sky_shield Done
+69.10 BSBagExpect worn.off_hand it_shattered_sky_shield
+69.20 BSBagTake it_eaglewall_shield 1
+69.30 BSGear None 1
+71.60 BSGear
+71.70 BSSwayCam 295 190 120 100
+72.20 shot shields_fx_5_shattered_sky_shield_drawn_1
+73.70 shot shields_fx_5_shattered_sky_shield_drawn_2
+75.20 shot shields_fx_5_shattered_sky_shield_drawn_3
+76.70 shot shields_fx_5_shattered_sky_shield_drawn_4
+76.80 BSGear None 0
+79.30 BSSwayCam 180 220 140 125
+79.80 shot shields_fx_5_shattered_sky_shield_stowed
+79.90 sg.EffectsQuality 1
+80.00 BSGear None 1
+82.40 BSGear
+82.50 BSSwayCam 295 190 120 100
+83.00 shot shields_fx_5_shattered_sky_shield_low
+83.10 sg.EffectsQuality 3
+83.20 BSGear None 0
+85.60 BSGear
+# it_tidegrasp_shield
+85.80 BSBagGive it_tidegrasp_shield 1
+85.90 BSBagUse it_tidegrasp_shield Done
+86.00 BSBagExpect worn.off_hand it_tidegrasp_shield
+86.10 BSBagTake it_shattered_sky_shield 1
+86.20 BSGear None 1
+88.50 BSGear
+88.60 BSSwayCam 295 190 120 100
+89.10 shot shields_fx_6_tidegrasp_shield_drawn_1
+90.60 shot shields_fx_6_tidegrasp_shield_drawn_2
+92.10 shot shields_fx_6_tidegrasp_shield_drawn_3
+93.60 shot shields_fx_6_tidegrasp_shield_drawn_4
+93.70 BSGear None 0
+96.20 BSSwayCam 180 220 140 125
+96.70 shot shields_fx_6_tidegrasp_shield_stowed
+96.80 sg.EffectsQuality 1
+96.90 BSGear None 1
+99.30 BSGear
+99.40 BSSwayCam 295 190 120 100
+99.90 shot shields_fx_6_tidegrasp_shield_low
+100.00 sg.EffectsQuality 3
+100.10 BSGear None 0
+102.50 BSGear
+103.00 quit

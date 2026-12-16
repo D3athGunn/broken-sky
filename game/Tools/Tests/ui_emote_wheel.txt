@@ -1,0 +1,87 @@
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSLook 160 -14
+2.2 BSEmoteState
+# The camera holds the right button; X opens the wheel and the camera lets go of the mouse. The camera's own test press
+# (BSCamPress): a press handed in through the application does not hold when the test's window is not the active one.
+2.6 BSCamPress right
+3.0 BSEmoteExpect pointer held
+3.2 BSLoadingPress X 1
+3.5 BSEmoteExpect wheel open
+3.6 BSEmoteExpect pointer free
+3.7 BSCamRelease right
+3.9 BSEmoteWheelPoint dance
+4.1 BSEmoteExpect hover dance
+4.2 BSCursorExpect gauntlet
+4.3 shot ui_emote_wheel_01_open_on_dance
+4.8 BSLoadingPress X 0
+5.0 BSEmoteExpect wheel closed
+5.1 BSEmoteExpect chosen dance
+5.15 BSEmoteCheck
+5.2 BSEmoteWheelPoint off
+5.4 BSEmoteExpect wanted dance
+5.5 BSEmoteExpect phase loop
+# Dance is 3.83 s a round: at 10.5 s it has gone round more than once and goes on.
+7.0 shot ui_emote_wheel_02_dancing
+10.5 BSEmoteExpect rounds_over 1
+10.6 BSEmoteExpect phase loop
+10.7 BSAnim
+10.8 shot ui_emote_wheel_03_still_dancing
+# He walks: the dance stops at once.
+11.5 BSDrive 1 0 0 1
+11.9 BSEmoteExpect phase none
+12.0 BSEmoteExpect wanted none
+12.2 shot ui_emote_wheel_04_walked_out_of_it
+# Wave plays once (2.6 s) and ends by itself.
+14.5 BSEmote wave
+14.8 BSEmoteExpect phase once
+15.4 shot ui_emote_wheel_05_waving
+18.0 BSEmoteExpect phase none
+18.1 BSEmoteExpect wanted none
+# Sit: down (0.87 s), the loop, up (0.8 s) on a move key, then he walks.
+19.5 BSEmote sit
+19.8 BSEmoteExpect phase sitdown
+21.0 BSEmoteExpect phase sit
+23.0 BSEmoteExpect phase sit
+23.1 shot ui_emote_wheel_06_sitting
+23.5 BSDrive 1 0 0 2.5
+23.8 BSEmoteExpect phase situp
+23.9 shot ui_emote_wheel_07_getting_up
+25.0 BSEmoteExpect phase none
+25.1 BSEmoteExpect wanted none
+# X let go in the middle, and past the ring: nothing plays.
+27.5 BSLoadingPress X 1
+27.8 BSEmoteWheelPoint centre
+28.0 BSEmoteExpect hover none
+28.1 shot ui_emote_wheel_08_middle_nothing_chosen
+28.4 BSLoadingPress X 0
+28.7 BSEmoteExpect wheel closed
+28.8 BSEmoteExpect wanted none
+28.9 BSEmoteExpect phase none
+29.5 BSLoadingPress X 1
+29.8 BSEmoteWheelPoint outside
+30.0 BSEmoteExpect hover none
+30.2 BSLoadingPress X 0
+30.5 BSEmoteExpect wheel closed
+30.6 BSEmoteExpect phase none
+30.7 BSEmoteWheelPoint off
+# A click on a sector plays it and shuts the wheel (X still held, let go afterwards over nothing).
+31.5 BSLoadingPress X 1
+31.8 BSEmoteWheelClick cheer
+32.0 BSEmoteExpect wheel closed
+32.1 BSEmoteExpect chosen cheer
+32.2 BSEmoteExpect phase once
+32.4 BSLoadingPress X 0
+32.5 BSEmoteWheelPoint off
+32.6 BSEmoteExpect wheel closed
+32.8 shot ui_emote_wheel_09_cheering_from_a_click
+# On a mount: refused, with a red line; nothing plays.
+36.0 BSMount
+39.0 BSEmote dance
+39.2 BSEmoteExpect refusal riding
+39.3 BSEmoteExpect phase none
+39.4 BSEmoteExpect wanted none
+39.5 shot ui_emote_wheel_10_refused_on_a_mount
+40.5 BSDismount
+43.0 BSEmoteState
+43.5 quit

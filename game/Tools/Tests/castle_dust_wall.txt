@@ -1,0 +1,45 @@
+# The castle's dust (lane fx, castle-dust-002, 11 Dec 2026): the west wall close from above the meadow's grass, and the
+# GPU's time at the great stair once more. castle_surface.txt's wall view (l4_castle_wall: the hero in the meadow
+# before the west wall, the camera at his height) is filled by today's meadow grass; here free cameras stand over the
+# meadow and look along the same line at the same wall. (A camera behind the hero looking down at him, tried first,
+# showed the meadow: the wall stands about 14 m beyond his place.) Run it the same way with the old dust and the new, in one take
+# of the GPU lock (castle_dust.txt has the other views):
+#   python game/Tools/run_batch.py --name castle_dust_wall --test castle_dust_wall --zone --timeout 300 --keep "^BSPerf|^BSWhere"
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+# ---- 1. the west wall close, from above the meadow's grass: free cameras 4.5 and 5 m over the meadow, about 12 m
+#      from the wall, looking almost level along castle_surface.txt's wall view (yaw -65), the hero out of sight behind
+0.80 BSPhotoOff
+0.90 ShowFlag.LightFunctions 0
+1.00 BSCombatWatchOff
+1.10 BSCombatClear
+1.40 BSDev goto 80200 -39900 -65
+11.40 BSWhere
+11.70 BSPhotoCamOver 80600 -40700 450 0 0 0 60
+11.80 BSPhotoLookAt 81450 -42540 17600 0.5 0.5
+11.90 BSDev time own
+13.30 BSWhere
+13.70 shot castle_dust_wall_close
+13.90 BSPhotoCamOver 80430 -40330 500 0 0 0 50
+14.00 BSPhotoLookAt 81450 -42540 17650 0.5 0.5
+14.10 BSDev time own
+15.50 shot castle_dust_wall_back
+16.60 BSPhotoOff
+16.70 ShowFlag.LightFunctions 2
+# ---- 2. l8_great_stair: the GPU's time at the great stair from Gate Street
+16.80 BSPhotoOff
+16.90 ShowFlag.LightFunctions 0
+17.10 BSDev goto 89600 -38750 0
+27.10 BSWhere
+27.40 BSPhotoCamOver 89600 -38750 250 0 0 0 60
+27.50 BSPhotoLookAt 97500 -40400 19000 0.5 0.5
+27.60 BSDev time own
+29.00 BSWhere
+29.40 BSPerf 6
+35.80 BSPerf 6
+42.20 BSPerf 6
+48.70 BSWhere
+48.80 ShowFlag.LightFunctions 2
+49.80 quit

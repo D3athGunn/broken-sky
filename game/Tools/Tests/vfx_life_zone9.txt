@@ -1,0 +1,52 @@
+# Read: python Tools/Effects/life_seen.py <log> Saved/Tests <out> --ref z9a_=z9a_ref --ref z9b_=z9b_ref; every "BSVfxLife:" line;
+1.00 BSVfxLog 1
+# ---- A. The Barley Field, looking east over it.
+2.00 BSTeleport -115000 30500 2130 97
+2.20 BSLook 97 -7
+2.40 BSVfxWorld 1
+14.00 BSVfxLife
+14.20 BSVfxLifeProbe z9a_1 80
+14.20 shot z9a_1
+14.70 BSVfxLifeProbe z9a_2 80
+14.70 shot z9a_2
+15.20 BSVfxLifeProbe z9a_3 80
+15.20 shot z9a_3
+15.70 BSVfxLifeProbe z9a_4 80
+15.70 shot z9a_4
+16.20 BSVfxLifeProbe z9a_5 80
+16.20 shot z9a_5
+16.70 BSVfxLifeProbe z9a_6 80
+16.70 shot z9a_6
+17.00 BSVfxWorld 1
+17.10 BSPerf 6
+23.40 BSVfxWorld
+23.50 BSVfxLifeOn 0
+24.50 shot z9a_ref
+24.70 BSPerf 6
+31.00 BSVfxLifeOn 1
+# ---- B. Sweetgrass Meadow, looking east into it.
+31.40 BSTeleport -103000 36250 2628 -6
+31.60 BSLook -6 -7
+31.80 BSVfxWorld 1
+43.00 BSVfxLife
+43.20 BSVfxLifeProbe z9b_1 80
+43.20 shot z9b_1
+43.70 BSVfxLifeProbe z9b_2 80
+43.70 shot z9b_2
+44.20 BSVfxLifeProbe z9b_3 80
+44.20 shot z9b_3
+44.70 BSVfxLifeProbe z9b_4 80
+44.70 shot z9b_4
+45.20 BSVfxLifeProbe z9b_5 80
+45.20 shot z9b_5
+45.70 BSVfxLifeProbe z9b_6 80
+45.70 shot z9b_6
+46.00 BSVfxWorld 1
+46.10 BSPerf 6
+52.40 BSVfxWorld
+52.50 BSVfxLifeOn 0
+53.50 shot z9b_ref
+53.70 BSPerf 6
+60.00 BSVfxLifeOn 1
+60.20 BSVfxLife
+60.40 quit

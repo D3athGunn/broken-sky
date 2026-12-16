@@ -1,0 +1,13 @@
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+4.0 BSNetPlace -55000 33300 ground 180
+4.2 BSNetPlaceOther -55000 33550 ground 180
+5.0 BSLook 180 -12
+8.0 BSNetSee nh_mage who=Saelis body=SK_LightElfMan body_parts=4 body_covered=4
+8.2 BSNetSee nh_knight who=Vaenor body=SK_OrcMan body_parts=4 body_covered=4
+8.5 BSNetSeeWait nh_mage
+8.7 BSNetSeeWait nh_knight
+9.0 BSWornParts 0 4
+9.5 BSNetStartTogether 2
+10.0 BSNetShot online_bodies_01
+14.0 quit

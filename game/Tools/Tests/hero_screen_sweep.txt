@@ -1,0 +1,168 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_screen_sweep
+# hero-screen-001: every race and sex in each of the three sets on show, each with a class's arms (the classes in turn),
+# front and back (the stage turns at 60 degrees a second for this test), for the armour judge's look at clipping.
+# Run: python Tools/run_batch.py --name hero_screen_sweep --test hero_screen_sweep --size 1920x1080 --zone --timeout 600 --keep "shows the set|set on show steps|rror"
+0.10 BSUIScale 1.0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+9.40 BSUIClick create.panel 0.5 0.4072
+10.40 BSUIStage StageTurnSpeed=60
+13.00 BSUIClick create.panel 0.125 0.147
+13.40 BSUIClick create.panel 0.5 0.3831
+15.30 shot hs_sweep_00_light_elf_m_knight_front
+19.00 shot hs_sweep_00_light_elf_m_knight_back
+19.40 BSUIClick create.panel 0.9 0.754
+19.80 BSUIClick create.panel 0.5 0.4482
+21.70 shot hs_sweep_01_light_elf_m_archer_front
+25.40 shot hs_sweep_01_light_elf_m_archer_back
+25.80 BSUIClick create.panel 0.9 0.754
+26.20 BSUIClick create.panel 0.5 0.5133
+28.10 shot hs_sweep_02_light_elf_m_mage_front
+31.80 shot hs_sweep_02_light_elf_m_mage_back
+32.20 BSUIClick create.panel 0.9 0.754
+32.60 BSUIClick create.panel 0.125 0.2337
+33.00 BSUIClick create.panel 0.5 0.5783
+34.90 shot hs_sweep_03_light_elf_f_mender_front
+38.60 shot hs_sweep_03_light_elf_f_mender_back
+39.00 BSUIClick create.panel 0.9 0.754
+39.40 BSUIClick create.panel 0.5 0.6434
+41.30 shot hs_sweep_04_light_elf_f_skirmisher_front
+45.00 shot hs_sweep_04_light_elf_f_skirmisher_back
+45.40 BSUIClick create.panel 0.9 0.754
+45.80 BSUIClick create.panel 0.5 0.3831
+47.70 shot hs_sweep_05_light_elf_f_knight_front
+51.40 shot hs_sweep_05_light_elf_f_knight_back
+51.80 BSUIClick create.panel 0.9 0.754
+52.20 BSUIClick create.panel 0.275 0.147
+52.60 BSUIClick create.panel 0.5 0.4482
+54.50 shot hs_sweep_06_dark_elf_m_archer_front
+58.20 shot hs_sweep_06_dark_elf_m_archer_back
+58.60 BSUIClick create.panel 0.9 0.754
+59.00 BSUIClick create.panel 0.5 0.5133
+60.90 shot hs_sweep_07_dark_elf_m_mage_front
+64.60 shot hs_sweep_07_dark_elf_m_mage_back
+65.00 BSUIClick create.panel 0.9 0.754
+65.40 BSUIClick create.panel 0.5 0.5783
+67.30 shot hs_sweep_08_dark_elf_m_mender_front
+71.00 shot hs_sweep_08_dark_elf_m_mender_back
+71.40 BSUIClick create.panel 0.9 0.754
+71.80 BSUIClick create.panel 0.275 0.2337
+72.20 BSUIClick create.panel 0.5 0.6434
+74.10 shot hs_sweep_09_dark_elf_f_skirmisher_front
+77.80 shot hs_sweep_09_dark_elf_f_skirmisher_back
+78.20 BSUIClick create.panel 0.9 0.754
+78.60 BSUIClick create.panel 0.5 0.3831
+80.50 shot hs_sweep_10_dark_elf_f_knight_front
+84.20 shot hs_sweep_10_dark_elf_f_knight_back
+84.60 BSUIClick create.panel 0.9 0.754
+85.00 BSUIClick create.panel 0.5 0.4482
+86.90 shot hs_sweep_11_dark_elf_f_archer_front
+90.60 shot hs_sweep_11_dark_elf_f_archer_back
+91.00 BSUIClick create.panel 0.9 0.754
+91.40 BSUIClick create.panel 0.425 0.147
+91.80 BSUIClick create.panel 0.5 0.5133
+93.70 shot hs_sweep_12_human_m_mage_front
+97.40 shot hs_sweep_12_human_m_mage_back
+97.80 BSUIClick create.panel 0.9 0.754
+98.20 BSUIClick create.panel 0.5 0.5783
+100.10 shot hs_sweep_13_human_m_mender_front
+103.80 shot hs_sweep_13_human_m_mender_back
+104.20 BSUIClick create.panel 0.9 0.754
+104.60 BSUIClick create.panel 0.5 0.6434
+106.50 shot hs_sweep_14_human_m_skirmisher_front
+110.20 shot hs_sweep_14_human_m_skirmisher_back
+110.60 BSUIClick create.panel 0.9 0.754
+111.00 BSUIClick create.panel 0.425 0.2337
+111.40 BSUIClick create.panel 0.5 0.3831
+113.30 shot hs_sweep_15_human_f_knight_front
+117.00 shot hs_sweep_15_human_f_knight_back
+117.40 BSUIClick create.panel 0.9 0.754
+117.80 BSUIClick create.panel 0.5 0.4482
+119.70 shot hs_sweep_16_human_f_archer_front
+123.40 shot hs_sweep_16_human_f_archer_back
+123.80 BSUIClick create.panel 0.9 0.754
+124.20 BSUIClick create.panel 0.5 0.5133
+126.10 shot hs_sweep_17_human_f_mage_front
+129.80 shot hs_sweep_17_human_f_mage_back
+130.20 BSUIClick create.panel 0.9 0.754
+130.60 BSUIClick create.panel 0.575 0.147
+131.00 BSUIClick create.panel 0.5 0.5783
+132.90 shot hs_sweep_18_orc_m_mender_front
+136.60 shot hs_sweep_18_orc_m_mender_back
+137.00 BSUIClick create.panel 0.9 0.754
+137.40 BSUIClick create.panel 0.5 0.6434
+139.30 shot hs_sweep_19_orc_m_skirmisher_front
+143.00 shot hs_sweep_19_orc_m_skirmisher_back
+143.40 BSUIClick create.panel 0.9 0.754
+143.80 BSUIClick create.panel 0.5 0.3831
+145.70 shot hs_sweep_20_orc_m_knight_front
+149.40 shot hs_sweep_20_orc_m_knight_back
+149.80 BSUIClick create.panel 0.9 0.754
+150.20 BSUIClick create.panel 0.575 0.2337
+150.60 BSUIClick create.panel 0.5 0.4482
+152.50 shot hs_sweep_21_orc_f_archer_front
+156.20 shot hs_sweep_21_orc_f_archer_back
+156.60 BSUIClick create.panel 0.9 0.754
+157.00 BSUIClick create.panel 0.5 0.5133
+158.90 shot hs_sweep_22_orc_f_mage_front
+162.60 shot hs_sweep_22_orc_f_mage_back
+163.00 BSUIClick create.panel 0.9 0.754
+163.40 BSUIClick create.panel 0.5 0.5783
+165.30 shot hs_sweep_23_orc_f_mender_front
+169.00 shot hs_sweep_23_orc_f_mender_back
+169.40 BSUIClick create.panel 0.9 0.754
+169.80 BSUIClick create.panel 0.725 0.147
+170.20 BSUIClick create.panel 0.5 0.6434
+172.10 shot hs_sweep_24_draconid_m_skirmisher_front
+175.80 shot hs_sweep_24_draconid_m_skirmisher_back
+176.20 BSUIClick create.panel 0.9 0.754
+176.60 BSUIClick create.panel 0.5 0.3831
+178.50 shot hs_sweep_25_draconid_m_knight_front
+182.20 shot hs_sweep_25_draconid_m_knight_back
+182.60 BSUIClick create.panel 0.9 0.754
+183.00 BSUIClick create.panel 0.5 0.4482
+184.90 shot hs_sweep_26_draconid_m_archer_front
+188.60 shot hs_sweep_26_draconid_m_archer_back
+189.00 BSUIClick create.panel 0.9 0.754
+189.40 BSUIClick create.panel 0.725 0.2337
+189.80 BSUIClick create.panel 0.5 0.5133
+191.70 shot hs_sweep_27_draconid_f_mage_front
+195.40 shot hs_sweep_27_draconid_f_mage_back
+195.80 BSUIClick create.panel 0.9 0.754
+196.20 BSUIClick create.panel 0.5 0.5783
+198.10 shot hs_sweep_28_draconid_f_mender_front
+201.80 shot hs_sweep_28_draconid_f_mender_back
+202.20 BSUIClick create.panel 0.9 0.754
+202.60 BSUIClick create.panel 0.5 0.6434
+204.50 shot hs_sweep_29_draconid_f_skirmisher_front
+208.20 shot hs_sweep_29_draconid_f_skirmisher_back
+208.60 BSUIClick create.panel 0.9 0.754
+209.00 BSUIClick create.panel 0.875 0.147
+209.40 BSUIClick create.panel 0.5 0.3831
+211.30 shot hs_sweep_30_warpig_m_knight_front
+215.00 shot hs_sweep_30_warpig_m_knight_back
+215.40 BSUIClick create.panel 0.9 0.754
+215.80 BSUIClick create.panel 0.5 0.4482
+217.70 shot hs_sweep_31_warpig_m_archer_front
+221.40 shot hs_sweep_31_warpig_m_archer_back
+221.80 BSUIClick create.panel 0.9 0.754
+222.20 BSUIClick create.panel 0.5 0.5133
+224.10 shot hs_sweep_32_warpig_m_mage_front
+227.80 shot hs_sweep_32_warpig_m_mage_back
+228.20 BSUIClick create.panel 0.9 0.754
+228.60 BSUIClick create.panel 0.875 0.2337
+229.00 BSUIClick create.panel 0.5 0.5783
+230.90 shot hs_sweep_33_warpig_f_mender_front
+234.60 shot hs_sweep_33_warpig_f_mender_back
+235.00 BSUIClick create.panel 0.9 0.754
+235.40 BSUIClick create.panel 0.5 0.6434
+237.30 shot hs_sweep_34_warpig_f_skirmisher_front
+241.00 shot hs_sweep_34_warpig_f_skirmisher_back
+241.40 BSUIClick create.panel 0.9 0.754
+241.80 BSUIClick create.panel 0.5 0.3831
+243.70 shot hs_sweep_35_warpig_f_knight_front
+247.40 shot hs_sweep_35_warpig_f_knight_back
+247.80 BSUIClick create.panel 0.9 0.754
+248.70 quit

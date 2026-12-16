@@ -1,0 +1,121 @@
+# Round 12 of the look, further, with fog and depth: variant E, furthest (then three views with volumetric fog). Written by Tools/Look/make_look12_files.py.
+# No checks: the pictures are the result (Saved/Tests/look12_e_*.png), laid beside the other variants' view by view.
+# The interface is hidden; the hero is mounted from 02 to 04 and from 08 on. BSPerf at 02, 09 and 12.
+# Run: python Tools/run_batch.py --name look12_e --test look12_e --zone --timeout 900 --keep "^BSWhere|^BSPerf"
+0.5  BSUIShow all 0
+0.6  r.VolumetricFog 0
+# 01_dawnglade_square: the tour's first picture: the square's earth, the houses, the meadow, the mountain, the sky
+9.5  BSLook -21 -8
+13.5  BSWhere
+13.9  shot look12_e_01_dawnglade_square
+# 02_the_meadow_and_the_road: the Riftway: the road's ochre, the verges' greens, trees, Highcrown and the sky behind it
+14.6  BSTeleport -60000 34500 3222 -11.7
+15.2  BSMount RidingHorse
+18.1  BSLook -11.7 -6
+18.6  BSPerf 3
+22.1  BSWhere
+22.5  shot look12_e_02_the_meadow_and_the_road
+# 03_a_rider_in_the_sun: the hero and his mount close, lit from the front: skin not orange, the cloak's blue, the horse's coat
+23.2  BSTeleport -60000 34500 3222 157.5
+26.7  BSPhotoCamHero 700 25 60 40
+26.9  BSPhotoLookAtHero 80 0.5 0.55
+30.7  BSWhere
+31.1  shot look12_e_03_a_rider_in_the_sun
+# 04_a_rider_against_the_light: the same with the sun behind him: the face and the armour in shade, not black, not grey
+31.8  BSPhotoOff
+32.0  BSTeleport -60000 34500 3222 -22.5
+35.3  BSPhotoCamHero 700 25 60 40
+35.5  BSPhotoLookAtHero 80 0.5 0.55
+39.3  BSWhere
+39.7  shot look12_e_04_a_rider_against_the_light
+# 05_the_pass: the pass and its bank (the flora lane's view): rock, grass and shade on a slope
+40.4  BSPhotoOff
+40.6  BSDismount
+42.8  BSAITeleportXY -2150 17858
+43.9  BSLook -23 -4
+47.9  BSWhere
+48.3  shot look12_e_05_the_pass
+# 06_the_fall_from_the_watchtower: the photo lane's still 03 (review/photo/enhanced_test_03.webp, the target is its upper right): warm key, long blue-violet shade, deep blue sky, rose-tan rock, distance to blue
+49.0  BSCombatClear
+49.2  BSAITeleportXY 1500 22000
+49.4  BSAIFace -23
+52.5  BSPhotoCam -600 23350 6950 -23 0 0 48
+52.7  BSPhotoLookAt 72700 -8100 3000 0.60 0.47
+56.5  BSWhere
+56.9  shot look12_e_06_the_fall_from_the_watchtower
+# 07_beside_the_watchtower: the tour's far view: the plain, the fall, Highcrown; distance must go blue, not grey
+57.6  BSPhotoOff
+57.8  BSTeleport 50 23150 6752 -26.7
+61.1  BSLook -26.7 -1.9
+65.1  BSWhere
+65.5  shot look12_e_07_beside_the_watchtower
+# 08_the_great_fall: the photo's framing from the rift's floor: the walls' shade, the water's teal, the white
+66.2  BSAITeleportXY 51548 5370
+66.4  BSAIFace -33
+69.7  BSPhotoCam 50700 5900 -9270 -33 20 0 90
+69.9  BSPhotoLookAt 72700 -8100 3000 0.42 0.39
+73.7  BSWhere
+74.1  shot look12_e_08_the_great_fall
+# 09_gate_court_the_thumbnail: the thumbnail's framing: the cream stone, the blue roofs and banners, the rider
+74.8  BSPhotoOff
+75.0  BSTeleport 88264 -36992 17611 -85.1
+75.6  BSMount RidingHorse
+78.3  BSPhotoCam 87626 -36641 17551 -45.1 6.6 0 72
+78.5  BSPhotoLookAtHero 0 0.70 0.68
+78.8  BSPerf 3
+82.3  BSWhere
+82.7  shot look12_e_09_gate_court_the_thumbnail
+# 10_the_great_stair_over_the_roofs: from the stair's top looking down over the court and the roofs: the stone's highlights
+83.4  BSPhotoOff
+83.6  BSTeleport 99422 -41024 20850 167.2
+86.9  BSLook 167.2 -14
+90.9  BSWhere
+91.3  shot look12_e_10_the_great_stair_over_the_roofs
+# 11_the_range_from_the_plain: the mountains from the plain: the far range a tone bluer and paler than the near ground
+92.0  BSPhotoOff
+92.2  BSTeleport -125300 30400 2270 -48
+95.5  BSPhotoCam -125000 30000 2290 -48 8 0 75
+99.5  BSWhere
+99.9  shot look12_e_11_the_range_from_the_plain
+# 12_the_range_from_the_watchtower: the pass's spur and the range from the watchtower's height: depth in layers
+100.6  BSPhotoOff
+100.8  BSTeleport 50 23150 6752 -95
+104.1  BSPhotoCam 300 23600 8900 -95 3 0 80
+104.6  BSPerf 3
+108.1  BSWhere
+108.5  shot look12_e_12_the_range_from_the_watchtower
+# E with volumetric fog: per view BSPerf with it OFF, then ON (two lines, in this order), the picture ON
+# 04_a_rider_against_the_light (volumetric fog off, then on)
+109.2  BSPhotoOff
+109.4  BSTeleport -60000 34500 3222 -22.5
+112.7  BSPhotoCamHero 700 25 60 40
+112.9  BSPhotoLookAtHero 80 0.5 0.55
+113.2  r.VolumetricFog 0
+113.7  BSPerf 3
+117.2  r.VolumetricFog 1
+118.7  BSPerf 3
+122.0  BSWhere
+122.4  shot look12_v_04_a_rider_against_the_light
+# 09_gate_court_the_thumbnail (volumetric fog off, then on)
+123.2  BSPhotoOff
+123.4  BSTeleport 88264 -36992 17611 -85.1
+126.7  BSPhotoCam 87626 -36641 17551 -45.1 6.6 0 72
+126.9  BSPhotoLookAtHero 0 0.70 0.68
+127.2  r.VolumetricFog 0
+127.7  BSPerf 3
+131.2  r.VolumetricFog 1
+132.7  BSPerf 3
+136.0  BSWhere
+136.4  shot look12_v_09_gate_court_the_thumbnail
+# 12_the_range_from_the_watchtower (volumetric fog off, then on)
+137.2  BSPhotoOff
+137.4  BSTeleport 50 23150 6752 -95
+140.7  BSPhotoCam 300 23600 8900 -95 3 0 80
+141.2  r.VolumetricFog 0
+141.7  BSPerf 3
+145.2  r.VolumetricFog 1
+146.7  BSPerf 3
+150.0  BSWhere
+150.4  shot look12_v_12_the_range_from_the_watchtower
+151.2  BSPhotoOff
+151.7  quit

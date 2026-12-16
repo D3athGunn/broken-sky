@@ -1,0 +1,15 @@
+# Online, piece F (lane fx): the SECOND client of Tools/Online/run_online.ps1 -Test online_aiplayers (the first,
+# online_aiplayers_a, says what the test is). This window checks the server's AI players near its own hero the same way.
+# Then its hero goes 820 m away and comes back (BSNetPlace): far away, the server stops sending it the bodies near the
+# first hero, and none of the bodies of its first line is left here (since=first kept=0); back, the same AI players are
+# sent to it anew, as new bodies (new_over=10), more than 10 of them the people of its first line (again_over=10), and
+# each is dressed again, at his height and in his clothes (online_aiplayers_check.py: the same clothes as before).
+3.0 BSNetWatch 0
+27.0 BSAINetSee first near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all
+47.5 BSAINetSee later near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all moved_over=0
+48.5 BSNetPlace -81647 -8136 ground 300
+60.0 BSAINetSee away near=60 since=first kept=0
+# Away until 75 s, so the first client's line "during" falls between this line "away" and the way back.
+75.0 BSNetPlace -137662 52600 ground -21
+86.0 BSAINetSee back near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all since=first kept=0 new_over=10 again_over=10
+99.0 quit

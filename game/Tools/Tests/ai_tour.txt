@@ -1,0 +1,32 @@
+0.5 BSUIScale 1.0
+# 1. The Bannerhouse from the south-east, its side wall and buttresses in view.
+2.0 BSTeleport -143300 56100 1400 -105
+4.5 BSLook -105 -6
+24.0 shot ai_tour_01_the_bannerhouse_side
+25.0 BSTeleport -125100 50700 1500 -13
+27.5 BSLook -13 -4
+47.0 shot ai_tour_02_the_riftway_gate
+# 3. Past the gate, on the road, looking along it; twelve riders are sent from the gate to the First Milestone.
+48.0 BSTeleport -123500 50500 1500 -13
+50.5 BSLook -13 -2
+51.0 BSAIRideThrough pl_riftway_gate pl_first_milestone 12
+72.0 shot ai_tour_03_the_road_past_the_gate
+# 4. The riders from beside the road: 30 m, 60 m, 100 m.
+73.0 BSAIRideThrough pl_riftway_gate pl_first_milestone 12
+73.5 BSTeleport -117540 51940 1600 -104
+76.0 BSLook -104 -3
+90.0 shot ai_tour_04_riders_from_30_m
+91.0 BSAIRideThrough pl_riftway_gate pl_first_milestone 12
+91.5 BSTeleport -116830 54855 1600 -104
+94.0 BSLook -104 -2
+108.0 shot ai_tour_05_riders_from_60_m
+109.0 BSAIRideThrough pl_riftway_gate pl_first_milestone 12
+109.5 BSTeleport -115884 58741 1600 -104
+112.0 BSLook -104 -1
+126.0 shot ai_tour_06_riders_from_100_m
+# 5. The approach to the stream bridge from the village's east side.
+127.0 BSTeleport -130600 52800 1500 178
+129.5 BSLook 178 -5
+130.0 BSAIRideThrough pl_riftway_gate pl_dawnglade_square 8
+150.0 shot ai_tour_07_the_stream_bridge
+151.0 quit

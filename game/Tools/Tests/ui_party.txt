@@ -1,0 +1,40 @@
+#! -Extra -RenderOffscreen
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSAISpawn 80
+1.3 BSAITeleport pl_five_hands_fountain 450 -350
+3.0 BSUIExpect party 0
+3.1 BSUIExpect leader none
+# Someone whispers an invite; the chat says how to answer.
+8.0 BSAIInvite
+9.6 BSUIState
+9.8 shot ui_party_01_invited
+10.6 BSUISay /accept party
+12.2 BSUIState
+12.3 BSUIExpect inparty yes
+12.3 BSUIExpect accepted party
+12.4 BSUIExpect leader player
+12.6 shot ui_party_02_frames
+# A click on the first frame makes that member the target.
+13.4 BSUIExpect targetinparty no
+13.6 BSUIClick party 0.5 0.06
+14.2 BSUIExpect targetinparty yes
+14.4 BSUIState
+14.6 shot ui_party_03_a_member_is_the_target
+# The pointer on the frame says who it is.
+15.4 BSUIHover party 0.5 0.06
+16.6 shot ui_party_04_the_pointer_on_a_frame
+17.2 BSUIHover off 0 0
+# The player asks the nearest player in (the chat's /invite does the same by name).
+17.6 BSUIInviteNearest
+19.2 BSUIState
+19.4 shot ui_party_05_one_more
+# A name nobody has, and leaving.
+20.2 BSUISay /invite Nobodyatall
+21.0 shot ui_party_06_nobody_of_that_name
+21.8 BSUISay /leave
+22.8 BSUIExpect party 0
+22.9 BSUIExpect leader none
+23.0 BSUIState
+23.2 shot ui_party_07_left
+24.0 quit

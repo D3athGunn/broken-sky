@@ -1,0 +1,616 @@
+# film_frames: the run 'abilities' of Tools/Capture/shots.json, 10 shots, clips as frames.
+# Written by Tools/VFX/make_ability_look.py. Pictures: Saved/Tests/ability_*__clip_f*.png; then --sheets.
+0.400 BSAIClear
+0.500 BSUIScale 1.0
+0.600 BSUIShow all 1
+0.700 BSUIShow chat 0
+0.900 BSDev goto -60000 34500 180
+3.900 BSWhere
+# ---- ability_furrow_boar: Furrow Boar: Tusk Rush
+4.000 BSCombatWatchOff
+4.100 BSCombatEscape
+4.200 BSCombatClear
+4.300 BSCombatClass cl_archer
+4.400 BSBody human m cl_archer
+4.500 BSCombatLevel 10
+4.600 BSCombatHealth 999
+4.800 BSDev goto -60000 34500 180
+6.800 BSStop
+6.900 BSCombatSpawn cr_furrow_boar 900 0
+7.900 BSCombatTargetNearest cr_furrow_boar 3000
+8.000 BSCombatFaceTarget
+8.100 BSCombatTargetHealth 9999
+8.400 BSCombatWatch player 300 0 80
+9.100 BSCombatWatchOff
+9.150 BSLook 165 -14
+9.200 BSSlomo 0.2
+9.400 shot ability_furrow_boar__clip_f0001
+9.550 BSCombatUse 1
+9.600 shot ability_furrow_boar__clip_f0002
+9.800 shot ability_furrow_boar__clip_f0003
+10.000 shot ability_furrow_boar__clip_f0004
+10.200 shot ability_furrow_boar__clip_f0005
+10.400 shot ability_furrow_boar__clip_f0006
+10.600 shot ability_furrow_boar__clip_f0007
+10.800 shot ability_furrow_boar__clip_f0008
+11.000 shot ability_furrow_boar__clip_f0009
+11.200 shot ability_furrow_boar__clip_f0010
+11.400 shot ability_furrow_boar__clip_f0011
+11.600 shot ability_furrow_boar__clip_f0012
+11.800 shot ability_furrow_boar__clip_f0013
+12.000 shot ability_furrow_boar__clip_f0014
+12.200 shot ability_furrow_boar__clip_f0015
+12.400 shot ability_furrow_boar__clip_f0016
+12.600 shot ability_furrow_boar__clip_f0017
+12.800 shot ability_furrow_boar__clip_f0018
+13.000 shot ability_furrow_boar__clip_f0019
+13.200 shot ability_furrow_boar__clip_f0020
+13.400 shot ability_furrow_boar__clip_f0021
+13.600 shot ability_furrow_boar__clip_f0022
+13.800 shot ability_furrow_boar__clip_f0023
+14.000 shot ability_furrow_boar__clip_f0024
+14.200 shot ability_furrow_boar__clip_f0025
+14.400 shot ability_furrow_boar__clip_f0026
+14.600 shot ability_furrow_boar__clip_f0027
+14.800 shot ability_furrow_boar__clip_f0028
+15.000 shot ability_furrow_boar__clip_f0029
+15.200 shot ability_furrow_boar__clip_f0030
+15.400 shot ability_furrow_boar__clip_f0031
+15.550 BSCombatStatus
+15.600 shot ability_furrow_boar__clip_f0032
+15.800 shot ability_furrow_boar__clip_f0033
+16.000 shot ability_furrow_boar__clip_f0034
+16.200 shot ability_furrow_boar__clip_f0035
+16.300 BSSlomo 1
+# ---- ability_cliff_wyrmling: Cliff Wyrmling: Ember Spit and Tail Sweep
+16.700 BSCombatWatchOff
+16.800 BSCombatEscape
+16.900 BSCombatClear
+17.000 BSCombatClass cl_archer
+17.100 BSBody human m cl_archer
+17.200 BSCombatLevel 10
+17.300 BSCombatHealth 999
+17.500 BSDev goto -60000 34500 180
+19.500 BSStop
+19.600 BSCombatSpawn cr_cliff_wyrmling 900 0
+20.600 BSCombatTargetNearest cr_cliff_wyrmling 3000
+20.700 BSCombatFaceTarget
+20.800 BSCombatTargetHealth 9999
+21.100 BSCombatWatch player 300 0 80
+21.800 BSCombatWatchOff
+21.850 BSLook 165 -14
+21.900 BSSlomo 0.2
+22.100 shot ability_cliff_wyrmling__clip_f0001
+22.250 BSCombatUse 1
+22.300 shot ability_cliff_wyrmling__clip_f0002
+22.500 shot ability_cliff_wyrmling__clip_f0003
+22.700 shot ability_cliff_wyrmling__clip_f0004
+22.900 shot ability_cliff_wyrmling__clip_f0005
+23.100 shot ability_cliff_wyrmling__clip_f0006
+23.300 shot ability_cliff_wyrmling__clip_f0007
+23.500 shot ability_cliff_wyrmling__clip_f0008
+23.700 shot ability_cliff_wyrmling__clip_f0009
+23.900 shot ability_cliff_wyrmling__clip_f0010
+24.100 shot ability_cliff_wyrmling__clip_f0011
+24.300 shot ability_cliff_wyrmling__clip_f0012
+24.500 shot ability_cliff_wyrmling__clip_f0013
+24.700 shot ability_cliff_wyrmling__clip_f0014
+24.900 shot ability_cliff_wyrmling__clip_f0015
+25.100 shot ability_cliff_wyrmling__clip_f0016
+25.300 shot ability_cliff_wyrmling__clip_f0017
+25.500 shot ability_cliff_wyrmling__clip_f0018
+25.700 shot ability_cliff_wyrmling__clip_f0019
+25.900 shot ability_cliff_wyrmling__clip_f0020
+26.100 shot ability_cliff_wyrmling__clip_f0021
+26.300 shot ability_cliff_wyrmling__clip_f0022
+26.500 shot ability_cliff_wyrmling__clip_f0023
+26.700 shot ability_cliff_wyrmling__clip_f0024
+26.900 shot ability_cliff_wyrmling__clip_f0025
+27.100 shot ability_cliff_wyrmling__clip_f0026
+27.300 shot ability_cliff_wyrmling__clip_f0027
+27.500 shot ability_cliff_wyrmling__clip_f0028
+27.700 shot ability_cliff_wyrmling__clip_f0029
+27.900 shot ability_cliff_wyrmling__clip_f0030
+28.100 shot ability_cliff_wyrmling__clip_f0031
+28.300 shot ability_cliff_wyrmling__clip_f0032
+28.500 shot ability_cliff_wyrmling__clip_f0033
+28.700 shot ability_cliff_wyrmling__clip_f0034
+28.900 shot ability_cliff_wyrmling__clip_f0035
+29.100 shot ability_cliff_wyrmling__clip_f0036
+29.300 shot ability_cliff_wyrmling__clip_f0037
+29.500 shot ability_cliff_wyrmling__clip_f0038
+29.700 shot ability_cliff_wyrmling__clip_f0039
+29.900 shot ability_cliff_wyrmling__clip_f0040
+30.100 shot ability_cliff_wyrmling__clip_f0041
+30.250 BSCombatStatus
+30.300 shot ability_cliff_wyrmling__clip_f0042
+30.500 shot ability_cliff_wyrmling__clip_f0043
+30.700 shot ability_cliff_wyrmling__clip_f0044
+30.900 shot ability_cliff_wyrmling__clip_f0045
+31.000 BSSlomo 1
+# ---- ability_shade_lizard: Shade Lizard: Lunge
+31.400 BSCombatWatchOff
+31.500 BSCombatEscape
+31.600 BSCombatClear
+31.700 BSCombatClass cl_archer
+31.800 BSBody human m cl_archer
+31.900 BSCombatLevel 10
+32.000 BSCombatHealth 999
+32.200 BSDev goto -60000 34500 180
+34.200 BSStop
+34.300 BSCombatSpawn cr_shade_lizard 900 0
+35.300 BSCombatTargetNearest cr_shade_lizard 3000
+35.400 BSCombatFaceTarget
+35.500 BSCombatTargetHealth 9999
+35.800 BSCombatWatch player 300 0 80
+36.500 BSCombatWatchOff
+36.550 BSLook 165 -14
+36.600 BSSlomo 0.2
+36.800 shot ability_shade_lizard__clip_f0001
+36.950 BSCombatUse 1
+37.000 shot ability_shade_lizard__clip_f0002
+37.200 shot ability_shade_lizard__clip_f0003
+37.400 shot ability_shade_lizard__clip_f0004
+37.600 shot ability_shade_lizard__clip_f0005
+37.800 shot ability_shade_lizard__clip_f0006
+38.000 shot ability_shade_lizard__clip_f0007
+38.200 shot ability_shade_lizard__clip_f0008
+38.400 shot ability_shade_lizard__clip_f0009
+38.600 shot ability_shade_lizard__clip_f0010
+38.800 shot ability_shade_lizard__clip_f0011
+39.000 shot ability_shade_lizard__clip_f0012
+39.200 shot ability_shade_lizard__clip_f0013
+39.400 shot ability_shade_lizard__clip_f0014
+39.600 shot ability_shade_lizard__clip_f0015
+39.800 shot ability_shade_lizard__clip_f0016
+40.000 shot ability_shade_lizard__clip_f0017
+40.200 shot ability_shade_lizard__clip_f0018
+40.400 shot ability_shade_lizard__clip_f0019
+40.600 shot ability_shade_lizard__clip_f0020
+40.800 shot ability_shade_lizard__clip_f0021
+41.000 shot ability_shade_lizard__clip_f0022
+41.200 shot ability_shade_lizard__clip_f0023
+41.400 shot ability_shade_lizard__clip_f0024
+41.600 shot ability_shade_lizard__clip_f0025
+41.800 shot ability_shade_lizard__clip_f0026
+42.000 shot ability_shade_lizard__clip_f0027
+42.200 shot ability_shade_lizard__clip_f0028
+42.400 shot ability_shade_lizard__clip_f0029
+42.600 shot ability_shade_lizard__clip_f0030
+42.800 shot ability_shade_lizard__clip_f0031
+42.950 BSCombatStatus
+43.000 shot ability_shade_lizard__clip_f0032
+43.200 shot ability_shade_lizard__clip_f0033
+43.400 shot ability_shade_lizard__clip_f0034
+43.600 shot ability_shade_lizard__clip_f0035
+43.700 BSSlomo 1
+# ---- ability_wild_rift_strider: Wild Rift Strider: Stone Stamp
+44.100 BSCombatWatchOff
+44.200 BSCombatEscape
+44.300 BSCombatClear
+44.400 BSCombatClass cl_archer
+44.500 BSBody human m cl_archer
+44.600 BSCombatLevel 10
+44.700 BSCombatHealth 999
+44.900 BSDev goto -60000 34500 180
+46.900 BSStop
+47.000 BSCombatSpawn cr_wild_rift_strider 900 0
+48.000 BSCombatTargetNearest cr_wild_rift_strider 3000
+48.100 BSCombatFaceTarget
+48.200 BSCombatTargetHealth 9999
+48.500 BSCombatWatch player 300 0 80
+49.200 BSCombatWatchOff
+49.250 BSLook 165 -14
+49.300 BSSlomo 0.2
+49.500 shot ability_wild_rift_strider__clip_f0001
+49.650 BSCombatUse 1
+49.700 shot ability_wild_rift_strider__clip_f0002
+49.900 shot ability_wild_rift_strider__clip_f0003
+50.100 shot ability_wild_rift_strider__clip_f0004
+50.300 shot ability_wild_rift_strider__clip_f0005
+50.500 shot ability_wild_rift_strider__clip_f0006
+50.700 shot ability_wild_rift_strider__clip_f0007
+50.900 shot ability_wild_rift_strider__clip_f0008
+51.100 shot ability_wild_rift_strider__clip_f0009
+51.300 shot ability_wild_rift_strider__clip_f0010
+51.500 shot ability_wild_rift_strider__clip_f0011
+51.700 shot ability_wild_rift_strider__clip_f0012
+51.900 shot ability_wild_rift_strider__clip_f0013
+52.100 shot ability_wild_rift_strider__clip_f0014
+52.300 shot ability_wild_rift_strider__clip_f0015
+52.500 shot ability_wild_rift_strider__clip_f0016
+52.700 shot ability_wild_rift_strider__clip_f0017
+52.900 shot ability_wild_rift_strider__clip_f0018
+53.100 shot ability_wild_rift_strider__clip_f0019
+53.300 shot ability_wild_rift_strider__clip_f0020
+53.500 shot ability_wild_rift_strider__clip_f0021
+53.700 shot ability_wild_rift_strider__clip_f0022
+53.900 shot ability_wild_rift_strider__clip_f0023
+54.100 shot ability_wild_rift_strider__clip_f0024
+54.300 shot ability_wild_rift_strider__clip_f0025
+54.500 shot ability_wild_rift_strider__clip_f0026
+54.700 shot ability_wild_rift_strider__clip_f0027
+54.900 shot ability_wild_rift_strider__clip_f0028
+55.100 shot ability_wild_rift_strider__clip_f0029
+55.300 shot ability_wild_rift_strider__clip_f0030
+55.500 shot ability_wild_rift_strider__clip_f0031
+55.650 BSCombatStatus
+55.700 shot ability_wild_rift_strider__clip_f0032
+55.900 shot ability_wild_rift_strider__clip_f0033
+56.100 shot ability_wild_rift_strider__clip_f0034
+56.300 shot ability_wild_rift_strider__clip_f0035
+56.400 BSSlomo 1
+# ---- ability_cragback: Cragback: Stone Stamp and Shoulder Flare
+56.800 BSCombatWatchOff
+56.900 BSCombatEscape
+57.000 BSCombatClear
+57.100 BSCombatClass cl_archer
+57.200 BSBody human m cl_archer
+57.300 BSCombatLevel 10
+57.400 BSCombatHealth 999
+57.600 BSDev goto -60000 34500 180
+59.600 BSStop
+59.700 BSCombatSpawn cr_cragback 900 0
+60.700 BSCombatTargetNearest cr_cragback 3000
+60.800 BSCombatFaceTarget
+60.900 BSCombatTargetHealth 9999
+61.200 BSCombatWatch player 300 0 80
+61.900 BSCombatWatchOff
+61.950 BSLook 165 -14
+62.000 BSSlomo 0.2
+62.200 shot ability_cragback__clip_f0001
+62.350 BSCombatUse 1
+62.400 shot ability_cragback__clip_f0002
+62.600 shot ability_cragback__clip_f0003
+62.800 shot ability_cragback__clip_f0004
+63.000 shot ability_cragback__clip_f0005
+63.200 shot ability_cragback__clip_f0006
+63.400 shot ability_cragback__clip_f0007
+63.600 shot ability_cragback__clip_f0008
+63.800 shot ability_cragback__clip_f0009
+64.000 shot ability_cragback__clip_f0010
+64.200 shot ability_cragback__clip_f0011
+64.400 shot ability_cragback__clip_f0012
+64.600 shot ability_cragback__clip_f0013
+64.800 shot ability_cragback__clip_f0014
+65.000 shot ability_cragback__clip_f0015
+65.200 shot ability_cragback__clip_f0016
+65.400 shot ability_cragback__clip_f0017
+65.600 shot ability_cragback__clip_f0018
+65.800 shot ability_cragback__clip_f0019
+66.000 shot ability_cragback__clip_f0020
+66.200 shot ability_cragback__clip_f0021
+66.400 shot ability_cragback__clip_f0022
+66.600 shot ability_cragback__clip_f0023
+66.800 shot ability_cragback__clip_f0024
+67.000 shot ability_cragback__clip_f0025
+67.200 shot ability_cragback__clip_f0026
+67.400 shot ability_cragback__clip_f0027
+67.600 shot ability_cragback__clip_f0028
+67.800 shot ability_cragback__clip_f0029
+68.000 shot ability_cragback__clip_f0030
+68.200 shot ability_cragback__clip_f0031
+68.400 shot ability_cragback__clip_f0032
+68.600 shot ability_cragback__clip_f0033
+68.800 shot ability_cragback__clip_f0034
+69.000 shot ability_cragback__clip_f0035
+69.200 shot ability_cragback__clip_f0036
+69.400 shot ability_cragback__clip_f0037
+69.600 shot ability_cragback__clip_f0038
+69.800 shot ability_cragback__clip_f0039
+70.000 shot ability_cragback__clip_f0040
+70.200 shot ability_cragback__clip_f0041
+70.400 shot ability_cragback__clip_f0042
+70.600 shot ability_cragback__clip_f0043
+70.800 shot ability_cragback__clip_f0044
+71.000 shot ability_cragback__clip_f0045
+71.200 shot ability_cragback__clip_f0046
+71.400 shot ability_cragback__clip_f0047
+71.600 shot ability_cragback__clip_f0048
+71.800 shot ability_cragback__clip_f0049
+72.000 shot ability_cragback__clip_f0050
+72.200 shot ability_cragback__clip_f0051
+72.350 BSCombatStatus
+72.400 shot ability_cragback__clip_f0052
+72.600 shot ability_cragback__clip_f0053
+72.800 shot ability_cragback__clip_f0054
+73.000 shot ability_cragback__clip_f0055
+73.100 BSSlomo 1
+# ---- ability_driftstone: Driftstone: Shard Toss
+73.500 BSCombatWatchOff
+73.600 BSCombatEscape
+73.700 BSCombatClear
+73.800 BSCombatClass cl_archer
+73.900 BSBody human m cl_archer
+74.000 BSCombatLevel 10
+74.100 BSCombatHealth 999
+74.300 BSDev goto -60000 34500 180
+76.300 BSStop
+76.400 BSCombatSpawn cr_driftstone 900 0
+77.400 BSCombatTargetNearest cr_driftstone 3000
+77.500 BSCombatFaceTarget
+77.600 BSCombatTargetHealth 9999
+77.900 BSCombatWatch player 300 0 80
+78.600 BSCombatWatchOff
+78.650 BSLook 165 -14
+78.700 BSSlomo 0.2
+78.900 shot ability_driftstone__clip_f0001
+79.050 BSCombatUse 1
+79.100 shot ability_driftstone__clip_f0002
+79.300 shot ability_driftstone__clip_f0003
+79.500 shot ability_driftstone__clip_f0004
+79.700 shot ability_driftstone__clip_f0005
+79.900 shot ability_driftstone__clip_f0006
+80.100 shot ability_driftstone__clip_f0007
+80.300 shot ability_driftstone__clip_f0008
+80.500 shot ability_driftstone__clip_f0009
+80.700 shot ability_driftstone__clip_f0010
+80.900 shot ability_driftstone__clip_f0011
+81.100 shot ability_driftstone__clip_f0012
+81.300 shot ability_driftstone__clip_f0013
+81.500 shot ability_driftstone__clip_f0014
+81.700 shot ability_driftstone__clip_f0015
+81.900 shot ability_driftstone__clip_f0016
+82.100 shot ability_driftstone__clip_f0017
+82.300 shot ability_driftstone__clip_f0018
+82.500 shot ability_driftstone__clip_f0019
+82.700 shot ability_driftstone__clip_f0020
+82.900 shot ability_driftstone__clip_f0021
+83.100 shot ability_driftstone__clip_f0022
+83.300 shot ability_driftstone__clip_f0023
+83.500 shot ability_driftstone__clip_f0024
+83.700 shot ability_driftstone__clip_f0025
+83.900 shot ability_driftstone__clip_f0026
+84.100 shot ability_driftstone__clip_f0027
+84.300 shot ability_driftstone__clip_f0028
+84.500 shot ability_driftstone__clip_f0029
+84.700 shot ability_driftstone__clip_f0030
+84.900 shot ability_driftstone__clip_f0031
+85.050 BSCombatStatus
+85.100 shot ability_driftstone__clip_f0032
+85.300 shot ability_driftstone__clip_f0033
+85.500 shot ability_driftstone__clip_f0034
+85.700 shot ability_driftstone__clip_f0035
+85.800 BSSlomo 1
+# ---- ability_rimcutter_chiseler: Rimcutter Chiseler: Pick Swing
+86.200 BSCombatWatchOff
+86.300 BSCombatEscape
+86.400 BSCombatClear
+86.500 BSCombatClass cl_archer
+86.600 BSBody human m cl_archer
+86.700 BSCombatLevel 10
+86.800 BSCombatHealth 999
+87.000 BSDev goto -60000 34500 180
+89.000 BSStop
+89.100 BSCombatSpawn cr_rimcutter_chiseler 900 0
+90.100 BSCombatTargetNearest cr_rimcutter_chiseler 3000
+90.200 BSCombatFaceTarget
+90.300 BSCombatTargetHealth 9999
+90.600 BSCombatWatch player 300 0 80
+91.300 BSCombatWatchOff
+91.350 BSLook 165 -14
+91.400 BSSlomo 0.2
+91.600 shot ability_rimcutter_chiseler__clip_f0001
+91.750 BSCombatUse 1
+91.800 shot ability_rimcutter_chiseler__clip_f0002
+92.000 shot ability_rimcutter_chiseler__clip_f0003
+92.200 shot ability_rimcutter_chiseler__clip_f0004
+92.400 shot ability_rimcutter_chiseler__clip_f0005
+92.600 shot ability_rimcutter_chiseler__clip_f0006
+92.800 shot ability_rimcutter_chiseler__clip_f0007
+93.000 shot ability_rimcutter_chiseler__clip_f0008
+93.200 shot ability_rimcutter_chiseler__clip_f0009
+93.400 shot ability_rimcutter_chiseler__clip_f0010
+93.600 shot ability_rimcutter_chiseler__clip_f0011
+93.800 shot ability_rimcutter_chiseler__clip_f0012
+94.000 shot ability_rimcutter_chiseler__clip_f0013
+94.200 shot ability_rimcutter_chiseler__clip_f0014
+94.400 shot ability_rimcutter_chiseler__clip_f0015
+94.600 shot ability_rimcutter_chiseler__clip_f0016
+94.800 shot ability_rimcutter_chiseler__clip_f0017
+95.000 shot ability_rimcutter_chiseler__clip_f0018
+95.200 shot ability_rimcutter_chiseler__clip_f0019
+95.400 shot ability_rimcutter_chiseler__clip_f0020
+95.600 shot ability_rimcutter_chiseler__clip_f0021
+95.800 shot ability_rimcutter_chiseler__clip_f0022
+96.000 shot ability_rimcutter_chiseler__clip_f0023
+96.200 shot ability_rimcutter_chiseler__clip_f0024
+96.400 shot ability_rimcutter_chiseler__clip_f0025
+96.600 shot ability_rimcutter_chiseler__clip_f0026
+96.800 shot ability_rimcutter_chiseler__clip_f0027
+97.000 shot ability_rimcutter_chiseler__clip_f0028
+97.200 shot ability_rimcutter_chiseler__clip_f0029
+97.400 shot ability_rimcutter_chiseler__clip_f0030
+97.600 shot ability_rimcutter_chiseler__clip_f0031
+97.750 BSCombatStatus
+97.800 shot ability_rimcutter_chiseler__clip_f0032
+98.000 shot ability_rimcutter_chiseler__clip_f0033
+98.200 shot ability_rimcutter_chiseler__clip_f0034
+98.400 shot ability_rimcutter_chiseler__clip_f0035
+98.500 BSSlomo 1
+# ---- ability_rimcutter_lookout: Rimcutter Lookout: Lookout's Shot
+98.900 BSCombatWatchOff
+99.000 BSCombatEscape
+99.100 BSCombatClear
+99.200 BSCombatClass cl_archer
+99.300 BSBody human m cl_archer
+99.400 BSCombatLevel 10
+99.500 BSCombatHealth 999
+99.700 BSDev goto -60000 34500 180
+101.700 BSStop
+101.800 BSCombatSpawn cr_rimcutter_lookout 900 0
+102.800 BSCombatTargetNearest cr_rimcutter_lookout 3000
+102.900 BSCombatFaceTarget
+103.000 BSCombatTargetHealth 9999
+103.300 BSCombatWatch player 300 0 80
+104.000 BSCombatWatchOff
+104.050 BSLook 165 -14
+104.100 BSSlomo 0.2
+104.300 shot ability_rimcutter_lookout__clip_f0001
+104.450 BSCombatUse 1
+104.500 shot ability_rimcutter_lookout__clip_f0002
+104.700 shot ability_rimcutter_lookout__clip_f0003
+104.900 shot ability_rimcutter_lookout__clip_f0004
+105.100 shot ability_rimcutter_lookout__clip_f0005
+105.300 shot ability_rimcutter_lookout__clip_f0006
+105.500 shot ability_rimcutter_lookout__clip_f0007
+105.700 shot ability_rimcutter_lookout__clip_f0008
+105.900 shot ability_rimcutter_lookout__clip_f0009
+106.100 shot ability_rimcutter_lookout__clip_f0010
+106.300 shot ability_rimcutter_lookout__clip_f0011
+106.500 shot ability_rimcutter_lookout__clip_f0012
+106.700 shot ability_rimcutter_lookout__clip_f0013
+106.900 shot ability_rimcutter_lookout__clip_f0014
+107.100 shot ability_rimcutter_lookout__clip_f0015
+107.300 shot ability_rimcutter_lookout__clip_f0016
+107.500 shot ability_rimcutter_lookout__clip_f0017
+107.700 shot ability_rimcutter_lookout__clip_f0018
+107.900 shot ability_rimcutter_lookout__clip_f0019
+108.100 shot ability_rimcutter_lookout__clip_f0020
+108.300 shot ability_rimcutter_lookout__clip_f0021
+108.500 shot ability_rimcutter_lookout__clip_f0022
+108.700 shot ability_rimcutter_lookout__clip_f0023
+108.900 shot ability_rimcutter_lookout__clip_f0024
+109.100 shot ability_rimcutter_lookout__clip_f0025
+109.300 shot ability_rimcutter_lookout__clip_f0026
+109.500 shot ability_rimcutter_lookout__clip_f0027
+109.700 shot ability_rimcutter_lookout__clip_f0028
+109.900 shot ability_rimcutter_lookout__clip_f0029
+110.100 shot ability_rimcutter_lookout__clip_f0030
+110.300 shot ability_rimcutter_lookout__clip_f0031
+110.450 BSCombatStatus
+110.500 shot ability_rimcutter_lookout__clip_f0032
+110.700 shot ability_rimcutter_lookout__clip_f0033
+110.900 shot ability_rimcutter_lookout__clip_f0034
+111.100 shot ability_rimcutter_lookout__clip_f0035
+111.200 BSSlomo 1
+# ---- ability_foreman_brugga: Foreman Brugga: Sledge Swing (Call the Crew does not come up in so short a fight)
+111.600 BSCombatWatchOff
+111.700 BSCombatEscape
+111.800 BSCombatClear
+111.900 BSCombatClass cl_archer
+112.000 BSBody human m cl_archer
+112.100 BSCombatLevel 10
+112.200 BSCombatHealth 999
+112.400 BSDev goto -60000 34500 180
+114.400 BSStop
+114.500 BSCombatSpawn cr_foreman_brugga 900 0
+115.500 BSCombatTargetNearest cr_foreman_brugga 3000
+115.600 BSCombatFaceTarget
+115.700 BSCombatTargetHealth 9999
+116.000 BSCombatWatch player 300 0 80
+116.700 BSCombatWatchOff
+116.750 BSLook 165 -14
+116.800 BSSlomo 0.2
+117.000 shot ability_foreman_brugga__clip_f0001
+117.150 BSCombatUse 1
+117.200 shot ability_foreman_brugga__clip_f0002
+117.400 shot ability_foreman_brugga__clip_f0003
+117.600 shot ability_foreman_brugga__clip_f0004
+117.800 shot ability_foreman_brugga__clip_f0005
+118.000 shot ability_foreman_brugga__clip_f0006
+118.200 shot ability_foreman_brugga__clip_f0007
+118.400 shot ability_foreman_brugga__clip_f0008
+118.600 shot ability_foreman_brugga__clip_f0009
+118.800 shot ability_foreman_brugga__clip_f0010
+119.000 shot ability_foreman_brugga__clip_f0011
+119.200 shot ability_foreman_brugga__clip_f0012
+119.400 shot ability_foreman_brugga__clip_f0013
+119.600 shot ability_foreman_brugga__clip_f0014
+119.800 shot ability_foreman_brugga__clip_f0015
+120.000 shot ability_foreman_brugga__clip_f0016
+120.200 shot ability_foreman_brugga__clip_f0017
+120.400 shot ability_foreman_brugga__clip_f0018
+120.600 shot ability_foreman_brugga__clip_f0019
+120.800 shot ability_foreman_brugga__clip_f0020
+121.000 shot ability_foreman_brugga__clip_f0021
+121.200 shot ability_foreman_brugga__clip_f0022
+121.400 shot ability_foreman_brugga__clip_f0023
+121.600 shot ability_foreman_brugga__clip_f0024
+121.800 shot ability_foreman_brugga__clip_f0025
+122.000 shot ability_foreman_brugga__clip_f0026
+122.200 shot ability_foreman_brugga__clip_f0027
+122.400 shot ability_foreman_brugga__clip_f0028
+122.600 shot ability_foreman_brugga__clip_f0029
+122.800 shot ability_foreman_brugga__clip_f0030
+123.000 shot ability_foreman_brugga__clip_f0031
+123.150 BSCombatStatus
+123.200 shot ability_foreman_brugga__clip_f0032
+123.400 shot ability_foreman_brugga__clip_f0033
+123.600 shot ability_foreman_brugga__clip_f0034
+123.800 shot ability_foreman_brugga__clip_f0035
+123.900 BSSlomo 1
+# ---- ability_foreman_brugga_call: Foreman Brugga: Call the Crew
+124.300 BSCombatWatchOff
+124.400 BSCombatEscape
+124.500 BSCombatClear
+124.600 BSCombatClass cl_archer
+124.700 BSBody human m cl_archer
+124.800 BSCombatLevel 10
+124.900 BSCombatHealth 999
+125.100 BSDev goto -60000 34500 180
+127.100 BSStop
+127.200 BSCombatSpawn cr_foreman_brugga 900 0
+127.300 BSCombatSpawn cr_rimcutter_chiseler 1500 -450
+127.400 BSCombatSpawn cr_rimcutter_chiseler 1500 450
+128.400 BSCombatTargetNearest cr_foreman_brugga 3000
+128.500 BSCombatFaceTarget
+128.600 BSCombatTargetHealth 170
+128.900 BSCombatWatch player 300 0 80
+129.600 BSCombatWatchOff
+129.650 BSLook 165 -14
+129.700 BSSlomo 0.2
+129.900 shot ability_foreman_brugga_call__clip_f0001
+130.050 BSCombatUse 1
+130.100 shot ability_foreman_brugga_call__clip_f0002
+130.300 shot ability_foreman_brugga_call__clip_f0003
+130.500 shot ability_foreman_brugga_call__clip_f0004
+130.700 shot ability_foreman_brugga_call__clip_f0005
+130.900 shot ability_foreman_brugga_call__clip_f0006
+131.100 shot ability_foreman_brugga_call__clip_f0007
+131.300 shot ability_foreman_brugga_call__clip_f0008
+131.500 shot ability_foreman_brugga_call__clip_f0009
+131.700 shot ability_foreman_brugga_call__clip_f0010
+131.900 shot ability_foreman_brugga_call__clip_f0011
+132.100 shot ability_foreman_brugga_call__clip_f0012
+132.300 shot ability_foreman_brugga_call__clip_f0013
+132.500 shot ability_foreman_brugga_call__clip_f0014
+132.700 shot ability_foreman_brugga_call__clip_f0015
+132.900 shot ability_foreman_brugga_call__clip_f0016
+133.100 shot ability_foreman_brugga_call__clip_f0017
+133.300 shot ability_foreman_brugga_call__clip_f0018
+133.500 shot ability_foreman_brugga_call__clip_f0019
+133.700 shot ability_foreman_brugga_call__clip_f0020
+133.900 shot ability_foreman_brugga_call__clip_f0021
+134.100 shot ability_foreman_brugga_call__clip_f0022
+134.300 shot ability_foreman_brugga_call__clip_f0023
+134.500 shot ability_foreman_brugga_call__clip_f0024
+134.700 shot ability_foreman_brugga_call__clip_f0025
+134.900 shot ability_foreman_brugga_call__clip_f0026
+135.100 shot ability_foreman_brugga_call__clip_f0027
+135.300 shot ability_foreman_brugga_call__clip_f0028
+135.500 shot ability_foreman_brugga_call__clip_f0029
+135.700 shot ability_foreman_brugga_call__clip_f0030
+135.900 shot ability_foreman_brugga_call__clip_f0031
+136.100 shot ability_foreman_brugga_call__clip_f0032
+136.300 shot ability_foreman_brugga_call__clip_f0033
+136.500 shot ability_foreman_brugga_call__clip_f0034
+136.700 shot ability_foreman_brugga_call__clip_f0035
+136.900 shot ability_foreman_brugga_call__clip_f0036
+137.100 shot ability_foreman_brugga_call__clip_f0037
+137.300 shot ability_foreman_brugga_call__clip_f0038
+137.500 shot ability_foreman_brugga_call__clip_f0039
+137.700 shot ability_foreman_brugga_call__clip_f0040
+137.900 shot ability_foreman_brugga_call__clip_f0041
+138.100 shot ability_foreman_brugga_call__clip_f0042
+138.300 shot ability_foreman_brugga_call__clip_f0043
+138.500 shot ability_foreman_brugga_call__clip_f0044
+138.700 shot ability_foreman_brugga_call__clip_f0045
+138.900 shot ability_foreman_brugga_call__clip_f0046
+139.050 BSCombatStatus
+139.100 shot ability_foreman_brugga_call__clip_f0047
+139.300 shot ability_foreman_brugga_call__clip_f0048
+139.500 shot ability_foreman_brugga_call__clip_f0049
+139.700 shot ability_foreman_brugga_call__clip_f0050
+139.800 BSSlomo 1
+141.100 quit

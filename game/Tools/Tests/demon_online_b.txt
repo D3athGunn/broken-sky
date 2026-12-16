@@ -1,0 +1,47 @@
+# demon-001 online: the second client of Tools/Online/run_online.ps1 -Test demon_online (Vaenor, a Knight). The first
+# client's script puts him at the forest pentagram, and in its middle once Saelis is in the arena. The two scripts do
+# not keep time with each other: this one waits for the fight's phases as the server tells them (BSDemonWaitPhase).
+#  1. His five stones by a test's word to the server. He waits until the demon rises (Saelis has arrived and seen the
+#     arena: the demon kneels only until then, too short a phase to wait for from another machine), then F in
+#     the pentagram's middle: the server puts him in the arena beside the fight (anyone whose five stones are dark may
+#     come in, also while it goes on).
+#  2. The demon dies (the first client's test word): the choice's window opens here too, for him who stood in the
+#     arena; he chooses the necklace, and the server gives it (in his bag here) with the experience.
+#  3. Put in the middle by the first client: "Return", F: back at the forest pentagram.
+2.0 EnableCheats
+3.0 BSNetWatch 0
+20.0 BSDemonSet 31 0 0
+22.0 BSDemonExpect stones 5
+22.2 BSDemonWaitPhase rising 120
+22.5 BSDemonExpect stones 5
+28.0 BSDemonExpect prompt ???
+28.2 BSDemonUse
+# (No "tripping 1": see demon_online_a.txt.)
+28.8 BSDemonWait 1 0 60
+29.0 BSDemonExpect where arena
+29.1 BSDemonExpect inarena 1
+29.2 BSDemonExpect arrivals 1
+29.5 BSNetShot demon_online_b1_arena
+30.0 BSDemonWaitPhase dying 120
+# (The next line at once: the script holds at the next line's time, so this one starts the count from his death.)
+30.02 BSDemonExpect phase dying
+# The floor fades from the server's moment of his death (demon-001-fix-2): the big pentagram over 3 s, the five small
+# ones 1 s later; then only the middle one, the way back's, is left.
+34.6 BSDemonExpect floorfade 0,3,1,4
+37.3 BSDemonExpect choice 1
+37.4 BSDemonExpect owed 1
+37.5 BSNetShot demon_online_b2_choice
+38.0 BSDemonChoose 1
+40.0 BSDemonExpect item it_ashhorn_heart,1
+40.1 BSDemonExpect rewarded 1
+40.2 BSDemonExpect choice 0
+40.5 BSDemonWaitPhase gone 30
+40.52 BSDemonExpect floor 0
+47.5 BSDemonExpect prompt Return
+47.7 BSDemonUse
+48.0 BSDemonWait 1 1 60
+48.3 BSDemonExpect where pentagram
+48.4 BSDemonExpect returns 1
+48.5 BSDemonExpect prompt none
+49.0 BSNetShot demon_online_b3_back
+61.5 quit

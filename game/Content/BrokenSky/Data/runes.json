@@ -1,0 +1,213 @@
+{
+ "about": "runes-001: the rune stones that bless whoever touches them (UBSRuneSubsystem). Written by Tools/Runes/make_runes.py; change the numbers there.",
+ "seconds": 600.0,
+ "rest_seconds": 120.0,
+ "reach_cm": 400.0,
+ "found_cm": 3000.0,
+ "level_tag": "Runes",
+ "blessings": [
+  {
+   "id": "vigour",
+   "name": "Blessing of Vigour",
+   "line": "Greatest health +10%",
+   "stat": "health_pct",
+   "percent": 10.0,
+   "family": "green",
+   "colour": [
+    159,
+    216,
+    74
+   ],
+   "mesh": "SM_Rune_Stone_01",
+   "icon": "icon_blessing_vigour"
+  },
+  {
+   "id": "might",
+   "name": "Blessing of Fervour",
+   "line": "Damage dealt +5%",
+   "stat": "damage_pct",
+   "percent": 5.0,
+   "family": "ember",
+   "colour": [
+    255,
+    112,
+    40
+   ],
+   "mesh": "SM_Rune_Stone_03",
+   "icon": "icon_blessing_might"
+  },
+  {
+   "id": "warding",
+   "name": "Blessing of Warding",
+   "line": "Damage taken from beasts -10%",
+   "stat": "taken_pct",
+   "percent": -10.0,
+   "creature_kind": "beast",
+   "family": "blue",
+   "colour": [
+    40,
+    84,
+    255
+   ],
+   "mesh": "SM_Rune_Stone_04",
+   "icon": "icon_blessing_warding"
+  },
+  {
+   "id": "insight",
+   "name": "Blessing of Insight",
+   "line": "Experience from kills and quests +10%",
+   "stat": "xp_pct",
+   "percent": 10.0,
+   "family": "teal",
+   "colour": [
+    40,
+    220,
+    205
+   ],
+   "mesh": "SM_Rune_Stone_05",
+   "icon": "icon_blessing_insight"
+  }
+ ],
+ "stones": [
+  {
+   "id": "rune_west_meadow",
+   "kind": "vigour",
+   "cm": [
+    -176850,
+    20400,
+    6139
+   ],
+   "yaw": 257.4,
+   "mesh": "SM_Rune_Stone_01",
+   "near": "pl_tall_sails",
+   "near_m": 361,
+   "what": "a rise in the meadow west of Dawnglade, past the mill stream"
+  },
+  {
+   "id": "rune_low_wood",
+   "kind": "warding",
+   "cm": [
+    -170100,
+    100300,
+    1784
+   ],
+   "yaw": 214.3,
+   "mesh": "SM_Rune_Stone_04",
+   "near": "pl_south_field",
+   "near_m": 271,
+   "what": "a glade deep in the Low Wood"
+  },
+  {
+   "id": "rune_long_look_foot",
+   "kind": "insight",
+   "cm": [
+    -80700,
+    -34400,
+    4498
+   ],
+   "yaw": 136.7,
+   "mesh": "SM_Rune_Stone_05",
+   "near": "pl_long_look",
+   "near_m": 145,
+   "what": "under the cliff of the Long Look (its own top is a ledge 10 m across: no room off the way)"
+  },
+  {
+   "id": "rune_hewnwood_edge",
+   "kind": "might",
+   "cm": [
+    -43700,
+    -28250,
+    4742
+   ],
+   "yaw": 40.7,
+   "mesh": "SM_Rune_Stone_03",
+   "near": "pl_stag_rise",
+   "near_m": 208,
+   "what": "at the woods' edge north-east of Hewnwood"
+  },
+  {
+   "id": "rune_stag_meadow",
+   "kind": "vigour",
+   "cm": [
+    -26350,
+    -3750,
+    2796
+   ],
+   "yaw": 342.6,
+   "mesh": "SM_Rune_Stone_01",
+   "near": "pl_strider_ground",
+   "near_m": 185,
+   "what": "in the meadow east of Stag Rise, between the woods"
+  },
+  {
+   "id": "rune_lantern_wood",
+   "kind": "insight",
+   "cm": [
+    28200,
+    -27550,
+    4851
+   ],
+   "yaw": 63.7,
+   "mesh": "SM_Rune_Stone_05",
+   "near": "pl_oak_landing",
+   "near_m": 134,
+   "what": "at the western edge of the Lantern Wood"
+  },
+  {
+   "id": "rune_highcrown_north",
+   "kind": "might",
+   "cm": [
+    157900,
+    -57550,
+    19820
+   ],
+   "yaw": 73.2,
+   "mesh": "SM_Rune_Stone_03",
+   "near": "pl_the_spire",
+   "near_m": 475,
+   "what": "by the copse in the meadows north-east of Highcrown"
+  },
+  {
+   "id": "rune_east_wood",
+   "kind": "warding",
+   "cm": [
+    141650,
+    -15850,
+    18995
+   ],
+   "yaw": 31.6,
+   "mesh": "SM_Rune_Stone_04",
+   "near": "pl_the_spire",
+   "near_m": 404,
+   "what": "at the edge of the great wood east of Highcrown"
+  },
+  {
+   "id": "rune_fleecefold_rise",
+   "kind": "vigour",
+   "cm": [
+    125700,
+    75850,
+    3730
+   ],
+   "yaw": 336.0,
+   "mesh": "SM_Rune_Stone_01",
+   "near": "pl_fleecefold",
+   "near_m": 209,
+   "what": "on the downs north-east of Fleecefold"
+  },
+  {
+   "id": "rune_south_wood",
+   "kind": "warding",
+   "cm": [
+    26850,
+    92350,
+    1685
+   ],
+   "yaw": 241.6,
+   "mesh": "SM_Rune_Stone_04",
+   "near": "pl_kestrel_watch",
+   "near_m": 734,
+   "what": "a glade in the wood south of the rift"
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+# The first play (22 Nov 2026, frame 229): after a death the hero stood again at the Sixth Chair's design point, a
+# meadow on the mill stream with the inn behind his back and out of sight. The place now names where a fallen hero
+# stands (places.json "stand_cm" [-138155, 49900], "stand_yaw" -90): on the inn's lane, 6.5 m before its door and
+# porch, facing it, the camera behind him. He falls in front of the inn (the village layout's stop 07, nearer the
+# inn than the square) and stands again before the porch. On the zone; about 25 seconds once the zone is up.
+# Run: python Tools/run_batch.py --name revive --test combat_revive_inn --zone --timeout 600 --keep "stands again|BSWhere|BSCombatStatus"
+# Read: "Combat: Saelis stands again at The Sixth Chair (x=-138155 y=49900, facing -90)"; the BSWhere after it
+# x -138155 and y 49900 (each within 60), yaw -90 and camera_yaw -90 (each within 3); picture 03: the porch ahead.
+2.0 BSCombatLog 1
+2.2 BSAITeleportXY -138755 50301
+2.4 BSLook -107 -15
+2.6 BSAIZoom -3
+4.0 BSWhere
+4.2 shot combat_revive_inn_01_by_the_inn
+4.4 BSCombatSpawn cr_furrow_boar 300 0
+4.8 BSCombatTab 0
+5.0 BSCombatHealth 9
+5.2 BSCombatUse 1
+11.0 BSCombatStatus
+11.2 BSWhere
+11.4 shot combat_revive_inn_02_dead
+12.0 BSCombatRelease
+15.0 BSCombatStatus
+15.2 BSWhere
+15.6 shot combat_revive_inn_03_before_the_porch
+17.0 BSCombatClear
+18.0 quit

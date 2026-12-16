@@ -1,0 +1,252 @@
+# The six race abilities (slot 7), used by a Knight of level 10 in a human body, with every effect off (written by Tools/VFX/make_colour_test.py; do not edit by hand).
+# Each skill on the Riftway road (camera: BSLook 165 -14), a picture every 0.12 s of its own time.
+# What to keep: BSVfxNiagara lines, every Error. Pictures: Saved/Tests/vfx_none_races_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name colour --test vfx_none_races --zone --timeout 1200 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSUIShow nameplates 0
+1.00 BSUIShow floating 0
+1.10 BSVfxShakeOn 0
+1.20 BSVfxHoldOn 0
+1.30 BSVfxCritChance 0
+1.40 BSDev goto -60000 34500 180
+1.50 BSVfxRowsOff ab_
+4.50 BSVfx 0
+# light_elf_long_stride
+4.60 BSSlomo 1
+4.70 BSCombatWatchOff
+4.80 BSCombatEscape
+4.90 BSCombatClear
+5.00 BSCombatClass cl_knight
+5.10 BSBody human m cl_knight
+5.20 BSCombatLevel 10
+5.30 BSCombatBranch a
+5.40 BSCombatRace light_elf
+5.50 BSCombatHealth 999
+5.70 BSDev goto -60000 34500 180
+7.70 BSStop
+7.80 BSCombatSpawn cr_furrow_boar 1500 0
+8.80 BSCombatTargetNearest cr_furrow_boar 3000
+8.90 BSCombatFaceTarget
+9.00 BSCombatTargetHealth 9999
+9.30 BSLook 165 -14
+9.70 BSSlomo 0.1
+9.73 shot vfx_none_races_7_light_elf_long_stride_00_before
+9.75 BSCombatUse 7
+9.790 shot vfx_none_races_7_light_elf_long_stride_01_004
+9.910 shot vfx_none_races_7_light_elf_long_stride_02_016
+10.030 shot vfx_none_races_7_light_elf_long_stride_03_028
+10.150 shot vfx_none_races_7_light_elf_long_stride_04_040
+10.270 shot vfx_none_races_7_light_elf_long_stride_05_052
+10.390 shot vfx_none_races_7_light_elf_long_stride_06_064
+10.510 shot vfx_none_races_7_light_elf_long_stride_07_076
+10.630 shot vfx_none_races_7_light_elf_long_stride_08_088
+10.750 shot vfx_none_races_7_light_elf_long_stride_09_100
+10.870 shot vfx_none_races_7_light_elf_long_stride_10_112
+10.990 shot vfx_none_races_7_light_elf_long_stride_11_124
+11.110 shot vfx_none_races_7_light_elf_long_stride_12_136
+11.230 shot vfx_none_races_7_light_elf_long_stride_13_148
+11.350 shot vfx_none_races_7_light_elf_long_stride_14_160
+11.470 shot vfx_none_races_7_light_elf_long_stride_15_172
+11.55 BSSlomo 1
+11.85 BSVfxNiagara -1
+# dark_elf_sharp_hour
+11.95 BSSlomo 1
+12.05 BSCombatWatchOff
+12.15 BSCombatEscape
+12.25 BSCombatClear
+12.35 BSCombatClass cl_knight
+12.45 BSBody human m cl_knight
+12.55 BSCombatLevel 10
+12.65 BSCombatBranch a
+12.75 BSCombatRace dark_elf
+12.85 BSCombatHealth 999
+13.05 BSDev goto -60000 34500 180
+15.05 BSStop
+15.15 BSCombatSpawn cr_furrow_boar 900 0
+16.15 BSCombatTargetNearest cr_furrow_boar 3000
+16.25 BSCombatFaceTarget
+16.35 BSCombatTargetHealth 9999
+16.65 BSLook 165 -14
+17.05 BSSlomo 0.1
+17.08 shot vfx_none_races_7_dark_elf_sharp_hour_00_before
+17.10 BSCombatUse 7
+17.140 shot vfx_none_races_7_dark_elf_sharp_hour_01_004
+17.260 shot vfx_none_races_7_dark_elf_sharp_hour_02_016
+17.380 shot vfx_none_races_7_dark_elf_sharp_hour_03_028
+17.500 shot vfx_none_races_7_dark_elf_sharp_hour_04_040
+17.620 shot vfx_none_races_7_dark_elf_sharp_hour_05_052
+17.740 shot vfx_none_races_7_dark_elf_sharp_hour_06_064
+17.860 shot vfx_none_races_7_dark_elf_sharp_hour_07_076
+17.980 shot vfx_none_races_7_dark_elf_sharp_hour_08_088
+18.100 shot vfx_none_races_7_dark_elf_sharp_hour_09_100
+18.220 shot vfx_none_races_7_dark_elf_sharp_hour_10_112
+18.340 shot vfx_none_races_7_dark_elf_sharp_hour_11_124
+18.460 shot vfx_none_races_7_dark_elf_sharp_hour_12_136
+18.580 shot vfx_none_races_7_dark_elf_sharp_hour_13_148
+18.700 shot vfx_none_races_7_dark_elf_sharp_hour_14_160
+18.820 shot vfx_none_races_7_dark_elf_sharp_hour_15_172
+18.90 BSSlomo 1
+19.20 BSVfxNiagara -1
+# human_firm_stance
+19.30 BSSlomo 1
+19.40 BSCombatWatchOff
+19.50 BSCombatEscape
+19.60 BSCombatClear
+19.70 BSCombatClass cl_knight
+19.80 BSBody human m cl_knight
+19.90 BSCombatLevel 10
+20.00 BSCombatBranch a
+20.10 BSCombatRace human
+20.20 BSCombatHealth 999
+20.40 BSDev goto -60000 34500 180
+22.40 BSStop
+22.50 BSCombatSpawn cr_furrow_boar 900 0
+23.50 BSCombatTargetNearest cr_furrow_boar 3000
+23.60 BSCombatFaceTarget
+23.70 BSCombatTargetHealth 9999
+24.00 BSLook 165 -14
+24.40 BSSlomo 0.1
+24.43 shot vfx_none_races_7_human_firm_stance_00_before
+24.45 BSCombatUse 7
+24.490 shot vfx_none_races_7_human_firm_stance_01_004
+24.610 shot vfx_none_races_7_human_firm_stance_02_016
+24.730 shot vfx_none_races_7_human_firm_stance_03_028
+24.850 shot vfx_none_races_7_human_firm_stance_04_040
+24.970 shot vfx_none_races_7_human_firm_stance_05_052
+25.090 shot vfx_none_races_7_human_firm_stance_06_064
+25.210 shot vfx_none_races_7_human_firm_stance_07_076
+25.330 shot vfx_none_races_7_human_firm_stance_08_088
+25.450 shot vfx_none_races_7_human_firm_stance_09_100
+25.570 shot vfx_none_races_7_human_firm_stance_10_112
+25.690 shot vfx_none_races_7_human_firm_stance_11_124
+25.810 shot vfx_none_races_7_human_firm_stance_12_136
+25.930 shot vfx_none_races_7_human_firm_stance_13_148
+26.050 shot vfx_none_races_7_human_firm_stance_14_160
+26.170 shot vfx_none_races_7_human_firm_stance_15_172
+26.25 BSSlomo 1
+26.55 BSVfxNiagara -1
+# orc_shrug_it_off
+26.65 BSSlomo 1
+26.75 BSCombatWatchOff
+26.85 BSCombatEscape
+26.95 BSCombatClear
+27.05 BSCombatClass cl_knight
+27.15 BSBody human m cl_knight
+27.25 BSCombatLevel 10
+27.35 BSCombatBranch a
+27.45 BSCombatRace orc
+27.55 BSCombatHealth 999
+27.75 BSDev goto -60000 34500 180
+29.75 BSStop
+29.85 BSCombatSpawn cr_furrow_boar 900 0
+30.85 BSCombatTargetNearest cr_furrow_boar 3000
+30.95 BSCombatFaceTarget
+31.05 BSCombatTargetHealth 9999
+31.35 BSLook 165 -14
+31.75 BSSlomo 0.1
+31.78 shot vfx_none_races_7_orc_shrug_it_off_00_before
+31.80 BSCombatUse 7
+31.840 shot vfx_none_races_7_orc_shrug_it_off_01_004
+31.960 shot vfx_none_races_7_orc_shrug_it_off_02_016
+32.080 shot vfx_none_races_7_orc_shrug_it_off_03_028
+32.200 shot vfx_none_races_7_orc_shrug_it_off_04_040
+32.320 shot vfx_none_races_7_orc_shrug_it_off_05_052
+32.440 shot vfx_none_races_7_orc_shrug_it_off_06_064
+32.560 shot vfx_none_races_7_orc_shrug_it_off_07_076
+32.680 shot vfx_none_races_7_orc_shrug_it_off_08_088
+32.800 shot vfx_none_races_7_orc_shrug_it_off_09_100
+32.920 shot vfx_none_races_7_orc_shrug_it_off_10_112
+33.040 shot vfx_none_races_7_orc_shrug_it_off_11_124
+33.160 shot vfx_none_races_7_orc_shrug_it_off_12_136
+33.280 shot vfx_none_races_7_orc_shrug_it_off_13_148
+33.400 shot vfx_none_races_7_orc_shrug_it_off_14_160
+33.520 shot vfx_none_races_7_orc_shrug_it_off_15_172
+33.60 BSSlomo 1
+33.90 BSVfxNiagara -1
+# draconid_coiled_lash
+34.00 BSSlomo 1
+34.10 BSCombatWatchOff
+34.20 BSCombatEscape
+34.30 BSCombatClear
+34.40 BSCombatClass cl_knight
+34.50 BSBody human m cl_knight
+34.60 BSCombatLevel 10
+34.70 BSCombatBranch a
+34.80 BSCombatRace draconid
+34.90 BSCombatHealth 999
+35.10 BSDev goto -60000 34500 180
+37.10 BSStop
+37.20 BSCombatSpawn cr_furrow_boar 180 -120
+37.30 BSCombatSpawn cr_furrow_boar 220 0
+37.40 BSCombatSpawn cr_furrow_boar 180 120
+38.40 BSCombatTargetNearest cr_furrow_boar 3000
+38.50 BSCombatFaceTarget
+38.60 BSCombatTargetHealth 9999
+38.90 BSLook 165 -14
+39.30 BSSlomo 0.1
+39.33 shot vfx_none_races_7_draconid_coiled_lash_00_before
+39.35 BSCombatUse 7
+39.390 shot vfx_none_races_7_draconid_coiled_lash_01_004
+39.510 shot vfx_none_races_7_draconid_coiled_lash_02_016
+39.630 shot vfx_none_races_7_draconid_coiled_lash_03_028
+39.750 shot vfx_none_races_7_draconid_coiled_lash_04_040
+39.870 shot vfx_none_races_7_draconid_coiled_lash_05_052
+39.990 shot vfx_none_races_7_draconid_coiled_lash_06_064
+40.110 shot vfx_none_races_7_draconid_coiled_lash_07_076
+40.230 shot vfx_none_races_7_draconid_coiled_lash_08_088
+40.350 shot vfx_none_races_7_draconid_coiled_lash_09_100
+40.470 shot vfx_none_races_7_draconid_coiled_lash_10_112
+40.590 shot vfx_none_races_7_draconid_coiled_lash_11_124
+40.710 shot vfx_none_races_7_draconid_coiled_lash_12_136
+40.830 shot vfx_none_races_7_draconid_coiled_lash_13_148
+40.950 shot vfx_none_races_7_draconid_coiled_lash_14_160
+41.070 shot vfx_none_races_7_draconid_coiled_lash_15_172
+41.15 BSSlomo 1
+41.45 BSVfxNiagara -1
+# warpig_mud_coat
+41.55 BSSlomo 1
+41.65 BSCombatWatchOff
+41.75 BSCombatEscape
+41.85 BSCombatClear
+41.95 BSCombatClass cl_knight
+42.05 BSBody human m cl_knight
+42.15 BSCombatLevel 10
+42.25 BSCombatBranch a
+42.35 BSCombatRace warpig
+42.45 BSCombatHealth 999
+42.65 BSDev goto -60000 34500 180
+44.65 BSStop
+44.75 BSCombatSpawn cr_furrow_boar 900 0
+45.75 BSCombatTargetNearest cr_furrow_boar 3000
+45.85 BSCombatFaceTarget
+45.95 BSCombatTargetHealth 9999
+46.25 BSLook 165 -14
+46.65 BSSlomo 0.1
+46.68 shot vfx_none_races_7_warpig_mud_coat_00_before
+46.70 BSCombatUse 7
+46.740 shot vfx_none_races_7_warpig_mud_coat_01_004
+46.860 shot vfx_none_races_7_warpig_mud_coat_02_016
+46.980 shot vfx_none_races_7_warpig_mud_coat_03_028
+47.100 shot vfx_none_races_7_warpig_mud_coat_04_040
+47.220 shot vfx_none_races_7_warpig_mud_coat_05_052
+47.340 shot vfx_none_races_7_warpig_mud_coat_06_064
+47.460 shot vfx_none_races_7_warpig_mud_coat_07_076
+47.580 shot vfx_none_races_7_warpig_mud_coat_08_088
+47.700 shot vfx_none_races_7_warpig_mud_coat_09_100
+47.820 shot vfx_none_races_7_warpig_mud_coat_10_112
+47.940 shot vfx_none_races_7_warpig_mud_coat_11_124
+48.060 shot vfx_none_races_7_warpig_mud_coat_12_136
+48.180 shot vfx_none_races_7_warpig_mud_coat_13_148
+48.300 shot vfx_none_races_7_warpig_mud_coat_14_160
+48.420 shot vfx_none_races_7_warpig_mud_coat_15_172
+48.50 BSSlomo 1
+48.80 BSVfxNiagara -1
+49.00 BSVfxShakeOn 1
+49.10 BSVfxHoldOn 1
+49.20 BSVfxRowsOff none
+49.30 BSUIShow nameplates 1
+49.40 BSUIShow floating 1
+49.90 quit

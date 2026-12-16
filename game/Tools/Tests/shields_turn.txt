@@ -1,0 +1,219 @@
+# Read: every BSBagExpect ends in yes; the BSGear lines name the shield on Gear_ForearmL with its own turn; the BSCombat
+# Run: python Tools/run_batch.py --name shields --test shields_turn --timeout 900 --keep 'BSGear gear|BSBagExpect|NO SUCH|no mesh|rror|BSCombatUse|uses'
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatLog 1
+1.00 BSTeleport -3000 -3000 100 180
+1.60 BSCombatClass cl_knight
+1.70 BSCombatLevel 4
+1.80 BSCombatHealth 99999
+# it_crossbound_kite: SM_Shield_Common_3, 100 cm
+1.90 BSTeleport -3000 -3000 100 180
+2.10 BSBagGive it_crossbound_kite 1
+2.20 BSBagUse it_crossbound_kite Done
+2.30 BSBagExpect worn.off_hand it_crossbound_kite
+2.50 BSCombatSpawn cr_grandmother_tusk 900 0
+3.00 BSCombatTargetNearest cr_grandmother_tusk 3000
+3.10 BSCombatFaceTarget
+3.30 BSCombatFaceTarget
+3.40 BSSwayCam 0 380 110 90
+3.50 BSSlomo 0.25
+3.55 BSCombatUse 2
+3.61 shot shields_turn_1_crossbound_kite_fight_s2_1_front
+3.62 BSSwayCam 300 380 110 90
+3.68 shot shields_turn_1_crossbound_kite_fight_s2_1_front_left
+3.69 BSSwayCam 0 380 110 90
+3.75 shot shields_turn_1_crossbound_kite_fight_s2_2_front
+3.76 BSSwayCam 300 380 110 90
+3.82 shot shields_turn_1_crossbound_kite_fight_s2_2_front_left
+3.83 BSSwayCam 0 380 110 90
+3.89 shot shields_turn_1_crossbound_kite_fight_s2_3_front
+3.90 BSSwayCam 300 380 110 90
+3.96 shot shields_turn_1_crossbound_kite_fight_s2_3_front_left
+3.97 BSSwayCam 0 380 110 90
+4.03 shot shields_turn_1_crossbound_kite_fight_s2_4_front
+4.04 BSSwayCam 300 380 110 90
+4.10 shot shields_turn_1_crossbound_kite_fight_s2_4_front_left
+4.11 BSSwayCam 0 380 110 90
+4.21 BSSlomo 1
+5.81 BSGear
+6.41 BSGear
+6.51 BSSwayCam 300 380 110 90
+7.01 shot shields_turn_1_crossbound_kite_stand_front_left
+7.11 BSSwayCam 0 380 110 90
+7.61 shot shields_turn_1_crossbound_kite_stand_front
+7.81 BSCombatFaceTarget
+7.91 BSSwayCam 0 380 110 90
+8.01 BSSlomo 0.25
+8.06 BSCombatUse 1
+8.12 shot shields_turn_1_crossbound_kite_fight_s1_1_front
+8.13 BSSwayCam 300 380 110 90
+8.19 shot shields_turn_1_crossbound_kite_fight_s1_1_front_left
+8.20 BSSwayCam 0 380 110 90
+8.26 shot shields_turn_1_crossbound_kite_fight_s1_2_front
+8.27 BSSwayCam 300 380 110 90
+8.33 shot shields_turn_1_crossbound_kite_fight_s1_2_front_left
+8.34 BSSwayCam 0 380 110 90
+8.40 shot shields_turn_1_crossbound_kite_fight_s1_3_front
+8.41 BSSwayCam 300 380 110 90
+8.47 shot shields_turn_1_crossbound_kite_fight_s1_3_front_left
+8.48 BSSwayCam 0 380 110 90
+8.54 shot shields_turn_1_crossbound_kite_fight_s1_4_front
+8.55 BSSwayCam 300 380 110 90
+8.61 shot shields_turn_1_crossbound_kite_fight_s1_4_front_left
+8.62 BSSwayCam 0 380 110 90
+8.72 BSSlomo 1
+10.32 BSGear
+10.52 BSCombatFaceTarget
+10.62 BSSwayCam 0 380 110 90
+10.72 BSSlomo 0.25
+10.77 BSCombatUse 3
+10.83 shot shields_turn_1_crossbound_kite_fight_s3_1_front
+10.84 BSSwayCam 300 380 110 90
+10.90 shot shields_turn_1_crossbound_kite_fight_s3_1_front_left
+10.91 BSSwayCam 0 380 110 90
+10.97 shot shields_turn_1_crossbound_kite_fight_s3_2_front
+10.98 BSSwayCam 300 380 110 90
+11.04 shot shields_turn_1_crossbound_kite_fight_s3_2_front_left
+11.05 BSSwayCam 0 380 110 90
+11.11 shot shields_turn_1_crossbound_kite_fight_s3_3_front
+11.12 BSSwayCam 300 380 110 90
+11.18 shot shields_turn_1_crossbound_kite_fight_s3_3_front_left
+11.19 BSSwayCam 0 380 110 90
+11.25 shot shields_turn_1_crossbound_kite_fight_s3_4_front
+11.26 BSSwayCam 300 380 110 90
+11.32 shot shields_turn_1_crossbound_kite_fight_s3_4_front_left
+11.33 BSSwayCam 0 380 110 90
+11.43 BSSlomo 1
+13.03 BSGear
+13.23 BSCombatFaceTarget
+13.33 BSSwayCam 0 380 110 90
+13.43 BSSlomo 0.25
+13.48 BSCombatUse 4
+13.54 shot shields_turn_1_crossbound_kite_fight_s4_1_front
+13.55 BSSwayCam 300 380 110 90
+13.61 shot shields_turn_1_crossbound_kite_fight_s4_1_front_left
+13.62 BSSwayCam 0 380 110 90
+13.68 shot shields_turn_1_crossbound_kite_fight_s4_2_front
+13.69 BSSwayCam 300 380 110 90
+13.75 shot shields_turn_1_crossbound_kite_fight_s4_2_front_left
+13.76 BSSwayCam 0 380 110 90
+13.82 shot shields_turn_1_crossbound_kite_fight_s4_3_front
+13.83 BSSwayCam 300 380 110 90
+13.89 shot shields_turn_1_crossbound_kite_fight_s4_3_front_left
+13.90 BSSwayCam 0 380 110 90
+13.96 shot shields_turn_1_crossbound_kite_fight_s4_4_front
+13.97 BSSwayCam 300 380 110 90
+14.03 shot shields_turn_1_crossbound_kite_fight_s4_4_front_left
+14.04 BSSwayCam 0 380 110 90
+14.14 BSSlomo 1
+15.74 BSGear
+15.94 BSCombatClear
+16.24 BSCombatHealth 99999
+32.80 BSCombatStatus
+# it_eaglewall_shield: SM_Shield_Unique_1, 120 cm
+32.90 BSTeleport -3000 -3000 100 180
+33.10 BSBagGive it_eaglewall_shield 1
+33.20 BSBagUse it_eaglewall_shield Done
+33.30 BSBagExpect worn.off_hand it_eaglewall_shield
+33.40 BSBagTake it_crossbound_kite 1
+33.60 BSCombatSpawn cr_grandmother_tusk 900 0
+34.10 BSCombatTargetNearest cr_grandmother_tusk 3000
+34.20 BSCombatFaceTarget
+34.40 BSCombatFaceTarget
+34.50 BSSwayCam 0 380 110 90
+34.60 BSSlomo 0.25
+34.65 BSCombatUse 2
+34.71 shot shields_turn_2_eaglewall_shield_fight_s2_1_front
+34.72 BSSwayCam 300 380 110 90
+34.78 shot shields_turn_2_eaglewall_shield_fight_s2_1_front_left
+34.79 BSSwayCam 0 380 110 90
+34.85 shot shields_turn_2_eaglewall_shield_fight_s2_2_front
+34.86 BSSwayCam 300 380 110 90
+34.92 shot shields_turn_2_eaglewall_shield_fight_s2_2_front_left
+34.93 BSSwayCam 0 380 110 90
+34.99 shot shields_turn_2_eaglewall_shield_fight_s2_3_front
+35.00 BSSwayCam 300 380 110 90
+35.06 shot shields_turn_2_eaglewall_shield_fight_s2_3_front_left
+35.07 BSSwayCam 0 380 110 90
+35.13 shot shields_turn_2_eaglewall_shield_fight_s2_4_front
+35.14 BSSwayCam 300 380 110 90
+35.20 shot shields_turn_2_eaglewall_shield_fight_s2_4_front_left
+35.21 BSSwayCam 0 380 110 90
+35.31 BSSlomo 1
+36.91 BSGear
+37.51 BSGear
+37.61 BSSwayCam 300 380 110 90
+38.11 shot shields_turn_2_eaglewall_shield_stand_front_left
+38.21 BSSwayCam 0 380 110 90
+38.71 shot shields_turn_2_eaglewall_shield_stand_front
+38.91 BSCombatFaceTarget
+39.01 BSSwayCam 0 380 110 90
+39.11 BSSlomo 0.25
+39.16 BSCombatUse 1
+39.22 shot shields_turn_2_eaglewall_shield_fight_s1_1_front
+39.23 BSSwayCam 300 380 110 90
+39.29 shot shields_turn_2_eaglewall_shield_fight_s1_1_front_left
+39.30 BSSwayCam 0 380 110 90
+39.36 shot shields_turn_2_eaglewall_shield_fight_s1_2_front
+39.37 BSSwayCam 300 380 110 90
+39.43 shot shields_turn_2_eaglewall_shield_fight_s1_2_front_left
+39.44 BSSwayCam 0 380 110 90
+39.50 shot shields_turn_2_eaglewall_shield_fight_s1_3_front
+39.51 BSSwayCam 300 380 110 90
+39.57 shot shields_turn_2_eaglewall_shield_fight_s1_3_front_left
+39.58 BSSwayCam 0 380 110 90
+39.64 shot shields_turn_2_eaglewall_shield_fight_s1_4_front
+39.65 BSSwayCam 300 380 110 90
+39.71 shot shields_turn_2_eaglewall_shield_fight_s1_4_front_left
+39.72 BSSwayCam 0 380 110 90
+39.82 BSSlomo 1
+41.42 BSGear
+41.62 BSCombatFaceTarget
+41.72 BSSwayCam 0 380 110 90
+41.82 BSSlomo 0.25
+41.87 BSCombatUse 3
+41.93 shot shields_turn_2_eaglewall_shield_fight_s3_1_front
+41.94 BSSwayCam 300 380 110 90
+42.00 shot shields_turn_2_eaglewall_shield_fight_s3_1_front_left
+42.01 BSSwayCam 0 380 110 90
+42.07 shot shields_turn_2_eaglewall_shield_fight_s3_2_front
+42.08 BSSwayCam 300 380 110 90
+42.14 shot shields_turn_2_eaglewall_shield_fight_s3_2_front_left
+42.15 BSSwayCam 0 380 110 90
+42.21 shot shields_turn_2_eaglewall_shield_fight_s3_3_front
+42.22 BSSwayCam 300 380 110 90
+42.28 shot shields_turn_2_eaglewall_shield_fight_s3_3_front_left
+42.29 BSSwayCam 0 380 110 90
+42.35 shot shields_turn_2_eaglewall_shield_fight_s3_4_front
+42.36 BSSwayCam 300 380 110 90
+42.42 shot shields_turn_2_eaglewall_shield_fight_s3_4_front_left
+42.43 BSSwayCam 0 380 110 90
+42.53 BSSlomo 1
+44.13 BSGear
+44.33 BSCombatFaceTarget
+44.43 BSSwayCam 0 380 110 90
+44.53 BSSlomo 0.25
+44.58 BSCombatUse 4
+44.64 shot shields_turn_2_eaglewall_shield_fight_s4_1_front
+44.65 BSSwayCam 300 380 110 90
+44.71 shot shields_turn_2_eaglewall_shield_fight_s4_1_front_left
+44.72 BSSwayCam 0 380 110 90
+44.78 shot shields_turn_2_eaglewall_shield_fight_s4_2_front
+44.79 BSSwayCam 300 380 110 90
+44.85 shot shields_turn_2_eaglewall_shield_fight_s4_2_front_left
+44.86 BSSwayCam 0 380 110 90
+44.92 shot shields_turn_2_eaglewall_shield_fight_s4_3_front
+44.93 BSSwayCam 300 380 110 90
+44.99 shot shields_turn_2_eaglewall_shield_fight_s4_3_front_left
+45.00 BSSwayCam 0 380 110 90
+45.06 shot shields_turn_2_eaglewall_shield_fight_s4_4_front
+45.07 BSSwayCam 300 380 110 90
+45.13 shot shields_turn_2_eaglewall_shield_fight_s4_4_front_left
+45.14 BSSwayCam 0 380 110 90
+45.24 BSSlomo 1
+46.84 BSGear
+47.04 BSCombatClear
+47.34 BSCombatHealth 99999
+63.80 BSCombatStatus
+64.30 quit

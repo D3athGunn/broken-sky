@@ -1,0 +1,36 @@
+# Sound in Highcrown: the city's paving mesh answers by the triangle (flagstones and setts are stone at z+12 cm,
+# the yards beside the houses packed earth at z+6 cm), so stone and dirt lie a step apart on one mesh. Also: steps
+# on Gate Court are stone, and the air of the place is Highcrown's wall. About 22 seconds on L_Zone.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_highcrown.txt -Map /Game/BrokenSky/Maps/L_Zone -TimeoutSeconds 480 [-Sound]
+# The points are from Tools/Highcrown/highcrown_layout.json as laid out on 17 Nov 2026 (Gate Court's disc, the yards
+# of the houses north-east of it). After the city is laid out again: run it, read the BSAudioSurfaceAt lines (they
+# name the actor that answered and its height) and move the points.
+# NOT in this test: a walk from a lane into a yard and back. One was tried beside a house and the hero walked the
+# house's stone apron all the way (see agents/reports/AUDIOCODE.md); it wants a line picked with the city's plan.
+4.0 BSAudioMute music 1
+# the West Gate's ground, Gate Court's middle, a lane: stone
+5.0 BSAudioSurfaceAt 82600 -37850 17343 stone
+5.0 BSAudioSurfaceAt 88290 -38230 17400 stone
+5.0 BSAudioSurfaceAt 89050 -35997 17400 stone
+# two yards: packed earth
+5.0 BSAudioSurfaceAt 89050 -34197 17400 dirt
+5.0 BSAudioSurfaceAt 90350 -34997 17400 dirt
+# one metre apart on the paving mesh, at the edge of a yard: stone, then dirt
+5.0 BSAudioSurfaceAt 87444 -35400 17363 stone
+5.0 BSAudioSurfaceAt 87431 -35300 17363 dirt
+# a walk across Gate Court: every step is stone, by the paving's own material
+6.0 BSTeleport 87600 -37600 17460 60
+6.2 BSLook 60 -30
+7.5 BSAudioSurface
+7.6 BSAudioReset
+8.0 BSDrive 0.27 0 0 8
+16.5 BSAudioSurface
+16.5 BSWhere
+16.6 BSAudioExpect player.hero.step.stone.walk 10 16
+16.6 BSAudioExpect player.hero.step 10 16
+16.6 BSAudioExpect surface.guessed 0 0
+16.7 BSAudioExpectIs place.hero highcrown
+16.7 BSAudioExpectIs place.bed highcrown
+16.7 BSAudioExpectGain bed.SW_BedHighcrownWall 1 1
+17.0 shot audio_highcrown_01_gate_court
+19.0 quit

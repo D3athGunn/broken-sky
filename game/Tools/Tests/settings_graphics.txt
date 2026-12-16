@@ -1,0 +1,140 @@
+# The graphics settings (task server-007, 1 Dec 2026): each preset reaches the engine (the console variables its level
+# names) and sets all its groups; one group alone makes the preset Custom, and nine steps make it a preset again; the
+# world's foliage gets its cull distances below Epic and is given back at Epic; and Epic after Low is Epic exactly:
+# every console variable any quality level names, and every foliage component's distances and density flag, are as
+# they were at the start (BSGraphicsRemember and BSGraphicsExpectSame read them from the engine and the components).
+# A test starts at the defaults and saves nothing (UBSGraphicsSubsystem).
+# Run: python Tools/run_batch.py --name settings --test settings_graphics --zone --timeout 400 --keep "^BSGraphics|^BSCVar|^Graphics:|rror|recognized"
+# Pictures: Saved/Tests/settings_graphics_*.png (the square from one place at Epic, Low, Medium, High, Epic again).
+0.5  BSUIScale 1.0
+0.6  BSAIClear
+3.0  BSTeleport -138050 51200 1400 129
+5.5  BSLook 129 -10
+# --- the default: Epic, the engine's own resolution scale, no cap, V-sync off
+10.0 BSGraphicsExpect preset 3
+10.1 BSGraphicsExpect scale 0
+10.2 BSGraphicsExpect cap 0
+10.3 BSGraphicsExpect vsync 0
+10.4 BSCVarExpect r.ViewDistanceScale 1.0
+10.5 BSCVarExpect foliage.DensityScale 1.0
+10.6 BSCVarExpect grass.DensityScale 1.0
+10.7 BSCVarExpect r.Shadow.Virtual.ResolutionLodBiasDirectional -1.5
+10.8 BSCVarExpect r.ScreenPercentage 0
+10.9 BSGraphicsRemember
+11.0 BSGraphicsExpectFoliage 0
+11.05 BSGraphicsExpectThinned 0
+11.1 BSGraphics
+11.5 shot settings_graphics_1_epic
+# --- Low: every group, also the two the window does not show
+12.5 BSGraphicsPreset 0
+13.0 BSGraphicsExpect preset 0
+13.1 BSGraphicsExpect view 0
+13.2 BSGraphicsExpect shadows 0
+13.3 BSGraphicsExpect gi 0
+13.4 BSGraphicsExpect reflections 0
+13.5 BSGraphicsExpect foliage 0
+13.6 BSGraphicsExpect effects 0
+13.7 BSGraphicsExpect post 0
+13.8 BSGraphicsExpect textures 0
+13.9 BSGraphicsExpect antialiasing 0
+14.0 BSGraphicsExpect shading 0
+14.1 BSGraphicsExpect landscape 0
+14.2 BSCVarExpect r.ViewDistanceScale 0.5
+14.3 BSCVarExpect grass.CullDistanceScale 0.5
+14.4 BSCVarExpect foliage.DensityScale 0.35
+14.5 BSCVarExpect grass.DensityScale 0.35
+14.6 BSCVarExpect r.Shadow.Virtual.ResolutionLodBiasDirectional 0.5
+14.7 BSCVarExpect r.ShadowQuality 3
+14.8 BSCVarExpect fx.Niagara.QualityLevel 0
+14.9 BSCVarExpect sg.GlobalIlluminationQuality 0
+15.0 BSCVarExpect sg.ReflectionQuality 0
+15.1 BSCVarExpect sg.PostProcessQuality 0
+15.2 BSCVarExpect sg.TextureQuality 0
+15.3 BSCVarExpect sg.AntiAliasingQuality 0
+15.4 BSCVarExpect r.ScreenPercentage 0
+15.5 BSGraphicsExpectFoliage 1
+15.6 BSGraphics
+19.5 BSGraphicsExpectThinned 1
+20.0 shot settings_graphics_2_low
+# --- Medium
+21.0 BSGraphicsPreset 1
+21.5 BSGraphicsExpect preset 1
+21.6 BSCVarExpect r.ViewDistanceScale 0.7
+21.7 BSCVarExpect foliage.DensityScale 0.6
+21.8 BSCVarExpect r.Shadow.Virtual.ResolutionLodBiasDirectional 0.5
+21.9 BSCVarExpect fx.Niagara.QualityLevel 1
+22.0 BSGraphics
+27.0 shot settings_graphics_3_medium
+# --- High
+28.0 BSGraphicsPreset 2
+28.5 BSGraphicsExpect preset 2
+28.6 BSCVarExpect r.ViewDistanceScale 0.85
+28.7 BSCVarExpect foliage.DensityScale 0.8
+28.8 BSCVarExpect r.Shadow.Virtual.ResolutionLodBiasDirectional 0.5
+28.9 BSCVarExpect fx.Niagara.QualityLevel 2
+29.0 BSGraphics
+34.0 shot settings_graphics_4_high
+# --- one group alone makes the preset Custom; the others stay
+35.0 BSGraphicsPreset 3
+35.3 BSGraphicsGroup effects 1
+35.5 BSGraphicsExpect preset -1
+35.6 BSGraphicsExpect effects 1
+35.7 BSGraphicsExpect shadows 3
+35.8 BSCVarExpect fx.Niagara.QualityLevel 1
+35.9 BSCVarExpect r.ViewDistanceScale 1.0
+# --- nine steps make a preset again, and the two unseen groups follow
+36.0 BSGraphicsGroup view 1
+36.1 BSGraphicsGroup shadows 1
+36.2 BSGraphicsGroup gi 1
+36.3 BSGraphicsGroup reflections 1
+36.4 BSGraphicsGroup foliage 1
+36.5 BSGraphicsGroup post 1
+36.6 BSGraphicsGroup textures 1
+36.7 BSGraphicsExpect preset -1
+36.8 BSGraphicsGroup antialiasing 1
+37.0 BSGraphicsExpect preset 1
+37.1 BSGraphicsExpect shading 1
+37.2 BSGraphicsExpect landscape 1
+# --- the resolution scale, the frame cap, V-sync; a preset leaves the scale alone
+37.5 BSGraphicsScale 70
+37.8 BSGraphicsExpect scale 70
+37.9 BSCVarExpect r.ScreenPercentage 70
+38.0 BSGraphicsCap 60
+38.3 BSGraphicsExpect cap 60
+38.4 BSCVarExpect t.MaxFPS 60
+38.5 BSGraphicsVSync 1
+38.8 BSGraphicsExpect vsync 1
+38.9 BSCVarExpect r.VSync 1
+39.0 BSGraphicsPreset 2
+39.3 BSGraphicsExpect scale 70
+39.4 BSGraphics
+# --- the window's mode and size: a test writes them down and leaves its window alone
+39.6 BSGraphicsWindow 1
+39.8 BSGraphicsExpect window 1
+39.9 BSGraphicsExpect viewmode 2
+40.0 BSGraphicsWindow 2
+40.2 BSGraphicsSize 1600 900
+40.4 BSGraphicsExpect window 2
+40.5 BSGraphicsExpect width 1600
+40.6 BSGraphicsExpect height 900
+40.65 BSGraphicsExpect viewwidth 1920
+40.7 BSGraphicsExpect viewheight 1080
+40.8 BSGraphicsSize 1920 1080
+# --- Reset: the game as it was, every console variable of the levels as at the start
+41.0 BSGraphicsReset
+41.5 BSGraphicsExpect preset 3
+41.6 BSGraphicsExpect scale 0
+41.7 BSGraphicsExpect cap 0
+41.8 BSGraphicsExpect vsync 0
+41.9 BSCVarExpect r.ScreenPercentage 0
+42.0 BSCVarExpect r.ViewDistanceScale 1.0
+42.1 BSCVarExpect grass.CullDistanceScale 1.0
+42.2 BSCVarExpect foliage.DensityScale 1.0
+42.3 BSCVarExpect t.MaxFPS 0
+42.6 BSGraphics
+# (the engine builds the foliage's instances again in the background: asked a few seconds later)
+47.0 BSGraphicsExpectSame
+47.1 BSGraphicsExpectFoliage 0
+47.2 BSGraphicsExpectThinned 0
+48.0 shot settings_graphics_5_epic_again
+49.0 quit

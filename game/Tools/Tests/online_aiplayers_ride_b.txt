@@ -1,0 +1,20 @@
+# Online, piece N, the riding (lane fx): the SECOND client of Tools/Online/run_online.ps1 -Test online_aiplayers_ride (the
+# first, online_aiplayers_ride_a, says what the test is). This window answers each of the server's words on its riders
+# ("see") by itself. Its hero goes 820 m away while they ride, so the server stops sending it their bodies, and comes
+# back: the same riders are sent to it anew, and it has them in the saddle at once, dressed, with no climb (count back). It
+# counts when the first client's script says so, by the server. The two scripts wait for each other at four meetings.
+3.0 BSNetWatch 0
+23.0 BSNetStartTogether 2
+24.0 BSAINetSee first near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all
+40.0 BSAINetRide watch 620 60
+51.0 BSAINetRide unwatch
+52.0 BSNetPlace -81647 -8136 ground 300
+63.0 BSAINetSee away near=60 since=first kept=0
+64.0 BSNetStartTogether 2
+65.0 BSNetStartTogether 2
+66.0 BSNetPlace -137662 52600 ground -21
+78.0 BSAINetSee back near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all since=first kept=0
+82.0 BSNetStartTogether 2
+85.0 BSAINetRide watch 620 60
+114.5 BSAINetSee last near=60 bodies_over=10 server=all named=all dressed=all tall=all wearing=all
+124.0 quit

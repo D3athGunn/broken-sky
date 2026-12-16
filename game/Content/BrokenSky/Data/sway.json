@@ -1,0 +1,147 @@
+{
+ "_about": [
+  "Sway (D028): cloaks, hair, tails and ears swing and settle at run time. Read by Source/BrokenSky/Animation/BSSway.cpp at start;",
+  "the console command BSSwayReload reads it again while the game runs. Centimetres, degrees, seconds, hertz.",
+  "A profile is taken by a body's mesh name ('meshes'), then by its skeleton's ('skeletons'). A chain sways only on a mesh that has skin on it.",
+  "Bodies with a fit of their own (the modular heroes, armour-001) are in sway_bodies.json beside this file: each is 'like' a profile here, with its own capsule radii.",
+  "A pair is [the chain's first bone, its last bone]; one number serves both.",
+  "hz: swings a second about the clip's pose (lower is heavier and slower). damping: 1 comes back without swinging past, 0.3 swings past twice.",
+  "limit_deg: the widest a bone may stand off the clip's direction. travel: the share of the body's travel over the ground the part feels",
+  "(1 hangs in the world's air and streams far back at a run, 0 swings only by the body's own turns, steps and bounces).",
+  "hold: 0 each bone hangs on the swung bone above it (a whip), 1 each bone is pulled to its own place in the clip (stiffer, settles sooner).",
+  "tip_cm: the last bone's length (0: as long as the bone before it). radius_cm: half the part's thickness, kept off the body's capsules.",
+  "rest_cm (settings, or a chain's own): a part is at rest when the swing left in its tip is under this (its distance from its place in the clip,",
+  "with how far its speed would still carry it). A chain's own is for a part the idle clip itself moves: the wyrmling's tail flicks its end.",
+  "The cloak's is 5: the idle's own glances and weight shifts keep 1.5 to 2.9 cm of life in it; a run swings it 56 cm.",
+  "The draconid's tail has 6: standing, the idle keeps 1.2 to 2.3 cm in it, and in the saddle the mount's breathing 4.0 to 4.4 (until 21 Nov the",
+  "pelvis' capsule held the tail off its place at all times, and a part that is held off was judged by its speed alone: that hid it).",
+  "capsules: the body the parts may not enter, from one bone's joint to another's. rider_back (a mount's): its back, for its rider's parts;",
+  "drop_cm puts both its ends that far under their joints (the spine runs along the top of the barrel).",
+  "weight: the share by which a bone's place of rest is turned from the clip's direction to straight down (0: it rests where the clip holds it).",
+  "With weight a cloak the clip lays out level sags, drapes over the mount's croup and lies down on a body that lies.",
+  "stream: at speed the part's place of rest leaves the clip and becomes a line behind the body in the wind of its travel: nothing below",
+  "from_cm_s, all of it from full_cm_s (a hero runs 600, a mount gallops 1150, so a cloak streams in the saddle and not on foot);",
+  "under_deg: how far under level that line points (90 hangs straight down, 0 is level); travel: what 'travel' becomes in the stream;",
+  "wave_deg, wave_hz, wave_bones: a wave that runs down the chain, how far it turns a bone, its beats a second, its length in bones;",
+  "phase (0 to 1) sets a chain apart from its neighbours, so a cloak's edges ripple.",
+  "collide_from: the chain's joints keep off the body from this bone on (a tail's first bones lie inside the pelvis by the mesh's own make).",
+  "A capsule's 'only': the chains that keep off it (a capsule along a tail is for the cloak; the tail would push itself). 'over': those parts",
+  "lie over it and never under; 'to_tip': its far end is the tip of the chain its 'to' bone is in. A capsule on a chain's bones goes with the chain as it swings and is there only on a mesh that has the part.",
+  "A part keeps off the body with the whole length of each bone, not its joints alone.",
+  "No capsule lies along the draconid's tail today: four were tried on 21 Nov (Tail2 to the tip, radius 8 to 4.5, for the cloak's chains, over)",
+  "and the warden's tail still passed through his cape while the cape's rest flickered on them; agents/reports/ANIM2.md has why and what to build.",
+  "ground_cm (settings): no joint of a part that keeps off the body goes lower than this over the level of the body's feet; under 0: no ground.",
+  "speed_seconds (settings): the body's speed is evened out over this before the stream reads it."
+ ],
+ "settings": {
+  "mode": 1,
+  "max_step_seconds": 0.1,
+  "reset_speed_cm_s": 6000,
+  "reset_after_seconds": 1.0,
+  "fade_seconds": 0.3,
+  "others_within_cm": 3000,
+  "others_collide": true,
+  "rest_cm": 3.0,
+  "moving_speed_cm_s": 30,
+  "max_speed_cm_s": 3000,
+  "ground_cm": 1.5,
+  "speed_seconds": 0.2
+ },
+ "profiles": {
+  "Hero": {
+   "skeletons": ["SKEL_Hero"],
+   "chains": [
+    {"name": "cloak", "bones": ["Cloak1", "Cloak2", "Cloak3", "Cloak4", "Cloak5"],
+     "hz": [3.2, 2.0], "damping": [0.6, 0.45], "limit_deg": [10, 45], "travel": 0.15, "hold": 0.25, "radius_cm": 2.5, "rest_cm": 5,
+     "weight": [0.1, 0.55],
+     "stream": {"from_cm_s": 650, "full_cm_s": 1000, "under_deg": [42, 30], "travel": 0, "wave_deg": [1.5, 8], "wave_hz": 2.2, "wave_bones": 5, "phase": 0}},
+    {"name": "cloak_left", "bones": ["LeftCloak1", "LeftCloak2", "LeftCloak3", "LeftCloak4", "LeftCloak5"],
+     "hz": [3.2, 1.9], "damping": [0.6, 0.45], "limit_deg": [10, 45], "travel": 0.15, "hold": 0.25, "radius_cm": 2.5, "rest_cm": 5,
+     "weight": [0.1, 0.55],
+     "stream": {"from_cm_s": 650, "full_cm_s": 1000, "under_deg": [42, 30], "travel": 0, "wave_deg": [1.5, 8], "wave_hz": 2.2, "wave_bones": 5, "phase": 0.12}},
+    {"name": "cloak_right", "bones": ["RightCloak1", "RightCloak2", "RightCloak3", "RightCloak4", "RightCloak5"],
+     "hz": [3.2, 2.1], "damping": [0.6, 0.45], "limit_deg": [10, 45], "travel": 0.15, "hold": 0.25, "radius_cm": 2.5, "rest_cm": 5,
+     "weight": [0.1, 0.55],
+     "stream": {"from_cm_s": 650, "full_cm_s": 1000, "under_deg": [42, 30], "travel": 0, "wave_deg": [1.5, 8], "wave_hz": 2.2, "wave_bones": 5, "phase": 0.9}},
+    {"name": "hair", "bones": ["Hair1", "Hair2", "Hair3", "Hair4"],
+     "hz": [4.5, 3.0], "damping": [0.5, 0.4], "limit_deg": [6, 28], "travel": 0.07, "hold": 0.3, "radius_cm": 2.0, "collide": false},
+    {"name": "tail", "bones": ["Tail1", "Tail2", "Tail3", "Tail4", "Tail5"],
+     "hz": [2.6, 1.8], "damping": [0.6, 0.5], "limit_deg": [3, 26], "travel": 0.12, "hold": 0.2, "radius_cm": 5.0,
+     "collide_from": "Tail3", "rest_cm": 6}
+   ],
+   "capsules": [
+    {"name": "pelvis", "from": "Hips", "to": "Spine", "radius_cm": 13},
+    {"name": "torso", "from": "Spine", "to": "Spine2", "radius_cm": 14},
+    {"name": "left thigh", "from": "LeftUpLeg", "to": "LeftLeg", "radius_cm": 9},
+    {"name": "right thigh", "from": "RightUpLeg", "to": "RightLeg", "radius_cm": 9},
+    {"name": "left shin", "from": "LeftLeg", "to": "LeftFoot", "radius_cm": 7},
+    {"name": "right shin", "from": "RightLeg", "to": "RightFoot", "radius_cm": 7}
+   ]
+  },
+  "RidingHorse": {
+   "meshes": ["SK_RidingHorse", "SK_RidingHorse_Wild"],
+   "skeletons": ["SKEL_RidingHorse"],
+   "chains": [
+    {"name": "tail", "bones": ["Tail1", "Tail2", "Tail3", "Tail4", "Tail5"],
+     "hz": [3.0, 1.9], "damping": [0.6, 0.45], "limit_deg": [6, 45], "travel": 0.08, "hold": 0.2, "radius_cm": 3.0,
+     "weight": [0, 0.3],
+     "stream": {"from_cm_s": 650, "full_cm_s": 1000, "under_deg": [12, 48], "travel": 0, "wave_deg": [1, 7], "wave_hz": 2.2, "wave_bones": 5, "phase": 0.4}},
+    {"name": "ear_left", "bones": ["LeftEar"], "hz": 5.0, "damping": 0.45, "limit_deg": 14, "travel": 0.03, "tip_cm": 11, "collide": false},
+    {"name": "ear_right", "bones": ["RightEar"], "hz": 5.4, "damping": 0.45, "limit_deg": 14, "travel": 0.03, "tip_cm": 11, "collide": false}
+   ],
+   "capsules": [
+    {"name": "left hind leg", "from": "LeftHindUpLeg", "to": "LeftHindLeg", "radius_cm": 9},
+    {"name": "right hind leg", "from": "RightHindUpLeg", "to": "RightHindLeg", "radius_cm": 9}
+   ],
+   "rider_back": {"name": "back", "from": "Spine1", "to": "Tail1", "radius_cm": 24, "drop_cm": 15}
+  },
+  "RiftStrider": {
+   "meshes": ["SK_RidingHorse_RiftStrider", "SK_RidingHorse_RiftStriderWild"],
+   "chains": [
+    {"name": "tail", "bones": ["Tail1"], "hz": 3.5, "damping": 0.5, "limit_deg": 10, "travel": 0.15, "tip_cm": 18, "collide": false},
+    {"name": "ear_left", "bones": ["LeftEar"], "hz": 5.0, "damping": 0.45, "limit_deg": 12, "travel": 0.1, "tip_cm": 11, "collide": false},
+    {"name": "ear_right", "bones": ["RightEar"], "hz": 5.4, "damping": 0.45, "limit_deg": 12, "travel": 0.1, "tip_cm": 11, "collide": false}
+   ],
+   "rider_back": {"name": "back", "from": "Spine1", "to": "Tail1", "radius_cm": 24, "drop_cm": 15}
+  },
+  "WarBoar": {
+   "meshes": ["SK_WarBoar", "SK_WarBoar_LongTusk", "SK_WarBoar_Tuskless", "SK_WarBoar_Wild"],
+   "skeletons": ["SKEL_WarBoar"],
+   "chains": [
+    {"name": "tail", "bones": ["Tail1", "Tail2", "Tail3", "Tail4", "Tail5"],
+     "hz": [4.0, 2.2], "damping": [0.5, 0.4], "limit_deg": [5, 38], "travel": 0.15, "hold": 0.2, "collide": false},
+    {"name": "ear_left", "bones": ["LeftEar"], "hz": 3.6, "damping": 0.4, "limit_deg": 22, "travel": 0.15, "tip_cm": 14, "collide": false},
+    {"name": "ear_right", "bones": ["RightEar"], "hz": 3.9, "damping": 0.4, "limit_deg": 22, "travel": 0.15, "tip_cm": 14, "collide": false}
+   ],
+   "rider_back": {"name": "back", "from": "Spine1", "to": "Tail1", "radius_cm": 25, "drop_cm": 16}
+  },
+  "Sheep": {
+   "meshes": ["SK_WarBoar_Sheep"],
+   "chains": [
+    {"name": "tail", "bones": ["Tail1"], "hz": 4.0, "damping": 0.5, "limit_deg": 14, "travel": 0.15, "tip_cm": 10, "collide": false},
+    {"name": "ear_left", "bones": ["LeftEar"], "hz": 4.0, "damping": 0.4, "limit_deg": 18, "travel": 0.15, "tip_cm": 10, "collide": false},
+    {"name": "ear_right", "bones": ["RightEar"], "hz": 4.3, "damping": 0.4, "limit_deg": 18, "travel": 0.15, "tip_cm": 10, "collide": false}
+   ]
+  },
+  "WhiteStag": {
+   "meshes": ["SK_WhiteStag", "SK_WhiteStag_Hind", "SK_WhiteStag_Wild"],
+   "skeletons": ["SKEL_WhiteStag"],
+   "chains": [
+    {"name": "tail", "bones": ["Tail1", "Tail2", "Tail3", "Tail4", "Tail5"],
+     "hz": [4.0, 2.8], "damping": [0.5, 0.4], "limit_deg": [5, 25], "travel": 0.15, "hold": 0.2, "collide": false},
+    {"name": "ear_left", "bones": ["LeftEar"], "hz": 4.6, "damping": 0.45, "limit_deg": 16, "travel": 0.1, "tip_cm": 13, "collide": false},
+    {"name": "ear_right", "bones": ["RightEar"], "hz": 5.0, "damping": 0.45, "limit_deg": 16, "travel": 0.1, "tip_cm": 13, "collide": false}
+   ],
+   "rider_back": {"name": "back", "from": "Spine1", "to": "Tail1", "radius_cm": 20, "drop_cm": 13}
+  },
+  "Wyrmling": {
+   "meshes": ["SK_Wyrmling", "SK_Wyrmling_DuskLizard", "SK_Wyrmling_ShadeLizard", "SK_Wyrmling_Wild"],
+   "skeletons": ["SKEL_Wyrmling"],
+   "chains": [
+    {"name": "tail", "bones": ["Tail1", "Tail2", "Tail3", "Tail4", "Tail5"],
+     "hz": [2.4, 1.7], "damping": [0.6, 0.5], "limit_deg": [3, 20], "travel": 0.12, "hold": 0.2, "rest_cm": 8, "collide": false}
+   ],
+   "rider_back": {"name": "back", "from": "Spine1", "to": "Tail1", "radius_cm": 25, "drop_cm": 16}
+  }
+ }
+}

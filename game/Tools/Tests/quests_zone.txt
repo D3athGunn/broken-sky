@@ -1,0 +1,78 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+2.0 BSQuestStatus 1
+2.2 BSQuestMarkers
+2.4 BSNpcGoto hegga 1000
+5.2 shot quests_zone_01_gate_marker
+5.8 BSNpcWalkTo hegga 250
+9.8 BSNpcKey
+11.0 shot quests_zone_02_offer
+11.8 BSQuestYes
+12.2 BSQuestExpect the_reeves_welcome active
+13.0 BSNpcGoto maera 1200
+15.2 shot quests_zone_03_reeve_marker
+15.8 BSNpcWalkTo maera 260
+20.4 BSNpcClick maera right
+21.6 shot quests_zone_04_turn_in
+22.4 BSQuestYes
+22.8 BSQuestExpect the_reeves_welcome done
+23.4 shot quests_zone_05_done_next_offer
+24.4 BSQuestYes
+24.8 BSQuestExpect know_your_neighbours active
+# Four greetings, the knight's own trainer among them, and back to the Reeve: level 2.
+25.6 BSNpcGoto hobrek 500
+27.8 BSNpcWalkTo hobrek 250
+30.4 BSNpcTalk hobrek
+31.2 BSNpcGoto ossenka 500
+33.4 BSNpcWalkTo ossenka 250
+36.0 BSNpcTalk ossenka
+36.8 BSNpcGoto haathek 500
+39.0 BSNpcWalkTo haathek 250
+41.6 BSNpcTalk haathek
+42.4 BSNpcGoto yrvane 500
+44.6 BSNpcWalkTo yrvane 250
+47.2 BSNpcTalk yrvane
+48.2 shot quests_zone_06_yrvane_the_fourth
+48.6 BSQuestExpect know_your_neighbours ready
+49.4 BSNpcGoto maera 800
+51.6 BSNpcWalkTo maera 250
+54.9 BSNpcTalk maera
+55.9 shot quests_zone_07_level_2
+56.9 BSQuestYes
+57.3 BSQuestExpect know_your_neighbours done
+57.5 BSQuestDone know_your_neighbours
+57.9 BSQuestNo
+# Furrows and Tusks at the hero's own level, as a player meets it. The test's hands fight (BSQuestFight): the nearest
+# boar at the camp's edge, into reach, out of a rush's line at its tell, a rest when health is under six tenths.
+# The camp's middle is 90 m east of Hesta; five minutes are allowed. If he dies or the time runs out, the BSQuestFight
+# line is the finding: how many fell, what each cost, the lowest health.
+58.7 BSNpcGoto hesta 800
+60.9 BSNpcWalkTo hesta 250
+64.2 BSNpcTalk hesta
+65.2 shot quests_zone_08_furrows_offer
+66.2 BSQuestYes
+66.6 BSQuestExpect furrows_and_tusks active
+67.0 BSCombatLog 1
+67.4 BSQuestFight cr_furrow_boar 6 300 -115000 30500
+81.4 shot quests_zone_09_the_first_boar
+111.4 BSQuestStatus 0
+127.4 shot quests_zone_10_a_minute_in
+369.4 BSQuestExpect furrows_and_tusks ready
+369.6 BSCombatStatus
+369.8 BSWhere
+370.0 shot quests_zone_11_six_boars
+370.6 BSCombatEscape
+371.4 BSNpcGoto hesta 800
+373.6 BSNpcWalkTo hesta 250
+376.9 BSNpcTalk hesta
+377.9 shot quests_zone_12_hesta_hand_in
+378.9 BSQuestYes
+379.3 BSQuestExpect furrows_and_tusks done
+379.5 BSQuestDone furrows_and_tusks
+379.7 BSQuestExpectItem it_minor_mending_draught 3
+380.3 shot quests_zone_13_chain_done
+380.9 BSQuestStatus 1
+381.3 quit

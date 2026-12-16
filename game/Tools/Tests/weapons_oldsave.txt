@@ -1,0 +1,45 @@
+# First: python Tools/Gear/make_weapon_tests.py --saves (puts Test_oldsave_knight and Test_oldsave_archer in Saved/SaveGames).
+# Read: each BSBagExpect and BSSaveExpect ends in yes; the log says "which is now ...: swapped" for each old weapon.
+# Run: python Tools/run_batch.py --name weapons_oldsave --test weapons_oldsave --timeout 300 --keep 'BSBagExpect|BSVendor|BSQuestExpect|BSQuestComplete|BSGear gear|BSTipCheck|swapped|empty|rror'
+1.00 BSSaveSlot Test_oldsave_knight
+1.20 BSSaveLoad
+3.20 BSBagExpect worn.main_hand it_watchmans_sword
+3.20 BSBagExpect worn.off_hand it_watchmans_shield
+3.20 BSBagExpect count.it_roadwardens_shield 0
+3.20 BSSaveExpect class cl_knight
+3.30 BSGear
+# ---- The archer's: the Kestrel Longbow in her hands, the ten old weapons in the bag.
+3.80 BSSaveSlot Test_oldsave_archer
+4.00 BSSaveLoad
+6.00 BSBagExpect worn.main_hand it_shardglass_bow
+6.00 BSSaveExpect class cl_archer
+6.00 BSBagExpect count.it_millwrights_blade 0
+6.00 BSBagExpect count.it_watchmans_sword 1
+6.00 BSBagExpect count.it_hedgerow_bow 0
+6.00 BSBagExpect count.it_ashwood_bow 1
+6.00 BSBagExpect count.it_shardwood_staff 0
+6.00 BSBagExpect count.it_shardtip_staff 1
+6.00 BSBagExpect count.it_menders_crook 0
+6.00 BSBagExpect count.it_curlwood_crook 1
+6.00 BSBagExpect count.it_harvest_knives 0
+6.00 BSBagExpect count.it_needle_daggers 1
+6.00 BSBagExpect count.it_kestrel_blade 0
+6.00 BSBagExpect count.it_emberwing_blade 1
+6.00 BSBagExpect count.it_kestrel_longbow 0
+6.00 BSBagExpect count.it_shardglass_bow 1
+6.00 BSBagExpect count.it_kestrel_knives 0
+6.00 BSBagExpect count.it_emberwing_knives 1
+6.00 BSBagExpect count.it_kestrel_staff 0
+6.00 BSBagExpect count.it_cradled_orb_staff 1
+6.00 BSBagExpect count.it_kestrel_rod 0
+6.00 BSBagExpect count.it_dawnsun_staff 1
+6.10 BSGear
+# ---- A knight whose hands held a bow: the bow goes into the bag, and he holds his start weapon.
+6.60 BSSaveSlot Test_oldsave_wrong
+6.80 BSSaveLoad
+8.80 BSBagExpect worn.main_hand it_watchmans_sword
+8.80 BSBagExpect count.it_shardglass_bow 1
+8.80 BSSaveExpect class cl_knight
+8.90 BSGear
+9.10 BSSaveSlot none
+9.60 quit

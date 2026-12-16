@@ -1,0 +1,64 @@
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSNpcStart dawnglade
+1.2 BSNpcClass cl_knight
+1.3 BSCombatClass cl_knight
+1.4 BSCombatLevel 1
+1.6 BSNpcGoto ossenka 280
+2.8 BSNpcTalk ossenka
+3.8 BSUIExpect vendor open
+3.8 BSUIExpect bag open
+3.9 BSUIExpect silver 0
+4.0 BSBagGive it_boar_tusk 10
+4.3 BSUIExpect has.it_boar_tusk 10
+4.4 shot ui_sellhold_01_ten_tusks
+
+# ---- Three right clicks: one tusk each, 2 silver each.
+5.0 BSUIRightClick bag 0.150 0.272
+5.2 BSUIExpect has.it_boar_tusk 9
+5.2 BSUIExpect silver 2
+5.4 BSUIRightClick bag 0.150 0.272
+5.6 BSUIExpect has.it_boar_tusk 8
+5.6 BSUIExpect silver 4
+5.8 BSUIRightClick bag 0.150 0.272
+6.0 BSUIExpect has.it_boar_tusk 7
+6.0 BSUIExpect silver 6
+6.0 BSUIBarExpect hold none
+
+# ---- The right button held: the ring fills; at 0.5 s the seven go at once (14 silver); the release sells nothing more.
+6.5 BSUIRightPress bag 0.150 0.272
+6.75 BSUIBarExpect hold ring
+6.75 BSUIExpect has.it_boar_tusk 7
+6.76 shot ui_sellhold_02_ring_midway
+7.2 BSUIExpect has.it_boar_tusk 0
+7.2 BSUIExpect silver 20
+# Three tusks back in the same slot before the release: the release still sells nothing (the hold sold its stack).
+7.22 BSBagGive it_boar_tusk 3
+7.26 BSUIExpect has.it_boar_tusk 3
+7.3 BSUIRightRelease
+7.5 BSUIExpect has.it_boar_tusk 3
+7.5 BSUIExpect silver 20
+7.5 BSUIBarExpect hold none
+7.6 BSUIState
+
+# ---- Ten more (thirteen). A hold let go at 0.3 s sells one, as a click does.
+8.0 BSBagGive it_boar_tusk 10
+8.3 BSUIExpect has.it_boar_tusk 13
+8.5 BSUIRightPress bag 0.150 0.272
+8.8 BSUIRightRelease
+9.0 BSUIExpect has.it_boar_tusk 12
+9.0 BSUIExpect silver 22
+
+# ---- A hold whose pointer leaves the slot (onto the empty second slot) before the ring is full, and stays held there
+# well past the hold's time: nothing is sold, then or at the release.
+9.4 BSUIRightPress bag 0.150 0.272
+9.5 BSUIRightMove bag 0.325 0.272
+10.2 BSUIExpect has.it_boar_tusk 12
+10.2 BSUIBarExpect hold none
+10.3 BSUIRightRelease
+10.4 BSUIExpect has.it_boar_tusk 12
+10.4 BSUIExpect silver 22
+10.4 BSUIBarExpect hold none
+10.5 BSUIState
+10.7 shot ui_sellhold_03_nothing_after_leaving
+11.6 quit

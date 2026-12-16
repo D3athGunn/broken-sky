@@ -1,0 +1,60 @@
+1.0   BSTeleport -4000 3000 130 0
+1.3   BSLook 0 -8
+1.6   BSMount
+3.0   BSWhere
+3.2   BSDrive 1 0 0 7.2
+5.6   shot highcrown_gate_01_to_the_gate
+6.6   shot highcrown_gate_02_in_the_passage
+10.8  BSWhere
+11.0  shot highcrown_gate_03_through
+# 2. The tower beside the opening must stop him (10.5 m off the axis; the opening is 15 m wide).
+11.5  BSTeleport -4000 4050 130 0
+12.0  BSDrive 1 0 0 5
+17.4  BSWhere
+17.6  shot highcrown_gate_04_stopped_by_the_tower
+# 3. The wall run south of the gate must stop him.
+18.0  BSTeleport -4000 6000 130 0
+18.5  BSDrive 1 0 0 5.5
+24.4  BSWhere
+24.6  shot highcrown_gate_05_stopped_by_the_wall
+# 4. The wall stair at a gallop: foot (-281, -1194), head on the walk (-1846, -6837, 3150).
+25.0  BSTeleport -201 -905 130 -105.5
+25.3  BSLook -105.5 -12
+25.7  BSDrive 1 0 0 6.8
+28.5  shot highcrown_gate_06_stair_half_way_mounted
+32.9  BSWhere
+33.1  shot highcrown_gate_07_stair_head_mounted
+# 5. The stair on foot.
+33.5  BSDismount
+34.7  BSTeleport -201 -905 110 -105.5
+35.0  BSLook -105.5 -12
+35.2  BSDrive 1 0 0 11.2
+40.5  shot highcrown_gate_08_stair_on_foot
+46.8  BSWhere
+47.0  shot highcrown_gate_09_on_the_walk
+# 6. The parapets of the wall walk: sideways into the outer one (west), then into the inner one (east).
+47.4  BSTeleport -2097 -5730 3260 75.2
+47.8  BSLook 75.2 -15
+48.2  BSDrive 0 1 0 3
+51.6  BSWhere
+51.7  shot highcrown_gate_10_outer_parapet
+52.0  BSDrive 0 -1 0 4.5
+56.9  BSWhere
+57.0  shot highcrown_gate_11_inner_parapet
+# 7. Along the wall walk to the south, a long run: he must still be on the walk.
+57.4  BSTeleport -2097 -5730 3260 75.2
+57.8  BSDrive 1 0 0 4
+62.2  BSWhere
+62.3  shot highcrown_gate_12_along_the_walk
+# 8. The jump ledge: out on it, then off its tip (31.5 m of drop; there is no glide in the game yet).
+62.8  BSTeleport -1936 -2576 3260 164.5
+63.2  BSLook 164.5 -18
+63.8  shot highcrown_gate_13_before_the_ledge
+64.0  BSDrive 1 0 0 1.3
+65.8  BSWhere
+65.9  shot highcrown_gate_14_on_the_ledge
+66.2  BSDrive 1 0 0 2.0
+67.1  shot highcrown_gate_15_stepping_off
+71.5  BSWhere
+71.6  shot highcrown_gate_16_landed_below
+72.5  quit

@@ -1,0 +1,28 @@
+# Read: "BSVfxRiders" (how many came), "BSVfxWorldExpect riders" (how many ride within reach), the "BSVfxWorld:" lines
+1.0 BSVfxLog 0
+1.2 BSTeleport -6000 -6000 100 0
+1.4 BSLook 0 -24
+2.0 BSVfxRiders 80 2600 1
+14.0 BSVfxWorld 1
+14.1 BSVfxStats 1
+14.2 BSPerf 10
+25.0 BSVfxWorldExpect riders 60
+25.1 BSVfxWorld
+25.2 BSVfxStats
+25.3 BSAIZoom -8
+26.0 shot vfx_crowd_01_eighty_riders
+26.4 BSSlomo 0.1
+26.5 shot vfx_crowd_02_eighty_riders_slow
+26.6 BSSlomo 1
+27.0 BSAIZoom 8
+27.5 BSVfx 0
+28.0 BSPerf 10
+39.0 BSVfx 1
+39.5 BSVfxWorld 1
+39.6 BSVfxStats 1
+40.0 BSPerf 10
+51.0 BSVfxWorldExpect riders 60
+51.1 BSVfxWorld
+51.2 BSVfxStats
+51.5 BSVfxRiders 0
+53.0 quit

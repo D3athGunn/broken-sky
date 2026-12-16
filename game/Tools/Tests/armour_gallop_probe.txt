@@ -1,0 +1,352 @@
+# armour-swap-001 (F2): the War Pig woman's gallop alone, a probe of her collar. Written by
+# Tools/Heroes/make_gallop_probe.py: do not edit by hand.
+# Run (one window, about six minutes): python Tools/run_batch.py --name gallop_probe --test armour_gallop_probe
+#      --size 1280x720 --timeout 900 --keep "BSSwayStatus|BSMount|rror" --last 30
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSSwayLog 1
+1.0000 BSSwayCam 0 0 0 0
+1.3000 BSBody warpig f
+2.1000 BSGear unarmed 0
+2.3000 BSWorn it_fieldhands_shirt 1
+2.3500 BSWorn it_fieldhands_gloves 1
+2.4000 BSWorn it_fieldhands_trousers 1
+2.4500 BSWorn it_fieldhands_boots 1
+2.5000 BSWorn it_heather_cloak 1
+4.0000 BSTeleport 0 0 100 0
+4.5000 BSSwayCam 180 380 150 130
+7.0000 shot armour_gallop_probe_standing_back
+7.5000 BSSwayCam 150 620 190 150
+7.7000 BSMount RidingHorse
+10.7000 shot armour_gallop_probe_seated
+11.2000 BSTeleport 0 0 100 0
+12.2000 BSSwayCam 150 620 190 150
+12.4000 BSDrive 1.0 0 0 6.5
+14.4000 BSSlomo 0.04
+14.4833 shot armour_gallop_probe_p1_f0001
+14.5167 shot armour_gallop_probe_p1_f0002
+14.5500 shot armour_gallop_probe_p1_f0003
+14.5833 shot armour_gallop_probe_p1_f0004
+14.6167 shot armour_gallop_probe_p1_f0005
+14.6500 shot armour_gallop_probe_p1_f0006
+14.6833 shot armour_gallop_probe_p1_f0007
+14.7167 shot armour_gallop_probe_p1_f0008
+14.7500 shot armour_gallop_probe_p1_f0009
+14.7833 shot armour_gallop_probe_p1_f0010
+14.8167 shot armour_gallop_probe_p1_f0011
+14.8500 shot armour_gallop_probe_p1_f0012
+14.8833 shot armour_gallop_probe_p1_f0013
+14.9167 shot armour_gallop_probe_p1_f0014
+14.9500 shot armour_gallop_probe_p1_f0015
+14.9833 shot armour_gallop_probe_p1_f0016
+15.0167 shot armour_gallop_probe_p1_f0017
+15.0500 shot armour_gallop_probe_p1_f0018
+15.0833 shot armour_gallop_probe_p1_f0019
+15.1167 shot armour_gallop_probe_p1_f0020
+15.1500 shot armour_gallop_probe_p1_f0021
+15.1833 shot armour_gallop_probe_p1_f0022
+15.2167 shot armour_gallop_probe_p1_f0023
+15.2500 shot armour_gallop_probe_p1_f0024
+15.2833 shot armour_gallop_probe_p1_f0025
+15.3167 shot armour_gallop_probe_p1_f0026
+15.3500 shot armour_gallop_probe_p1_f0027
+15.3833 shot armour_gallop_probe_p1_f0028
+15.4167 shot armour_gallop_probe_p1_f0029
+15.4500 shot armour_gallop_probe_p1_f0030
+15.4833 shot armour_gallop_probe_p1_f0031
+15.5167 shot armour_gallop_probe_p1_f0032
+15.5500 shot armour_gallop_probe_p1_f0033
+15.5833 shot armour_gallop_probe_p1_f0034
+15.6167 shot armour_gallop_probe_p1_f0035
+15.6500 shot armour_gallop_probe_p1_f0036
+15.6833 shot armour_gallop_probe_p1_f0037
+15.7167 shot armour_gallop_probe_p1_f0038
+15.7500 shot armour_gallop_probe_p1_f0039
+15.7833 shot armour_gallop_probe_p1_f0040
+15.8167 shot armour_gallop_probe_p1_f0041
+15.8500 shot armour_gallop_probe_p1_f0042
+15.8833 shot armour_gallop_probe_p1_f0043
+15.9167 shot armour_gallop_probe_p1_f0044
+15.9500 shot armour_gallop_probe_p1_f0045
+15.9833 shot armour_gallop_probe_p1_f0046
+16.0167 shot armour_gallop_probe_p1_f0047
+16.0500 shot armour_gallop_probe_p1_f0048
+16.0833 shot armour_gallop_probe_p1_f0049
+16.1167 shot armour_gallop_probe_p1_f0050
+16.1500 shot armour_gallop_probe_p1_f0051
+16.1833 shot armour_gallop_probe_p1_f0052
+16.2167 shot armour_gallop_probe_p1_f0053
+16.2500 shot armour_gallop_probe_p1_f0054
+16.2833 shot armour_gallop_probe_p1_f0055
+16.3167 shot armour_gallop_probe_p1_f0056
+16.3500 shot armour_gallop_probe_p1_f0057
+16.3833 shot armour_gallop_probe_p1_f0058
+16.4167 shot armour_gallop_probe_p1_f0059
+16.4500 shot armour_gallop_probe_p1_f0060
+16.4833 shot armour_gallop_probe_p1_f0061
+16.5167 shot armour_gallop_probe_p1_f0062
+16.5500 shot armour_gallop_probe_p1_f0063
+16.5833 shot armour_gallop_probe_p1_f0064
+16.6167 shot armour_gallop_probe_p1_f0065
+16.6500 shot armour_gallop_probe_p1_f0066
+16.6833 shot armour_gallop_probe_p1_f0067
+16.7167 shot armour_gallop_probe_p1_f0068
+16.7500 shot armour_gallop_probe_p1_f0069
+16.7833 shot armour_gallop_probe_p1_f0070
+16.8167 shot armour_gallop_probe_p1_f0071
+16.8500 shot armour_gallop_probe_p1_f0072
+16.8833 shot armour_gallop_probe_p1_f0073
+16.9167 shot armour_gallop_probe_p1_f0074
+16.9500 shot armour_gallop_probe_p1_f0075
+16.9833 BSSwayStatus
+17.0033 BSSlomo 1
+17.0533 BSDrive 0 0 0 0
+18.5533 BSTeleport 0 0 100 0
+19.5533 BSSwayCam 150 620 190 150
+19.7533 BSDrive 1.0 0 0 6.5
+21.7533 BSSlomo 0.04
+21.8367 shot armour_gallop_probe_p2_f0001
+21.8700 shot armour_gallop_probe_p2_f0002
+21.9033 shot armour_gallop_probe_p2_f0003
+21.9367 shot armour_gallop_probe_p2_f0004
+21.9700 shot armour_gallop_probe_p2_f0005
+22.0033 shot armour_gallop_probe_p2_f0006
+22.0367 shot armour_gallop_probe_p2_f0007
+22.0700 shot armour_gallop_probe_p2_f0008
+22.1033 shot armour_gallop_probe_p2_f0009
+22.1367 shot armour_gallop_probe_p2_f0010
+22.1700 shot armour_gallop_probe_p2_f0011
+22.2033 shot armour_gallop_probe_p2_f0012
+22.2367 shot armour_gallop_probe_p2_f0013
+22.2700 shot armour_gallop_probe_p2_f0014
+22.3033 shot armour_gallop_probe_p2_f0015
+22.3367 shot armour_gallop_probe_p2_f0016
+22.3700 shot armour_gallop_probe_p2_f0017
+22.4033 shot armour_gallop_probe_p2_f0018
+22.4367 shot armour_gallop_probe_p2_f0019
+22.4700 shot armour_gallop_probe_p2_f0020
+22.5033 shot armour_gallop_probe_p2_f0021
+22.5367 shot armour_gallop_probe_p2_f0022
+22.5700 shot armour_gallop_probe_p2_f0023
+22.6033 shot armour_gallop_probe_p2_f0024
+22.6367 shot armour_gallop_probe_p2_f0025
+22.6700 shot armour_gallop_probe_p2_f0026
+22.7033 shot armour_gallop_probe_p2_f0027
+22.7367 shot armour_gallop_probe_p2_f0028
+22.7700 shot armour_gallop_probe_p2_f0029
+22.8033 shot armour_gallop_probe_p2_f0030
+22.8367 shot armour_gallop_probe_p2_f0031
+22.8700 shot armour_gallop_probe_p2_f0032
+22.9033 shot armour_gallop_probe_p2_f0033
+22.9367 shot armour_gallop_probe_p2_f0034
+22.9700 shot armour_gallop_probe_p2_f0035
+23.0033 shot armour_gallop_probe_p2_f0036
+23.0367 shot armour_gallop_probe_p2_f0037
+23.0700 shot armour_gallop_probe_p2_f0038
+23.1033 shot armour_gallop_probe_p2_f0039
+23.1367 shot armour_gallop_probe_p2_f0040
+23.1700 shot armour_gallop_probe_p2_f0041
+23.2033 shot armour_gallop_probe_p2_f0042
+23.2367 shot armour_gallop_probe_p2_f0043
+23.2700 shot armour_gallop_probe_p2_f0044
+23.3033 shot armour_gallop_probe_p2_f0045
+23.3367 shot armour_gallop_probe_p2_f0046
+23.3700 shot armour_gallop_probe_p2_f0047
+23.4033 shot armour_gallop_probe_p2_f0048
+23.4367 shot armour_gallop_probe_p2_f0049
+23.4700 shot armour_gallop_probe_p2_f0050
+23.5033 shot armour_gallop_probe_p2_f0051
+23.5367 shot armour_gallop_probe_p2_f0052
+23.5700 shot armour_gallop_probe_p2_f0053
+23.6033 shot armour_gallop_probe_p2_f0054
+23.6367 shot armour_gallop_probe_p2_f0055
+23.6700 shot armour_gallop_probe_p2_f0056
+23.7033 shot armour_gallop_probe_p2_f0057
+23.7367 shot armour_gallop_probe_p2_f0058
+23.7700 shot armour_gallop_probe_p2_f0059
+23.8033 shot armour_gallop_probe_p2_f0060
+23.8367 shot armour_gallop_probe_p2_f0061
+23.8700 shot armour_gallop_probe_p2_f0062
+23.9033 shot armour_gallop_probe_p2_f0063
+23.9367 shot armour_gallop_probe_p2_f0064
+23.9700 shot armour_gallop_probe_p2_f0065
+24.0033 shot armour_gallop_probe_p2_f0066
+24.0367 shot armour_gallop_probe_p2_f0067
+24.0700 shot armour_gallop_probe_p2_f0068
+24.1033 shot armour_gallop_probe_p2_f0069
+24.1367 shot armour_gallop_probe_p2_f0070
+24.1700 shot armour_gallop_probe_p2_f0071
+24.2033 shot armour_gallop_probe_p2_f0072
+24.2367 shot armour_gallop_probe_p2_f0073
+24.2700 shot armour_gallop_probe_p2_f0074
+24.3033 shot armour_gallop_probe_p2_f0075
+24.3367 BSSwayStatus
+24.3567 BSSlomo 1
+24.4067 BSDrive 0 0 0 0
+25.9067 BSTeleport 0 0 100 0
+26.9067 BSSwayCam 150 620 190 150
+27.1067 BSDrive 1.0 0 0 6.5
+29.1067 BSSlomo 0.04
+29.1900 shot armour_gallop_probe_p3_f0001
+29.2233 shot armour_gallop_probe_p3_f0002
+29.2567 shot armour_gallop_probe_p3_f0003
+29.2900 shot armour_gallop_probe_p3_f0004
+29.3233 shot armour_gallop_probe_p3_f0005
+29.3567 shot armour_gallop_probe_p3_f0006
+29.3900 shot armour_gallop_probe_p3_f0007
+29.4233 shot armour_gallop_probe_p3_f0008
+29.4567 shot armour_gallop_probe_p3_f0009
+29.4900 shot armour_gallop_probe_p3_f0010
+29.5233 shot armour_gallop_probe_p3_f0011
+29.5567 shot armour_gallop_probe_p3_f0012
+29.5900 shot armour_gallop_probe_p3_f0013
+29.6233 shot armour_gallop_probe_p3_f0014
+29.6567 shot armour_gallop_probe_p3_f0015
+29.6900 shot armour_gallop_probe_p3_f0016
+29.7233 shot armour_gallop_probe_p3_f0017
+29.7567 shot armour_gallop_probe_p3_f0018
+29.7900 shot armour_gallop_probe_p3_f0019
+29.8233 shot armour_gallop_probe_p3_f0020
+29.8567 shot armour_gallop_probe_p3_f0021
+29.8900 shot armour_gallop_probe_p3_f0022
+29.9233 shot armour_gallop_probe_p3_f0023
+29.9567 shot armour_gallop_probe_p3_f0024
+29.9900 shot armour_gallop_probe_p3_f0025
+30.0233 shot armour_gallop_probe_p3_f0026
+30.0567 shot armour_gallop_probe_p3_f0027
+30.0900 shot armour_gallop_probe_p3_f0028
+30.1233 shot armour_gallop_probe_p3_f0029
+30.1567 shot armour_gallop_probe_p3_f0030
+30.1900 shot armour_gallop_probe_p3_f0031
+30.2233 shot armour_gallop_probe_p3_f0032
+30.2567 shot armour_gallop_probe_p3_f0033
+30.2900 shot armour_gallop_probe_p3_f0034
+30.3233 shot armour_gallop_probe_p3_f0035
+30.3567 shot armour_gallop_probe_p3_f0036
+30.3900 shot armour_gallop_probe_p3_f0037
+30.4233 shot armour_gallop_probe_p3_f0038
+30.4567 shot armour_gallop_probe_p3_f0039
+30.4900 shot armour_gallop_probe_p3_f0040
+30.5233 shot armour_gallop_probe_p3_f0041
+30.5567 shot armour_gallop_probe_p3_f0042
+30.5900 shot armour_gallop_probe_p3_f0043
+30.6233 shot armour_gallop_probe_p3_f0044
+30.6567 shot armour_gallop_probe_p3_f0045
+30.6900 shot armour_gallop_probe_p3_f0046
+30.7233 shot armour_gallop_probe_p3_f0047
+30.7567 shot armour_gallop_probe_p3_f0048
+30.7900 shot armour_gallop_probe_p3_f0049
+30.8233 shot armour_gallop_probe_p3_f0050
+30.8567 shot armour_gallop_probe_p3_f0051
+30.8900 shot armour_gallop_probe_p3_f0052
+30.9233 shot armour_gallop_probe_p3_f0053
+30.9567 shot armour_gallop_probe_p3_f0054
+30.9900 shot armour_gallop_probe_p3_f0055
+31.0233 shot armour_gallop_probe_p3_f0056
+31.0567 shot armour_gallop_probe_p3_f0057
+31.0900 shot armour_gallop_probe_p3_f0058
+31.1233 shot armour_gallop_probe_p3_f0059
+31.1567 shot armour_gallop_probe_p3_f0060
+31.1900 shot armour_gallop_probe_p3_f0061
+31.2233 shot armour_gallop_probe_p3_f0062
+31.2567 shot armour_gallop_probe_p3_f0063
+31.2900 shot armour_gallop_probe_p3_f0064
+31.3233 shot armour_gallop_probe_p3_f0065
+31.3567 shot armour_gallop_probe_p3_f0066
+31.3900 shot armour_gallop_probe_p3_f0067
+31.4233 shot armour_gallop_probe_p3_f0068
+31.4567 shot armour_gallop_probe_p3_f0069
+31.4900 shot armour_gallop_probe_p3_f0070
+31.5233 shot armour_gallop_probe_p3_f0071
+31.5567 shot armour_gallop_probe_p3_f0072
+31.5900 shot armour_gallop_probe_p3_f0073
+31.6233 shot armour_gallop_probe_p3_f0074
+31.6567 shot armour_gallop_probe_p3_f0075
+31.6900 BSSwayStatus
+31.7100 BSSlomo 1
+31.7600 BSDrive 0 0 0 0
+33.2600 BSTeleport 0 0 100 0
+34.2600 BSSwayCam 150 620 190 150
+34.4600 BSDrive 1.0 0 0 6.5
+36.4600 BSSlomo 0.04
+36.5433 shot armour_gallop_probe_p4_f0001
+36.5767 shot armour_gallop_probe_p4_f0002
+36.6100 shot armour_gallop_probe_p4_f0003
+36.6433 shot armour_gallop_probe_p4_f0004
+36.6767 shot armour_gallop_probe_p4_f0005
+36.7100 shot armour_gallop_probe_p4_f0006
+36.7433 shot armour_gallop_probe_p4_f0007
+36.7767 shot armour_gallop_probe_p4_f0008
+36.8100 shot armour_gallop_probe_p4_f0009
+36.8433 shot armour_gallop_probe_p4_f0010
+36.8767 shot armour_gallop_probe_p4_f0011
+36.9100 shot armour_gallop_probe_p4_f0012
+36.9433 shot armour_gallop_probe_p4_f0013
+36.9767 shot armour_gallop_probe_p4_f0014
+37.0100 shot armour_gallop_probe_p4_f0015
+37.0433 shot armour_gallop_probe_p4_f0016
+37.0767 shot armour_gallop_probe_p4_f0017
+37.1100 shot armour_gallop_probe_p4_f0018
+37.1433 shot armour_gallop_probe_p4_f0019
+37.1767 shot armour_gallop_probe_p4_f0020
+37.2100 shot armour_gallop_probe_p4_f0021
+37.2433 shot armour_gallop_probe_p4_f0022
+37.2767 shot armour_gallop_probe_p4_f0023
+37.3100 shot armour_gallop_probe_p4_f0024
+37.3433 shot armour_gallop_probe_p4_f0025
+37.3767 shot armour_gallop_probe_p4_f0026
+37.4100 shot armour_gallop_probe_p4_f0027
+37.4433 shot armour_gallop_probe_p4_f0028
+37.4767 shot armour_gallop_probe_p4_f0029
+37.5100 shot armour_gallop_probe_p4_f0030
+37.5433 shot armour_gallop_probe_p4_f0031
+37.5767 shot armour_gallop_probe_p4_f0032
+37.6100 shot armour_gallop_probe_p4_f0033
+37.6433 shot armour_gallop_probe_p4_f0034
+37.6767 shot armour_gallop_probe_p4_f0035
+37.7100 shot armour_gallop_probe_p4_f0036
+37.7433 shot armour_gallop_probe_p4_f0037
+37.7767 shot armour_gallop_probe_p4_f0038
+37.8100 shot armour_gallop_probe_p4_f0039
+37.8433 shot armour_gallop_probe_p4_f0040
+37.8767 shot armour_gallop_probe_p4_f0041
+37.9100 shot armour_gallop_probe_p4_f0042
+37.9433 shot armour_gallop_probe_p4_f0043
+37.9767 shot armour_gallop_probe_p4_f0044
+38.0100 shot armour_gallop_probe_p4_f0045
+38.0433 shot armour_gallop_probe_p4_f0046
+38.0767 shot armour_gallop_probe_p4_f0047
+38.1100 shot armour_gallop_probe_p4_f0048
+38.1433 shot armour_gallop_probe_p4_f0049
+38.1767 shot armour_gallop_probe_p4_f0050
+38.2100 shot armour_gallop_probe_p4_f0051
+38.2433 shot armour_gallop_probe_p4_f0052
+38.2767 shot armour_gallop_probe_p4_f0053
+38.3100 shot armour_gallop_probe_p4_f0054
+38.3433 shot armour_gallop_probe_p4_f0055
+38.3767 shot armour_gallop_probe_p4_f0056
+38.4100 shot armour_gallop_probe_p4_f0057
+38.4433 shot armour_gallop_probe_p4_f0058
+38.4767 shot armour_gallop_probe_p4_f0059
+38.5100 shot armour_gallop_probe_p4_f0060
+38.5433 shot armour_gallop_probe_p4_f0061
+38.5767 shot armour_gallop_probe_p4_f0062
+38.6100 shot armour_gallop_probe_p4_f0063
+38.6433 shot armour_gallop_probe_p4_f0064
+38.6767 shot armour_gallop_probe_p4_f0065
+38.7100 shot armour_gallop_probe_p4_f0066
+38.7433 shot armour_gallop_probe_p4_f0067
+38.7767 shot armour_gallop_probe_p4_f0068
+38.8100 shot armour_gallop_probe_p4_f0069
+38.8433 shot armour_gallop_probe_p4_f0070
+38.8767 shot armour_gallop_probe_p4_f0071
+38.9100 shot armour_gallop_probe_p4_f0072
+38.9433 shot armour_gallop_probe_p4_f0073
+38.9767 shot armour_gallop_probe_p4_f0074
+39.0100 shot armour_gallop_probe_p4_f0075
+39.0433 BSSwayStatus
+39.0633 BSSlomo 1
+39.1133 BSDrive 0 0 0 0
+40.6133 BSDismount
+42.6133 BSSwayCam 0 0 0 0
+42.9133 quit

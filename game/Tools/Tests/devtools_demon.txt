@@ -1,0 +1,53 @@
+# Read: every 'BSDevExpect ...: yes' (any NO is an error line), the last: BSDevExpect total.
+6.00 BSDev time own
+7.00 BSDev place demon_stone_longlook
+13.00 BSDevExpect at demon_stone_longlook 0.5 4411 200 1.0
+13.10 BSWhere
+13.40 shot devpanel_1_demon_stone_longlook
+13.50 BSDevExpect faces 10
+13.60 BSDemonExpect prompt none
+13.80 BSDemonGo stone1 1.8
+14.35 BSDemonExpect prompt Press
+14.50 BSDev place demon_stone_meadow
+20.50 BSDevExpect at demon_stone_meadow 0.5 3314 200 1.0
+20.60 BSWhere
+20.90 shot devpanel_2_demon_stone_meadow
+21.00 BSDevExpect faces 10
+21.10 BSDemonExpect prompt none
+21.30 BSDemonGo stone2 1.8
+21.85 BSDemonExpect prompt Press
+22.00 BSDev place demon_stone_barley
+28.00 BSDevExpect at demon_stone_barley 0.5 2410 200 1.0
+28.10 BSWhere
+28.40 shot devpanel_3_demon_stone_barley
+28.50 BSDevExpect faces 10
+28.60 BSDemonExpect prompt none
+28.80 BSDemonGo stone3 1.8
+29.35 BSDemonExpect prompt Press
+29.50 BSDev place demon_stone_hewnwood
+35.50 BSDevExpect at demon_stone_hewnwood 0.5 2909 200 1.0
+35.60 BSWhere
+35.90 shot devpanel_4_demon_stone_hewnwood
+36.00 BSDevExpect faces 10
+36.10 BSDemonExpect prompt none
+36.30 BSDemonGo stone4 1.8
+36.85 BSDemonExpect prompt Press
+37.00 BSDev place demon_stone_rimside
+43.00 BSDevExpect at demon_stone_rimside 0.5 1564 200 1.0
+43.10 BSWhere
+43.40 shot devpanel_5_demon_stone_rimside
+43.50 BSDevExpect faces 10
+43.60 BSDemonExpect prompt none
+43.80 BSDemonGo stone5 1.8
+44.35 BSDemonExpect prompt Press
+44.50 BSDev place demon_pentagram
+50.50 BSDevExpect at demon_pentagram 0.5 3230 100 0.4
+50.60 BSWhere
+50.90 shot devpanel_6_demon_pentagram
+51.00 BSDevExpect faces 10
+51.10 BSDemonExpect prompt none
+52.00 BSDevExpect button Places BSDev record visit demon_pentagram
+52.10 BSDevExpect button Story BSDev tour 10
+52.15 BSDevStatus
+52.45 BSDevExpect total 14
+52.95 quit

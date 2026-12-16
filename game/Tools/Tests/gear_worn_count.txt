@@ -1,0 +1,67 @@
+#      hero: 320 worn items, 320 components, 0 not made. The counts of the crowd move a little from run to run with
+0.50 BSUIShow all 0
+# ---- 1. one hero, bare but for the cloak: the cloak at its distances, going out and coming back
+1.00 BSWornAll it_fieldhands_shirt 0
+1.05 BSWornAll it_fieldhands_gloves 0
+1.10 BSWornAll it_fieldhands_trousers 0
+1.15 BSWornAll it_fieldhands_boots 0
+1.30 BSWorn it_roadwardens_cloak 1
+# 13 m: a component, drawn, with a shadow of its own
+1.50 BSSwayCam 200 1300 250 110
+2.70 BSWornCount
+2.80 shot gear_worn_count_0_one_hero_13_m
+# 17 m: the shadow is kept; 20 m: no shadow; 17 m again: still none (it starts only within 15 m)
+3.00 BSSwayCam 200 1700 250 110
+4.20 BSWornCount
+4.40 BSSwayCam 200 2000 250 110
+5.60 BSWornCount
+5.80 BSSwayCam 200 1700 250 110
+7.00 BSWornCount
+# 57 m: drawn; 63 m: a component, not drawn; 72 m: kept; 80 m: not made
+7.20 BSSwayCam 200 5700 250 110
+8.40 BSWornCount
+8.60 BSSwayCam 200 6300 250 110
+9.80 BSWornCount
+10.00 BSSwayCam 200 7200 250 110
+11.20 BSWornCount
+11.40 BSSwayCam 200 8000 250 110
+12.60 BSWornCount
+# back to 72 m slowly: not made there on the way back; 63 m: made again, not drawn; 57 m: drawn
+12.80 BSSwayCam 200 7900 250 110
+13.10 BSSwayCam 200 7800 250 110
+13.40 BSSwayCam 200 7700 250 110
+13.70 BSSwayCam 200 7600 250 110
+14.00 BSSwayCam 200 7500 250 110
+14.30 BSSwayCam 200 7400 250 110
+14.60 BSSwayCam 200 7300 250 110
+14.90 BSSwayCam 200 7200 250 110
+16.10 BSWornCount
+16.30 BSSwayCam 200 6300 250 110
+17.50 BSWornCount
+17.70 BSSwayCam 200 5700 250 110
+18.90 BSWornCount
+19.10 BSSwayCam 0 0 0 0
+19.30 BSWorn it_roadwardens_cloak 0
+# ---- 2. eighty AI players, as the game dresses them and then every hero in the cloak
+20.00 BSAISpawn 80
+20.30 BSLook 150 -32
+21.20 BSAILevel full
+35.00 BSWornCount
+35.50 shot gear_worn_count_1_square_as_dressed
+36.00 BSWornAll it_roadwardens_cloak 1
+38.00 BSWornCount
+38.50 shot gear_worn_count_2_square_cloaks
+39.00 BSSwayCam 150 3800 1300 100
+41.00 BSWornCount
+41.20 shot gear_worn_count_3_camera_40_m
+41.50 BSSwayCam 150 7200 2200 100
+43.50 BSWornCount
+43.70 shot gear_worn_count_4_camera_75_m
+44.00 BSSwayCam 150 11000 3300 100
+46.00 BSWornCount
+46.20 shot gear_worn_count_5_camera_115_m
+46.50 BSSwayCam 0 0 0 0
+48.50 BSWornCount
+49.00 BSWornAll it_roadwardens_cloak 0
+50.00 BSWornCount
+50.50 quit

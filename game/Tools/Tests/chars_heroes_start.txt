@@ -1,0 +1,135 @@
+# chars-update-001: the build 3.1 hero pictures' own steps and camera (Tools/Capture/shots.json, run heroes_start: each
+# body a knight in his starting gear on the Riftway road, 4.7 m from the front and the back), written by
+# Tools/Capture/capture.py --dry and renamed to this test; the War Pigs, whom build 3.1 did not have, from the side too.
+# Run (one window, about a minute and a half): python Tools/run_batch.py --name chars_heroes_start --test chars_heroes_start
+#      --zone --size 1920x1080 --timeout 420 --keep "rror|BSWhere"
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.80 BSDev goto -60000 34500 180
+3.80 BSWhere
+# ---- hero_light_elf_m_knight_start: Light elf man, Knight, in the class's starting gear, weapons stowed
+3.90 BSCombatClass cl_knight
+4.00 BSBody light_elf m cl_knight
+4.10 BSGear class 0
+4.20 BSLook 180 -6
+5.80 BSCombatWatch player 470 0 -3
+6.30 BSCombatWatch player 470 0 -3
+6.70 shot chars_heroes_hero_light_elf_m_knight_start__front
+7.20 BSCombatWatch player 470 180 -3
+7.60 shot chars_heroes_hero_light_elf_m_knight_start__back
+# ---- hero_light_elf_f_knight_start: Light elf woman, Knight, in the class's starting gear, weapons stowed
+7.70 BSCombatClass cl_knight
+7.80 BSBody light_elf f cl_knight
+7.90 BSGear class 0
+8.00 BSLook 180 -6
+9.60 BSCombatWatch player 470 0 -3
+10.10 BSCombatWatch player 470 0 -3
+10.50 shot chars_heroes_hero_light_elf_f_knight_start__front
+11.00 BSCombatWatch player 470 180 -3
+11.40 shot chars_heroes_hero_light_elf_f_knight_start__back
+# ---- hero_dark_elf_m_knight_start: Dark elf man, Knight, in the class's starting gear, weapons stowed
+11.50 BSCombatClass cl_knight
+11.60 BSBody dark_elf m cl_knight
+11.70 BSGear class 0
+11.80 BSLook 180 -6
+13.40 BSCombatWatch player 470 0 -3
+13.90 BSCombatWatch player 470 0 -3
+14.30 shot chars_heroes_hero_dark_elf_m_knight_start__front
+14.80 BSCombatWatch player 470 180 -3
+15.20 shot chars_heroes_hero_dark_elf_m_knight_start__back
+# ---- hero_dark_elf_f_knight_start: Dark elf woman, Knight, in the class's starting gear, weapons stowed
+15.30 BSCombatClass cl_knight
+15.40 BSBody dark_elf f cl_knight
+15.50 BSGear class 0
+15.60 BSLook 180 -6
+17.20 BSCombatWatch player 470 0 -3
+17.70 BSCombatWatch player 470 0 -3
+18.10 shot chars_heroes_hero_dark_elf_f_knight_start__front
+18.60 BSCombatWatch player 470 180 -3
+19.00 shot chars_heroes_hero_dark_elf_f_knight_start__back
+# ---- hero_human_m_knight_start: Human man, Knight, in the class's starting gear, weapons stowed
+19.10 BSCombatClass cl_knight
+19.20 BSBody human m cl_knight
+19.30 BSGear class 0
+19.40 BSLook 180 -6
+21.00 BSCombatWatch player 470 0 -3
+21.50 BSCombatWatch player 470 0 -3
+21.90 shot chars_heroes_hero_human_m_knight_start__front
+22.40 BSCombatWatch player 470 180 -3
+22.80 shot chars_heroes_hero_human_m_knight_start__back
+# ---- hero_human_f_knight_start: Human woman, Knight, in the class's starting gear, weapons stowed
+22.90 BSCombatClass cl_knight
+23.00 BSBody human f cl_knight
+23.10 BSGear class 0
+23.20 BSLook 180 -6
+24.80 BSCombatWatch player 470 0 -3
+25.30 BSCombatWatch player 470 0 -3
+25.70 shot chars_heroes_hero_human_f_knight_start__front
+26.20 BSCombatWatch player 470 180 -3
+26.60 shot chars_heroes_hero_human_f_knight_start__back
+# ---- hero_orc_m_knight_start: Orc man, Knight, in the class's starting gear, weapons stowed
+26.70 BSCombatClass cl_knight
+26.80 BSBody orc m cl_knight
+26.90 BSGear class 0
+27.00 BSLook 180 -6
+28.60 BSCombatWatch player 470 0 -3
+29.10 BSCombatWatch player 470 0 -3
+29.50 shot chars_heroes_hero_orc_m_knight_start__front
+30.00 BSCombatWatch player 470 180 -3
+30.40 shot chars_heroes_hero_orc_m_knight_start__back
+# ---- hero_orc_f_knight_start: Orc woman, Knight, in the class's starting gear, weapons stowed
+30.50 BSCombatClass cl_knight
+30.60 BSBody orc f cl_knight
+30.70 BSGear class 0
+30.80 BSLook 180 -6
+32.40 BSCombatWatch player 470 0 -3
+32.90 BSCombatWatch player 470 0 -3
+33.30 shot chars_heroes_hero_orc_f_knight_start__front
+33.80 BSCombatWatch player 470 180 -3
+34.20 shot chars_heroes_hero_orc_f_knight_start__back
+# ---- hero_draconid_m_knight_start: Draconid man, Knight, in the class's starting gear, weapons stowed
+34.30 BSCombatClass cl_knight
+34.40 BSBody draconid m cl_knight
+34.50 BSGear class 0
+34.60 BSLook 180 -6
+36.20 BSCombatWatch player 470 0 -3
+36.70 BSCombatWatch player 470 0 -3
+37.10 shot chars_heroes_hero_draconid_m_knight_start__front
+37.60 BSCombatWatch player 470 180 -3
+38.00 shot chars_heroes_hero_draconid_m_knight_start__back
+# ---- hero_draconid_f_knight_start: Draconid woman, Knight, in the class's starting gear, weapons stowed
+38.10 BSCombatClass cl_knight
+38.20 BSBody draconid f cl_knight
+38.30 BSGear class 0
+38.40 BSLook 180 -6
+40.00 BSCombatWatch player 470 0 -3
+40.50 BSCombatWatch player 470 0 -3
+40.90 shot chars_heroes_hero_draconid_f_knight_start__front
+41.40 BSCombatWatch player 470 180 -3
+41.80 shot chars_heroes_hero_draconid_f_knight_start__back
+# ---- hero_warpig_m_knight_start: War pig man, Knight, in the class's starting gear, weapons stowed
+41.90 BSCombatClass cl_knight
+42.00 BSBody warpig m cl_knight
+42.10 BSGear class 0
+42.20 BSLook 180 -6
+43.80 BSCombatWatch player 470 0 -3
+44.30 BSCombatWatch player 470 0 -3
+44.70 shot chars_heroes_hero_warpig_m_knight_start__front
+45.20 BSCombatWatch player 470 180 -3
+45.60 shot chars_heroes_hero_warpig_m_knight_start__back
+45.70 BSCombatWatch player 470 90 -3
+46.10 shot chars_heroes_hero_warpig_m_knight_start__side
+# ---- hero_warpig_f_knight_start: War pig woman, Knight, in the class's starting gear, weapons stowed
+46.30 BSCombatClass cl_knight
+46.40 BSBody warpig f cl_knight
+46.50 BSGear class 0
+46.60 BSLook 180 -6
+48.20 BSCombatWatch player 470 0 -3
+48.70 BSCombatWatch player 470 0 -3
+49.10 shot chars_heroes_hero_warpig_f_knight_start__front
+49.60 BSCombatWatch player 470 180 -3
+50.00 shot chars_heroes_hero_warpig_f_knight_start__back
+50.10 BSCombatWatch player 470 90 -3
+50.50 shot chars_heroes_hero_warpig_f_knight_start__side
+51.60 quit

@@ -1,0 +1,50 @@
+# Online: the fall's credit across a dash that ends in the air (lane online, 10 Dec 2026). The FIRST client's script.
+# heroes: Saelis,dark_elf,m,cl_skirmisher | Vaenor,orc,m,cl_archer
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_fall_dash -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_fall_dash -Headless -Lag 200 -Loss 5
+# After a long frame of a client in a fall, the server moves the fall's record on by the time his client lost, at most
+# 1 s in one time in the air (UBSHeroMovementComponent, AirLostCredit; online_fall). A dash the server runs ends the
+# air's records, and one that ends in the air begins a new record with the next move. Before 8 Dec that new record gave
+# a new second (the judge's second read of stage 3's leftovers); now what one time in the air has used is kept until he
+# is known to be out of the air (AirLostUsed). No test put a dash's end in the air: this one does.
+# Saelis (a skirmisher, as in online_dash) is set 170 m over the Riftway. His client stands still once for 0.6 s
+# (about half a second credited), then Slip Step carries him 8 m ahead in the air (the server runs it, his client shows
+# it), and the dash ends in the air. Three more stalls of 0.6 s follow in the same fall. The credit across the whole fall
+# stays at 1 s at most (with a new second after the dash it would come to about 1.5 s): air_lost_ms since the mark over
+# 900 and under 1001, and the rest of the fall refused and counted (air over 0), every counted refusal for the air, and
+# the server pulls him down to its line of the fall (air_pulled over 0). He comes down to the road, about 8 m ahead of
+# where he was set, on all three machines. The placing comes 1.6 s before the first stall, as in online_fall (the server
+# waits for his client to take the place first).
+# After the dash: the server's run of it ended with him in the air (dash_end_air rose by 1), and what this time in the
+# air had used of its credit is kept: air_used_ms has not fallen since fd_mid (fd_used; a count begun anew at the dash
+# would lose what fd_mid credited, 475 to 478 ms in round 177, and gain less than that before 9.15). The
+# credit between the dash's end and the next stall is judged on a clean line only (_clean): under 200 ms of delay and 5
+# percent loss, 341 ms more were credited there in fd177lag (10 Dec 2026), within the 1 s all the same. After the
+# pull-down, the moves his client made before it heard of it are set right without a count (pull_quiet over 0).
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+3.1 BSNetPeopleWait falldash_bodies_a
+3.2 BSNetStartTogether 2
+4.0 BSNetPlace -55000 33300 ground 180
+4.2 BSNetPlaceOther -55000 33700 ground 180
+5.0 BSLook 180 -12
+5.05 BSNetAim ahead
+5.1 BSNetGuard fd_before who=Saelis
+# (A fall of 25 metres kills since 12 Dec 2026. This test measures his moves and his landing, so he is kept alive.)
+5.2 BSNetUndying 1
+5.3 BSNetPlace -55000 33300 20200 180
+6.9 BSNetStall 0.6
+7.75 BSNetGuard fd_mid who=Saelis since=fd_before refused_since=0 air_lost_ms_over_since=200 air_lost_ms_under_since=800
+8.0 BSCombatUse 2
+9.1 BSNetGuard fd_after_dash who=Saelis since=fd_before refused_since=0 dash_end_air_since=1 air_lost_ms_clean_under_since=800
+9.15 BSNetGuard fd_used who=Saelis since=fd_mid air_used_ms_over_since=-1
+9.3 BSNetStall 0.6
+10.3 BSNetStall 0.6
+11.3 BSNetStall 0.6
+12.5 BSNetRequests fd_dash combat.dash_shown_taken=1 combat.dash_shown_unknown=0
+16.0 BSNetSee fd_landed who=Saelis mode=walking x_over=-56300 x_under=-55300 y_over=32800 y_under=33800 z_under=3400
+16.2 BSNetGuard fd_guard who=Saelis since=fd_before air_over_since=0 air_pulled_over_since=0 pull_quiet_over_since=0 speed_since=0 wall_since=0 ground_since=0 water_since=0 mode_since=0 apart_since=0 air_lost_ms_over_since=900 air_lost_ms_under_since=1001
+16.4 BSNetSeeWait fd_landed
+17.0 BSNetShot online_fall_dash_01_landed
+17.2 BSNetStartTogether 2
+18.0 quit

@@ -1,0 +1,89 @@
+# Read: "pushing against a thing: <name> at x=... y=..." with x over 99900 (behind the gate); "BSAIPlaces: <name> comes
+0.5   BSUIScale 1.0
+1.8   BSAIWayLog 1
+2.0   BSAISpawn 0
+2.5   BSAITeleportXY 99225 -40721
+2.8   BSAIFace -13
+3.0   BSLook -13 -8
+3.2   BSAIDebug 1
+3.4   BSDev time noon
+12.0  BSWhere
+12.2  BSAINear 6000
+12.4  BSAIPlacesLook noon_a
+12.6  BSAIPopulation
+13.0  shot l8_gate_find_01_noon_at_the_gate
+13.5  BSAILookFromAbs 99300 -40450 22900 100700 -41100 20700 60 0.5 0.5
+17.0  shot l8_gate_find_02_noon_behind_the_gate_from_above
+17.5  BSAILookFromAbs 98400 -40200 26500 105000 -42300 20600 60 0.5 0.5
+21.0  shot l8_gate_find_03_noon_the_closed_terrace_from_above
+21.5  BSAIWatchOff
+22.0  BSLook -13 -8
+40.0  BSAINear 6000
+40.2  BSAIPlacesLook noon_b
+41.0  shot l8_gate_find_04_noon_later
+60.0  BSAINear 6000
+60.2  BSAIPlacesLook noon_c
+60.4  BSAIPopulation
+61.0  shot l8_gate_find_05_noon_later_still
+# Ten minutes of the crowd's day at once.
+62.0  BSAIFastForward 600
+63.0  BSDev time golden
+75.0  BSAINear 6000
+75.2  BSAIPlacesLook golden_a
+75.4  BSAIPopulation
+76.0  shot l8_gate_find_06_golden_at_the_gate
+76.5  BSAILookFromAbs 99300 -40450 22900 100700 -41100 20700 60 0.5 0.5
+80.0  shot l8_gate_find_07_golden_behind_the_gate_from_above
+80.5  BSAILookFromAbs 98400 -40200 26500 105000 -42300 20600 60 0.5 0.5
+84.0  shot l8_gate_find_08_golden_the_closed_terrace_from_above
+84.5  BSAIWatchOff
+85.0  BSLook -13 -8
+105.0 BSAINear 6000
+105.2 BSAIPlacesLook golden_b
+106.0 shot l8_gate_find_09_golden_later
+125.0 BSAINear 6000
+125.2 BSAIPlacesLook golden_c
+125.4 BSAIPopulation
+126.0 shot l8_gate_find_10_golden_later_still
+127.0 BSAIFastForward 900
+128.0 BSDev time dusk
+140.0 BSAINear 6000
+140.2 BSAIPlacesLook dusk_a
+140.4 BSAIPopulation
+141.0 shot l8_gate_find_11_dusk_at_the_gate
+141.5 BSAILookFromAbs 99300 -40450 22900 100700 -41100 20700 60 0.5 0.5
+145.0 shot l8_gate_find_12_dusk_behind_the_gate_from_above
+145.5 BSAILookFromAbs 98400 -40200 26500 105000 -42300 20600 60 0.5 0.5
+149.0 shot l8_gate_find_13_dusk_the_closed_terrace_from_above
+149.5 BSAIWatchOff
+150.0 BSLook -13 -8
+170.0 BSAINear 6000
+170.2 BSAIPlacesLook dusk_b
+171.0 shot l8_gate_find_14_dusk_later
+190.0 BSAINear 6000
+190.2 BSAIPlacesLook dusk_c
+190.4 BSAIPopulation
+191.0 shot l8_gate_find_15_dusk_later_still
+192.0 BSAIFastForward 900
+193.0 BSDev time last_light
+205.0 BSAINear 6000
+205.2 BSAIPlacesLook last_a
+205.4 BSAIPopulation
+206.0 shot l8_gate_find_16_last_light_at_the_gate
+206.5 BSAILookFromAbs 99300 -40450 22900 100700 -41100 20700 60 0.5 0.5
+210.0 shot l8_gate_find_17_last_light_behind_the_gate_from_above
+210.5 BSAILookFromAbs 98400 -40200 26500 105000 -42300 20600 60 0.5 0.5
+214.0 shot l8_gate_find_18_last_light_the_closed_terrace_from_above
+214.5 BSAIWatchOff
+215.0 BSLook -13 -8
+235.0 BSAINear 6000
+235.2 BSAIPlacesLook last_b
+236.0 shot l8_gate_find_19_last_light_later
+255.0 BSAINear 6000
+255.2 BSAIPlacesLook last_c
+255.4 BSAIPopulation
+256.0 shot l8_gate_find_20_last_light_later_still
+# The ways' ground, as a check of what the routes are (the line of every way, a lane to either side).
+257.0 BSAIGroundScan 250 0
+262.0 BSAIExpectPlaces 0
+263.0 quit

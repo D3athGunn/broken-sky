@@ -1,0 +1,225 @@
+# The Niagara effects of the mender's four skills, as film strips: a picture every thirtieth of a second (written by Tools/VFX/make_look_test.py).
+# Each skill as in the capture list's shot: the Riftway road, the same boars, the camera behind the hero.
+# What to keep: BSVfxNiagara lines, Effects: Niagara lines, every Error. Pictures: Saved/Tests/vfx_film_mender_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name vfxlook --test vfx_film_mender --zone --timeout 900 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSDev goto -60000 34500 180
+3.90 BSVfxNiagara
+# dawn_spark
+4.00 BSSlomo 1
+4.10 BSCombatWatchOff
+4.20 BSCombatEscape
+4.30 BSCombatClear
+4.40 BSCombatClass cl_mender
+4.50 BSBody human m cl_mender
+4.60 BSCombatLevel 10
+4.70 BSCombatHealth 999
+4.90 BSDev goto -60000 34500 180
+6.90 BSStop
+7.00 BSCombatSpawn cr_furrow_boar 2000 0
+8.00 BSCombatTargetNearest cr_furrow_boar 3000
+8.10 BSCombatFaceTarget
+8.40 BSLook 165 -14
+8.80 BSSlomo 0.04
+8.82 BSCombatUse 1
+8.820 shot vfx_film_mender_1_dawn_spark_01_000
+8.853 shot vfx_film_mender_1_dawn_spark_02_003
+8.887 shot vfx_film_mender_1_dawn_spark_03_007
+8.920 shot vfx_film_mender_1_dawn_spark_04_010
+8.953 shot vfx_film_mender_1_dawn_spark_05_013
+8.987 shot vfx_film_mender_1_dawn_spark_06_017
+9.020 shot vfx_film_mender_1_dawn_spark_07_020
+9.053 shot vfx_film_mender_1_dawn_spark_08_023
+9.087 shot vfx_film_mender_1_dawn_spark_09_027
+9.120 shot vfx_film_mender_1_dawn_spark_10_030
+9.153 shot vfx_film_mender_1_dawn_spark_11_033
+9.187 shot vfx_film_mender_1_dawn_spark_12_037
+9.220 shot vfx_film_mender_1_dawn_spark_13_040
+9.253 shot vfx_film_mender_1_dawn_spark_14_043
+9.287 shot vfx_film_mender_1_dawn_spark_15_047
+9.320 shot vfx_film_mender_1_dawn_spark_16_050
+9.353 shot vfx_film_mender_1_dawn_spark_17_053
+9.387 shot vfx_film_mender_1_dawn_spark_18_057
+9.420 shot vfx_film_mender_1_dawn_spark_19_060
+9.453 shot vfx_film_mender_1_dawn_spark_20_063
+9.487 shot vfx_film_mender_1_dawn_spark_21_067
+9.520 shot vfx_film_mender_1_dawn_spark_22_070
+9.553 shot vfx_film_mender_1_dawn_spark_23_073
+9.587 shot vfx_film_mender_1_dawn_spark_24_077
+9.620 shot vfx_film_mender_1_dawn_spark_25_080
+9.653 shot vfx_film_mender_1_dawn_spark_26_083
+9.687 shot vfx_film_mender_1_dawn_spark_27_087
+9.720 shot vfx_film_mender_1_dawn_spark_28_090
+9.753 shot vfx_film_mender_1_dawn_spark_29_093
+9.787 shot vfx_film_mender_1_dawn_spark_30_097
+9.820 shot vfx_film_mender_1_dawn_spark_31_100
+9.90 BSSlomo 1
+10.20 BSVfxNiagara
+# mending_light
+10.30 BSSlomo 1
+10.40 BSCombatWatchOff
+10.50 BSCombatEscape
+10.60 BSCombatClear
+10.70 BSCombatClass cl_mender
+10.80 BSBody human m cl_mender
+10.90 BSCombatLevel 10
+11.00 BSCombatHealth 999
+11.20 BSDev goto -60000 34500 180
+13.20 BSStop
+13.30 BSCombatSpawn cr_furrow_boar 400 0
+14.30 BSCombatTargetNearest cr_furrow_boar 3000
+14.40 BSCombatFaceTarget
+14.50 BSCombatHealth 40
+14.80 BSLook 165 -14
+15.20 BSSlomo 0.04
+15.22 BSCombatUse 2
+16.820 shot vfx_film_mender_2_mending_light_01_160
+16.853 shot vfx_film_mender_2_mending_light_02_163
+16.887 shot vfx_film_mender_2_mending_light_03_167
+16.920 shot vfx_film_mender_2_mending_light_04_170
+16.953 shot vfx_film_mender_2_mending_light_05_173
+16.987 shot vfx_film_mender_2_mending_light_06_177
+17.020 shot vfx_film_mender_2_mending_light_07_180
+17.053 shot vfx_film_mender_2_mending_light_08_183
+17.087 shot vfx_film_mender_2_mending_light_09_187
+17.120 shot vfx_film_mender_2_mending_light_10_190
+17.153 shot vfx_film_mender_2_mending_light_11_193
+17.187 shot vfx_film_mender_2_mending_light_12_197
+17.220 shot vfx_film_mender_2_mending_light_13_200
+17.253 shot vfx_film_mender_2_mending_light_14_203
+17.287 shot vfx_film_mender_2_mending_light_15_207
+17.320 shot vfx_film_mender_2_mending_light_16_210
+17.353 shot vfx_film_mender_2_mending_light_17_213
+17.387 shot vfx_film_mender_2_mending_light_18_217
+17.420 shot vfx_film_mender_2_mending_light_19_220
+17.453 shot vfx_film_mender_2_mending_light_20_223
+17.487 shot vfx_film_mender_2_mending_light_21_227
+17.520 shot vfx_film_mender_2_mending_light_22_230
+17.553 shot vfx_film_mender_2_mending_light_23_233
+17.587 shot vfx_film_mender_2_mending_light_24_237
+17.620 shot vfx_film_mender_2_mending_light_25_240
+17.653 shot vfx_film_mender_2_mending_light_26_243
+17.687 shot vfx_film_mender_2_mending_light_27_247
+17.720 shot vfx_film_mender_2_mending_light_28_250
+17.753 shot vfx_film_mender_2_mending_light_29_253
+17.787 shot vfx_film_mender_2_mending_light_30_257
+17.820 shot vfx_film_mender_2_mending_light_31_260
+17.853 shot vfx_film_mender_2_mending_light_32_263
+17.887 shot vfx_film_mender_2_mending_light_33_267
+17.920 shot vfx_film_mender_2_mending_light_34_270
+17.953 shot vfx_film_mender_2_mending_light_35_273
+17.987 shot vfx_film_mender_2_mending_light_36_277
+18.020 shot vfx_film_mender_2_mending_light_37_280
+18.10 BSSlomo 1
+18.40 BSVfxNiagara
+# quiet_ground
+18.50 BSSlomo 1
+18.60 BSCombatWatchOff
+18.70 BSCombatEscape
+18.80 BSCombatClear
+18.90 BSCombatClass cl_mender
+19.00 BSBody human m cl_mender
+19.10 BSCombatLevel 10
+19.20 BSCombatHealth 999
+19.40 BSDev goto -60000 34500 180
+21.40 BSStop
+21.50 BSCombatSpawn cr_furrow_boar 250 0
+22.50 BSCombatTargetNearest cr_furrow_boar 3000
+22.60 BSCombatFaceTarget
+22.90 BSLook 165 -14
+23.30 BSSlomo 0.04
+23.32 BSCombatUse 3
+23.320 shot vfx_film_mender_3_quiet_ground_01_000
+23.353 shot vfx_film_mender_3_quiet_ground_02_003
+23.387 shot vfx_film_mender_3_quiet_ground_03_007
+23.420 shot vfx_film_mender_3_quiet_ground_04_010
+23.453 shot vfx_film_mender_3_quiet_ground_05_013
+23.487 shot vfx_film_mender_3_quiet_ground_06_017
+23.520 shot vfx_film_mender_3_quiet_ground_07_020
+23.553 shot vfx_film_mender_3_quiet_ground_08_023
+23.587 shot vfx_film_mender_3_quiet_ground_09_027
+23.620 shot vfx_film_mender_3_quiet_ground_10_030
+23.653 shot vfx_film_mender_3_quiet_ground_11_033
+23.687 shot vfx_film_mender_3_quiet_ground_12_037
+23.720 shot vfx_film_mender_3_quiet_ground_13_040
+23.753 shot vfx_film_mender_3_quiet_ground_14_043
+23.787 shot vfx_film_mender_3_quiet_ground_15_047
+23.820 shot vfx_film_mender_3_quiet_ground_16_050
+23.853 shot vfx_film_mender_3_quiet_ground_17_053
+23.887 shot vfx_film_mender_3_quiet_ground_18_057
+23.920 shot vfx_film_mender_3_quiet_ground_19_060
+23.953 shot vfx_film_mender_3_quiet_ground_20_063
+23.987 shot vfx_film_mender_3_quiet_ground_21_067
+24.020 shot vfx_film_mender_3_quiet_ground_22_070
+24.053 shot vfx_film_mender_3_quiet_ground_23_073
+24.087 shot vfx_film_mender_3_quiet_ground_24_077
+24.120 shot vfx_film_mender_3_quiet_ground_25_080
+24.153 shot vfx_film_mender_3_quiet_ground_26_083
+24.187 shot vfx_film_mender_3_quiet_ground_27_087
+24.220 shot vfx_film_mender_3_quiet_ground_28_090
+24.253 shot vfx_film_mender_3_quiet_ground_29_093
+24.287 shot vfx_film_mender_3_quiet_ground_30_097
+24.320 shot vfx_film_mender_3_quiet_ground_31_100
+24.353 shot vfx_film_mender_3_quiet_ground_32_103
+24.387 shot vfx_film_mender_3_quiet_ground_33_107
+24.420 shot vfx_film_mender_3_quiet_ground_34_110
+24.453 shot vfx_film_mender_3_quiet_ground_35_113
+24.487 shot vfx_film_mender_3_quiet_ground_36_117
+24.520 shot vfx_film_mender_3_quiet_ground_37_120
+24.60 BSSlomo 1
+24.90 BSVfxNiagara
+# warding_glow
+25.00 BSSlomo 1
+25.10 BSCombatWatchOff
+25.20 BSCombatEscape
+25.30 BSCombatClear
+25.40 BSCombatClass cl_mender
+25.50 BSBody human m cl_mender
+25.60 BSCombatLevel 10
+25.70 BSCombatHealth 999
+25.90 BSDev goto -60000 34500 180
+27.90 BSStop
+28.00 BSCombatSpawn cr_furrow_boar 400 0
+29.00 BSCombatTargetNearest cr_furrow_boar 3000
+29.10 BSCombatFaceTarget
+29.20 BSCombatHealth 40
+29.50 BSLook 165 -14
+29.90 BSSlomo 0.04
+29.92 BSCombatUse 4
+29.920 shot vfx_film_mender_4_warding_glow_01_000
+29.953 shot vfx_film_mender_4_warding_glow_02_003
+29.987 shot vfx_film_mender_4_warding_glow_03_007
+30.020 shot vfx_film_mender_4_warding_glow_04_010
+30.053 shot vfx_film_mender_4_warding_glow_05_013
+30.087 shot vfx_film_mender_4_warding_glow_06_017
+30.120 shot vfx_film_mender_4_warding_glow_07_020
+30.153 shot vfx_film_mender_4_warding_glow_08_023
+30.187 shot vfx_film_mender_4_warding_glow_09_027
+30.220 shot vfx_film_mender_4_warding_glow_10_030
+30.253 shot vfx_film_mender_4_warding_glow_11_033
+30.287 shot vfx_film_mender_4_warding_glow_12_037
+30.320 shot vfx_film_mender_4_warding_glow_13_040
+30.353 shot vfx_film_mender_4_warding_glow_14_043
+30.387 shot vfx_film_mender_4_warding_glow_15_047
+30.420 shot vfx_film_mender_4_warding_glow_16_050
+30.453 shot vfx_film_mender_4_warding_glow_17_053
+30.487 shot vfx_film_mender_4_warding_glow_18_057
+30.520 shot vfx_film_mender_4_warding_glow_19_060
+30.553 shot vfx_film_mender_4_warding_glow_20_063
+30.587 shot vfx_film_mender_4_warding_glow_21_067
+30.620 shot vfx_film_mender_4_warding_glow_22_070
+30.653 shot vfx_film_mender_4_warding_glow_23_073
+30.687 shot vfx_film_mender_4_warding_glow_24_077
+30.720 shot vfx_film_mender_4_warding_glow_25_080
+30.753 shot vfx_film_mender_4_warding_glow_26_083
+30.787 shot vfx_film_mender_4_warding_glow_27_087
+30.820 shot vfx_film_mender_4_warding_glow_28_090
+30.853 shot vfx_film_mender_4_warding_glow_29_093
+30.887 shot vfx_film_mender_4_warding_glow_30_097
+30.920 shot vfx_film_mender_4_warding_glow_31_100
+31.00 BSSlomo 1
+31.30 BSVfxNiagara
+31.80 quit

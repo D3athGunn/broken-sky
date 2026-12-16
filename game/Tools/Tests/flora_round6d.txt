@@ -1,0 +1,32 @@
+# Run: python Tools/run_batch.py --name flora6d --test flora_round6d --zone --timeout 400 --keep "^BSWhere|^BSPerf"
+0.5 BSUIShow all 0
+# 01 the open meadow from the saddle, across to the rift
+3.0 BSCombatClear
+3.2 BSAITeleportXY -60000 34500
+3.6 BSMount RidingHorse
+4.2 BSLook 78 -3
+4.6 BSPerf 3
+8.2 BSWhere
+8.6 shot flora_round6d_01_the_meadow_from_the_saddle_to_the_rift
+# 02 the same meadow the other way
+9.2 BSLook -102 -3
+12.8 BSWhere
+13.2 shot flora_round6d_02_the_meadow_from_the_saddle_the_other_way
+# 03 the barley field as in the photo's still 10, framing a (the camera 6.5 m off, along 67, 3 degrees down, 55 across)
+13.8 BSDismount
+14.2 BSTeleport -115000 30500 2200 97
+14.6 BSPhotoCamLooking 67 -3 650 55 300
+18.4 BSWhere
+18.8 shot flora_round6d_03_the_barley_as_in_still_10
+# 04 the same field from fifty metres (red and blue must read)
+19.4 BSPhotoCamLooking 67 -2 5000 60 300
+23.0 BSWhere
+23.4 shot flora_round6d_04_the_barley_from_50_m
+# 05 the barley from the saddle along its furrows
+24.0 BSPhotoOff
+24.3 BSAITeleportXY -108000 31000
+24.7 BSMount RidingHorse
+25.3 BSLook 0 -4
+25.6 BSPerf 3
+29.2 BSWhere
+29.6 shot flora_round6d_05_the_barley_from_the_saddle

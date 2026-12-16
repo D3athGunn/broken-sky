@@ -1,0 +1,67 @@
+# Combat, those that follow: a Furrowling trots after the nearest Furrow Boar, scatters when the boar is drawn into
+# a fight and comes back when the boar is home again; Glade Sheep shuffle away from a rider; the Lost Lamb, told to
+# follow the hero (BSCombatFollow, which calls ABSCreature::FollowUnit), walks after him, stops to eat while he
+# rides, and walks on when he is on foot again. About 75 seconds.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_follow.txt
+1.0 BSCombatLog 1
+1.0 BSCombatDebug 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 200 -20
+1.4 BSAIZoom -3
+1.5 BSCombatClass cl_archer
+# The boar 22 m ahead, the furrowling 14 m to its right: both outside the furrowling's 13 m of watching the hero.
+2.0 BSCombatSpawn cr_furrow_boar 2200 0
+2.1 BSCombatSpawn cr_furrowling 2200 1400
+4.0 BSCombatStatus
+10.0 BSCombatStatus
+10.2 shot combat_follow_01_furrowling_beside_the_boar
+# One arrow draws the boar into a fight: the furrowling scatters. The archer runs; the boar turns back at its leash.
+10.5 BSCombatTargetNearest cr_furrow_boar 4000
+10.6 BSCombatFaceTarget
+10.7 BSCombatUse 1
+10.8 BSCombatAuto 0
+12.4 BSCombatStatus
+12.5 BSAIFace 0
+12.5 BSLook 0 -20
+12.6 BSDrive 1 0 0 6
+19.5 BSCombatStatus
+# The boar is home and the furrowling beside it again.
+30.0 BSCombatStatus
+30.2 BSLook 180 -16
+30.4 shot combat_follow_02_together_again
+
+# ---- Sheep and a rider.
+31.0 BSCombatClear
+31.1 BSCombatEscape
+31.2 BSTeleport 3000 6000 100 180
+31.4 BSLook 200 -20
+31.6 BSCombatCamp cr_glade_sheep 4 400 1800
+34.0 BSCombatStatus
+34.2 BSMount
+36.5 BSDrive 1 0 0 0.9
+39.0 BSCombatStatus
+39.2 shot combat_follow_03_sheep_shuffle
+42.0 BSCombatStatus
+42.2 BSDismount
+
+# ---- The Lost Lamb follows.
+44.5 BSCombatClear
+44.6 BSTeleport 3000 3000 100 180
+44.8 BSLook 200 -20
+45.0 BSCombatSpawn cr_lost_lamb 500 0
+46.0 BSCombatFollow cr_lost_lamb 1
+# 18 m on at a run: the lamb comes after at its walk.
+46.2 BSDrive 1 0 0 3.0
+49.5 BSCombatStatus
+56.0 BSCombatStatus
+56.2 shot combat_follow_04_lamb_at_heel
+# He rides 20 m: it stops and eats. On foot again, it comes.
+56.5 BSMount
+58.8 BSDrive 1 0 0 2.0
+62.5 BSCombatStatus
+62.7 shot combat_follow_05_lamb_waits
+63.0 BSDismount
+72.0 BSCombatStatus
+72.2 BSCombatFollow cr_lost_lamb 0
+73.0 BSCombatStatus
+73.5 quit

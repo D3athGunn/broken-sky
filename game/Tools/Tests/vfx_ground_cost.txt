@@ -1,0 +1,188 @@
+0.50 BSUIScale 1.0
+1.00 BSAIStats 1
+3.00 BSTeleport -138270 51472 1400 129
+5.50 BSLook 129 -10
+5.60 BSVfxShakeOn 0
+5.70 BSVfxHoldOn 0
+9.00 BSVfxCasters 10 0
+# ---- the game's own camera, Low
+9.50 BSSwayCam 0 0
+9.60 BSGraphicsPreset 0
+9.70 BSGraphics
+14.70 BSVfxGroundMode
+14.80 BSPerf 8
+23.60 bs.fx.GroundOld 0
+23.70 BSVfxCasters 10 14 2
+26.20 BSVfxGroundMode
+26.25 BSPerf 8
+34.55 BSVfxGroundMode
+34.85 shot vfx_ground_cost_game_low_projected
+38.20 BSVfxStats 0
+39.90 bs.fx.GroundOld 1
+40.00 BSVfxCasters 10 14 2
+42.50 BSVfxGroundMode
+42.55 BSPerf 8
+50.85 BSVfxGroundMode
+51.15 shot vfx_ground_cost_game_low_old
+54.50 BSVfxStats 0
+56.20 bs.fx.GroundOld 0
+56.30 BSVfxCasters 10 14 2
+58.80 BSVfxGroundMode
+58.85 BSPerf 8
+67.15 BSVfxGroundMode
+70.80 BSVfxStats 0
+72.50 bs.fx.GroundOld 1
+72.60 BSVfxCasters 10 14 2
+75.10 BSVfxGroundMode
+75.15 BSPerf 8
+83.45 BSVfxGroundMode
+87.10 BSVfxStats 0
+88.80 bs.fx.GroundOld 0
+88.90 BSVfxCasters 10 14 2
+91.40 BSVfxGroundMode
+91.45 BSPerf 8
+99.75 BSVfxGroundMode
+103.40 BSVfxStats 0
+105.10 bs.fx.GroundOld 1
+105.20 BSVfxCasters 10 14 2
+107.70 BSVfxGroundMode
+107.75 BSPerf 8
+116.05 BSVfxGroundMode
+119.70 BSVfxStats 0
+# ---- the game's own camera, Epic
+121.70 BSSwayCam 0 0
+121.80 BSGraphicsPreset 3
+121.90 BSGraphics
+126.90 BSVfxGroundMode
+127.00 BSPerf 8
+135.80 bs.fx.GroundOld 0
+135.90 BSVfxCasters 10 14 2
+138.40 BSVfxGroundMode
+138.45 BSPerf 8
+146.75 BSVfxGroundMode
+147.05 shot vfx_ground_cost_game_epic_projected
+150.40 BSVfxStats 0
+152.10 bs.fx.GroundOld 1
+152.20 BSVfxCasters 10 14 2
+154.70 BSVfxGroundMode
+154.75 BSPerf 8
+163.05 BSVfxGroundMode
+163.35 shot vfx_ground_cost_game_epic_old
+166.70 BSVfxStats 0
+168.40 bs.fx.GroundOld 0
+168.50 BSVfxCasters 10 14 2
+171.00 BSVfxGroundMode
+171.05 BSPerf 8
+179.35 BSVfxGroundMode
+183.00 BSVfxStats 0
+184.70 bs.fx.GroundOld 1
+184.80 BSVfxCasters 10 14 2
+187.30 BSVfxGroundMode
+187.35 BSPerf 8
+195.65 BSVfxGroundMode
+199.30 BSVfxStats 0
+201.00 bs.fx.GroundOld 0
+201.10 BSVfxCasters 10 14 2
+203.60 BSVfxGroundMode
+203.65 BSPerf 8
+211.95 BSVfxGroundMode
+215.60 BSVfxStats 0
+217.30 bs.fx.GroundOld 1
+217.40 BSVfxCasters 10 14 2
+219.90 BSVfxGroundMode
+219.95 BSPerf 8
+228.25 BSVfxGroundMode
+231.90 BSVfxStats 0
+# ---- from above, the whole square, Low
+233.90 BSSwayCam 180 2400 1500 0
+234.00 BSGraphicsPreset 0
+234.10 BSGraphics
+239.10 BSVfxGroundMode
+239.20 BSPerf 8
+248.00 bs.fx.GroundOld 0
+248.10 BSVfxCasters 10 14 2
+250.60 BSVfxGroundMode
+250.65 BSPerf 8
+258.95 BSVfxGroundMode
+259.25 shot vfx_ground_cost_above_low_projected
+262.60 BSVfxStats 0
+264.30 bs.fx.GroundOld 1
+264.40 BSVfxCasters 10 14 2
+266.90 BSVfxGroundMode
+266.95 BSPerf 8
+275.25 BSVfxGroundMode
+275.55 shot vfx_ground_cost_above_low_old
+278.90 BSVfxStats 0
+280.60 bs.fx.GroundOld 0
+280.70 BSVfxCasters 10 14 2
+283.20 BSVfxGroundMode
+283.25 BSPerf 8
+291.55 BSVfxGroundMode
+295.20 BSVfxStats 0
+296.90 bs.fx.GroundOld 1
+297.00 BSVfxCasters 10 14 2
+299.50 BSVfxGroundMode
+299.55 BSPerf 8
+307.85 BSVfxGroundMode
+311.50 BSVfxStats 0
+313.20 bs.fx.GroundOld 0
+313.30 BSVfxCasters 10 14 2
+315.80 BSVfxGroundMode
+315.85 BSPerf 8
+324.15 BSVfxGroundMode
+327.80 BSVfxStats 0
+329.50 bs.fx.GroundOld 1
+329.60 BSVfxCasters 10 14 2
+332.10 BSVfxGroundMode
+332.15 BSPerf 8
+340.45 BSVfxGroundMode
+344.10 BSVfxStats 0
+# ---- from above, the whole square, Epic
+346.10 BSSwayCam 180 2400 1500 0
+346.20 BSGraphicsPreset 3
+346.30 BSGraphics
+351.30 BSVfxGroundMode
+351.40 BSPerf 8
+360.20 bs.fx.GroundOld 0
+360.30 BSVfxCasters 10 14 2
+362.80 BSVfxGroundMode
+362.85 BSPerf 8
+371.15 BSVfxGroundMode
+371.45 shot vfx_ground_cost_above_epic_projected
+374.80 BSVfxStats 0
+376.50 bs.fx.GroundOld 1
+376.60 BSVfxCasters 10 14 2
+379.10 BSVfxGroundMode
+379.15 BSPerf 8
+387.45 BSVfxGroundMode
+387.75 shot vfx_ground_cost_above_epic_old
+391.10 BSVfxStats 0
+392.80 bs.fx.GroundOld 0
+392.90 BSVfxCasters 10 14 2
+395.40 BSVfxGroundMode
+395.45 BSPerf 8
+403.75 BSVfxGroundMode
+407.40 BSVfxStats 0
+409.10 bs.fx.GroundOld 1
+409.20 BSVfxCasters 10 14 2
+411.70 BSVfxGroundMode
+411.75 BSPerf 8
+420.05 BSVfxGroundMode
+423.70 BSVfxStats 0
+425.40 bs.fx.GroundOld 0
+425.50 BSVfxCasters 10 14 2
+428.00 BSVfxGroundMode
+428.05 BSPerf 8
+436.35 BSVfxGroundMode
+440.00 BSVfxStats 0
+441.70 bs.fx.GroundOld 1
+441.80 BSVfxCasters 10 14 2
+444.30 BSVfxGroundMode
+444.35 BSPerf 8
+452.65 BSVfxGroundMode
+456.30 BSVfxStats 0
+458.10 BSSwayCam 0 0
+458.40 bs.fx.GroundOld 0
+458.50 BSVfxShakeOn 1
+458.60 BSVfxHoldOn 1
+459.10 quit

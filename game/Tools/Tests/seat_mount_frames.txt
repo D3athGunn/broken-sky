@@ -1,0 +1,175 @@
+# Single player, pictures: getting on a mount from a bench and off it again, before and after light-seat-mount (12 Dec 2026).
+# Written by make_seat_mounts.py. Before and after are one run of one build: before is bs.OldWay.SeatMount 1.
+# Until 12 Dec 2026 a hero who called his mount while he sat was sunk into it in his own window: the seat's end, a moment after
+# the mount had his body, wrote the body's place on foot to it in the saddle, stopped the clip of getting on, and left the
+# seat's lift on his body after the ride (Quests/BSQuestSeats.cpp, EndSeat).
+# The camera stands still at his side; slow motion (BSSlomo 0.1), so that a picture's stall moves nothing.
+# Run: python Tools/run_batch.py --name seat_frames --test seat_mount_frames --zone --timeout 900 --size 1280x720 --keep "BSSeat"
+# The checks of "before" are errors, as they must be: 3 for each ride shown the old way. (After is shown first: the old way
+# leaves the seat's lift on his body, and a ride after it would begin from there. The next body begins anew, BSBody.)
+1.00 BSQuestLog 1
+2.00 BSAIClear
+2.50 BSBody light_elf m
+# ---- light_elf on RidingHorse, after
+6.50 bs.OldWay.SeatMount 0
+6.60 BSDrive 1 0 0 0.3
+8.10 BSQuestSeatGoto bench_2 500
+8.80 BSQuestSeatGoto bench_2 500
+10.40 BSSeatRememberRest Saelis 1
+10.60 BSQuestSeatGoto bench_2 180
+12.20 BSQuestUse
+17.20 BSQuestExpectSeated bench_2
+17.30 BSPhotoCamHero 700 55 70 50
+18.80 shot seat_mount_light_elf_after_on_0
+19.10 BSSeatWatchRide Saelis 1.5 RidingHorse
+19.20 BSSlomo 0.1
+19.22 BSMount RidingHorse
+19.28 shot seat_mount_light_elf_after_on_1
+19.41 shot seat_mount_light_elf_after_on_2
+19.54 shot seat_mount_light_elf_after_on_3
+19.67 shot seat_mount_light_elf_after_on_4
+19.80 shot seat_mount_light_elf_after_on_5
+19.93 shot seat_mount_light_elf_after_on_6
+20.06 shot seat_mount_light_elf_after_on_7
+20.19 BSSlomo 1
+21.79 shot seat_mount_light_elf_after_riding
+22.29 BSSlomo 0.1
+22.31 BSDismount
+22.37 shot seat_mount_light_elf_after_off_1
+22.48 shot seat_mount_light_elf_after_off_2
+22.59 shot seat_mount_light_elf_after_off_3
+22.70 shot seat_mount_light_elf_after_off_4
+22.81 shot seat_mount_light_elf_after_off_5
+22.92 shot seat_mount_light_elf_after_off_6
+23.03 shot seat_mount_light_elf_after_off_7
+23.14 BSSlomo 1
+24.64 BSSeatExpectBody Saelis 2
+24.84 BSPhotoCamHero 170 -60 -70 50
+25.84 shot seat_mount_light_elf_after_feet
+26.24 BSQuestSeatGoto bench_2 500
+26.94 BSQuestSeatGoto bench_2 500
+28.54 BSSeatExpectFeet Saelis 8
+28.74 BSPhotoOff
+# ---- light_elf on RidingHorse, before
+29.04 bs.OldWay.SeatMount 1
+29.14 BSDrive 1 0 0 0.3
+30.64 BSQuestSeatGoto bench_2 500
+31.34 BSQuestSeatGoto bench_2 500
+32.94 BSSeatRememberRest Saelis 1
+33.14 BSQuestSeatGoto bench_2 180
+34.74 BSQuestUse
+39.74 BSQuestExpectSeated bench_2
+39.84 BSPhotoCamHero 700 55 70 50
+41.34 shot seat_mount_light_elf_before_on_0
+41.64 BSSeatWatchRide Saelis 1.5 RidingHorse
+41.74 BSSlomo 0.1
+41.76 BSMount RidingHorse
+41.82 shot seat_mount_light_elf_before_on_1
+41.95 shot seat_mount_light_elf_before_on_2
+42.08 shot seat_mount_light_elf_before_on_3
+42.21 shot seat_mount_light_elf_before_on_4
+42.34 shot seat_mount_light_elf_before_on_5
+42.47 shot seat_mount_light_elf_before_on_6
+42.60 shot seat_mount_light_elf_before_on_7
+42.73 BSSlomo 1
+44.33 shot seat_mount_light_elf_before_riding
+44.83 BSSlomo 0.1
+44.85 BSDismount
+44.91 shot seat_mount_light_elf_before_off_1
+45.02 shot seat_mount_light_elf_before_off_2
+45.13 shot seat_mount_light_elf_before_off_3
+45.24 shot seat_mount_light_elf_before_off_4
+45.35 shot seat_mount_light_elf_before_off_5
+45.46 shot seat_mount_light_elf_before_off_6
+45.57 shot seat_mount_light_elf_before_off_7
+45.68 BSSlomo 1
+47.18 BSSeatExpectBody Saelis 2
+47.38 BSPhotoCamHero 170 -60 -70 50
+48.38 shot seat_mount_light_elf_before_feet
+48.78 BSQuestSeatGoto bench_2 500
+49.48 BSQuestSeatGoto bench_2 500
+51.08 BSSeatExpectFeet Saelis 2
+51.28 BSPhotoOff
+51.58 BSBody orc m
+# ---- orc on WarBoar, after
+55.58 bs.OldWay.SeatMount 0
+55.68 BSDrive 1 0 0 0.3
+57.18 BSQuestSeatGoto bench_2 500
+57.88 BSQuestSeatGoto bench_2 500
+59.48 BSSeatRememberRest Saelis 1
+59.68 BSQuestSeatGoto bench_2 180
+61.28 BSQuestUse
+66.28 BSQuestExpectSeated bench_2
+66.38 BSPhotoCamHero 700 55 70 50
+67.88 shot seat_mount_orc_after_on_0
+68.18 BSSeatWatchRide Saelis 1.5 WarBoar
+68.28 BSSlomo 0.1
+68.30 BSMount WarBoar
+68.36 shot seat_mount_orc_after_on_1
+68.49 shot seat_mount_orc_after_on_2
+68.62 shot seat_mount_orc_after_on_3
+68.75 shot seat_mount_orc_after_on_4
+68.88 shot seat_mount_orc_after_on_5
+69.01 shot seat_mount_orc_after_on_6
+69.14 shot seat_mount_orc_after_on_7
+69.27 BSSlomo 1
+70.87 shot seat_mount_orc_after_riding
+71.37 BSSlomo 0.1
+71.39 BSDismount
+71.45 shot seat_mount_orc_after_off_1
+71.56 shot seat_mount_orc_after_off_2
+71.67 shot seat_mount_orc_after_off_3
+71.78 shot seat_mount_orc_after_off_4
+71.89 shot seat_mount_orc_after_off_5
+72.00 shot seat_mount_orc_after_off_6
+72.11 shot seat_mount_orc_after_off_7
+72.22 BSSlomo 1
+73.72 BSSeatExpectBody Saelis 2
+73.92 BSPhotoCamHero 170 -60 -70 50
+74.92 shot seat_mount_orc_after_feet
+75.32 BSQuestSeatGoto bench_2 500
+76.02 BSQuestSeatGoto bench_2 500
+77.62 BSSeatExpectFeet Saelis 8
+77.82 BSPhotoOff
+# ---- orc on WarBoar, before
+78.12 bs.OldWay.SeatMount 1
+78.22 BSDrive 1 0 0 0.3
+79.72 BSQuestSeatGoto bench_2 500
+80.42 BSQuestSeatGoto bench_2 500
+82.02 BSSeatRememberRest Saelis 1
+82.22 BSQuestSeatGoto bench_2 180
+83.82 BSQuestUse
+88.82 BSQuestExpectSeated bench_2
+88.92 BSPhotoCamHero 700 55 70 50
+90.42 shot seat_mount_orc_before_on_0
+90.72 BSSeatWatchRide Saelis 1.5 WarBoar
+90.82 BSSlomo 0.1
+90.84 BSMount WarBoar
+90.90 shot seat_mount_orc_before_on_1
+91.03 shot seat_mount_orc_before_on_2
+91.16 shot seat_mount_orc_before_on_3
+91.29 shot seat_mount_orc_before_on_4
+91.42 shot seat_mount_orc_before_on_5
+91.55 shot seat_mount_orc_before_on_6
+91.68 shot seat_mount_orc_before_on_7
+91.81 BSSlomo 1
+93.41 shot seat_mount_orc_before_riding
+93.91 BSSlomo 0.1
+93.93 BSDismount
+93.99 shot seat_mount_orc_before_off_1
+94.10 shot seat_mount_orc_before_off_2
+94.21 shot seat_mount_orc_before_off_3
+94.32 shot seat_mount_orc_before_off_4
+94.43 shot seat_mount_orc_before_off_5
+94.54 shot seat_mount_orc_before_off_6
+94.65 shot seat_mount_orc_before_off_7
+94.76 BSSlomo 1
+96.26 BSSeatExpectBody Saelis 2
+96.46 BSPhotoCamHero 170 -60 -70 50
+97.46 shot seat_mount_orc_before_feet
+97.86 BSQuestSeatGoto bench_2 500
+98.56 BSQuestSeatGoto bench_2 500
+100.16 BSSeatExpectFeet Saelis 2
+100.36 BSPhotoOff
+100.66 bs.OldWay.SeatMount 0
+100.76 quit

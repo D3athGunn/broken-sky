@@ -1,0 +1,14 @@
+0.5 BSUIScale 1.0
+2.0 BSTeleport -125100 50700 1500 -13
+4.5 BSLook -13 -4
+8.0 BSNpcPatrols 0
+9.0 shot npcs_wardens_01_the_gate_and_its_wardens
+10.0 BSSlomo 4
+60.0 BSNpcPatrols 0
+200.0 BSNpcPatrols 0
+338.0 BSSlomo 1
+339.0 BSNpcPatrols 2
+340.0 BSTeleport -123300 50600 1500 167
+342.5 BSLook 167 -4
+345.0 shot npcs_wardens_02_the_gate_from_outside
+346.0 quit

@@ -1,0 +1,176 @@
+{
+ "about": "travel-001: fast travel between the settlements' signs (UBSTravelSubsystem). Written by Tools/Travel/make_travel.py; change the numbers and the destinations there.",
+ "reach_cm": 380.0,
+ "found_cm": 900.0,
+ "level_tag": "Travel",
+ "destinations": [
+  {
+   "id": "travel_dawnglade",
+   "name": "Dawnglade",
+   "place": "pl_dawnglade_square",
+   "region": "dawnglade",
+   "open": true,
+   "sign": [
+    -122667,
+    49645,
+    1377
+   ],
+   "sign_yaw": 347.0,
+   "arrive": [
+    -122853,
+    50171,
+    1375
+   ],
+   "arrive_yaw": 167.0,
+   "way": "riftway",
+   "what": "outside the Riftway Gate, where the Riftway leaves the village east"
+  },
+  {
+   "id": "travel_hewnwood",
+   "name": "Hewnwood",
+   "place": "pl_hewnwood",
+   "region": "riftway",
+   "open": false,
+   "sign": [
+    -59625,
+    -5544,
+    3528
+   ],
+   "sign_yaw": 73.9,
+   "arrive": [
+    -59991,
+    -5751,
+    3536
+   ],
+   "arrive_yaw": 261.7,
+   "way": "hamlet_hewnwood_path",
+   "what": "where the path from the Riftway reaches the woodcutters' hamlet (villages-001's clear spot)"
+  },
+  {
+   "id": "travel_rimside",
+   "name": "Rimside Camp",
+   "place": "pl_rimside_camp",
+   "region": "riftway",
+   "open": false,
+   "sign": [
+    -64819,
+    35101,
+    2793
+   ],
+   "sign_yaw": 346.9,
+   "arrive": [
+    -64420,
+    35491,
+    2813
+   ],
+   "arrive_yaw": 287.4,
+   "way": "riftway",
+   "what": "at the camp's west end on the Riftway, the north side"
+  },
+  {
+   "id": "travel_kestrel_watch",
+   "name": "Kestrel Watch",
+   "place": "pl_watch_post",
+   "region": "riftway",
+   "open": false,
+   "sign": [
+    -9298,
+    19905,
+    4119
+   ],
+   "sign_yaw": 339.6,
+   "arrive": [
+    -8853,
+    20241,
+    4157
+   ],
+   "arrive_yaw": 303.7,
+   "way": "riftway",
+   "what": "at the Watch's post before the pass, the north side of the Riftway"
+  },
+  {
+   "id": "travel_sheafton",
+   "name": "Sheafton",
+   "place": "pl_sheafton",
+   "region": "riftway",
+   "open": false,
+   "sign": [
+    12240,
+    -53989,
+    4817
+   ],
+   "sign_yaw": 12.3,
+   "arrive": [
+    11885,
+    -53765,
+    4806
+   ],
+   "arrive_yaw": 240.9,
+   "way": "hamlet_sheafton_path",
+   "what": "where the path from the Riftway reaches the farmers' hamlet (villages-001's clear spot)"
+  },
+  {
+   "id": "travel_lamplighters",
+   "name": "Lamplighters' Camp",
+   "place": "pl_lamplighters_camp",
+   "region": "skysteps",
+   "open": false,
+   "sign": [
+    33345,
+    -4855,
+    4767
+   ],
+   "sign_yaw": 314.9,
+   "arrive": [
+    33888,
+    -4737,
+    4799
+   ],
+   "arrive_yaw": 295.9,
+   "way": "riftway",
+   "what": "at the camp's west end, where the Riftway ends and the Skysteps begin"
+  },
+  {
+   "id": "travel_highcrown",
+   "name": "Highcrown",
+   "place": "pl_gate_court",
+   "region": "highcrown",
+   "open": false,
+   "sign": [
+    81200,
+    -37820,
+    17302
+   ],
+   "sign_yaw": 0.0,
+   "arrive": [
+    81500,
+    -37250,
+    17309
+   ],
+   "arrive_yaw": 0.0,
+   "way": "gate_road",
+   "what": "on the road from the Falls Bridge, before the West Gate"
+  },
+  {
+   "id": "travel_fleecefold",
+   "name": "Fleecefold",
+   "place": "pl_fleecefold",
+   "region": "riftway",
+   "open": false,
+   "sign": [
+    111255,
+    90141,
+    1955
+   ],
+   "sign_yaw": 226.2,
+   "arrive": [
+    111676,
+    90154,
+    1952
+   ],
+   "arrive_yaw": 54.8,
+   "way": "hamlet_fleecefold_path",
+   "what": "where the path over the rope bridge reaches the herders' hamlet (villages-001's clear spot)"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# travel-001 online: the second client of Tools/Online/run_online.ps1 -Test travel_online. Vaenor's hero is put a few
+# metres past Dawnglade's arrival point by the first client's script, his window's camera set on Saelis, then (for the
+# trip) back behind Vaenor, facing the arrival point. This script waits until this machine has shown Saelis's trip
+# (BSTravelWaitFlashes 1; the two clients' scripts do not keep time with each other), checks that the effect played at
+# Dawnglade's arrival point (the one at Highcrown, 2 km from this camera, is not drawn here: the effects' own rule),
+# takes the picture of him arriving, and checks that Saelis's unlocks are not Vaenor's: only Dawnglade is open to him.
+2.0 EnableCheats
+3.0 BSNetWatch 0
+20.0 BSTravelWaitFlashes 1 90
+20.05 BSNetShot travel_online_2_seen_arriving
+20.3 BSTravelExpect flashes 1
+20.35 BSTravelExpect flashat travel_dawnglade
+20.4 BSTravelExpect unlocked 1
+20.5 BSTravelExpect lacks travel_highcrown
+20.6 BSTravelExpect arrivals 0
+30.0 quit

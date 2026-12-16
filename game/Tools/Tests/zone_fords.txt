@@ -1,0 +1,67 @@
+# The crossings of the zone, walked and ridden: written by Tools/Tests/make_zone_fords.py from the terrain's own
+# data (built 2026-12-05 06:18:30). Run on a zone built from that terrain:
+#   python Tools/run_batch.py --name fords --test zone_fords --zone --timeout 600 --keep "^BSWhere"
+# Look for: he crosses on his feet and in the saddle; BSWhere's z in the middle against the bed in the comment
+# (his z is the capsule's middle, about 92 cm over his soles); no step where the path leaves the water.
+0.5   BSUIScale 1.0
+# riftway over mill_stream at -132026 52458: a bridge: the small stone bridge over the mill stream, with its abutments. light-004: arch_m is the opening the stream has under it (the mesh's arch, SourceArt/Village/source/scripts/bl_props.py stream_bridge): the stream's banks stand up within it across the bridge's width, so the road's ground runs level to the deck's two ends; deck_m and width_m are the mesh's. Water on the path 55 cm; the bed there 1200 cm.
+3.0   BSTeleport -133509 52674 1313 -11.2
+5.2   BSLook 13.8 -14
+5.6   BSWhere
+5.8   shot zone_fords_01_riftway_over_mill_stream_1_before
+6.2   BSDrive 1 0 0 5.0
+8.7   BSWhere
+8.8   shot zone_fords_01_riftway_over_mill_stream_2_in_the_middle
+11.6  BSWhere
+11.8  shot zone_fords_01_riftway_over_mill_stream_3_after
+# bridge over river_plateau at 72727 -36709: a bridge: the Falls Bridge, Highcrown's kit (SM_Highcrown_FallsBridge): 98 m, five arches, the deck 8 m wide; under it the old ford, a shallow no path leads to. On the deck: its floor there 17283 cm (BSWhere's z about 17375), the water 16530 cm, 40 cm deep under it.
+12.6  BSTeleport 71234 -36556 17364 -5.9
+14.8  BSLook 19.1 -14
+15.2  BSWhere
+15.4  shot zone_fords_02_bridge_over_river_plateau_1_before
+15.8  BSDrive 1 0 0 5.0
+18.3  BSWhere
+18.4  shot zone_fords_02_bridge_over_river_plateau_2_in_the_middle
+21.2  BSWhere
+21.4  shot zone_fords_02_bridge_over_river_plateau_3_after
+# ledge_trail over mill_stream at -139973 43049: a ford. Water on the path 20 cm; the bed there 1198 cm.
+22.2  BSTeleport -140800 42700 1491 -5.0
+24.4  BSLook 20.0 -14
+24.8  BSWhere
+25.0  shot zone_fords_03_ledge_trail_over_mill_stream_1_before
+25.4  BSDrive 1 0 0 3.0
+26.9  BSWhere
+27.0  shot zone_fords_03_ledge_trail_over_mill_stream_2_in_the_middle
+28.7  BSWhere
+28.9  shot zone_fords_03_ledge_trail_over_mill_stream_3_after
+# The Falls Bridge's deck on foot, end to end: 98 m of deck, from the ground at 17041 cm before it over the deck (highest 17298 cm; BSWhere's z about 17390 there on foot) to the gate road's paving at 17275 cm. He must not go down to the water (769 cm lower).
+29.7  BSTeleport 67464 -36102 17151 -5.8
+31.9  BSLook 12.2 -12
+32.3  BSWhere
+32.5  shot zone_fords_deck_on_foot_1_before_the_bridge
+32.9  BSDrive 1 0 0 19.0
+36.7  BSWhere
+36.8  shot zone_fords_deck_on_foot_2_over_the_first_arch
+42.4  BSWhere
+42.5  shot zone_fords_deck_on_foot_3_over_the_river
+48.1  BSWhere
+48.2  shot zone_fords_deck_on_foot_4_over_the_last_arch
+52.5  BSWhere
+52.7  shot zone_fords_deck_on_foot_5_on_the_gate_road
+# The Falls Bridge's deck ridden, end to end: 98 m of deck, from the ground at 17041 cm before it over the deck (highest 17298 cm; BSWhere's z about 17390 there on foot) to the gate road's paving at 17275 cm. He must not go down to the water (769 cm lower).
+53.5  BSTeleport 67464 -36102 17151 -5.8
+55.5  BSMount RidingHorse
+58.3  BSLook 12.2 -12
+58.7  BSWhere
+58.9  shot zone_fords_deck_ridden_1_before_the_bridge
+59.3  BSDrive 1 0 0 11.1
+61.6  BSWhere
+61.7  shot zone_fords_deck_ridden_2_over_the_first_arch
+64.9  BSWhere
+65.0  shot zone_fords_deck_ridden_3_over_the_river
+68.2  BSWhere
+68.3  shot zone_fords_deck_ridden_4_over_the_last_arch
+71.0  BSWhere
+71.2  shot zone_fords_deck_ridden_5_on_the_gate_road
+72.0  BSDismount
+74.1  quit

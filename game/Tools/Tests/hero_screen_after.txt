@@ -1,0 +1,43 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_screen_after
+# hero-screen-001: the after pictures of the New Hero page, one a race. Each pairs with build 3.1's picture of the same
+# class on its stage (review/baseline/build-3-1: weapons/weapons_new_hero_<class>, a Light Elf man; interface/ui_03, the
+# Human Knight named Auven). The set on show steps on once a race: 2, 3, 1, 2, 3, 1.
+# Run: python Tools/run_batch.py --name hero_screen_after --test hero_screen_after --size 1920x1080 --zone --timeout 300 --keep "studio|backdrop|set on show|shows the set|put away|rror"
+0.10 BSUIScale 1.0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+9.40 BSUIClick create.panel 0.5 0.4072
+11.00 BSUIClick create.panel 0.125 0.147
+11.80 BSUIClick create.panel 0.5 0.5133
+12.60 BSUIClick create.panel 0.9 0.754
+16.60 BSUIState
+16.80 shot hs_after_light_elf_mage
+17.60 BSUIClick create.panel 0.275 0.2337
+18.40 BSUIClick create.panel 0.5 0.6434
+19.20 BSUIClick create.panel 0.9 0.754
+23.20 BSUIState
+23.40 shot hs_after_dark_elf_skirmisher
+24.20 BSUIClick create.panel 0.575 0.147
+25.00 BSUIClick create.panel 0.5 0.3831
+25.80 BSUIClick create.panel 0.9 0.754
+29.80 BSUIState
+30.00 shot hs_after_orc_knight
+30.80 BSUIClick create.panel 0.725 0.2337
+31.60 BSUIClick create.panel 0.5 0.5783
+32.40 BSUIClick create.panel 0.9 0.754
+36.40 BSUIState
+36.60 shot hs_after_draconid_mender
+37.40 BSUIClick create.panel 0.875 0.147
+38.20 BSUIClick create.panel 0.5 0.4482
+39.00 BSUIClick create.panel 0.9 0.754
+43.00 BSUIState
+43.20 shot hs_after_warpig_archer
+44.00 BSUIClick create.panel 0.425 0.147
+44.80 BSUIClick create.panel 0.5 0.3831
+45.60 BSUIClick create.panel 0.9 0.754
+46.40 BSUIType Auven
+50.40 BSUIState
+50.60 shot hs_after_human_knight
+51.50 quit

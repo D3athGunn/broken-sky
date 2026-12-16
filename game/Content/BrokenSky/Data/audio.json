@@ -1,0 +1,4356 @@
+{
+ "about": "What the game's sound code reads at start. Written by Tools/Audio/make_audio_data.py from Tools/Audio/audio_map.json, zone_plan.json, zone_data.json and Tools/Village/dawnglade_layout.json. Do not edit by hand: change a source and write it again.",
+ "units": "world centimetres (X east, Y south, Z up); volumes 0 to 1 before the class volume; pitch 1 is as recorded",
+ "status": "Default mix",
+ "sources": {
+  "audio_map_written": "2026-11-20T12:46:19Z",
+  "zone_built_utc": "2026-12-05 06:18:30"
+ },
+ "written": "2026-12-07T09:55:55Z",
+ "events": {
+  "hero.step": {
+   "by_surface": {
+    "dirt": {
+     "walk": "/Game/BrokenSky/Audio/Steps/SC_StepDirtWalk",
+     "run": "/Game/BrokenSky/Audio/Steps/SC_StepDirtRun"
+    },
+    "grass": {
+     "walk": "/Game/BrokenSky/Audio/Steps/SC_StepGrassWalk",
+     "run": "/Game/BrokenSky/Audio/Steps/SC_StepGrassRun"
+    },
+    "stone": {
+     "walk": "/Game/BrokenSky/Audio/Steps/SC_StepStoneWalk",
+     "run": "/Game/BrokenSky/Audio/Steps/SC_StepStoneRun"
+    },
+    "water": {
+     "walk": "/Game/BrokenSky/Audio/Steps/SC_StepWaterWalk",
+     "run": "/Game/BrokenSky/Audio/Steps/SC_StepWaterRun"
+    },
+    "waterdeep": {
+     "walk": "/Game/BrokenSky/Audio/Steps/SC_StepWaterdeepWalk",
+     "run": "/Game/BrokenSky/Audio/Steps/SC_StepWaterdeepRun"
+    },
+    "wood": {
+     "walk": "/Game/BrokenSky/Audio/Steps/SC_StepWoodWalk",
+     "run": "/Game/BrokenSky/Audio/Steps/SC_StepWoodRun"
+    }
+   },
+   "fallback_surface": "dirt",
+   "volume": 0.7,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "when": "a foot lands (an animation notify or curve), never a timer; run above the walk speed"
+  },
+  "hero.jump": {
+   "sound": "/Game/BrokenSky/Audio/Steps/SW_HeroJump",
+   "volume": 0.7,
+   "when": "the hero leaves the ground rising"
+  },
+  "hero.land": {
+   "sound": "/Game/BrokenSky/Audio/Steps/SW_HeroLand",
+   "volume": 0.8,
+   "when": "the hero touches the ground after at least 0.25 s in the air"
+  },
+  "hero.cloth": {
+   "sound": "/Game/BrokenSky/Audio/Steps/SW_HeroCloth",
+   "volume": 0.35,
+   "pitch": [
+    0.9,
+    1.1
+   ],
+   "when": "a sharp turn or a start from standing, at most once a second"
+  },
+  "hero.armour": {
+   "sound": "/Game/BrokenSky/Audio/Steps/SW_HeroArmour",
+   "volume": 0.35,
+   "pitch": [
+    0.9,
+    1.1
+   ],
+   "when": "as hero.cloth, for a hero in plate",
+   "weak": true
+  },
+  "mount.step": {
+   "by_surface": {
+    "dirt": {
+     "walk": "/Game/BrokenSky/Audio/Mount/SC_HoofDirtWalk",
+     "gallop": "/Game/BrokenSky/Audio/Mount/SC_HoofDirtGallop"
+    },
+    "grass": {
+     "walk": "/Game/BrokenSky/Audio/Mount/SC_HoofGrassWalk",
+     "gallop": "/Game/BrokenSky/Audio/Mount/SC_HoofGrassGallop"
+    },
+    "stone": {
+     "walk": "/Game/BrokenSky/Audio/Mount/SC_HoofStoneWalk",
+     "gallop": "/Game/BrokenSky/Audio/Mount/SC_HoofStoneGallop"
+    },
+    "water": {
+     "walk": "/Game/BrokenSky/Audio/Mount/SC_HoofWaterWalk",
+     "gallop": "/Game/BrokenSky/Audio/Mount/SC_HoofWaterWalk"
+    }
+   },
+   "fallback_surface": "dirt",
+   "surface_aliases": {
+    "wood": "stone",
+    "waterdeep": "water"
+   },
+   "volume": 0.8,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "a hoof lands (an animation notify or curve)",
+   "stand_ins": [
+    "water.gallop plays water.walk"
+   ]
+  },
+  "mount.snort": {
+   "sound": "/Game/BrokenSky/Audio/Mount/SW_HorseSnort",
+   "volume": 0.6,
+   "when": "standing or walking, every 20 to 45 s at random; the riding horse only",
+   "weak": true
+  },
+  "mount.whinny": {
+   "sound": "/Game/BrokenSky/Audio/Mount/SW_HorseWhinny",
+   "volume": 0.7,
+   "when": "half a second after the mount appears, one time in three; the riding horse only"
+  },
+  "mount.appear": {
+   "sound": "/Game/BrokenSky/Audio/Mount/SW_MountAppear",
+   "volume": 0.8,
+   "when": "the mount is called"
+  },
+  "mount.get_on": {
+   "sound": "/Game/BrokenSky/Audio/Mount/SW_MountGetOn",
+   "volume": 0.7,
+   "when": "the mount animation starts",
+   "weak": true
+  },
+  "mount.get_off": {
+   "sound": "/Game/BrokenSky/Audio/Mount/SW_MountGetOff",
+   "volume": 0.7,
+   "when": "the dismount animation starts"
+  },
+  "glider.open": {
+   "sound": "/Game/BrokenSky/Audio/Mount/SW_GliderOpen",
+   "volume": 0.9,
+   "when": "the glider opens"
+  },
+  "glider.wind": {
+   "sound": "/Game/BrokenSky/Audio/Mount/SW_GliderWind",
+   "volume": 0.55,
+   "loop": true,
+   "by_speed": {
+    "speed_cm_s": [
+     600,
+     2600
+    ],
+    "volume": [
+     0.2,
+     1.0
+    ],
+    "pitch": [
+     0.85,
+     1.2
+    ]
+   },
+   "fade_s": 0.4,
+   "when": "while the player's hero glides, by his air speed: 1,800 in cruise, 2,650 in a dive, 1,300 in a flare"
+  },
+  "ui.chat_tick": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiChatTick",
+   "volume": 0.5,
+   "weak": true
+  },
+  "ui.click": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiClick",
+   "volume": 1.0,
+   "weak": true
+  },
+  "ui.coins": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiCoins",
+   "volume": 1.0
+  },
+  "ui.enter_world": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiEnterWorld",
+   "volume": 1.0
+  },
+  "ui.error": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiError",
+   "volume": 1.0
+  },
+  "ui.hover": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiHover",
+   "volume": 0.5,
+   "weak": true
+  },
+  "ui.level_up": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiLevelUp",
+   "volume": 1.0
+  },
+  "ui.quest_accepted": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiQuestAccepted",
+   "volume": 1.0
+  },
+  "ui.quest_done": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiQuestDone",
+   "volume": 1.0
+  },
+  "ui.window_close": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiWindowClose",
+   "volume": 1.0,
+   "weak": true
+  },
+  "ui.window_open": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiWindowOpen",
+   "volume": 1.0,
+   "weak": true
+  },
+  "combat.hit.blade": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_HitBlade",
+   "volume": 0.45,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "a sword's blow lands, the steel of it (the body's thud, combat.body, sounds with it); combat's OnHit: the moment the blow lands (an arrow or a bolt on arrival), never the key",
+   "also": "combat.body"
+  },
+  "combat.body": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_HitBody",
+   "volume": 0.6,
+   "pitch": [
+    0.92,
+    1.06
+   ],
+   "when": "with a sword's blow on a body (the 'also' of combat.hit.blade)"
+  },
+  "combat.hit.knives": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_HitKnives",
+   "volume": 0.55,
+   "pitch": [
+    0.95,
+    1.1
+   ],
+   "when": "a cut of the two short blades lands; combat's OnHit: the moment the blow lands (an arrow or a bolt on arrival), never the key"
+  },
+  "combat.hit.arrow": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_HitArrow",
+   "volume": 0.6,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "an arrow lands; combat's OnHit: the moment the blow lands (an arrow or a bolt on arrival), never the key"
+  },
+  "combat.hit.bolt": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_HitBolt",
+   "volume": 0.55,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "the staff's bolt or another of the mage's blows lands; combat's OnHit: the moment the blow lands (an arrow or a bolt on arrival), never the key"
+  },
+  "combat.hit.glow": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_HitGlow",
+   "volume": 0.5,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "when": "the mender's spark lands; combat's OnHit: the moment the blow lands (an arrow or a bolt on arrival), never the key"
+  },
+  "combat.crit": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_HitCrit",
+   "volume": 0.6,
+   "when": "on top of a critical blow's own sound (OnHit with bCritical)",
+   "weak": true
+  },
+  "combat.taken": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_HitTaken",
+   "volume": 0.6,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "a creature's blow lands on a hero"
+  },
+  "combat.miss": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_Miss",
+   "volume": 0.4,
+   "pitch": [
+    0.92,
+    1.08
+   ],
+   "when": "a blow that did not reach (OnMiss, kind Miss)",
+   "weak": true
+  },
+  "combat.shot.arrow": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_ShotArrow",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "an arrow leaves the bow (OnProjectileLaunched)",
+   "weak": true
+  },
+  "combat.shot.bolt": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_ShotBolt",
+   "volume": 0.4,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a bolt leaves the staff (OnProjectileLaunched)",
+   "weak": true
+  },
+  "creature.hurt.boar": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_BoarHurt",
+   "volume": 0.35,
+   "pitch": [
+    0.94,
+    1.08
+   ],
+   "when": "a creature of this voice is struck and lives: at most every 1.4 s, seven times in ten"
+  },
+  "creature.death.boar": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_BoarDeath",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)"
+  },
+  "creature.hurt.horse": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_HorseHurt",
+   "volume": 0.35,
+   "pitch": [
+    0.94,
+    1.08
+   ],
+   "when": "a creature of this voice is struck and lives: at most every 1.4 s, seven times in ten"
+  },
+  "creature.death.horse": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_HorseDeath",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)"
+  },
+  "creature.hurt.lizard": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_LizardHurt",
+   "volume": 0.35,
+   "pitch": [
+    0.94,
+    1.08
+   ],
+   "when": "a creature of this voice is struck and lives: at most every 1.4 s, seven times in ten",
+   "weak": true
+  },
+  "creature.death.lizard": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_LizardDeath",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)",
+   "weak": true
+  },
+  "creature.hurt.sheep": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_SheepHurt",
+   "volume": 0.35,
+   "pitch": [
+    0.94,
+    1.08
+   ],
+   "when": "a creature of this voice is struck and lives: at most every 1.4 s, seven times in ten"
+  },
+  "creature.death.sheep": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_SheepDeath",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)"
+  },
+  "creature.hurt.stag": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_StagHurt",
+   "volume": 0.35,
+   "pitch": [
+    0.94,
+    1.08
+   ],
+   "when": "a creature of this voice is struck and lives: at most every 1.4 s, seven times in ten",
+   "weak": true
+  },
+  "creature.death.stag": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_StagDeath",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)"
+  },
+  "creature.hurt.strider": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_StriderHurt",
+   "volume": 0.35,
+   "pitch": [
+    0.94,
+    1.08
+   ],
+   "when": "a creature of this voice is struck and lives: at most every 1.4 s, seven times in ten"
+  },
+  "creature.death.strider": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_StriderDeath",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)"
+  },
+  "creature.hurt.wyrmling": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_WyrmlingHurt",
+   "volume": 0.35,
+   "pitch": [
+    0.94,
+    1.08
+   ],
+   "when": "a creature of this voice is struck and lives: at most every 1.4 s, seven times in ten",
+   "weak": true
+  },
+  "creature.death.wyrmling": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_WyrmlingDeath",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)"
+  },
+  "creature.tell": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_BoarTell",
+   "volume": 0.7,
+   "pitch": [
+    0.97,
+    1.03
+   ],
+   "when": "a creature begins the tell of its rush (the boar lowers its head)",
+   "weak": true
+  },
+  "creature.rush": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_BoarRush",
+   "volume": 0.6,
+   "pitch": [
+    0.97,
+    1.03
+   ],
+   "when": "the rush goes"
+  },
+  "creature.paw": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_BoarPaw",
+   "volume": 0.8,
+   "pitch": [
+    0.9,
+    1.05
+   ],
+   "when": "the paw times of the tell's clip (the boar: 0.22 and 0.52 s)",
+   "weak": true
+  },
+  "glider.furl": {
+   "sound": "/Game/BrokenSky/Audio/Mount/SW_GliderFurl",
+   "volume": 0.7,
+   "when": "the wing begins to furl: at the landing clip's fold, or at once when it is closed in the air"
+  },
+  "glider.land": {
+   "sound": "/Game/BrokenSky/Audio/Mount/SW_GliderLand",
+   "volume": 0.7,
+   "when": "a glide ends on its feet (in place of hero.land)"
+  },
+  "water.enter": {
+   "sound": "/Game/BrokenSky/Audio/Water/SC_WaterEnter",
+   "volume": 0.7,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "when": "feet go under the surface: wading in, a small jump"
+  },
+  "water.enter.big": {
+   "sound": "/Game/BrokenSky/Audio/Water/SC_WaterEnterBig",
+   "volume": 0.9,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a splash of strength 0.6 and more: a fall, a dive, a mount leaving its rider in the deep"
+  },
+  "water.leave": {
+   "sound": "/Game/BrokenSky/Audio/Water/SW_WaterLeave",
+   "volume": 0.5,
+   "when": "the last of the water leaves his feet"
+  },
+  "swim.stroke": {
+   "sound": "/Game/BrokenSky/Audio/Water/SC_SwimStroke",
+   "volume": 0.45,
+   "pitch": [
+    0.92,
+    1.08
+   ],
+   "when": "each stroke's pull, louder with speed"
+  },
+  "creature.hurt.wolf": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_WolfHurt",
+   "volume": 0.35,
+   "pitch": [
+    0.94,
+    1.08
+   ],
+   "when": "a creature of this voice is struck and lives: at most every 1.4 s, seven times in ten"
+  },
+  "creature.death.wolf": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_WolfDeath",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)",
+   "weak": true
+  },
+  "creature.growl.wolf": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_WolfGrowl",
+   "volume": 0.57,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "when": "a Grey Wolf notices someone and closes in (from Idle, Stroll or Watch to Warn or Fight); played by the wolf's own code",
+   "weak": true
+  },
+  "creature.bite.wolf": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_WolfBite",
+   "volume": 0.54,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "a Grey Wolf bites: as its attack strikes; played by the wolf's own code (combat.taken still sounds for the blow a hero takes)",
+   "weak": true
+  },
+  "creature.howl.wolf": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_WolfHowl",
+   "volume": 0.27,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a Grey Wolf howls, now and then at dusk and at night; played by the wolf's own code. Heard far off (SA_CreatureFar, 15 m at full level, silent at 265 m): it must not be held to the creatures' earshot (CreatureRadius, 40 m)",
+   "limit": {
+    "at_once": 2,
+    "start_gap_s": 1.5,
+    "rule": "at most two howls sound at once in the whole world, and a second starts at least 1.5 s after the first, so a pack of two or three is heard as two voices one after the other; a howl over the limit is not played (not queued)"
+   },
+   "weak": true
+  },
+  "rune.bless": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_RuneBless",
+   "volume": 0.34,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a hero touches a rune stone and its blessing passes into him (BSRuneSubsystem::ShowTouch, the server's word on every machine that shows the flare), at the hero"
+  },
+  "skill.anchor-shot-peg": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_AnchorShotPeg",
+   "volume": 0.57,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of sk_anchor_shot",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.arrow-flight": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_ArrowFlight",
+   "volume": 0.17,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a travel of ab_lookouts_shot, sk_anchor_shot, sk_drawn_shot, sk_quick_shot, sk_splitting_volley",
+   "limit": {
+    "kind": "travel",
+    "at_once": 2,
+    "start_gap_s": 0.1
+   }
+  },
+  "skill.arrow-miss": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_ArrowMiss",
+   "volume": 0.5,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a miss of sk_anchor_shot, sk_drawn_shot, sk_quick_shot, sk_splitting_volley",
+   "limit": {
+    "kind": "miss",
+    "at_once": 2,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.arrow-rain": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_ArrowRain",
+   "volume": 0.62,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a ground of sk_high_volley",
+   "limit": {
+    "kind": "ground",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.coiled-lash": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_CoiledLash",
+   "volume": 0.76,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of rc_coiled_lash",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.112
+  },
+  "skill.crossbow-hit": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_CrossbowHit",
+   "volume": 0.74,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of ab_lookouts_shot",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.crossbow-loose": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_CrossbowLoose",
+   "volume": 0.53,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a release of ab_lookouts_shot",
+   "limit": {
+    "kind": "release",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.dawn-spark-flick": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_DawnSparkFlick",
+   "volume": 0.47,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a release of sk_dawn_spark",
+   "limit": {
+    "kind": "release",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.dawn-spark-hit": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_DawnSparkHit",
+   "volume": 1.0,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of sk_dawn_spark",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.drawn-shot-hit": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_DrawnShotHit",
+   "volume": 0.7,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of sk_drawn_shot",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.drawn-shot-loose": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_DrawnShotLoose",
+   "volume": 0.48,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a release of sk_drawn_shot",
+   "limit": {
+    "kind": "release",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.ember-flight": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_EmberFlight",
+   "volume": 0.26,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a travel of ab_demon_fireball, ab_ember_spit",
+   "limit": {
+    "kind": "travel",
+    "at_once": 2,
+    "start_gap_s": 0.1
+   }
+  },
+  "skill.ember-hit": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_EmberHit",
+   "volume": 0.62,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of ab_demon_fireball, ab_ember_spit",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.ember-spit": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_EmberSpit",
+   "volume": 0.44,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a release of ab_ember_spit",
+   "limit": {
+    "kind": "release",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.falling-shard-call": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_FallingShardCall",
+   "volume": 0.22,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of sk_falling_shard",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.203
+  },
+  "skill.falling-shard-hit": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_FallingShardHit",
+   "volume": 0.9,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of sk_falling_shard, sk_shard_lance",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.firm-stance": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_FirmStance",
+   "volume": 0.54,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a begin of rc_firm_stance",
+   "limit": {
+    "kind": "begin",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.first-light-wave": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_FirstLightWave",
+   "volume": 0.31,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a burst of sk_first_light",
+   "limit": {
+    "kind": "burst",
+    "at_once": 2,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.glimmer": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_Glimmer",
+   "volume": 0.53,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a heal of sk_glimmer",
+   "limit": {
+    "kind": "heal",
+    "at_once": 2,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.guard-block": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_GuardBlock",
+   "volume": 0.65,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a block of a state or a blow's surface",
+   "limit": {
+    "kind": "block",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.hew-swing": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_HewSwing",
+   "volume": 0.48,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of sk_hew",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.078
+  },
+  "skill.high-volley-loose": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_HighVolleyLoose",
+   "volume": 0.52,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a burst of sk_high_volley",
+   "limit": {
+    "kind": "burst",
+    "at_once": 2,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.leap-back": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_LeapBack",
+   "volume": 0.4,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a begin of sk_leap_back",
+   "limit": {
+    "kind": "begin",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.long-stride": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_LongStride",
+   "volume": 0.39,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a begin of rc_long_stride",
+   "limit": {
+    "kind": "begin",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.low-cut-swing": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_LowCutSwing",
+   "volume": 0.29,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of sk_low_cut",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.182
+  },
+  "skill.lunge-leap": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_LungeLeap",
+   "volume": 0.31,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of ab_lunge",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.122
+  },
+  "skill.mending-gather": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_MendingGather",
+   "volume": 0.19,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a cast of sk_first_light, sk_mending_light",
+   "limit": {
+    "kind": "cast",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.mending-land": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_MendingLand",
+   "volume": 0.25,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a heal of sk_mending_light",
+   "limit": {
+    "kind": "heal",
+    "at_once": 2,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.mud-coat": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_MudCoat",
+   "volume": 0.9,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a begin of rc_mud_coat",
+   "limit": {
+    "kind": "begin",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.pick-hit": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_PickHit",
+   "volume": 0.68,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of ab_pick_swing",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.pick-swing": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_PickSwing",
+   "volume": 0.51,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of ab_pick_swing",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.103
+  },
+  "skill.quick-shot-loose": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_QuickShotLoose",
+   "volume": 0.45,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a release of sk_anchor_shot, sk_quick_shot",
+   "limit": {
+    "kind": "release",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.quiet-ground-hum": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SW_QuietGroundHum",
+   "volume": 0.08,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "loop": true,
+   "fade_s": 0.6,
+   "when": "sfx-001: a loop of sk_quiet_ground",
+   "limit": {
+    "kind": "loop",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.quiet-ground-plant": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_QuietGroundPlant",
+   "volume": 0.53,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a ground of sk_quiet_ground",
+   "limit": {
+    "kind": "ground",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.ringing-blow-hit": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_RingingBlowHit",
+   "volume": 0.54,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of sk_ringing_blow",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.ringing-blow-swing": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_RingingBlowSwing",
+   "volume": 0.28,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of sk_ringing_blow",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.098
+  },
+  "skill.ringing-blow-wind": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_RingingBlowWind",
+   "volume": 0.19,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a cast of sk_ringing_blow",
+   "limit": {
+    "kind": "cast",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.rune-bolt-flight": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_RuneBoltFlight",
+   "volume": 0.12,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a travel of sk_rune_bolt",
+   "limit": {
+    "kind": "travel",
+    "at_once": 2,
+    "start_gap_s": 0.1
+   }
+  },
+  "skill.rune-bolt-gather": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_RuneBoltGather",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a cast of sk_rune_bolt, sk_shard_lance",
+   "limit": {
+    "kind": "cast",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.rune-bolt-hit": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_RuneBoltHit",
+   "volume": 0.35,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of sk_rune_bolt",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.rune-bolt-loose": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_RuneBoltLoose",
+   "volume": 0.52,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a release of sk_rune_bolt",
+   "limit": {
+    "kind": "release",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.rune-ring-strike": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_RuneRingStrike",
+   "volume": 0.5,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of sk_rune_ring",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.008
+  },
+  "skill.rune-ring-wave": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_RuneRingWave",
+   "volume": 0.73,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a burst of sk_rune_ring",
+   "limit": {
+    "kind": "burst",
+    "at_once": 2,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.rune-step": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_RuneStep",
+   "volume": 0.23,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a begin of sk_rune_step",
+   "limit": {
+    "kind": "begin",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.shard-hit": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_ShardHit",
+   "volume": 0.69,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of ab_shard_toss",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.shard-lance-throw": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_ShardLanceThrow",
+   "volume": 0.58,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a burst of sk_shard_lance",
+   "limit": {
+    "kind": "burst",
+    "at_once": 2,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.shard-toss-throw": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_ShardTossThrow",
+   "volume": 0.53,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a release of ab_shard_toss",
+   "limit": {
+    "kind": "release",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.sharp-hour": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_SharpHour",
+   "volume": 0.31,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a begin of rc_sharp_hour",
+   "limit": {
+    "kind": "begin",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.shield-rush-bash": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_ShieldRushBash",
+   "volume": 0.7,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of sk_shield_rush",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.shield-rush-go": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_ShieldRushGo",
+   "volume": 0.37,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a begin of sk_shield_rush",
+   "limit": {
+    "kind": "begin",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.shield-toll": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_ShieldToll",
+   "volume": 0.52,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a burst of sk_shield_toll",
+   "limit": {
+    "kind": "burst",
+    "at_once": 2,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.shoulder-flare-burst": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_ShoulderFlareBurst",
+   "volume": 1.46,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of ab_shoulder_flare",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.shrug-it-off": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_ShrugItOff",
+   "volume": 0.59,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a begin of rc_shrug_it_off",
+   "limit": {
+    "kind": "begin",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.six-cuts-flurry": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_SixCutsFlurry",
+   "volume": 0.27,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a cast of sk_six_cuts",
+   "limit": {
+    "kind": "cast",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.sledge-hit": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_SledgeHit",
+   "volume": 0.77,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of ab_sledge_swing",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.sledge-swing": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_SledgeSwing",
+   "volume": 0.86,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of ab_sledge_swing",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.042
+  },
+  "skill.slip-step-cut": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_SlipStepCut",
+   "volume": 0.48,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of sk_slip_step",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.slip-step-dash": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_SlipStepDash",
+   "volume": 0.47,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a begin of sk_slip_step",
+   "limit": {
+    "kind": "begin",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.slow": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_Slow",
+   "volume": 0.36,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a state of a state or a blow's surface",
+   "limit": {
+    "kind": "state",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.spark-flight": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_SparkFlight",
+   "volume": 0.17,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a travel of sk_dawn_spark",
+   "limit": {
+    "kind": "travel",
+    "at_once": 2,
+    "start_gap_s": 0.1
+   }
+  },
+  "skill.stand-fast": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_StandFast",
+   "volume": 0.65,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a begin of sk_stand_fast",
+   "limit": {
+    "kind": "begin",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.stone-stamp": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_StoneStamp",
+   "volume": 0.67,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a hit of ab_stone_stamp",
+   "limit": {
+    "kind": "hit",
+    "at_once": 3,
+    "start_gap_s": 0.02
+   }
+  },
+  "skill.stonehold-crumble": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_StoneholdCrumble",
+   "volume": 0.87,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a state of sk_stonehold",
+   "limit": {
+    "kind": "state",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.stonehold-grip": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_StoneholdGrip",
+   "volume": 0.34,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a state of sk_stonehold",
+   "limit": {
+    "kind": "state",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.struck-armour": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_StruckArmour",
+   "volume": 0.39,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a struck of a state or a blow's surface",
+   "limit": {
+    "kind": "struck",
+    "at_once": 2,
+    "start_gap_s": 0.04
+   }
+  },
+  "skill.stun": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_Stun",
+   "volume": 0.58,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a state of a state or a blow's surface",
+   "limit": {
+    "kind": "state",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.tail-sweep-swing": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_TailSweepSwing",
+   "volume": 0.38,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of ab_tail_sweep",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.229
+  },
+  "skill.tell-ember-spit": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_TellEmberSpit",
+   "volume": 0.49,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_ember_spit",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.tell-lunge": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_TellLunge",
+   "volume": 0.4,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_lunge",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.tell-pick-swing": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_TellPickSwing",
+   "volume": 0.77,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_pick_swing",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.tell-stone-stamp": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_TellStoneStamp",
+   "volume": 0.65,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_stone_stamp",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.tell-tail-sweep": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_TellTailSweep",
+   "volume": 0.41,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_tail_sweep",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.thrown-pair-throw": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_ThrownPairThrow",
+   "volume": 0.38,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a release of sk_thrown_pair",
+   "limit": {
+    "kind": "release",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.turning-blades": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_TurningBlades",
+   "volume": 0.28,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of sk_turning_blades",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.185
+  },
+  "skill.twin-cut-swing": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_TwinCutSwing",
+   "volume": 0.28,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of sk_twin_cut",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.082
+  },
+  "skill.volley-loose": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_VolleyLoose",
+   "volume": 0.28,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a release of sk_splitting_volley",
+   "limit": {
+    "kind": "release",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.ward-break": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_WardBreak",
+   "volume": 0.75,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a state of a state or a blow's surface",
+   "limit": {
+    "kind": "state",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.ward-hit": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_WardHit",
+   "volume": 0.71,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a state of a state or a blow's surface",
+   "limit": {
+    "kind": "state",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.warding-glow": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_WardingGlow",
+   "volume": 0.43,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a begin of sk_warding_glow",
+   "limit": {
+    "kind": "begin",
+    "at_once": 3,
+    "start_gap_s": 0.05
+   }
+  },
+  "skill.wide-sweep-swing": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_WideSweepSwing",
+   "volume": 0.28,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a swing of sk_wide_sweep",
+   "limit": {
+    "kind": "swing",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   },
+   "lead_s": 0.155
+  },
+  "creature.bark.dog": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_DogBark",
+   "volume": 0.6,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "when": "a dog of the stable leading the hero along its trail (BSStableAnimal), each bark: every 2.2 to 3.4 s while it waits for him, from the dog (SA_Creature, the creatures' earshot)"
+  },
+  "creature.grunt.pig": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SC_PigGrunt",
+   "volume": 0.84,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a pig of the stable fed by the hero (UBSStableSubsystem::Feed), from the pig; it may also sound now and then at idle (SA_Creature, the creatures' earshot)"
+  },
+  "demon.stone": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_DemonStone",
+   "volume": 0.8,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "demon-001: a hero touches one of the demon's five stones and its runes go dark (BSDemonLook.cpp, at the stone)"
+  },
+  "demon.ready": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_DemonReady",
+   "volume": 1.58,
+   "when": "demon-001: the fifth stone is dark: all is ready for the summoning (at the hero, with the red notice)"
+  },
+  "demon.summon": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_DemonSummon",
+   "volume": 0.66,
+   "pitch": [
+    0.97,
+    1.03
+   ],
+   "when": "demon-001: a hero goes from the pentagram to the arena (at the hero, as the screen goes dark)"
+  },
+  "demon.roar": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_DemonRoar",
+   "volume": 0.78,
+   "pitch": [
+    0.98,
+    1.02
+   ],
+   "when": "demon-001: the demon roars as he rises (the Awakening clip's roar, 5.6 s)"
+  },
+  "demon.draw": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_DemonDraw",
+   "volume": 0.32,
+   "pitch": [
+    0.98,
+    1.02
+   ],
+   "when": "demon-001: the demon draws his sword and it catches fire (the Awakening clip, 9.4 s)"
+  },
+  "demon.swing": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_DemonSwing",
+   "volume": 0.48,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "when": "demon-001: the demon's sword on its way, before each of its two blows (the Attack clip)"
+  },
+  "creature.bite.demon": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_DemonHit",
+   "volume": 0.73,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "demon-001: the demon's sword lands on a hero (the creatures' voice: their blow)"
+  },
+  "creature.hurt.demon": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_DemonPain",
+   "volume": 0.37,
+   "pitch": [
+    0.95,
+    1.05
+   ],
+   "when": "demon-001: the demon is struck and lives: at most every 1.4 s, seven times in ten"
+  },
+  "creature.death.demon": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_DemonDying",
+   "volume": 0.67,
+   "pitch": [
+    0.98,
+    1.02
+   ],
+   "when": "demon-001: the demon dies (OnUnitDied)"
+  },
+  "demon.death": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_DemonBurn",
+   "volume": 0.6,
+   "when": "demon-001: flames wrap the demon's body as he dies and he burns away (BSDemonLook.cpp)"
+  },
+  "demon.portal": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_DemonPortal",
+   "volume": 0.62,
+   "pitch": [
+    0.97,
+    1.03
+   ],
+   "when": "demon-001: the way back opens in the arena, and a hero goes through it"
+  },
+  "skill.demon-fireball-throw": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_DemonFireballThrow",
+   "volume": 0.37,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a release of ab_demon_fireball",
+   "limit": {
+    "kind": "release",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
+  },
+  "skill.demon-tell-fireball": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_DemonTellFireball",
+   "volume": 0.98,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_demon_fireball",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.demon-tell-stomp": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_DemonTellStomp",
+   "volume": 0.77,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_demon_stomp",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "demon.stomp": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_DemonStomp",
+   "volume": 0.98,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "demon-001: the demon's foot lands in his Burning Stamp, with its lava cracks and the camera's shake"
+  },
+  "creature.death.brugga": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_BruggaDeath",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)"
+  },
+  "creature.death.chiseler": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_ChiselerDeath",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)"
+  },
+  "creature.death.driftstone": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_DriftstoneDeath",
+   "volume": 0.6,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)"
+  },
+  "creature.death.greatstone": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_GreatstoneDeath",
+   "volume": 0.6,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)"
+  },
+  "creature.death.lookout": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/SW_LookoutDeath",
+   "volume": 0.45,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "a creature of this voice dies (OnUnitDied)"
+  },
+  "skill.drawn-shot-draw": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_DrawnShotDraw",
+   "volume": 0.44,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a cast of sk_drawn_shot, sk_high_volley",
+   "limit": {
+    "kind": "cast",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.struck-stone": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/SC_StruckStone",
+   "volume": 0.35,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "sfx-001: a struck of a state or a blow's surface",
+   "limit": {
+    "kind": "struck",
+    "at_once": 2,
+    "start_gap_s": 0.04
+   }
+  },
+  "skill.tell-call-the-crew": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_TellCallTheCrew",
+   "volume": 0.34,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_call_the_crew",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.tell-lookouts-shot": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_TellLookoutsShot",
+   "volume": 0.84,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_lookouts_shot",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.tell-shard-toss": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_TellShardToss",
+   "volume": 0.97,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_shard_toss",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.tell-shoulder-flare": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_TellShoulderFlare",
+   "volume": 0.7,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_shoulder_flare",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "skill.tell-sledge-swing": {
+   "sound": "/Game/BrokenSky/Audio/Creatures/Abilities/SC_TellSledgeSwing",
+   "volume": 0.61,
+   "pitch": [
+    0.96,
+    1.04
+   ],
+   "when": "sfx-001: a tell of ab_sledge_swing",
+   "limit": {
+    "kind": "tell",
+    "at_once": 2,
+    "start_gap_s": 0.0
+   }
+  },
+  "ui.quest_objective": {
+   "sound": "/Game/BrokenSky/Audio/UI/SW_UiQuestAccepted",
+   "volume": 0.6,
+   "pitch": [
+    1.25,
+    1.25
+   ],
+   "stand_in": true,
+   "when": "an objective of a quest is met (PlayInterfaceSound quest_objective)"
+  },
+  "creature.step": {
+   "by_surface": {
+    "dirt": {
+     "walk": "/Game/BrokenSky/Audio/Mount/SC_HoofDirtWalk",
+     "gallop": "/Game/BrokenSky/Audio/Mount/SC_HoofDirtGallop"
+    },
+    "grass": {
+     "walk": "/Game/BrokenSky/Audio/Mount/SC_HoofGrassWalk",
+     "gallop": "/Game/BrokenSky/Audio/Mount/SC_HoofGrassGallop"
+    },
+    "stone": {
+     "walk": "/Game/BrokenSky/Audio/Mount/SC_HoofStoneWalk",
+     "gallop": "/Game/BrokenSky/Audio/Mount/SC_HoofStoneGallop"
+    },
+    "water": {
+     "walk": "/Game/BrokenSky/Audio/Mount/SC_HoofWaterWalk",
+     "gallop": "/Game/BrokenSky/Audio/Mount/SC_HoofWaterWalk"
+    }
+   },
+   "fallback_surface": "dirt",
+   "surface_aliases": {
+    "wood": "stone",
+    "waterdeep": "water"
+   },
+   "volume": 0.5,
+   "pitch": [
+    1.05,
+    1.2
+   ],
+   "when": "a creature's hoof lands (its stride's phase and the hoof-down times of its clips)"
+  },
+  "combat.heal": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_HitGlow",
+   "volume": 0.4,
+   "pitch": [
+    1.12,
+    1.18
+   ],
+   "stand_in": true,
+   "when": "a heal lands on a hero (combat's OnHeal)"
+  },
+  "combat.shot.glow": {
+   "sound": "/Game/BrokenSky/Audio/Combat/SC_HitGlow",
+   "volume": 0.3,
+   "pitch": [
+    1.3,
+    1.38
+   ],
+   "stand_in": true,
+   "when": "the mender's spark leaves the rod (OnProjectileLaunched)"
+  }
+ },
+ "weapons": {
+  "cl_knight": "blade",
+  "cl_skirmisher": "knives",
+  "cl_archer": "arrow",
+  "cl_mage": "bolt",
+  "cl_mender": "glow"
+ },
+ "creature_voices": {
+  "cr_furrow_boar": "boar",
+  "cr_furrowling": "boar",
+  "cr_grandmother_tusk": "boar",
+  "cr_glade_sheep": "sheep",
+  "cr_lost_lamb": "sheep",
+  "cr_meadow_horse": "horse",
+  "cr_dapple_stag": "stag",
+  "cr_pale_hind": "stag",
+  "cr_wild_white_stag": "stag",
+  "cr_cliff_wyrmling": "wyrmling",
+  "cr_old_brasscrest": "wyrmling",
+  "cr_shade_lizard": "lizard",
+  "cr_wild_rift_strider": "strider",
+  "cr_cragback": "strider",
+  "cr_grey_wolf": "wolf",
+  "cr_demon": "demon",
+  "cr_driftstone": "driftstone",
+  "cr_greater_driftstone": "greatstone",
+  "cr_rimcutter_chiseler": "chiseler",
+  "cr_rimcutter_lookout": "lookout",
+  "cr_foreman_brugga": "brugga",
+  "cr_tame_hind": "stag",
+  "cr_clover": "horse",
+  "cr_bramble_ewe": "sheep"
+ },
+ "skill_sounds": {
+  "sk_hew": {
+   "swing": "skill.hew-swing"
+  },
+  "sk_shield_rush": {
+   "begin": "skill.shield-rush-go",
+   "hit": "skill.shield-rush-bash"
+  },
+  "sk_ringing_blow": {
+   "cast": "skill.ringing-blow-wind",
+   "swing": "skill.ringing-blow-swing",
+   "hit": "skill.ringing-blow-hit"
+  },
+  "sk_stand_fast": {
+   "begin": "skill.stand-fast"
+  },
+  "sk_wide_sweep": {
+   "swing": "skill.wide-sweep-swing"
+  },
+  "sk_shield_toll": {
+   "hit": "combat.body",
+   "burst": "skill.shield-toll"
+  },
+  "sk_quick_shot": {
+   "release": "skill.quick-shot-loose",
+   "travel": "skill.arrow-flight",
+   "miss": "skill.arrow-miss"
+  },
+  "sk_drawn_shot": {
+   "release": "skill.drawn-shot-loose",
+   "travel": "skill.arrow-flight",
+   "hit": "skill.drawn-shot-hit",
+   "miss": "skill.arrow-miss",
+   "cast": "skill.drawn-shot-draw"
+  },
+  "sk_splitting_volley": {
+   "release": "skill.volley-loose",
+   "travel": "skill.arrow-flight",
+   "miss": "skill.arrow-miss"
+  },
+  "sk_leap_back": {
+   "begin": "skill.leap-back"
+  },
+  "sk_anchor_shot": {
+   "release": "skill.quick-shot-loose",
+   "travel": "skill.arrow-flight",
+   "hit": "skill.anchor-shot-peg",
+   "miss": "skill.arrow-miss"
+  },
+  "sk_high_volley": {
+   "burst": "skill.high-volley-loose",
+   "ground": "skill.arrow-rain",
+   "cast": "skill.drawn-shot-draw"
+  },
+  "sk_rune_bolt": {
+   "cast": "skill.rune-bolt-gather",
+   "release": "skill.rune-bolt-loose",
+   "travel": "skill.rune-bolt-flight",
+   "hit": "skill.rune-bolt-hit"
+  },
+  "sk_falling_shard": {
+   "swing": "skill.falling-shard-call",
+   "hit": "skill.falling-shard-hit"
+  },
+  "sk_rune_ring": {
+   "cast": "skill.rune-bolt-gather",
+   "swing": "skill.rune-ring-strike",
+   "burst": "skill.rune-ring-wave"
+  },
+  "sk_stonehold": {
+   "root": "skill.stonehold-grip",
+   "root_end": "skill.stonehold-crumble"
+  },
+  "sk_shard_lance": {
+   "cast": "skill.rune-bolt-gather",
+   "burst": "skill.shard-lance-throw",
+   "hit": "skill.falling-shard-hit"
+  },
+  "sk_rune_step": {
+   "begin": "skill.rune-step"
+  },
+  "sk_dawn_spark": {
+   "release": "skill.dawn-spark-flick",
+   "travel": "skill.spark-flight",
+   "hit": "skill.dawn-spark-hit"
+  },
+  "sk_mending_light": {
+   "cast": "skill.mending-gather",
+   "heal": "skill.mending-land"
+  },
+  "sk_quiet_ground": {
+   "cast": "skill.mending-gather",
+   "ground": "skill.quiet-ground-plant",
+   "ground_loop": "skill.quiet-ground-hum"
+  },
+  "sk_warding_glow": {
+   "begin": "skill.warding-glow"
+  },
+  "sk_glimmer": {
+   "heal": "skill.glimmer"
+  },
+  "sk_first_light": {
+   "cast": "skill.mending-gather",
+   "burst": "skill.first-light-wave"
+  },
+  "sk_twin_cut": {
+   "swing": "skill.twin-cut-swing"
+  },
+  "sk_slip_step": {
+   "begin": "skill.slip-step-dash",
+   "hit": "skill.slip-step-cut"
+  },
+  "sk_low_cut": {
+   "swing": "skill.low-cut-swing"
+  },
+  "sk_six_cuts": {
+   "burst": "skill.low-cut-swing",
+   "cast": "skill.six-cuts-flurry"
+  },
+  "sk_thrown_pair": {
+   "release": "skill.thrown-pair-throw"
+  },
+  "sk_turning_blades": {
+   "swing": "skill.turning-blades"
+  },
+  "rc_long_stride": {
+   "begin": "skill.long-stride"
+  },
+  "rc_sharp_hour": {
+   "begin": "skill.sharp-hour"
+  },
+  "rc_firm_stance": {
+   "begin": "skill.firm-stance"
+  },
+  "rc_shrug_it_off": {
+   "begin": "skill.shrug-it-off"
+  },
+  "rc_coiled_lash": {
+   "hit": "combat.body",
+   "swing": "skill.coiled-lash"
+  },
+  "rc_mud_coat": {
+   "begin": "skill.mud-coat"
+  },
+  "ab_tail_sweep": {
+   "cast": "skill.tell-tail-sweep",
+   "swing": "skill.tail-sweep-swing"
+  },
+  "ab_ember_spit": {
+   "cast": "skill.tell-ember-spit",
+   "release": "skill.ember-spit",
+   "travel": "skill.ember-flight",
+   "hit": "skill.ember-hit"
+  },
+  "ab_lunge": {
+   "cast": "skill.tell-lunge",
+   "swing": "skill.lunge-leap"
+  },
+  "ab_stone_stamp": {
+   "cast": "skill.tell-stone-stamp",
+   "hit": "skill.stone-stamp"
+  },
+  "ab_shoulder_flare": {
+   "hit": "skill.shoulder-flare-burst",
+   "cast": "skill.tell-shoulder-flare"
+  },
+  "ab_shard_toss": {
+   "release": "skill.shard-toss-throw",
+   "hit": "skill.shard-hit",
+   "cast": "skill.tell-shard-toss"
+  },
+  "ab_pick_swing": {
+   "cast": "skill.tell-pick-swing",
+   "swing": "skill.pick-swing",
+   "hit": "skill.pick-hit"
+  },
+  "ab_sledge_swing": {
+   "swing": "skill.sledge-swing",
+   "hit": "skill.sledge-hit",
+   "cast": "skill.tell-sledge-swing"
+  },
+  "ab_lookouts_shot": {
+   "release": "skill.crossbow-loose",
+   "travel": "skill.arrow-flight",
+   "hit": "skill.crossbow-hit",
+   "cast": "skill.tell-lookouts-shot"
+  },
+  "ab_call_the_crew": {
+   "cast": "skill.tell-call-the-crew"
+  },
+  "ab_demon_fireball": {
+   "cast": "skill.demon-tell-fireball",
+   "release": "skill.demon-fireball-throw",
+   "travel": "skill.ember-flight",
+   "hit": "skill.ember-hit"
+  },
+  "ab_demon_stomp": {
+   "cast": "skill.demon-tell-stomp"
+  }
+ },
+ "state_sounds": {
+  "guard_block": "skill.guard-block",
+  "ward_hit": "skill.ward-hit",
+  "ward_break": "skill.ward-break",
+  "stun": "skill.stun",
+  "slow": "skill.slow"
+ },
+ "struck_by_class": {
+  "cl_knight": "skill.struck-armour"
+ },
+ "struck_by_creature": {
+  "cr_driftstone": "skill.struck-stone",
+  "cr_greater_driftstone": "skill.struck-stone"
+ },
+ "weak_variants": [
+  "hoof-dirt-gallop",
+  "hoof-grass-gallop",
+  "hoof-grass-walk",
+  "hoof-water-gallop",
+  "step-waterdeep-run",
+  "sx-arrow-miss",
+  "sx-crossbow-loose",
+  "sx-demon-fireball-hit",
+  "sx-drawn-shot-draw",
+  "sx-quick-shot-loose",
+  "sx-quiet-ground-plant",
+  "sx-rune-bolt-loose",
+  "sx-slow",
+  "sx-struck-stone"
+ ],
+ "default_place": "riftway",
+ "places": [
+  {
+   "id": "dawnglade",
+   "bed": "/Game/BrokenSky/Audio/Ambience/SW_BedDawngladeDay",
+   "music": "/Game/BrokenSky/Audio/Music/SW_MusicDawnglade",
+   "regions": [
+    {
+     "name": "dawnglade",
+     "grow_cm": 3000,
+     "polygon_cm": [
+      [
+       -153000.0,
+       43000.0
+      ],
+      [
+       -142000.0,
+       38000.0
+      ],
+      [
+       -131250.0,
+       41000.0
+      ],
+      [
+       -122500.0,
+       48000.0
+      ],
+      [
+       -123500.0,
+       60500.0
+      ],
+      [
+       -134500.0,
+       65500.0
+      ],
+      [
+       -148750.0,
+       64000.0
+      ],
+      [
+       -156000.0,
+       55500.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "highcrown",
+   "bed": "/Game/BrokenSky/Audio/Ambience/SW_BedHighcrownWall",
+   "music": "/Game/BrokenSky/Audio/Music/SW_MusicHighcrown",
+   "regions": [
+    {
+     "name": "highcrown",
+     "grow_cm": 6000,
+     "polygon_cm": [
+      [
+       80750.0,
+       -50000.0
+      ],
+      [
+       139500.0,
+       -57000.0
+      ],
+      [
+       145250.0,
+       -30750.0
+      ],
+      [
+       87750.0,
+       -24750.0
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "skysteps",
+   "bed": "/Game/BrokenSky/Audio/Ambience/SW_BedSkystepsWood",
+   "music": "/Game/BrokenSky/Audio/Music/SW_MusicRiftway",
+   "regions": [
+    {
+     "name": "skysteps_wood",
+     "grow_cm": 1500,
+     "polygon_cm": [
+      [
+       57250.0,
+       -23500.0
+      ],
+      [
+       50000.0,
+       -25500.0
+      ],
+      [
+       43500.0,
+       -23750.0
+      ],
+      [
+       39250.0,
+       -22250.0
+      ],
+      [
+       38000.0,
+       -19750.0
+      ],
+      [
+       32500.0,
+       -17750.0
+      ],
+      [
+       31500.0,
+       -12750.0
+      ],
+      [
+       28000.0,
+       -12000.0
+      ],
+      [
+       25750.0,
+       -7500.0
+      ],
+      [
+       26000.0,
+       -250.0
+      ],
+      [
+       28500.0,
+       4000.0
+      ],
+      [
+       32500.0,
+       6000.0
+      ],
+      [
+       40000.0,
+       3000.0
+      ],
+      [
+       50000.0,
+       -1500.0
+      ],
+      [
+       59000.0,
+       -6000.0
+      ],
+      [
+       63000.0,
+       -15000.0
+      ],
+      [
+       62000.0,
+       -22000.0
+      ],
+      [
+       60000.0,
+       -26000.0
+      ],
+      [
+       58750.0,
+       -32000.0
+      ],
+      [
+       55000.0,
+       -34500.0
+      ],
+      [
+       51000.0,
+       -33500.0
+      ],
+      [
+       50000.0,
+       -30000.0
+      ]
+     ]
+    },
+    {
+     "name": "skysteps_buttress",
+     "grow_cm": 0,
+     "polygon_cm": [
+      [
+       33500.0,
+       -6000.0
+      ],
+      [
+       32500.0,
+       -13000.0
+      ],
+      [
+       33000.0,
+       -20000.0
+      ],
+      [
+       36000.0,
+       -26000.0
+      ],
+      [
+       40500.0,
+       -31500.0
+      ],
+      [
+       45500.0,
+       -37500.0
+      ],
+      [
+       51000.0,
+       -42000.0
+      ],
+      [
+       57000.0,
+       -41000.0
+      ],
+      [
+       61500.0,
+       -34500.0
+      ],
+      [
+       64000.0,
+       -28000.0
+      ],
+      [
+       66500.0,
+       -22000.0
+      ],
+      [
+       63500.0,
+       -16000.0
+      ],
+      [
+       59000.0,
+       -11000.0
+      ],
+      [
+       52500.0,
+       -7000.0
+      ],
+      [
+       45000.0,
+       -4000.0
+      ],
+      [
+       38500.0,
+       -3000.0
+      ]
+     ]
+    }
+   ],
+   "music_note": "no theme of its own: the theme of 'riftway'"
+  },
+  {
+   "id": "dawn_wood",
+   "bed": "/Game/BrokenSky/Audio/Ambience/SW_BedSkystepsWood",
+   "music": "/Game/BrokenSky/Audio/Music/SW_MusicRiftway",
+   "regions": [
+    {
+     "name": "dawn_wood",
+     "grow_cm": 0,
+     "polygon_cm": [
+      [
+       -205000.0,
+       94500.0
+      ],
+      [
+       -196750.0,
+       93250.0
+      ],
+      [
+       -187500.0,
+       89500.0
+      ],
+      [
+       -178500.0,
+       87500.0
+      ],
+      [
+       -168000.0,
+       87750.0
+      ],
+      [
+       -160000.0,
+       90500.0
+      ],
+      [
+       -152750.0,
+       93000.0
+      ],
+      [
+       -147750.0,
+       97500.0
+      ],
+      [
+       -142000.0,
+       99000.0
+      ],
+      [
+       -130250.0,
+       109500.0
+      ],
+      [
+       -124500.0,
+       118250.0
+      ],
+      [
+       -121000.0,
+       125000.0
+      ],
+      [
+       -117500.0,
+       140000.0
+      ],
+      [
+       -125000.0,
+       157500.0
+      ],
+      [
+       -150000.0,
+       165000.0
+      ],
+      [
+       -205000.0,
+       165000.0
+      ]
+     ]
+    }
+   ],
+   "music_note": "no theme of its own: the theme of 'riftway'"
+  },
+  {
+   "id": "riftway",
+   "bed": "/Game/BrokenSky/Audio/Ambience/SW_BedPlainRiftway",
+   "music": "/Game/BrokenSky/Audio/Music/SW_MusicRiftway",
+   "regions": []
+  },
+  {
+   "id": "glide",
+   "bed": "/Game/BrokenSky/Audio/Ambience/SW_BedGlideAir",
+   "music": "/Game/BrokenSky/Audio/Music/SW_MusicGlide",
+   "regions": []
+  },
+  {
+   "id": "title",
+   "bed": "",
+   "music": "/Game/BrokenSky/Audio/Music/SW_MusicTitle",
+   "regions": []
+  }
+ ],
+ "emitters": [
+  {
+   "sound": "/Game/BrokenSky/Audio/Ambience/SW_BedWaterfallNear",
+   "volume": 1.0,
+   "pitch": 1.0,
+   "inner_cm": 3000.0,
+   "falloff_cm": 25000.0,
+   "where_in_the_map": "at the foot of the great waterfall and at its lip under the bridge",
+   "id": "great_fall_near",
+   "points_cm": [
+    [
+     73640.0,
+     -10280.0,
+     16420.0
+    ],
+    [
+     70750.0,
+     -6750.0,
+     -9240.0
+    ]
+   ],
+   "what": "the great fall, near layer: a line down the falling water from the lip to the pool"
+  },
+  {
+   "sound": "/Game/BrokenSky/Audio/Ambience/SW_BedWaterfallFar",
+   "volume": 0.7,
+   "pitch": 1.0,
+   "inner_cm": 20000.0,
+   "falloff_cm": 180000.0,
+   "where_in_the_map": "one at the middle of the fall",
+   "id": "great_fall_far",
+   "points_cm": [
+    [
+     72195.0,
+     -8515.0,
+     3590.0
+    ]
+   ],
+   "what": "the great fall, far layer: the middle of the fall"
+  },
+  {
+   "sound": "/Game/BrokenSky/Audio/Ambience/SW_BedMillStream",
+   "volume": 0.6,
+   "pitch": 1.0,
+   "inner_cm": 400.0,
+   "falloff_cm": 3000.0,
+   "where_in_the_map": "along the mill stream and at the water mill, one every 20 m or so",
+   "id": "mill_stream",
+   "points_cm": [
+    [
+     -185500.0,
+     -18000.0,
+     8885.1
+    ],
+    [
+     -185161.1,
+     -17632.3,
+     8832.1
+    ],
+    [
+     -184820.9,
+     -17265.9,
+     8821.9
+    ],
+    [
+     -184479.4,
+     -16900.7,
+     8821.7
+    ],
+    [
+     -184137.0,
+     -16536.2,
+     8821.7
+    ],
+    [
+     -183794.2,
+     -16172.3,
+     8821.7
+    ],
+    [
+     -183451.2,
+     -15808.4,
+     8821.7
+    ],
+    [
+     -183108.4,
+     -15444.4,
+     8821.7
+    ],
+    [
+     -182766.2,
+     -15079.8,
+     8821.7
+    ],
+    [
+     -182425.0,
+     -14714.3,
+     8821.7
+    ],
+    [
+     -182085.0,
+     -14347.6,
+     8821.5
+    ],
+    [
+     -181746.8,
+     -13979.3,
+     8812.4
+    ],
+    [
+     -181410.4,
+     -13609.4,
+     8775.6
+    ],
+    [
+     -181076.4,
+     -13237.3,
+     8695.6
+    ],
+    [
+     -180744.9,
+     -12863.0,
+     8514.3
+    ],
+    [
+     -180416.2,
+     -12486.2,
+     8393.6
+    ],
+    [
+     -180090.7,
+     -12106.6,
+     8269.8
+    ],
+    [
+     -179768.2,
+     -11724.5,
+     8103.7
+    ],
+    [
+     -179449.0,
+     -11339.6,
+     7907.4
+    ],
+    [
+     -179132.1,
+     -10952.9,
+     7687.7
+    ],
+    [
+     -178817.4,
+     -10564.3,
+     7446.8
+    ],
+    [
+     -178504.8,
+     -10174.0,
+     7170.7
+    ],
+    [
+     -178193.9,
+     -9782.4,
+     6865.9
+    ],
+    [
+     -177884.4,
+     -9389.6,
+     6571.6
+    ],
+    [
+     -177576.4,
+     -8995.7,
+     6289.4
+    ],
+    [
+     -177269.4,
+     -8601.0,
+     5994.5
+    ],
+    [
+     -176963.4,
+     -8205.7,
+     5707.3
+    ],
+    [
+     -176658.1,
+     -7809.6,
+     5463.4
+    ],
+    [
+     -176353.3,
+     -7413.2,
+     5275.4
+    ],
+    [
+     -176049.0,
+     -7016.5,
+     5144.4
+    ],
+    [
+     -175744.8,
+     -6619.6,
+     5065.4
+    ],
+    [
+     -175440.6,
+     -6222.7,
+     5022.8
+    ],
+    [
+     -175136.3,
+     -5826.0,
+     5000.6
+    ],
+    [
+     -174831.5,
+     -5429.6,
+     4986.8
+    ],
+    [
+     -174526.1,
+     -5033.7,
+     4975.3
+    ],
+    [
+     -174220.5,
+     -4638.0,
+     4963.8
+    ],
+    [
+     -173915.6,
+     -4241.7,
+     4950.0
+    ],
+    [
+     -173611.3,
+     -3844.9,
+     4931.6
+    ],
+    [
+     -173307.7,
+     -3447.6,
+     4905.9
+    ],
+    [
+     -173004.7,
+     -3049.8,
+     4870.3
+    ],
+    [
+     -172702.1,
+     -2651.7,
+     4822.9
+    ],
+    [
+     -172400.0,
+     -2253.3,
+     4762.3
+    ],
+    [
+     -172098.2,
+     -1854.6,
+     4688.7
+    ],
+    [
+     -171796.7,
+     -1455.8,
+     4603.3
+    ],
+    [
+     -171495.3,
+     -1056.8,
+     4508.5
+    ],
+    [
+     -171193.9,
+     -657.8,
+     4407.0
+    ],
+    [
+     -170892.6,
+     -258.7,
+     4302.0
+    ],
+    [
+     -170591.1,
+     140.2,
+     4196.1
+    ],
+    [
+     -170289.4,
+     538.9,
+     4091.9
+    ],
+    [
+     -169987.3,
+     937.4,
+     3991.3
+    ],
+    [
+     -169684.9,
+     1335.6,
+     3896.0
+    ],
+    [
+     -169381.9,
+     1733.4,
+     3806.8
+    ],
+    [
+     -169078.5,
+     2130.8,
+     3724.0
+    ],
+    [
+     -168774.6,
+     2527.9,
+     3647.7
+    ],
+    [
+     -168470.6,
+     2924.8,
+     3577.5
+    ],
+    [
+     -168166.4,
+     3321.7,
+     3513.1
+    ],
+    [
+     -167862.1,
+     3718.5,
+     3454.0
+    ],
+    [
+     -167558.0,
+     4115.4,
+     3399.6
+    ],
+    [
+     -167254.2,
+     4512.5,
+     3349.6
+    ],
+    [
+     -166950.7,
+     4909.9,
+     3303.7
+    ],
+    [
+     -166647.7,
+     5307.7,
+     3261.9
+    ],
+    [
+     -166345.3,
+     5705.9,
+     3224.4
+    ],
+    [
+     -166043.7,
+     6104.7,
+     3191.4
+    ],
+    [
+     -165742.9,
+     6504.1,
+     3163.0
+    ],
+    [
+     -165443.1,
+     6904.3,
+     3139.4
+    ],
+    [
+     -165144.4,
+     7305.3,
+     3120.2
+    ],
+    [
+     -164847.0,
+     7707.3,
+     3105.2
+    ],
+    [
+     -164550.8,
+     8110.2,
+     3093.9
+    ],
+    [
+     -164255.8,
+     8513.9,
+     3085.8
+    ],
+    [
+     -163961.9,
+     8918.4,
+     3080.7
+    ],
+    [
+     -163668.8,
+     9323.5,
+     3078.3
+    ],
+    [
+     -163376.6,
+     9729.2,
+     3077.8
+    ],
+    [
+     -163084.9,
+     10135.4,
+     3077.8
+    ],
+    [
+     -162793.8,
+     10541.9,
+     3077.8
+    ],
+    [
+     -162503.1,
+     10948.7,
+     3077.8
+    ],
+    [
+     -162212.6,
+     11355.7,
+     3077.8
+    ],
+    [
+     -161922.2,
+     11762.8,
+     3077.8
+    ],
+    [
+     -161631.8,
+     12169.8,
+     3077.8
+    ],
+    [
+     -161341.2,
+     12576.7,
+     3077.8
+    ],
+    [
+     -161050.3,
+     12983.4,
+     3077.8
+    ],
+    [
+     -160758.9,
+     13389.8,
+     3077.8
+    ],
+    [
+     -160467.0,
+     13795.8,
+     3077.8
+    ],
+    [
+     -160174.4,
+     14201.3,
+     3077.8
+    ],
+    [
+     -159881.4,
+     14606.4,
+     3077.8
+    ],
+    [
+     -159587.9,
+     15011.2,
+     3077.8
+    ],
+    [
+     -159294.1,
+     15415.8,
+     3077.8
+    ],
+    [
+     -159000.2,
+     15820.4,
+     3077.8
+    ],
+    [
+     -158706.3,
+     16224.9,
+     3077.8
+    ],
+    [
+     -158412.5,
+     16629.5,
+     3077.8
+    ],
+    [
+     -158119.0,
+     17034.3,
+     3077.8
+    ],
+    [
+     -157825.8,
+     17439.4,
+     3077.8
+    ],
+    [
+     -157533.2,
+     17844.9,
+     3077.8
+    ],
+    [
+     -157241.3,
+     18250.8,
+     3077.8
+    ],
+    [
+     -156950.2,
+     18657.4,
+     3077.8
+    ],
+    [
+     -156660.0,
+     19064.6,
+     3077.8
+    ],
+    [
+     -156370.9,
+     19472.6,
+     3077.8
+    ],
+    [
+     -156083.2,
+     19881.5,
+     3077.8
+    ],
+    [
+     -155796.7,
+     20291.3,
+     3077.8
+    ],
+    [
+     -155511.6,
+     20702.1,
+     3077.8
+    ],
+    [
+     -155227.7,
+     21113.7,
+     3077.8
+    ],
+    [
+     -154944.9,
+     21526.0,
+     3077.8
+    ],
+    [
+     -154663.0,
+     21939.1,
+     3077.8
+    ],
+    [
+     -154381.9,
+     22352.6,
+     3077.8
+    ],
+    [
+     -154101.6,
+     22766.6,
+     3077.8
+    ],
+    [
+     -153821.6,
+     23180.9,
+     3077.8
+    ],
+    [
+     -153542.1,
+     23595.5,
+     3077.8
+    ],
+    [
+     -153262.7,
+     24010.2,
+     3077.8
+    ],
+    [
+     -152983.5,
+     24425.0,
+     3076.7
+    ],
+    [
+     -152704.1,
+     24839.7,
+     3061.9
+    ],
+    [
+     -152424.5,
+     25254.2,
+     3021.6
+    ],
+    [
+     -152144.4,
+     25668.5,
+     2972.8
+    ],
+    [
+     -151863.9,
+     26082.4,
+     2922.2
+    ],
+    [
+     -151582.8,
+     26495.9,
+     2870.4
+    ],
+    [
+     -151302.0,
+     26909.6,
+     2817.8
+    ],
+    [
+     -151021.3,
+     27323.4,
+     2764.6
+    ],
+    [
+     -150740.7,
+     27737.3,
+     2710.9
+    ],
+    [
+     -150460.3,
+     28151.3,
+     2656.7
+    ],
+    [
+     -150179.8,
+     28565.2,
+     2601.9
+    ],
+    [
+     -149899.3,
+     28979.2,
+     2546.5
+    ],
+    [
+     -149618.8,
+     29393.1,
+     2490.3
+    ],
+    [
+     -149338.1,
+     29806.9,
+     2433.4
+    ],
+    [
+     -149057.3,
+     30220.6,
+     2375.7
+    ],
+    [
+     -148776.2,
+     30634.1,
+     2317.3
+    ],
+    [
+     -148494.7,
+     31047.4,
+     2258.7
+    ],
+    [
+     -148212.9,
+     31460.5,
+     2200.2
+    ],
+    [
+     -147930.5,
+     31873.1,
+     2142.6
+    ],
+    [
+     -147647.6,
+     32285.4,
+     2086.4
+    ],
+    [
+     -147364.1,
+     32697.3,
+     2032.4
+    ],
+    [
+     -147080.2,
+     33108.9,
+     1981.5
+    ],
+    [
+     -146796.2,
+     33520.4,
+     1934.2
+    ],
+    [
+     -146511.8,
+     33931.7,
+     1891.1
+    ],
+    [
+     -146227.0,
+     34342.7,
+     1852.6
+    ],
+    [
+     -145941.7,
+     34753.4,
+     1818.6
+    ],
+    [
+     -145655.8,
+     35163.6,
+     1789.2
+    ],
+    [
+     -145369.2,
+     35573.3,
+     1764.1
+    ],
+    [
+     -145081.6,
+     35982.4,
+     1742.6
+    ],
+    [
+     -144793.1,
+     36390.7,
+     1724.0
+    ],
+    [
+     -144503.4,
+     36798.3,
+     1707.1
+    ],
+    [
+     -144212.4,
+     37204.9,
+     1660.8
+    ],
+    [
+     -143919.8,
+     37610.4,
+     1497.9
+    ],
+    [
+     -143623.9,
+     38013.5,
+     1415.3
+    ],
+    [
+     -143324.4,
+     38413.9,
+     1408.4
+    ],
+    [
+     -143022.1,
+     38812.1,
+     1405.4
+    ],
+    [
+     -142718.0,
+     39209.0,
+     1402.4
+    ],
+    [
+     -142413.0,
+     39605.3,
+     1399.4
+    ],
+    [
+     -142108.4,
+     40001.8,
+     1396.4
+    ],
+    [
+     -141805.4,
+     40399.6,
+     1393.0
+    ],
+    [
+     -141505.7,
+     40799.8,
+     1383.9
+    ],
+    [
+     -141210.6,
+     41203.5,
+     1372.2
+    ],
+    [
+     -140922.3,
+     41612.0,
+     1369.7
+    ],
+    [
+     -140642.8,
+     42026.6,
+     1362.0
+    ],
+    [
+     -140370.9,
+     42446.2,
+     1314.4
+    ],
+    [
+     -140104.9,
+     42869.6,
+     1239.1
+    ],
+    [
+     -139842.3,
+     43295.2,
+     1212.7
+    ],
+    [
+     -139580.5,
+     43721.1,
+     1206.0
+    ],
+    [
+     -139316.1,
+     44145.6,
+     1200.3
+    ],
+    [
+     -139045.5,
+     44566.0,
+     1193.9
+    ],
+    [
+     -138764.4,
+     44979.5,
+     1182.1
+    ],
+    [
+     -138472.9,
+     45385.8,
+     1166.0
+    ],
+    [
+     -138174.8,
+     45787.2,
+     1152.2
+    ],
+    [
+     -137868.9,
+     46182.7,
+     1141.6
+    ],
+    [
+     -137554.5,
+     46571.5,
+     1133.4
+    ],
+    [
+     -137231.9,
+     46953.5,
+     1126.6
+    ],
+    [
+     -136902.4,
+     47329.6,
+     1119.5
+    ],
+    [
+     -136566.3,
+     47699.8,
+     1112.9
+    ],
+    [
+     -136219.1,
+     48059.6,
+     1107.8
+    ],
+    [
+     -135864.2,
+     48411.9,
+     1101.5
+    ],
+    [
+     -135505.3,
+     48760.0,
+     1093.6
+    ],
+    [
+     -135145.2,
+     49106.9,
+     1083.5
+    ],
+    [
+     -134786.9,
+     49455.8,
+     1069.9
+    ],
+    [
+     -134433.7,
+     49809.6,
+     1051.6
+    ],
+    [
+     -134089.1,
+     50171.9,
+     1027.3
+    ],
+    [
+     -133754.0,
+     50543.0,
+     995.9
+    ],
+    [
+     -133425.2,
+     50919.8,
+     962.6
+    ],
+    [
+     -133098.7,
+     51298.5,
+     946.7
+    ],
+    [
+     -132770.1,
+     51675.3,
+     945.1
+    ],
+    [
+     -132435.0,
+     52046.5,
+     945.1
+    ],
+    [
+     -132090.4,
+     52408.7,
+     945.1
+    ],
+    [
+     -131734.6,
+     52760.1,
+     944.8
+    ],
+    [
+     -131371.0,
+     53103.3,
+     925.4
+    ],
+    [
+     -131001.9,
+     53440.6,
+     803.1
+    ],
+    [
+     -130629.2,
+     53774.0,
+     644.4
+    ],
+    [
+     -130254.7,
+     54105.3,
+     570.5
+    ],
+    [
+     -129880.0,
+     54436.3,
+     530.6
+    ],
+    [
+     -129506.4,
+     54768.7,
+     495.4
+    ],
+    [
+     -129135.6,
+     55104.2,
+     463.0
+    ],
+    [
+     -128767.0,
+     55442.0,
+     431.9
+    ],
+    [
+     -128399.4,
+     55780.9,
+     408.0
+    ],
+    [
+     -128031.9,
+     56120.0,
+     390.3
+    ],
+    [
+     -127663.6,
+     56458.3,
+     374.2
+    ],
+    [
+     -127293.8,
+     56794.8,
+     361.6
+    ],
+    [
+     -126921.7,
+     57128.8,
+     352.5
+    ],
+    [
+     -126546.6,
+     57459.4,
+     346.8
+    ],
+    [
+     -126169.2,
+     57787.5,
+     344.1
+    ],
+    [
+     -125791.2,
+     58114.7,
+     343.5
+    ],
+    [
+     -125411.8,
+     58440.5,
+     343.4
+    ],
+    [
+     -125030.4,
+     58763.8,
+     343.4
+    ],
+    [
+     -124646.4,
+     59084.1,
+     343.4
+    ],
+    [
+     -124259.3,
+     59400.6,
+     343.4
+    ],
+    [
+     -123868.7,
+     59712.7,
+     343.4
+    ],
+    [
+     -123474.1,
+     60019.8,
+     343.4
+    ],
+    [
+     -123076.3,
+     60322.7,
+     343.4
+    ],
+    [
+     -122675.8,
+     60622.1,
+     343.4
+    ],
+    [
+     -122272.8,
+     60918.1,
+     343.4
+    ],
+    [
+     -121867.3,
+     61210.7,
+     343.4
+    ],
+    [
+     -121459.6,
+     61500.2,
+     343.4
+    ],
+    [
+     -121049.7,
+     61786.6,
+     343.4
+    ],
+    [
+     -120637.7,
+     62069.9,
+     343.4
+    ],
+    [
+     -120223.7,
+     62350.2,
+     343.4
+    ],
+    [
+     -119807.8,
+     62627.9,
+     343.4
+    ],
+    [
+     -119390.8,
+     62903.7,
+     343.4
+    ],
+    [
+     -118972.4,
+     63177.6,
+     343.4
+    ],
+    [
+     -118552.6,
+     63449.2,
+     343.4
+    ],
+    [
+     -118131.0,
+     63718.1,
+     343.4
+    ],
+    [
+     -117707.6,
+     63984.0,
+     343.4
+    ],
+    [
+     -117281.9,
+     64246.3,
+     343.4
+    ],
+    [
+     -116853.8,
+     64504.7,
+     343.4
+    ],
+    [
+     -116422.8,
+     64758.2,
+     343.4
+    ],
+    [
+     -115988.7,
+     65006.3,
+     343.4
+    ],
+    [
+     -115550.3,
+     65246.8,
+     343.4
+    ],
+    [
+     -115107.8,
+     65479.6,
+     343.4
+    ],
+    [
+     -114662.0,
+     65706.0,
+     343.4
+    ],
+    [
+     -114213.6,
+     65927.3,
+     343.4
+    ],
+    [
+     -113763.6,
+     66145.3,
+     343.4
+    ],
+    [
+     -113312.8,
+     66361.7,
+     343.4
+    ],
+    [
+     -112862.1,
+     66578.1,
+     343.4
+    ],
+    [
+     -112412.2,
+     66796.4,
+     343.4
+    ],
+    [
+     -111964.0,
+     67018.1,
+     343.4
+    ],
+    [
+     -111517.7,
+     67243.6,
+     343.4
+    ],
+    [
+     -111072.7,
+     67471.5,
+     343.4
+    ],
+    [
+     -110628.2,
+     67700.5,
+     343.4
+    ],
+    [
+     -110183.6,
+     67929.5,
+     343.4
+    ],
+    [
+     -109738.4,
+     68157.0,
+     343.4
+    ],
+    [
+     -109291.7,
+     68381.8,
+     343.4
+    ],
+    [
+     -108843.2,
+     68602.8,
+     343.4
+    ],
+    [
+     -108392.1,
+     68818.5,
+     343.4
+    ],
+    [
+     -107938.1,
+     69028.0,
+     343.4
+    ],
+    [
+     -107481.3,
+     69231.2,
+     343.4
+    ],
+    [
+     -107022.0,
+     69429.1,
+     343.4
+    ],
+    [
+     -106561.0,
+     69622.6,
+     343.4
+    ],
+    [
+     -106098.5,
+     69812.6,
+     343.4
+    ],
+    [
+     -105634.9,
+     69999.9,
+     343.4
+    ],
+    [
+     -105170.5,
+     70185.4,
+     343.4
+    ],
+    [
+     -104705.8,
+     70370.0,
+     343.4
+    ],
+    [
+     -104241.0,
+     70554.4,
+     343.4
+    ],
+    [
+     -103776.5,
+     70739.4,
+     343.2
+    ],
+    [
+     -103313.0,
+     70927.0,
+     339.2
+    ],
+    [
+     -102850.7,
+     71117.6,
+     325.2
+    ],
+    [
+     -102388.9,
+     71309.4,
+     308.2
+    ],
+    [
+     -101926.7,
+     71499.9,
+     293.2
+    ],
+    [
+     -101462.9,
+     71686.9,
+     280.8
+    ],
+    [
+     -100997.3,
+     71869.2,
+     271.1
+    ],
+    [
+     -100529.6,
+     72045.9,
+     263.5
+    ],
+    [
+     -100059.8,
+     72217.3,
+     253.4
+    ],
+    [
+     -99588.3,
+     72383.6,
+     243.5
+    ],
+    [
+     -99115.4,
+     72546.1,
+     240.7
+    ],
+    [
+     -98642.9,
+     72709.6,
+     240.5
+    ],
+    [
+     -98171.0,
+     72875.1,
+     240.5
+    ],
+    [
+     -97699.4,
+     73041.3,
+     240.5
+    ],
+    [
+     -97227.7,
+     73207.0,
+     240.5
+    ],
+    [
+     -96755.5,
+     73371.5,
+     240.5
+    ],
+    [
+     -96282.6,
+     73534.0,
+     240.5
+    ],
+    [
+     -95808.8,
+     73693.8,
+     240.5
+    ],
+    [
+     -95334.0,
+     73850.6,
+     240.5
+    ],
+    [
+     -94857.9,
+     74003.5,
+     240.5
+    ],
+    [
+     -94380.7,
+     74152.7,
+     240.5
+    ],
+    [
+     -93902.1,
+     74297.4,
+     240.5
+    ],
+    [
+     -93422.0,
+     74437.1,
+     240.5
+    ],
+    [
+     -92940.5,
+     74572.1,
+     240.5
+    ],
+    [
+     -92457.6,
+     74702.0,
+     240.5
+    ],
+    [
+     -91973.2,
+     74825.8,
+     240.5
+    ],
+    [
+     -91487.3,
+     74943.9,
+     240.5
+    ],
+    [
+     -91000.2,
+     75056.5,
+     240.5
+    ],
+    [
+     -90511.9,
+     75164.2,
+     240.5
+    ],
+    [
+     -90022.8,
+     75268.0,
+     240.5
+    ],
+    [
+     -89532.9,
+     75368.4,
+     240.5
+    ],
+    [
+     -89042.5,
+     75466.0,
+     240.5
+    ],
+    [
+     -88551.6,
+     75561.1,
+     240.5
+    ],
+    [
+     -88060.3,
+     75653.9,
+     240.5
+    ],
+    [
+     -87568.6,
+     75744.8,
+     240.5
+    ],
+    [
+     -87076.6,
+     75833.8,
+     240.5
+    ],
+    [
+     -86584.2,
+     75921.3,
+     240.5
+    ],
+    [
+     -86091.7,
+     76007.2,
+     240.5
+    ],
+    [
+     -85598.8,
+     76091.7,
+     240.5
+    ],
+    [
+     -85105.8,
+     76174.9,
+     240.5
+    ],
+    [
+     -84612.5,
+     76256.8,
+     240.5
+    ],
+    [
+     -84119.0,
+     76337.5,
+     240.5
+    ],
+    [
+     -83625.4,
+     76417.0,
+     240.5
+    ],
+    [
+     -83131.5,
+     76495.4,
+     240.5
+    ],
+    [
+     -82637.5,
+     76572.7,
+     240.5
+    ],
+    [
+     -82143.3,
+     76648.8,
+     240.2
+    ],
+    [
+     -81649.0,
+     76723.8,
+     237.1
+    ],
+    [
+     -81154.4,
+     76797.6,
+     229.5
+    ],
+    [
+     -80659.7,
+     76870.1,
+     220.8
+    ],
+    [
+     -80164.8,
+     76941.4,
+     212.0
+    ],
+    [
+     -79669.6,
+     77010.9,
+     203.5
+    ],
+    [
+     -79173.9,
+     77076.6,
+     195.3
+    ],
+    [
+     -78677.6,
+     77137.6,
+     187.2
+    ],
+    [
+     -78180.7,
+     77192.9,
+     179.1
+    ],
+    [
+     -77683.2,
+     77243.5,
+     171.0
+    ],
+    [
+     -77185.3,
+     77288.6,
+     162.9
+    ],
+    [
+     -76686.9,
+     77329.3,
+     154.9
+    ],
+    [
+     -76188.1,
+     77365.0,
+     146.8
+    ],
+    [
+     -75689.1,
+     77396.8,
+     138.7
+    ],
+    [
+     -75189.9,
+     77425.4,
+     130.6
+    ],
+    [
+     -74690.6,
+     77451.7,
+     122.5
+    ],
+    [
+     -74191.2,
+     77477.4,
+     114.4
+    ],
+    [
+     -73692.0,
+     77504.5,
+     106.1
+    ],
+    [
+     -73192.9,
+     77535.9,
+     84.9
+    ],
+    [
+     -72694.3,
+     77573.2,
+     -7.6
+    ],
+    [
+     -72195.6,
+     77609.8,
+     -159.2
+    ],
+    [
+     -71696.8,
+     77644.3,
+     -319.7
+    ],
+    [
+     -71197.8,
+     77676.0,
+     -501.9
+    ],
+    [
+     -70698.6,
+     77706.0,
+     -721.9
+    ],
+    [
+     -70199.6,
+     77736.9,
+     -932.3
+    ],
+    [
+     -70000.0,
+     77750.0,
+     -990.4
+    ]
+   ],
+   "what": "the mill stream: one sound that follows the listener along the water line, spring to cleft"
+  },
+  {
+   "id": "mill_wheel",
+   "sound": "/Game/BrokenSky/Audio/Ambience/SW_BedMillStream",
+   "volume": 0.8,
+   "pitch": 0.8,
+   "inner_cm": 300.0,
+   "falloff_cm": 2000.0,
+   "points_cm": [
+    [
+     -141021.1,
+     41440.2,
+     1562.6
+    ]
+   ],
+   "stand_in": true,
+   "what": "the water wheel of the Old Wheel: a stand-in, the mill stream's loop a third lower; wants a sound of its own"
+  },
+  {
+   "id": "fountain",
+   "sound": "/Game/BrokenSky/Audio/Ambience/SW_BedMillStream",
+   "volume": 0.5,
+   "pitch": 1.3,
+   "inner_cm": 250.0,
+   "falloff_cm": 1500.0,
+   "points_cm": [
+    [
+     -138500.0,
+     51750.0,
+     1300.8
+    ]
+   ],
+   "stand_in": true,
+   "what": "the fountain on Dawnglade's square: a stand-in, the mill stream's loop a third higher; wants a sound of its own"
+  }
+ ],
+ "rules_of_the_map": {
+  "note": "Suggested by the audio lane from the kit's lessons; nobody decided them.",
+  "beds": "one bed at a time by the place the hero is in, crossfaded over 3 s; a loop starts at a random second so two visits do not sound the same",
+  "music": "one track per place, 1.5 s in and 3.5 s out, a pause of 20 to 40 s of bed alone before it plays again; the tracks end on a clean tail and are not loops",
+  "limits": "at most 4 step cues and 4 hoof cues sounding at once; AI players further than 32 m make no steps"
+ }
+}

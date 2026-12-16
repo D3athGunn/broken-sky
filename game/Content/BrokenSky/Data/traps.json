@@ -1,0 +1,341 @@
+{
+ "about": "Known traps: places a hero can fall into and not leave on foot (hud-001, point 5). A hero is in a trap when he is within radius cm of centre (x, y in cm) and his feet are below below (cm). The game reads the copy in game/Content/BrokenSky/Data (Tools/AIPlayers/sync_data.py copies it): a hero in a trap may return to the village at once, without the button's cooldown, and a hero saved in one is loaded at the village. Lane light owns the zone and gives each trap a way out; take a trap out of this list only when it has one. Only the traps found sure at the walkable angles 45, 50 and 55 degrees are here (game/Tools/Return/find_traps.py); the doubtful ones stay out of the game's data.",
+ "traps": [
+  {
+   "id": "trap_great_falls_pool",
+   "name": "The pool under the Great Fall",
+   "centre": [
+    70800,
+    -6800
+   ],
+   "radius": 30000,
+   "below": 2430,
+   "why": "The plunge pool at the foot of the Great Fall, at the head of the rift (water up to 170 cm deep, so he swims), with the rift's floor round it. He gets in over the Great Fall: a swimmer who goes afloat between the boom and the lip is carried over, and a hero who walks off the cliff beside the fall drops into the pool; down a slope steeper than he can climb back (1,916 edges; median drop of the last metre 202 cm, largest 32.6 m); right beside the path to The Rope Bridge (29 m from its line). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_rift_floor_near_kestrel_watch",
+   "name": "The rift's floor near Kestrel Watch, joined to the pool under the Great Fall",
+   "centre": [
+    11600,
+    23800
+   ],
+   "radius": 30500,
+   "below": 2420,
+   "why": "The floor of the rift, one trap with the pool under the Great Fall: a hero there can walk to the pool and back, never up. He gets in down a slope steeper than he can climb back (2,212 edges; median drop of the last metre 143 cm, largest 12.5 m); right beside the path up to Kestrel Watch (21 m from its line). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_rift_floor_near_rope_bridge",
+   "name": "The rift's floor near The Rope Bridge, joined to the pool under the Great Fall",
+   "centre": [
+    38600,
+    10300
+   ],
+   "radius": 10500,
+   "below": 3000,
+   "why": "The floor of the rift, one trap with the pool under the Great Fall: a hero there can walk to the pool and back, never up. He gets in by jumping or falling off The Rope Bridge; down a slope steeper than he can climb back (3,301 edges; median drop of the last metre 192 cm, largest 139.8 m); right beside the path to The Rope Bridge (3 m from its line). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_rift_floor_near_brasscrests_perch",
+   "name": "The rift's floor near Brasscrest's Perch, joined to the pool under the Great Fall",
+   "centre": [
+    -14100,
+    39700
+   ],
+   "radius": 30500,
+   "below": 430,
+   "why": "The floor of the rift, one trap with the pool under the Great Fall: a hero there can walk to the pool and back, never up. He gets in down a slope steeper than he can climb back (2,368 edges; median drop of the last metre 148 cm, largest 9.0 m); at The Crag. Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_rift_floor_near_wyrmling_shelf",
+   "name": "The rift's floor near The Wyrmling Shelf, joined to the pool under the Great Fall",
+   "centre": [
+    -37800,
+    59200
+   ],
+   "radius": 31000,
+   "below": 120,
+   "why": "The floor of the rift, one trap with the pool under the Great Fall: a hero there can walk to the pool and back, never up. He gets in down a slope steeper than he can climb back (1,768 edges; median drop of the last metre 131 cm, largest 6.4 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_rift_floor_near_wyrmling_shelf_2",
+   "name": "The rift's floor near The Wyrmling Shelf, joined to the pool under the Great Fall (2)",
+   "centre": [
+    -50400,
+    69800
+   ],
+   "radius": 17100,
+   "below": -130,
+   "why": "The floor of the rift, one trap with the pool under the Great Fall: a hero there can walk to the pool and back, never up. He gets in down a slope steeper than he can climb back (1,757 edges; median drop of the last metre 134 cm, largest 5.5 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_rift_floor_near_stream_field",
+   "name": "The rift's floor near The Stream Field, joined to the pool under the Great Fall",
+   "centre": [
+    -67400,
+    96800
+   ],
+   "radius": 17900,
+   "below": -320,
+   "why": "The floor of the rift, one trap with the pool under the Great Fall: a hero there can walk to the pool and back, never up. He gets in down a slope steeper than he can climb back (2,423 edges; median drop of the last metre 136 cm, largest 6.4 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_rift_floor_near_stream_field_2",
+   "name": "The rift's floor near The Stream Field, joined to the pool under the Great Fall (2)",
+   "centre": [
+    -75800,
+    127000
+   ],
+   "radius": 17100,
+   "below": -930,
+   "why": "The floor of the rift, one trap with the pool under the Great Fall: a hero there can walk to the pool and back, never up. He gets in down a slope steeper than he can climb back (2,565 edges; median drop of the last metre 136 cm, largest 5.4 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_rift_floor_near_low_wood",
+   "name": "The rift's floor near The Low Wood, joined to the pool under the Great Fall",
+   "centre": [
+    -83000,
+    158000
+   ],
+   "radius": 18100,
+   "below": -220,
+   "why": "The floor of the rift, one trap with the pool under the Great Fall: a hero there can walk to the pool and back, never up. He gets in down a slope steeper than he can climb back (2,427 edges; median drop of the last metre 136 cm, largest 5.6 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_rift_floor_near_low_wood_2",
+   "name": "The rift's floor near The Low Wood, joined to the pool under the Great Fall (2)",
+   "centre": [
+    -87500,
+    189000
+   ],
+   "radius": 17000,
+   "below": 800,
+   "why": "The floor of the rift, one trap with the pool under the Great Fall: a hero there can walk to the pool and back, never up. He gets in down a slope steeper than he can climb back (2,186 edges; median drop of the last metre 141 cm, largest 6.1 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_long_look_2",
+   "name": "A hollow near The Long Look (2)",
+   "centre": [
+    -98300,
+    -43200
+   ],
+   "radius": 600,
+   "below": 23490,
+   "why": "A hollow 86 m from The Long Look, 447 m2. He gets in down a slope steeper than he can climb back (47 edges; median drop of the last metre 173 cm, largest 4.4 m); right beside the trail to The Long Look (23 m from its line). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_falls_bridge",
+   "name": "A hollow near The Falls Bridge",
+   "centre": [
+    59400,
+    -38700
+   ],
+   "radius": 1200,
+   "below": 12490,
+   "why": "A hollow 137 m from The Falls Bridge, 519 m2. He gets in down a slope steeper than he can climb back (96 edges; median drop of the last metre 202 cm, largest 18.0 m); right beside the top of the Skysteps (35 m from its line). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_falls_bridge_2",
+   "name": "A hollow near The Falls Bridge (2)",
+   "centre": [
+    58700,
+    -39200
+   ],
+   "radius": 1500,
+   "below": 11690,
+   "why": "A hollow 145 m from The Falls Bridge, 519 m2. He gets in down a slope steeper than he can climb back (60 edges; median drop of the last metre 146 cm, largest 11.5 m); right beside the top of the Skysteps (38 m from its line). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_falls_bridge_3",
+   "name": "A hollow near The Falls Bridge (3)",
+   "centre": [
+    58800,
+    -39900
+   ],
+   "radius": 600,
+   "below": 13490,
+   "why": "A hollow 145 m from The Falls Bridge, 519 m2. He gets in down a slope steeper than he can climb back (152 edges; median drop of the last metre 199 cm, largest 24.4 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_long_look_4",
+   "name": "A hollow near The Long Look (4)",
+   "centre": [
+    -82700,
+    -51200
+   ],
+   "radius": 300,
+   "below": 10460,
+   "why": "A hollow 93 m from The Long Look, 64 m2. He gets in by a fall from a cliff top or a ledge (89 edges; median drop 4 m, largest 39 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_great_fall_2",
+   "name": "A hollow near The Great Fall (2)",
+   "centre": [
+    87400,
+    5800
+   ],
+   "radius": 300,
+   "below": 8480,
+   "why": "A hollow 212 m from The Great Fall, 61 m2. He gets in down a slope steeper than he can climb back (91 edges; median drop of the last metre 251 cm, largest 11.5 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_great_fall_4",
+   "name": "A hollow near The Great Fall (4)",
+   "centre": [
+    98900,
+    7200
+   ],
+   "radius": 300,
+   "below": 13470,
+   "why": "A hollow 307 m from The Great Fall, 33 m2. He gets in by a fall from a cliff top or a ledge (32 edges; median drop 4 m, largest 14 m); it lies beside the zigzag way up the southern cliff, 15 m from its line. Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "5 Dec 2026, by the height data only, on the ground with the cliff ways (light-009; game/Tools/Return/find_traps.py)"
+  },
+  {
+   "id": "trap_hollow_near_great_fall_5",
+   "name": "A hollow near The Great Fall (5)",
+   "centre": [
+    104100,
+    9000
+   ],
+   "radius": 100,
+   "below": 13790,
+   "why": "A hollow 360 m from The Great Fall, 45 m2. He gets in by a fall from a cliff top or a ledge (53 edges; median drop 4 m, largest 18 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_great_fall_8",
+   "name": "A hollow near The Great Fall (8)",
+   "centre": [
+    103800,
+    11800
+   ],
+   "radius": 400,
+   "below": 10080,
+   "why": "A hollow 374 m from The Great Fall, 206 m2. He gets in down a slope steeper than he can climb back (26 edges; median drop of the last metre 164 cm, largest 6.2 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_crownwater_2",
+   "name": "A hollow near The Crownwater (2)",
+   "centre": [
+    49000,
+    -66700
+   ],
+   "radius": 300,
+   "below": 10780,
+   "why": "A hollow 329 m from The Crownwater, 37 m2. He gets in down a slope steeper than he can climb back (68 edges; median drop of the last metre 252 cm, largest 9.0 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_wyrmling_shelf",
+   "name": "A hollow near The Wyrmling Shelf",
+   "centre": [
+    -54400,
+    86300
+   ],
+   "radius": 600,
+   "below": 390,
+   "why": "A hollow 480 m from The Wyrmling Shelf, 62 m2. He gets in down a slope steeper than he can climb back (92 edges; median drop of the last metre 152 cm, largest 3.4 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_fleecefold",
+   "name": "A hollow near Fleecefold",
+   "centre": [
+    167700,
+    32400
+   ],
+   "radius": 300,
+   "below": 13950,
+   "why": "A hollow 811 m from Fleecefold, 255 m2. He gets in down a slope steeper than he can climb back (22 edges; median drop of the last metre 224 cm, largest 7.2 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_fleecefold_2",
+   "name": "A hollow near Fleecefold (2)",
+   "centre": [
+    168900,
+    31600
+   ],
+   "radius": 600,
+   "below": 15490,
+   "why": "A hollow 825 m from Fleecefold, 255 m2. He gets in by a fall from a cliff top or a ledge (76 edges; median drop 3 m, largest 10 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_fleecefold_3",
+   "name": "A hollow near Fleecefold (3)",
+   "centre": [
+    169000,
+    32400
+   ],
+   "radius": 400,
+   "below": 14180,
+   "why": "A hollow 820 m from Fleecefold, 255 m2. Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_fleecefold_4",
+   "name": "A hollow near Fleecefold (4)",
+   "centre": [
+    170000,
+    34500
+   ],
+   "radius": 100,
+   "below": 6800,
+   "why": "A hollow 812 m from Fleecefold, 65 m2. He gets in by a fall from a cliff top or a ledge (65 edges; median drop 3 m, largest 12 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_fleecefold_5",
+   "name": "A hollow near Fleecefold (5)",
+   "centre": [
+    171100,
+    32600
+   ],
+   "radius": 500,
+   "below": 8870,
+   "why": "A hollow 833 m from Fleecefold, 611 m2. He gets in by a fall from a cliff top or a ledge (45 edges; median drop 5 m, largest 14 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_fleecefold_7",
+   "name": "A hollow near Fleecefold (7)",
+   "centre": [
+    171400,
+    32300
+   ],
+   "radius": 600,
+   "below": 10190,
+   "why": "A hollow 837 m from Fleecefold, 611 m2. He gets in by a fall from a cliff top or a ledge (16 edges; median drop 5 m, largest 12 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  },
+  {
+   "id": "trap_hollow_near_fleecefold_8",
+   "name": "A hollow near Fleecefold (8)",
+   "centre": [
+    198500,
+    38000
+   ],
+   "radius": 300,
+   "below": 8420,
+   "why": "A hollow 1011 m from Fleecefold, 50 m2. He gets in by a fall from a cliff top or a ledge (30 edges; median drop 3 m, largest 8 m). Every way out is steeper than 50 degrees or higher than his 102 cm jump.",
+   "checked": "4 Dec 2026, by the height data only (game/Tools/Return/find_traps.py; game/Saved/board/traps_found.md, where the doubtful ones stay)"
+  }
+ ]
+}

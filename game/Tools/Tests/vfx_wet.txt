@@ -1,0 +1,157 @@
+# The world's own small effects, water (piece 4): steps in a ford, a wake, a fall into water, drops coming out. L_Dev, about 62 s.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_wet.txt -Width 1920 -Height 1080 -TimeoutSeconds 600
+# Read: every "BSVfxWorldExpect" and "BSVfxWorldSame" line must end in "yes"; the "BSVfxWorld:" lines count wakes, rings,
+# splashes and drips; "impact of water_enter (the world's pool): a splash of strength 0.9 with its column" is the fall.
+# The test's water is plain blue shapes: its pictures show that the effects lie on the surface and go with a body;
+# the zone's (vfx_road) show the look on real water.
+# Written by Tools/Effects/make_world_tests.py.
+1.0 BSVfxLog 1
+1.0 BSSwimPool 6000 -6000 1500 170
+1.1 BSSwimRamp 7700 -6000 180 230 14 600
+1.2 BSSwimPool 0 5000 1200 25
+1.3 BSSwimPool 0 9000 1500 95
+1.4 BSSwimStream -9500 6500 -3500 6500 500 60 150 0
+# ---- Water made for the test (the swim lane's commands): a pool 170 cm deep with a ramp into it; a ford 25 cm deep;
+# ---- water to a mount's chest, 95 cm; a stream 60 cm deep that runs east at 150 cm/s.
+2.00 BSTeleport 7650 -6000 320 180
+2.10 BSLook 180 -20
+2.80 BSVfxWorld 1
+# ---- Down the ramp into the pool: he wades (rings and a small splash at each step), goes afloat and swims (a wake).
+3.50 BSDrive 1 0 0 0.9
+3.96 BSSlomo 0.1
+4.00 shot vfx_wet_01_wading_in_1
+4.10 shot vfx_wet_01_wading_in_2
+4.20 shot vfx_wet_01_wading_in_3
+4.30 shot vfx_wet_01_wading_in_4
+4.38 BSSlomo 1
+5.00 BSDrive 1 0 0 0.25
+6.00 BSDrive 1 0 0 2.0
+6.46 BSSlomo 0.1
+6.50 shot vfx_wet_02_wading_deeper_1
+6.60 shot vfx_wet_02_wading_deeper_2
+6.70 shot vfx_wet_02_wading_deeper_3
+6.80 shot vfx_wet_02_wading_deeper_4
+6.88 BSSlomo 1
+9.00 BSVfxWorld
+9.10 BSVfxWorldExpect rings 3
+10.50 BSDrive 1 0 0 3
+11.96 BSSlomo 0.1
+12.00 shot vfx_wet_03_a_swimmers_wake_1
+12.10 shot vfx_wet_03_a_swimmers_wake_2
+12.20 shot vfx_wet_03_a_swimmers_wake_3
+12.30 shot vfx_wet_03_a_swimmers_wake_4
+12.38 BSSlomo 1
+13.40 BSLook 90 -14
+13.50 BSDrive 1 0 0 2
+14.56 BSSlomo 0.1
+14.60 shot vfx_wet_04_the_wake_from_the_side_1
+14.70 shot vfx_wet_04_the_wake_from_the_side_2
+14.80 shot vfx_wet_04_the_wake_from_the_side_3
+14.90 shot vfx_wet_04_the_wake_from_the_side_4
+14.98 BSSlomo 1
+15.80 BSVfxWorld
+15.90 BSVfxWorldExpect wakes 8
+# ---- Back to the ramp and out: drops fall off him for nearly three seconds.
+16.00 BSAIFace 0
+16.10 BSLook 0 -18
+16.30 BSDrive 1 0 0 9
+22.60 BSSwimStatus
+23.36 BSSlomo 0.1
+23.40 shot vfx_wet_05_coming_out_1
+23.50 shot vfx_wet_05_coming_out_2
+23.60 shot vfx_wet_05_coming_out_3
+23.70 shot vfx_wet_05_coming_out_4
+23.78 BSSlomo 1
+24.36 BSSlomo 0.1
+24.40 shot vfx_wet_06_dripping_1
+24.50 shot vfx_wet_06_dripping_2
+24.60 shot vfx_wet_06_dripping_3
+24.70 shot vfx_wet_06_dripping_4
+24.78 BSSlomo 1
+25.60 BSSwimStatus
+25.70 BSVfxWorld
+25.80 BSVfxWorldExpect drips 8
+# ---- A fall of seven metres into the middle of the pool: the splash, and over it the column.
+26.00 BSVfxWorld 1
+26.10 BSLook 0 -22
+26.20 BSTeleport 6000 -6000 900 0
+27.34 BSSlomo 0.1
+27.38 shot vfx_wet_07_a_fall_into_the_pool_1
+27.48 shot vfx_wet_07_a_fall_into_the_pool_2
+27.58 shot vfx_wet_07_a_fall_into_the_pool_3
+27.68 shot vfx_wet_07_a_fall_into_the_pool_4
+27.78 shot vfx_wet_07_a_fall_into_the_pool_5
+27.86 BSSlomo 1
+28.60 BSVfxWorld
+28.70 BSVfxWorldExpect splashes 1
+# ---- The ford, 25 cm: on foot at a run, then on the horse at a trot and a gallop: rings and a splash at every step and hoof.
+29.00 BSTeleport -1500 5000 100 0
+29.10 BSLook 0 -20
+29.40 BSVfxWorld 1
+29.50 BSDrive 1 0 0 4.2
+31.36 BSSlomo 0.1
+31.40 shot vfx_wet_08_the_ford_on_foot_1
+31.50 shot vfx_wet_08_the_ford_on_foot_2
+31.60 shot vfx_wet_08_the_ford_on_foot_3
+31.70 shot vfx_wet_08_the_ford_on_foot_4
+31.78 BSSlomo 1
+34.00 BSVfxWorld
+34.10 BSVfxWorldSame boot.water heard.boot.water 6
+34.30 BSTeleport -1700 5000 100 0
+34.40 BSLook 0 -18
+34.50 BSMount RidingHorse
+37.00 BSVfxWorld 1
+37.10 BSDrive 0.37 0 0 5.5
+39.96 BSSlomo 0.1
+40.00 shot vfx_wet_09_the_ford_at_a_trot_1
+40.10 shot vfx_wet_09_the_ford_at_a_trot_2
+40.20 shot vfx_wet_09_the_ford_at_a_trot_3
+40.30 shot vfx_wet_09_the_ford_at_a_trot_4
+40.38 BSSlomo 1
+42.80 BSVfxWorld
+43.00 BSTeleport -1900 5000 100 0
+43.10 BSLook 60 -12
+43.30 BSDrive 1 0 0 3.2
+44.96 BSSlomo 0.1
+45.00 shot vfx_wet_10_the_ford_at_a_gallop_1
+45.10 shot vfx_wet_10_the_ford_at_a_gallop_2
+45.20 shot vfx_wet_10_the_ford_at_a_gallop_3
+45.30 shot vfx_wet_10_the_ford_at_a_gallop_4
+45.38 BSSlomo 1
+46.80 BSVfxWorld
+46.90 BSVfxWorldSame hoof.water heard.hoof.water 10
+# ---- Water to the chest, 95 cm: the horse wades slower and pushes a wave before it.
+47.20 BSTeleport -1900 9000 100 0
+47.30 BSLook 0 -18
+47.60 BSVfxWorld 1
+47.70 BSDrive 1 0 0 6
+50.36 BSSlomo 0.1
+50.40 shot vfx_wet_11_a_mount_to_its_chest_1
+50.50 shot vfx_wet_11_a_mount_to_its_chest_2
+50.60 shot vfx_wet_11_a_mount_to_its_chest_3
+50.70 shot vfx_wet_11_a_mount_to_its_chest_4
+50.78 BSSlomo 1
+51.60 BSLook 80 -10
+52.16 BSSlomo 0.1
+52.20 shot vfx_wet_12_a_mount_to_its_chest_from_the_side_1
+52.30 shot vfx_wet_12_a_mount_to_its_chest_from_the_side_2
+52.40 shot vfx_wet_12_a_mount_to_its_chest_from_the_side_3
+52.50 shot vfx_wet_12_a_mount_to_its_chest_from_the_side_4
+52.58 BSSlomo 1
+54.00 BSVfxWorld
+54.10 BSVfxWorldExpect wakes 6
+# ---- The stream: he stands still in it and the water that runs past him leaves a wake downstream; its rings drift east.
+54.40 BSDismount
+56.80 BSTeleport -6500 6500 100 90
+56.90 BSLook 90 -30
+57.20 BSVfxWorld 1
+59.36 BSSlomo 0.1
+59.40 shot vfx_wet_13_standing_in_a_stream_1
+59.50 shot vfx_wet_13_standing_in_a_stream_2
+59.60 shot vfx_wet_13_standing_in_a_stream_3
+59.70 shot vfx_wet_13_standing_in_a_stream_4
+59.78 BSSlomo 1
+60.60 BSVfxWorld
+60.70 BSVfxWorldExpect wakes 4
+61.00 BSVfxStats
+61.50 quit

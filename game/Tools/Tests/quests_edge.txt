@@ -1,0 +1,185 @@
+# Quests, off the happy path and the kinds of objective the first chain does not have. On the test level with
+# Dawnglade's people. What it probes, in order:
+#   keys and commands with no window open; a giver whose quest is not open yet; test commands with wrong names;
+#   a turn-in left for later and taken on the next talk; an offer declined;
+#   a boar killed with no quest (not counted); with the quest a sheep, which a hero cannot attack at all, and a boar (counted);
+#   a count that cannot pass its end; a quest given up and offered again;
+#   Supper Round: baskets handed out on accepting, delivered in any order, the last one only in its step,
+#   nothing delivered without a basket; a letter taken back when its quest is given up;
+#   The Sixth Chair: Old Jhaveth's tale heard to its end (about 50 s) counts the listen objective;
+#   everything forgotten by BSQuestReset.
+# About 140 seconds of game time. Pictures: Saved/Tests/quests_edge_*.png.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/quests_edge.txt -Width 1920 -Height 1080 -TimeoutSeconds 450
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.2 BSNpcStart dawnglade
+1.4 BSNpcClass cl_knight
+1.6 BSNpcGoto hesta 280
+1.8 BSAIZoom -2
+# Nothing is open: the keys and the commands do nothing and say so.
+3.0 BSQuestYes
+3.1 BSQuestNo
+3.2 BSQuestAccept
+3.3 BSQuestDecline
+3.4 BSQuestComplete 1
+# Hesta's quest needs The Reeve's Welcome: she only greets, and has no marker.
+3.8 BSNpcTalk hesta
+4.6 BSQuestMarkers
+# Wrong names and a quest put into the log twice.
+5.0 BSQuestStart no_such_quest
+5.1 BSQuestStart the_reeves_welcome
+5.2 BSQuestStart the_reeves_welcome
+5.3 BSQuestCount the_reeves_welcome o9 1
+5.4 BSQuestCount furrows_and_tusks o1 1
+5.5 BSQuestAbandon furrows_and_tusks
+5.6 BSQuestFinish the_reeves_welcome
+5.7 BSQuestExpect the_reeves_welcome ready
+5.8 BSQuestStatus 0
+# The Reeve: the turn-in opens; N leaves it; the next talk opens it again; Y takes it; her next offer is declined.
+6.2 BSNpcGoto maera 280
+7.2 BSNpcTalk maera
+8.0 BSQuestNo
+8.2 BSQuestExpect the_reeves_welcome ready
+8.4 BSQuestStatus 0
+9.0 BSNpcTalk maera
+9.8 BSQuestYes
+10.4 BSQuestExpect the_reeves_welcome done
+10.6 BSQuestNo
+10.8 BSQuestExpect know_your_neighbours available
+11.0 BSQuestStatus 0
+11.2 BSQuestMarkers
+11.4 shot quests_edge_01_declined_second
+# The field. A boar killed before the quest is taken counts for nothing.
+12.0 BSCombatLevel 8
+12.2 BSNpcGoto hesta 500
+13.0 BSCombatSpawn cr_furrow_boar 300 0
+13.8 BSCombatTab 0
+14.1 BSCombatFaceTarget
+14.2 BSCombatUse 1
+15.2 BSCombatFaceTarget
+15.3 BSCombatUse 1
+16.3 BSCombatFaceTarget
+16.4 BSCombatUse 1
+17.4 BSCombatFaceTarget
+17.5 BSCombatUse 1
+18.5 BSCombatFaceTarget
+18.6 BSCombatUse 1
+19.6 BSCombatFaceTarget
+19.7 BSCombatUse 1
+20.4 BSQuestExpect furrows_and_tusks available
+20.6 BSQuestStatus 0
+# Take the quest; a sheep cannot be attacked (combat refuses), a boar counts.
+21.0 BSNpcGoto hesta 280
+22.0 BSNpcTalk hesta
+22.8 BSQuestYes
+23.0 BSQuestExpect furrows_and_tusks active
+23.4 BSNpcGoto hesta 500
+24.0 BSCombatSpawn cr_glade_sheep 250 0
+24.8 BSCombatClickNearest
+25.1 BSCombatFaceTarget
+25.2 BSCombatUse 1
+26.2 BSCombatFaceTarget
+26.3 BSCombatUse 1
+27.3 BSCombatFaceTarget
+27.4 BSCombatUse 1
+28.0 BSQuestExpectCount furrows_and_tusks o1 0
+28.2 BSQuestStatus 0
+28.6 BSCombatSpawn cr_furrow_boar 300 0
+29.4 BSCombatTab 0
+29.7 BSCombatFaceTarget
+29.8 BSCombatUse 1
+30.8 BSCombatFaceTarget
+30.9 BSCombatUse 1
+31.9 BSCombatFaceTarget
+32.0 BSCombatUse 1
+33.0 BSCombatFaceTarget
+33.1 BSCombatUse 1
+34.1 BSCombatFaceTarget
+34.2 BSCombatUse 1
+35.2 BSCombatFaceTarget
+35.3 BSCombatUse 1
+36.3 BSCombatFaceTarget
+36.4 BSCombatUse 1
+37.4 BSCombatFaceTarget
+37.5 BSCombatUse 1
+38.5 BSCombatFaceTarget
+38.6 BSCombatUse 1
+39.6 BSCombatFaceTarget
+39.7 BSCombatUse 1
+41.0 BSQuestExpectCount furrows_and_tusks o1 1
+41.2 BSQuestStatus 0
+41.4 shot quests_edge_02_one_boar_counted
+# The count stops at six however much is added; then the quest is given up, and Hesta offers it again.
+42.0 BSQuestCount furrows_and_tusks o1 3
+42.2 BSQuestCount furrows_and_tusks o1 30
+42.4 BSQuestCount furrows_and_tusks o1 1
+42.5 BSQuestExpectCount furrows_and_tusks o1 6
+42.5 BSQuestExpect furrows_and_tusks ready
+42.6 BSQuestStatus 0
+42.8 BSQuestMarkers
+43.2 BSQuestAbandon furrows_and_tusks
+43.4 BSQuestExpect furrows_and_tusks available
+43.5 BSCombatClear
+43.6 BSQuestStatus 0
+43.8 BSQuestMarkers
+# Supper Round, put into the log by the test command: three baskets come with it.
+44.4 BSQuestStart supper_round
+44.6 BSQuestExpect supper_round active
+44.8 BSQuestStatus 0
+# Oswin is the last: nothing is delivered to him yet.
+45.2 BSNpcGoto oswin 280
+46.2 BSNpcTalk oswin
+46.8 BSQuestExpectCount supper_round o3 0
+47.0 BSQuestStatus 0
+47.4 BSNpcGoto dursh 280
+48.4 BSNpcTalk dursh
+49.4 shot quests_edge_03_supper_for_dursh
+50.0 BSNpcGoto tobin 280
+51.0 BSNpcTalk tobin
+51.8 BSQuestExpectCount supper_round o1 1
+51.8 BSQuestExpectCount supper_round o2 1
+52.0 BSQuestStatus 0
+52.4 BSNpcGoto oswin 280
+53.4 BSNpcTalk oswin
+54.2 BSQuestExpect supper_round ready
+54.4 shot quests_edge_04_oswin_turn_in
+55.0 BSQuestYes
+55.6 BSQuestExpect supper_round done
+55.6 BSQuestExpect a_mount_of_your_own available
+# Level 8 and the suppers carried: Oswin offers A Mount of Your Own at once. Declined.
+55.8 BSQuestStatus 0
+56.0 BSQuestNo
+# A letter comes with Word for Highcrown and goes when the quest is given up.
+56.6 BSQuestStart word_for_highcrown
+56.8 BSQuestStatus 0
+57.0 BSQuestAbandon word_for_highcrown
+57.1 BSQuestExpect word_for_highcrown unavailable
+57.2 BSQuestStatus 0
+# The Sixth Chair: sitting is counted by the test command (no chair in the world yet); the tale is heard by play.
+57.8 BSQuestStart the_sixth_chair
+58.0 BSNpcGoto jhaveth 280
+59.0 BSNpcTalk jhaveth
+59.6 BSQuestExpectCount the_sixth_chair o2 0
+59.8 BSQuestStatus 0
+60.2 BSQuestCount the_sixth_chair o1 1
+61.0 BSNpcBye 0
+67.4 BSNpcTalk jhaveth
+71.0 shot quests_edge_05_the_tale
+132.8 BSQuestExpect the_sixth_chair ready
+133.0 BSQuestStatus 0
+133.4 BSNpcGoto hobrek 280
+134.4 BSNpcTalk hobrek
+135.4 shot quests_edge_06_sixth_chair_turn_in
+136.0 BSQuestYes
+136.6 BSQuestExpect the_sixth_chair done
+136.8 BSQuestStatus 1
+137.0 BSQuestLogDump
+# Everything forgotten.
+138.0 BSQuestReset
+138.2 BSQuestExpect the_reeves_welcome available
+138.4 BSQuestStatus 0
+138.6 BSQuestMarkers
+139.0 BSAIChatDump 0
+139.6 quit

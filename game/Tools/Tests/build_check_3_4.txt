@@ -1,0 +1,61 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_build_check
+# Pictures: 1 the title, 2 the first moment in the world, 3 the Long Look, 4 the board from 7 m, 5 its window, 6 the
+# Read: "script ran to its end: True", eight pictures, no error lines; BSBagExpect says yes; BSBoardStatus lists three
+0.50  BSUIScale 1.0
+1.00  BSSaveWipe
+5.40  shot build34_1_title
+5.80  BSUIType Lantern
+6.40  BSUIKey Enter
+9.80  BSUIClick create.panel 0.5 0.4072
+11.30 BSUIClick create.panel 0.5 0.147
+12.30 BSUIClick create.panel 0.5 0.3831
+13.30 BSUIType Auven
+16.70 BSUIClick select.enter 0.5 0.5
+23.50 BSUIState
+24.00 shot build34_2_in_the_world
+# ---- the Long Look, with the photo camera of the before-and-after list
+24.50 BSDev goto -89700 -45300 0
+29.50 BSPhotoCamOver -89300 -45300 220 0 0 0 50
+29.60 BSPhotoLookAt 100000 -41000 22000 0.5 0.5
+29.70 BSDev time own
+30.00 BSFarTrees
+33.00 shot build34_3_long_look
+33.50 BSPhotoOff
+# ---- Dawnglade's notice board (board-001): its "!" from 7 m, then its window of three notices
+33.70 BSCombatWatchOff
+33.80 BSQuestGoto ob_notice_board 1 700 0
+37.30 BSBoardStatus bd_dawnglade
+37.60 shot build34_4_notice_board
+38.00 BSQuestGoto ob_notice_board 1 220 0
+39.20 BSQuestUse
+40.20 BSBoardStatus bd_dawnglade
+40.60 shot build34_5_board_window
+41.00 BSUIKey Escape
+41.40 BSCombatEscape
+41.50 BSCombatClear
+41.60 BSCombatClass cl_knight
+41.70 BSBody human m cl_knight
+41.80 BSCombatLevel 10
+41.90 BSCombatHealth 999
+42.20 BSBagGive it_wyrmblood_blade 1
+42.30 BSBagUse it_wyrmblood_blade Done
+42.40 BSBagExpect worn.main_hand it_wyrmblood_blade
+42.60 BSDev goto -60000 34500 180
+46.60 BSStop
+46.70 BSGear None 1
+47.00 BSCombatWatch player 430 135 -3
+49.00 BSGear
+49.10 shot build34_6_new_weapon
+49.40 BSCombatWatchOff
+49.60 BSCombatSpawn cr_furrow_boar 250 0
+50.60 BSCombatTargetNearest cr_furrow_boar 3000
+50.70 BSCombatFaceTarget
+51.00 BSCombatWatch player 300 0 80
+51.70 BSCombatWatchOff
+51.75 BSLook 165 -14
+52.35 BSCombatUse 1
+52.75 shot build34_7_skill
+53.25 shot build34_8_skill_a_moment_later
+56.00 BSCombatStatus
+57.00 quit

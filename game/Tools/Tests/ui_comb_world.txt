@@ -1,0 +1,117 @@
+# The interface in the game, one stop for each thing a player meets (the comb, 22 Nov 2026), made to be run at
+# 1920 x 1080, 2560 x 1440 and 3840 x 2160: text that does not fit, a panel off the picture, a blurred icon or a piece
+# of the kit missing shows at once in a picture. Each stop has a state report ("N groups, 0 overlaps, 0 off the
+# picture") and a picture. On the test level by the fountain with two dozen AI players about (their chat lines and
+# speech bubbles come by themselves), a Knight of level 6 in worn gear, two quests taken.
+# Stops: the whole HUD and the chat; an AI player as the target (his portrait); floating numbers of every kind; the
+# hero's sheet with worn gear and a piece's tooltip; the quest log and the tracker; the map; a vendor's window with a
+# ware's tooltip, three bought and two sold; the escape menu and the settings; the interface hidden for a photograph
+# (Alt+Z) and brought back with Escape. Pictures Saved/Tests/ui_comb_world_*.png (15).
+# Run: python Tools/UI/comb_batch.py --name world ui_comb_world
+#      python Tools/UI/comb_batch.py --name world2560 --size 2560x1440 ui_comb_world   (and 3840x2160)
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSAISpawn 24
+1.2 BSAITeleport pl_five_hands_fountain 450 -350
+1.4 BSLook 140 -22
+1.5 BSCombatClass cl_knight
+1.6 BSCombatLevel 6
+1.8 BSBagMoney 140
+2.0 BSBagGive it_roadwardens_cloak 1
+2.1 BSBagGive it_emberwing_blade 1
+# Since the swap of the heroes (8 Dec 2026) the hands are one place (the Wyrmscale Gloves, where the Fieldhand's Gloves and
+# the bracers were), and no tabard is worn: the Dawnglade Cloak lies in the bag as a spare, the back wears the Roadwarden's.
+2.2 BSBagGive it_wyrmscale_gloves 1
+2.4 BSBagGive it_dawnglade_cloak 1
+2.5 BSBagGive it_glowstone_pendant 1
+2.6 BSBagGive it_millwheel_loaf 4
+2.7 BSBagGive it_minor_mending_draught 3
+2.8 BSBagGive it_boar_tusk 5
+3.0 BSBagUse it_roadwardens_cloak
+3.1 BSBagUse it_emberwing_blade
+3.2 BSBagUse it_wyrmscale_gloves
+3.5 BSBagUse it_glowstone_pendant
+4.0 BSQuestStart the_reeves_welcome
+4.2 BSQuestStart furrows_and_tusks
+# 1. The whole HUD after a while among the AI players: bars, frames, minimap, tracker, chat lines, bubbles, plates.
+14.0 BSUIState
+14.2 shot ui_comb_world_01_the_hud_and_the_chat
+# 2. An AI player as the target: his portrait in the target's frame.
+15.0 BSUITarget nearest
+16.0 BSUIState
+16.2 shot ui_comb_world_02_a_player_as_the_target
+# 3. Floating numbers of every kind, over the hero (the target may stand behind the camera: a first run drew them there).
+17.0 BSUIHit 124 dealt player
+17.15 BSUIHit 311 crit player
+17.3 BSUIHit 0 miss player
+17.45 BSUIHit 57 taken player
+17.6 BSUIHit 88 heal player
+17.75 BSUIHit 140 xp player
+18.0 BSUIState
+18.1 shot ui_comb_world_03_floating_numbers
+# 4. The hero's sheet with what he wears, and a piece's tooltip.
+19.0 BSUIKey C
+19.8 BSUIExpect worn.back it_roadwardens_cloak
+19.9 BSUIState
+20.0 shot ui_comb_world_04_the_heros_sheet
+20.8 BSUIHover character 0.3 0.377
+21.6 BSUIState
+21.8 shot ui_comb_world_05_a_worn_pieces_tooltip
+22.4 BSUIHover off 0 0
+22.6 BSUIKey C
+# 5. The quest log and the tracker.
+23.4 BSUIKey L
+24.2 BSUIState
+24.4 shot ui_comb_world_06_the_quest_log
+25.2 BSUIKey L
+# 6. The map.
+26.0 BSUIKey M
+27.0 BSUIState
+27.2 shot ui_comb_world_07_the_map
+28.0 BSUIKey M
+# 7. A vendor: her window and the bag, a ware's tooltip, three bought, two sold.
+28.6 BSNpcStart dawnglade
+28.8 BSNpcGoto ossenka 280
+30.2 BSNpcTalk ossenka
+31.2 BSUIExpect vendor open
+31.3 BSUIState
+31.4 shot ui_comb_world_08_the_vendor
+32.2 BSUIHover vendor 0.5 0.355
+33.0 BSUIState
+33.2 shot ui_comb_world_09_a_wares_tooltip
+34.0 BSUIHover off 0 0
+34.2 BSUIClick vendor 0.5 0.187
+34.4 BSUIClick vendor 0.277 0.845
+34.6 BSUIClick vendor 0.277 0.845
+34.8 BSUIState
+35.0 shot ui_comb_world_10_three_chosen
+35.6 BSUIClick vendor 0.718 0.845
+36.0 BSUIExpect has.it_road_biscuit 3
+36.2 BSUIRightClick bag 0.150 0.272
+36.6 BSUIRightClick bag 0.150 0.272
+37.0 BSUIState
+37.2 shot ui_comb_world_11_bought_and_sold
+38.0 BSUIKey Escape
+38.4 BSUIWindow bag 0
+38.8 BSUIState
+# 8. The escape menu and the settings. Escape first lets go of the target (the vendor), then opens the menu.
+39.2 BSUIKey Escape
+39.6 BSUIKey Escape
+40.2 BSUIState
+40.3 BSUIExpect drawn.menu_mark mark_woo_g
+40.4 shot ui_comb_world_12_the_escape_menu
+41.2 BSUIClick pause 0.5 0.446
+42.0 BSUIExpect settings open
+42.1 BSUIState
+42.3 shot ui_comb_world_13_the_settings
+43.0 BSUIKey Escape
+43.6 BSUIKey Escape
+# 9. The interface hidden for a photograph (Alt+Z), then Escape brings it back.
+44.4 BSPhotoKey
+45.4 BSPhotoState
+45.5 shot ui_comb_world_14_hidden_for_a_photograph
+46.2 BSUIKey Escape
+47.0 BSPhotoState
+47.1 BSUIState
+47.3 shot ui_comb_world_15_the_interface_back
+48.0 quit

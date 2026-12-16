@@ -1,0 +1,126 @@
+# Online piece M (lane gear, 12 Dec 2026): whispers, party and guild lines and the Emote line through the server. The
+# FIRST client's script (Saelis, mage); the second is online_chat_lines_b.txt (Vaenor, knight). The scripts meet where
+# one waits for the other (BSNetStartTogether). Lane gear's ports are 7820 to 7829:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_chat_lines -Port 7820 -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_chat_lines -Port 7820 -Headless -Lag 200 -Loss 5
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_chat_lines -Port 7820        (two windows, under the GPU lock)
+# Each line is typed as the player types it (BSUISay: the chat window's own path) and goes to the server, which alone
+# says who hears it (Net/BSNetChat.cpp): each client's chat holds it, from the server, exactly where it should
+# (BSNetChatSeen), and the server's counts say how many it went to.
+#  1. Refused, each told only to him: a whisper to a name nobody has, a whisper to himself, Party with no party, Guild
+#     with no guild. The other client hears none of it, and the refusals cost no chat credit (a burst of six is taken).
+#  2. A whisper (the name in small letters) reaches Vaenor and comes back to Saelis as "To Vaenor"; Vaenor's answer with /r
+#     reaches Saelis. The server sends each whisper to two players.
+#  3. A party: both its lines reach both. Vaenor leaves; then each one's Party line is refused.
+#  4. The guild book: Saelis joins Sixth Chair Regulars; his Guild line reaches only himself, and Vaenor's is refused;
+#     Vaenor joins too, and his Guild line reaches both. Saelis bows to the book's keeper, a person of the world.
+#  5. Emotes: "/e" words and "/wave" at Vaenor reach both, each told in his own words ("You wave at Vaenor.", "Saelis
+#     waves at you."), and Vaenor's "/bow"; 44 m apart, Saelis's emote reaches only himself.
+# A third player who must hear nothing of a whisper, a party line or a guild line is in online_chat_three (run_third.ps1).
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+20.40 BSNetGive quest q_the_reeves_welcome
+21.00 BSNetPlace -143927 54058 ground 166
+22.50 BSNetSee m_book who=Saelis dead=0 riding=0 x_over=-144027 x_under=-143827 y_over=53958 y_under=54158
+22.70 BSNetSee m_book_b who=Vaenor dead=0 riding=0 x_over=-144090 x_under=-143890 y_over=54075 y_under=54275
+# ---- 1. the four refusals
+24.00 BSNetStartTogether 2
+25.00 BSUISay "/w Nobodyhere are you there?"
+25.50 BSUISay "/w saelis talking to myself"
+26.00 BSUISay "/p anyone in my party?"
+26.50 BSUISay "/g hello guild"
+# (Malformed, each refused for its form: a name of 33 letters typed, which is never cut to a shorter one; a name's
+#  length past the text, and the whole text; an emote the list has not; an emote of no known kind.)
+26.80 BSUISay "/w Vaenorxxxxxxxxxxxxxxxxxxxxxxxxxxx are you there?"
+27.00 BSNetAsk chat.say 1 4 31 t:Vaenor_hello
+27.10 BSNetAsk chat.say 1 4 6 t:Vaenor
+27.20 BSNetAsk chat.say 1 6 1 0 t:flyingkick
+27.30 BSNetAsk chat.say 1 6 2 0 t:waves
+# (Typed words with an emote's number, which only an aimed emote of the list has.)
+27.40 BSNetAsk chat.say 1 6 0 5 t:waves
+28.00 BSNetRequests m_refused chat.refused_no_such_name_Saelis=1 chat.refused_whisper_self_Saelis=1 chat.refused_no_party_Saelis=1 chat.refused_no_guild_Saelis=1 chat.taken_Saelis=0 chat.refused_form_Saelis=6
+28.20 BSNetSent m_refused_heard chat.say=10 heard.chat.refused_form=6 heard.chat.refused_no_such_name=1 heard.chat.refused_whisper_self=1 heard.chat.refused_no_party=1 heard.chat.refused_no_guild=1 heard.chat.whisper=0 heard.chat.party=0 heard.chat.guild=0
+28.40 BSNetShot online_chat_lines_01_refused
+# (The refusals cost no chat credit: the same four refusals and two bad forms once more within a tenth of a second, and
+#  right behind them a full burst of six lines, taken whole. One credit comes back in a second, so a single refusal that
+#  cost one would leave the sixth line without.)
+28.50 BSUISay "/w Nobodyhere are you there?"
+28.51 BSUISay "/w saelis talking to myself"
+28.52 BSUISay "/p anyone in my party?"
+28.53 BSUISay "/g hello guild"
+28.54 BSNetAsk chat.say 1 4 6 t:Vaenor
+28.55 BSNetAsk chat.say 1 6 1 0 t:flyingkick
+28.60 BSUISay "/s one"
+28.62 BSUISay "/s two"
+28.64 BSUISay "/s three"
+28.66 BSUISay "/s four"
+28.68 BSUISay "/s five"
+28.70 BSUISay "/s six"
+29.60 BSNetRequests m_burst chat.taken_Saelis=6 chat.refused_fast_Saelis=0 chat.refused_no_such_name_Saelis=2 chat.refused_whisper_self_Saelis=2 chat.refused_no_party_Saelis=2 chat.refused_no_guild_Saelis=2 chat.refused_form_Saelis=8
+# ---- 2. a whisper and its answer
+30.00 BSNetStartTogether 2
+31.00 BSUISay "/w vaenor A quiet word, friend."
+34.00 BSNetChatSeen m_w_out 1 whisper Saelis A quiet word, friend.
+34.20 BSNetChatSeen m_w_in 1 whisper Vaenor Heard you.
+34.40 BSUIExpect chathas.To_Vaenor yes
+34.60 BSUIExpect chathas.Vaenor_whispers yes
+34.80 BSNetRequests m_w_server chat.whisper_lines=2 chat.whisper_heard=4 chat.taken_Saelis=7 chat.taken_Vaenor=1
+35.00 BSNetShot online_chat_lines_02_whisper
+# ---- 3. a party, its lines, a leave
+38.00 BSNetStartTogether 2
+38.50 BSUISay "/invite Vaenor"
+42.00 BSPartyExpect members 2
+43.00 BSUISay "/p To the camp, then."
+45.00 BSNetChatSeen m_p_mine 1 party Saelis To the camp, then.
+45.20 BSNetChatSeen m_p_his 1 party Vaenor Lead on.
+45.40 BSNetRequests m_p_server chat.party_lines=2 chat.party_heard=4
+45.60 BSNetShot online_chat_lines_03_party
+46.00 BSNetStartTogether 2
+48.50 BSPartyExpect members 0
+49.00 BSUISay "/p anyone left?"
+50.50 BSNetRequests m_p_gone chat.refused_no_party_Saelis=3 chat.refused_no_party_Vaenor=1 chat.party_lines=2
+# ---- 4. the guild book and Guild lines
+52.00 BSNetStartTogether 2
+53.00 BSNpcTalk yrvane
+54.50 BSUIExpect quest open
+55.00 BSQuestYes
+57.00 BSNetAsk quest.guild 1 0 n:join t:Sixth_Chair_Regulars
+58.50 BSQuestExpectGuildOf Saelis Sixth_Chair_Regulars
+# (An emote at a person of the world: his own client names her; Vaenor is told "Saelis bows.")
+58.70 BSUITarget Yrvane
+58.90 BSUISay "/bow"
+60.00 BSNetStartTogether 2
+60.50 BSUISay "/g The Regulars greet you."
+62.50 BSNetChatSeen m_g_alone 1 guild Saelis The Regulars greet you.
+62.60 BSUIExpect chathas.You_bow_to_Yrvane yes
+62.65 BSUITarget none
+62.70 BSNetRequests m_g_alone_server chat.guild_lines=1 chat.guild_heard=1 chat.refused_no_guild_Vaenor=1
+66.00 BSNetStartTogether 2
+66.20 BSQuestExpectGuildOf Vaenor Sixth_Chair_Regulars
+68.50 BSNetChatSeen m_g_both 1 guild Vaenor Now I am one of you.
+68.70 BSNetRequests m_g_both_server chat.guild_lines=2 chat.guild_heard=3
+68.90 BSNetShot online_chat_lines_04_guild
+# ---- 5. emotes near, then far
+70.00 BSNetStartTogether 2
+70.20 BSNetPlace -60000 34500 ground 180
+71.00 BSNetSee m_near who=Vaenor dead=0 x_over=-60600 x_under=-60400 y_over=34800 y_under=35000
+72.00 BSUISay "/e dances a little jig."
+72.50 BSUITarget Vaenor
+73.00 BSUISay "/wave"
+76.00 BSNetChatSeen m_e_jig 1 emote Saelis Saelis dances a little jig.
+76.20 BSNetChatSeen m_e_wave 1 emote Saelis You wave at Vaenor.
+76.40 BSNetChatSeen m_e_bow 1 emote Vaenor Vaenor bows.
+76.60 BSNetRequests m_e_server chat.emote_lines=4 chat.emote_heard=8
+76.80 BSNetShot online_chat_lines_05_emotes
+78.00 BSNetStartTogether 2
+79.50 BSNetSee m_far who=Vaenor dead=0 x_over=-60600 x_under=-60400 y_over=38800 y_under=39000
+80.00 BSUISay "/e sighs."
+82.00 BSNetChatSeen m_e_far 1 emote Saelis Saelis sighs.
+82.20 BSNetRequests m_e_far_server chat.emote_lines=5 chat.emote_heard=9
+# (BSNetSent counts from this client's last BSNetSent, at 28.20: the second round's two bad forms, and none since.)
+82.40 BSNetSent m_end heard.chat.bad_line=0 heard.chat.own_wrong=0 heard.chat.refused_form=2 heard.chat.refused_channel=0
+86.00 BSNetStartTogether 2
+88.00 quit

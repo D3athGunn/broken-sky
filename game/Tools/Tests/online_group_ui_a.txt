@@ -1,0 +1,112 @@
+# server: -ini:Game:[/Script/BrokenSky.BSPartySettings]:AskAgainSeconds=3
+# clients: -RenderOffscreen
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+3.10 BSDev time noon
+8.00 BSNetPlace -60000 34500 ground 180
+9.00 BSLook 180 -12
+20.00 BSNetStartTogether 3
+# ---- 1. the menu on a figure
+21.00 BSUIGroupExpect menu closed
+21.10 BSUIGroupExpect ask none
+21.20 BSUIGroupExpect dots 0
+21.50 BSUIGroupRight Vaenor
+22.00 BSUIGroupExpect menu Vaenor:invite
+22.30 BSNetShot g_ui_01_menu_on_a_figure
+23.20 BSUIKey Escape
+23.70 BSUIGroupExpect menu closed
+23.90 BSUIGroupRight Vaenor
+24.40 BSUIGroupExpect menu Vaenor:invite
+24.60 BSUIClick actionbar 0.5 0.5
+25.10 BSUIGroupExpect menu closed
+# ---- 2. invited: a no, then a yes
+26.00 BSUIGroupRight Vaenor
+26.50 BSUIGroupPick invite
+26.80 BSUIGroupExpect menu closed
+27.50 BSUIGroupExpect line You_invite_Vaenor
+32.00 BSNetStartTogether 3
+32.20 BSUIGroupExpect line Vaenor_declines
+34.00 BSUITarget Vaenor
+34.50 BSUIRightClick target 0.2 0.5
+35.00 BSUIGroupExpect menu Vaenor:invite
+35.20 BSNetShot g_ui_02_menu_on_his_portrait
+36.00 BSUIGroupPick invite 2
+42.00 BSNetStartTogether 3
+# ---- 3. a frame, a mark, the Group tab
+42.20 BSUIGroupExpect frames 1
+42.40 BSUIGroupExpect dots 1
+42.50 BSUIChatOpen
+42.70 BSUIGroupTab
+42.80 BSUIGroupExpect tab group
+42.90 BSUIGroupExpect typing open
+43.00 BSUIGroupExpect channel party
+43.20 BSUISay "Follow me to the mill."
+46.80 BSNetShot g_ui_04_group_tab
+47.50 BSUIChatClose
+48.00 BSUITab general
+48.20 BSUIGroupExpect channel say
+50.00 BSNetStartTogether 3
+50.20 BSUIGroupExpect line Wait_for_me
+# ---- 4. Linneth asks to be let in; the window waits over the map too
+53.00 BSUIGroupExpect ask join:Linneth
+53.30 BSNetShot g_ui_05_wants_to_join
+54.00 BSUIWindow map 1
+54.80 BSUIGroupExpect ask join:Linneth
+55.00 BSNetShot g_ui_06_over_the_map
+56.50 BSUIGroupAnswer accept
+57.00 BSUIGroupExpect ask none
+57.50 BSUIWindow map 0
+58.50 BSUIGroupExpect frames 2
+58.70 BSUIGroupExpect dots 2
+59.00 BSNetShot g_ui_07_two_frames
+60.00 BSNetStartTogether 3
+# ---- 5. she is far away
+70.00 BSNetStartTogether 3
+71.00 BSUIGroupExpect dots 2
+71.10 BSUIGroupExpect at -143927,54058
+71.20 BSNetShot g_ui_08_far_on_the_rim
+72.00 BSUIWindow map 1
+73.50 BSNetShot g_ui_09_members_on_the_map
+74.50 BSUIWindow map 0
+# ---- 6. a member's menu, his own, and the end
+76.00 BSUIGroupFrame Linneth
+76.50 BSUIGroupExpect menu Linneth:remove
+76.80 BSNetShot g_ui_10_remove
+# (the right button picks no row; beside the menu it closes it, and opens the one of the frame under it)
+77.00 BSUIGroupPick remove right
+77.30 BSUIGroupExpect menu Linneth:remove
+77.50 BSUIRightClick player 0.5 0.5
+77.80 BSUIGroupExpect menu Saelis:leave
+78.00 BSUIGroupFrame Linneth
+78.40 BSUIGroupPick remove
+80.00 BSUIGroupExpect frames 1
+80.20 BSUIGroupExpect dots 1
+80.40 BSUIGroupExpect line Linneth_is_removed
+81.00 BSNetStartTogether 3
+82.00 BSUIRightClick player 0.5 0.5
+82.50 BSUIGroupExpect menu Saelis:leave
+82.80 BSNetShot g_ui_11_leave
+83.50 BSUIGroupPick leave
+85.00 BSUIGroupExpect frames 0
+85.20 BSUIGroupExpect dots 0
+85.40 BSUIGroupExpect line You_leave_the_group
+86.00 BSUIRightClick player 0.5 0.5
+86.40 BSUIGroupExpect menu closed
+# ---- 7. Linneth leads a group now, with Vaenor: he asks her from her figure's menu to be let in. The three stand in the
+# field now, off the road: the wardens' patrol rides by and stops there, and who stands in front takes the click.
+87.00 BSNetPlace -60000 33200 ground 180
+92.00 BSNetStartTogether 3
+92.50 BSUIGroupExpect ask none
+93.00 BSUIGroupRight Vaenor
+93.40 BSUIGroupExpect menu Vaenor:none
+93.60 BSUIGroupRight Linneth
+94.00 BSUIGroupExpect menu Linneth:join
+94.20 BSNetShot g_ui_12_join
+95.00 BSUIGroupPick join
+97.00 BSUIGroupExpect line You_ask_Linneth
+100.00 BSNetStartTogether 3
+100.20 BSUIGroupExpect frames 2
+100.40 BSUIGroupExpect dots 2
+102.00 quit

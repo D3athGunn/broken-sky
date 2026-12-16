@@ -1,0 +1,16 @@
+# Six boars, one after another, by a level 1 skirmisher at the barley field's own camp on the zone (eight Furrow Boars,
+# four Furrowlings and Grandmother Tusk stroll there): the test's player (BSCombatBot) is to kill six without dying.
+# A death is an error line; so is the time running out. The game ends two seconds after the sixth kill or the death.
+# Written by Tools/Tests/make_combat_six.py --zone. L_Zone is built on the machine and is not in Git.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_six_zone_skirmisher.txt -Map /Game/BrokenSky/Maps/L_Zone -TimeoutSeconds 900
+2.0 BSCombatLog 1
+2.2 BSAITeleportXY -115000 30500
+2.4 BSLook 200 -30
+2.4 BSAIZoom -10
+3.0 BSCombatClass cl_skirmisher
+3.1 BSCombatLevel 1
+6.0 BSCombatBot cr_furrow_boar 6 1
+60.0 shot combat_six_zone_skirmisher_01
+360.0 BSCombatStatus
+360.1 BSCombatExpectKills 6
+361.0 quit

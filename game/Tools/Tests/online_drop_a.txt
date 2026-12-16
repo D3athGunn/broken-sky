@@ -1,0 +1,37 @@
+# Online: the piece that leaves the hand in the death fall lies in the same place on every machine (pig-fall-003, lane
+# gear, 11 Dec 2026). The FIRST client's script (Saelis, a human woman, mage); it drives the second client too
+# (BSNetOther). The second, online_drop_b.txt, is Vaenor, a War Pig man, archer.
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_drop -Headless -Port 7863      (no windows, about two minutes)
+# heroes: Saelis,human,f,cl_mage | Vaenor,warpig,m,cl_archer
+# Nothing of the drop is sent: each client lays the piece by itself from what it has of the hero (his place, his
+# facing, his death and the time since it, and his pieces drawn while he fights). So the server makes a Furrow Boar,
+# each hero strikes at it (drawn on every machine while he fights or casts) and the server fells him at once: Saelis's
+# staff and Vaenor's bow leave the hand on both clients. Every client writes a line for each piece of each hero
+# ("Gear: ... (Saelis) lets go of ... at <x> <y> <z> in the world, yaw <yaw>"): the two clients' lines for one piece
+# must agree (read from the run's logs; run online_drop-headless, 11 Dec 2026: the same place and yaw to the centimetre
+# and degree). Then both are released and stand up at Rimside Camp's revive point: Saelis where she lay, so her staff
+# goes back into her hand over 0.35 s, and Vaenor 5 m off, so his bow is there at once; her client checks her own pieces
+# (the other client does not take BSGearExpect from this script).
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+6.00 BSNetPlace -63250 31750 ground 180
+6.30 BSNetPlaceOther -63250 32250 ground 180
+7.00 BSLook 180 -12
+8.00 BSNetSpawn cr_furrow_boar 1500 0
+11.00 BSCombatTargetNearest cr_furrow_boar 4000
+11.00 BSNetOther BSCombatTargetNearest cr_furrow_boar 4000
+12.00 BSCombatUse 1
+12.40 BSNetHurt self 100000
+13.20 BSNetSee d_a_dead who=Saelis dead=1
+14.50 BSGearExpect drop lying 1
+15.00 BSNetOther BSCombatUse 1
+15.40 BSNetHurt other 100000
+16.20 BSNetSee d_b_dead who=Vaenor dead=1
+19.00 BSCombatRelease
+19.50 BSNetOther BSCombatRelease
+22.00 BSNetSee d_a_up who=Saelis dead=0
+22.20 BSNetSee d_b_up who=Vaenor dead=0
+23.00 BSGearExpect drop held
+24.00 BSNetStartTogether 2
+26.00 quit

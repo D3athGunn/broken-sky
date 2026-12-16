@@ -1,0 +1,32 @@
+# Online piece M (lane gear, 12 Dec 2026): the SECOND client's script (Vaenor, knight) of online_chat_three; the first is
+# online_chat_three_a.txt (Saelis), whose head says what is tested and how it is run. The meetings are the same in all three.
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+20.40 BSNetGive quest q_the_reeves_welcome
+21.00 BSNetPlace -143990 54175 ground -90
+24.00 BSNetStartTogether 3
+26.00 BSUISay "/w Saelis And for you alone."
+28.50 BSUISay "/accept"
+31.00 BSUISay "/p The two of us."
+32.00 BSNpcTalk yrvane
+33.50 BSUIExpect quest open
+34.00 BSQuestYes
+36.00 BSNetAsk quest.guild 1 0 n:join t:Sixth_Chair_Regulars
+37.50 BSQuestExpectGuildOf Vaenor Sixth_Chair_Regulars
+40.00 BSNetStartTogether 3
+41.00 BSUISay "/g We Regulars two."
+44.00 BSNetChatSeen t_b_say 1 say Saelis All three hear this.
+44.10 BSNetChatSeen t_b_whisper 1 whisper Saelis For you alone.
+44.20 BSNetChatSeen t_b_party 1 party Saelis For the party alone.
+44.30 BSNetChatSeen t_b_guild 1 guild Saelis For the Regulars alone.
+44.40 BSNetChatSeen t_b_not_guild 0 guild Linneth *
+44.50 BSNetChatSeen t_b_wave 1 emote Saelis Saelis waves at you.
+47.00 BSNetStartTogether 3
+47.20 BSNetPlace -60500 38900 ground 0
+52.00 BSNetStartTogether 3
+55.50 BSNetChatSeen t_b_wave_far 1 emote Saelis *
+56.00 BSNetSent t_b_end heard.chat.bad_line=0 heard.chat.own_wrong=0 heard.chat.whisper=2 heard.chat.party=2 heard.chat.guild=2 heard.chat.emote=1
+58.00 BSNetStartTogether 3
+62.00 quit

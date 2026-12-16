@@ -1,0 +1,34 @@
+# Online piece M (lane gear, 12 Dec 2026): the THIRD client's script (Linneth, knight) of online_chat_three; the first is
+# online_chat_three_a.txt (Saelis), whose head says what is tested. Started by Tools/Online/run_third.ps1, which reads
+# this client's checks. She stands beside the two others, hears the Say, and must hear none of what is theirs alone. She
+# ends before them: the server is stopped when they have ended.
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+20.40 BSNetGive quest q_the_reeves_welcome
+21.00 BSNetPlace -143905 54150 ground 180
+24.00 BSNetStartTogether 3
+32.00 BSNpcTalk yrvane
+33.50 BSUIExpect quest open
+34.00 BSQuestYes
+36.00 BSNetAsk quest.guild 1 0 n:join t:Five_Hands
+37.50 BSQuestExpectGuildOf Linneth Five_Hands
+40.00 BSNetStartTogether 3
+41.40 BSUISay "/g Five Hands alone."
+44.00 BSNetChatSeen t_c_say 1 say Saelis All three hear this.
+44.10 BSNetChatSeen t_c_own_guild 1 guild Linneth Five Hands alone.
+44.20 BSNetChatSeen t_c_wave 1 emote Saelis Saelis waves.
+44.30 BSNetChatSeen t_c_not_whisper_a 0 whisper Saelis *
+44.40 BSNetChatSeen t_c_not_whisper_b 0 whisper Vaenor *
+44.50 BSNetChatSeen t_c_not_party_a 0 party Saelis *
+44.60 BSNetChatSeen t_c_not_party_b 0 party Vaenor *
+44.70 BSNetChatSeen t_c_not_guild_a 0 guild Saelis *
+44.80 BSNetChatSeen t_c_not_guild_b 0 guild Vaenor *
+47.00 BSNetStartTogether 3
+47.20 BSNetPlace -60400 34400 ground 0
+52.00 BSNetStartTogether 3
+55.50 BSNetChatSeen t_c_wave_far 2 emote Saelis Saelis waves.
+56.00 BSNetSent t_c_end heard.chat.bad_line=0 heard.chat.own_wrong=0 heard.chat.whisper=0 heard.chat.party=0 heard.chat.guild=1 heard.chat.emote=2 heard.chat.say=1
+58.00 BSNetStartTogether 3
+58.50 quit

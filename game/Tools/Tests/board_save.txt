@@ -1,0 +1,49 @@
+# board-001: a board is saved with the hero and read back whole. A level 3 knight on the zone, on a test's slot: one
+# hunt handed in (so the board has a last person thanked), a second hunt taken and two of its creatures counted; the
+# boards kept aside (BSBoardRemember), the hero saved and read back from the file (BSSaveNow, BSSaveLoad); then each
+# board must be as it was to the last number (BSBoardExpectSame: the notices in their places, which are taken, the
+# counts, the people thanked), the hunt's count 2, and both boards with their "!" (board-002: Dawnglade's two other
+# notices may still be taken).
+# TEST COMMANDS a player does not have: the hero put somewhere (BSQuestGoto, BSBoardGoto), a hunt counted by the
+# test's hands (BSBoardWork), a notice taken by its kind (BSBoardTake, as its button), the save written
+# and read at once (BSSaveNow, BSSaveLoad), the test's slot emptied (BSSaveWipe).
+# What to keep: BSBoard, BSSave, BSQuestExpectCount. About 30 seconds of game time.
+# Run: python Tools/run_batch.py --name board_save --test board_save --zone --timeout 400 --keep "BSBoard|BSSave|BSQuestExpectCount" --last 40
+#! -Extra -BSSaveSlot=Test_board_save
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSCombatClass cl_knight
+1.6 BSCombatLevel 3
+1.8 BSQuestReset
+2.4 BSQuestGoto ob_notice_board 1 220 0
+3.4 BSQuestUse
+4.4 BSBoardTake hunt
+4.8 BSUIKey Escape
+5.2 BSBoardWork
+5.6 BSBoardGoto reporter 240
+7.6 BSNpcKey
+8.8 BSQuestYes
+9.6 BSBoardExpectPaid
+# ---- the second hunt, taken and begun
+10.0 BSQuestGoto ob_notice_board 1 220 0
+11.2 BSQuestUse
+12.2 BSBoardTake hunt
+12.6 BSUIKey Escape
+13.0 BSBoardWork hunt 2
+13.4 BSBoardRemember bd_dawnglade
+13.6 BSBoardRemember bd_highcrown
+14.0 BSSaveNow
+14.6 BSSaveLoad
+# ---- read back
+18.0 BSBoardExpectSame bd_dawnglade
+18.2 BSBoardExpectSame bd_highcrown
+18.4 BSBoardExpectCount hunt 2
+18.6 BSBoardExpectNotice bd_dawnglade 1
+18.8 BSBoardExpectNotice bd_highcrown 1
+19.0 BSUIWindow log 1
+19.8 shot board_save_01_log_after_reading_back
+20.2 BSUIWindow log 0
+20.6 BSSaveWipe
+20.8 BSSaveSlot none
+21.2 quit

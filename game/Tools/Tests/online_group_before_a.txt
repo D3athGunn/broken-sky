@@ -1,0 +1,32 @@
+# Online, G's "before" pictures (main at 4b11567a2): the same three heroes at the same places with the same camera as
+# online_group_ui_a.txt, with what the game had then: /invite and /accept in the chat, two tabs, no menu and no window.
+#   pwsh -File Tools/Online/run_third.ps1 -Test online_group_before -Port 7831
+# clients: -RenderOffscreen
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+3.10 BSDev time noon
+8.00 BSNetPlace -60000 34500 ground 180
+9.00 BSLook 180 -12
+20.00 BSNetStartTogether 3
+22.30 BSNetShot g_before_01_figure
+25.00 BSUITarget Vaenor
+26.00 BSNetShot g_before_02_portrait
+27.00 BSUISay "/invite Vaenor"
+29.50 BSNetShot g_before_03_invited
+36.00 BSNetStartTogether 3
+37.00 BSUISay "/p Follow me to the mill."
+41.00 BSUIChatOpen
+41.80 BSNetShot g_before_04_chat
+42.50 BSUIChatClose
+44.00 BSUISay "/s Who comes along?"
+45.00 BSUISay "/invite Linneth"
+50.00 BSNetStartTogether 3
+52.00 BSNetShot g_before_07_two_frames
+60.00 BSNetStartTogether 3
+61.20 BSNetShot g_before_08_far
+62.00 BSUIWindow map 1
+63.50 BSNetShot g_before_09_map
+64.50 BSUIWindow map 0
+66.00 BSNetStartTogether 3
+67.00 quit

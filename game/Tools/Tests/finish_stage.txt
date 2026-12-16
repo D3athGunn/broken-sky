@@ -1,0 +1,364 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_finish_stage
+#! -Extra -BENCHMARK
+#! -Extra -FPS=24
+# Written by Tools/Heroes/hero_finish_views.py. Run on L_Zone under the GPU lock.
+0.10000 BSUIScale 1.0
+0.30000 BSUIStage StageTurnSpeed=60
+0.60000 BSSaveWipe
+5.40000 BSUIType Lantern
+6.00000 BSUIKey Enter
+9.40000 BSUIClick create.panel 0.5 0.4072
+11.00000 BSUIType Auven
+12.50000 BSUIClick create.panel 0.275 0.2337
+13.00000 BSUIClick create.panel 0.5 0.3831
+13.20000 BSUIHover screen 0.5 0.5
+14.80000 BSUIState
+15.00000 shot finish_stage_dark_elf_front
+15.52083 shot finish_stage_turn_00000
+15.56250 shot finish_stage_turn_00001
+15.60417 shot finish_stage_turn_00002
+15.64583 shot finish_stage_turn_00003
+15.68750 shot finish_stage_turn_00004
+15.72917 shot finish_stage_turn_00005
+15.77083 shot finish_stage_turn_00006
+15.81250 shot finish_stage_turn_00007
+15.85417 shot finish_stage_turn_00008
+15.89583 shot finish_stage_turn_00009
+15.93750 shot finish_stage_turn_00010
+15.97917 shot finish_stage_turn_00011
+16.02083 shot finish_stage_turn_00012
+16.06250 shot finish_stage_turn_00013
+16.10417 shot finish_stage_turn_00014
+16.14583 shot finish_stage_turn_00015
+16.18750 shot finish_stage_turn_00016
+16.22917 shot finish_stage_turn_00017
+16.27083 shot finish_stage_turn_00018
+16.31250 shot finish_stage_turn_00019
+16.35417 shot finish_stage_turn_00020
+16.39583 shot finish_stage_turn_00021
+16.43750 shot finish_stage_turn_00022
+16.47917 shot finish_stage_turn_00023
+16.52083 shot finish_stage_turn_00024
+16.56250 shot finish_stage_turn_00025
+16.60417 shot finish_stage_turn_00026
+16.64583 shot finish_stage_turn_00027
+16.68750 shot finish_stage_turn_00028
+16.72917 shot finish_stage_turn_00029
+16.77083 shot finish_stage_turn_00030
+16.81250 shot finish_stage_turn_00031
+16.85417 shot finish_stage_turn_00032
+16.89583 shot finish_stage_turn_00033
+16.93750 shot finish_stage_turn_00034
+16.97917 shot finish_stage_turn_00035
+17.02083 shot finish_stage_turn_00036
+17.06250 shot finish_stage_turn_00037
+17.10417 shot finish_stage_turn_00038
+17.14583 shot finish_stage_turn_00039
+17.18750 shot finish_stage_turn_00040
+17.22917 shot finish_stage_turn_00041
+17.27083 shot finish_stage_turn_00042
+17.31250 shot finish_stage_turn_00043
+17.35417 shot finish_stage_turn_00044
+17.39583 shot finish_stage_turn_00045
+17.43750 shot finish_stage_turn_00046
+17.47917 shot finish_stage_turn_00047
+17.52083 shot finish_stage_turn_00048
+17.56250 shot finish_stage_turn_00049
+17.60417 shot finish_stage_turn_00050
+17.64583 shot finish_stage_turn_00051
+17.68750 shot finish_stage_turn_00052
+17.72917 shot finish_stage_turn_00053
+17.77083 shot finish_stage_turn_00054
+17.81250 shot finish_stage_turn_00055
+17.85417 shot finish_stage_turn_00056
+17.89583 shot finish_stage_turn_00057
+17.93750 shot finish_stage_turn_00058
+17.97917 shot finish_stage_turn_00059
+18.02083 shot finish_stage_turn_00060
+18.06250 shot finish_stage_turn_00061
+18.10417 shot finish_stage_turn_00062
+18.14583 shot finish_stage_turn_00063
+18.18750 shot finish_stage_turn_00064
+18.22917 shot finish_stage_turn_00065
+18.27083 shot finish_stage_turn_00066
+18.31250 shot finish_stage_turn_00067
+18.35417 shot finish_stage_turn_00068
+18.39583 shot finish_stage_turn_00069
+18.43750 shot finish_stage_turn_00070
+18.47917 shot finish_stage_turn_00071
+18.52083 shot finish_stage_turn_00072
+18.56250 shot finish_stage_turn_00073
+18.60417 shot finish_stage_turn_00074
+18.64583 shot finish_stage_turn_00075
+18.68750 shot finish_stage_turn_00076
+18.72917 shot finish_stage_turn_00077
+18.77083 shot finish_stage_turn_00078
+18.81250 shot finish_stage_turn_00079
+18.85417 shot finish_stage_turn_00080
+18.89583 shot finish_stage_turn_00081
+18.93750 shot finish_stage_turn_00082
+18.97917 shot finish_stage_turn_00083
+19.02083 shot finish_stage_turn_00084
+19.06250 shot finish_stage_turn_00085
+19.10417 shot finish_stage_turn_00086
+19.14583 shot finish_stage_turn_00087
+19.18750 shot finish_stage_turn_00088
+19.22917 shot finish_stage_turn_00089
+19.27083 shot finish_stage_turn_00090
+19.31250 shot finish_stage_turn_00091
+19.35417 shot finish_stage_turn_00092
+19.39583 shot finish_stage_turn_00093
+19.43750 shot finish_stage_turn_00094
+19.47917 shot finish_stage_turn_00095
+19.52083 shot finish_stage_turn_00096
+19.56250 shot finish_stage_turn_00097
+19.60417 shot finish_stage_turn_00098
+19.64583 shot finish_stage_turn_00099
+19.68750 shot finish_stage_turn_00100
+19.72917 shot finish_stage_turn_00101
+19.77083 shot finish_stage_turn_00102
+19.81250 shot finish_stage_turn_00103
+19.85417 shot finish_stage_turn_00104
+19.89583 shot finish_stage_turn_00105
+19.93750 shot finish_stage_turn_00106
+19.97917 shot finish_stage_turn_00107
+20.02083 shot finish_stage_turn_00108
+20.06250 shot finish_stage_turn_00109
+20.10417 shot finish_stage_turn_00110
+20.14583 shot finish_stage_turn_00111
+20.18750 shot finish_stage_turn_00112
+20.22917 shot finish_stage_turn_00113
+20.27083 shot finish_stage_turn_00114
+20.31250 shot finish_stage_turn_00115
+20.35417 shot finish_stage_turn_00116
+20.39583 shot finish_stage_turn_00117
+20.43750 shot finish_stage_turn_00118
+20.47917 shot finish_stage_turn_00119
+20.52083 shot finish_stage_turn_00120
+20.56250 shot finish_stage_turn_00121
+20.60417 shot finish_stage_turn_00122
+20.64583 shot finish_stage_turn_00123
+20.68750 shot finish_stage_turn_00124
+20.72917 shot finish_stage_turn_00125
+20.77083 shot finish_stage_turn_00126
+20.81250 shot finish_stage_turn_00127
+20.85417 shot finish_stage_turn_00128
+20.89583 shot finish_stage_turn_00129
+20.93750 shot finish_stage_turn_00130
+20.97917 shot finish_stage_turn_00131
+21.02083 shot finish_stage_turn_00132
+21.06250 shot finish_stage_turn_00133
+21.10417 shot finish_stage_turn_00134
+21.14583 shot finish_stage_turn_00135
+21.18750 shot finish_stage_turn_00136
+21.22917 shot finish_stage_turn_00137
+21.27083 shot finish_stage_turn_00138
+21.31250 shot finish_stage_turn_00139
+21.35417 shot finish_stage_turn_00140
+21.39583 shot finish_stage_turn_00141
+21.43750 shot finish_stage_turn_00142
+21.47917 shot finish_stage_turn_00143
+22.00000 BSUIClick create.panel 0.9 0.754
+22.50000 BSUIClick create.panel 0.575 0.2337
+23.00000 BSUIClick create.panel 0.5 0.3831
+23.20000 BSUIHover screen 0.5 0.5
+24.80000 BSUIState
+25.00000 shot finish_stage_orc_front
+27.00000 BSUIState
+27.02000 shot finish_stage_orc_side
+28.50000 BSUIState
+28.52000 shot finish_stage_orc_back
+30.00000 BSUIState
+30.02000 shot finish_stage_orc_edge
+32.00000 BSUIClick create.panel 0.9 0.754
+32.50000 BSUIClick create.panel 0.875 0.147
+33.00000 BSUIClick create.panel 0.5 0.3831
+33.20000 BSUIHover screen 0.5 0.5
+34.80000 BSUIState
+35.00000 shot finish_stage_warpig_front
+37.00000 BSUIState
+37.02000 shot finish_stage_warpig_side
+38.50000 BSUIState
+38.52000 shot finish_stage_warpig_back
+40.00000 BSUIState
+40.02000 shot finish_stage_warpig_edge
+42.00000 BSUIClick select.enter 0.5 0.5
+45.00000 BSUIState
+45.10000 BSUIShow all 0
+45.20000 BSUIOwnPlate 0
+45.40000 BSTeleport -60000 34500 3239 180
+46.00000 BSLook 180 -6
+48.00000 shot finish_stage_play
+49.00000 BSBody warpig m
+49.25000 BSWorn it_watchmans_jerkin 1
+49.34000 BSWorn it_watchmans_gloves 1
+49.43000 BSWorn it_watchmans_breeches 1
+49.52000 BSWorn it_watchmans_boots 1
+49.75000 BSSwayCam 0 355 112 98
+51.00000 BSWornStatus
+51.25000 shot finish_stage_day_warpig_m
+51.75000 BSBody orc f
+52.00000 BSWorn it_foresters_tunic 1
+52.09000 BSWorn it_foresters_gloves 1
+52.18000 BSWorn it_foresters_trousers 1
+52.27000 BSWorn it_foresters_boots 1
+52.50000 BSSwayCam 0 355 112 98
+53.75000 BSWornStatus
+54.00000 shot finish_stage_day_orc_f
+54.50000 BSBody dark_elf f
+54.75000 BSWorn it_scribes_vest 1
+54.84000 BSWorn it_scribes_gloves 1
+54.93000 BSWorn it_scribes_trousers 1
+55.02000 BSWorn it_scribes_boots 1
+55.25000 BSSwayCam 0 355 112 98
+56.50000 BSWornStatus
+56.75000 shot finish_stage_day_dark_elf_f
+57.25000 BSBody light_elf m
+57.50000 BSWorn it_bonesetters_coat 1
+57.59000 BSWorn it_bonesetters_gloves 1
+57.68000 BSWorn it_bonesetters_trousers 1
+57.77000 BSWorn it_bonesetters_boots 1
+58.00000 BSSwayCam 0 355 112 98
+59.25000 BSWornStatus
+59.50000 shot finish_stage_day_light_elf_m
+60.00000 BSBody human f
+60.25000 BSWorn it_couriers_vest 1
+60.34000 BSWorn it_couriers_gloves 1
+60.43000 BSWorn it_couriers_trousers 1
+60.52000 BSWorn it_couriers_boots 1
+60.75000 BSSwayCam 0 355 112 98
+62.00000 BSWornStatus
+62.25000 shot finish_stage_day_human_f
+62.75000 BSBody draconid m
+63.00000 BSWorn it_dawnsun_breastplate 1
+63.09000 BSWorn it_dawnsun_gauntlets 1
+63.18000 BSWorn it_dawnsun_greaves 1
+63.27000 BSWorn it_dawnsun_sabatons 1
+63.50000 BSSwayCam 0 355 112 98
+64.75000 BSWornStatus
+65.00000 shot finish_stage_day_draconid_m
+65.50000 BSBody orc m
+65.75000 BSWorn it_frostbloom_breastplate 1
+65.84000 BSWorn it_frostbloom_gauntlets 1
+65.93000 BSWorn it_frostbloom_greaves 1
+66.02000 BSWorn it_frostbloom_sabatons 1
+66.25000 BSSwayCam 0 355 112 98
+67.50000 BSWornStatus
+67.75000 shot finish_stage_day_orc_m
+68.25000 BSBody human m
+68.50000 BSWorn it_brasscrest_hauberk 1
+68.59000 BSWorn it_brasscrest_gauntlets 1
+68.68000 BSWorn it_brasscrest_legguards 1
+68.77000 BSWorn it_brasscrest_boots 1
+69.00000 BSSwayCam 0 355 112 98
+70.25000 BSWornStatus
+70.50000 shot finish_stage_day_human_m
+71.00000 BSBagGive it_eaglewall_shield 1
+71.20000 BSBagUse it_eaglewall_shield Done
+71.40000 BSBagExpect worn.off_hand it_eaglewall_shield
+71.80000 BSBody warpig m
+72.00000 BSWorn it_dawnsun_breastplate 1
+72.10000 BSWorn it_dawnsun_gauntlets 1
+72.20000 BSWorn it_dawnsun_greaves 1
+72.30000 BSWorn it_dawnsun_sabatons 1
+72.50000 BSGear None 0
+73.20000 BSWornStatus
+73.30000 BSGear
+73.40000 BSSwayCam 0 355 112 98
+73.80000 shot finish_stage_fit_warpig_m_000
+73.90000 BSSwayCam 60 355 112 98
+74.30000 shot finish_stage_fit_warpig_m_060
+74.40000 BSSwayCam 90 355 112 98
+74.80000 shot finish_stage_fit_warpig_m_090
+74.90000 BSSwayCam 135 355 112 98
+75.30000 shot finish_stage_fit_warpig_m_135
+75.40000 BSSwayCam 180 355 112 98
+75.80000 shot finish_stage_fit_warpig_m_180
+75.90000 BSSwayCam 235 355 112 98
+76.30000 shot finish_stage_fit_warpig_m_235
+76.60000 BSBody orc m
+76.80000 BSWorn it_dawnsun_breastplate 1
+76.90000 BSWorn it_dawnsun_gauntlets 1
+77.00000 BSWorn it_dawnsun_greaves 1
+77.10000 BSWorn it_dawnsun_sabatons 1
+77.30000 BSGear None 0
+78.00000 BSWornStatus
+78.10000 BSGear
+78.20000 BSSwayCam 0 355 112 98
+78.60000 shot finish_stage_fit_orc_m_000
+78.70000 BSSwayCam 60 355 112 98
+79.10000 shot finish_stage_fit_orc_m_060
+79.20000 BSSwayCam 90 355 112 98
+79.60000 shot finish_stage_fit_orc_m_090
+79.70000 BSSwayCam 135 355 112 98
+80.10000 shot finish_stage_fit_orc_m_135
+80.20000 BSSwayCam 180 355 112 98
+80.60000 shot finish_stage_fit_orc_m_180
+80.70000 BSSwayCam 235 355 112 98
+81.10000 shot finish_stage_fit_orc_m_235
+81.40000 BSBody draconid m
+81.60000 BSWorn it_dawnsun_breastplate 1
+81.70000 BSWorn it_dawnsun_gauntlets 1
+81.80000 BSWorn it_dawnsun_greaves 1
+81.90000 BSWorn it_dawnsun_sabatons 1
+82.10000 BSGear None 0
+82.80000 BSWornStatus
+82.90000 BSGear
+83.00000 BSSwayCam 0 355 112 98
+83.40000 shot finish_stage_fit_draconid_m_000
+83.50000 BSSwayCam 60 355 112 98
+83.90000 shot finish_stage_fit_draconid_m_060
+84.00000 BSSwayCam 90 355 112 98
+84.40000 shot finish_stage_fit_draconid_m_090
+84.50000 BSSwayCam 135 355 112 98
+84.90000 shot finish_stage_fit_draconid_m_135
+85.00000 BSSwayCam 180 355 112 98
+85.40000 shot finish_stage_fit_draconid_m_180
+85.50000 BSSwayCam 235 355 112 98
+85.90000 shot finish_stage_fit_draconid_m_235
+86.20000 BSBody human m
+86.40000 BSWorn it_dawnsun_breastplate 1
+86.50000 BSWorn it_dawnsun_gauntlets 1
+86.60000 BSWorn it_dawnsun_greaves 1
+86.70000 BSWorn it_dawnsun_sabatons 1
+86.90000 BSGear None 0
+87.60000 BSWornStatus
+87.70000 BSGear
+87.80000 BSSwayCam 0 355 112 98
+88.20000 shot finish_stage_fit_human_m_000
+88.30000 BSSwayCam 60 355 112 98
+88.70000 shot finish_stage_fit_human_m_060
+88.80000 BSSwayCam 90 355 112 98
+89.20000 shot finish_stage_fit_human_m_090
+89.30000 BSSwayCam 135 355 112 98
+89.70000 shot finish_stage_fit_human_m_135
+89.80000 BSSwayCam 180 355 112 98
+90.20000 shot finish_stage_fit_human_m_180
+90.30000 BSSwayCam 235 355 112 98
+90.70000 shot finish_stage_fit_human_m_235
+91.00000 BSBody dark_elf f
+91.20000 BSWorn it_dawnsun_breastplate 1
+91.30000 BSWorn it_dawnsun_gauntlets 1
+91.40000 BSWorn it_dawnsun_greaves 1
+91.50000 BSWorn it_dawnsun_sabatons 1
+91.70000 BSGear None 0
+92.40000 BSWornStatus
+92.50000 BSGear
+92.60000 BSSwayCam 0 355 112 98
+93.00000 shot finish_stage_fit_dark_elf_f_000
+93.10000 BSSwayCam 60 355 112 98
+93.50000 shot finish_stage_fit_dark_elf_f_060
+93.60000 BSSwayCam 90 355 112 98
+94.00000 shot finish_stage_fit_dark_elf_f_090
+94.10000 BSSwayCam 135 355 112 98
+94.50000 shot finish_stage_fit_dark_elf_f_135
+94.60000 BSSwayCam 180 355 112 98
+95.00000 shot finish_stage_fit_dark_elf_f_180
+95.10000 BSSwayCam 235 355 112 98
+95.50000 shot finish_stage_fit_dark_elf_f_235
+95.80000 BSSwayCam 0 0 0 0
+96.00000 BSSaveWipe
+96.30000 BSSaveSlot none
+96.55000 ListTextures
+96.80000 quit

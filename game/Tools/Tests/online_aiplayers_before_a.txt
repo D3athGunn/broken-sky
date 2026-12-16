@@ -1,0 +1,13 @@
+# Online, piece F (lane fx, 9 Dec 2026): the "before" of online_aiplayers. The same two heroes, the same windows and the
+# same moments with the server's crowd off (bOnServer=False, the game's default), so its pictures pair with
+# online_aiplayers's (before and after). It checks nothing of the crowd: there is none.
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_before -Port 7820   (two windows: ask first)
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=False
+3.0 BSNetWatch 0
+26.0 BSNetShot online_aiplayers_before_1_crowd
+# The server's ticks with no crowd, for 12 s: the same measure as online_aiplayers_a, to hold its numbers against.
+28.0 BSNetPerf crowd 12
+46.0 BSNetShot online_aiplayers_before_2_later
+74.0 BSNetShot online_aiplayers_before_3_back
+76.0 BSNetSee end
+80.0 quit

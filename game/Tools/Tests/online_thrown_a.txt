@@ -1,0 +1,85 @@
+# Online: a hero thrown by the server (lane online, 10 Dec 2026). The FIRST client's script.
+# heroes: Saelis,dark_elf,m,cl_skirmisher | Vaenor,orc,m,cl_archer
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_thrown -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_thrown -Headless -Lag 200 -Loss 5
+# The server throws a hero as a blow's knockback throws a body (UBSCombatComponent: up a little and away). For the hero
+# of a player on another machine his client hears of it only from the server's correction, and until then it moves him
+# from where he stood. Before 10 Dec the server's guard then took his client's reports: in demon_online_wall his client
+# took the throw only after a report of his was refused as apart (4 runs of 7), and in the other 3 never. Now the server
+# takes a throw as a placing that moves (UBSHeroMovementComponent::Launch, NoteServerThrow): none of his reports is
+# taken until one is at the server's own run of his moves, which has the throw; the moves on their way are set right
+# without a count; and the correction goes out at once. No game rule throws a hero now: the test's own word does
+# (BSNetThrow), the way a knockback would.
+# Saelis stands on the Riftway and is thrown 12 m back along it, then 25 m the other way. Each time: the server took it
+# as a throw (thrown rises), nothing of his is counted as refused, the server waits for him no longer, his own client
+# ran a fall faster over the ground than any running (heard.fast_fall: it flew, it was not only set down at the end),
+# and all three machines have him walking on the road at the same place, well past where he stood. (heard.fast_fall: one
+# step of a fall his own client ran itself, faster over the ground than 25 m/s; a correction alone moves him by no step.
+# Each correction his client takes runs the fall again from there, so under delay one throw counts several: 5 and 3 in
+# th178lag.) Then he is set on the road again and thrown straight up at 15 m/s (8.2 m up in th179, far over a jump; the
+# fall's record begins with the throw's speed up); his own client runs that fall more than 3 m up (heard.high_fall). A
+# second after it, near the top, a second throw in the same fall carries him 3 m along the road the other way. Nothing
+# is refused, both are taken as throws, and he comes down on the road about 11 m from where he went up (x=-56112 in
+# th179). (The 25 m throw ends about 12 to 15 m along: at the snapshot 4 s later he stood at x=-55044 in th178, -54869
+# in th179 and -54780 in th182, the same on all three machines, after a slide on the ground. The cause, found on 11 Dec
+# 2026: a knockback's throw goes up at 0.5 x 980 x KnockbackSeconds (172 cm/s), so its arc tops out about 14 cm over
+# where it began, and rising ground shortens it. The first throw runs west, where the road falls (z=3139 to 3125), and
+# flew its whole 0.33 s; the second runs east from x=-56244, z=3125, where the road rises 14 cm in 12.4 m: his own client
+# had him touch the ground after 0.15 s and 1,092 cm (th182), and the slide carried him the rest of the 1,464 cm to the
+# snapshot's place. Its window asks for 4 m at least past the first's (x over -55600 against -56000; the judge's read
+# online-next-10dec-6), and the throws near the top go the other way.) The
+# second throw near the top is had in the air (thrown_in_air).
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+3.1 BSNetPeopleWait thrown_bodies_a
+3.2 BSNetStartTogether 2
+4.0 BSNetPlace -55000 33300 ground 180
+4.2 BSNetPlaceOther -55000 33700 ground 180
+5.0 BSLook 180 -12
+5.1 BSNetGuard th_before who=Saelis
+6.0 BSNetThrow 1200 180
+8.8 BSNetSent th_one_flew heard.fast_fall_over=0
+9.0 BSNetSee th_one who=Saelis mode=walking x_over=-58000 x_under=-56000 y_over=33000 y_under=33600 z_under=3400
+9.2 BSNetGuard th_one_guard who=Saelis since=th_before thrown_since=1 thrown_in_run_since=0 refused_since=0 awaits_place=0
+9.4 BSNetSeeWait th_one
+10.0 BSNetShot online_thrown_01_landed
+10.5 BSNetGuard th_mid who=Saelis
+11.0 BSNetThrow 2500 0
+14.8 BSNetSent th_two_flew heard.fast_fall_over=0
+15.0 BSNetSee th_two who=Saelis mode=walking x_over=-55600 x_under=-52000 y_over=33000 y_under=33600 z_under=3400
+15.2 BSNetGuard th_two_guard who=Saelis since=th_mid thrown_since=1 thrown_in_run_since=0 refused_since=0 awaits_place=0
+15.4 BSNetSeeWait th_two
+16.0 BSNetShot online_thrown_02_landed
+16.5 BSNetPlace -55000 33300 ground 180
+17.0 BSNetGuard th_hi_before who=Saelis
+18.6 BSNetThrow 0 180 1500
+19.6 BSNetThrow 300 180
+22.1 BSNetSent th_hi_flew heard.high_fall_over=0
+22.3 BSNetSee th_hi who=Saelis mode=walking x_over=-57400 x_under=-55600 y_over=33000 y_under=33600 z_under=3400
+22.5 BSNetGuard th_hi_guard who=Saelis since=th_hi_before thrown_since=2 thrown_in_air_since=1 thrown_in_run_since=0 refused_since=0 awaits_place=0
+22.7 BSNetSeeWait th_hi
+23.3 BSNetShot online_thrown_03_high
+# A hop under 3 m: thrown straight up at 6 m/s (126 cm up on his own client in th182 and th182lag). The moves his client
+# plays again after each correction, and the moves the engine joins and runs again, would add that rise up past 3 m if
+# they were added together; the measure begins anew at each correction and goes back with a joined move, so it stays
+# under 3 m (the judge's read online-next-10dec-7). Each of the two must have happened in the hop for the check to mean
+# anything (the judge's read online-next-10dec-8): at least one move of his fall played again after a correction
+# (heard.fall_replayed: 1 in th182, 204 under delay and loss in th182lag; 0 on the packaged pair in two windows on 14 Dec
+# 2026: with no delay it is chance whether a move is on its way then, so it is judged on a delayed line only), and on a line with no delay at least one join
+# that put rise back (heard.fall_rise_put_back: 123 in th182 and 164 in th182b; under 200 ms of even delay 4 in th182bd
+# but 0 in th183d, and 0 with loss, so it is judged only where the line has no delay at all, _nodelay). A client that
+# draws fewer frames than it sends moves joins none by itself (0 in two windows, th186w), so for the hop his client is told
+# to wait 0.1 s between the moves it sends and to join the ones between (BSNetMoves join). On build
+# 34a-59g, before the mends, this hop failed with heard.high_fall=1. And the hop must be over when it is judged: his client
+# counts a fall that rose more than 1 cm and not more than 3 m once it has ended (heard.low_fall; the judge's read
+# online-next-10dec-9), and heard.high_fall too is counted only at a fall's end.
+24.0 BSNetPlace -55000 33300 ground 180
+24.6 BSNetGuard th_low_before who=Saelis
+25.0 BSNetSent th_low_ready
+25.2 BSNetMoves join 0.1
+25.5 BSNetThrow 0 180 600
+28.5 BSNetSent th_low_flew heard.low_fall_over=0 heard.high_fall=0 heard.correction_taken_over=0 heard.fall_replayed_delayed_over=0 heard.fall_rise_put_back_nodelay_over=0
+28.6 BSNetMoves send
+28.7 BSNetGuard th_low_guard who=Saelis since=th_low_before thrown_since=1 thrown_in_air_since=0 thrown_in_run_since=0 refused_since=0 awaits_place=0
+29.5 BSNetStartTogether 2
+30.5 quit

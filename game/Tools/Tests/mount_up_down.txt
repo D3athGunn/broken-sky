@@ -1,0 +1,29 @@
+# Expect: mount_up=A_Hero_MountUp and dismount=A_Hero_Dismount in every BSAnim line; "playing=" names a montage 0.2 s
+1.0   BSTeleport 0 -2500 110 0
+1.2   BSLook 150 -8
+1.5   BSAnim
+3.0   BSMount
+3.2   BSAnim
+3.25  shot mount_up_down_01_getting_on
+3.45  shot mount_up_down_02_getting_on
+3.65  shot mount_up_down_03_getting_on
+4.6   BSAnim
+4.7   shot mount_up_down_04_seated
+5.0   BSDismount
+5.2   BSAnim
+5.25  shot mount_up_down_05_getting_off
+5.45  shot mount_up_down_06_getting_off
+6.3   BSAnim
+6.4   shot mount_up_down_07_on_foot_again
+# The horse's jump at a gallop.
+7.0   BSMount
+8.5   BSLook 90 -8
+8.6   BSDrive 1 0 0 4
+10.0  BSJump
+10.15 shot mount_up_down_08_jump_rising
+10.2  BSAnim
+10.4  shot mount_up_down_09_jump_top
+10.65 shot mount_up_down_10_jump_falling
+10.9  shot mount_up_down_11_jump_landing
+12.9  BSWhere
+13.2  quit

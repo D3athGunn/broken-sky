@@ -1,0 +1,45 @@
+# Combat, bodies never share a place, at the barley field's own camp on the zone (eight Furrow Boars, four
+# Furrowlings and Grandmother Tusk stroll there): the test's player (BSCombatBot) fights four boars as a level 1
+# knight while a watch counts every moment two bodies overlap, and a fixed camera takes the fight from the side and
+# from above every ten seconds. L_Zone is built on the machine and is not in Git.
+# Run: python Tools/run_batch.py --name apartzone --test combat_apart_zone --zone --timeout 900 --keep "BSCombatApart|BSCombatBot|rush ends|BSCombatExpectKills"
+# Expect: both BSCombatApart lines end "yes: no two share a place"; "BSCombatExpectKills 3: the player has killed"
+# 3 or more; no error lines.
+2.0 BSCombatLog 1
+2.2 BSAITeleportXY -115000 30500
+2.4 BSLook 200 -30
+2.4 BSAIZoom -10
+3.0 BSCombatClass cl_knight
+3.1 BSCombatLevel 1
+5.0 BSCombatApartWatch 1
+6.0 BSCombatBot cr_furrow_boar 4 0
+14.0 BSCombatWatch player 700 110 -8
+14.5 shot combat_apart_zone_01_from_the_side
+14.7 BSCombatWatch player 650 110 -89
+15.2 shot combat_apart_zone_02_from_above
+24.0 BSCombatWatch player 700 110 -8
+24.5 shot combat_apart_zone_03_from_the_side
+24.7 BSCombatWatch player 650 110 -89
+25.2 shot combat_apart_zone_04_from_above
+34.0 BSCombatWatch player 700 110 -8
+34.5 shot combat_apart_zone_05_from_the_side
+34.7 BSCombatWatch player 650 110 -89
+35.2 shot combat_apart_zone_06_from_above
+40.0 BSCombatApart 0.3 30
+44.0 BSCombatWatch player 700 110 -8
+44.5 shot combat_apart_zone_07_from_the_side
+44.7 BSCombatWatch player 650 110 -89
+45.2 shot combat_apart_zone_08_from_above
+54.0 BSCombatWatch player 700 110 -8
+54.5 shot combat_apart_zone_09_from_the_side
+54.7 BSCombatWatch player 650 110 -89
+55.2 shot combat_apart_zone_10_from_above
+64.0 BSCombatWatch player 700 110 -8
+64.5 shot combat_apart_zone_11_from_the_side
+64.7 BSCombatWatch player 650 110 -89
+65.2 shot combat_apart_zone_12_from_above
+65.5 BSCombatWatchOff
+99.0 BSCombatApart 0.3 30
+99.5 BSCombatStatus
+99.6 BSCombatExpectKills 3
+101.0 quit

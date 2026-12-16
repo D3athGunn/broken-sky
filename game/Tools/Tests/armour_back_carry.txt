@@ -1,0 +1,1895 @@
+# Writes the test armour_back_carry (armour-light-002, piece C2): every weapon carried on the back, over a cloak.
+#
+#     python game/Tools/Heroes/back_carry/make_back_carry_test.py
+#
+# The weapons are back_carry.py's (the game's own rows). For each: the human man in the fieldhand's shirt (jacket fit
+# Ord2) and the Roadwarden's Cloak takes it from his bag, puts it away, stands, and BSBackCarryCheck says whether it lies
+# where the table puts it ("yes"), at its size on the back, in the jacket fit he was dressed in and with that weapon's mesh
+# on his back, with a picture from his side. Then with no cloak (nothing moves). (Until the swap of
+# the heroes, 8 Dec 2026, the test also ran with the switch bs.NewHeroes off, on today's human man; the switch went with
+# the swap, armour-swap-light-001.) The Watchman's Shield also
+# in no jacket and in the frostbloom breastplate (fits Bare and Uni3), so the jacket's row is the one taken. Last, every
+# body as a knight and as an archer, and the War Pig man with the Eaglewall in the frostbloom breastplate: the row that
+# stood 37.3 cm out at the end of the turns until armour-light-003 (the tool left out points deep under the cloth).
+#
+# Run (one window, about six minutes): python Tools/run_batch.py --name armour_back_carry --test armour_back_carry --zone
+#     --timeout 900 --keep "BSBackCarry|BSBagExpect|BSBody|NO SUCH|rror" --last 60
+# Read: every BSBackCarry line and every BSBagExpect line ends in yes, no Error line, and the pictures show each weapon on
+# the cloak.
+# Written by game/Tools/Heroes/back_carry/make_back_carry_test.py: change that, not this file.
+0.60 BSUIShow all 0
+0.70 BSUIOwnPlate 0
+0.80 BSAIClear
+1.20 BSTeleport -3000 -3000 100 180
+# ---- the human man in the fieldhand's shirt and the Roadwarden's Cloak
+1.50 BSCombatClass cl_knight
+2.00 BSBody human m cl_knight
+2.10 BSWorn it_fieldhands_shirt 0
+2.20 BSWorn it_frostbloom_breastplate 0
+2.30 BSWorn it_fieldhands_shirt 1
+2.40 BSWorn it_roadwardens_cloak 1
+2.42 BSBagTake it_ashwood_bow 9
+2.44 BSBagTake it_painted_bow 9
+2.46 BSBagTake it_hunters_bow 9
+2.48 BSBagTake it_hornback_bow 9
+2.50 BSBagTake it_willow_bow 9
+2.52 BSBagTake it_coilsnake_bow 9
+2.54 BSBagTake it_shardglass_bow 9
+2.56 BSBagTake it_livebough_bow 9
+2.58 BSBagTake it_blackgold_bow 9
+2.60 BSBagTake it_whitestag_bow 9
+2.62 BSBagTake it_ashhorn_bow 9
+2.64 BSBagTake it_shardtip_staff 9
+2.66 BSBagTake it_curlwood_crook 9
+2.68 BSBagTake it_amethyst_root_staff 9
+2.70 BSBagTake it_ringed_ember_staff 9
+2.72 BSBagTake it_birch_crescent_staff 9
+2.74 BSBagTake it_cradled_orb_staff 9
+2.76 BSBagTake it_tideorb_staff 9
+2.78 BSBagTake it_dawnsun_staff 9
+2.80 BSBagTake it_lilybud_staff 9
+2.82 BSBagTake it_green_serpent_staff 9
+2.84 BSBagTake it_frostbloom_staff 9
+2.86 BSBagTake it_thorned_eclipse_staff 9
+2.88 BSBagTake it_spiralwind_staff 9
+2.90 BSBagTake it_hourglass_lyre_staff 9
+2.92 BSBagTake it_ashhorn_staff 9
+2.94 BSBagTake it_ashhorn_rod 9
+2.96 BSBagTake it_watchmans_shield 9
+2.98 BSBagTake it_greenband_shield 9
+3.00 BSBagTake it_crossbound_kite 9
+3.02 BSBagTake it_paleleaf_ward 9
+3.04 BSBagTake it_tuskring_shield 9
+3.06 BSBagTake it_nightvane_shield 9
+3.08 BSBagTake it_eaglewall_shield 9
+3.10 BSBagTake it_shattered_sky_shield 9
+3.12 BSBagTake it_tidegrasp_shield 9
+3.82 BSBagGive it_watchmans_shield 1
+3.92 BSBagUse it_watchmans_shield Done
+4.02 BSBagExpect worn.off_hand it_watchmans_shield
+4.22 BSGear None 0
+5.82 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+5.92 BSCombatWatch player 330 20 -4
+6.52 shot armour_back_carry_on_it_watchmans_shield
+6.72 BSCombatWatchOff
+6.82 BSBagGive it_greenband_shield 1
+6.92 BSBagUse it_greenband_shield Done
+7.02 BSBagExpect worn.off_hand it_greenband_shield
+7.07 BSBagTake it_watchmans_shield 9
+7.27 BSGear None 0
+8.87 BSBackCarryCheck fit=Ord2,SM_Shield_Common_2
+8.97 BSCombatWatch player 330 20 -4
+9.57 shot armour_back_carry_on_it_greenband_shield
+9.77 BSCombatWatchOff
+9.87 BSBagGive it_crossbound_kite 1
+9.97 BSBagUse it_crossbound_kite Done
+10.07 BSBagExpect worn.off_hand it_crossbound_kite
+10.12 BSBagTake it_greenband_shield 9
+10.32 BSGear None 0
+11.92 BSBackCarryCheck fit=Ord2,SM_Shield_Common_3
+12.02 BSCombatWatch player 330 20 -4
+12.62 shot armour_back_carry_on_it_crossbound_kite
+12.82 BSCombatWatchOff
+12.92 BSBagGive it_paleleaf_ward 1
+13.02 BSBagUse it_paleleaf_ward Done
+13.12 BSBagExpect worn.off_hand it_paleleaf_ward
+13.17 BSBagTake it_crossbound_kite 9
+13.37 BSGear None 0
+14.97 BSBackCarryCheck fit=Ord2,SM_Shield_Medium_1
+15.07 BSCombatWatch player 330 20 -4
+15.67 shot armour_back_carry_on_it_paleleaf_ward
+15.87 BSCombatWatchOff
+15.97 BSBagGive it_tuskring_shield 1
+16.07 BSBagUse it_tuskring_shield Done
+16.17 BSBagExpect worn.off_hand it_tuskring_shield
+16.22 BSBagTake it_paleleaf_ward 9
+16.42 BSGear None 0
+18.02 BSBackCarryCheck fit=Ord2,SM_Shield_Medium_2
+18.12 BSCombatWatch player 330 20 -4
+18.72 shot armour_back_carry_on_it_tuskring_shield
+18.92 BSCombatWatchOff
+19.02 BSBagGive it_nightvane_shield 1
+19.12 BSBagUse it_nightvane_shield Done
+19.22 BSBagExpect worn.off_hand it_nightvane_shield
+19.27 BSBagTake it_tuskring_shield 9
+19.47 BSGear None 0
+21.07 BSBackCarryCheck fit=Ord2,SM_Shield_Medium_3
+21.17 BSCombatWatch player 330 20 -4
+21.77 shot armour_back_carry_on_it_nightvane_shield
+21.97 BSCombatWatchOff
+22.07 BSBagGive it_eaglewall_shield 1
+22.17 BSBagUse it_eaglewall_shield Done
+22.27 BSBagExpect worn.off_hand it_eaglewall_shield
+22.32 BSBagTake it_nightvane_shield 9
+22.52 BSGear None 0
+24.12 BSBackCarryCheck fit=Ord2,SM_Shield_Unique_1
+24.22 BSCombatWatch player 330 20 -4
+24.82 shot armour_back_carry_on_it_eaglewall_shield
+25.02 BSCombatWatchOff
+25.12 BSBagGive it_shattered_sky_shield 1
+25.22 BSBagUse it_shattered_sky_shield Done
+25.32 BSBagExpect worn.off_hand it_shattered_sky_shield
+25.37 BSBagTake it_eaglewall_shield 9
+25.57 BSGear None 0
+27.17 BSBackCarryCheck fit=Ord2,SM_Shield_Unique_2
+27.27 BSCombatWatch player 330 20 -4
+27.87 shot armour_back_carry_on_it_shattered_sky_shield
+28.07 BSCombatWatchOff
+28.17 BSBagGive it_tidegrasp_shield 1
+28.27 BSBagUse it_tidegrasp_shield Done
+28.37 BSBagExpect worn.off_hand it_tidegrasp_shield
+28.42 BSBagTake it_shattered_sky_shield 9
+28.62 BSGear None 0
+30.22 BSBackCarryCheck fit=Ord2,SM_Shield_Unique_3
+30.32 BSCombatWatch player 330 20 -4
+30.92 shot armour_back_carry_on_it_tidegrasp_shield
+31.12 BSCombatWatchOff
+31.42 BSCombatClass cl_archer
+31.92 BSBody human m cl_archer
+32.02 BSWorn it_fieldhands_shirt 0
+32.12 BSWorn it_frostbloom_breastplate 0
+32.22 BSWorn it_fieldhands_shirt 1
+32.32 BSWorn it_roadwardens_cloak 1
+32.34 BSBagTake it_ashwood_bow 9
+32.36 BSBagTake it_painted_bow 9
+32.38 BSBagTake it_hunters_bow 9
+32.40 BSBagTake it_hornback_bow 9
+32.42 BSBagTake it_willow_bow 9
+32.44 BSBagTake it_coilsnake_bow 9
+32.46 BSBagTake it_shardglass_bow 9
+32.48 BSBagTake it_livebough_bow 9
+32.50 BSBagTake it_blackgold_bow 9
+32.52 BSBagTake it_whitestag_bow 9
+32.54 BSBagTake it_ashhorn_bow 9
+32.56 BSBagTake it_shardtip_staff 9
+32.58 BSBagTake it_curlwood_crook 9
+32.60 BSBagTake it_amethyst_root_staff 9
+32.62 BSBagTake it_ringed_ember_staff 9
+32.64 BSBagTake it_birch_crescent_staff 9
+32.66 BSBagTake it_cradled_orb_staff 9
+32.68 BSBagTake it_tideorb_staff 9
+32.70 BSBagTake it_dawnsun_staff 9
+32.72 BSBagTake it_lilybud_staff 9
+32.74 BSBagTake it_green_serpent_staff 9
+32.76 BSBagTake it_frostbloom_staff 9
+32.78 BSBagTake it_thorned_eclipse_staff 9
+32.80 BSBagTake it_spiralwind_staff 9
+32.82 BSBagTake it_hourglass_lyre_staff 9
+32.84 BSBagTake it_ashhorn_staff 9
+32.86 BSBagTake it_ashhorn_rod 9
+32.88 BSBagTake it_watchmans_shield 9
+32.90 BSBagTake it_greenband_shield 9
+32.92 BSBagTake it_crossbound_kite 9
+32.94 BSBagTake it_paleleaf_ward 9
+32.96 BSBagTake it_tuskring_shield 9
+32.98 BSBagTake it_nightvane_shield 9
+33.00 BSBagTake it_eaglewall_shield 9
+33.02 BSBagTake it_shattered_sky_shield 9
+33.04 BSBagTake it_tidegrasp_shield 9
+33.74 BSBagGive it_ashwood_bow 1
+33.84 BSBagUse it_ashwood_bow Done
+33.94 BSBagExpect worn.main_hand it_ashwood_bow
+34.14 BSGear None 0
+35.74 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+35.84 BSCombatWatch player 330 20 -4
+36.44 shot armour_back_carry_on_it_ashwood_bow
+36.64 BSCombatWatchOff
+36.74 BSBagGive it_painted_bow 1
+36.84 BSBagUse it_painted_bow Done
+36.94 BSBagExpect worn.main_hand it_painted_bow
+36.99 BSBagTake it_ashwood_bow 9
+37.19 BSGear None 0
+38.79 BSBackCarryCheck fit=Ord2,SM_Bow_Common_2
+38.89 BSCombatWatch player 330 20 -4
+39.49 shot armour_back_carry_on_it_painted_bow
+39.69 BSCombatWatchOff
+39.79 BSBagGive it_hunters_bow 1
+39.89 BSBagUse it_hunters_bow Done
+39.99 BSBagExpect worn.main_hand it_hunters_bow
+40.04 BSBagTake it_painted_bow 9
+40.24 BSGear None 0
+41.84 BSBackCarryCheck fit=Ord2,SM_Bow_Common_3
+41.94 BSCombatWatch player 330 20 -4
+42.54 shot armour_back_carry_on_it_hunters_bow
+42.74 BSCombatWatchOff
+42.84 BSBagGive it_hornback_bow 1
+42.94 BSBagUse it_hornback_bow Done
+43.04 BSBagExpect worn.main_hand it_hornback_bow
+43.09 BSBagTake it_hunters_bow 9
+43.29 BSGear None 0
+44.89 BSBackCarryCheck fit=Ord2,SM_Bow_Common_4
+44.99 BSCombatWatch player 330 20 -4
+45.59 shot armour_back_carry_on_it_hornback_bow
+45.79 BSCombatWatchOff
+45.89 BSBagGive it_willow_bow 1
+45.99 BSBagUse it_willow_bow Done
+46.09 BSBagExpect worn.main_hand it_willow_bow
+46.14 BSBagTake it_hornback_bow 9
+46.34 BSGear None 0
+47.94 BSBackCarryCheck fit=Ord2,SM_Bow_Common_5
+48.04 BSCombatWatch player 330 20 -4
+48.64 shot armour_back_carry_on_it_willow_bow
+48.84 BSCombatWatchOff
+48.94 BSBagGive it_coilsnake_bow 1
+49.04 BSBagUse it_coilsnake_bow Done
+49.14 BSBagExpect worn.main_hand it_coilsnake_bow
+49.19 BSBagTake it_willow_bow 9
+49.39 BSGear None 0
+50.99 BSBackCarryCheck fit=Ord2,SM_Bow_Unique_1
+51.09 BSCombatWatch player 330 20 -4
+51.69 shot armour_back_carry_on_it_coilsnake_bow
+51.89 BSCombatWatchOff
+51.99 BSBagGive it_shardglass_bow 1
+52.09 BSBagUse it_shardglass_bow Done
+52.19 BSBagExpect worn.main_hand it_shardglass_bow
+52.24 BSBagTake it_coilsnake_bow 9
+52.44 BSGear None 0
+54.04 BSBackCarryCheck fit=Ord2,SM_Bow_Unique_2
+54.14 BSCombatWatch player 330 20 -4
+54.74 shot armour_back_carry_on_it_shardglass_bow
+54.94 BSCombatWatchOff
+55.04 BSBagGive it_livebough_bow 1
+55.14 BSBagUse it_livebough_bow Done
+55.24 BSBagExpect worn.main_hand it_livebough_bow
+55.29 BSBagTake it_shardglass_bow 9
+55.49 BSGear None 0
+57.09 BSBackCarryCheck fit=Ord2,SM_Bow_Unique_3
+57.19 BSCombatWatch player 330 20 -4
+57.79 shot armour_back_carry_on_it_livebough_bow
+57.99 BSCombatWatchOff
+58.09 BSBagGive it_blackgold_bow 1
+58.19 BSBagUse it_blackgold_bow Done
+58.29 BSBagExpect worn.main_hand it_blackgold_bow
+58.34 BSBagTake it_livebough_bow 9
+58.54 BSGear None 0
+60.14 BSBackCarryCheck fit=Ord2,SM_Bow_Unique_4
+60.24 BSCombatWatch player 330 20 -4
+60.84 shot armour_back_carry_on_it_blackgold_bow
+61.04 BSCombatWatchOff
+61.14 BSBagGive it_whitestag_bow 1
+61.24 BSBagUse it_whitestag_bow Done
+61.34 BSBagExpect worn.main_hand it_whitestag_bow
+61.39 BSBagTake it_blackgold_bow 9
+61.59 BSGear None 0
+63.19 BSBackCarryCheck fit=Ord2,SM_Bow_Unique_5
+63.29 BSCombatWatch player 330 20 -4
+63.89 shot armour_back_carry_on_it_whitestag_bow
+64.09 BSCombatWatchOff
+64.19 BSBagGive it_ashhorn_bow 1
+64.29 BSBagUse it_ashhorn_bow Done
+64.39 BSBagExpect worn.main_hand it_ashhorn_bow
+64.44 BSBagTake it_whitestag_bow 9
+64.64 BSGear None 0
+66.24 BSBackCarryCheck fit=Ord2,SM_Bow_Boss
+66.34 BSCombatWatch player 330 20 -4
+66.94 shot armour_back_carry_on_it_ashhorn_bow
+67.14 BSCombatWatchOff
+67.44 BSCombatClass cl_mage
+67.94 BSBody human m cl_mage
+68.04 BSWorn it_fieldhands_shirt 0
+68.14 BSWorn it_frostbloom_breastplate 0
+68.24 BSWorn it_fieldhands_shirt 1
+68.34 BSWorn it_roadwardens_cloak 1
+68.36 BSBagTake it_ashwood_bow 9
+68.38 BSBagTake it_painted_bow 9
+68.40 BSBagTake it_hunters_bow 9
+68.42 BSBagTake it_hornback_bow 9
+68.44 BSBagTake it_willow_bow 9
+68.46 BSBagTake it_coilsnake_bow 9
+68.48 BSBagTake it_shardglass_bow 9
+68.50 BSBagTake it_livebough_bow 9
+68.52 BSBagTake it_blackgold_bow 9
+68.54 BSBagTake it_whitestag_bow 9
+68.56 BSBagTake it_ashhorn_bow 9
+68.58 BSBagTake it_shardtip_staff 9
+68.60 BSBagTake it_curlwood_crook 9
+68.62 BSBagTake it_amethyst_root_staff 9
+68.64 BSBagTake it_ringed_ember_staff 9
+68.66 BSBagTake it_birch_crescent_staff 9
+68.68 BSBagTake it_cradled_orb_staff 9
+68.70 BSBagTake it_tideorb_staff 9
+68.72 BSBagTake it_dawnsun_staff 9
+68.74 BSBagTake it_lilybud_staff 9
+68.76 BSBagTake it_green_serpent_staff 9
+68.78 BSBagTake it_frostbloom_staff 9
+68.80 BSBagTake it_thorned_eclipse_staff 9
+68.82 BSBagTake it_spiralwind_staff 9
+68.84 BSBagTake it_hourglass_lyre_staff 9
+68.86 BSBagTake it_ashhorn_staff 9
+68.88 BSBagTake it_ashhorn_rod 9
+68.90 BSBagTake it_watchmans_shield 9
+68.92 BSBagTake it_greenband_shield 9
+68.94 BSBagTake it_crossbound_kite 9
+68.96 BSBagTake it_paleleaf_ward 9
+68.98 BSBagTake it_tuskring_shield 9
+69.00 BSBagTake it_nightvane_shield 9
+69.02 BSBagTake it_eaglewall_shield 9
+69.04 BSBagTake it_shattered_sky_shield 9
+69.06 BSBagTake it_tidegrasp_shield 9
+69.76 BSBagGive it_shardtip_staff 1
+69.86 BSBagUse it_shardtip_staff Done
+69.96 BSBagExpect worn.main_hand it_shardtip_staff
+70.16 BSGear None 0
+71.76 BSBackCarryCheck fit=Ord2,SM_Staff_Common_3
+71.86 BSCombatWatch player 330 20 -4
+72.46 shot armour_back_carry_on_it_shardtip_staff
+72.66 BSCombatWatchOff
+72.76 BSBagGive it_amethyst_root_staff 1
+72.86 BSBagUse it_amethyst_root_staff Done
+72.96 BSBagExpect worn.main_hand it_amethyst_root_staff
+73.01 BSBagTake it_shardtip_staff 9
+73.21 BSGear None 0
+74.81 BSBackCarryCheck fit=Ord2,SM_Staff_Common_1
+74.91 BSCombatWatch player 330 20 -4
+75.51 shot armour_back_carry_on_it_amethyst_root_staff
+75.71 BSCombatWatchOff
+75.81 BSBagGive it_ringed_ember_staff 1
+75.91 BSBagUse it_ringed_ember_staff Done
+76.01 BSBagExpect worn.main_hand it_ringed_ember_staff
+76.06 BSBagTake it_amethyst_root_staff 9
+76.26 BSGear None 0
+77.86 BSBackCarryCheck fit=Ord2,SM_Staff_Common_2
+77.96 BSCombatWatch player 330 20 -4
+78.56 shot armour_back_carry_on_it_ringed_ember_staff
+78.76 BSCombatWatchOff
+78.86 BSBagGive it_cradled_orb_staff 1
+78.96 BSBagUse it_cradled_orb_staff Done
+79.06 BSBagExpect worn.main_hand it_cradled_orb_staff
+79.11 BSBagTake it_ringed_ember_staff 9
+79.31 BSGear None 0
+80.91 BSBackCarryCheck fit=Ord2,SM_Staff_Unique_3
+81.01 BSCombatWatch player 330 20 -4
+81.61 shot armour_back_carry_on_it_cradled_orb_staff
+81.81 BSCombatWatchOff
+81.91 BSBagGive it_tideorb_staff 1
+82.01 BSBagUse it_tideorb_staff Done
+82.11 BSBagExpect worn.main_hand it_tideorb_staff
+82.16 BSBagTake it_cradled_orb_staff 9
+82.36 BSGear None 0
+83.96 BSBackCarryCheck fit=Ord2,SM_Staff_Unique_5
+84.06 BSCombatWatch player 330 20 -4
+84.66 shot armour_back_carry_on_it_tideorb_staff
+84.86 BSCombatWatchOff
+84.96 BSBagGive it_frostbloom_staff 1
+85.06 BSBagUse it_frostbloom_staff Done
+85.16 BSBagExpect worn.main_hand it_frostbloom_staff
+85.21 BSBagTake it_tideorb_staff 9
+85.41 BSGear None 0
+87.01 BSBackCarryCheck fit=Ord2,SM_Staff_Elite_4
+87.11 BSCombatWatch player 330 20 -4
+87.71 shot armour_back_carry_on_it_frostbloom_staff
+87.91 BSCombatWatchOff
+88.01 BSBagGive it_thorned_eclipse_staff 1
+88.11 BSBagUse it_thorned_eclipse_staff Done
+88.21 BSBagExpect worn.main_hand it_thorned_eclipse_staff
+88.26 BSBagTake it_frostbloom_staff 9
+88.46 BSGear None 0
+90.06 BSBackCarryCheck fit=Ord2,SM_Staff_Elite_1
+90.16 BSCombatWatch player 330 20 -4
+90.76 shot armour_back_carry_on_it_thorned_eclipse_staff
+90.96 BSCombatWatchOff
+91.06 BSBagGive it_ashhorn_staff 1
+91.16 BSBagUse it_ashhorn_staff Done
+91.26 BSBagExpect worn.main_hand it_ashhorn_staff
+91.31 BSBagTake it_thorned_eclipse_staff 9
+91.51 BSGear None 0
+93.11 BSBackCarryCheck fit=Ord2,SM_Staff_Boss
+93.21 BSCombatWatch player 330 20 -4
+93.81 shot armour_back_carry_on_it_ashhorn_staff
+94.01 BSCombatWatchOff
+94.31 BSCombatClass cl_mender
+94.81 BSBody human m cl_mender
+94.91 BSWorn it_fieldhands_shirt 0
+95.01 BSWorn it_frostbloom_breastplate 0
+95.11 BSWorn it_fieldhands_shirt 1
+95.21 BSWorn it_roadwardens_cloak 1
+95.23 BSBagTake it_ashwood_bow 9
+95.25 BSBagTake it_painted_bow 9
+95.27 BSBagTake it_hunters_bow 9
+95.29 BSBagTake it_hornback_bow 9
+95.31 BSBagTake it_willow_bow 9
+95.33 BSBagTake it_coilsnake_bow 9
+95.35 BSBagTake it_shardglass_bow 9
+95.37 BSBagTake it_livebough_bow 9
+95.39 BSBagTake it_blackgold_bow 9
+95.41 BSBagTake it_whitestag_bow 9
+95.43 BSBagTake it_ashhorn_bow 9
+95.45 BSBagTake it_shardtip_staff 9
+95.47 BSBagTake it_curlwood_crook 9
+95.49 BSBagTake it_amethyst_root_staff 9
+95.51 BSBagTake it_ringed_ember_staff 9
+95.53 BSBagTake it_birch_crescent_staff 9
+95.55 BSBagTake it_cradled_orb_staff 9
+95.57 BSBagTake it_tideorb_staff 9
+95.59 BSBagTake it_dawnsun_staff 9
+95.61 BSBagTake it_lilybud_staff 9
+95.63 BSBagTake it_green_serpent_staff 9
+95.65 BSBagTake it_frostbloom_staff 9
+95.67 BSBagTake it_thorned_eclipse_staff 9
+95.69 BSBagTake it_spiralwind_staff 9
+95.71 BSBagTake it_hourglass_lyre_staff 9
+95.73 BSBagTake it_ashhorn_staff 9
+95.75 BSBagTake it_ashhorn_rod 9
+95.77 BSBagTake it_watchmans_shield 9
+95.79 BSBagTake it_greenband_shield 9
+95.81 BSBagTake it_crossbound_kite 9
+95.83 BSBagTake it_paleleaf_ward 9
+95.85 BSBagTake it_tuskring_shield 9
+95.87 BSBagTake it_nightvane_shield 9
+95.89 BSBagTake it_eaglewall_shield 9
+95.91 BSBagTake it_shattered_sky_shield 9
+95.93 BSBagTake it_tidegrasp_shield 9
+96.63 BSBagGive it_curlwood_crook 1
+96.73 BSBagUse it_curlwood_crook Done
+96.83 BSBagExpect worn.main_hand it_curlwood_crook
+97.03 BSGear None 0
+98.63 BSBackCarryCheck fit=Ord2,SM_Staff_Common_5
+98.73 BSCombatWatch player 330 20 -4
+99.33 shot armour_back_carry_on_it_curlwood_crook
+99.53 BSCombatWatchOff
+99.63 BSBagGive it_birch_crescent_staff 1
+99.73 BSBagUse it_birch_crescent_staff Done
+99.83 BSBagExpect worn.main_hand it_birch_crescent_staff
+99.88 BSBagTake it_curlwood_crook 9
+100.08 BSGear None 0
+101.68 BSBackCarryCheck fit=Ord2,SM_Staff_Common_4
+101.78 BSCombatWatch player 330 20 -4
+102.38 shot armour_back_carry_on_it_birch_crescent_staff
+102.58 BSCombatWatchOff
+102.68 BSBagGive it_dawnsun_staff 1
+102.78 BSBagUse it_dawnsun_staff Done
+102.88 BSBagExpect worn.main_hand it_dawnsun_staff
+102.93 BSBagTake it_birch_crescent_staff 9
+103.13 BSGear None 0
+104.73 BSBackCarryCheck fit=Ord2,SM_Staff_Unique_2
+104.83 BSCombatWatch player 330 20 -4
+105.43 shot armour_back_carry_on_it_dawnsun_staff
+105.63 BSCombatWatchOff
+105.73 BSBagGive it_lilybud_staff 1
+105.83 BSBagUse it_lilybud_staff Done
+105.93 BSBagExpect worn.main_hand it_lilybud_staff
+105.98 BSBagTake it_dawnsun_staff 9
+106.18 BSGear None 0
+107.78 BSBackCarryCheck fit=Ord2,SM_Staff_Unique_1
+107.88 BSCombatWatch player 330 20 -4
+108.48 shot armour_back_carry_on_it_lilybud_staff
+108.68 BSCombatWatchOff
+108.78 BSBagGive it_green_serpent_staff 1
+108.88 BSBagUse it_green_serpent_staff Done
+108.98 BSBagExpect worn.main_hand it_green_serpent_staff
+109.03 BSBagTake it_lilybud_staff 9
+109.23 BSGear None 0
+110.83 BSBackCarryCheck fit=Ord2,SM_Staff_Unique_4
+110.93 BSCombatWatch player 330 20 -4
+111.53 shot armour_back_carry_on_it_green_serpent_staff
+111.73 BSCombatWatchOff
+111.83 BSBagGive it_spiralwind_staff 1
+111.93 BSBagUse it_spiralwind_staff Done
+112.03 BSBagExpect worn.main_hand it_spiralwind_staff
+112.08 BSBagTake it_green_serpent_staff 9
+112.28 BSGear None 0
+113.88 BSBackCarryCheck fit=Ord2,SM_Staff_Elite_3
+113.98 BSCombatWatch player 330 20 -4
+114.58 shot armour_back_carry_on_it_spiralwind_staff
+114.78 BSCombatWatchOff
+114.88 BSBagGive it_hourglass_lyre_staff 1
+114.98 BSBagUse it_hourglass_lyre_staff Done
+115.08 BSBagExpect worn.main_hand it_hourglass_lyre_staff
+115.13 BSBagTake it_spiralwind_staff 9
+115.33 BSGear None 0
+116.93 BSBackCarryCheck fit=Ord2,SM_Staff_Elite_2
+117.03 BSCombatWatch player 330 20 -4
+117.63 shot armour_back_carry_on_it_hourglass_lyre_staff
+117.83 BSCombatWatchOff
+117.93 BSBagGive it_ashhorn_rod 1
+118.03 BSBagUse it_ashhorn_rod Done
+118.13 BSBagExpect worn.main_hand it_ashhorn_rod
+118.18 BSBagTake it_hourglass_lyre_staff 9
+118.38 BSGear None 0
+119.98 BSBackCarryCheck fit=Ord2,SM_Staff_Boss
+120.08 BSCombatWatch player 330 20 -4
+120.68 shot armour_back_carry_on_it_ashhorn_rod
+120.88 BSCombatWatchOff
+# ---- no cloak: nothing moves; the Watchman's Shield in no jacket and in the frostbloom breastplate
+121.18 BSCombatClass cl_knight
+121.68 BSBody human m cl_knight
+121.78 BSWorn it_fieldhands_shirt 0
+121.88 BSWorn it_frostbloom_breastplate 0
+121.98 BSWorn it_fieldhands_shirt 1
+122.08 BSWorn it_roadwardens_cloak 0
+122.10 BSBagTake it_ashwood_bow 9
+122.12 BSBagTake it_painted_bow 9
+122.14 BSBagTake it_hunters_bow 9
+122.16 BSBagTake it_hornback_bow 9
+122.18 BSBagTake it_willow_bow 9
+122.20 BSBagTake it_coilsnake_bow 9
+122.22 BSBagTake it_shardglass_bow 9
+122.24 BSBagTake it_livebough_bow 9
+122.26 BSBagTake it_blackgold_bow 9
+122.28 BSBagTake it_whitestag_bow 9
+122.30 BSBagTake it_ashhorn_bow 9
+122.32 BSBagTake it_shardtip_staff 9
+122.34 BSBagTake it_curlwood_crook 9
+122.36 BSBagTake it_amethyst_root_staff 9
+122.38 BSBagTake it_ringed_ember_staff 9
+122.40 BSBagTake it_birch_crescent_staff 9
+122.42 BSBagTake it_cradled_orb_staff 9
+122.44 BSBagTake it_tideorb_staff 9
+122.46 BSBagTake it_dawnsun_staff 9
+122.48 BSBagTake it_lilybud_staff 9
+122.50 BSBagTake it_green_serpent_staff 9
+122.52 BSBagTake it_frostbloom_staff 9
+122.54 BSBagTake it_thorned_eclipse_staff 9
+122.56 BSBagTake it_spiralwind_staff 9
+122.58 BSBagTake it_hourglass_lyre_staff 9
+122.60 BSBagTake it_ashhorn_staff 9
+122.62 BSBagTake it_ashhorn_rod 9
+122.64 BSBagTake it_watchmans_shield 9
+122.66 BSBagTake it_greenband_shield 9
+122.68 BSBagTake it_crossbound_kite 9
+122.70 BSBagTake it_paleleaf_ward 9
+122.72 BSBagTake it_tuskring_shield 9
+122.74 BSBagTake it_nightvane_shield 9
+122.76 BSBagTake it_eaglewall_shield 9
+122.78 BSBagTake it_shattered_sky_shield 9
+122.80 BSBagTake it_tidegrasp_shield 9
+123.50 BSBagGive it_watchmans_shield 1
+123.60 BSBagUse it_watchmans_shield Done
+123.70 BSBagExpect worn.off_hand it_watchmans_shield
+123.90 BSGear None 0
+125.50 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+125.60 BSCombatWatch player 330 20 -4
+126.20 shot armour_back_carry_on_no_cloak_it_watchmans_shield
+126.40 BSCombatWatchOff
+126.50 BSWorn it_fieldhands_shirt 0
+126.60 BSWorn it_frostbloom_breastplate 0
+126.70 BSWorn it_roadwardens_cloak 1
+127.40 BSBagGive it_watchmans_shield 1
+127.50 BSBagUse it_watchmans_shield Done
+127.60 BSBagExpect worn.off_hand it_watchmans_shield
+127.80 BSGear None 0
+129.40 BSBackCarryCheck fit=Bare,SM_Shield_Common_1
+129.50 BSCombatWatch player 330 20 -4
+130.10 shot armour_back_carry_on_bare_it_watchmans_shield
+130.30 BSCombatWatchOff
+130.40 BSWorn it_fieldhands_shirt 0
+130.50 BSWorn it_frostbloom_breastplate 0
+130.60 BSWorn it_frostbloom_breastplate 1
+130.70 BSWorn it_roadwardens_cloak 1
+131.40 BSBagGive it_watchmans_shield 1
+131.50 BSBagUse it_watchmans_shield Done
+131.60 BSBagExpect worn.off_hand it_watchmans_shield
+131.80 BSGear None 0
+133.40 BSBackCarryCheck fit=Uni3,SM_Shield_Common_1
+133.50 BSCombatWatch player 330 20 -4
+134.10 shot armour_back_carry_on_uni3_it_watchmans_shield
+134.30 BSCombatWatchOff
+134.60 BSCombatClass cl_archer
+135.10 BSBody human m cl_archer
+135.20 BSWorn it_fieldhands_shirt 0
+135.30 BSWorn it_frostbloom_breastplate 0
+135.40 BSWorn it_fieldhands_shirt 1
+135.50 BSWorn it_roadwardens_cloak 0
+135.52 BSBagTake it_ashwood_bow 9
+135.54 BSBagTake it_painted_bow 9
+135.56 BSBagTake it_hunters_bow 9
+135.58 BSBagTake it_hornback_bow 9
+135.60 BSBagTake it_willow_bow 9
+135.62 BSBagTake it_coilsnake_bow 9
+135.64 BSBagTake it_shardglass_bow 9
+135.66 BSBagTake it_livebough_bow 9
+135.68 BSBagTake it_blackgold_bow 9
+135.70 BSBagTake it_whitestag_bow 9
+135.72 BSBagTake it_ashhorn_bow 9
+135.74 BSBagTake it_shardtip_staff 9
+135.76 BSBagTake it_curlwood_crook 9
+135.78 BSBagTake it_amethyst_root_staff 9
+135.80 BSBagTake it_ringed_ember_staff 9
+135.82 BSBagTake it_birch_crescent_staff 9
+135.84 BSBagTake it_cradled_orb_staff 9
+135.86 BSBagTake it_tideorb_staff 9
+135.88 BSBagTake it_dawnsun_staff 9
+135.90 BSBagTake it_lilybud_staff 9
+135.92 BSBagTake it_green_serpent_staff 9
+135.94 BSBagTake it_frostbloom_staff 9
+135.96 BSBagTake it_thorned_eclipse_staff 9
+135.98 BSBagTake it_spiralwind_staff 9
+136.00 BSBagTake it_hourglass_lyre_staff 9
+136.02 BSBagTake it_ashhorn_staff 9
+136.04 BSBagTake it_ashhorn_rod 9
+136.06 BSBagTake it_watchmans_shield 9
+136.08 BSBagTake it_greenband_shield 9
+136.10 BSBagTake it_crossbound_kite 9
+136.12 BSBagTake it_paleleaf_ward 9
+136.14 BSBagTake it_tuskring_shield 9
+136.16 BSBagTake it_nightvane_shield 9
+136.18 BSBagTake it_eaglewall_shield 9
+136.20 BSBagTake it_shattered_sky_shield 9
+136.22 BSBagTake it_tidegrasp_shield 9
+136.92 BSBagGive it_ashwood_bow 1
+137.02 BSBagUse it_ashwood_bow Done
+137.12 BSBagExpect worn.main_hand it_ashwood_bow
+137.32 BSGear None 0
+138.92 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+139.02 BSCombatWatch player 330 20 -4
+139.62 shot armour_back_carry_on_no_cloak_it_ashwood_bow
+139.82 BSCombatWatchOff
+# ---- every body as a knight and as an archer in the fieldhand's shirt and the cloak (pictures)
+140.12 BSCombatClass cl_knight
+140.62 BSBody human m cl_knight
+140.72 BSWorn it_fieldhands_shirt 0
+140.82 BSWorn it_frostbloom_breastplate 0
+140.92 BSWorn it_fieldhands_shirt 1
+141.02 BSWorn it_roadwardens_cloak 1
+141.04 BSBagTake it_ashwood_bow 9
+141.06 BSBagTake it_painted_bow 9
+141.08 BSBagTake it_hunters_bow 9
+141.10 BSBagTake it_hornback_bow 9
+141.12 BSBagTake it_willow_bow 9
+141.14 BSBagTake it_coilsnake_bow 9
+141.16 BSBagTake it_shardglass_bow 9
+141.18 BSBagTake it_livebough_bow 9
+141.20 BSBagTake it_blackgold_bow 9
+141.22 BSBagTake it_whitestag_bow 9
+141.24 BSBagTake it_ashhorn_bow 9
+141.26 BSBagTake it_shardtip_staff 9
+141.28 BSBagTake it_curlwood_crook 9
+141.30 BSBagTake it_amethyst_root_staff 9
+141.32 BSBagTake it_ringed_ember_staff 9
+141.34 BSBagTake it_birch_crescent_staff 9
+141.36 BSBagTake it_cradled_orb_staff 9
+141.38 BSBagTake it_tideorb_staff 9
+141.40 BSBagTake it_dawnsun_staff 9
+141.42 BSBagTake it_lilybud_staff 9
+141.44 BSBagTake it_green_serpent_staff 9
+141.46 BSBagTake it_frostbloom_staff 9
+141.48 BSBagTake it_thorned_eclipse_staff 9
+141.50 BSBagTake it_spiralwind_staff 9
+141.52 BSBagTake it_hourglass_lyre_staff 9
+141.54 BSBagTake it_ashhorn_staff 9
+141.56 BSBagTake it_ashhorn_rod 9
+141.58 BSBagTake it_watchmans_shield 9
+141.60 BSBagTake it_greenband_shield 9
+141.62 BSBagTake it_crossbound_kite 9
+141.64 BSBagTake it_paleleaf_ward 9
+141.66 BSBagTake it_tuskring_shield 9
+141.68 BSBagTake it_nightvane_shield 9
+141.70 BSBagTake it_eaglewall_shield 9
+141.72 BSBagTake it_shattered_sky_shield 9
+141.74 BSBagTake it_tidegrasp_shield 9
+142.44 BSBagGive it_watchmans_shield 1
+142.54 BSBagUse it_watchmans_shield Done
+142.64 BSBagExpect worn.off_hand it_watchmans_shield
+142.84 BSGear None 0
+144.44 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+144.54 BSCombatWatch player 330 20 -4
+145.14 shot armour_back_carry_body_human_m_it_watchmans_shield
+145.34 BSCombatWatchOff
+145.64 BSCombatClass cl_archer
+146.14 BSBody human m cl_archer
+146.24 BSWorn it_fieldhands_shirt 0
+146.34 BSWorn it_frostbloom_breastplate 0
+146.44 BSWorn it_fieldhands_shirt 1
+146.54 BSWorn it_roadwardens_cloak 1
+146.56 BSBagTake it_ashwood_bow 9
+146.58 BSBagTake it_painted_bow 9
+146.60 BSBagTake it_hunters_bow 9
+146.62 BSBagTake it_hornback_bow 9
+146.64 BSBagTake it_willow_bow 9
+146.66 BSBagTake it_coilsnake_bow 9
+146.68 BSBagTake it_shardglass_bow 9
+146.70 BSBagTake it_livebough_bow 9
+146.72 BSBagTake it_blackgold_bow 9
+146.74 BSBagTake it_whitestag_bow 9
+146.76 BSBagTake it_ashhorn_bow 9
+146.78 BSBagTake it_shardtip_staff 9
+146.80 BSBagTake it_curlwood_crook 9
+146.82 BSBagTake it_amethyst_root_staff 9
+146.84 BSBagTake it_ringed_ember_staff 9
+146.86 BSBagTake it_birch_crescent_staff 9
+146.88 BSBagTake it_cradled_orb_staff 9
+146.90 BSBagTake it_tideorb_staff 9
+146.92 BSBagTake it_dawnsun_staff 9
+146.94 BSBagTake it_lilybud_staff 9
+146.96 BSBagTake it_green_serpent_staff 9
+146.98 BSBagTake it_frostbloom_staff 9
+147.00 BSBagTake it_thorned_eclipse_staff 9
+147.02 BSBagTake it_spiralwind_staff 9
+147.04 BSBagTake it_hourglass_lyre_staff 9
+147.06 BSBagTake it_ashhorn_staff 9
+147.08 BSBagTake it_ashhorn_rod 9
+147.10 BSBagTake it_watchmans_shield 9
+147.12 BSBagTake it_greenband_shield 9
+147.14 BSBagTake it_crossbound_kite 9
+147.16 BSBagTake it_paleleaf_ward 9
+147.18 BSBagTake it_tuskring_shield 9
+147.20 BSBagTake it_nightvane_shield 9
+147.22 BSBagTake it_eaglewall_shield 9
+147.24 BSBagTake it_shattered_sky_shield 9
+147.26 BSBagTake it_tidegrasp_shield 9
+147.96 BSBagGive it_ashwood_bow 1
+148.06 BSBagUse it_ashwood_bow Done
+148.16 BSBagExpect worn.main_hand it_ashwood_bow
+148.36 BSGear None 0
+149.96 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+150.06 BSCombatWatch player 330 20 -4
+150.66 shot armour_back_carry_body_human_m_it_ashwood_bow
+150.86 BSCombatWatchOff
+151.16 BSCombatClass cl_knight
+151.66 BSBody human f cl_knight
+151.76 BSWorn it_fieldhands_shirt 0
+151.86 BSWorn it_frostbloom_breastplate 0
+151.96 BSWorn it_fieldhands_shirt 1
+152.06 BSWorn it_roadwardens_cloak 1
+152.08 BSBagTake it_ashwood_bow 9
+152.10 BSBagTake it_painted_bow 9
+152.12 BSBagTake it_hunters_bow 9
+152.14 BSBagTake it_hornback_bow 9
+152.16 BSBagTake it_willow_bow 9
+152.18 BSBagTake it_coilsnake_bow 9
+152.20 BSBagTake it_shardglass_bow 9
+152.22 BSBagTake it_livebough_bow 9
+152.24 BSBagTake it_blackgold_bow 9
+152.26 BSBagTake it_whitestag_bow 9
+152.28 BSBagTake it_ashhorn_bow 9
+152.30 BSBagTake it_shardtip_staff 9
+152.32 BSBagTake it_curlwood_crook 9
+152.34 BSBagTake it_amethyst_root_staff 9
+152.36 BSBagTake it_ringed_ember_staff 9
+152.38 BSBagTake it_birch_crescent_staff 9
+152.40 BSBagTake it_cradled_orb_staff 9
+152.42 BSBagTake it_tideorb_staff 9
+152.44 BSBagTake it_dawnsun_staff 9
+152.46 BSBagTake it_lilybud_staff 9
+152.48 BSBagTake it_green_serpent_staff 9
+152.50 BSBagTake it_frostbloom_staff 9
+152.52 BSBagTake it_thorned_eclipse_staff 9
+152.54 BSBagTake it_spiralwind_staff 9
+152.56 BSBagTake it_hourglass_lyre_staff 9
+152.58 BSBagTake it_ashhorn_staff 9
+152.60 BSBagTake it_ashhorn_rod 9
+152.62 BSBagTake it_watchmans_shield 9
+152.64 BSBagTake it_greenband_shield 9
+152.66 BSBagTake it_crossbound_kite 9
+152.68 BSBagTake it_paleleaf_ward 9
+152.70 BSBagTake it_tuskring_shield 9
+152.72 BSBagTake it_nightvane_shield 9
+152.74 BSBagTake it_eaglewall_shield 9
+152.76 BSBagTake it_shattered_sky_shield 9
+152.78 BSBagTake it_tidegrasp_shield 9
+153.48 BSBagGive it_watchmans_shield 1
+153.58 BSBagUse it_watchmans_shield Done
+153.68 BSBagExpect worn.off_hand it_watchmans_shield
+153.88 BSGear None 0
+155.48 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+155.58 BSCombatWatch player 330 20 -4
+156.18 shot armour_back_carry_body_human_f_it_watchmans_shield
+156.38 BSCombatWatchOff
+156.68 BSCombatClass cl_archer
+157.18 BSBody human f cl_archer
+157.28 BSWorn it_fieldhands_shirt 0
+157.38 BSWorn it_frostbloom_breastplate 0
+157.48 BSWorn it_fieldhands_shirt 1
+157.58 BSWorn it_roadwardens_cloak 1
+157.60 BSBagTake it_ashwood_bow 9
+157.62 BSBagTake it_painted_bow 9
+157.64 BSBagTake it_hunters_bow 9
+157.66 BSBagTake it_hornback_bow 9
+157.68 BSBagTake it_willow_bow 9
+157.70 BSBagTake it_coilsnake_bow 9
+157.72 BSBagTake it_shardglass_bow 9
+157.74 BSBagTake it_livebough_bow 9
+157.76 BSBagTake it_blackgold_bow 9
+157.78 BSBagTake it_whitestag_bow 9
+157.80 BSBagTake it_ashhorn_bow 9
+157.82 BSBagTake it_shardtip_staff 9
+157.84 BSBagTake it_curlwood_crook 9
+157.86 BSBagTake it_amethyst_root_staff 9
+157.88 BSBagTake it_ringed_ember_staff 9
+157.90 BSBagTake it_birch_crescent_staff 9
+157.92 BSBagTake it_cradled_orb_staff 9
+157.94 BSBagTake it_tideorb_staff 9
+157.96 BSBagTake it_dawnsun_staff 9
+157.98 BSBagTake it_lilybud_staff 9
+158.00 BSBagTake it_green_serpent_staff 9
+158.02 BSBagTake it_frostbloom_staff 9
+158.04 BSBagTake it_thorned_eclipse_staff 9
+158.06 BSBagTake it_spiralwind_staff 9
+158.08 BSBagTake it_hourglass_lyre_staff 9
+158.10 BSBagTake it_ashhorn_staff 9
+158.12 BSBagTake it_ashhorn_rod 9
+158.14 BSBagTake it_watchmans_shield 9
+158.16 BSBagTake it_greenband_shield 9
+158.18 BSBagTake it_crossbound_kite 9
+158.20 BSBagTake it_paleleaf_ward 9
+158.22 BSBagTake it_tuskring_shield 9
+158.24 BSBagTake it_nightvane_shield 9
+158.26 BSBagTake it_eaglewall_shield 9
+158.28 BSBagTake it_shattered_sky_shield 9
+158.30 BSBagTake it_tidegrasp_shield 9
+159.00 BSBagGive it_ashwood_bow 1
+159.10 BSBagUse it_ashwood_bow Done
+159.20 BSBagExpect worn.main_hand it_ashwood_bow
+159.40 BSGear None 0
+161.00 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+161.10 BSCombatWatch player 330 20 -4
+161.70 shot armour_back_carry_body_human_f_it_ashwood_bow
+161.90 BSCombatWatchOff
+162.20 BSCombatClass cl_knight
+162.70 BSBody light_elf m cl_knight
+162.80 BSWorn it_fieldhands_shirt 0
+162.90 BSWorn it_frostbloom_breastplate 0
+163.00 BSWorn it_fieldhands_shirt 1
+163.10 BSWorn it_roadwardens_cloak 1
+163.12 BSBagTake it_ashwood_bow 9
+163.14 BSBagTake it_painted_bow 9
+163.16 BSBagTake it_hunters_bow 9
+163.18 BSBagTake it_hornback_bow 9
+163.20 BSBagTake it_willow_bow 9
+163.22 BSBagTake it_coilsnake_bow 9
+163.24 BSBagTake it_shardglass_bow 9
+163.26 BSBagTake it_livebough_bow 9
+163.28 BSBagTake it_blackgold_bow 9
+163.30 BSBagTake it_whitestag_bow 9
+163.32 BSBagTake it_ashhorn_bow 9
+163.34 BSBagTake it_shardtip_staff 9
+163.36 BSBagTake it_curlwood_crook 9
+163.38 BSBagTake it_amethyst_root_staff 9
+163.40 BSBagTake it_ringed_ember_staff 9
+163.42 BSBagTake it_birch_crescent_staff 9
+163.44 BSBagTake it_cradled_orb_staff 9
+163.46 BSBagTake it_tideorb_staff 9
+163.48 BSBagTake it_dawnsun_staff 9
+163.50 BSBagTake it_lilybud_staff 9
+163.52 BSBagTake it_green_serpent_staff 9
+163.54 BSBagTake it_frostbloom_staff 9
+163.56 BSBagTake it_thorned_eclipse_staff 9
+163.58 BSBagTake it_spiralwind_staff 9
+163.60 BSBagTake it_hourglass_lyre_staff 9
+163.62 BSBagTake it_ashhorn_staff 9
+163.64 BSBagTake it_ashhorn_rod 9
+163.66 BSBagTake it_watchmans_shield 9
+163.68 BSBagTake it_greenband_shield 9
+163.70 BSBagTake it_crossbound_kite 9
+163.72 BSBagTake it_paleleaf_ward 9
+163.74 BSBagTake it_tuskring_shield 9
+163.76 BSBagTake it_nightvane_shield 9
+163.78 BSBagTake it_eaglewall_shield 9
+163.80 BSBagTake it_shattered_sky_shield 9
+163.82 BSBagTake it_tidegrasp_shield 9
+164.52 BSBagGive it_watchmans_shield 1
+164.62 BSBagUse it_watchmans_shield Done
+164.72 BSBagExpect worn.off_hand it_watchmans_shield
+164.92 BSGear None 0
+166.52 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+166.62 BSCombatWatch player 330 20 -4
+167.22 shot armour_back_carry_body_light_elf_m_it_watchmans_shield
+167.42 BSCombatWatchOff
+167.72 BSCombatClass cl_archer
+168.22 BSBody light_elf m cl_archer
+168.32 BSWorn it_fieldhands_shirt 0
+168.42 BSWorn it_frostbloom_breastplate 0
+168.52 BSWorn it_fieldhands_shirt 1
+168.62 BSWorn it_roadwardens_cloak 1
+168.64 BSBagTake it_ashwood_bow 9
+168.66 BSBagTake it_painted_bow 9
+168.68 BSBagTake it_hunters_bow 9
+168.70 BSBagTake it_hornback_bow 9
+168.72 BSBagTake it_willow_bow 9
+168.74 BSBagTake it_coilsnake_bow 9
+168.76 BSBagTake it_shardglass_bow 9
+168.78 BSBagTake it_livebough_bow 9
+168.80 BSBagTake it_blackgold_bow 9
+168.82 BSBagTake it_whitestag_bow 9
+168.84 BSBagTake it_ashhorn_bow 9
+168.86 BSBagTake it_shardtip_staff 9
+168.88 BSBagTake it_curlwood_crook 9
+168.90 BSBagTake it_amethyst_root_staff 9
+168.92 BSBagTake it_ringed_ember_staff 9
+168.94 BSBagTake it_birch_crescent_staff 9
+168.96 BSBagTake it_cradled_orb_staff 9
+168.98 BSBagTake it_tideorb_staff 9
+169.00 BSBagTake it_dawnsun_staff 9
+169.02 BSBagTake it_lilybud_staff 9
+169.04 BSBagTake it_green_serpent_staff 9
+169.06 BSBagTake it_frostbloom_staff 9
+169.08 BSBagTake it_thorned_eclipse_staff 9
+169.10 BSBagTake it_spiralwind_staff 9
+169.12 BSBagTake it_hourglass_lyre_staff 9
+169.14 BSBagTake it_ashhorn_staff 9
+169.16 BSBagTake it_ashhorn_rod 9
+169.18 BSBagTake it_watchmans_shield 9
+169.20 BSBagTake it_greenband_shield 9
+169.22 BSBagTake it_crossbound_kite 9
+169.24 BSBagTake it_paleleaf_ward 9
+169.26 BSBagTake it_tuskring_shield 9
+169.28 BSBagTake it_nightvane_shield 9
+169.30 BSBagTake it_eaglewall_shield 9
+169.32 BSBagTake it_shattered_sky_shield 9
+169.34 BSBagTake it_tidegrasp_shield 9
+170.04 BSBagGive it_ashwood_bow 1
+170.14 BSBagUse it_ashwood_bow Done
+170.24 BSBagExpect worn.main_hand it_ashwood_bow
+170.44 BSGear None 0
+172.04 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+172.14 BSCombatWatch player 330 20 -4
+172.74 shot armour_back_carry_body_light_elf_m_it_ashwood_bow
+172.94 BSCombatWatchOff
+173.24 BSCombatClass cl_knight
+173.74 BSBody light_elf f cl_knight
+173.84 BSWorn it_fieldhands_shirt 0
+173.94 BSWorn it_frostbloom_breastplate 0
+174.04 BSWorn it_fieldhands_shirt 1
+174.14 BSWorn it_roadwardens_cloak 1
+174.16 BSBagTake it_ashwood_bow 9
+174.18 BSBagTake it_painted_bow 9
+174.20 BSBagTake it_hunters_bow 9
+174.22 BSBagTake it_hornback_bow 9
+174.24 BSBagTake it_willow_bow 9
+174.26 BSBagTake it_coilsnake_bow 9
+174.28 BSBagTake it_shardglass_bow 9
+174.30 BSBagTake it_livebough_bow 9
+174.32 BSBagTake it_blackgold_bow 9
+174.34 BSBagTake it_whitestag_bow 9
+174.36 BSBagTake it_ashhorn_bow 9
+174.38 BSBagTake it_shardtip_staff 9
+174.40 BSBagTake it_curlwood_crook 9
+174.42 BSBagTake it_amethyst_root_staff 9
+174.44 BSBagTake it_ringed_ember_staff 9
+174.46 BSBagTake it_birch_crescent_staff 9
+174.48 BSBagTake it_cradled_orb_staff 9
+174.50 BSBagTake it_tideorb_staff 9
+174.52 BSBagTake it_dawnsun_staff 9
+174.54 BSBagTake it_lilybud_staff 9
+174.56 BSBagTake it_green_serpent_staff 9
+174.58 BSBagTake it_frostbloom_staff 9
+174.60 BSBagTake it_thorned_eclipse_staff 9
+174.62 BSBagTake it_spiralwind_staff 9
+174.64 BSBagTake it_hourglass_lyre_staff 9
+174.66 BSBagTake it_ashhorn_staff 9
+174.68 BSBagTake it_ashhorn_rod 9
+174.70 BSBagTake it_watchmans_shield 9
+174.72 BSBagTake it_greenband_shield 9
+174.74 BSBagTake it_crossbound_kite 9
+174.76 BSBagTake it_paleleaf_ward 9
+174.78 BSBagTake it_tuskring_shield 9
+174.80 BSBagTake it_nightvane_shield 9
+174.82 BSBagTake it_eaglewall_shield 9
+174.84 BSBagTake it_shattered_sky_shield 9
+174.86 BSBagTake it_tidegrasp_shield 9
+175.56 BSBagGive it_watchmans_shield 1
+175.66 BSBagUse it_watchmans_shield Done
+175.76 BSBagExpect worn.off_hand it_watchmans_shield
+175.96 BSGear None 0
+177.56 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+177.66 BSCombatWatch player 330 20 -4
+178.26 shot armour_back_carry_body_light_elf_f_it_watchmans_shield
+178.46 BSCombatWatchOff
+178.76 BSCombatClass cl_archer
+179.26 BSBody light_elf f cl_archer
+179.36 BSWorn it_fieldhands_shirt 0
+179.46 BSWorn it_frostbloom_breastplate 0
+179.56 BSWorn it_fieldhands_shirt 1
+179.66 BSWorn it_roadwardens_cloak 1
+179.68 BSBagTake it_ashwood_bow 9
+179.70 BSBagTake it_painted_bow 9
+179.72 BSBagTake it_hunters_bow 9
+179.74 BSBagTake it_hornback_bow 9
+179.76 BSBagTake it_willow_bow 9
+179.78 BSBagTake it_coilsnake_bow 9
+179.80 BSBagTake it_shardglass_bow 9
+179.82 BSBagTake it_livebough_bow 9
+179.84 BSBagTake it_blackgold_bow 9
+179.86 BSBagTake it_whitestag_bow 9
+179.88 BSBagTake it_ashhorn_bow 9
+179.90 BSBagTake it_shardtip_staff 9
+179.92 BSBagTake it_curlwood_crook 9
+179.94 BSBagTake it_amethyst_root_staff 9
+179.96 BSBagTake it_ringed_ember_staff 9
+179.98 BSBagTake it_birch_crescent_staff 9
+180.00 BSBagTake it_cradled_orb_staff 9
+180.02 BSBagTake it_tideorb_staff 9
+180.04 BSBagTake it_dawnsun_staff 9
+180.06 BSBagTake it_lilybud_staff 9
+180.08 BSBagTake it_green_serpent_staff 9
+180.10 BSBagTake it_frostbloom_staff 9
+180.12 BSBagTake it_thorned_eclipse_staff 9
+180.14 BSBagTake it_spiralwind_staff 9
+180.16 BSBagTake it_hourglass_lyre_staff 9
+180.18 BSBagTake it_ashhorn_staff 9
+180.20 BSBagTake it_ashhorn_rod 9
+180.22 BSBagTake it_watchmans_shield 9
+180.24 BSBagTake it_greenband_shield 9
+180.26 BSBagTake it_crossbound_kite 9
+180.28 BSBagTake it_paleleaf_ward 9
+180.30 BSBagTake it_tuskring_shield 9
+180.32 BSBagTake it_nightvane_shield 9
+180.34 BSBagTake it_eaglewall_shield 9
+180.36 BSBagTake it_shattered_sky_shield 9
+180.38 BSBagTake it_tidegrasp_shield 9
+181.08 BSBagGive it_ashwood_bow 1
+181.18 BSBagUse it_ashwood_bow Done
+181.28 BSBagExpect worn.main_hand it_ashwood_bow
+181.48 BSGear None 0
+183.08 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+183.18 BSCombatWatch player 330 20 -4
+183.78 shot armour_back_carry_body_light_elf_f_it_ashwood_bow
+183.98 BSCombatWatchOff
+184.28 BSCombatClass cl_knight
+184.78 BSBody dark_elf m cl_knight
+184.88 BSWorn it_fieldhands_shirt 0
+184.98 BSWorn it_frostbloom_breastplate 0
+185.08 BSWorn it_fieldhands_shirt 1
+185.18 BSWorn it_roadwardens_cloak 1
+185.20 BSBagTake it_ashwood_bow 9
+185.22 BSBagTake it_painted_bow 9
+185.24 BSBagTake it_hunters_bow 9
+185.26 BSBagTake it_hornback_bow 9
+185.28 BSBagTake it_willow_bow 9
+185.30 BSBagTake it_coilsnake_bow 9
+185.32 BSBagTake it_shardglass_bow 9
+185.34 BSBagTake it_livebough_bow 9
+185.36 BSBagTake it_blackgold_bow 9
+185.38 BSBagTake it_whitestag_bow 9
+185.40 BSBagTake it_ashhorn_bow 9
+185.42 BSBagTake it_shardtip_staff 9
+185.44 BSBagTake it_curlwood_crook 9
+185.46 BSBagTake it_amethyst_root_staff 9
+185.48 BSBagTake it_ringed_ember_staff 9
+185.50 BSBagTake it_birch_crescent_staff 9
+185.52 BSBagTake it_cradled_orb_staff 9
+185.54 BSBagTake it_tideorb_staff 9
+185.56 BSBagTake it_dawnsun_staff 9
+185.58 BSBagTake it_lilybud_staff 9
+185.60 BSBagTake it_green_serpent_staff 9
+185.62 BSBagTake it_frostbloom_staff 9
+185.64 BSBagTake it_thorned_eclipse_staff 9
+185.66 BSBagTake it_spiralwind_staff 9
+185.68 BSBagTake it_hourglass_lyre_staff 9
+185.70 BSBagTake it_ashhorn_staff 9
+185.72 BSBagTake it_ashhorn_rod 9
+185.74 BSBagTake it_watchmans_shield 9
+185.76 BSBagTake it_greenband_shield 9
+185.78 BSBagTake it_crossbound_kite 9
+185.80 BSBagTake it_paleleaf_ward 9
+185.82 BSBagTake it_tuskring_shield 9
+185.84 BSBagTake it_nightvane_shield 9
+185.86 BSBagTake it_eaglewall_shield 9
+185.88 BSBagTake it_shattered_sky_shield 9
+185.90 BSBagTake it_tidegrasp_shield 9
+186.60 BSBagGive it_watchmans_shield 1
+186.70 BSBagUse it_watchmans_shield Done
+186.80 BSBagExpect worn.off_hand it_watchmans_shield
+187.00 BSGear None 0
+188.60 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+188.70 BSCombatWatch player 330 20 -4
+189.30 shot armour_back_carry_body_dark_elf_m_it_watchmans_shield
+189.50 BSCombatWatchOff
+189.80 BSCombatClass cl_archer
+190.30 BSBody dark_elf m cl_archer
+190.40 BSWorn it_fieldhands_shirt 0
+190.50 BSWorn it_frostbloom_breastplate 0
+190.60 BSWorn it_fieldhands_shirt 1
+190.70 BSWorn it_roadwardens_cloak 1
+190.72 BSBagTake it_ashwood_bow 9
+190.74 BSBagTake it_painted_bow 9
+190.76 BSBagTake it_hunters_bow 9
+190.78 BSBagTake it_hornback_bow 9
+190.80 BSBagTake it_willow_bow 9
+190.82 BSBagTake it_coilsnake_bow 9
+190.84 BSBagTake it_shardglass_bow 9
+190.86 BSBagTake it_livebough_bow 9
+190.88 BSBagTake it_blackgold_bow 9
+190.90 BSBagTake it_whitestag_bow 9
+190.92 BSBagTake it_ashhorn_bow 9
+190.94 BSBagTake it_shardtip_staff 9
+190.96 BSBagTake it_curlwood_crook 9
+190.98 BSBagTake it_amethyst_root_staff 9
+191.00 BSBagTake it_ringed_ember_staff 9
+191.02 BSBagTake it_birch_crescent_staff 9
+191.04 BSBagTake it_cradled_orb_staff 9
+191.06 BSBagTake it_tideorb_staff 9
+191.08 BSBagTake it_dawnsun_staff 9
+191.10 BSBagTake it_lilybud_staff 9
+191.12 BSBagTake it_green_serpent_staff 9
+191.14 BSBagTake it_frostbloom_staff 9
+191.16 BSBagTake it_thorned_eclipse_staff 9
+191.18 BSBagTake it_spiralwind_staff 9
+191.20 BSBagTake it_hourglass_lyre_staff 9
+191.22 BSBagTake it_ashhorn_staff 9
+191.24 BSBagTake it_ashhorn_rod 9
+191.26 BSBagTake it_watchmans_shield 9
+191.28 BSBagTake it_greenband_shield 9
+191.30 BSBagTake it_crossbound_kite 9
+191.32 BSBagTake it_paleleaf_ward 9
+191.34 BSBagTake it_tuskring_shield 9
+191.36 BSBagTake it_nightvane_shield 9
+191.38 BSBagTake it_eaglewall_shield 9
+191.40 BSBagTake it_shattered_sky_shield 9
+191.42 BSBagTake it_tidegrasp_shield 9
+192.12 BSBagGive it_ashwood_bow 1
+192.22 BSBagUse it_ashwood_bow Done
+192.32 BSBagExpect worn.main_hand it_ashwood_bow
+192.52 BSGear None 0
+194.12 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+194.22 BSCombatWatch player 330 20 -4
+194.82 shot armour_back_carry_body_dark_elf_m_it_ashwood_bow
+195.02 BSCombatWatchOff
+195.32 BSCombatClass cl_knight
+195.82 BSBody dark_elf f cl_knight
+195.92 BSWorn it_fieldhands_shirt 0
+196.02 BSWorn it_frostbloom_breastplate 0
+196.12 BSWorn it_fieldhands_shirt 1
+196.22 BSWorn it_roadwardens_cloak 1
+196.24 BSBagTake it_ashwood_bow 9
+196.26 BSBagTake it_painted_bow 9
+196.28 BSBagTake it_hunters_bow 9
+196.30 BSBagTake it_hornback_bow 9
+196.32 BSBagTake it_willow_bow 9
+196.34 BSBagTake it_coilsnake_bow 9
+196.36 BSBagTake it_shardglass_bow 9
+196.38 BSBagTake it_livebough_bow 9
+196.40 BSBagTake it_blackgold_bow 9
+196.42 BSBagTake it_whitestag_bow 9
+196.44 BSBagTake it_ashhorn_bow 9
+196.46 BSBagTake it_shardtip_staff 9
+196.48 BSBagTake it_curlwood_crook 9
+196.50 BSBagTake it_amethyst_root_staff 9
+196.52 BSBagTake it_ringed_ember_staff 9
+196.54 BSBagTake it_birch_crescent_staff 9
+196.56 BSBagTake it_cradled_orb_staff 9
+196.58 BSBagTake it_tideorb_staff 9
+196.60 BSBagTake it_dawnsun_staff 9
+196.62 BSBagTake it_lilybud_staff 9
+196.64 BSBagTake it_green_serpent_staff 9
+196.66 BSBagTake it_frostbloom_staff 9
+196.68 BSBagTake it_thorned_eclipse_staff 9
+196.70 BSBagTake it_spiralwind_staff 9
+196.72 BSBagTake it_hourglass_lyre_staff 9
+196.74 BSBagTake it_ashhorn_staff 9
+196.76 BSBagTake it_ashhorn_rod 9
+196.78 BSBagTake it_watchmans_shield 9
+196.80 BSBagTake it_greenband_shield 9
+196.82 BSBagTake it_crossbound_kite 9
+196.84 BSBagTake it_paleleaf_ward 9
+196.86 BSBagTake it_tuskring_shield 9
+196.88 BSBagTake it_nightvane_shield 9
+196.90 BSBagTake it_eaglewall_shield 9
+196.92 BSBagTake it_shattered_sky_shield 9
+196.94 BSBagTake it_tidegrasp_shield 9
+197.64 BSBagGive it_watchmans_shield 1
+197.74 BSBagUse it_watchmans_shield Done
+197.84 BSBagExpect worn.off_hand it_watchmans_shield
+198.04 BSGear None 0
+199.64 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+199.74 BSCombatWatch player 330 20 -4
+200.34 shot armour_back_carry_body_dark_elf_f_it_watchmans_shield
+200.54 BSCombatWatchOff
+200.84 BSCombatClass cl_archer
+201.34 BSBody dark_elf f cl_archer
+201.44 BSWorn it_fieldhands_shirt 0
+201.54 BSWorn it_frostbloom_breastplate 0
+201.64 BSWorn it_fieldhands_shirt 1
+201.74 BSWorn it_roadwardens_cloak 1
+201.76 BSBagTake it_ashwood_bow 9
+201.78 BSBagTake it_painted_bow 9
+201.80 BSBagTake it_hunters_bow 9
+201.82 BSBagTake it_hornback_bow 9
+201.84 BSBagTake it_willow_bow 9
+201.86 BSBagTake it_coilsnake_bow 9
+201.88 BSBagTake it_shardglass_bow 9
+201.90 BSBagTake it_livebough_bow 9
+201.92 BSBagTake it_blackgold_bow 9
+201.94 BSBagTake it_whitestag_bow 9
+201.96 BSBagTake it_ashhorn_bow 9
+201.98 BSBagTake it_shardtip_staff 9
+202.00 BSBagTake it_curlwood_crook 9
+202.02 BSBagTake it_amethyst_root_staff 9
+202.04 BSBagTake it_ringed_ember_staff 9
+202.06 BSBagTake it_birch_crescent_staff 9
+202.08 BSBagTake it_cradled_orb_staff 9
+202.10 BSBagTake it_tideorb_staff 9
+202.12 BSBagTake it_dawnsun_staff 9
+202.14 BSBagTake it_lilybud_staff 9
+202.16 BSBagTake it_green_serpent_staff 9
+202.18 BSBagTake it_frostbloom_staff 9
+202.20 BSBagTake it_thorned_eclipse_staff 9
+202.22 BSBagTake it_spiralwind_staff 9
+202.24 BSBagTake it_hourglass_lyre_staff 9
+202.26 BSBagTake it_ashhorn_staff 9
+202.28 BSBagTake it_ashhorn_rod 9
+202.30 BSBagTake it_watchmans_shield 9
+202.32 BSBagTake it_greenband_shield 9
+202.34 BSBagTake it_crossbound_kite 9
+202.36 BSBagTake it_paleleaf_ward 9
+202.38 BSBagTake it_tuskring_shield 9
+202.40 BSBagTake it_nightvane_shield 9
+202.42 BSBagTake it_eaglewall_shield 9
+202.44 BSBagTake it_shattered_sky_shield 9
+202.46 BSBagTake it_tidegrasp_shield 9
+203.16 BSBagGive it_ashwood_bow 1
+203.26 BSBagUse it_ashwood_bow Done
+203.36 BSBagExpect worn.main_hand it_ashwood_bow
+203.56 BSGear None 0
+205.16 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+205.26 BSCombatWatch player 330 20 -4
+205.86 shot armour_back_carry_body_dark_elf_f_it_ashwood_bow
+206.06 BSCombatWatchOff
+206.36 BSCombatClass cl_knight
+206.86 BSBody orc m cl_knight
+206.96 BSWorn it_fieldhands_shirt 0
+207.06 BSWorn it_frostbloom_breastplate 0
+207.16 BSWorn it_fieldhands_shirt 1
+207.26 BSWorn it_roadwardens_cloak 1
+207.28 BSBagTake it_ashwood_bow 9
+207.30 BSBagTake it_painted_bow 9
+207.32 BSBagTake it_hunters_bow 9
+207.34 BSBagTake it_hornback_bow 9
+207.36 BSBagTake it_willow_bow 9
+207.38 BSBagTake it_coilsnake_bow 9
+207.40 BSBagTake it_shardglass_bow 9
+207.42 BSBagTake it_livebough_bow 9
+207.44 BSBagTake it_blackgold_bow 9
+207.46 BSBagTake it_whitestag_bow 9
+207.48 BSBagTake it_ashhorn_bow 9
+207.50 BSBagTake it_shardtip_staff 9
+207.52 BSBagTake it_curlwood_crook 9
+207.54 BSBagTake it_amethyst_root_staff 9
+207.56 BSBagTake it_ringed_ember_staff 9
+207.58 BSBagTake it_birch_crescent_staff 9
+207.60 BSBagTake it_cradled_orb_staff 9
+207.62 BSBagTake it_tideorb_staff 9
+207.64 BSBagTake it_dawnsun_staff 9
+207.66 BSBagTake it_lilybud_staff 9
+207.68 BSBagTake it_green_serpent_staff 9
+207.70 BSBagTake it_frostbloom_staff 9
+207.72 BSBagTake it_thorned_eclipse_staff 9
+207.74 BSBagTake it_spiralwind_staff 9
+207.76 BSBagTake it_hourglass_lyre_staff 9
+207.78 BSBagTake it_ashhorn_staff 9
+207.80 BSBagTake it_ashhorn_rod 9
+207.82 BSBagTake it_watchmans_shield 9
+207.84 BSBagTake it_greenband_shield 9
+207.86 BSBagTake it_crossbound_kite 9
+207.88 BSBagTake it_paleleaf_ward 9
+207.90 BSBagTake it_tuskring_shield 9
+207.92 BSBagTake it_nightvane_shield 9
+207.94 BSBagTake it_eaglewall_shield 9
+207.96 BSBagTake it_shattered_sky_shield 9
+207.98 BSBagTake it_tidegrasp_shield 9
+208.68 BSBagGive it_watchmans_shield 1
+208.78 BSBagUse it_watchmans_shield Done
+208.88 BSBagExpect worn.off_hand it_watchmans_shield
+209.08 BSGear None 0
+210.68 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+210.78 BSCombatWatch player 330 20 -4
+211.38 shot armour_back_carry_body_orc_m_it_watchmans_shield
+211.58 BSCombatWatchOff
+211.88 BSCombatClass cl_archer
+212.38 BSBody orc m cl_archer
+212.48 BSWorn it_fieldhands_shirt 0
+212.58 BSWorn it_frostbloom_breastplate 0
+212.68 BSWorn it_fieldhands_shirt 1
+212.78 BSWorn it_roadwardens_cloak 1
+212.80 BSBagTake it_ashwood_bow 9
+212.82 BSBagTake it_painted_bow 9
+212.84 BSBagTake it_hunters_bow 9
+212.86 BSBagTake it_hornback_bow 9
+212.88 BSBagTake it_willow_bow 9
+212.90 BSBagTake it_coilsnake_bow 9
+212.92 BSBagTake it_shardglass_bow 9
+212.94 BSBagTake it_livebough_bow 9
+212.96 BSBagTake it_blackgold_bow 9
+212.98 BSBagTake it_whitestag_bow 9
+213.00 BSBagTake it_ashhorn_bow 9
+213.02 BSBagTake it_shardtip_staff 9
+213.04 BSBagTake it_curlwood_crook 9
+213.06 BSBagTake it_amethyst_root_staff 9
+213.08 BSBagTake it_ringed_ember_staff 9
+213.10 BSBagTake it_birch_crescent_staff 9
+213.12 BSBagTake it_cradled_orb_staff 9
+213.14 BSBagTake it_tideorb_staff 9
+213.16 BSBagTake it_dawnsun_staff 9
+213.18 BSBagTake it_lilybud_staff 9
+213.20 BSBagTake it_green_serpent_staff 9
+213.22 BSBagTake it_frostbloom_staff 9
+213.24 BSBagTake it_thorned_eclipse_staff 9
+213.26 BSBagTake it_spiralwind_staff 9
+213.28 BSBagTake it_hourglass_lyre_staff 9
+213.30 BSBagTake it_ashhorn_staff 9
+213.32 BSBagTake it_ashhorn_rod 9
+213.34 BSBagTake it_watchmans_shield 9
+213.36 BSBagTake it_greenband_shield 9
+213.38 BSBagTake it_crossbound_kite 9
+213.40 BSBagTake it_paleleaf_ward 9
+213.42 BSBagTake it_tuskring_shield 9
+213.44 BSBagTake it_nightvane_shield 9
+213.46 BSBagTake it_eaglewall_shield 9
+213.48 BSBagTake it_shattered_sky_shield 9
+213.50 BSBagTake it_tidegrasp_shield 9
+214.20 BSBagGive it_ashwood_bow 1
+214.30 BSBagUse it_ashwood_bow Done
+214.40 BSBagExpect worn.main_hand it_ashwood_bow
+214.60 BSGear None 0
+216.20 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+216.30 BSCombatWatch player 330 20 -4
+216.90 shot armour_back_carry_body_orc_m_it_ashwood_bow
+217.10 BSCombatWatchOff
+217.40 BSCombatClass cl_knight
+217.90 BSBody orc f cl_knight
+218.00 BSWorn it_fieldhands_shirt 0
+218.10 BSWorn it_frostbloom_breastplate 0
+218.20 BSWorn it_fieldhands_shirt 1
+218.30 BSWorn it_roadwardens_cloak 1
+218.32 BSBagTake it_ashwood_bow 9
+218.34 BSBagTake it_painted_bow 9
+218.36 BSBagTake it_hunters_bow 9
+218.38 BSBagTake it_hornback_bow 9
+218.40 BSBagTake it_willow_bow 9
+218.42 BSBagTake it_coilsnake_bow 9
+218.44 BSBagTake it_shardglass_bow 9
+218.46 BSBagTake it_livebough_bow 9
+218.48 BSBagTake it_blackgold_bow 9
+218.50 BSBagTake it_whitestag_bow 9
+218.52 BSBagTake it_ashhorn_bow 9
+218.54 BSBagTake it_shardtip_staff 9
+218.56 BSBagTake it_curlwood_crook 9
+218.58 BSBagTake it_amethyst_root_staff 9
+218.60 BSBagTake it_ringed_ember_staff 9
+218.62 BSBagTake it_birch_crescent_staff 9
+218.64 BSBagTake it_cradled_orb_staff 9
+218.66 BSBagTake it_tideorb_staff 9
+218.68 BSBagTake it_dawnsun_staff 9
+218.70 BSBagTake it_lilybud_staff 9
+218.72 BSBagTake it_green_serpent_staff 9
+218.74 BSBagTake it_frostbloom_staff 9
+218.76 BSBagTake it_thorned_eclipse_staff 9
+218.78 BSBagTake it_spiralwind_staff 9
+218.80 BSBagTake it_hourglass_lyre_staff 9
+218.82 BSBagTake it_ashhorn_staff 9
+218.84 BSBagTake it_ashhorn_rod 9
+218.86 BSBagTake it_watchmans_shield 9
+218.88 BSBagTake it_greenband_shield 9
+218.90 BSBagTake it_crossbound_kite 9
+218.92 BSBagTake it_paleleaf_ward 9
+218.94 BSBagTake it_tuskring_shield 9
+218.96 BSBagTake it_nightvane_shield 9
+218.98 BSBagTake it_eaglewall_shield 9
+219.00 BSBagTake it_shattered_sky_shield 9
+219.02 BSBagTake it_tidegrasp_shield 9
+219.72 BSBagGive it_watchmans_shield 1
+219.82 BSBagUse it_watchmans_shield Done
+219.92 BSBagExpect worn.off_hand it_watchmans_shield
+220.12 BSGear None 0
+221.72 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+221.82 BSCombatWatch player 330 20 -4
+222.42 shot armour_back_carry_body_orc_f_it_watchmans_shield
+222.62 BSCombatWatchOff
+222.92 BSCombatClass cl_archer
+223.42 BSBody orc f cl_archer
+223.52 BSWorn it_fieldhands_shirt 0
+223.62 BSWorn it_frostbloom_breastplate 0
+223.72 BSWorn it_fieldhands_shirt 1
+223.82 BSWorn it_roadwardens_cloak 1
+223.84 BSBagTake it_ashwood_bow 9
+223.86 BSBagTake it_painted_bow 9
+223.88 BSBagTake it_hunters_bow 9
+223.90 BSBagTake it_hornback_bow 9
+223.92 BSBagTake it_willow_bow 9
+223.94 BSBagTake it_coilsnake_bow 9
+223.96 BSBagTake it_shardglass_bow 9
+223.98 BSBagTake it_livebough_bow 9
+224.00 BSBagTake it_blackgold_bow 9
+224.02 BSBagTake it_whitestag_bow 9
+224.04 BSBagTake it_ashhorn_bow 9
+224.06 BSBagTake it_shardtip_staff 9
+224.08 BSBagTake it_curlwood_crook 9
+224.10 BSBagTake it_amethyst_root_staff 9
+224.12 BSBagTake it_ringed_ember_staff 9
+224.14 BSBagTake it_birch_crescent_staff 9
+224.16 BSBagTake it_cradled_orb_staff 9
+224.18 BSBagTake it_tideorb_staff 9
+224.20 BSBagTake it_dawnsun_staff 9
+224.22 BSBagTake it_lilybud_staff 9
+224.24 BSBagTake it_green_serpent_staff 9
+224.26 BSBagTake it_frostbloom_staff 9
+224.28 BSBagTake it_thorned_eclipse_staff 9
+224.30 BSBagTake it_spiralwind_staff 9
+224.32 BSBagTake it_hourglass_lyre_staff 9
+224.34 BSBagTake it_ashhorn_staff 9
+224.36 BSBagTake it_ashhorn_rod 9
+224.38 BSBagTake it_watchmans_shield 9
+224.40 BSBagTake it_greenband_shield 9
+224.42 BSBagTake it_crossbound_kite 9
+224.44 BSBagTake it_paleleaf_ward 9
+224.46 BSBagTake it_tuskring_shield 9
+224.48 BSBagTake it_nightvane_shield 9
+224.50 BSBagTake it_eaglewall_shield 9
+224.52 BSBagTake it_shattered_sky_shield 9
+224.54 BSBagTake it_tidegrasp_shield 9
+225.24 BSBagGive it_ashwood_bow 1
+225.34 BSBagUse it_ashwood_bow Done
+225.44 BSBagExpect worn.main_hand it_ashwood_bow
+225.64 BSGear None 0
+227.24 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+227.34 BSCombatWatch player 330 20 -4
+227.94 shot armour_back_carry_body_orc_f_it_ashwood_bow
+228.14 BSCombatWatchOff
+228.44 BSCombatClass cl_knight
+228.94 BSBody draconid m cl_knight
+229.04 BSWorn it_fieldhands_shirt 0
+229.14 BSWorn it_frostbloom_breastplate 0
+229.24 BSWorn it_fieldhands_shirt 1
+229.34 BSWorn it_roadwardens_cloak 1
+229.36 BSBagTake it_ashwood_bow 9
+229.38 BSBagTake it_painted_bow 9
+229.40 BSBagTake it_hunters_bow 9
+229.42 BSBagTake it_hornback_bow 9
+229.44 BSBagTake it_willow_bow 9
+229.46 BSBagTake it_coilsnake_bow 9
+229.48 BSBagTake it_shardglass_bow 9
+229.50 BSBagTake it_livebough_bow 9
+229.52 BSBagTake it_blackgold_bow 9
+229.54 BSBagTake it_whitestag_bow 9
+229.56 BSBagTake it_ashhorn_bow 9
+229.58 BSBagTake it_shardtip_staff 9
+229.60 BSBagTake it_curlwood_crook 9
+229.62 BSBagTake it_amethyst_root_staff 9
+229.64 BSBagTake it_ringed_ember_staff 9
+229.66 BSBagTake it_birch_crescent_staff 9
+229.68 BSBagTake it_cradled_orb_staff 9
+229.70 BSBagTake it_tideorb_staff 9
+229.72 BSBagTake it_dawnsun_staff 9
+229.74 BSBagTake it_lilybud_staff 9
+229.76 BSBagTake it_green_serpent_staff 9
+229.78 BSBagTake it_frostbloom_staff 9
+229.80 BSBagTake it_thorned_eclipse_staff 9
+229.82 BSBagTake it_spiralwind_staff 9
+229.84 BSBagTake it_hourglass_lyre_staff 9
+229.86 BSBagTake it_ashhorn_staff 9
+229.88 BSBagTake it_ashhorn_rod 9
+229.90 BSBagTake it_watchmans_shield 9
+229.92 BSBagTake it_greenband_shield 9
+229.94 BSBagTake it_crossbound_kite 9
+229.96 BSBagTake it_paleleaf_ward 9
+229.98 BSBagTake it_tuskring_shield 9
+230.00 BSBagTake it_nightvane_shield 9
+230.02 BSBagTake it_eaglewall_shield 9
+230.04 BSBagTake it_shattered_sky_shield 9
+230.06 BSBagTake it_tidegrasp_shield 9
+230.76 BSBagGive it_watchmans_shield 1
+230.86 BSBagUse it_watchmans_shield Done
+230.96 BSBagExpect worn.off_hand it_watchmans_shield
+231.16 BSGear None 0
+232.76 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+232.86 BSCombatWatch player 330 20 -4
+233.46 shot armour_back_carry_body_draconid_m_it_watchmans_shield
+233.66 BSCombatWatchOff
+233.96 BSCombatClass cl_archer
+234.46 BSBody draconid m cl_archer
+234.56 BSWorn it_fieldhands_shirt 0
+234.66 BSWorn it_frostbloom_breastplate 0
+234.76 BSWorn it_fieldhands_shirt 1
+234.86 BSWorn it_roadwardens_cloak 1
+234.88 BSBagTake it_ashwood_bow 9
+234.90 BSBagTake it_painted_bow 9
+234.92 BSBagTake it_hunters_bow 9
+234.94 BSBagTake it_hornback_bow 9
+234.96 BSBagTake it_willow_bow 9
+234.98 BSBagTake it_coilsnake_bow 9
+235.00 BSBagTake it_shardglass_bow 9
+235.02 BSBagTake it_livebough_bow 9
+235.04 BSBagTake it_blackgold_bow 9
+235.06 BSBagTake it_whitestag_bow 9
+235.08 BSBagTake it_ashhorn_bow 9
+235.10 BSBagTake it_shardtip_staff 9
+235.12 BSBagTake it_curlwood_crook 9
+235.14 BSBagTake it_amethyst_root_staff 9
+235.16 BSBagTake it_ringed_ember_staff 9
+235.18 BSBagTake it_birch_crescent_staff 9
+235.20 BSBagTake it_cradled_orb_staff 9
+235.22 BSBagTake it_tideorb_staff 9
+235.24 BSBagTake it_dawnsun_staff 9
+235.26 BSBagTake it_lilybud_staff 9
+235.28 BSBagTake it_green_serpent_staff 9
+235.30 BSBagTake it_frostbloom_staff 9
+235.32 BSBagTake it_thorned_eclipse_staff 9
+235.34 BSBagTake it_spiralwind_staff 9
+235.36 BSBagTake it_hourglass_lyre_staff 9
+235.38 BSBagTake it_ashhorn_staff 9
+235.40 BSBagTake it_ashhorn_rod 9
+235.42 BSBagTake it_watchmans_shield 9
+235.44 BSBagTake it_greenband_shield 9
+235.46 BSBagTake it_crossbound_kite 9
+235.48 BSBagTake it_paleleaf_ward 9
+235.50 BSBagTake it_tuskring_shield 9
+235.52 BSBagTake it_nightvane_shield 9
+235.54 BSBagTake it_eaglewall_shield 9
+235.56 BSBagTake it_shattered_sky_shield 9
+235.58 BSBagTake it_tidegrasp_shield 9
+236.28 BSBagGive it_ashwood_bow 1
+236.38 BSBagUse it_ashwood_bow Done
+236.48 BSBagExpect worn.main_hand it_ashwood_bow
+236.68 BSGear None 0
+238.28 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+238.38 BSCombatWatch player 330 20 -4
+238.98 shot armour_back_carry_body_draconid_m_it_ashwood_bow
+239.18 BSCombatWatchOff
+239.48 BSCombatClass cl_knight
+239.98 BSBody draconid f cl_knight
+240.08 BSWorn it_fieldhands_shirt 0
+240.18 BSWorn it_frostbloom_breastplate 0
+240.28 BSWorn it_fieldhands_shirt 1
+240.38 BSWorn it_roadwardens_cloak 1
+240.40 BSBagTake it_ashwood_bow 9
+240.42 BSBagTake it_painted_bow 9
+240.44 BSBagTake it_hunters_bow 9
+240.46 BSBagTake it_hornback_bow 9
+240.48 BSBagTake it_willow_bow 9
+240.50 BSBagTake it_coilsnake_bow 9
+240.52 BSBagTake it_shardglass_bow 9
+240.54 BSBagTake it_livebough_bow 9
+240.56 BSBagTake it_blackgold_bow 9
+240.58 BSBagTake it_whitestag_bow 9
+240.60 BSBagTake it_ashhorn_bow 9
+240.62 BSBagTake it_shardtip_staff 9
+240.64 BSBagTake it_curlwood_crook 9
+240.66 BSBagTake it_amethyst_root_staff 9
+240.68 BSBagTake it_ringed_ember_staff 9
+240.70 BSBagTake it_birch_crescent_staff 9
+240.72 BSBagTake it_cradled_orb_staff 9
+240.74 BSBagTake it_tideorb_staff 9
+240.76 BSBagTake it_dawnsun_staff 9
+240.78 BSBagTake it_lilybud_staff 9
+240.80 BSBagTake it_green_serpent_staff 9
+240.82 BSBagTake it_frostbloom_staff 9
+240.84 BSBagTake it_thorned_eclipse_staff 9
+240.86 BSBagTake it_spiralwind_staff 9
+240.88 BSBagTake it_hourglass_lyre_staff 9
+240.90 BSBagTake it_ashhorn_staff 9
+240.92 BSBagTake it_ashhorn_rod 9
+240.94 BSBagTake it_watchmans_shield 9
+240.96 BSBagTake it_greenband_shield 9
+240.98 BSBagTake it_crossbound_kite 9
+241.00 BSBagTake it_paleleaf_ward 9
+241.02 BSBagTake it_tuskring_shield 9
+241.04 BSBagTake it_nightvane_shield 9
+241.06 BSBagTake it_eaglewall_shield 9
+241.08 BSBagTake it_shattered_sky_shield 9
+241.10 BSBagTake it_tidegrasp_shield 9
+241.80 BSBagGive it_watchmans_shield 1
+241.90 BSBagUse it_watchmans_shield Done
+242.00 BSBagExpect worn.off_hand it_watchmans_shield
+242.20 BSGear None 0
+243.80 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+243.90 BSCombatWatch player 330 20 -4
+244.50 shot armour_back_carry_body_draconid_f_it_watchmans_shield
+244.70 BSCombatWatchOff
+245.00 BSCombatClass cl_archer
+245.50 BSBody draconid f cl_archer
+245.60 BSWorn it_fieldhands_shirt 0
+245.70 BSWorn it_frostbloom_breastplate 0
+245.80 BSWorn it_fieldhands_shirt 1
+245.90 BSWorn it_roadwardens_cloak 1
+245.92 BSBagTake it_ashwood_bow 9
+245.94 BSBagTake it_painted_bow 9
+245.96 BSBagTake it_hunters_bow 9
+245.98 BSBagTake it_hornback_bow 9
+246.00 BSBagTake it_willow_bow 9
+246.02 BSBagTake it_coilsnake_bow 9
+246.04 BSBagTake it_shardglass_bow 9
+246.06 BSBagTake it_livebough_bow 9
+246.08 BSBagTake it_blackgold_bow 9
+246.10 BSBagTake it_whitestag_bow 9
+246.12 BSBagTake it_ashhorn_bow 9
+246.14 BSBagTake it_shardtip_staff 9
+246.16 BSBagTake it_curlwood_crook 9
+246.18 BSBagTake it_amethyst_root_staff 9
+246.20 BSBagTake it_ringed_ember_staff 9
+246.22 BSBagTake it_birch_crescent_staff 9
+246.24 BSBagTake it_cradled_orb_staff 9
+246.26 BSBagTake it_tideorb_staff 9
+246.28 BSBagTake it_dawnsun_staff 9
+246.30 BSBagTake it_lilybud_staff 9
+246.32 BSBagTake it_green_serpent_staff 9
+246.34 BSBagTake it_frostbloom_staff 9
+246.36 BSBagTake it_thorned_eclipse_staff 9
+246.38 BSBagTake it_spiralwind_staff 9
+246.40 BSBagTake it_hourglass_lyre_staff 9
+246.42 BSBagTake it_ashhorn_staff 9
+246.44 BSBagTake it_ashhorn_rod 9
+246.46 BSBagTake it_watchmans_shield 9
+246.48 BSBagTake it_greenband_shield 9
+246.50 BSBagTake it_crossbound_kite 9
+246.52 BSBagTake it_paleleaf_ward 9
+246.54 BSBagTake it_tuskring_shield 9
+246.56 BSBagTake it_nightvane_shield 9
+246.58 BSBagTake it_eaglewall_shield 9
+246.60 BSBagTake it_shattered_sky_shield 9
+246.62 BSBagTake it_tidegrasp_shield 9
+247.32 BSBagGive it_ashwood_bow 1
+247.42 BSBagUse it_ashwood_bow Done
+247.52 BSBagExpect worn.main_hand it_ashwood_bow
+247.72 BSGear None 0
+249.32 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+249.42 BSCombatWatch player 330 20 -4
+250.02 shot armour_back_carry_body_draconid_f_it_ashwood_bow
+250.22 BSCombatWatchOff
+250.52 BSCombatClass cl_knight
+251.02 BSBody warpig m cl_knight
+251.12 BSWorn it_fieldhands_shirt 0
+251.22 BSWorn it_frostbloom_breastplate 0
+251.32 BSWorn it_fieldhands_shirt 1
+251.42 BSWorn it_roadwardens_cloak 1
+251.44 BSBagTake it_ashwood_bow 9
+251.46 BSBagTake it_painted_bow 9
+251.48 BSBagTake it_hunters_bow 9
+251.50 BSBagTake it_hornback_bow 9
+251.52 BSBagTake it_willow_bow 9
+251.54 BSBagTake it_coilsnake_bow 9
+251.56 BSBagTake it_shardglass_bow 9
+251.58 BSBagTake it_livebough_bow 9
+251.60 BSBagTake it_blackgold_bow 9
+251.62 BSBagTake it_whitestag_bow 9
+251.64 BSBagTake it_ashhorn_bow 9
+251.66 BSBagTake it_shardtip_staff 9
+251.68 BSBagTake it_curlwood_crook 9
+251.70 BSBagTake it_amethyst_root_staff 9
+251.72 BSBagTake it_ringed_ember_staff 9
+251.74 BSBagTake it_birch_crescent_staff 9
+251.76 BSBagTake it_cradled_orb_staff 9
+251.78 BSBagTake it_tideorb_staff 9
+251.80 BSBagTake it_dawnsun_staff 9
+251.82 BSBagTake it_lilybud_staff 9
+251.84 BSBagTake it_green_serpent_staff 9
+251.86 BSBagTake it_frostbloom_staff 9
+251.88 BSBagTake it_thorned_eclipse_staff 9
+251.90 BSBagTake it_spiralwind_staff 9
+251.92 BSBagTake it_hourglass_lyre_staff 9
+251.94 BSBagTake it_ashhorn_staff 9
+251.96 BSBagTake it_ashhorn_rod 9
+251.98 BSBagTake it_watchmans_shield 9
+252.00 BSBagTake it_greenband_shield 9
+252.02 BSBagTake it_crossbound_kite 9
+252.04 BSBagTake it_paleleaf_ward 9
+252.06 BSBagTake it_tuskring_shield 9
+252.08 BSBagTake it_nightvane_shield 9
+252.10 BSBagTake it_eaglewall_shield 9
+252.12 BSBagTake it_shattered_sky_shield 9
+252.14 BSBagTake it_tidegrasp_shield 9
+252.84 BSBagGive it_watchmans_shield 1
+252.94 BSBagUse it_watchmans_shield Done
+253.04 BSBagExpect worn.off_hand it_watchmans_shield
+253.24 BSGear None 0
+254.84 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+254.94 BSCombatWatch player 330 20 -4
+255.54 shot armour_back_carry_body_warpig_m_it_watchmans_shield
+255.74 BSCombatWatchOff
+256.04 BSCombatClass cl_archer
+256.54 BSBody warpig m cl_archer
+256.64 BSWorn it_fieldhands_shirt 0
+256.74 BSWorn it_frostbloom_breastplate 0
+256.84 BSWorn it_fieldhands_shirt 1
+256.94 BSWorn it_roadwardens_cloak 1
+256.96 BSBagTake it_ashwood_bow 9
+256.98 BSBagTake it_painted_bow 9
+257.00 BSBagTake it_hunters_bow 9
+257.02 BSBagTake it_hornback_bow 9
+257.04 BSBagTake it_willow_bow 9
+257.06 BSBagTake it_coilsnake_bow 9
+257.08 BSBagTake it_shardglass_bow 9
+257.10 BSBagTake it_livebough_bow 9
+257.12 BSBagTake it_blackgold_bow 9
+257.14 BSBagTake it_whitestag_bow 9
+257.16 BSBagTake it_ashhorn_bow 9
+257.18 BSBagTake it_shardtip_staff 9
+257.20 BSBagTake it_curlwood_crook 9
+257.22 BSBagTake it_amethyst_root_staff 9
+257.24 BSBagTake it_ringed_ember_staff 9
+257.26 BSBagTake it_birch_crescent_staff 9
+257.28 BSBagTake it_cradled_orb_staff 9
+257.30 BSBagTake it_tideorb_staff 9
+257.32 BSBagTake it_dawnsun_staff 9
+257.34 BSBagTake it_lilybud_staff 9
+257.36 BSBagTake it_green_serpent_staff 9
+257.38 BSBagTake it_frostbloom_staff 9
+257.40 BSBagTake it_thorned_eclipse_staff 9
+257.42 BSBagTake it_spiralwind_staff 9
+257.44 BSBagTake it_hourglass_lyre_staff 9
+257.46 BSBagTake it_ashhorn_staff 9
+257.48 BSBagTake it_ashhorn_rod 9
+257.50 BSBagTake it_watchmans_shield 9
+257.52 BSBagTake it_greenband_shield 9
+257.54 BSBagTake it_crossbound_kite 9
+257.56 BSBagTake it_paleleaf_ward 9
+257.58 BSBagTake it_tuskring_shield 9
+257.60 BSBagTake it_nightvane_shield 9
+257.62 BSBagTake it_eaglewall_shield 9
+257.64 BSBagTake it_shattered_sky_shield 9
+257.66 BSBagTake it_tidegrasp_shield 9
+258.36 BSBagGive it_ashwood_bow 1
+258.46 BSBagUse it_ashwood_bow Done
+258.56 BSBagExpect worn.main_hand it_ashwood_bow
+258.76 BSGear None 0
+260.36 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+260.46 BSCombatWatch player 330 20 -4
+261.06 shot armour_back_carry_body_warpig_m_it_ashwood_bow
+261.26 BSCombatWatchOff
+261.56 BSCombatClass cl_knight
+262.06 BSBody warpig f cl_knight
+262.16 BSWorn it_fieldhands_shirt 0
+262.26 BSWorn it_frostbloom_breastplate 0
+262.36 BSWorn it_fieldhands_shirt 1
+262.46 BSWorn it_roadwardens_cloak 1
+262.48 BSBagTake it_ashwood_bow 9
+262.50 BSBagTake it_painted_bow 9
+262.52 BSBagTake it_hunters_bow 9
+262.54 BSBagTake it_hornback_bow 9
+262.56 BSBagTake it_willow_bow 9
+262.58 BSBagTake it_coilsnake_bow 9
+262.60 BSBagTake it_shardglass_bow 9
+262.62 BSBagTake it_livebough_bow 9
+262.64 BSBagTake it_blackgold_bow 9
+262.66 BSBagTake it_whitestag_bow 9
+262.68 BSBagTake it_ashhorn_bow 9
+262.70 BSBagTake it_shardtip_staff 9
+262.72 BSBagTake it_curlwood_crook 9
+262.74 BSBagTake it_amethyst_root_staff 9
+262.76 BSBagTake it_ringed_ember_staff 9
+262.78 BSBagTake it_birch_crescent_staff 9
+262.80 BSBagTake it_cradled_orb_staff 9
+262.82 BSBagTake it_tideorb_staff 9
+262.84 BSBagTake it_dawnsun_staff 9
+262.86 BSBagTake it_lilybud_staff 9
+262.88 BSBagTake it_green_serpent_staff 9
+262.90 BSBagTake it_frostbloom_staff 9
+262.92 BSBagTake it_thorned_eclipse_staff 9
+262.94 BSBagTake it_spiralwind_staff 9
+262.96 BSBagTake it_hourglass_lyre_staff 9
+262.98 BSBagTake it_ashhorn_staff 9
+263.00 BSBagTake it_ashhorn_rod 9
+263.02 BSBagTake it_watchmans_shield 9
+263.04 BSBagTake it_greenband_shield 9
+263.06 BSBagTake it_crossbound_kite 9
+263.08 BSBagTake it_paleleaf_ward 9
+263.10 BSBagTake it_tuskring_shield 9
+263.12 BSBagTake it_nightvane_shield 9
+263.14 BSBagTake it_eaglewall_shield 9
+263.16 BSBagTake it_shattered_sky_shield 9
+263.18 BSBagTake it_tidegrasp_shield 9
+263.88 BSBagGive it_watchmans_shield 1
+263.98 BSBagUse it_watchmans_shield Done
+264.08 BSBagExpect worn.off_hand it_watchmans_shield
+264.28 BSGear None 0
+265.88 BSBackCarryCheck fit=Ord2,SM_Shield_Common_1
+265.98 BSCombatWatch player 330 20 -4
+266.58 shot armour_back_carry_body_warpig_f_it_watchmans_shield
+266.78 BSCombatWatchOff
+267.08 BSCombatClass cl_archer
+267.58 BSBody warpig f cl_archer
+267.68 BSWorn it_fieldhands_shirt 0
+267.78 BSWorn it_frostbloom_breastplate 0
+267.88 BSWorn it_fieldhands_shirt 1
+267.98 BSWorn it_roadwardens_cloak 1
+268.00 BSBagTake it_ashwood_bow 9
+268.02 BSBagTake it_painted_bow 9
+268.04 BSBagTake it_hunters_bow 9
+268.06 BSBagTake it_hornback_bow 9
+268.08 BSBagTake it_willow_bow 9
+268.10 BSBagTake it_coilsnake_bow 9
+268.12 BSBagTake it_shardglass_bow 9
+268.14 BSBagTake it_livebough_bow 9
+268.16 BSBagTake it_blackgold_bow 9
+268.18 BSBagTake it_whitestag_bow 9
+268.20 BSBagTake it_ashhorn_bow 9
+268.22 BSBagTake it_shardtip_staff 9
+268.24 BSBagTake it_curlwood_crook 9
+268.26 BSBagTake it_amethyst_root_staff 9
+268.28 BSBagTake it_ringed_ember_staff 9
+268.30 BSBagTake it_birch_crescent_staff 9
+268.32 BSBagTake it_cradled_orb_staff 9
+268.34 BSBagTake it_tideorb_staff 9
+268.36 BSBagTake it_dawnsun_staff 9
+268.38 BSBagTake it_lilybud_staff 9
+268.40 BSBagTake it_green_serpent_staff 9
+268.42 BSBagTake it_frostbloom_staff 9
+268.44 BSBagTake it_thorned_eclipse_staff 9
+268.46 BSBagTake it_spiralwind_staff 9
+268.48 BSBagTake it_hourglass_lyre_staff 9
+268.50 BSBagTake it_ashhorn_staff 9
+268.52 BSBagTake it_ashhorn_rod 9
+268.54 BSBagTake it_watchmans_shield 9
+268.56 BSBagTake it_greenband_shield 9
+268.58 BSBagTake it_crossbound_kite 9
+268.60 BSBagTake it_paleleaf_ward 9
+268.62 BSBagTake it_tuskring_shield 9
+268.64 BSBagTake it_nightvane_shield 9
+268.66 BSBagTake it_eaglewall_shield 9
+268.68 BSBagTake it_shattered_sky_shield 9
+268.70 BSBagTake it_tidegrasp_shield 9
+269.40 BSBagGive it_ashwood_bow 1
+269.50 BSBagUse it_ashwood_bow Done
+269.60 BSBagExpect worn.main_hand it_ashwood_bow
+269.80 BSGear None 0
+271.40 BSBackCarryCheck fit=Ord2,SM_Bow_Common_1
+271.50 BSCombatWatch player 330 20 -4
+272.10 shot armour_back_carry_body_warpig_f_it_ashwood_bow
+272.30 BSCombatWatchOff
+# ---- the War Pig man with the Eaglewall in the frostbloom breastplate and the cloak (fit Uni3)
+272.60 BSCombatClass cl_knight
+273.10 BSBody warpig m cl_knight
+273.20 BSWorn it_fieldhands_shirt 0
+273.30 BSWorn it_frostbloom_breastplate 0
+273.40 BSWorn it_frostbloom_breastplate 1
+273.50 BSWorn it_roadwardens_cloak 1
+273.52 BSBagTake it_ashwood_bow 9
+273.54 BSBagTake it_painted_bow 9
+273.56 BSBagTake it_hunters_bow 9
+273.58 BSBagTake it_hornback_bow 9
+273.60 BSBagTake it_willow_bow 9
+273.62 BSBagTake it_coilsnake_bow 9
+273.64 BSBagTake it_shardglass_bow 9
+273.66 BSBagTake it_livebough_bow 9
+273.68 BSBagTake it_blackgold_bow 9
+273.70 BSBagTake it_whitestag_bow 9
+273.72 BSBagTake it_ashhorn_bow 9
+273.74 BSBagTake it_shardtip_staff 9
+273.76 BSBagTake it_curlwood_crook 9
+273.78 BSBagTake it_amethyst_root_staff 9
+273.80 BSBagTake it_ringed_ember_staff 9
+273.82 BSBagTake it_birch_crescent_staff 9
+273.84 BSBagTake it_cradled_orb_staff 9
+273.86 BSBagTake it_tideorb_staff 9
+273.88 BSBagTake it_dawnsun_staff 9
+273.90 BSBagTake it_lilybud_staff 9
+273.92 BSBagTake it_green_serpent_staff 9
+273.94 BSBagTake it_frostbloom_staff 9
+273.96 BSBagTake it_thorned_eclipse_staff 9
+273.98 BSBagTake it_spiralwind_staff 9
+274.00 BSBagTake it_hourglass_lyre_staff 9
+274.02 BSBagTake it_ashhorn_staff 9
+274.04 BSBagTake it_ashhorn_rod 9
+274.06 BSBagTake it_watchmans_shield 9
+274.08 BSBagTake it_greenband_shield 9
+274.10 BSBagTake it_crossbound_kite 9
+274.12 BSBagTake it_paleleaf_ward 9
+274.14 BSBagTake it_tuskring_shield 9
+274.16 BSBagTake it_nightvane_shield 9
+274.18 BSBagTake it_eaglewall_shield 9
+274.20 BSBagTake it_shattered_sky_shield 9
+274.22 BSBagTake it_tidegrasp_shield 9
+274.92 BSBagGive it_eaglewall_shield 1
+275.02 BSBagUse it_eaglewall_shield Done
+275.12 BSBagExpect worn.off_hand it_eaglewall_shield
+275.32 BSGear None 0
+276.92 BSBackCarryCheck fit=Uni3,SM_Shield_Unique_1
+277.02 BSCombatWatch player 330 20 -4
+277.62 shot armour_back_carry_body_warpig_m_uni3_it_eaglewall_shield
+277.82 BSCombatWatchOff
+277.92 BSCombatWatch player 380 325 -4
+278.52 shot armour_back_carry_body_warpig_m_uni3_it_eaglewall_shield_behind_left
+278.72 BSCombatWatchOff
+278.82 BSCombatWatch player 380 290 -4
+279.42 shot armour_back_carry_body_warpig_m_uni3_it_eaglewall_shield_behind
+279.62 BSCombatWatchOff
+280.62 quit

@@ -1,0 +1,38 @@
+# Quest marks on the minimap and the map: someone with a quest, someone waiting, someone to hand in to, and the
+# goals of the open objectives. On the test level with Dawnglade's people fitted onto its floor, so the marks
+# stand where this level has the people and places, not where the zone has them (the zone's look is the main
+# chat's: open the map there with a quest or two in the log).
+# BSUIState's line "marks on the minimap and the map: ..." counts them and names each with its distance.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/ui_marks.txt -Width 1920 -Height 1080
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.2 BSNpcStart dawnglade
+1.4 BSNpcClass cl_knight
+1.6 BSNpcGoto hegga 700
+# Nothing taken yet: the people with work for a newcomer have the gold mark.
+3.2 BSUIState
+3.4 shot ui_marks_01_givers
+# Three quests into the log: their goals get pins, the people they end with wait in grey.
+4.2 BSQuestStart the_reeves_welcome
+4.3 BSQuestStart furrows_and_tusks
+4.4 BSQuestStart what_the_sky_dropped
+5.4 BSUIState
+5.6 shot ui_marks_02_goals
+# One made ready: its taker's mark turns to the hand-in, and stays on the minimap's rim from afar.
+6.4 BSQuestFinish furrows_and_tusks
+7.4 BSUIState
+7.6 shot ui_marks_03_hand_in
+# The minimap zoomed out to its widest, then the map with the same marks and the legend.
+8.4 BSUIMinimap 3
+9.2 shot ui_marks_04_minimap_wide
+10.0 BSUIKey M
+11.0 BSUIState
+11.2 shot ui_marks_05_map
+# The pointer on the mark nearest the middle of this level: its tooltip.
+12.0 BSUIHover map 0.4998 0.5214
+13.0 BSUIState
+13.2 shot ui_marks_06_map_mark_tooltip
+14.0 BSUIHover off 0 0
+14.2 BSUIKey Escape
+14.4 BSUIMinimap 2
+15.0 quit

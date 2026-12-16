@@ -1,0 +1,13 @@
+# A test's graphics settings are not the player's, part 1 of 2 (task server-007, 1 Dec 2026). The engine writes the
+# settings to the player's file at every exit. This run (a test: no -BSUserSettings) goes to Low, a resolution scale,
+# a frame cap and V-sync, and quits there. Part 2 is a start that uses the saved settings: it must find the defaults,
+# because this run gave the file back as it found it.
+# Run: python Tools/run_batch.py --name notkept --test settings_not_kept_1 --test settings_not_kept_2 --keep "^BSGraphics|^BSCVar|^Graphics:|rror|recognized"
+0.5  BSUIScale 1.0
+3.0  BSGraphicsPreset 0
+3.4  BSGraphicsScale 60
+3.8  BSGraphicsCap 30
+4.2  BSGraphicsVSync 1
+4.6  BSGraphicsExpect preset 0
+4.8  BSGraphics
+5.5  quit

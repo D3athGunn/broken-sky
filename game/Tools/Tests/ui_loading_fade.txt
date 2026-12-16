@@ -1,0 +1,64 @@
+# Pictures: Saved/Tests/ui_loading_fade_*.png (the guard's moment, the click in the fade, the new hero's page after it).
+# Run: python Tools/UI/comb_batch.py --name fade ui_loading_fade   (-BSTitle and a save slot of its own)
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui_comb
+1.0 BSUIScale 1.0
+1.2 BSUIDebug 1
+1.4 BSSaveWipe
+2.5 BSUIState
+2.6 BSUIExpect titlepage title
+2.7 BSLoadingExpect up no
+# 1. Whole: the guard takes the click.
+3.0 BSLoadingShow 1 1 1.5
+4.0 BSLoadingExpect guard on
+4.05 BSLoadingExpect lifting no
+4.1 BSUIClick title.login 0.5 0.171
+4.3 shot ui_loading_fade_01_whole_the_guard_takes_the_click
+6.5 BSLoadingExpect up no
+6.6 BSUIExpect titlepage title
+# 2. A click in the fade-out. The screen lifts about 1.35 s after it began to come and is gone 0.7 s later.
+7.0 BSLoadingShow 2 2 1.0
+8.5 BSLoadingExpect lifting yes
+8.52 BSLoadingExpect guard off
+8.55 BSUIClick title.login 0.5 0.171
+8.58 BSLoadingExpect lifting yes
+8.62 shot ui_loading_fade_02_the_click_in_the_fade
+10.0 BSLoadingExpect up no
+10.1 BSUIState
+10.2 BSUIExpect titlepage new
+10.25 BSUIExpect titlepagechanges 1
+10.4 shot ui_loading_fade_03_the_new_heros_page_after_it
+# 3. A key in the fade-out: Escape goes back to the title's own page.
+11.0 BSLoadingShow 3 3 1.0
+11.8 BSUIExpect titlepage new
+12.5 BSLoadingExpect lifting yes
+12.55 BSUIKey Escape
+12.58 BSLoadingExpect lifting yes
+13.8 BSLoadingExpect up no
+13.9 BSUIState
+14.0 BSUIExpect titlepage title
+14.05 BSUIExpect titlepagechanges 2
+# 4. A press while the screen is whole, let go in its fade-out: the guard took the press and the title acts on a press,
+# so nothing opens and the page does not change.
+15.0 BSLoadingShow 1 1 1.5
+16.0 BSLoadingExpect guard on
+16.05 BSUIPress title.login 0.5 0.171
+16.95 BSLoadingExpect lifting yes
+17.0 BSUIRelease
+17.05 BSLoadingExpect lifting yes
+18.0 BSLoadingExpect up no
+18.1 BSUIExpect titlepage title
+18.2 BSUIExpect titlepagechanges 2
+# 5. A press in the fade-out, held until the screen is gone and let go after: the page opens, once.
+19.0 BSLoadingShow 2 2 1.0
+20.5 BSLoadingExpect lifting yes
+20.55 BSUIPress title.login 0.5 0.171
+20.6 BSLoadingExpect lifting yes
+21.5 BSLoadingExpect up no
+21.6 BSUIRelease
+21.8 BSUIExpect titlepage new
+21.9 BSUIExpect titlepagechanges 3
+22.0 shot ui_loading_fade_04_a_press_in_the_fade_let_go_after
+22.5 BSLoadingExpect covers 5
+22.6 BSLoadingExpect held none
+23.0 quit

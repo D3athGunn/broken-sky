@@ -1,0 +1,66 @@
+# Combat on the zone: the design's own camps, standing on the terrain where creatures.json puts them. The hero goes
+# to the barley field (eight furrow boars, four furrowlings, Grandmother Tusk), takes the nearest boar as its
+# target wherever it has strolled to, walks up to it in four hops and shoots it dead; the test fails if the boar
+# does not die. Then the Sweetgrass Meadow: the herd of six Meadow Horses grazes and gallops its loop.
+# L_Zone is built on the machine and is not in Git: this test needs it in Content/BrokenSky/Maps. About 55 seconds.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_zone.txt -Map /Game/BrokenSky/Maps/L_Zone -TimeoutSeconds 900
+2.0 BSCombatLog 1
+2.0 BSCombatDebug 1
+2.2 BSAITeleportXY -115000 30500
+2.4 BSLook 200 -20
+2.4 BSAIZoom -6
+4.0 BSCombatClass cl_archer
+6.0 BSCombatStatus
+6.2 shot combat_zone_01_barley_field
+# Up to the nearest boar: bodies are there by now (one a frame from the teleport on).
+6.5 BSCombatTargetNearest cr_furrow_boar 8000
+6.6 BSCombatFaceTarget
+6.7 BSDrive 1 0 0 1.5
+8.4 BSCombatTargetNearest cr_furrow_boar 8000
+8.5 BSCombatFaceTarget
+8.6 BSDrive 1 0 0 1.5
+10.3 BSCombatTargetNearest cr_furrow_boar 8000
+10.4 BSCombatFaceTarget
+10.5 BSDrive 1 0 0 1.5
+12.2 BSCombatTargetNearest cr_furrow_boar 8000
+12.3 BSCombatFaceTarget
+12.4 BSDrive 1 0 0 1.5
+# Nine arrows at that one (a level 1 archer needs seven at the worst).
+14.2 BSCombatFaceTarget
+14.3 BSCombatUse 1
+15.4 BSCombatFaceTarget
+15.5 BSCombatUse 1
+16.6 BSCombatFaceTarget
+16.7 BSCombatUse 1
+17.0 shot combat_zone_02_fight
+17.8 BSCombatFaceTarget
+17.9 BSCombatUse 1
+19.0 BSCombatFaceTarget
+19.1 BSCombatUse 1
+20.2 BSCombatFaceTarget
+20.3 BSCombatUse 1
+21.4 BSCombatFaceTarget
+21.5 BSCombatUse 1
+22.6 BSCombatFaceTarget
+22.7 BSCombatUse 1
+23.8 BSCombatFaceTarget
+23.9 BSCombatUse 1
+26.0 BSCombatStatus
+26.1 BSCombatExpectKills 1
+26.2 shot combat_zone_03_after
+
+# ---- The Sweetgrass Meadow, 160 m east: the design's herd of six Meadow Horses, from its west edge.
+27.0 BSCombatEscape
+27.2 BSAITeleportXY -103000 36250
+27.4 BSLook 0 -14
+27.4 BSAIZoom 4
+33.0 BSCombatStatus
+33.2 shot combat_zone_04_sweetgrass_meadow
+# The herd's loop, 150 m round.
+33.5 BSCombatHerdRun
+38.0 shot combat_zone_05_the_herd_gallops
+43.0 BSCombatStatus
+43.2 shot combat_zone_06_the_herd_gallops
+53.0 BSCombatStatus
+53.2 shot combat_zone_07_settled
+54.0 quit

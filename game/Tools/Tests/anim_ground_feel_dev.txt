@@ -1,0 +1,637 @@
+# Read: BSGroundExpect (sink_max, lean_max, gap_max, climb_share, cam_min, cam_max), BSRiderFitCheck (the rider in
+1.00 BSGroundLog 1
+1.10 BSGroundClimb 0
+1.20 BSGroundStair 2000 -3000 0 0 20 30 52 500 1
+1.30 BSGroundSlab 2000 -5400 0 0 20 0 1500 600
+# ---- a landing's weight on foot: a running jump, a standing jump, off a ledge six metres high (from the side)
+1.80 BSSwayCam 90 520 110 90
+1.90 BSGroundSet land_scale 0
+1.95 BSGroundSet land_free_scale 1
+2.00 BSTeleport 0 3000 100 0
+2.80 BSGroundMark 1
+2.85 BSDrive 1 0 0 3.8
+3.85 BSJump
+4.59 shot anim_ground_feel_dev_hero_run_off_1
+4.64 shot anim_ground_feel_dev_hero_run_off_2
+4.69 shot anim_ground_feel_dev_hero_run_off_3
+4.74 shot anim_ground_feel_dev_hero_run_off_4
+4.79 shot anim_ground_feel_dev_hero_run_off_5
+4.84 shot anim_ground_feel_dev_hero_run_off_6
+4.89 shot anim_ground_feel_dev_hero_run_off_7
+4.94 shot anim_ground_feel_dev_hero_run_off_8
+5.59 BSGroundStatus
+5.64 BSGroundExpect hero sink_max 0 0.1
+5.69 BSGroundExpect hero gap_max 0 2
+5.74 BSStop
+6.14 BSTeleport 0 3000 100 0
+6.94 BSGroundMark 1
+6.99 BSJump
+7.73 shot anim_ground_feel_dev_hero_stand_off_1
+7.78 shot anim_ground_feel_dev_hero_stand_off_2
+7.83 shot anim_ground_feel_dev_hero_stand_off_3
+7.88 shot anim_ground_feel_dev_hero_stand_off_4
+7.93 shot anim_ground_feel_dev_hero_stand_off_5
+7.98 shot anim_ground_feel_dev_hero_stand_off_6
+8.03 shot anim_ground_feel_dev_hero_stand_off_7
+8.08 shot anim_ground_feel_dev_hero_stand_off_8
+8.73 BSGroundStatus
+8.78 BSGroundExpect hero sink_max 0 0.1
+8.83 BSGroundExpect hero gap_max 0 2
+8.88 BSStop
+9.28 BSTeleport 3650 -3000 720 0
+10.08 BSGroundMark 1
+10.13 BSDrive 0.5 0 0 3
+11.93 shot anim_ground_feel_dev_hero_ledge_off_1
+11.98 shot anim_ground_feel_dev_hero_ledge_off_2
+12.03 shot anim_ground_feel_dev_hero_ledge_off_3
+12.08 shot anim_ground_feel_dev_hero_ledge_off_4
+12.13 shot anim_ground_feel_dev_hero_ledge_off_5
+12.18 shot anim_ground_feel_dev_hero_ledge_off_6
+12.23 shot anim_ground_feel_dev_hero_ledge_off_7
+12.28 shot anim_ground_feel_dev_hero_ledge_off_8
+12.93 BSGroundStatus
+12.98 BSGroundExpect hero sink_max 0 0.1
+13.03 BSGroundExpect hero gap_max 0 2
+13.08 BSStop
+13.58 BSGroundSet land_scale 1
+13.63 BSGroundSet land_free_scale 2
+13.68 BSTeleport 0 3000 100 0
+14.48 BSGroundMark 1
+14.53 BSDrive 1 0 0 3.8
+15.53 BSJump
+16.27 shot anim_ground_feel_dev_hero_run_s1_1
+16.32 shot anim_ground_feel_dev_hero_run_s1_2
+16.37 shot anim_ground_feel_dev_hero_run_s1_3
+16.42 shot anim_ground_feel_dev_hero_run_s1_4
+16.47 shot anim_ground_feel_dev_hero_run_s1_5
+16.52 shot anim_ground_feel_dev_hero_run_s1_6
+16.57 shot anim_ground_feel_dev_hero_run_s1_7
+16.62 shot anim_ground_feel_dev_hero_run_s1_8
+17.27 BSGroundStatus
+17.32 BSGroundExpect hero sink_max 0.5 1.6
+17.37 BSGroundExpect hero gap_max 0 2
+17.42 BSStop
+17.82 BSTeleport 0 3000 100 0
+18.62 BSGroundMark 1
+18.67 BSJump
+19.41 shot anim_ground_feel_dev_hero_stand_s1_1
+19.46 shot anim_ground_feel_dev_hero_stand_s1_2
+19.51 shot anim_ground_feel_dev_hero_stand_s1_3
+19.56 shot anim_ground_feel_dev_hero_stand_s1_4
+19.61 shot anim_ground_feel_dev_hero_stand_s1_5
+19.66 shot anim_ground_feel_dev_hero_stand_s1_6
+19.71 shot anim_ground_feel_dev_hero_stand_s1_7
+19.76 shot anim_ground_feel_dev_hero_stand_s1_8
+20.41 BSGroundStatus
+20.46 BSGroundExpect hero sink_max 0.5 1.6
+20.51 BSGroundExpect hero gap_max 0 2
+20.56 BSStop
+20.96 BSGroundSet land_scale 1
+21.01 BSGroundSet land_free_scale 1
+21.06 BSTeleport 0 3000 100 0
+21.86 BSGroundMark 1
+21.91 BSDrive 1 0 0 3.8
+22.91 BSJump
+23.65 shot anim_ground_feel_dev_hero_run_s2_1
+23.70 shot anim_ground_feel_dev_hero_run_s2_2
+23.75 shot anim_ground_feel_dev_hero_run_s2_3
+23.80 shot anim_ground_feel_dev_hero_run_s2_4
+23.85 shot anim_ground_feel_dev_hero_run_s2_5
+23.90 shot anim_ground_feel_dev_hero_run_s2_6
+23.95 shot anim_ground_feel_dev_hero_run_s2_7
+24.00 shot anim_ground_feel_dev_hero_run_s2_8
+24.65 BSGroundStatus
+24.70 BSGroundExpect hero sink_max 3.0 5.6
+24.75 BSGroundExpect hero gap_max 0 2
+24.80 BSStop
+25.20 BSTeleport 0 3000 100 0
+26.00 BSGroundMark 1
+26.05 BSJump
+26.79 shot anim_ground_feel_dev_hero_stand_s2_1
+26.84 shot anim_ground_feel_dev_hero_stand_s2_2
+26.89 shot anim_ground_feel_dev_hero_stand_s2_3
+26.94 shot anim_ground_feel_dev_hero_stand_s2_4
+26.99 shot anim_ground_feel_dev_hero_stand_s2_5
+27.04 shot anim_ground_feel_dev_hero_stand_s2_6
+27.09 shot anim_ground_feel_dev_hero_stand_s2_7
+27.14 shot anim_ground_feel_dev_hero_stand_s2_8
+27.79 BSGroundStatus
+27.84 BSGroundExpect hero sink_max 3.0 5.6
+27.89 BSGroundExpect hero gap_max 0 2
+27.94 BSStop
+28.34 BSTeleport 3650 -3000 720 0
+29.14 BSGroundMark 1
+29.19 BSDrive 0.5 0 0 3
+30.99 shot anim_ground_feel_dev_hero_ledge_s2_1
+31.04 shot anim_ground_feel_dev_hero_ledge_s2_2
+31.09 shot anim_ground_feel_dev_hero_ledge_s2_3
+31.14 shot anim_ground_feel_dev_hero_ledge_s2_4
+31.19 shot anim_ground_feel_dev_hero_ledge_s2_5
+31.24 shot anim_ground_feel_dev_hero_ledge_s2_6
+31.29 shot anim_ground_feel_dev_hero_ledge_s2_7
+31.34 shot anim_ground_feel_dev_hero_ledge_s2_8
+31.99 BSGroundStatus
+32.04 BSGroundExpect hero sink_max 7.2 12.3
+32.09 BSGroundExpect hero gap_max 0 2
+32.14 BSStop
+32.64 BSGroundSet land_scale 1.6
+32.69 BSGroundSet land_free_scale 1
+32.74 BSTeleport 0 3000 100 0
+33.54 BSGroundMark 1
+33.59 BSDrive 1 0 0 3.8
+34.59 BSJump
+35.33 shot anim_ground_feel_dev_hero_run_s3_1
+35.38 shot anim_ground_feel_dev_hero_run_s3_2
+35.43 shot anim_ground_feel_dev_hero_run_s3_3
+35.48 shot anim_ground_feel_dev_hero_run_s3_4
+35.53 shot anim_ground_feel_dev_hero_run_s3_5
+35.58 shot anim_ground_feel_dev_hero_run_s3_6
+35.63 shot anim_ground_feel_dev_hero_run_s3_7
+35.68 shot anim_ground_feel_dev_hero_run_s3_8
+36.33 BSGroundStatus
+36.38 BSGroundExpect hero sink_max 5.0 8.8
+36.43 BSGroundExpect hero gap_max 0 2
+36.48 BSStop
+36.88 BSTeleport 0 3000 100 0
+37.68 BSGroundMark 1
+37.73 BSJump
+38.47 shot anim_ground_feel_dev_hero_stand_s3_1
+38.52 shot anim_ground_feel_dev_hero_stand_s3_2
+38.57 shot anim_ground_feel_dev_hero_stand_s3_3
+38.62 shot anim_ground_feel_dev_hero_stand_s3_4
+38.67 shot anim_ground_feel_dev_hero_stand_s3_5
+38.72 shot anim_ground_feel_dev_hero_stand_s3_6
+38.77 shot anim_ground_feel_dev_hero_stand_s3_7
+38.82 shot anim_ground_feel_dev_hero_stand_s3_8
+39.47 BSGroundStatus
+39.52 BSGroundExpect hero sink_max 5.0 8.8
+39.57 BSGroundExpect hero gap_max 0 2
+39.62 BSStop
+40.02 BSTeleport 3650 -3000 720 0
+40.82 BSGroundMark 1
+40.87 BSDrive 0.5 0 0 3
+42.67 shot anim_ground_feel_dev_hero_ledge_s3_1
+42.72 shot anim_ground_feel_dev_hero_ledge_s3_2
+42.77 shot anim_ground_feel_dev_hero_ledge_s3_3
+42.82 shot anim_ground_feel_dev_hero_ledge_s3_4
+42.87 shot anim_ground_feel_dev_hero_ledge_s3_5
+42.92 shot anim_ground_feel_dev_hero_ledge_s3_6
+42.97 shot anim_ground_feel_dev_hero_ledge_s3_7
+43.02 shot anim_ground_feel_dev_hero_ledge_s3_8
+43.67 BSGroundStatus
+43.72 BSGroundExpect hero sink_max 11.7 19.5
+43.77 BSGroundExpect hero gap_max 0 2
+43.82 BSStop
+# ---- a climb of 20 degrees on foot: the speed kept (BSWhere), off and at the two strengths
+44.32 BSGroundClimb 0
+44.37 BSGroundClimbLoss 0.12 0.15
+44.42 BSTeleport 2300 -5400 240 0
+45.92 BSGroundMark 1
+45.97 BSDrive 1 0 0 2.4
+47.37 BSWhere
+47.39 BSGroundStatus
+47.42 BSGroundExpect hero climb_share 0.995 1.0
+47.47 BSGroundExpect hero gap_max 0 2
+47.52 BSStop
+47.92 BSGroundClimb 1
+47.97 BSGroundClimbLoss 0.12 0.15
+48.02 BSTeleport 2300 -5400 240 0
+49.52 BSGroundMark 1
+49.57 BSDrive 1 0 0 2.4
+50.97 BSWhere
+50.99 BSGroundStatus
+51.02 BSGroundExpect hero climb_share 0.903 0.963
+51.07 BSGroundExpect hero gap_max 0 2
+51.12 BSStop
+51.52 BSGroundClimb 1
+51.57 BSGroundClimbLoss 0.2 0.25
+51.62 BSTeleport 2300 -5400 240 0
+53.12 BSGroundMark 1
+53.17 BSDrive 1 0 0 2.4
+54.57 BSWhere
+54.59 BSGroundStatus
+54.62 BSGroundExpect hero climb_share 0.858 0.918
+54.67 BSGroundExpect hero gap_max 0 2
+54.72 BSStop
+55.12 BSGroundClimb 0
+# ---- a glider's landing: a fall of a second, the wing opened, the touch at the wing's own sink (60 to 110 cm/s):
+# ---- no weight at any strength, because the touch is slow (the fall before the wing does not count)
+55.17 BSGlideGrant 1
+55.27 BSGlideLog 1
+55.37 BSGroundSet land_scale 0
+55.42 BSGroundSet land_free_scale 1
+55.47 BSTeleport -9000 -9000 1500 45
+56.37 BSGlideBegin
+56.47 BSGlideExpect gliding 1
+56.52 BSGroundMark 1
+56.57 BSGlideTo -4000 -4000 0
+67.57 BSGlideExpect ended landed
+67.62 BSGroundStatus
+67.67 BSGroundExpect hero sink_max 0 0.1
+67.72 BSWhere
+68.02 BSGroundSet land_scale 1.6
+68.07 BSGroundSet land_free_scale 1
+68.12 BSTeleport -9000 -9000 1500 45
+69.02 BSGlideBegin
+69.12 BSGlideExpect gliding 1
+69.17 BSGroundMark 1
+69.22 BSGlideTo -4000 -4000 0
+80.22 BSGlideExpect ended landed
+80.27 BSGroundStatus
+80.32 BSGroundExpect hero sink_max 0 0.1
+80.37 BSWhere
+80.67 BSGlideGrant 0
+# ---- a landing's weight on the riding horse: the same three, and the rider in his stirrups at the deepest
+80.77 BSTeleport 0 3000 100 0
+81.27 BSMount RidingHorse
+85.27 BSSwayCam 90 800 130 110
+85.37 BSGroundSet land_scale 0
+85.42 BSGroundSet land_free_scale 1
+85.47 BSTeleport 0 3000 130 0
+86.27 BSGroundMark 1
+86.32 BSDrive 1 0 0 4.2
+87.72 BSJump
+88.45 shot anim_ground_feel_dev_mount_run_off_1
+88.50 shot anim_ground_feel_dev_mount_run_off_2
+88.55 shot anim_ground_feel_dev_mount_run_off_3
+88.60 shot anim_ground_feel_dev_mount_run_off_4
+88.62 BSRiderFitCheck land_run_off
+88.65 shot anim_ground_feel_dev_mount_run_off_5
+88.70 shot anim_ground_feel_dev_mount_run_off_6
+88.75 shot anim_ground_feel_dev_mount_run_off_7
+88.80 shot anim_ground_feel_dev_mount_run_off_8
+89.45 BSGroundStatus
+89.50 BSGroundExpect mount sink_max 0 0.1
+89.55 BSGroundExpect mount gap_max 0 2
+89.60 BSStop
+90.00 BSTeleport 0 3000 130 0
+90.80 BSGroundMark 1
+90.85 BSJump
+91.58 shot anim_ground_feel_dev_mount_stand_off_1
+91.63 shot anim_ground_feel_dev_mount_stand_off_2
+91.68 shot anim_ground_feel_dev_mount_stand_off_3
+91.73 shot anim_ground_feel_dev_mount_stand_off_4
+91.75 BSRiderFitCheck land_stand_off
+91.78 shot anim_ground_feel_dev_mount_stand_off_5
+91.83 shot anim_ground_feel_dev_mount_stand_off_6
+91.88 shot anim_ground_feel_dev_mount_stand_off_7
+91.93 shot anim_ground_feel_dev_mount_stand_off_8
+92.58 BSGroundStatus
+92.63 BSGroundExpect mount sink_max 0 0.1
+92.68 BSGroundExpect mount gap_max 0 2
+92.73 BSStop
+93.13 BSTeleport 3650 -3000 730 0
+93.93 BSGroundMark 1
+93.98 BSDrive 0.5 0 0 3
+95.53 shot anim_ground_feel_dev_mount_ledge_off_1
+95.58 shot anim_ground_feel_dev_mount_ledge_off_2
+95.63 shot anim_ground_feel_dev_mount_ledge_off_3
+95.68 shot anim_ground_feel_dev_mount_ledge_off_4
+95.73 shot anim_ground_feel_dev_mount_ledge_off_5
+95.78 shot anim_ground_feel_dev_mount_ledge_off_6
+95.83 shot anim_ground_feel_dev_mount_ledge_off_7
+95.88 shot anim_ground_feel_dev_mount_ledge_off_8
+96.53 BSGroundStatus
+96.58 BSGroundExpect mount sink_max 0 0.1
+96.63 BSGroundExpect mount gap_max 0 2
+96.68 BSStop
+97.18 BSGroundSet land_scale 1
+97.23 BSGroundSet land_free_scale 2
+97.28 BSTeleport 0 3000 130 0
+98.08 BSGroundMark 1
+98.13 BSDrive 1 0 0 4.2
+99.53 BSJump
+100.26 shot anim_ground_feel_dev_mount_run_s1_1
+100.31 shot anim_ground_feel_dev_mount_run_s1_2
+100.36 shot anim_ground_feel_dev_mount_run_s1_3
+100.41 shot anim_ground_feel_dev_mount_run_s1_4
+100.43 BSRiderFitCheck land_run_s1
+100.46 shot anim_ground_feel_dev_mount_run_s1_5
+100.51 shot anim_ground_feel_dev_mount_run_s1_6
+100.56 shot anim_ground_feel_dev_mount_run_s1_7
+100.61 shot anim_ground_feel_dev_mount_run_s1_8
+101.26 BSGroundStatus
+101.31 BSGroundExpect mount sink_max 0.7 1.9
+101.36 BSGroundExpect mount gap_max 0 2
+101.41 BSStop
+101.81 BSTeleport 0 3000 130 0
+102.61 BSGroundMark 1
+102.66 BSJump
+103.39 shot anim_ground_feel_dev_mount_stand_s1_1
+103.44 shot anim_ground_feel_dev_mount_stand_s1_2
+103.49 shot anim_ground_feel_dev_mount_stand_s1_3
+103.54 shot anim_ground_feel_dev_mount_stand_s1_4
+103.56 BSRiderFitCheck land_stand_s1
+103.59 shot anim_ground_feel_dev_mount_stand_s1_5
+103.64 shot anim_ground_feel_dev_mount_stand_s1_6
+103.69 shot anim_ground_feel_dev_mount_stand_s1_7
+103.74 shot anim_ground_feel_dev_mount_stand_s1_8
+104.39 BSGroundStatus
+104.44 BSGroundExpect mount sink_max 0.7 1.9
+104.49 BSGroundExpect mount gap_max 0 2
+104.54 BSStop
+104.94 BSGroundSet land_scale 1
+104.99 BSGroundSet land_free_scale 1
+105.04 BSTeleport 0 3000 130 0
+105.84 BSGroundMark 1
+105.89 BSDrive 1 0 0 4.2
+107.29 BSJump
+108.02 shot anim_ground_feel_dev_mount_run_s2_1
+108.07 shot anim_ground_feel_dev_mount_run_s2_2
+108.12 shot anim_ground_feel_dev_mount_run_s2_3
+108.17 shot anim_ground_feel_dev_mount_run_s2_4
+108.19 BSRiderFitCheck land_run_s2
+108.22 shot anim_ground_feel_dev_mount_run_s2_5
+108.27 shot anim_ground_feel_dev_mount_run_s2_6
+108.32 shot anim_ground_feel_dev_mount_run_s2_7
+108.37 shot anim_ground_feel_dev_mount_run_s2_8
+109.02 BSGroundStatus
+109.07 BSGroundExpect mount sink_max 4.1 7.3
+109.12 BSGroundExpect mount gap_max 0 2
+109.17 BSStop
+109.57 BSTeleport 0 3000 130 0
+110.37 BSGroundMark 1
+110.42 BSJump
+111.15 shot anim_ground_feel_dev_mount_stand_s2_1
+111.20 shot anim_ground_feel_dev_mount_stand_s2_2
+111.25 shot anim_ground_feel_dev_mount_stand_s2_3
+111.30 shot anim_ground_feel_dev_mount_stand_s2_4
+111.32 BSRiderFitCheck land_stand_s2
+111.35 shot anim_ground_feel_dev_mount_stand_s2_5
+111.40 shot anim_ground_feel_dev_mount_stand_s2_6
+111.45 shot anim_ground_feel_dev_mount_stand_s2_7
+111.50 shot anim_ground_feel_dev_mount_stand_s2_8
+112.15 BSGroundStatus
+112.20 BSGroundExpect mount sink_max 4.1 7.3
+112.25 BSGroundExpect mount gap_max 0 2
+112.30 BSStop
+112.70 BSTeleport 3650 -3000 730 0
+113.50 BSGroundMark 1
+113.55 BSDrive 0.5 0 0 3
+115.10 shot anim_ground_feel_dev_mount_ledge_s2_1
+115.15 shot anim_ground_feel_dev_mount_ledge_s2_2
+115.20 shot anim_ground_feel_dev_mount_ledge_s2_3
+115.25 shot anim_ground_feel_dev_mount_ledge_s2_4
+115.30 shot anim_ground_feel_dev_mount_ledge_s2_5
+115.35 shot anim_ground_feel_dev_mount_ledge_s2_6
+115.40 shot anim_ground_feel_dev_mount_ledge_s2_7
+115.45 shot anim_ground_feel_dev_mount_ledge_s2_8
+116.10 BSGroundStatus
+116.15 BSGroundExpect mount sink_max 11.7 19.5
+116.20 BSGroundExpect mount gap_max 0 2
+116.25 BSStop
+116.75 BSGroundSet land_scale 1.6
+116.80 BSGroundSet land_free_scale 1
+116.85 BSTeleport 0 3000 130 0
+117.65 BSGroundMark 1
+117.70 BSDrive 1 0 0 4.2
+119.10 BSJump
+119.83 shot anim_ground_feel_dev_mount_run_s3_1
+119.88 shot anim_ground_feel_dev_mount_run_s3_2
+119.93 shot anim_ground_feel_dev_mount_run_s3_3
+119.98 shot anim_ground_feel_dev_mount_run_s3_4
+120.00 BSRiderFitCheck land_run_s3
+120.03 shot anim_ground_feel_dev_mount_run_s3_5
+120.08 shot anim_ground_feel_dev_mount_run_s3_6
+120.13 shot anim_ground_feel_dev_mount_run_s3_7
+120.18 shot anim_ground_feel_dev_mount_run_s3_8
+120.83 BSGroundStatus
+120.88 BSGroundExpect mount sink_max 6.7 11.5
+120.93 BSGroundExpect mount gap_max 0 2
+120.98 BSStop
+121.38 BSTeleport 0 3000 130 0
+122.18 BSGroundMark 1
+122.23 BSJump
+122.96 shot anim_ground_feel_dev_mount_stand_s3_1
+123.01 shot anim_ground_feel_dev_mount_stand_s3_2
+123.06 shot anim_ground_feel_dev_mount_stand_s3_3
+123.11 shot anim_ground_feel_dev_mount_stand_s3_4
+123.13 BSRiderFitCheck land_stand_s3
+123.16 shot anim_ground_feel_dev_mount_stand_s3_5
+123.21 shot anim_ground_feel_dev_mount_stand_s3_6
+123.26 shot anim_ground_feel_dev_mount_stand_s3_7
+123.31 shot anim_ground_feel_dev_mount_stand_s3_8
+123.96 BSGroundStatus
+124.01 BSGroundExpect mount sink_max 6.7 11.5
+124.06 BSGroundExpect mount gap_max 0 2
+124.11 BSStop
+124.51 BSTeleport 3650 -3000 730 0
+125.31 BSGroundMark 1
+125.36 BSDrive 0.5 0 0 3
+126.91 shot anim_ground_feel_dev_mount_ledge_s3_1
+126.96 shot anim_ground_feel_dev_mount_ledge_s3_2
+127.01 shot anim_ground_feel_dev_mount_ledge_s3_3
+127.06 shot anim_ground_feel_dev_mount_ledge_s3_4
+127.11 shot anim_ground_feel_dev_mount_ledge_s3_5
+127.16 shot anim_ground_feel_dev_mount_ledge_s3_6
+127.21 shot anim_ground_feel_dev_mount_ledge_s3_7
+127.26 shot anim_ground_feel_dev_mount_ledge_s3_8
+127.91 BSGroundStatus
+127.96 BSGroundExpect mount sink_max 18.9 31.0
+128.01 BSGroundExpect mount gap_max 0 2
+128.06 BSStop
+128.56 BSGroundSet land_scale 0
+128.61 BSGroundSet land_free_scale 1
+# ---- a climb of 20 degrees at a gallop: the speed kept, off and at the two strengths
+128.66 BSGroundClimb 0
+128.71 BSGroundClimbLoss 0.12 0.15
+128.76 BSTeleport 2300 -5400 240 0
+130.26 BSGroundMark 1
+130.31 BSDrive 1 0 0 2.0
+131.31 BSWhere
+131.33 BSGroundStatus
+131.36 BSGroundExpect mount climb_share 0.995 1.0
+131.41 BSStop
+131.81 BSGroundClimb 1
+131.86 BSGroundClimbLoss 0.12 0.15
+131.91 BSTeleport 2300 -5400 240 0
+133.41 BSGroundMark 1
+133.46 BSDrive 1 0 0 2.0
+134.46 BSWhere
+134.48 BSGroundStatus
+134.51 BSGroundExpect mount climb_share 0.886 0.946
+134.56 BSStop
+134.96 BSGroundClimb 1
+135.01 BSGroundClimbLoss 0.2 0.25
+135.06 BSTeleport 2300 -5400 240 0
+136.56 BSGroundMark 1
+136.61 BSDrive 1 0 0 2.0
+137.61 BSWhere
+137.63 BSGroundStatus
+137.66 BSGroundExpect mount climb_share 0.831 0.891
+137.71 BSStop
+138.11 BSGroundClimb 0
+# ---- the lean into a turn: a gallop, a second and a half straight and then the turn key held, from behind; a trot and
+# ---- a gentle curve at a gallop (numbers only)
+138.16 BSSwayCam 180 700 190 110
+138.26 BSGroundSet lean_scale 0
+138.31 BSTeleport 0 3000 130 0
+139.11 BSGroundMark 1
+139.16 BSDrive 1 0 0 1.6
+140.66 BSDrive 1 0 1 3.0
+140.66 shot anim_ground_feel_dev_lean_gallop_off_1
+140.81 shot anim_ground_feel_dev_lean_gallop_off_2
+140.96 shot anim_ground_feel_dev_lean_gallop_off_3
+141.11 shot anim_ground_feel_dev_lean_gallop_off_4
+141.26 shot anim_ground_feel_dev_lean_gallop_off_5
+141.41 shot anim_ground_feel_dev_lean_gallop_off_6
+141.56 shot anim_ground_feel_dev_lean_gallop_off_7
+141.71 shot anim_ground_feel_dev_lean_gallop_off_8
+141.86 BSRiderFitCheck lean_gallop_off
+141.91 BSGroundStatus
+141.96 BSWhere
+142.01 BSGroundExpect mount lean_max 0 0.1
+142.06 BSGroundExpect mount gap_max 0 2
+142.11 BSStop
+142.51 BSTeleport 0 3000 130 0
+143.31 BSGroundMark 1
+143.36 BSDrive 0.37 0 0 1.6
+144.86 BSDrive 0.37 0 1 3.0
+146.06 BSRiderFitCheck lean_trot_off
+146.11 BSGroundStatus
+146.16 BSWhere
+146.21 BSGroundExpect mount lean_max 0 0.1
+146.26 BSGroundExpect mount gap_max 0 2
+146.31 BSStop
+146.71 BSTeleport 0 3000 130 0
+147.51 BSGroundMark 1
+147.56 BSDrive 1 0 0 1.6
+149.06 BSDrive 1 0 0.35 3.0
+150.26 BSRiderFitCheck lean_curve_off
+150.31 BSGroundStatus
+150.36 BSWhere
+150.41 BSGroundExpect mount lean_max 0 0.1
+150.46 BSGroundExpect mount gap_max 0 2
+150.51 BSStop
+150.91 BSGroundSet lean_scale 0.5714
+150.96 BSTeleport 0 3000 130 0
+151.76 BSGroundMark 1
+151.81 BSDrive 1 0 0 1.6
+153.31 BSDrive 1 0 1 3.0
+153.31 shot anim_ground_feel_dev_lean_gallop_s1_1
+153.46 shot anim_ground_feel_dev_lean_gallop_s1_2
+153.61 shot anim_ground_feel_dev_lean_gallop_s1_3
+153.76 shot anim_ground_feel_dev_lean_gallop_s1_4
+153.91 shot anim_ground_feel_dev_lean_gallop_s1_5
+154.06 shot anim_ground_feel_dev_lean_gallop_s1_6
+154.21 shot anim_ground_feel_dev_lean_gallop_s1_7
+154.36 shot anim_ground_feel_dev_lean_gallop_s1_8
+154.51 BSRiderFitCheck lean_gallop_s1
+154.56 BSGroundStatus
+154.61 BSWhere
+154.66 BSGroundExpect mount lean_max 3.6 4.12
+154.71 BSGroundExpect mount gap_max 0 2
+154.76 BSStop
+155.16 BSTeleport 0 3000 130 0
+155.96 BSGroundMark 1
+156.01 BSDrive 0.37 0 0 1.6
+157.51 BSDrive 0.37 0 1 3.0
+158.71 BSRiderFitCheck lean_trot_s1
+158.76 BSGroundStatus
+158.81 BSWhere
+158.86 BSGroundExpect mount lean_max 0.8 4.12
+158.91 BSGroundExpect mount gap_max 0 2
+158.96 BSStop
+159.36 BSTeleport 0 3000 130 0
+160.16 BSGroundMark 1
+160.21 BSDrive 1 0 0 1.6
+161.71 BSDrive 1 0 0.35 3.0
+162.91 BSRiderFitCheck lean_curve_s1
+162.96 BSGroundStatus
+163.01 BSWhere
+163.06 BSGroundExpect mount lean_max 0.8 4.12
+163.11 BSGroundExpect mount gap_max 0 2
+163.16 BSStop
+163.56 BSGroundSet lean_scale 1
+163.61 BSTeleport 0 3000 130 0
+164.41 BSGroundMark 1
+164.46 BSDrive 1 0 0 1.6
+165.96 BSDrive 1 0 1 3.0
+165.96 shot anim_ground_feel_dev_lean_gallop_s2_1
+166.11 shot anim_ground_feel_dev_lean_gallop_s2_2
+166.26 shot anim_ground_feel_dev_lean_gallop_s2_3
+166.41 shot anim_ground_feel_dev_lean_gallop_s2_4
+166.56 shot anim_ground_feel_dev_lean_gallop_s2_5
+166.71 shot anim_ground_feel_dev_lean_gallop_s2_6
+166.86 shot anim_ground_feel_dev_lean_gallop_s2_7
+167.01 shot anim_ground_feel_dev_lean_gallop_s2_8
+167.16 BSRiderFitCheck lean_gallop_s2
+167.21 BSGroundStatus
+167.26 BSWhere
+167.31 BSGroundExpect mount lean_max 6.3 7.21
+167.36 BSGroundExpect mount gap_max 0 2
+167.41 BSStop
+167.81 BSTeleport 0 3000 130 0
+168.61 BSGroundMark 1
+168.66 BSDrive 0.37 0 0 1.6
+170.16 BSDrive 0.37 0 1 3.0
+171.36 BSRiderFitCheck lean_trot_s2
+171.41 BSGroundStatus
+171.46 BSWhere
+171.51 BSGroundExpect mount lean_max 1.4 7.21
+171.56 BSGroundExpect mount gap_max 0 2
+171.61 BSStop
+172.01 BSTeleport 0 3000 130 0
+172.81 BSGroundMark 1
+172.86 BSDrive 1 0 0 1.6
+174.36 BSDrive 1 0 0.35 3.0
+175.56 BSRiderFitCheck lean_curve_s2
+175.61 BSGroundStatus
+175.66 BSWhere
+175.71 BSGroundExpect mount lean_max 1.4 7.21
+175.76 BSGroundExpect mount gap_max 0 2
+175.81 BSStop
+# ---- nothing else moves: the capsule's path through the same turn and jump, and the game's own camera's distance, off and at the strongest
+176.21 BSSwayCam 0 0 0 0
+176.31 BSGroundSet lean_scale 0
+176.36 BSGroundSet land_scale 0
+176.41 BSTeleport 0 3000 130 0
+177.21 BSLook 0 -18
+177.41 BSGroundMark 1
+177.46 BSGroundPath turn_off 4.4
+177.51 BSDrive 1 0 0 1.6
+179.01 BSDrive 1 0 1 1.6
+180.51 BSDrive 1 0 0 2.0
+180.91 BSJump
+182.51 BSGroundExpect mount cam_min 100 3000
+182.56 BSGroundExpect mount cam_max 100 3000
+182.61 BSWhere
+182.66 BSStop
+183.06 BSGroundSet lean_scale 1.5
+183.11 BSGroundSet land_scale 1.6
+183.16 BSTeleport 0 3000 130 0
+183.96 BSLook 0 -18
+184.16 BSGroundMark 1
+184.21 BSGroundPath turn_most 4.4
+184.26 BSDrive 1 0 0 1.6
+185.76 BSDrive 1 0 1 1.6
+187.26 BSDrive 1 0 0 2.0
+187.66 BSJump
+189.26 BSGroundExpect mount cam_min 100 3000
+189.31 BSGroundExpect mount cam_max 100 3000
+189.36 BSWhere
+189.41 BSStop
+189.81 BSGroundPathSame turn_off turn_most 2
+# ---- the game as the files have it (ground.json read again, DefaultGame.ini's losses): a gallop through a turn, a jump, the climb
+189.91 BSGroundReload
+190.11 BSGroundClimb 1
+190.16 BSGroundClimbLoss 0.12 0.15
+190.21 BSTeleport 0 3000 130 0
+191.01 BSGroundMark 1
+191.06 BSDrive 1 0 0 1.6
+192.56 BSDrive 1 0 1 1.6
+194.06 BSDrive 1 0 0 2.0
+194.46 BSJump
+196.06 BSGroundStatus
+196.11 BSGroundExpect mount lean_max 6.3 7.21
+196.16 BSGroundExpect mount sink_max 4.1 7.3
+196.21 BSGroundExpect mount gap_max 0 2
+196.26 BSStop
+196.66 BSTeleport 2300 -5400 240 0
+198.16 BSGroundMark 1
+198.21 BSDrive 1 0 0 2.0
+199.21 BSWhere
+199.23 BSGroundStatus
+199.26 BSGroundExpect mount climb_share 0.886 0.946
+199.31 BSStop
+199.71 quit

@@ -1,0 +1,28 @@
+# Online, the last kinds of quest (task online-a-001, lane light): the glide quests. The SECOND client's script (Vaenor,
+# knight); the first is online_glide_a.txt, which says what the test does. Vaenor stands on the Practice Step, 24 m
+# along the wall from the Leap, and watches Saelis. With no quest he asks for the Leap's mark (refused) and glides off
+# the wall himself: nothing is counted for him.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 8
+22.50 BSLook -134 -10
+26.00 BSNetAsk quest.use 1 0 n:ob_leap_mark
+27.50 BSNetRequests wb_cheats quest.refused_NoThing_Vaenor=1 quest.use_done_Vaenor=0
+# ---- his own glide, with no quest
+29.00 BSGlideGrant 1
+29.50 BSLook 175 -10
+31.00 BSGlideBegin
+31.10 BSDrive 1 0 0 1.0
+40.00 BSNetRequests wb_glide quest.glide_jump_Vaenor=0 quest.glide_practice_Vaenor=0 quest.glide_landing_Vaenor=0
+47.00 BSNetStartTogether 2
+# ---- 2. back on the Practice Step: Saelis's glide over the river
+47.50 BSNetPlace 83729 -41125 20592 175
+48.50 BSLook 175 -8
+60.00 BSNetShot online_glide_03_vaenor_watches_the_glide
+108.50 BSNetStartTogether 2
+109.00 BSLook -134 -10
+113.00 BSNetShot online_glide_04_vaenor_sees_the_jump
+132.00 BSNetStartTogether 2
+138.00 quit

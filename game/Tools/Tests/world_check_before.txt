@@ -1,0 +1,50 @@
+# The whole map's check of the AI (task ai-001, point 4): who is stuck, who floats, who sinks, where people crowd a
+# gateway or a bridge end, which kind of people grows. Written by Tools/AIPlayers/make_world_check.py: change it there.
+# 19 stations of 66 s: 20.9 minutes of game time, at 2 times the game's speed.
+# What to keep: every line that begins BSAIWorldCheck (the table: place | stuck | floating | sinking | crowding, and the
+# AI's own counts of bodies held up, put on along their way, and standing where they gave their way up) or
+# BSAIGroundScan (the ground of every way of the map: on a tree's crown, under a bridge's deck).
+# TEST COMMANDS a player does not have: BSAIWorldCheckStation (he is put there), BSAIRideThrough (riders sent past),
+# BSSlomo (the game's time faster).
+# BEFORE: the same check on the AI as it was until 2 Dec 2026 (the switch -BSAIBefore, FBSAIBefore in
+# Source/BrokenSky/AIPlayers/BSAIPlayerSettings.h). It is kept for the comparison: its counts are the faults.
+#! -Extra -BSAIBefore
+# Run (PowerShell): python Tools/run_batch.py --name world --test world_check_before --zone --timeout 1500 --last 260 --keep "BSAIWorldCheck|BSAIGroundScan"
+0.5 BSUIScale 1.0
+# The AI players are given half a minute to spread from where they begin, at the first station.
+2.0 BSAIWorldCheckStation valley_gate -152700 57500
+# The ground of every way of the map, as a far body is given it (no body is needed: the same in every run).
+12.0 BSAIGroundScan 250 0
+16.0 BSSlomo 2
+30.0 BSAIWorldCheck 0
+30.2 BSAIWorldCheckStation valley_gate -152700 57500
+96.2 BSAIWorldCheckStation the_bannerhouse_side -143000 54900
+162.2 BSAIWorldCheckStation dawnglade_square -137000 53000
+228.2 BSAIWorldCheckStation market_row -135800 54300
+294.2 BSAIWorldCheckStation stream_bridge -131000 53200
+295.0 BSAIRideThrough pl_riftway_gate pl_dawnglade_square 10
+328.0 BSAIRideThrough pl_dawnglade_square pl_riftway_gate 10
+360.2 BSAIWorldCheckStation riftway_gate -124600 51100
+361.0 BSAIRideThrough pl_dawnglade_square pl_riftway_gate 10
+394.0 BSAIRideThrough pl_riftway_gate pl_first_milestone 10
+426.2 BSAIWorldCheckStation oswins_stable -122900 49000
+492.2 BSAIWorldCheckStation riftway_past_the_gate -118250 49025
+493.0 BSAIRideThrough pl_riftway_gate pl_first_milestone 12
+526.0 BSAIRideThrough pl_first_milestone pl_riftway_gate 12
+558.2 BSAIWorldCheckStation first_milestone -112300 48100
+559.0 BSAIRideThrough pl_riftway_gate pl_first_milestone 12
+592.0 BSAIRideThrough pl_first_milestone pl_riftway_gate 12
+624.2 BSAIWorldCheckStation sweetgrass_meadow -100000 36250
+690.2 BSAIWorldCheckStation roadside_scrub -75000 31250
+756.2 BSAIWorldCheckStation rimside_camp -63250 31750
+822.2 BSAIWorldCheckStation watch_post -8125 19150
+888.2 BSAIWorldCheckStation kestrel_watch 1200 22500
+954.2 BSAIWorldCheckStation lamplighters_camp 34500 -6000
+1020.2 BSAIWorldCheckStation falls_bridge 72000 -36000
+1086.2 BSAIWorldCheckStation west_gate 83300 -36800
+1152.2 BSAIWorldCheckStation gate_court 88300 -38225
+1218.2 BSAIWorldCheckStation gate_street 94000 -39550
+1284.0 BSAIWorldCheckEnd 0
+1285.0 BSSlomo 1
+1286.0 BSAIStats 0
+1287.0 quit

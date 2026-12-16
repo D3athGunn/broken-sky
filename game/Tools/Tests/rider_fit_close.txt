@@ -1,0 +1,480 @@
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+# RidingHorse_human_f
+1.30 BSTeleport 0 -2500 110 0
+1.40 BSBody human f
+1.50 BSGear cl_knight 0
+1.80 BSMount RidingHorse
+3.90 BSRiderFitWatch foot 90 0 150
+4.30 shot fit_RidingHorse_human_f_1_stirrup_side
+4.50 BSRiderFitWatch foot 35 -8 170
+4.90 shot fit_RidingHorse_human_f_2_stirrup_rear_quarter
+5.10 BSRiderFitWatch seat 0 -10 300
+5.50 shot fit_RidingHorse_human_f_3_behind
+5.70 BSRiderFitWatch hand 90 0 150
+6.10 shot fit_RidingHorse_human_f_4_hands_side
+6.30 BSRiderFitWatch hip 60 -10 220
+6.70 shot fit_RidingHorse_human_f_5_hip_side
+6.90 BSRiderFitWatch hip 0 -10 240
+7.30 shot fit_RidingHorse_human_f_6_hip_behind
+7.40 BSRiderFitCheck rest_RidingHorse_human_f
+7.50 BSRiderFitWatch body 90 -3 300
+7.60 BSDrive 0.37 0 0 3.2
+9.50 shot fit_RidingHorse_human_f_7_trot_1
+9.55 BSRiderFitCheck trot_RidingHorse_human_f
+9.95 shot fit_RidingHorse_human_f_7_trot_2
+10.00 BSRiderFitCheck trot_RidingHorse_human_f
+10.80 BSStop
+12.30 BSRiderFitWatch body 90 -3 300
+12.40 BSDrive 1.0 0 0 3.2
+14.30 shot fit_RidingHorse_human_f_7_gallop_1
+14.35 BSRiderFitCheck gallop_RidingHorse_human_f
+14.75 shot fit_RidingHorse_human_f_7_gallop_2
+14.80 BSRiderFitCheck gallop_RidingHorse_human_f
+15.60 BSStop
+17.10 BSRiderFitWatch body 90 -3 330
+17.20 BSJump
+17.65 shot fit_RidingHorse_human_f_8_jump
+17.70 BSRiderFitCheck jump_RidingHorse_human_f
+19.30 BSRiderFitWatchOff
+19.30 BSDismount
+# RidingHorse_orc_m
+21.00 BSTeleport 0 -2500 110 0
+21.10 BSBody orc m
+21.20 BSGear cl_knight 0
+21.50 BSMount RidingHorse
+23.60 BSRiderFitWatch foot 90 0 150
+24.00 shot fit_RidingHorse_orc_m_1_stirrup_side
+24.20 BSRiderFitWatch foot 35 -8 170
+24.60 shot fit_RidingHorse_orc_m_2_stirrup_rear_quarter
+24.80 BSRiderFitWatch seat 0 -10 300
+25.20 shot fit_RidingHorse_orc_m_3_behind
+25.40 BSRiderFitWatch hand 90 0 150
+25.80 shot fit_RidingHorse_orc_m_4_hands_side
+26.00 BSRiderFitWatch hip 60 -10 220
+26.40 shot fit_RidingHorse_orc_m_5_hip_side
+26.60 BSRiderFitWatch hip 0 -10 240
+27.00 shot fit_RidingHorse_orc_m_6_hip_behind
+27.10 BSRiderFitCheck rest_RidingHorse_orc_m
+27.20 BSRiderFitWatch body 90 -3 300
+27.30 BSDrive 0.37 0 0 3.2
+29.20 shot fit_RidingHorse_orc_m_7_trot_1
+29.25 BSRiderFitCheck trot_RidingHorse_orc_m
+29.65 shot fit_RidingHorse_orc_m_7_trot_2
+29.70 BSRiderFitCheck trot_RidingHorse_orc_m
+30.50 BSStop
+32.00 BSRiderFitWatch body 90 -3 300
+32.10 BSDrive 1.0 0 0 3.2
+34.00 shot fit_RidingHorse_orc_m_7_gallop_1
+34.05 BSRiderFitCheck gallop_RidingHorse_orc_m
+34.45 shot fit_RidingHorse_orc_m_7_gallop_2
+34.50 BSRiderFitCheck gallop_RidingHorse_orc_m
+35.30 BSStop
+36.80 BSRiderFitWatch body 90 -3 330
+36.90 BSJump
+37.35 shot fit_RidingHorse_orc_m_8_jump
+37.40 BSRiderFitCheck jump_RidingHorse_orc_m
+39.00 BSRiderFitWatchOff
+39.00 BSDismount
+# WhiteStag_human_f
+40.70 BSTeleport 0 -2500 110 0
+40.80 BSBody human f
+40.90 BSGear cl_knight 0
+41.20 BSMount WhiteStag
+43.30 BSRiderFitWatch foot 90 0 150
+43.70 shot fit_WhiteStag_human_f_1_stirrup_side
+43.90 BSRiderFitWatch foot 35 -8 170
+44.30 shot fit_WhiteStag_human_f_2_stirrup_rear_quarter
+44.50 BSRiderFitWatch seat 0 -10 300
+44.90 shot fit_WhiteStag_human_f_3_behind
+45.10 BSRiderFitWatch hand 90 0 150
+45.50 shot fit_WhiteStag_human_f_4_hands_side
+45.70 BSRiderFitWatch hip 60 -10 220
+46.10 shot fit_WhiteStag_human_f_5_hip_side
+46.30 BSRiderFitWatch hip 0 -10 240
+46.70 shot fit_WhiteStag_human_f_6_hip_behind
+46.80 BSRiderFitCheck rest_WhiteStag_human_f
+46.90 BSRiderFitWatch body 90 -3 300
+47.00 BSDrive 0.37 0 0 3.2
+48.90 shot fit_WhiteStag_human_f_7_trot_1
+48.95 BSRiderFitCheck trot_WhiteStag_human_f
+49.35 shot fit_WhiteStag_human_f_7_trot_2
+49.40 BSRiderFitCheck trot_WhiteStag_human_f
+50.20 BSStop
+51.70 BSRiderFitWatch body 90 -3 300
+51.80 BSDrive 1.0 0 0 3.2
+53.70 shot fit_WhiteStag_human_f_7_gallop_1
+53.75 BSRiderFitCheck gallop_WhiteStag_human_f
+54.15 shot fit_WhiteStag_human_f_7_gallop_2
+54.20 BSRiderFitCheck gallop_WhiteStag_human_f
+55.00 BSStop
+56.50 BSRiderFitWatch body 90 -3 330
+56.60 BSJump
+57.05 shot fit_WhiteStag_human_f_8_jump
+57.10 BSRiderFitCheck jump_WhiteStag_human_f
+58.70 BSRiderFitWatchOff
+58.70 BSDismount
+# WhiteStag_orc_m
+60.40 BSTeleport 0 -2500 110 0
+60.50 BSBody orc m
+60.60 BSGear cl_knight 0
+60.90 BSMount WhiteStag
+63.00 BSRiderFitWatch foot 90 0 150
+63.40 shot fit_WhiteStag_orc_m_1_stirrup_side
+63.60 BSRiderFitWatch foot 35 -8 170
+64.00 shot fit_WhiteStag_orc_m_2_stirrup_rear_quarter
+64.20 BSRiderFitWatch seat 0 -10 300
+64.60 shot fit_WhiteStag_orc_m_3_behind
+64.80 BSRiderFitWatch hand 90 0 150
+65.20 shot fit_WhiteStag_orc_m_4_hands_side
+65.40 BSRiderFitWatch hip 60 -10 220
+65.80 shot fit_WhiteStag_orc_m_5_hip_side
+66.00 BSRiderFitWatch hip 0 -10 240
+66.40 shot fit_WhiteStag_orc_m_6_hip_behind
+66.50 BSRiderFitCheck rest_WhiteStag_orc_m
+66.60 BSRiderFitWatch body 90 -3 300
+66.70 BSDrive 0.37 0 0 3.2
+68.60 shot fit_WhiteStag_orc_m_7_trot_1
+68.65 BSRiderFitCheck trot_WhiteStag_orc_m
+69.05 shot fit_WhiteStag_orc_m_7_trot_2
+69.10 BSRiderFitCheck trot_WhiteStag_orc_m
+69.90 BSStop
+71.40 BSRiderFitWatch body 90 -3 300
+71.50 BSDrive 1.0 0 0 3.2
+73.40 shot fit_WhiteStag_orc_m_7_gallop_1
+73.45 BSRiderFitCheck gallop_WhiteStag_orc_m
+73.85 shot fit_WhiteStag_orc_m_7_gallop_2
+73.90 BSRiderFitCheck gallop_WhiteStag_orc_m
+74.70 BSStop
+76.20 BSRiderFitWatch body 90 -3 330
+76.30 BSJump
+76.75 shot fit_WhiteStag_orc_m_8_jump
+76.80 BSRiderFitCheck jump_WhiteStag_orc_m
+78.40 BSRiderFitWatchOff
+78.40 BSDismount
+# WarBoar_human_f
+80.10 BSTeleport 0 -2500 110 0
+80.20 BSBody human f
+80.30 BSGear cl_knight 0
+80.60 BSMount WarBoar
+82.70 BSRiderFitWatch foot 90 0 150
+83.10 shot fit_WarBoar_human_f_1_stirrup_side
+83.30 BSRiderFitWatch foot 35 -8 170
+83.70 shot fit_WarBoar_human_f_2_stirrup_rear_quarter
+83.90 BSRiderFitWatch seat 0 -10 300
+84.30 shot fit_WarBoar_human_f_3_behind
+84.50 BSRiderFitWatch hand 90 0 150
+84.90 shot fit_WarBoar_human_f_4_hands_side
+85.10 BSRiderFitWatch hip 60 -10 220
+85.50 shot fit_WarBoar_human_f_5_hip_side
+85.70 BSRiderFitWatch hip 0 -10 240
+86.10 shot fit_WarBoar_human_f_6_hip_behind
+86.20 BSRiderFitCheck rest_WarBoar_human_f
+# the riding clips' own foot place on the boar, for comparison
+86.30 BSRiderFitTry 1 50.5 20.2 -62.0 0
+86.40 BSRiderFitWatch foot 90 0 150
+86.80 shot fit_WarBoar_human_f_clipfoot_1_stirrup_side
+87.00 BSRiderFitWatch foot 35 -8 170
+87.40 shot fit_WarBoar_human_f_clipfoot_2_stirrup_rear_quarter
+87.60 BSRiderFitWatch seat 0 -10 300
+88.00 shot fit_WarBoar_human_f_clipfoot_3_behind
+88.10 BSRiderFitCheck clipfoot_WarBoar_human_f
+88.20 BSRiderFitTry 0 0 0 0 0
+88.30 BSRiderFitWatch body 90 -3 300
+88.40 BSDrive 0.45 0 0 3.2
+90.30 shot fit_WarBoar_human_f_7_trot_1
+90.35 BSRiderFitCheck trot_WarBoar_human_f
+90.75 shot fit_WarBoar_human_f_7_trot_2
+90.80 BSRiderFitCheck trot_WarBoar_human_f
+91.60 BSStop
+93.10 BSRiderFitWatch body 90 -3 300
+93.20 BSDrive 1.0 0 0 3.2
+95.10 shot fit_WarBoar_human_f_7_gallop_1
+95.15 BSRiderFitCheck gallop_WarBoar_human_f
+95.55 shot fit_WarBoar_human_f_7_gallop_2
+95.60 BSRiderFitCheck gallop_WarBoar_human_f
+96.40 BSStop
+97.90 BSRiderFitWatch body 90 -3 330
+98.00 BSJump
+98.45 shot fit_WarBoar_human_f_8_jump
+98.50 BSRiderFitCheck jump_WarBoar_human_f
+100.10 BSRiderFitWatchOff
+100.10 BSDismount
+# WarBoar_orc_m
+101.80 BSTeleport 0 -2500 110 0
+101.90 BSBody orc m
+102.00 BSGear cl_knight 0
+102.30 BSMount WarBoar
+104.40 BSRiderFitWatch foot 90 0 150
+104.80 shot fit_WarBoar_orc_m_1_stirrup_side
+105.00 BSRiderFitWatch foot 35 -8 170
+105.40 shot fit_WarBoar_orc_m_2_stirrup_rear_quarter
+105.60 BSRiderFitWatch seat 0 -10 300
+106.00 shot fit_WarBoar_orc_m_3_behind
+106.20 BSRiderFitWatch hand 90 0 150
+106.60 shot fit_WarBoar_orc_m_4_hands_side
+106.80 BSRiderFitWatch hip 60 -10 220
+107.20 shot fit_WarBoar_orc_m_5_hip_side
+107.40 BSRiderFitWatch hip 0 -10 240
+107.80 shot fit_WarBoar_orc_m_6_hip_behind
+107.90 BSRiderFitCheck rest_WarBoar_orc_m
+# the riding clips' own foot place on the boar, for comparison
+108.00 BSRiderFitTry 1 50.5 20.2 -62.0 0
+108.10 BSRiderFitWatch foot 90 0 150
+108.50 shot fit_WarBoar_orc_m_clipfoot_1_stirrup_side
+108.70 BSRiderFitWatch foot 35 -8 170
+109.10 shot fit_WarBoar_orc_m_clipfoot_2_stirrup_rear_quarter
+109.30 BSRiderFitWatch seat 0 -10 300
+109.70 shot fit_WarBoar_orc_m_clipfoot_3_behind
+109.80 BSRiderFitCheck clipfoot_WarBoar_orc_m
+109.90 BSRiderFitTry 0 0 0 0 0
+110.00 BSRiderFitWatch body 90 -3 300
+110.10 BSDrive 0.45 0 0 3.2
+112.00 shot fit_WarBoar_orc_m_7_trot_1
+112.05 BSRiderFitCheck trot_WarBoar_orc_m
+112.45 shot fit_WarBoar_orc_m_7_trot_2
+112.50 BSRiderFitCheck trot_WarBoar_orc_m
+113.30 BSStop
+114.80 BSRiderFitWatch body 90 -3 300
+114.90 BSDrive 1.0 0 0 3.2
+116.80 shot fit_WarBoar_orc_m_7_gallop_1
+116.85 BSRiderFitCheck gallop_WarBoar_orc_m
+117.25 shot fit_WarBoar_orc_m_7_gallop_2
+117.30 BSRiderFitCheck gallop_WarBoar_orc_m
+118.10 BSStop
+119.60 BSRiderFitWatch body 90 -3 330
+119.70 BSJump
+120.15 shot fit_WarBoar_orc_m_8_jump
+120.20 BSRiderFitCheck jump_WarBoar_orc_m
+121.80 BSRiderFitWatchOff
+121.80 BSDismount
+# Wyrmling_human_f
+123.50 BSTeleport 0 -2500 110 0
+123.60 BSBody human f
+123.70 BSGear cl_knight 0
+124.00 BSMount Wyrmling
+126.10 BSRiderFitWatch foot 90 0 150
+126.50 shot fit_Wyrmling_human_f_1_stirrup_side
+126.70 BSRiderFitWatch foot 35 -8 170
+127.10 shot fit_Wyrmling_human_f_2_stirrup_rear_quarter
+127.30 BSRiderFitWatch seat 0 -10 300
+127.70 shot fit_Wyrmling_human_f_3_behind
+127.90 BSRiderFitWatch hand 90 0 150
+128.30 shot fit_Wyrmling_human_f_4_hands_side
+128.50 BSRiderFitWatch hip 60 -10 220
+128.90 shot fit_Wyrmling_human_f_5_hip_side
+129.10 BSRiderFitWatch hip 0 -10 240
+129.50 shot fit_Wyrmling_human_f_6_hip_behind
+129.60 BSRiderFitCheck rest_Wyrmling_human_f
+129.70 BSRiderFitWatch body 90 -3 300
+129.80 BSDrive 0.45 0 0 3.2
+131.70 shot fit_Wyrmling_human_f_7_trot_1
+131.75 BSRiderFitCheck trot_Wyrmling_human_f
+132.15 shot fit_Wyrmling_human_f_7_trot_2
+132.20 BSRiderFitCheck trot_Wyrmling_human_f
+133.00 BSStop
+134.50 BSRiderFitWatch body 90 -3 300
+134.60 BSDrive 1.0 0 0 3.2
+136.50 shot fit_Wyrmling_human_f_7_gallop_1
+136.55 BSRiderFitCheck gallop_Wyrmling_human_f
+136.95 shot fit_Wyrmling_human_f_7_gallop_2
+137.00 BSRiderFitCheck gallop_Wyrmling_human_f
+137.80 BSStop
+139.30 BSRiderFitWatch body 90 -3 330
+139.40 BSJump
+139.85 shot fit_Wyrmling_human_f_8_jump
+139.90 BSRiderFitCheck jump_Wyrmling_human_f
+141.50 BSRiderFitWatchOff
+141.50 BSDismount
+# Wyrmling_orc_m
+143.20 BSTeleport 0 -2500 110 0
+143.30 BSBody orc m
+143.40 BSGear cl_knight 0
+143.70 BSMount Wyrmling
+145.80 BSRiderFitWatch foot 90 0 150
+146.20 shot fit_Wyrmling_orc_m_1_stirrup_side
+146.40 BSRiderFitWatch foot 35 -8 170
+146.80 shot fit_Wyrmling_orc_m_2_stirrup_rear_quarter
+147.00 BSRiderFitWatch seat 0 -10 300
+147.40 shot fit_Wyrmling_orc_m_3_behind
+147.60 BSRiderFitWatch hand 90 0 150
+148.00 shot fit_Wyrmling_orc_m_4_hands_side
+148.20 BSRiderFitWatch hip 60 -10 220
+148.60 shot fit_Wyrmling_orc_m_5_hip_side
+148.80 BSRiderFitWatch hip 0 -10 240
+149.20 shot fit_Wyrmling_orc_m_6_hip_behind
+149.30 BSRiderFitCheck rest_Wyrmling_orc_m
+149.40 BSRiderFitWatch body 90 -3 300
+149.50 BSDrive 0.45 0 0 3.2
+151.40 shot fit_Wyrmling_orc_m_7_trot_1
+151.45 BSRiderFitCheck trot_Wyrmling_orc_m
+151.85 shot fit_Wyrmling_orc_m_7_trot_2
+151.90 BSRiderFitCheck trot_Wyrmling_orc_m
+152.70 BSStop
+154.20 BSRiderFitWatch body 90 -3 300
+154.30 BSDrive 1.0 0 0 3.2
+156.20 shot fit_Wyrmling_orc_m_7_gallop_1
+156.25 BSRiderFitCheck gallop_Wyrmling_orc_m
+156.65 shot fit_Wyrmling_orc_m_7_gallop_2
+156.70 BSRiderFitCheck gallop_Wyrmling_orc_m
+157.50 BSStop
+159.00 BSRiderFitWatch body 90 -3 330
+159.10 BSJump
+159.55 shot fit_Wyrmling_orc_m_8_jump
+159.60 BSRiderFitCheck jump_Wyrmling_orc_m
+161.20 BSRiderFitWatchOff
+161.20 BSDismount
+# DuskLizard_human_f
+162.90 BSTeleport 0 -2500 110 0
+163.00 BSBody human f
+163.10 BSGear cl_knight 0
+163.40 BSMount DuskLizard
+165.50 BSRiderFitWatch foot 90 0 150
+165.90 shot fit_DuskLizard_human_f_1_stirrup_side
+166.10 BSRiderFitWatch foot 35 -8 170
+166.50 shot fit_DuskLizard_human_f_2_stirrup_rear_quarter
+166.70 BSRiderFitWatch seat 0 -10 300
+167.10 shot fit_DuskLizard_human_f_3_behind
+167.30 BSRiderFitWatch hand 90 0 150
+167.70 shot fit_DuskLizard_human_f_4_hands_side
+167.90 BSRiderFitWatch hip 60 -10 220
+168.30 shot fit_DuskLizard_human_f_5_hip_side
+168.50 BSRiderFitWatch hip 0 -10 240
+168.90 shot fit_DuskLizard_human_f_6_hip_behind
+169.00 BSRiderFitCheck rest_DuskLizard_human_f
+169.10 BSRiderFitWatch body 90 -3 300
+169.20 BSDrive 0.45 0 0 3.2
+171.10 shot fit_DuskLizard_human_f_7_trot_1
+171.15 BSRiderFitCheck trot_DuskLizard_human_f
+171.55 shot fit_DuskLizard_human_f_7_trot_2
+171.60 BSRiderFitCheck trot_DuskLizard_human_f
+172.40 BSStop
+173.90 BSRiderFitWatch body 90 -3 300
+174.00 BSDrive 1.0 0 0 3.2
+175.90 shot fit_DuskLizard_human_f_7_gallop_1
+175.95 BSRiderFitCheck gallop_DuskLizard_human_f
+176.35 shot fit_DuskLizard_human_f_7_gallop_2
+176.40 BSRiderFitCheck gallop_DuskLizard_human_f
+177.20 BSStop
+178.70 BSRiderFitWatch body 90 -3 330
+178.80 BSJump
+179.25 shot fit_DuskLizard_human_f_8_jump
+179.30 BSRiderFitCheck jump_DuskLizard_human_f
+180.90 BSRiderFitWatchOff
+180.90 BSDismount
+# DuskLizard_orc_m
+182.60 BSTeleport 0 -2500 110 0
+182.70 BSBody orc m
+182.80 BSGear cl_knight 0
+183.10 BSMount DuskLizard
+185.20 BSRiderFitWatch foot 90 0 150
+185.60 shot fit_DuskLizard_orc_m_1_stirrup_side
+185.80 BSRiderFitWatch foot 35 -8 170
+186.20 shot fit_DuskLizard_orc_m_2_stirrup_rear_quarter
+186.40 BSRiderFitWatch seat 0 -10 300
+186.80 shot fit_DuskLizard_orc_m_3_behind
+187.00 BSRiderFitWatch hand 90 0 150
+187.40 shot fit_DuskLizard_orc_m_4_hands_side
+187.60 BSRiderFitWatch hip 60 -10 220
+188.00 shot fit_DuskLizard_orc_m_5_hip_side
+188.20 BSRiderFitWatch hip 0 -10 240
+188.60 shot fit_DuskLizard_orc_m_6_hip_behind
+188.70 BSRiderFitCheck rest_DuskLizard_orc_m
+188.80 BSRiderFitWatch body 90 -3 300
+188.90 BSDrive 0.45 0 0 3.2
+190.80 shot fit_DuskLizard_orc_m_7_trot_1
+190.85 BSRiderFitCheck trot_DuskLizard_orc_m
+191.25 shot fit_DuskLizard_orc_m_7_trot_2
+191.30 BSRiderFitCheck trot_DuskLizard_orc_m
+192.10 BSStop
+193.60 BSRiderFitWatch body 90 -3 300
+193.70 BSDrive 1.0 0 0 3.2
+195.60 shot fit_DuskLizard_orc_m_7_gallop_1
+195.65 BSRiderFitCheck gallop_DuskLizard_orc_m
+196.05 shot fit_DuskLizard_orc_m_7_gallop_2
+196.10 BSRiderFitCheck gallop_DuskLizard_orc_m
+196.90 BSStop
+198.40 BSRiderFitWatch body 90 -3 330
+198.50 BSJump
+198.95 shot fit_DuskLizard_orc_m_8_jump
+199.00 BSRiderFitCheck jump_DuskLizard_orc_m
+200.60 BSRiderFitWatchOff
+200.60 BSDismount
+# RiftStrider_human_f
+202.30 BSTeleport 0 -2500 110 0
+202.40 BSBody human f
+202.50 BSGear cl_knight 0
+202.80 BSMount RiftStrider
+204.90 BSRiderFitWatch foot 90 0 150
+205.30 shot fit_RiftStrider_human_f_1_stirrup_side
+205.50 BSRiderFitWatch foot 35 -8 170
+205.90 shot fit_RiftStrider_human_f_2_stirrup_rear_quarter
+206.10 BSRiderFitWatch seat 0 -10 300
+206.50 shot fit_RiftStrider_human_f_3_behind
+206.70 BSRiderFitWatch hand 90 0 150
+207.10 shot fit_RiftStrider_human_f_4_hands_side
+207.30 BSRiderFitWatch hip 60 -10 220
+207.70 shot fit_RiftStrider_human_f_5_hip_side
+207.90 BSRiderFitWatch hip 0 -10 240
+208.30 shot fit_RiftStrider_human_f_6_hip_behind
+208.40 BSRiderFitCheck rest_RiftStrider_human_f
+208.50 BSRiderFitWatch body 90 -3 300
+208.60 BSDrive 0.53 0 0 3.2
+210.50 shot fit_RiftStrider_human_f_7_trot_1
+210.55 BSRiderFitCheck trot_RiftStrider_human_f
+210.95 shot fit_RiftStrider_human_f_7_trot_2
+211.00 BSRiderFitCheck trot_RiftStrider_human_f
+211.80 BSStop
+213.30 BSRiderFitWatch body 90 -3 300
+213.40 BSDrive 1.0 0 0 3.2
+215.30 shot fit_RiftStrider_human_f_7_gallop_1
+215.35 BSRiderFitCheck gallop_RiftStrider_human_f
+215.75 shot fit_RiftStrider_human_f_7_gallop_2
+215.80 BSRiderFitCheck gallop_RiftStrider_human_f
+216.60 BSStop
+218.10 BSRiderFitWatch body 90 -3 330
+218.20 BSJump
+218.65 shot fit_RiftStrider_human_f_8_jump
+218.70 BSRiderFitCheck jump_RiftStrider_human_f
+220.30 BSRiderFitWatchOff
+220.30 BSDismount
+# RiftStrider_orc_m
+222.00 BSTeleport 0 -2500 110 0
+222.10 BSBody orc m
+222.20 BSGear cl_knight 0
+222.50 BSMount RiftStrider
+224.60 BSRiderFitWatch foot 90 0 150
+225.00 shot fit_RiftStrider_orc_m_1_stirrup_side
+225.20 BSRiderFitWatch foot 35 -8 170
+225.60 shot fit_RiftStrider_orc_m_2_stirrup_rear_quarter
+225.80 BSRiderFitWatch seat 0 -10 300
+226.20 shot fit_RiftStrider_orc_m_3_behind
+226.40 BSRiderFitWatch hand 90 0 150
+226.80 shot fit_RiftStrider_orc_m_4_hands_side
+227.00 BSRiderFitWatch hip 60 -10 220
+227.40 shot fit_RiftStrider_orc_m_5_hip_side
+227.60 BSRiderFitWatch hip 0 -10 240
+228.00 shot fit_RiftStrider_orc_m_6_hip_behind
+228.10 BSRiderFitCheck rest_RiftStrider_orc_m
+228.20 BSRiderFitWatch body 90 -3 300
+228.30 BSDrive 0.53 0 0 3.2
+230.20 shot fit_RiftStrider_orc_m_7_trot_1
+230.25 BSRiderFitCheck trot_RiftStrider_orc_m
+230.65 shot fit_RiftStrider_orc_m_7_trot_2
+230.70 BSRiderFitCheck trot_RiftStrider_orc_m
+231.50 BSStop
+233.00 BSRiderFitWatch body 90 -3 300
+233.10 BSDrive 1.0 0 0 3.2
+235.00 shot fit_RiftStrider_orc_m_7_gallop_1
+235.05 BSRiderFitCheck gallop_RiftStrider_orc_m
+235.45 shot fit_RiftStrider_orc_m_7_gallop_2
+235.50 BSRiderFitCheck gallop_RiftStrider_orc_m
+236.30 BSStop
+237.80 BSRiderFitWatch body 90 -3 330
+237.90 BSJump
+238.35 shot fit_RiftStrider_orc_m_8_jump
+238.40 BSRiderFitCheck jump_RiftStrider_orc_m
+240.00 BSRiderFitWatchOff
+240.00 BSDismount
+241.70 quit

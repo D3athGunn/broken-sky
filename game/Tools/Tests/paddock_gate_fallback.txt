@@ -1,0 +1,28 @@
+# paddock-fence-001 (lane fx, 11 Dec 2026): on a level that has no gate of the paddock's own (the test level), the
+# paddock gate keeps the mesh of its row (SM_PaddockGate), and F at it opens the list as before. In the zone the thing
+# is the level's own gate and shows no mesh (Tools/Tests/paddock_gate_views.txt). About 12 seconds.
+# Run (from the game folder, under the GPU lock):
+#   python Tools/run_batch.py --name pfb --test paddock_gate_fallback --timeout 240 --keep "BSQuestExpect|paddock_gate|rror|script ran"
+0.5 BSUIScale 1.0
+0.7 BSNpcLog 1
+0.7 BSQuestLog 1
+1.1 BSNpcStart dawnglade
+1.3 BSNpcClass cl_knight
+1.5 BSQuestDone the_reeves_welcome
+1.6 BSQuestDone know_your_neighbours
+1.7 BSQuestDone supper_round
+1.8 BSCombatLevel 3
+2.0 BSQuestStart a_mount_of_your_own
+2.3 BSQuestCount a_mount_of_your_own o1 4
+3.0 BSQuestGoto ob_paddock_gate 1 250 0
+5.0 BSQuestExpectBody ob_paddock_gate 1 SM_PaddockGate
+5.2 BSQuestExpectBody ob_paddock_gate 1 own
+5.4 BSLook 0 -15
+6.4 shot pf_fallback_test_level
+6.8 BSQuestExpectReach ob_paddock_gate 1
+7.0 BSQuestExpectClick ob_paddock_gate 1
+7.4 BSQuestUse
+8.2 BSQuestExpectMountChoice 1
+8.4 BSQuestChoose 2
+9.0 BSQuestExpectMount WhiteStag
+10.0 quit

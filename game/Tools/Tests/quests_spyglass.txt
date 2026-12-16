@@ -1,0 +1,192 @@
+# The Long Look's spyglass as a view (server-004, 30 Nov 2026), once for each class. F at Ilyra's spyglass puts the
+# camera into the glass: a round lens with a brass rim, zoomed at the far sights. The wheel zooms between 4 and 26 degrees,
+# the mouse turns it within its limits, a sight held in the middle of the lens for 1.2 s counts and shows its line, F or
+# Escape leaves it. While it is open the hero stands, no key reaches a skill, the mount or the menu, and the HUD is away.
+# What to keep: every BSSpyglassExpect and BSQuestExpect "yes"; the two BSSpyglass status lines round the drags (the yaw
+# changes with the first and stops at its upper limit with the second).
+# TEST COMMANDS a player does not have: the class, BSQuestStart and BSQuestCount (the crate counted as delivered),
+# BSQuestGoto (he is put at the glass), BSSpyglassAim and BSSpyglassZoom (the glass is pointed for him; the first class
+# also turns it with the mouse's own code and zooms with the wheel's).
+# NOT PROVEN HERE: a person's hand on a real mouse.
+# Written by hand for server-004. About 90 seconds of game time, 14 pictures (Saved/Tests/quests_spyglass_*.png).
+# Run (PowerShell): python Tools/run_batch.py --name spyglass --test quests_spyglass --zone --timeout 600 --keep "BSSpyglassExpect|BSQuestExpect|BSSpyglass: open|BSCombatExpectMount"
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+# 1. The knight.
+1.6 BSQuestReset
+1.8 BSCombatClass cl_knight
+2.1 BSQuestStart the_long_look
+2.3 BSQuestCount the_long_look o1 1
+2.6 BSQuestGoto ob_spyglass 1 110 0
+5.2 shot quests_spyglass_01_at_the_glass
+5.6 BSUIKey F
+6.8 BSSpyglassExpect open 1
+6.9 BSSpyglassExpect view glass
+7.0 BSSpyglassExpect hud 0
+7.1 BSSpyglassExpect count 0
+7.3 BSSpyglass status
+7.5 shot quests_spyglass_02_the_glass_opens_beside_the_beacon
+# Nothing else moves the camera or the hero: W, a skill's key and the mount's key do nothing; the hero stands.
+7.9 BSDrive 1 0 0 1.5
+8.1 BSUIKey One
+8.3 BSUIKey H
+10.5 BSSpyglassExpect moved 5
+10.6 BSCombatExpectMount 0
+10.7 BSSpyglassExpect view glass
+# The wheel zooms: three notches in from 12 degrees is 12 x 0.82 x 0.82 x 0.82 = 6.62; out again, and to its ends.
+11.0 BSCamWheel 3
+11.5 BSSpyglassExpect fov 6.62
+11.7 shot quests_spyglass_03_zoomed_in
+12.0 BSCamWheel -3
+12.5 BSSpyglassExpect fov 12
+12.7 BSCamWheel -9
+13.3 BSSpyglassExpect fov 26
+13.5 shot quests_spyglass_04_zoomed_out
+13.8 BSCamWheel 12
+14.6 BSSpyglassExpect fov 4
+14.9 BSSpyglassZoom 12
+# The mouse turns it, and its limits hold: far to the right it stops at the limit.
+15.2 BSCamPress Left
+15.4 BSCamDragPixels 400 0 0.5
+16.3 BSCamRelease Left
+16.5 BSSpyglass status
+16.8 BSCamPress Left
+17.0 BSCamDragPixels 30000 0 1.0
+18.4 BSCamRelease Left
+18.6 BSSpyglass status
+18.8 shot quests_spyglass_05_at_its_right_limit
+# A sight beside the middle does not count; held in the middle it counts after 1.2 s, and its line is shown.
+19.1 BSSpyglassAim beacon 2.5 0
+21.1 BSSpyglassExpect found.beacon 0
+21.2 BSSpyglassExpect held none
+21.5 BSSpyglassAim beacon 0 0
+22.1 BSSpyglassExpect held beacon
+22.2 shot quests_spyglass_06_holding_the_beacon
+23.4 BSSpyglassExpect found.beacon 1
+23.5 BSQuestExpectCount the_long_look o2 1
+23.7 shot quests_spyglass_07_the_beacon_found
+# Escape leaves the glass and opens no menu; the HUD and the hero's own camera are back. F opens it again: the beacon is still found.
+24.2 BSUIKey Escape
+24.8 BSSpyglassExpect open 0
+24.9 BSSpyglassExpect view hero
+25.0 BSSpyglassExpect hud 1
+25.1 BSSpyglassExpect menu 0
+25.4 shot quests_spyglass_08_left_with_escape
+25.8 BSUIKey F
+27.0 BSSpyglassExpect open 1
+27.1 BSSpyglassExpect found.beacon 1
+27.2 BSSpyglassExpect count 1
+27.5 BSSpyglassAim fall 0 0
+29.4 BSSpyglassExpect found.fall 1
+29.6 shot quests_spyglass_09_the_great_fall
+29.9 BSSpyglassAim spire 0 0
+31.8 BSSpyglassExpect found.spire 1
+32.0 shot quests_spyglass_10_the_spire
+32.2 BSQuestExpectCount the_long_look o2 3
+32.3 BSQuestExpect the_long_look ready
+# F leaves it too.
+32.7 BSUIKey F
+33.3 BSSpyglassExpect open 0
+33.4 BSSpyglassExpect view hero
+33.5 BSSpyglassExpect hud 1
+# 2. The archer.
+34.1 BSQuestReset
+34.3 BSCombatClass cl_archer
+34.6 BSQuestStart the_long_look
+34.8 BSQuestCount the_long_look o1 1
+35.1 BSQuestGoto ob_spyglass 1 110 0
+37.7 BSUIKey F
+38.9 BSSpyglassExpect open 1
+39.0 BSSpyglassExpect view glass
+39.1 BSSpyglassExpect hud 0
+39.2 BSSpyglassExpect count 0
+39.5 BSSpyglassAim beacon 0 0
+41.4 BSSpyglassExpect found.beacon 1
+41.7 BSSpyglassAim fall 0 0
+43.6 BSSpyglassExpect found.fall 1
+43.9 BSSpyglassAim spire 0 0
+45.8 BSSpyglassExpect found.spire 1
+46.0 shot quests_spyglass_11_archer_all_three
+46.2 BSQuestExpectCount the_long_look o2 3
+46.3 BSQuestExpect the_long_look ready
+# F leaves it too.
+46.7 BSUIKey F
+47.3 BSSpyglassExpect open 0
+47.4 BSSpyglassExpect view hero
+47.5 BSSpyglassExpect hud 1
+# 3. The mage.
+48.1 BSQuestReset
+48.3 BSCombatClass cl_mage
+48.6 BSQuestStart the_long_look
+48.8 BSQuestCount the_long_look o1 1
+49.1 BSQuestGoto ob_spyglass 1 110 0
+51.7 BSUIKey F
+52.9 BSSpyglassExpect open 1
+53.0 BSSpyglassExpect view glass
+53.1 BSSpyglassExpect hud 0
+53.2 BSSpyglassExpect count 0
+53.5 BSSpyglassAim beacon 0 0
+55.4 BSSpyglassExpect found.beacon 1
+55.7 BSSpyglassAim fall 0 0
+57.6 BSSpyglassExpect found.fall 1
+57.9 BSSpyglassAim spire 0 0
+59.8 BSSpyglassExpect found.spire 1
+60.0 shot quests_spyglass_12_mage_all_three
+60.2 BSQuestExpectCount the_long_look o2 3
+60.3 BSQuestExpect the_long_look ready
+# F leaves it too.
+60.7 BSUIKey F
+61.3 BSSpyglassExpect open 0
+61.4 BSSpyglassExpect view hero
+61.5 BSSpyglassExpect hud 1
+# 4. The mender.
+62.1 BSQuestReset
+62.3 BSCombatClass cl_mender
+62.6 BSQuestStart the_long_look
+62.8 BSQuestCount the_long_look o1 1
+63.1 BSQuestGoto ob_spyglass 1 110 0
+65.7 BSUIKey F
+66.9 BSSpyglassExpect open 1
+67.0 BSSpyglassExpect view glass
+67.1 BSSpyglassExpect hud 0
+67.2 BSSpyglassExpect count 0
+67.5 BSSpyglassAim beacon 0 0
+69.4 BSSpyglassExpect found.beacon 1
+69.7 BSSpyglassAim fall 0 0
+71.6 BSSpyglassExpect found.fall 1
+71.9 BSSpyglassAim spire 0 0
+73.8 BSSpyglassExpect found.spire 1
+74.0 shot quests_spyglass_13_mender_all_three
+74.2 BSQuestExpectCount the_long_look o2 3
+74.3 BSQuestExpect the_long_look ready
+# F leaves it too.
+74.7 BSUIKey F
+75.3 BSSpyglassExpect open 0
+75.4 BSSpyglassExpect view hero
+75.5 BSSpyglassExpect hud 1
+# 5. The skirmisher.
+76.1 BSQuestReset
+76.3 BSCombatClass cl_skirmisher
+76.6 BSQuestStart the_long_look
+76.8 BSQuestCount the_long_look o1 1
+77.1 BSQuestGoto ob_spyglass 1 110 0
+79.7 BSUIKey F
+80.9 BSSpyglassExpect open 1
+81.0 BSSpyglassExpect view glass
+81.1 BSSpyglassExpect hud 0
+81.2 BSSpyglassExpect count 0
+81.5 BSSpyglassAim beacon 0 0
+83.4 BSSpyglassExpect found.beacon 1
+83.7 BSSpyglassAim fall 0 0
+85.6 BSSpyglassExpect found.fall 1
+85.9 BSSpyglassAim spire 0 0
+87.8 BSSpyglassExpect found.spire 1
+88.0 shot quests_spyglass_14_skirmisher_all_three
+88.2 BSQuestExpectCount the_long_look o2 3
+88.3 BSQuestExpect the_long_look ready
+# F leaves it too.
+88.7 BSUIKey F
+89.3 BSSpyglassExpect open 0
+89.4 BSSpyglassExpect view hero
+89.5 BSSpyglassExpect hud 1
+90.3 quit

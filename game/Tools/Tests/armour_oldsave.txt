@@ -1,0 +1,491 @@
+# armour-swap-light-001, L2: the saves from before the swap are read by the game after it. Written by
+# game/Tools/Items/armour_oldsave.py from the saves (game/Tools/Tests/saves/oldsave_*_pre_armour.sav) and the design's
+# rows: do not edit by hand. What each save must hold is worked out by that tool from the rule in words.
+# First, before EVERY run (the run writes into the slots): python Tools/Items/armour_oldsave.py --saves
+#   (a packaged build: python Tools/Items/armour_oldsave.py --saves --to <the build>/Windows/BrokenSky/Saved/SaveGames)
+# TEST COMMANDS a player does not have: BSSaveSlot, BSSaveLoad, BSSaveNow, BSSaveExpect, BSBagExpect, BSBagUnequip, BSBagTake.
+# The saves made from the two real ones (a full bag; no emblem; no worn part; the start set marked; a full purse) are named in the tool.
+# L_Zone is built on the machine and is not in Git. About 55 seconds of game time; two pictures.
+# Run: python Tools/run_batch.py --name armour_oldsave --test armour_oldsave --zone --timeout 420 --keep "BSBagExpect|BSSaveExpect|BSSaveLoad|BSSaveNow|the save|rror" --last 200
+# Read: every BSBagExpect and BSSaveExpect line ends in yes; the game's own lines "Items: the save ..." say each change;
+# no Error line; the two pictures (each hero's character window and bag after the save is read).
+1.00 BSUIScale 1.0
+1.10 BSUIHelpForget 0
+1.20 BSAIOnline 0
+# ---- Test_armour_old_mage: bag slot 2: it_wyrmscale_bracers -> it_wyrmscale_gloves; bag slot 4: it_guild_tabard -> it_guild_emblem; bag slot 6: it_dawnglade_tabard -> it_dawnglade_cloak; worn on the wrists: it_wyrmscale_bracers -> it_wyrmscale_gloves, worn on the hands; worn on the tabard: it_dawnglade_tabard -> it_dawnglade_cloak, worn on the back; start set: it_scribes_vest worn on the chest; start set: it_scribes_gloves, bag slot 1 (he wears it_wyrmscale_gloves); start set: it_scribes_trousers worn on the legs; start set: it_scribes_boots worn on the feet
+1.30 BSSaveSlot Test_armour_old_mage
+1.50 BSSaveLoad
+4.50 BSSaveExpect class cl_mage
+4.55 BSBagExpect worn.main_hand it_shardtip_staff
+4.60 BSBagExpect worn.off_hand none
+4.65 BSBagExpect worn.hands it_wyrmscale_gloves
+4.70 BSBagExpect worn.wrists none
+4.75 BSBagExpect worn.back it_dawnglade_cloak
+4.80 BSBagExpect worn.tabard none
+4.85 BSBagExpect worn.neck none
+4.90 BSBagExpect worn.belt none
+4.95 BSBagExpect worn.trinket none
+5.00 BSBagExpect worn.chest it_scribes_vest
+5.05 BSBagExpect worn.legs it_scribes_trousers
+5.10 BSBagExpect worn.feet it_scribes_boots
+5.15 BSBagExpect worn.ring none
+5.20 BSBagExpect count.it_dawnglade_tabard 0
+5.25 BSBagExpect waits.it_dawnglade_tabard 0
+5.30 BSBagExpect count.it_guild_tabard 0
+5.35 BSBagExpect waits.it_guild_tabard 0
+5.40 BSBagExpect count.it_wyrmscale_bracers 0
+5.45 BSBagExpect waits.it_wyrmscale_bracers 0
+5.50 BSBagExpect count.it_dawnglade_cloak 1
+5.55 BSBagExpect count.it_fieldhands_gloves 1
+5.60 BSBagExpect count.it_guild_emblem 1
+5.65 BSBagExpect count.it_road_biscuit 3
+5.70 BSBagExpect count.it_roadwardens_cloak 1
+5.75 BSBagExpect count.it_scribes_gloves 1
+5.80 BSBagExpect count.it_wyrmscale_gloves 1
+5.85 BSBagExpect slot.0 it_fieldhands_gloves
+5.90 BSBagExpect slot.1 it_scribes_gloves
+5.95 BSBagExpect slot.2 it_wyrmscale_gloves
+6.00 BSBagExpect slot.3 it_roadwardens_cloak
+6.05 BSBagExpect slot.4 it_guild_emblem
+6.10 BSBagExpect slot.5 none
+6.15 BSBagExpect slot.6 it_dawnglade_cloak
+6.20 BSBagExpect slot.7 it_road_biscuit*3
+6.25 BSBagExpect slot.8 none
+6.30 BSBagExpect slot.9 none
+6.35 BSBagExpect slot.10 none
+6.40 BSBagExpect slot.11 none
+6.45 BSBagExpect slot.12 none
+6.50 BSBagExpect slot.13 none
+6.55 BSBagExpect slot.14 none
+6.60 BSBagExpect slot.15 none
+6.65 BSBagExpect slot.16 none
+6.70 BSBagExpect slot.17 none
+6.75 BSBagExpect slot.18 none
+6.80 BSBagExpect slot.19 none
+6.85 BSBagExpect silver 60
+6.90 BSBagExpect used 7
+6.95 BSBagExpect waiting 0
+7.00 BSGear
+7.10 BSUIWindow character 1
+7.40 BSUIWindow bag 1
+9.10 shot armour_oldsave_mage
+10.10 BSUIWindow bag 0
+10.30 BSUIWindow character 0
+# ---- Test_armour_old_knight: bag slot 1: it_dawnglade_tabard -> it_dawnglade_cloak; bag slot 2: it_wyrmscale_bracers -> it_wyrmscale_gloves; bag slot 8: 1 x it_guild_tabard cannot become his it_guild_emblem, he has it; paid 3 silver; worn on the wrists: it_wyrmscale_bracers -> it_wyrmscale_gloves, bag slot 0 (the hands place is taken); worn on the tabard: 1 x it_guild_tabard cannot become his it_guild_emblem, he has it; paid 3 silver; start set: it_watchmans_jerkin worn on the chest; start set: it_watchmans_gloves, bag slot 3 (he wears it_fieldhands_gloves); start set: it_watchmans_breeches worn on the legs; start set: it_watchmans_boots worn on the feet
+10.60 BSSaveSlot Test_armour_old_knight
+10.80 BSSaveLoad
+13.80 BSSaveExpect class cl_knight
+13.85 BSBagExpect worn.main_hand it_watchmans_sword
+13.90 BSBagExpect worn.off_hand it_watchmans_shield
+13.95 BSBagExpect worn.hands it_fieldhands_gloves
+14.00 BSBagExpect worn.wrists none
+14.05 BSBagExpect worn.back it_roadwardens_cloak
+14.10 BSBagExpect worn.tabard none
+14.15 BSBagExpect worn.neck it_glowstone_pendant
+14.20 BSBagExpect worn.belt none
+14.25 BSBagExpect worn.trinket none
+14.30 BSBagExpect worn.chest it_watchmans_jerkin
+14.35 BSBagExpect worn.legs it_watchmans_breeches
+14.40 BSBagExpect worn.feet it_watchmans_boots
+14.45 BSBagExpect worn.ring none
+14.50 BSBagExpect count.it_dawnglade_tabard 0
+14.55 BSBagExpect waits.it_dawnglade_tabard 0
+14.60 BSBagExpect count.it_guild_tabard 0
+14.65 BSBagExpect waits.it_guild_tabard 0
+14.70 BSBagExpect count.it_wyrmscale_bracers 0
+14.75 BSBagExpect waits.it_wyrmscale_bracers 0
+14.80 BSBagExpect count.it_dawnglade_cloak 1
+14.85 BSBagExpect count.it_fieldhands_gloves 1
+14.90 BSBagExpect count.it_guild_emblem 1
+14.95 BSBagExpect count.it_minor_mending_draught 2
+15.00 BSBagExpect count.it_road_biscuit 3
+15.05 BSBagExpect count.it_roadwardens_cloak 1
+15.10 BSBagExpect count.it_watchmans_gloves 1
+15.15 BSBagExpect count.it_wyrmscale_gloves 2
+15.20 BSBagExpect slot.0 it_wyrmscale_gloves
+15.25 BSBagExpect slot.1 it_dawnglade_cloak
+15.30 BSBagExpect slot.2 it_wyrmscale_gloves
+15.35 BSBagExpect slot.3 it_watchmans_gloves
+15.40 BSBagExpect slot.4 none
+15.45 BSBagExpect slot.5 it_fieldhands_gloves
+15.50 BSBagExpect slot.6 it_roadwardens_cloak
+15.55 BSBagExpect slot.7 it_road_biscuit*3
+15.60 BSBagExpect slot.8 none
+15.65 BSBagExpect slot.9 it_guild_emblem
+15.70 BSBagExpect slot.10 none
+15.75 BSBagExpect slot.11 it_minor_mending_draught*2
+15.80 BSBagExpect slot.12 none
+15.85 BSBagExpect slot.13 none
+15.90 BSBagExpect slot.14 none
+15.95 BSBagExpect slot.15 none
+16.00 BSBagExpect slot.16 none
+16.05 BSBagExpect slot.17 none
+16.10 BSBagExpect slot.18 none
+16.15 BSBagExpect slot.19 none
+16.20 BSBagExpect silver 143
+16.25 BSBagExpect used 9
+16.30 BSBagExpect waiting 0
+16.35 BSGear
+16.45 BSUIWindow character 1
+16.75 BSUIWindow bag 1
+18.45 shot armour_oldsave_knight
+19.45 BSUIWindow bag 0
+19.65 BSUIWindow character 0
+# ---- once: the knight throws his start set's chest piece away and is saved; read again, he gets no second one,
+#      no second payment, and nothing else changes
+19.95 BSBagUnequip chest Done
+20.25 BSBagTake it_watchmans_jerkin 9
+20.55 BSSaveNow
+21.55 BSSaveLoad
+24.55 BSBagExpect worn.chest none
+24.60 BSBagExpect count.it_watchmans_jerkin 0
+24.65 BSBagExpect worn.hands it_fieldhands_gloves
+24.70 BSBagExpect worn.legs it_watchmans_breeches
+24.75 BSBagExpect worn.feet it_watchmans_boots
+24.80 BSBagExpect worn.back it_roadwardens_cloak
+24.85 BSBagExpect worn.wrists none
+24.90 BSBagExpect worn.tabard none
+24.95 BSBagExpect count.it_dawnglade_cloak 1
+25.00 BSBagExpect count.it_fieldhands_gloves 1
+25.05 BSBagExpect count.it_guild_emblem 1
+25.10 BSBagExpect count.it_minor_mending_draught 2
+25.15 BSBagExpect count.it_road_biscuit 3
+25.20 BSBagExpect count.it_roadwardens_cloak 1
+25.25 BSBagExpect count.it_watchmans_gloves 1
+25.30 BSBagExpect count.it_wyrmscale_gloves 2
+25.35 BSBagExpect silver 143
+25.40 BSBagExpect waiting 0
+# ---- Test_armour_old_full: bag slot 1: it_dawnglade_tabard -> it_dawnglade_cloak; bag slot 2: it_wyrmscale_bracers -> it_wyrmscale_gloves; bag slot 8: 1 x it_guild_tabard cannot become his it_guild_emblem, he has it; paid 3 silver; worn on the wrists: it_wyrmscale_bracers -> it_wyrmscale_gloves, bag slot 8 (the hands place is taken); worn on the tabard: 1 x it_guild_tabard cannot become his it_guild_emblem, he has it; paid 3 silver; start set: it_watchmans_jerkin worn on the chest; start set: it_watchmans_gloves, waits for room (he wears it_fieldhands_gloves); start set: it_watchmans_breeches worn on the legs; start set: it_watchmans_boots worn on the feet
+25.45 BSSaveSlot Test_armour_old_full
+25.65 BSSaveLoad
+28.65 BSSaveExpect class cl_knight
+28.70 BSBagExpect worn.main_hand it_watchmans_sword
+28.75 BSBagExpect worn.off_hand it_watchmans_shield
+28.80 BSBagExpect worn.hands it_fieldhands_gloves
+28.85 BSBagExpect worn.wrists none
+28.90 BSBagExpect worn.back it_roadwardens_cloak
+28.95 BSBagExpect worn.tabard none
+29.00 BSBagExpect worn.neck it_glowstone_pendant
+29.05 BSBagExpect worn.belt none
+29.10 BSBagExpect worn.trinket none
+29.15 BSBagExpect worn.chest it_watchmans_jerkin
+29.20 BSBagExpect worn.legs it_watchmans_breeches
+29.25 BSBagExpect worn.feet it_watchmans_boots
+29.30 BSBagExpect worn.ring none
+29.35 BSBagExpect count.it_dawnglade_tabard 0
+29.40 BSBagExpect waits.it_dawnglade_tabard 0
+29.45 BSBagExpect count.it_guild_tabard 0
+29.50 BSBagExpect waits.it_guild_tabard 0
+29.55 BSBagExpect count.it_wyrmscale_bracers 0
+29.60 BSBagExpect waits.it_wyrmscale_bracers 0
+29.65 BSBagExpect count.it_dawnglade_cloak 1
+29.70 BSBagExpect count.it_fieldhands_gloves 1
+29.75 BSBagExpect count.it_guild_emblem 1
+29.80 BSBagExpect count.it_minor_mending_draught 2
+29.85 BSBagExpect count.it_road_biscuit 3
+29.90 BSBagExpect count.it_roadwardens_cloak 1
+29.95 BSBagExpect count.it_watchmans_gloves 1
+30.00 BSBagExpect count.it_watchmans_sword 12
+30.05 BSBagExpect count.it_wyrmscale_gloves 2
+30.10 BSBagExpect slot.0 it_watchmans_sword
+30.15 BSBagExpect slot.1 it_dawnglade_cloak
+30.20 BSBagExpect slot.2 it_wyrmscale_gloves
+30.25 BSBagExpect slot.3 it_watchmans_sword
+30.30 BSBagExpect slot.4 it_watchmans_sword
+30.35 BSBagExpect slot.5 it_fieldhands_gloves
+30.40 BSBagExpect slot.6 it_roadwardens_cloak
+30.45 BSBagExpect slot.7 it_road_biscuit*3
+30.50 BSBagExpect slot.8 it_wyrmscale_gloves
+30.55 BSBagExpect slot.9 it_guild_emblem
+30.60 BSBagExpect slot.10 it_watchmans_sword
+30.65 BSBagExpect slot.11 it_minor_mending_draught*2
+30.70 BSBagExpect slot.12 it_watchmans_sword
+30.75 BSBagExpect slot.13 it_watchmans_sword
+30.80 BSBagExpect slot.14 it_watchmans_sword
+30.85 BSBagExpect slot.15 it_watchmans_sword
+30.90 BSBagExpect slot.16 it_watchmans_sword
+30.95 BSBagExpect slot.17 it_watchmans_sword
+31.00 BSBagExpect slot.18 it_watchmans_sword
+31.05 BSBagExpect slot.19 it_watchmans_sword
+31.10 BSBagExpect waits.it_watchmans_gloves 1
+31.15 BSBagExpect silver 143
+31.20 BSBagExpect used 20
+31.25 BSBagExpect waiting 1
+31.30 BSGear
+# ---- Test_armour_old_keeps: bag slot 1: it_dawnglade_tabard -> it_dawnglade_cloak; bag slot 2: it_wyrmscale_bracers -> it_wyrmscale_gloves; bag slot 8: it_guild_tabard -> it_guild_emblem; worn on the wrists: it_wyrmscale_bracers -> it_wyrmscale_gloves, waits for room (the hands place is taken); worn on the tabard: 1 x it_guild_tabard cannot become his it_guild_emblem, he has it; paid 3 silver; start set: it_watchmans_jerkin worn on the chest; start set: it_watchmans_gloves, waits for room (he wears it_fieldhands_gloves); start set: it_watchmans_breeches worn on the legs; start set: it_watchmans_boots worn on the feet
+31.40 BSSaveSlot Test_armour_old_keeps
+31.60 BSSaveLoad
+34.60 BSSaveExpect class cl_knight
+34.65 BSBagExpect worn.main_hand it_watchmans_sword
+34.70 BSBagExpect worn.off_hand it_watchmans_shield
+34.75 BSBagExpect worn.hands it_fieldhands_gloves
+34.80 BSBagExpect worn.wrists none
+34.85 BSBagExpect worn.back it_roadwardens_cloak
+34.90 BSBagExpect worn.tabard none
+34.95 BSBagExpect worn.neck it_glowstone_pendant
+35.00 BSBagExpect worn.belt none
+35.05 BSBagExpect worn.trinket none
+35.10 BSBagExpect worn.chest it_watchmans_jerkin
+35.15 BSBagExpect worn.legs it_watchmans_breeches
+35.20 BSBagExpect worn.feet it_watchmans_boots
+35.25 BSBagExpect worn.ring none
+35.30 BSBagExpect count.it_dawnglade_tabard 0
+35.35 BSBagExpect waits.it_dawnglade_tabard 0
+35.40 BSBagExpect count.it_guild_tabard 0
+35.45 BSBagExpect waits.it_guild_tabard 0
+35.50 BSBagExpect count.it_wyrmscale_bracers 0
+35.55 BSBagExpect waits.it_wyrmscale_bracers 0
+35.60 BSBagExpect count.it_dawnglade_cloak 1
+35.65 BSBagExpect count.it_fieldhands_gloves 1
+35.70 BSBagExpect count.it_guild_emblem 1
+35.75 BSBagExpect count.it_minor_mending_draught 2
+35.80 BSBagExpect count.it_road_biscuit 3
+35.85 BSBagExpect count.it_roadwardens_cloak 1
+35.90 BSBagExpect count.it_watchmans_gloves 1
+35.95 BSBagExpect count.it_watchmans_sword 13
+36.00 BSBagExpect count.it_wyrmscale_gloves 2
+36.05 BSBagExpect slot.0 it_watchmans_sword
+36.10 BSBagExpect slot.1 it_dawnglade_cloak
+36.15 BSBagExpect slot.2 it_wyrmscale_gloves
+36.20 BSBagExpect slot.3 it_watchmans_sword
+36.25 BSBagExpect slot.4 it_watchmans_sword
+36.30 BSBagExpect slot.5 it_fieldhands_gloves
+36.35 BSBagExpect slot.6 it_roadwardens_cloak
+36.40 BSBagExpect slot.7 it_road_biscuit*3
+36.45 BSBagExpect slot.8 it_guild_emblem
+36.50 BSBagExpect slot.9 it_watchmans_sword
+36.55 BSBagExpect slot.10 it_watchmans_sword
+36.60 BSBagExpect slot.11 it_minor_mending_draught*2
+36.65 BSBagExpect slot.12 it_watchmans_sword
+36.70 BSBagExpect slot.13 it_watchmans_sword
+36.75 BSBagExpect slot.14 it_watchmans_sword
+36.80 BSBagExpect slot.15 it_watchmans_sword
+36.85 BSBagExpect slot.16 it_watchmans_sword
+36.90 BSBagExpect slot.17 it_watchmans_sword
+36.95 BSBagExpect slot.18 it_watchmans_sword
+37.00 BSBagExpect slot.19 it_watchmans_sword
+37.05 BSBagExpect waits.it_watchmans_gloves 1
+37.10 BSBagExpect waits.it_wyrmscale_gloves 1
+37.15 BSBagExpect silver 140
+37.20 BSBagExpect used 20
+37.25 BSBagExpect waiting 2
+37.30 BSGear
+# ---- Test_armour_old_noworn: bag slot 2: it_wyrmscale_bracers -> it_wyrmscale_gloves; bag slot 4: it_guild_tabard -> it_guild_emblem; bag slot 6: it_dawnglade_tabard -> it_dawnglade_cloak; start set: it_scribes_vest worn on the chest; start set: it_scribes_gloves worn on the hands; start set: it_scribes_trousers worn on the legs; start set: it_scribes_boots worn on the feet
+37.40 BSSaveSlot Test_armour_old_noworn
+37.60 BSSaveLoad
+40.60 BSSaveExpect class cl_mage
+40.65 BSBagExpect worn.main_hand it_shardtip_staff
+40.70 BSBagExpect worn.off_hand none
+40.75 BSBagExpect worn.hands it_scribes_gloves
+40.80 BSBagExpect worn.wrists none
+40.85 BSBagExpect worn.back none
+40.90 BSBagExpect worn.tabard none
+40.95 BSBagExpect worn.neck none
+41.00 BSBagExpect worn.belt none
+41.05 BSBagExpect worn.trinket none
+41.10 BSBagExpect worn.chest it_scribes_vest
+41.15 BSBagExpect worn.legs it_scribes_trousers
+41.20 BSBagExpect worn.feet it_scribes_boots
+41.25 BSBagExpect worn.ring none
+41.30 BSBagExpect count.it_dawnglade_tabard 0
+41.35 BSBagExpect waits.it_dawnglade_tabard 0
+41.40 BSBagExpect count.it_guild_tabard 0
+41.45 BSBagExpect waits.it_guild_tabard 0
+41.50 BSBagExpect count.it_wyrmscale_bracers 0
+41.55 BSBagExpect waits.it_wyrmscale_bracers 0
+41.60 BSBagExpect count.it_dawnglade_cloak 1
+41.65 BSBagExpect count.it_fieldhands_gloves 1
+41.70 BSBagExpect count.it_guild_emblem 1
+41.75 BSBagExpect count.it_road_biscuit 3
+41.80 BSBagExpect count.it_roadwardens_cloak 1
+41.85 BSBagExpect count.it_wyrmscale_gloves 1
+41.90 BSBagExpect slot.0 it_fieldhands_gloves
+41.95 BSBagExpect slot.1 none
+42.00 BSBagExpect slot.2 it_wyrmscale_gloves
+42.05 BSBagExpect slot.3 it_roadwardens_cloak
+42.10 BSBagExpect slot.4 it_guild_emblem
+42.15 BSBagExpect slot.5 none
+42.20 BSBagExpect slot.6 it_dawnglade_cloak
+42.25 BSBagExpect slot.7 it_road_biscuit*3
+42.30 BSBagExpect slot.8 none
+42.35 BSBagExpect slot.9 none
+42.40 BSBagExpect slot.10 none
+42.45 BSBagExpect slot.11 none
+42.50 BSBagExpect slot.12 none
+42.55 BSBagExpect slot.13 none
+42.60 BSBagExpect slot.14 none
+42.65 BSBagExpect slot.15 none
+42.70 BSBagExpect slot.16 none
+42.75 BSBagExpect slot.17 none
+42.80 BSBagExpect slot.18 none
+42.85 BSBagExpect slot.19 none
+42.90 BSBagExpect silver 60
+42.95 BSBagExpect used 6
+43.00 BSBagExpect waiting 0
+43.05 BSGear
+# ---- Test_armour_old_noworn_knight: bag slot 1: it_dawnglade_tabard -> it_dawnglade_cloak; bag slot 2: it_wyrmscale_bracers -> it_wyrmscale_gloves; bag slot 8: 1 x it_guild_tabard cannot become his it_guild_emblem, he has it; paid 3 silver; start set: it_watchmans_jerkin worn on the chest; start set: it_watchmans_gloves worn on the hands; start set: it_watchmans_breeches worn on the legs; start set: it_watchmans_boots worn on the feet
+43.15 BSSaveSlot Test_armour_old_noworn_knight
+43.35 BSSaveLoad
+46.35 BSSaveExpect class cl_knight
+46.40 BSBagExpect worn.main_hand it_watchmans_sword
+46.45 BSBagExpect worn.off_hand it_watchmans_shield
+46.50 BSBagExpect worn.hands it_watchmans_gloves
+46.55 BSBagExpect worn.wrists none
+46.60 BSBagExpect worn.back none
+46.65 BSBagExpect worn.tabard none
+46.70 BSBagExpect worn.neck none
+46.75 BSBagExpect worn.belt none
+46.80 BSBagExpect worn.trinket none
+46.85 BSBagExpect worn.chest it_watchmans_jerkin
+46.90 BSBagExpect worn.legs it_watchmans_breeches
+46.95 BSBagExpect worn.feet it_watchmans_boots
+47.00 BSBagExpect worn.ring none
+47.05 BSBagExpect count.it_dawnglade_tabard 0
+47.10 BSBagExpect waits.it_dawnglade_tabard 0
+47.15 BSBagExpect count.it_guild_tabard 0
+47.20 BSBagExpect waits.it_guild_tabard 0
+47.25 BSBagExpect count.it_wyrmscale_bracers 0
+47.30 BSBagExpect waits.it_wyrmscale_bracers 0
+47.35 BSBagExpect count.it_dawnglade_cloak 1
+47.40 BSBagExpect count.it_fieldhands_gloves 1
+47.45 BSBagExpect count.it_guild_emblem 1
+47.50 BSBagExpect count.it_minor_mending_draught 2
+47.55 BSBagExpect count.it_road_biscuit 3
+47.60 BSBagExpect count.it_roadwardens_cloak 1
+47.65 BSBagExpect count.it_wyrmscale_gloves 1
+47.70 BSBagExpect slot.0 none
+47.75 BSBagExpect slot.1 it_dawnglade_cloak
+47.80 BSBagExpect slot.2 it_wyrmscale_gloves
+47.85 BSBagExpect slot.3 none
+47.90 BSBagExpect slot.4 none
+47.95 BSBagExpect slot.5 it_fieldhands_gloves
+48.00 BSBagExpect slot.6 it_roadwardens_cloak
+48.05 BSBagExpect slot.7 it_road_biscuit*3
+48.10 BSBagExpect slot.8 none
+48.15 BSBagExpect slot.9 it_guild_emblem
+48.20 BSBagExpect slot.10 none
+48.25 BSBagExpect slot.11 it_minor_mending_draught*2
+48.30 BSBagExpect slot.12 none
+48.35 BSBagExpect slot.13 none
+48.40 BSBagExpect slot.14 none
+48.45 BSBagExpect slot.15 none
+48.50 BSBagExpect slot.16 none
+48.55 BSBagExpect slot.17 none
+48.60 BSBagExpect slot.18 none
+48.65 BSBagExpect slot.19 none
+48.70 BSBagExpect silver 140
+48.75 BSBagExpect used 7
+48.80 BSBagExpect waiting 0
+48.85 BSGear
+# ---- Test_armour_old_marked: bag slot 2: it_wyrmscale_bracers -> it_wyrmscale_gloves; bag slot 6: it_dawnglade_tabard -> it_dawnglade_cloak; waiting: it_guild_tabard -> it_guild_emblem; waiting: 1 x it_guild_tabard cannot become his it_guild_emblem, he has it; paid 3 silver; the save says "start_armour": no start set is given
+48.95 BSSaveSlot Test_armour_old_marked
+49.15 BSSaveLoad
+52.15 BSSaveExpect class cl_mage
+52.20 BSBagExpect worn.main_hand it_shardtip_staff
+52.25 BSBagExpect worn.off_hand none
+52.30 BSBagExpect worn.hands none
+52.35 BSBagExpect worn.wrists none
+52.40 BSBagExpect worn.back none
+52.45 BSBagExpect worn.tabard none
+52.50 BSBagExpect worn.neck none
+52.55 BSBagExpect worn.belt none
+52.60 BSBagExpect worn.trinket none
+52.65 BSBagExpect worn.chest none
+52.70 BSBagExpect worn.legs none
+52.75 BSBagExpect worn.feet none
+52.80 BSBagExpect worn.ring none
+52.85 BSBagExpect count.it_dawnglade_tabard 0
+52.90 BSBagExpect waits.it_dawnglade_tabard 0
+52.95 BSBagExpect count.it_guild_tabard 0
+53.00 BSBagExpect waits.it_guild_tabard 0
+53.05 BSBagExpect count.it_wyrmscale_bracers 0
+53.10 BSBagExpect waits.it_wyrmscale_bracers 0
+53.15 BSBagExpect count.it_dawnglade_cloak 1
+53.20 BSBagExpect count.it_fieldhands_gloves 1
+53.25 BSBagExpect count.it_guild_emblem 1
+53.30 BSBagExpect count.it_road_biscuit 3
+53.35 BSBagExpect count.it_roadwardens_cloak 1
+53.40 BSBagExpect count.it_watchmans_sword 15
+53.45 BSBagExpect count.it_wyrmscale_gloves 1
+53.50 BSBagExpect slot.0 it_fieldhands_gloves
+53.55 BSBagExpect slot.1 it_watchmans_sword
+53.60 BSBagExpect slot.2 it_wyrmscale_gloves
+53.65 BSBagExpect slot.3 it_roadwardens_cloak
+53.70 BSBagExpect slot.4 it_watchmans_sword
+53.75 BSBagExpect slot.5 it_watchmans_sword
+53.80 BSBagExpect slot.6 it_dawnglade_cloak
+53.85 BSBagExpect slot.7 it_road_biscuit*3
+53.90 BSBagExpect slot.8 it_watchmans_sword
+53.95 BSBagExpect slot.9 it_watchmans_sword
+54.00 BSBagExpect slot.10 it_watchmans_sword
+54.05 BSBagExpect slot.11 it_watchmans_sword
+54.10 BSBagExpect slot.12 it_watchmans_sword
+54.15 BSBagExpect slot.13 it_watchmans_sword
+54.20 BSBagExpect slot.14 it_watchmans_sword
+54.25 BSBagExpect slot.15 it_watchmans_sword
+54.30 BSBagExpect slot.16 it_watchmans_sword
+54.35 BSBagExpect slot.17 it_watchmans_sword
+54.40 BSBagExpect slot.18 it_watchmans_sword
+54.45 BSBagExpect slot.19 it_watchmans_sword
+54.50 BSBagExpect waits.it_guild_emblem 1
+54.55 BSBagExpect silver 63
+54.60 BSBagExpect used 20
+54.65 BSBagExpect waiting 1
+54.70 BSGear
+# ---- Test_armour_old_rich: bag slot 1: it_dawnglade_tabard -> it_dawnglade_cloak; bag slot 2: it_wyrmscale_bracers -> it_wyrmscale_gloves; bag slot 8: 1 x it_guild_tabard cannot become his it_guild_emblem, he has it; paid 3 silver; worn on the wrists: it_wyrmscale_bracers -> it_wyrmscale_gloves, bag slot 0 (the hands place is taken); worn on the tabard: 1 x it_guild_tabard cannot become his it_guild_emblem, he has it; paid 3 silver; start set: it_watchmans_jerkin worn on the chest; start set: it_watchmans_gloves, bag slot 3 (he wears it_fieldhands_gloves); start set: it_watchmans_breeches worn on the legs; start set: it_watchmans_boots worn on the feet
+54.80 BSSaveSlot Test_armour_old_rich
+55.00 BSSaveLoad
+58.00 BSSaveExpect class cl_knight
+58.05 BSBagExpect worn.main_hand it_watchmans_sword
+58.10 BSBagExpect worn.off_hand it_watchmans_shield
+58.15 BSBagExpect worn.hands it_fieldhands_gloves
+58.20 BSBagExpect worn.wrists none
+58.25 BSBagExpect worn.back it_roadwardens_cloak
+58.30 BSBagExpect worn.tabard none
+58.35 BSBagExpect worn.neck it_glowstone_pendant
+58.40 BSBagExpect worn.belt none
+58.45 BSBagExpect worn.trinket none
+58.50 BSBagExpect worn.chest it_watchmans_jerkin
+58.55 BSBagExpect worn.legs it_watchmans_breeches
+58.60 BSBagExpect worn.feet it_watchmans_boots
+58.65 BSBagExpect worn.ring none
+58.70 BSBagExpect count.it_dawnglade_tabard 0
+58.75 BSBagExpect waits.it_dawnglade_tabard 0
+58.80 BSBagExpect count.it_guild_tabard 0
+58.85 BSBagExpect waits.it_guild_tabard 0
+58.90 BSBagExpect count.it_wyrmscale_bracers 0
+58.95 BSBagExpect waits.it_wyrmscale_bracers 0
+59.00 BSBagExpect count.it_dawnglade_cloak 1
+59.05 BSBagExpect count.it_fieldhands_gloves 1
+59.10 BSBagExpect count.it_guild_emblem 1
+59.15 BSBagExpect count.it_minor_mending_draught 2
+59.20 BSBagExpect count.it_road_biscuit 3
+59.25 BSBagExpect count.it_roadwardens_cloak 1
+59.30 BSBagExpect count.it_watchmans_gloves 1
+59.35 BSBagExpect count.it_wyrmscale_gloves 2
+59.40 BSBagExpect slot.0 it_wyrmscale_gloves
+59.45 BSBagExpect slot.1 it_dawnglade_cloak
+59.50 BSBagExpect slot.2 it_wyrmscale_gloves
+59.55 BSBagExpect slot.3 it_watchmans_gloves
+59.60 BSBagExpect slot.4 none
+59.65 BSBagExpect slot.5 it_fieldhands_gloves
+59.70 BSBagExpect slot.6 it_roadwardens_cloak
+59.75 BSBagExpect slot.7 it_road_biscuit*3
+59.80 BSBagExpect slot.8 none
+59.85 BSBagExpect slot.9 it_guild_emblem
+59.90 BSBagExpect slot.10 none
+59.95 BSBagExpect slot.11 it_minor_mending_draught*2
+60.00 BSBagExpect slot.12 none
+60.05 BSBagExpect slot.13 none
+60.10 BSBagExpect slot.14 none
+60.15 BSBagExpect slot.15 none
+60.20 BSBagExpect slot.16 none
+60.25 BSBagExpect slot.17 none
+60.30 BSBagExpect slot.18 none
+60.35 BSBagExpect slot.19 none
+60.40 BSBagExpect silver 100000000
+60.45 BSBagExpect used 9
+60.50 BSBagExpect waiting 0
+60.55 BSGear
+60.65 BSSaveSlot none
+61.05 quit

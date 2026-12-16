@@ -1,0 +1,39 @@
+# The road and the cliffs, round 10 of the look, part 3. Written by Tools/Look/make_look10_ground_files.py; no checks: the pictures are the result (Saved/Tests/<name>_*.png).
+# Run: cp Tools/Look/tests/look_ground10*.txt Tools/Tests/ ; python Tools/run_batch.py --name ground10 --test look_ground10 --zone --timeout 600 --keep "^BSPerf|^BSWhere"
+# One BSPerf line, on the ride.
+# the road on foot, as the tour's picture 06: calm pale earth, two faint tracks, pebbles at the edges and in patches
+6.0  BSTeleport -60000 34500 3222 -11.7
+9.4  BSLook -11.7 -6
+13.0  BSWhere
+13.4  shot look_ground10_01_on_the_riftway
+# the same place, looking down at the road before the hero's feet
+14.0  BSLook -11.7 -32
+17.0  shot look_ground10_02_the_road_at_the_feet
+# across the road: its edge into the grass
+17.6  BSLook 78.3 -22
+20.6  shot look_ground10_03_the_roads_edge
+# the ride, as the tour's picture 07 (job 13: an even field of pebbles; before round 9: long ruled seams): the rider and his shadow on the road
+21.2  BSLook -11.7 -6
+21.8  BSMount
+24.8  BSDrive 1 0 0 10
+25.3  BSPerf 5
+29.3  shot look_ground10_04_galloping_to_highcrown
+35.5  BSMount
+# the rift's floor, as the tour's picture 14 and the photo lane's still 04: the walls' faces
+38.0  BSTeleport 65394 -3068 -9074 325.5
+41.4  BSLook 325.5 14
+45.0  BSWhere
+45.4  shot look_ground10_05_the_rift_floor_to_the_fall
+# one wall square on, then the other, from the floor: beds, and the stone's finer reading near the eye
+46.0  BSLook 55.5 8
+49.0  shot look_ground10_06_the_rifts_wall_to_the_right
+49.6  BSLook 235.5 8
+52.6  shot look_ground10_07_the_rifts_wall_to_the_left
+# the walls from a distance: the rift from beside the watchtower, and the mountain's rock from the ledge
+53.2  BSTeleport 50 23150 6752 -26.7
+56.6  BSLook -26.7 -1.9
+60.6  shot look_ground10_08_beside_the_watchtower
+61.2  BSTeleport -90250 -45500 25237 7.9
+64.6  BSLook 7.9 -8.9
+68.6  shot look_ground10_09_the_ledge
+69.5  quit

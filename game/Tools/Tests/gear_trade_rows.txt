@@ -1,0 +1,46 @@
+# dreamer-001, step 2: the trader window's last row has its room. Tools/Tests/shields_traders.txt (shields-001) with
+# the pointer one row higher: a list that scrolls now shows six wares and the line "the wheel shows the rest" under them,
+# so the same wares sit one row up. Before: shields_traders' pictures; after: these.
+# Run: python Tools/run_batch.py --name gear_trade_rows --test gear_trade_rows --zone --timeout 600 --keep 'BSUIWheel|BSUIHover|NO SUCH|rror'
+# Read: every picture saved; the line under the last row, clear of it; each shield's row and tooltip.
+0.60 BSAIClear
+0.70 BSUIScale 1.0
+0.80 BSUIHelpForget 0
+0.90 BSCombatClass cl_knight
+1.00 BSBody human m cl_knight
+1.10 BSCombatLevel 8
+1.20 BSBagMoney 300
+# ---- bolka: 11 wares; at the end of the list the window shows it_watchmans_shield, it_greenband_shield
+1.50 BSUIHover off 0 0
+1.70 BSNpcGoto bolka 280
+7.70 BSNpcTalk bolka
+9.20 BSUIWheel vendor 0.5 0.4 -30
+10.00 BSUIState
+10.40 shot gear_trade_rows_bolka_end
+10.70 BSUIHover vendor 0.5 0.355
+11.60 BSUIState
+12.00 shot gear_trade_rows_bolka_watchmans_shield
+12.30 BSUIHover vendor 0.5 0.439
+13.20 BSUIState
+13.60 shot gear_trade_rows_bolka_greenband_shield
+13.90 BSUIHover off 0 0
+14.10 BSUIKey Escape
+# ---- quillane: 26 wares; at the end of the list the window shows it_crossbound_kite, it_paleleaf_ward, it_tidegrasp_shield
+14.40 BSUIHover off 0 0
+14.60 BSNpcGoto quillane 280
+20.60 BSNpcTalk quillane
+22.10 BSUIWheel vendor 0.5 0.4 -30
+22.90 BSUIState
+23.30 shot gear_trade_rows_quillane_end
+23.60 BSUIHover vendor 0.5 0.439
+24.50 BSUIState
+24.90 shot gear_trade_rows_quillane_crossbound_kite
+25.20 BSUIHover vendor 0.5 0.523
+26.10 BSUIState
+26.50 shot gear_trade_rows_quillane_paleleaf_ward
+26.80 BSUIHover vendor 0.5 0.606
+27.70 BSUIState
+28.10 shot gear_trade_rows_quillane_tidegrasp_shield
+28.40 BSUIHover off 0 0
+28.60 BSUIKey Escape
+29.10 quit

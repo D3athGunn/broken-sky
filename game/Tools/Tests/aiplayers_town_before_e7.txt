@@ -1,0 +1,127 @@
+# The town test with piece E7's switches off from the start (BSAIBeforeE7 1): the same binary, the code as it answered
+# before E7, to tell E7's part in the town's lines from the test's own noise (piece E7 (5), round e7d). Otherwise
+# aiplayers_town.txt line for line; its Expect lines are that script's.
+# Run: python Tools/run_batch.py --name town_before_e7 --test aiplayers_town_before_e7 --zone --timeout 900 --keep "BSAIExpect|rror" --last 40
+1.9 BSAIBeforeE7 1
+2.0 BSAIChatLog 0
+3.0 BSAIWatchOff
+3.1 BSAITownLife 0
+3.5 BSAITeleportXY -137500 52500
+3.7 BSAIFace -21
+4.0 BSAIFastForward 600
+12.0 BSAITown before
+13.0 BSAITeleportXY -136700 52400
+13.2 BSAILookFrom -136700 52400 420 -136450 55600 80
+17.0 BSAITown before_market_row
+17.5 shot aiplayers_town_before_market_row
+18.0 BSAITeleportXY -137800 55000
+18.2 BSAILookFrom -137800 55000 520 -138400 50800 120
+22.0 BSAITown before_square
+22.5 shot aiplayers_town_before_square
+23.0 BSAITeleportXY -137900 50800
+23.2 BSAILookFrom -137900 50800 380 -138500 47600 200
+27.0 BSAITown before_inn
+27.5 shot aiplayers_town_before_inn
+28.0 BSAIWatchOff
+28.2 BSAITeleportXY -137500 52500
+28.4 BSAIFace -21
+28.6 BSLook -21 -8
+30.0 BSAIStats 1
+50.0 BSAIStats 1
+50.2 BSPerf 8
+59.0 BSAILevel full
+66.0 BSAIStats 1
+74.0 BSAIStats 1
+74.2 BSAILevel auto
+80.0 BSAITeleportXY 86000 -37600
+80.2 BSAILookFrom 86000 -37600 500 89800 -38600 150
+95.0 BSAITown before_gate_court
+95.5 shot aiplayers_town_before_gate_court_from_the_gate
+96.0 BSAITeleportXY 90600 -38900
+96.2 BSAILookFrom 90600 -38900 650 85800 -37300 100
+101.0 BSAITown before_gate_court_west
+101.5 shot aiplayers_town_before_gate_court_to_the_gate
+105.0 BSAIWatchOff
+105.1 BSAITownLife 1
+105.5 BSAITeleportXY -137500 52500
+105.7 BSAIFace -21
+106.0 BSAIFastForward 600
+114.0 BSAITown after_m1
+114.2 BSAIExpectCrowd after_m1
+115.0 BSAITeleportXY -136700 52400
+115.2 BSAILookFrom -136700 52400 420 -136450 55600 80
+119.0 BSAIExpectTown after_m1_market_row
+119.5 shot aiplayers_town_after_m1_market_row
+120.0 BSAITeleportXY -137800 55000
+120.2 BSAILookFrom -137800 55000 520 -138400 50800 120
+124.0 BSAIExpectTown after_m1_square
+124.2 BSAIExpectClearView
+124.5 shot aiplayers_town_after_m1_square
+125.0 BSAITeleportXY -137900 50800
+125.2 BSAILookFrom -137900 50800 380 -138500 47600 200
+129.0 BSAIExpectTown after_m1_inn
+129.5 shot aiplayers_town_after_m1_inn
+130.0 BSAIWatchOff
+130.2 BSAITeleportXY -137500 52500
+130.4 BSAIFace -21
+130.6 BSLook -21 -8
+132.0 BSAIStats 1
+152.0 BSAIStats 1
+152.2 BSPerf 8
+161.0 BSAILevel full
+168.0 BSAIStats 1
+176.0 BSAIStats 1
+176.2 BSAILevel auto
+182.0 BSAITeleportXY 86000 -37600
+182.2 BSAILookFrom 86000 -37600 500 89800 -38600 150
+197.0 BSAIExpectTown after_m1_gate_court
+197.5 shot aiplayers_town_after_m1_gate_court_from_the_gate
+198.0 BSAITeleportXY 90600 -38900
+198.2 BSAILookFrom 90600 -38900 650 85800 -37300 100
+203.0 BSAIExpectTown after_m1_gate_court_west
+203.5 shot aiplayers_town_after_m1_gate_court_to_the_gate
+204.0 BSAIFastForward 150
+211.8 BSAIExpectCrowd after_m2
+212.0 BSAIExpectTown after_m2_gate_court_west
+212.5 shot aiplayers_town_after_m2_gate_court_to_the_gate
+213.0 BSAITeleportXY 86000 -37600
+213.2 BSAILookFrom 86000 -37600 500 89800 -38600 150
+218.0 BSAIExpectTown after_m2_gate_court
+218.5 shot aiplayers_town_after_m2_gate_court_from_the_gate
+219.0 BSAITeleportXY -136700 52400
+219.2 BSAILookFrom -136700 52400 420 -136450 55600 80
+234.0 BSAIExpectTown after_m2_market_row
+234.5 shot aiplayers_town_after_m2_market_row
+235.0 BSAITeleportXY -137800 55000
+235.2 BSAILookFrom -137800 55000 520 -138400 50800 120
+239.0 BSAIExpectTown after_m2_square
+239.2 BSAIExpectClearView
+239.5 shot aiplayers_town_after_m2_square
+240.0 BSAITeleportXY -137900 50800
+240.2 BSAILookFrom -137900 50800 380 -138500 47600 200
+244.0 BSAIExpectTown after_m2_inn
+244.5 shot aiplayers_town_after_m2_inn
+245.0 BSAIFastForward 150
+252.8 BSAIExpectCrowd after_m3
+253.0 BSAIExpectTown after_m3_inn
+253.5 shot aiplayers_town_after_m3_inn
+254.0 BSAITeleportXY -137800 55000
+254.2 BSAILookFrom -137800 55000 520 -138400 50800 120
+258.0 BSAIExpectTown after_m3_square
+258.2 BSAIExpectClearView
+258.5 shot aiplayers_town_after_m3_square
+259.0 BSAITeleportXY -136700 52400
+259.2 BSAILookFrom -136700 52400 420 -136450 55600 80
+263.0 BSAIExpectTown after_m3_market_row
+263.5 shot aiplayers_town_after_m3_market_row
+264.0 BSAITeleportXY 86000 -37600
+264.2 BSAILookFrom 86000 -37600 500 89800 -38600 150
+279.0 BSAIExpectTown after_m3_gate_court
+279.5 shot aiplayers_town_after_m3_gate_court_from_the_gate
+280.0 BSAITeleportXY 90600 -38900
+280.2 BSAILookFrom 90600 -38900 650 85800 -37300 100
+285.0 BSAIExpectTown after_m3_gate_court_west
+285.5 shot aiplayers_town_after_m3_gate_court_to_the_gate
+286.0 BSAITown after_at_the_end
+287.0 BSAIWatchOff
+288.0 quit

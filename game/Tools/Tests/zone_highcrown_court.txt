@@ -1,0 +1,75 @@
+# Gate Court as a city's first square (the Highcrown lane, 21 Nov). Written by SourceArt/Highcrown/source/scripts/hc_layout.py
+# from the layout, so it follows the terrain: after_terrain.py writes it again.
+# The hero is mounted and put where a rider would be; the camera is behind him.
+# 01 through the gate: the fountain in the court's middle, the stalls' awnings behind it, the blue banners up Gate Street, the stair and its arch
+# 02 the court's middle: the paving's rings and bands, the wheel stones, the fountain and its trees; the way on reads at once
+# 03 the market: six stalls on the east rim with their goods, crates between them, pennants over them, the provisioner's barrows
+# 04 the stair's foot: two tall blue banners on its piers, every tread's dark nosing, the worn strip up the middle, the arch at the head
+# 05 half way up: the treads under the hooves, the arch with its gilded spike and its banner against the sky
+# 06 at the top looking back: the stair down, the banners, the court's plan from above, the gate
+# 07 the court looking back: the benches against the garden walls, the two carts, moss at the gatehouse's foot
+# 08 the thumbnail's frame (photo camera); 09 down the great stair over the roofs; 10 to 12 close: the apricot stalls,
+# a flower bed with its trees on the court's rim, the great stair's flank (the fourth round's dressing, photo camera)
+# Look for: a thing that floats or is sunk, a stall with its back to the court, an inlay that flickers against the paving,
+# a banner hanging through a wall, the hero stopped by something where he is put.
+# Run: python Tools/run_batch.py --name highcrown_court --test zone_highcrown_court --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+# (BSPerf here is beside other games: a frame rate counts only with --alone.)
+# Pictures: Saved/Tests/zone_highcrown_court_*.png.
+0.5   BSUIScale 1.0
+3.0   BSTeleport 84900 -37250 17611 -6.0
+4.0   BSMount
+7.0   BSLook -6.0 2
+7.5   BSWhere
+7.8   shot zone_highcrown_court_01_through_the_gate
+8.4   BSTeleport 86777 -37217 17611 -16.8
+11.4  BSLook -16.8 4
+11.6  BSPerf 3
+15.1  BSWhere
+15.4  shot zone_highcrown_court_02_the_courts_middle
+16.0  BSTeleport 87576 -37767 17611 -34.8
+19.0  BSLook -34.8 0
+19.5  BSWhere
+19.8  shot zone_highcrown_court_03_the_market
+20.4  BSTeleport 92165 -39112 17741 -12.8
+23.4  BSLook -12.8 16
+23.9  BSWhere
+24.2  shot zone_highcrown_court_04_the_stairs_foot
+24.8  BSTeleport 96376 -39990 19350 -12.8
+27.8  BSLook -12.8 14
+28.3  BSWhere
+28.6  shot zone_highcrown_court_05_half_way_up
+29.2  BSTeleport 99422 -41024 20850 167.2
+32.2  BSLook 167.2 -14
+32.7  BSWhere
+33.0  shot zone_highcrown_court_06_at_the_top_looking_back
+33.6  BSTeleport 89832 -38816 17611 163.2
+36.6  BSLook 163.2 2
+37.1  BSWhere
+37.4  shot zone_highcrown_court_07_the_court_looking_back
+38.0  BSTeleport 88264 -36992 17611 -85.1
+41.0  BSPhotoCam 87626 -36641 17551 -45.1 6.6 0 72
+41.2  BSPhotoLookAtHero 0 0.70 0.68
+41.6  BSWhere
+42.0  shot zone_highcrown_court_08_the_thumbnail
+42.6  BSPhotoOff
+43.2  BSTeleport 99234 -40724 20850 167.2
+46.2  BSPhotoCam 98941 -40658 20920 167.2 -24.4 0 74
+46.8  BSWhere
+47.2  shot zone_highcrown_court_09_down_the_stair_over_the_roofs
+47.8  BSPhotoOff
+48.4  BSTeleport 88042 -39294 17611 -138.7
+51.4  BSPhotoCam 87816 -39493 17531 -138.7 -2.9 0 68
+52.0  BSWhere
+52.4  shot zone_highcrown_court_10_close_the_apricot_stalls
+53.0  BSPhotoOff
+53.6  BSTeleport 87094 -39104 17611 -114.4
+56.6  BSPhotoCam 86970 -39378 17521 -114.4 -5.8 0 62
+57.2  BSWhere
+57.6  shot zone_highcrown_court_11_close_a_flower_bed_on_the_rim
+58.2  BSPhotoOff
+58.8  BSTeleport 96751 -39617 19638 -56.7
+61.8  BSPhotoCam 96916 -39868 19558 -56.7 22.3 0 64
+62.4  BSWhere
+62.8  shot zone_highcrown_court_12_close_the_stairs_flank
+63.4  BSPhotoOff
+64.8  quit

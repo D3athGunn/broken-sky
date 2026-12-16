@@ -1,0 +1,8 @@
+# Client B of the pair online_aiplayers_bench_ride (see _a): he stands by the same bench and looks on.
+3.0 BSNetWatch 0
+20.0 BSNetPlace -137990 52150 ground -80
+25.0 BSNetStartTogether 2
+# (The first script waits for the server's answers and ends later than its clock: on a packaged pair this one had left
+# before the last look, 14 Dec 2026.)
+65.0 BSNetStartTogether 2
+66.0 quit

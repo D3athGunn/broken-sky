@@ -1,0 +1,134 @@
+# The newcomers' effects (piece 4): the Rimcutters' four tells with their marks on the ground, the Driftstones' Shard Toss, and the
+# mage's Falling Shard with a body. L_Dev, about 101 s.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_newcomers.txt -Width 1920 -Height 1080 -TimeoutSeconds 480
+# Read: "Effects ...: tell of ab_pick_swing by Rimcutter Chiseler", "tell of ab_lookouts_shot", "release" and "travel of ab_lookouts_shot",
+# "tell of ab_sledge_swing by Foreman Brugga", "tell of ab_call_the_crew", "tell of ab_shard_toss by Driftstone", "travel of ab_shard_toss".
+# The pictures 20 to 28 are taken by the game at the tells' middles and just after the blows (BSQuestShotWhen): one that was never taken is an
+# error line. 01 to 14 are the same marks played by hand on the knight.
+# Written by Tools/Effects/make_world_tests.py.
+1.0 BSVfxLog 1
+1.0 BSCombatLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 186 -24
+1.5 BSCombatClass cl_knight
+1.6 BSCombatLevel 8
+2.00 BSCombatHealth 9999
+# ---- By hand, the knight as the one who tells (he faces west): the pick's quarter circle, 2 m.
+2.40 BSSlomo 0.1
+2.46 BSVfxPlay ab_pick_swing tell 300 0.7
+2.62 shot vfx_new_01_pick_tell_begins
+2.84 shot vfx_new_02_pick_tell_half
+3.10 shot vfx_new_03_pick_tell_full
+3.20 BSSlomo 1
+# ---- The sledge's half circle, 4 m.
+4.40 BSSlomo 0.1
+4.46 BSVfxPlay ab_sledge_swing tell 300 1.0
+4.70 shot vfx_new_04_sledge_tell_begins
+5.00 shot vfx_new_05_sledge_tell_half
+5.40 shot vfx_new_06_sledge_tell_full
+5.50 BSSlomo 1
+# ---- The lookout's aim: a line to a point 9 m before him and a ring closing there.
+6.60 BSSlomo 0.1
+6.66 BSVfxPlay ab_lookouts_shot tell 900 1.0
+6.90 shot vfx_new_07_aim_begins
+7.20 shot vfx_new_08_aim_half
+7.60 shot vfx_new_09_aim_full
+7.70 BSSlomo 1
+# ---- The call: rings going out, one after another.
+8.80 BSSlomo 0.1
+8.86 BSVfxPlay ab_call_the_crew tell 300 1.5
+9.30 shot vfx_new_10_call_first_ring
+9.80 shot vfx_new_11_call_second_ring
+10.30 shot vfx_new_12_call_third_ring
+10.40 BSSlomo 1
+# ---- The same four from the side.
+11.40 BSLook 100 -16
+11.60 BSSlomo 0.1
+11.66 BSVfxPlay ab_pick_swing tell 300 0.7
+12.30 shot vfx_new_13_pick_from_the_side
+12.40 BSSlomo 1
+13.40 BSSlomo 0.1
+13.46 BSVfxPlay ab_sledge_swing tell 300 1.0
+14.40 shot vfx_new_14_sledge_from_the_side
+14.50 BSSlomo 1
+# ---- Real fights. The chiseler: the picture is taken at the middle of its Pick Swing's tell, and a tenth of a second after the blow.
+15.50 BSCombatHealth 9999
+15.60 BSTeleport -6000 0 100 0
+15.80 BSLook 38 -18
+16.00 BSCombatAuto 0
+16.20 BSCombatSpawn cr_rimcutter_chiseler 900 0
+17.20 BSQuestShotWhen tell:ab_pick_swing vfx_new_20_real_pick_tell
+17.20 BSQuestShotWhen blow:ab_pick_swing:0.1 vfx_new_21_real_pick_blow
+17.40 BSCombatTargetNearest cr_rimcutter_chiseler 3000
+17.60 BSCombatGather cr_rimcutter_chiseler 3000
+30.00 BSCombatClear
+# ---- The lookout: its aim's line at the tell's middle, the bolt a quarter of a second after it leaves.
+30.40 BSCombatHealth 9999
+30.60 BSTeleport -6000 0 100 0
+30.80 BSCombatSpawn cr_rimcutter_lookout 1100 0
+31.80 BSLook 38 -14
+32.00 BSQuestShotWhen tell:ab_lookouts_shot vfx_new_22_real_aim
+32.00 BSQuestShotWhen blow:ab_lookouts_shot:0.2 vfx_new_23_real_bolt_in_the_air
+32.20 BSCombatTargetNearest cr_rimcutter_lookout 3000
+32.40 BSCombatGather cr_rimcutter_lookout 3000
+42.00 BSCombatClear
+# ---- Foreman Brugga: the sledge's half circle, and (brought under half her health) the call.
+42.40 BSCombatHealth 9999
+42.60 BSTeleport -6000 0 100 0
+42.80 BSCombatSpawn cr_foreman_brugga 900 0
+43.00 BSCombatSpawn cr_rimcutter_chiseler 2300 500
+43.80 BSLook 38 -18
+44.00 BSQuestShotWhen tell:ab_sledge_swing vfx_new_24_real_sledge_tell
+44.00 BSQuestShotWhen blow:ab_sledge_swing:0.12 vfx_new_25_real_sledge_blow
+44.00 BSQuestShotWhen tell:ab_call_the_crew vfx_new_26_real_call
+44.20 BSCombatTargetNearest cr_foreman_brugga 3000
+44.40 BSCombatGather cr_foreman_brugga 1500
+51.00 BSCombatTargetHealth 180
+70.20 BSCombatClear
+# ---- A Driftstone: its Shard Toss at the tell's middle and in the air.
+70.60 BSCombatHealth 9999
+70.80 BSTeleport -6000 0 100 0
+71.00 BSCombatSpawn cr_driftstone 1000 0
+72.00 BSLook 38 -14
+72.20 BSQuestShotWhen tell:ab_shard_toss vfx_new_27_real_shard_toss_tell
+72.20 BSQuestShotWhen blow:ab_shard_toss:0.15 vfx_new_28_real_shard_in_the_air
+72.40 BSCombatTargetNearest cr_driftstone 3000
+72.60 BSCombatGather cr_driftstone 3000
+86.00 BSCombatClear
+# ---- The mage's Falling Shard with its body: from the game's camera, and from low at the side as the photo lane's still saw it.
+86.40 BSCombatClass cl_mage
+86.50 BSCombatLevel 4
+86.60 BSCombatHealth 999
+86.80 BSTeleport -3000 -3000 100 180
+87.00 BSLook 186 -13
+87.20 BSCombatSpawn cr_furrow_boar 1500 0
+87.70 BSCombatTargetNearest cr_furrow_boar 3000
+87.80 BSCombatFaceTarget
+87.94 BSSlomo 0.1
+88.00 BSCombatUse 2
+88.02 BSCombatAuto 0
+88.90 shot vfx_new_30_shard_high
+89.00 shot vfx_new_31_shard_falling
+89.09 shot vfx_new_32_shard_falling
+89.17 shot vfx_new_33_shard_about_to_land
+89.30 BSSlomo 1
+92.00 BSCombatClear
+92.10 BSCombatEscape
+92.20 BSCombatHealth 999
+96.40 BSCombatSpawn cr_furrow_boar 1000 0
+96.90 BSCombatTargetNearest cr_furrow_boar 3000
+97.00 BSCombatFaceTarget
+97.10 BSCombatWatch cr_furrow_boar 560 95 4
+97.24 BSSlomo 0.1
+97.30 BSCombatUse 2
+97.32 BSCombatAuto 0
+98.20 shot vfx_new_34_shard_from_low_at_the_side
+98.30 shot vfx_new_35_shard_from_low_at_the_side
+98.39 shot vfx_new_36_shard_from_low_at_the_side
+98.47 shot vfx_new_37_shard_from_low_at_the_side
+98.60 BSSlomo 1
+99.00 BSCombatWatchOff
+99.40 BSCombatClear
+99.60 BSQuestExpectShots
+99.80 BSVfxStats
+100.20 quit

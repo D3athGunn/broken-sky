@@ -1,0 +1,67 @@
+# The character window (C), the menu (Escape) and the settings, with the interface's sounds asked of the audio
+# subsystem. About 27 seconds of game time; pictures are Saved/Tests/ui_menus_*.png.
+# The test moves two sliders and puts them back at its end (the interface's size to 1.0, the music to 1.0) and
+# saves that: a player's own settings on this machine are set to those two values by running it.
+# It ends by leaving the game: "Quit the game", then Yes in the window that asks.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/ui_menus.txt -Width 1920 -Height 1080
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSAISpawn 8
+1.2 BSAITeleport pl_five_hands_fountain 450 -350
+1.4 BSLook 140 -22
+# The character window by its key: who he is, what he carries, his numbers.
+2.5 BSUIKey C
+3.4 BSUIState
+3.6 shot ui_menus_01_character
+# The pointer on the first thing he carries: its tooltip beside the window.
+4.5 BSUIHover character 0.3 0.377
+5.4 BSUIState
+5.6 shot ui_menus_02_gear_tooltip
+# Another body: the portrait and the line follow the hero's identity.
+6.4 BSUIHover off 0 0
+6.5 BSBody orc f
+7.4 BSUIState
+7.6 shot ui_menus_03_another_body
+8.4 BSBody light_elf m
+# Silver into the purse: the chat line, the sound of coins, the number in the window.
+8.6 BSUIMoney 12
+9.4 BSUIState
+# Escape closes the window; with nothing left to put away, the next Escape opens the menu.
+9.6 BSUIKey Escape
+10.2 BSUIState
+10.4 BSUIKey Escape
+11.3 BSUIState
+11.5 shot ui_menus_04_menu
+# Settings opens the settings. (The third button goes to the title since saving exists: ui_save_2.txt presses it.)
+12.8 BSUIClick pause 0.5 0.446
+13.7 BSUIState
+13.9 shot ui_menus_05_settings
+# The music's slider dragged down to a quarter; the interface's size dragged to 110 percent.
+14.8 BSUIDrag settings 0.90 0.4006 0.7439 0.4006
+15.4 BSUIState
+15.8 BSUIDrag settings 0.70 0.1901 0.8380 0.1901
+16.6 BSUIState
+16.8 shot ui_menus_06_settings_changed
+# Escape goes back to the menu, then out of it.
+17.7 BSUIKey Escape
+18.3 BSUIState
+18.5 BSUIKey Escape
+19.1 BSUIState
+# With a target, Escape clears the target and opens nothing.
+19.3 BSUIClickPlate nearest
+19.8 BSUIKey Escape
+20.4 BSUIState
+# Everything back as it was, and kept.
+20.6 BSUIScale 1.0
+20.7 BSAudioVolume music 1
+20.8 BSAudioSave
+# The menu by its round button; the character window's round button too. Then out by "Quit the game" and Yes.
+21.0 BSUIClick menu 0.103 0.5
+21.6 BSUIClick character 0.941 0.042
+21.9 BSUIClick menu 0.897 0.5
+22.8 BSUIState
+23.0 BSUIClick pause 0.5 0.663
+23.8 shot ui_menus_07_quit_asked
+24.8 BSUIState
+25.0 BSUIClick quit 0.273 0.755
+# No quit here: Yes in the question's window leaves the game (the save is written on leaving); if it does not, the run's time limit ends the game and the test is not clean (a quit line here was never reached, so the run never counted as run to its end).

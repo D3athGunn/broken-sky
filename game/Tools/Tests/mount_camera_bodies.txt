@@ -1,0 +1,114 @@
+0.50 BSUIShow player 1
+# ---- light_elf m
+1.00 BSTeleport -3000 -8000 110 0
+1.20 BSBody light_elf m None
+2.20 BSCamBehind -12
+2.30 BSCamPlace mark 1 light_elf_m_on_foot
+5.00 BSMount RidingHorse
+7.00 BSDrive 0.3 0 0 1.5
+9.00 BSDismount
+10.50 BSCamBehind -12
+10.60 BSCamPlace expect 1 light_elf_m_after_the_ride
+13.40 shot mount_camera_bodies_01_light_elf_m
+# ---- light_elf f
+14.00 BSTeleport -3000 -8000 110 0
+14.20 BSBody light_elf f None
+15.20 BSCamBehind -12
+15.30 BSCamPlace mark 1 light_elf_f_on_foot
+18.00 BSMount RidingHorse
+20.00 BSDrive 0.3 0 0 1.5
+22.00 BSDismount
+23.50 BSCamBehind -12
+23.60 BSCamPlace expect 1 light_elf_f_after_the_ride
+26.40 shot mount_camera_bodies_02_light_elf_f
+# ---- human m
+27.00 BSTeleport -3000 -8000 110 0
+27.20 BSBody human m None
+28.20 BSCamBehind -12
+28.30 BSCamPlace mark 1 human_m_on_foot
+31.00 BSMount RidingHorse
+33.00 BSDrive 0.3 0 0 1.5
+35.00 BSDismount
+36.50 BSCamBehind -12
+36.60 BSCamPlace expect 1 human_m_after_the_ride
+39.40 shot mount_camera_bodies_03_human_m
+# ---- human f
+40.00 BSTeleport -3000 -8000 110 0
+40.20 BSBody human f None
+41.20 BSCamBehind -12
+41.30 BSCamPlace mark 1 human_f_on_foot
+44.00 BSMount RidingHorse
+46.00 BSDrive 0.3 0 0 1.5
+48.00 BSDismount
+49.50 BSCamBehind -12
+49.60 BSCamPlace expect 1 human_f_after_the_ride
+52.40 shot mount_camera_bodies_04_human_f
+# ---- orc m
+53.00 BSTeleport -3000 -8000 110 0
+53.20 BSBody orc m None
+54.20 BSCamBehind -12
+54.30 BSCamPlace mark 1 orc_m_on_foot
+57.00 BSMount RidingHorse
+59.00 BSDrive 0.3 0 0 1.5
+61.00 BSDismount
+62.50 BSCamBehind -12
+62.60 BSCamPlace expect 1 orc_m_after_the_ride
+65.40 shot mount_camera_bodies_05_orc_m
+# ---- orc f
+66.00 BSTeleport -3000 -8000 110 0
+66.20 BSBody orc f None
+67.20 BSCamBehind -12
+67.30 BSCamPlace mark 1 orc_f_on_foot
+70.00 BSMount RidingHorse
+72.00 BSDrive 0.3 0 0 1.5
+74.00 BSDismount
+75.50 BSCamBehind -12
+75.60 BSCamPlace expect 1 orc_f_after_the_ride
+78.40 shot mount_camera_bodies_06_orc_f
+# ---- dark_elf m
+79.00 BSTeleport -3000 -8000 110 0
+79.20 BSBody dark_elf m None
+80.20 BSCamBehind -12
+80.30 BSCamPlace mark 1 dark_elf_m_on_foot
+83.00 BSMount RidingHorse
+85.00 BSDrive 0.3 0 0 1.5
+87.00 BSDismount
+88.50 BSCamBehind -12
+88.60 BSCamPlace expect 1 dark_elf_m_after_the_ride
+91.40 shot mount_camera_bodies_07_dark_elf_m
+# ---- dark_elf f
+92.00 BSTeleport -3000 -8000 110 0
+92.20 BSBody dark_elf f None
+93.20 BSCamBehind -12
+93.30 BSCamPlace mark 1 dark_elf_f_on_foot
+96.00 BSMount RidingHorse
+98.00 BSDrive 0.3 0 0 1.5
+100.00 BSDismount
+101.50 BSCamBehind -12
+101.60 BSCamPlace expect 1 dark_elf_f_after_the_ride
+104.40 shot mount_camera_bodies_08_dark_elf_f
+# ---- draconid m
+105.00 BSTeleport -3000 -8000 110 0
+105.20 BSBody draconid m None
+106.20 BSCamBehind -12
+106.30 BSCamPlace mark 1 draconid_m_on_foot
+109.00 BSMount RidingHorse
+111.00 BSDrive 0.3 0 0 1.5
+113.00 BSDismount
+114.50 BSCamBehind -12
+114.60 BSCamPlace expect 1 draconid_m_after_the_ride
+117.40 shot mount_camera_bodies_09_draconid_m
+# ---- draconid f
+118.00 BSTeleport -3000 -8000 110 0
+118.20 BSBody draconid f None
+119.20 BSCamBehind -12
+119.30 BSCamPlace mark 1 draconid_f_on_foot
+122.00 BSMount RidingHorse
+124.00 BSDrive 0.3 0 0 1.5
+126.00 BSDismount
+127.50 BSCamBehind -12
+127.60 BSCamPlace expect 1 draconid_f_after_the_ride
+130.40 shot mount_camera_bodies_10_draconid_f
+131.50 BSBodies
+131.70 BSWhere
+132.00 quit

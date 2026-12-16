@@ -1,0 +1,35 @@
+# The Lantern Wood's frame with the trees' shadows kept in the cache (lane light, task light-006 step 0, 4 Dec 2026).
+# perf_lantern_wood_kinds found the cost: 52.5 fps as it was, 61.6 with the trees' wind off and 60.0 with their shadows
+# off (a swaying Nanite tree makes the virtual shadow maps draw its shadow anew every frame). light.json "foliage" now
+# gives the trees a rigid shadow cache when play begins; this compares it with the engine's own behaviour in one start.
+#   python Tools/Light/perf_builds.py --test perf_lantern_wood_cache --windows "rigid as the file has it,the engine's own cache,rigid again,rigid and the wind to 40 m" <build> [<build> ...]
+0.2   BSGraphicsPreset 3
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+1.0   BSAIClear
+1.5   BSLight
+3.0   BSTeleport 36000 -7000 5200 -41
+5.0   BSLook -41 -6
+6.0   BSFoliage list Tree_ 0
+# window 1: rigid, as light.json has it
+10.0  BSPerf 8
+18.5  BSPerfCount
+18.6  shot perf_lantern_wood_cache_1
+# window 2: the engine's own shadow cache
+18.9  BSFoliage cache Tree_ 0
+22.0  BSPerf 8
+30.5  BSPerfCount
+30.6  shot perf_lantern_wood_cache_2
+# window 3: rigid again
+30.9  BSFoliage cache Tree_ 2
+34.0  BSPerf 8
+42.5  BSPerfCount
+42.6  shot perf_lantern_wood_cache_3
+# window 4: rigid, and the wind only to 40 m
+42.9  BSFoliage wpo Tree_ 4000
+46.0  BSPerf 8
+54.5  BSPerfCount
+54.6  shot perf_lantern_wood_cache_4
+54.9  BSFoliage wpo Tree_ 9000
+55.5  BSGraphicsReset
+56.5  quit

@@ -1,0 +1,61 @@
+# Combat, the Tusk Rush: a furrow boar opens its fight with it (a tell of 0.8 s on its cast bar, then 8 m in a
+# straight line). First the knight stands and is struck for twice the bite; then, against a second boar, he
+# steps aside as it goes and is missed; then Grandmother Tusk, under half her health, rushes twice in a row.
+# About 45 seconds. Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_rush.txt
+1.0 BSCombatLog 1
+1.0 BSCombatDebug 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 215 -24
+1.4 BSAIZoom -3
+1.6 BSCombatClass cl_knight
+# 15 m ahead; 9.6 m nearer puts the hero inside its 6 m, between the rush's 4 and 8 m.
+2.0 BSCombatSpawn cr_furrow_boar 1500 0
+3.0 BSDrive 1 0 0 1.6
+5.0 shot combat_rush_01_the_tell
+5.9 shot combat_rush_02_struck
+7.0 BSCombatStatus
+# He fights back until it lies (the next rush would need him 4 m off again).
+7.2 BSCombatTargetNearest cr_furrow_boar 3000
+7.3 BSCombatFaceTarget
+7.4 BSCombatAuto 1
+7.5 BSCombatUse 1
+8.6 BSCombatFaceTarget
+8.7 BSCombatUse 1
+9.8 BSCombatFaceTarget
+9.9 BSCombatUse 1
+11.0 BSCombatFaceTarget
+11.1 BSCombatUse 1
+12.2 BSCombatFaceTarget
+12.3 BSCombatUse 1
+13.4 BSCombatFaceTarget
+13.5 BSCombatUse 1
+14.6 BSCombatFaceTarget
+14.7 BSCombatUse 1
+16.5 BSCombatExpectKills 1
+
+# ---- A second boar: he steps aside while it paws, and is still moving when it goes.
+17.0 BSCombatClear
+17.1 BSCombatEscape
+17.2 BSCombatHealth 125
+17.3 BSTeleport 3000 6000 100 180
+17.5 BSLook 215 -24
+18.0 BSCombatSpawn cr_furrow_boar 1500 0
+19.0 BSDrive 1 0 0 1.6
+# The tell begins 1.4 to 1.8 s into that walk and lasts 0.8 s: the step aside (7 m to his right) straddles its end.
+21.0 BSDrive 0 1 0 1.2
+23.5 BSCombatStatus
+23.7 shot combat_rush_03_missed
+
+# ---- Grandmother Tusk at 80 of 180: two rushes in a row.
+24.5 BSCombatClear
+24.6 BSCombatEscape
+24.7 BSCombatLevel 4
+24.8 BSTeleport 3000 3000 100 180
+25.0 BSLook 215 -24
+25.5 BSCombatSpawn cr_grandmother_tusk 1500 0
+26.5 BSCombatTargetNearest cr_grandmother_tusk 3000
+26.6 BSCombatTargetHealth 80
+27.0 BSDrive 1 0 0 1.6
+30.0 shot combat_rush_04_grandmother
+36.0 BSCombatStatus
+37.0 quit

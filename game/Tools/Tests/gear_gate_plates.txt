@@ -1,0 +1,37 @@
+# Run: python Tools/run_batch.py --name gate --test gear_gate_plates --zone --timeout 300 --keep "BSUIPlate|BSUIExpect|rror"
+0.5 BSUIScale 1.0
+0.6 BSUIHelpForget 0
+0.8 BSAIOnline 0
+# ---- 1. Inside the gate, looking out through it (the capture shot ai_gate_wardens' place).
+1.0 BSTeleport -125100 50700 1500 -13
+3.5 BSLook -13 -4
+6.0 BSUIPlates 1
+9.0 BSUIPlates 0
+9.2 BSUIPlateHeights 9999
+9.4 BSUIExpect platesapart yes
+9.6 shot gear_gate_plates_01_inside
+# ---- 2. Farther inside, on the road by the stream bridge.
+10.0 BSTeleport -126600 50900 1500 -10
+12.5 BSLook -10 -3
+14.0 BSUIPlates 1
+17.0 BSUIPlates 0
+17.2 BSUIPlateHeights 9999
+17.4 BSUIExpect platesapart yes
+17.6 shot gear_gate_plates_02_farther_inside
+# ---- 3. Outside the gate, looking in (npcs_wardens' second place).
+18.0 BSTeleport -123300 50600 1500 167
+20.5 BSLook 167 -4
+22.0 BSUIPlates 1
+25.0 BSUIPlates 0
+25.2 BSUIPlateHeights 9999
+25.4 BSUIExpect platesapart yes
+25.6 shot gear_gate_plates_03_outside
+# ---- 4. Farther out on the Riftway, looking back at the gate.
+26.0 BSTeleport -121500 50300 1500 172
+28.5 BSLook 172 -3
+30.0 BSUIPlates 1
+33.0 BSUIPlates 0
+33.2 BSUIPlateHeights 9999
+33.4 BSUIExpect platesapart yes
+33.6 shot gear_gate_plates_04_farther_out
+34.0 quit

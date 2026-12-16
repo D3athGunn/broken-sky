@@ -1,0 +1,747 @@
+# Read: each BSGear line (the row, drawn or stowed, each piece's item and socket and where it is; never NO SUCH SOCKET),
+# 1: the hand on its way and the piece still where it was; 2: the piece between its two places; 3: the piece in its new
+# gear_draw_blow: the BSGear line 0.07 s after BSCombatUse must have no '(DrawHip plays' note and say main=... on Gear_HandR
+# gear_draw_mounted: the line 0.1 s after the draw has no note either (no clip on a mount).
+1.0  BSCombatLog 1
+1.1  BSCombatLevel 4
+# knight on light_elf m
+2.00  BSBody light_elf m
+2.10  BSCombatClass cl_knight
+2.20  BSTeleport -3000 -3000 100 180
+2.25  BSGear class 0
+2.30  BSLook 30 -8
+3.50  BSGear
+3.60  shot gear_01_knight_light_elf_m_1_stowed_front
+4.00  BSLook 205 -12
+5.20  shot gear_01_knight_light_elf_m_2_stowed_behind
+5.60  BSGear cl_knight 1
+5.70  BSLook 30 -8
+6.90  shot gear_01_knight_light_elf_m_3_drawn_front
+7.20  BSLook 330 -8
+8.40  shot gear_01_knight_light_elf_m_4_drawn_left_side
+8.60  BSAIZoom 3
+8.70  BSLook 30 -8
+10.20  shot gear_01_knight_light_elf_m_c1_drawn_close
+10.40  BSGear class 0
+10.50  BSLook 205 -12
+11.90  shot gear_01_knight_light_elf_m_c2_stowed_close
+12.00  BSAIZoom -3
+12.10  BSLook 155 -12
+13.30  shot gear_01_knight_light_elf_m_2b_stowed_behind_right
+13.80  BSGear class 0
+14.20  BSCombatSpawn cr_furrow_boar 300 0
+14.30  BSLook 60 -10
+15.60  BSCombatTab 0
+15.70  BSCombatFaceTarget
+15.80  BSCombatUse 1
+16.15  shot gear_01_knight_light_elf_m_5_attack_a
+16.30  shot gear_01_knight_light_elf_m_6_attack_b
+16.40  BSGear
+17.60  BSCombatClear
+26.00  BSGear
+26.10  shot gear_01_knight_light_elf_m_7_after_the_fight
+26.50  BSLook 205 -12
+26.60  BSDrive 1 0 0 2.0
+27.80  shot gear_01_knight_light_elf_m_8_running
+28.80  BSStop
+# knight on human f
+29.60  BSBody human f
+29.70  BSCombatClass cl_knight
+29.80  BSTeleport -3000 -3000 100 180
+29.85  BSGear class 0
+29.90  BSLook 30 -8
+31.10  BSGear
+31.20  shot gear_02_knight_human_f_1_stowed_front
+31.60  BSLook 205 -12
+32.80  shot gear_02_knight_human_f_2_stowed_behind
+33.20  BSGear cl_knight 1
+33.30  BSLook 30 -8
+34.50  shot gear_02_knight_human_f_3_drawn_front
+34.80  BSLook 330 -8
+36.00  shot gear_02_knight_human_f_4_drawn_left_side
+36.40  BSGear class 0
+36.80  BSCombatSpawn cr_furrow_boar 300 0
+36.90  BSLook 60 -10
+38.20  BSCombatTab 0
+38.30  BSCombatFaceTarget
+38.40  BSCombatUse 1
+38.75  shot gear_02_knight_human_f_5_attack_a
+38.90  shot gear_02_knight_human_f_6_attack_b
+39.00  BSGear
+40.20  BSCombatClear
+40.30  BSGear class 0
+40.50  BSLook 205 -12
+40.60  BSDrive 1 0 0 2.0
+41.80  shot gear_02_knight_human_f_8_running
+42.80  BSStop
+# knight on orc m
+43.60  BSBody orc m
+43.70  BSCombatClass cl_knight
+43.80  BSTeleport -3000 -3000 100 180
+43.85  BSGear class 0
+43.90  BSLook 30 -8
+45.10  BSGear
+45.20  shot gear_03_knight_orc_m_1_stowed_front
+45.60  BSLook 205 -12
+46.80  shot gear_03_knight_orc_m_2_stowed_behind
+47.20  BSGear cl_knight 1
+47.30  BSLook 30 -8
+48.50  shot gear_03_knight_orc_m_3_drawn_front
+48.80  BSLook 330 -8
+50.00  shot gear_03_knight_orc_m_4_drawn_left_side
+50.40  BSGear class 0
+50.80  BSCombatSpawn cr_furrow_boar 300 0
+50.90  BSLook 60 -10
+52.20  BSCombatTab 0
+52.30  BSCombatFaceTarget
+52.40  BSCombatUse 1
+52.75  shot gear_03_knight_orc_m_5_attack_a
+52.90  shot gear_03_knight_orc_m_6_attack_b
+53.00  BSGear
+54.20  BSCombatClear
+54.30  BSGear class 0
+54.50  BSLook 205 -12
+54.60  BSDrive 1 0 0 2.0
+55.80  shot gear_03_knight_orc_m_8_running
+56.80  BSStop
+# archer on light_elf m
+57.60  BSBody light_elf m
+57.70  BSCombatClass cl_archer
+57.80  BSTeleport -3000 -3000 100 180
+57.85  BSGear class 0
+57.90  BSLook 30 -8
+59.10  BSGear
+59.20  shot gear_04_archer_light_elf_m_1_stowed_front
+59.60  BSLook 205 -12
+60.80  shot gear_04_archer_light_elf_m_2_stowed_behind
+61.20  BSGear cl_archer 1
+61.30  BSLook 30 -8
+62.50  shot gear_04_archer_light_elf_m_3_drawn_front
+62.80  BSLook 330 -8
+64.00  shot gear_04_archer_light_elf_m_4_drawn_left_side
+64.20  BSAIZoom 3
+64.30  BSLook 30 -8
+65.80  shot gear_04_archer_light_elf_m_c1_drawn_close
+66.00  BSGear class 0
+66.10  BSLook 205 -12
+67.50  shot gear_04_archer_light_elf_m_c2_stowed_close
+67.60  BSAIZoom -3
+67.70  BSLook 155 -12
+68.90  shot gear_04_archer_light_elf_m_2b_stowed_behind_right
+69.40  BSGear class 0
+69.80  BSCombatSpawn cr_furrow_boar 2000 0
+69.90  BSLook 60 -10
+71.20  BSCombatTab 0
+71.30  BSCombatFaceTarget
+71.40  BSCombatUse 1
+71.80  shot gear_04_archer_light_elf_m_5_attack_a
+71.98  shot gear_04_archer_light_elf_m_6_attack_b
+72.08  BSGear
+73.20  BSCombatClear
+81.60  BSGear
+81.70  shot gear_04_archer_light_elf_m_7_after_the_fight
+82.10  BSLook 205 -12
+82.20  BSDrive 1 0 0 2.0
+83.40  shot gear_04_archer_light_elf_m_8_running
+84.40  BSStop
+# archer on human f
+85.20  BSBody human f
+85.30  BSCombatClass cl_archer
+85.40  BSTeleport -3000 -3000 100 180
+85.45  BSGear class 0
+85.50  BSLook 30 -8
+86.70  BSGear
+86.80  shot gear_05_archer_human_f_1_stowed_front
+87.20  BSLook 205 -12
+88.40  shot gear_05_archer_human_f_2_stowed_behind
+88.80  BSGear cl_archer 1
+88.90  BSLook 30 -8
+90.10  shot gear_05_archer_human_f_3_drawn_front
+90.40  BSLook 330 -8
+91.60  shot gear_05_archer_human_f_4_drawn_left_side
+92.00  BSGear class 0
+92.40  BSCombatSpawn cr_furrow_boar 2000 0
+92.50  BSLook 60 -10
+93.80  BSCombatTab 0
+93.90  BSCombatFaceTarget
+94.00  BSCombatUse 1
+94.40  shot gear_05_archer_human_f_5_attack_a
+94.58  shot gear_05_archer_human_f_6_attack_b
+94.68  BSGear
+95.80  BSCombatClear
+95.90  BSGear class 0
+96.10  BSLook 205 -12
+96.20  BSDrive 1 0 0 2.0
+97.40  shot gear_05_archer_human_f_8_running
+98.40  BSStop
+# archer on orc m
+99.20  BSBody orc m
+99.30  BSCombatClass cl_archer
+99.40  BSTeleport -3000 -3000 100 180
+99.45  BSGear class 0
+99.50  BSLook 30 -8
+100.70  BSGear
+100.80  shot gear_06_archer_orc_m_1_stowed_front
+101.20  BSLook 205 -12
+102.40  shot gear_06_archer_orc_m_2_stowed_behind
+102.80  BSGear cl_archer 1
+102.90  BSLook 30 -8
+104.10  shot gear_06_archer_orc_m_3_drawn_front
+104.40  BSLook 330 -8
+105.60  shot gear_06_archer_orc_m_4_drawn_left_side
+106.00  BSGear class 0
+106.40  BSCombatSpawn cr_furrow_boar 2000 0
+106.50  BSLook 60 -10
+107.80  BSCombatTab 0
+107.90  BSCombatFaceTarget
+108.00  BSCombatUse 1
+108.40  shot gear_06_archer_orc_m_5_attack_a
+108.58  shot gear_06_archer_orc_m_6_attack_b
+108.68  BSGear
+109.80  BSCombatClear
+109.90  BSGear class 0
+110.10  BSLook 205 -12
+110.20  BSDrive 1 0 0 2.0
+111.40  shot gear_06_archer_orc_m_8_running
+112.40  BSStop
+# mage on light_elf m
+113.20  BSBody light_elf m
+113.30  BSCombatClass cl_mage
+113.40  BSTeleport -3000 -3000 100 180
+113.45  BSGear class 0
+113.50  BSLook 30 -8
+114.70  BSGear
+114.80  shot gear_07_mage_light_elf_m_1_stowed_front
+115.20  BSLook 205 -12
+116.40  shot gear_07_mage_light_elf_m_2_stowed_behind
+116.80  BSGear cl_mage 1
+116.90  BSLook 30 -8
+118.10  shot gear_07_mage_light_elf_m_3_drawn_front
+118.40  BSLook 330 -8
+119.60  shot gear_07_mage_light_elf_m_4_drawn_left_side
+119.80  BSAIZoom 3
+119.90  BSLook 30 -8
+121.40  shot gear_07_mage_light_elf_m_c1_drawn_close
+121.60  BSGear class 0
+121.70  BSLook 205 -12
+123.10  shot gear_07_mage_light_elf_m_c2_stowed_close
+123.20  BSAIZoom -3
+123.30  BSLook 155 -12
+124.50  shot gear_07_mage_light_elf_m_2b_stowed_behind_right
+125.00  BSGear class 0
+125.40  BSCombatSpawn cr_furrow_boar 2000 0
+125.50  BSLook 60 -10
+126.80  BSCombatTab 0
+126.90  BSCombatFaceTarget
+127.00  BSCombatUse 1
+128.20  shot gear_07_mage_light_elf_m_5_attack_a
+128.50  shot gear_07_mage_light_elf_m_6_attack_b
+128.60  BSGear
+128.80  BSCombatClear
+137.20  BSGear
+137.30  shot gear_07_mage_light_elf_m_7_after_the_fight
+137.70  BSLook 205 -12
+137.80  BSDrive 1 0 0 2.0
+139.00  shot gear_07_mage_light_elf_m_8_running
+140.00  BSStop
+# mage on human f
+140.80  BSBody human f
+140.90  BSCombatClass cl_mage
+141.00  BSTeleport -3000 -3000 100 180
+141.05  BSGear class 0
+141.10  BSLook 30 -8
+142.30  BSGear
+142.40  shot gear_08_mage_human_f_1_stowed_front
+142.80  BSLook 205 -12
+144.00  shot gear_08_mage_human_f_2_stowed_behind
+144.40  BSGear cl_mage 1
+144.50  BSLook 30 -8
+145.70  shot gear_08_mage_human_f_3_drawn_front
+146.00  BSLook 330 -8
+147.20  shot gear_08_mage_human_f_4_drawn_left_side
+147.60  BSGear class 0
+148.00  BSCombatSpawn cr_furrow_boar 2000 0
+148.10  BSLook 60 -10
+149.40  BSCombatTab 0
+149.50  BSCombatFaceTarget
+149.60  BSCombatUse 1
+150.80  shot gear_08_mage_human_f_5_attack_a
+151.10  shot gear_08_mage_human_f_6_attack_b
+151.20  BSGear
+151.40  BSCombatClear
+151.50  BSGear class 0
+151.70  BSLook 205 -12
+151.80  BSDrive 1 0 0 2.0
+153.00  shot gear_08_mage_human_f_8_running
+154.00  BSStop
+# mage on orc m
+154.80  BSBody orc m
+154.90  BSCombatClass cl_mage
+155.00  BSTeleport -3000 -3000 100 180
+155.05  BSGear class 0
+155.10  BSLook 30 -8
+156.30  BSGear
+156.40  shot gear_09_mage_orc_m_1_stowed_front
+156.80  BSLook 205 -12
+158.00  shot gear_09_mage_orc_m_2_stowed_behind
+158.40  BSGear cl_mage 1
+158.50  BSLook 30 -8
+159.70  shot gear_09_mage_orc_m_3_drawn_front
+160.00  BSLook 330 -8
+161.20  shot gear_09_mage_orc_m_4_drawn_left_side
+161.60  BSGear class 0
+162.00  BSCombatSpawn cr_furrow_boar 2000 0
+162.10  BSLook 60 -10
+163.40  BSCombatTab 0
+163.50  BSCombatFaceTarget
+163.60  BSCombatUse 1
+164.80  shot gear_09_mage_orc_m_5_attack_a
+165.10  shot gear_09_mage_orc_m_6_attack_b
+165.20  BSGear
+165.40  BSCombatClear
+165.50  BSGear class 0
+165.70  BSLook 205 -12
+165.80  BSDrive 1 0 0 2.0
+167.00  shot gear_09_mage_orc_m_8_running
+168.00  BSStop
+# mender on light_elf m
+168.80  BSBody light_elf m
+168.90  BSCombatClass cl_mender
+169.00  BSTeleport -3000 -3000 100 180
+169.05  BSGear class 0
+169.10  BSLook 30 -8
+170.30  BSGear
+170.40  shot gear_10_mender_light_elf_m_1_stowed_front
+170.80  BSLook 205 -12
+172.00  shot gear_10_mender_light_elf_m_2_stowed_behind
+172.40  BSGear cl_mender 1
+172.50  BSLook 30 -8
+173.70  shot gear_10_mender_light_elf_m_3_drawn_front
+174.00  BSLook 330 -8
+175.20  shot gear_10_mender_light_elf_m_4_drawn_left_side
+175.40  BSAIZoom 3
+175.50  BSLook 30 -8
+177.00  shot gear_10_mender_light_elf_m_c1_drawn_close
+177.20  BSGear class 0
+177.30  BSLook 205 -12
+178.70  shot gear_10_mender_light_elf_m_c2_stowed_close
+178.80  BSAIZoom -3
+178.90  BSLook 155 -12
+180.10  shot gear_10_mender_light_elf_m_2b_stowed_behind_right
+180.60  BSGear class 0
+181.00  BSCombatSpawn cr_furrow_boar 2000 0
+181.10  BSLook 60 -10
+182.40  BSCombatTab 0
+182.50  BSCombatFaceTarget
+182.60  BSCombatUse 1
+183.05  shot gear_10_mender_light_elf_m_5_attack_a
+183.30  shot gear_10_mender_light_elf_m_6_attack_b
+183.40  BSGear
+184.40  BSCombatClear
+192.80  BSGear
+192.90  shot gear_10_mender_light_elf_m_7_after_the_fight
+193.30  BSLook 205 -12
+193.40  BSDrive 1 0 0 2.0
+194.60  shot gear_10_mender_light_elf_m_8_running
+195.60  BSStop
+# mender on human f
+196.40  BSBody human f
+196.50  BSCombatClass cl_mender
+196.60  BSTeleport -3000 -3000 100 180
+196.65  BSGear class 0
+196.70  BSLook 30 -8
+197.90  BSGear
+198.00  shot gear_11_mender_human_f_1_stowed_front
+198.40  BSLook 205 -12
+199.60  shot gear_11_mender_human_f_2_stowed_behind
+200.00  BSGear cl_mender 1
+200.10  BSLook 30 -8
+201.30  shot gear_11_mender_human_f_3_drawn_front
+201.60  BSLook 330 -8
+202.80  shot gear_11_mender_human_f_4_drawn_left_side
+203.20  BSGear class 0
+203.60  BSCombatSpawn cr_furrow_boar 2000 0
+203.70  BSLook 60 -10
+205.00  BSCombatTab 0
+205.10  BSCombatFaceTarget
+205.20  BSCombatUse 1
+205.65  shot gear_11_mender_human_f_5_attack_a
+205.90  shot gear_11_mender_human_f_6_attack_b
+206.00  BSGear
+207.00  BSCombatClear
+207.10  BSGear class 0
+207.30  BSLook 205 -12
+207.40  BSDrive 1 0 0 2.0
+208.60  shot gear_11_mender_human_f_8_running
+209.60  BSStop
+# mender on orc m
+210.40  BSBody orc m
+210.50  BSCombatClass cl_mender
+210.60  BSTeleport -3000 -3000 100 180
+210.65  BSGear class 0
+210.70  BSLook 30 -8
+211.90  BSGear
+212.00  shot gear_12_mender_orc_m_1_stowed_front
+212.40  BSLook 205 -12
+213.60  shot gear_12_mender_orc_m_2_stowed_behind
+214.00  BSGear cl_mender 1
+214.10  BSLook 30 -8
+215.30  shot gear_12_mender_orc_m_3_drawn_front
+215.60  BSLook 330 -8
+216.80  shot gear_12_mender_orc_m_4_drawn_left_side
+217.20  BSGear class 0
+217.60  BSCombatSpawn cr_furrow_boar 2000 0
+217.70  BSLook 60 -10
+219.00  BSCombatTab 0
+219.10  BSCombatFaceTarget
+219.20  BSCombatUse 1
+219.65  shot gear_12_mender_orc_m_5_attack_a
+219.90  shot gear_12_mender_orc_m_6_attack_b
+220.00  BSGear
+221.00  BSCombatClear
+221.10  BSGear class 0
+221.30  BSLook 205 -12
+221.40  BSDrive 1 0 0 2.0
+222.60  shot gear_12_mender_orc_m_8_running
+223.60  BSStop
+# skirmisher on light_elf m
+224.40  BSBody light_elf m
+224.50  BSCombatClass cl_skirmisher
+224.60  BSTeleport -3000 -3000 100 180
+224.65  BSGear class 0
+224.70  BSLook 30 -8
+225.90  BSGear
+226.00  shot gear_13_skirmisher_light_elf_m_1_stowed_front
+226.40  BSLook 205 -12
+227.60  shot gear_13_skirmisher_light_elf_m_2_stowed_behind
+228.00  BSGear cl_skirmisher 1
+228.10  BSLook 30 -8
+229.30  shot gear_13_skirmisher_light_elf_m_3_drawn_front
+229.60  BSLook 330 -8
+230.80  shot gear_13_skirmisher_light_elf_m_4_drawn_left_side
+231.00  BSAIZoom 3
+231.10  BSLook 30 -8
+232.60  shot gear_13_skirmisher_light_elf_m_c1_drawn_close
+232.80  BSGear class 0
+232.90  BSLook 205 -12
+234.30  shot gear_13_skirmisher_light_elf_m_c2_stowed_close
+234.40  BSAIZoom -3
+234.50  BSLook 155 -12
+235.70  shot gear_13_skirmisher_light_elf_m_2b_stowed_behind_right
+236.20  BSGear class 0
+236.60  BSCombatSpawn cr_furrow_boar 300 0
+236.70  BSLook 60 -10
+238.00  BSCombatTab 0
+238.10  BSCombatFaceTarget
+238.20  BSCombatUse 1
+238.55  shot gear_13_skirmisher_light_elf_m_5_attack_a
+238.70  shot gear_13_skirmisher_light_elf_m_6_attack_b
+238.80  BSGear
+240.00  BSCombatClear
+248.40  BSGear
+248.50  shot gear_13_skirmisher_light_elf_m_7_after_the_fight
+248.90  BSLook 205 -12
+249.00  BSDrive 1 0 0 2.0
+250.20  shot gear_13_skirmisher_light_elf_m_8_running
+251.20  BSStop
+# skirmisher on human f
+252.00  BSBody human f
+252.10  BSCombatClass cl_skirmisher
+252.20  BSTeleport -3000 -3000 100 180
+252.25  BSGear class 0
+252.30  BSLook 30 -8
+253.50  BSGear
+253.60  shot gear_14_skirmisher_human_f_1_stowed_front
+254.00  BSLook 205 -12
+255.20  shot gear_14_skirmisher_human_f_2_stowed_behind
+255.60  BSGear cl_skirmisher 1
+255.70  BSLook 30 -8
+256.90  shot gear_14_skirmisher_human_f_3_drawn_front
+257.20  BSLook 330 -8
+258.40  shot gear_14_skirmisher_human_f_4_drawn_left_side
+258.80  BSGear class 0
+259.20  BSCombatSpawn cr_furrow_boar 300 0
+259.30  BSLook 60 -10
+260.60  BSCombatTab 0
+260.70  BSCombatFaceTarget
+260.80  BSCombatUse 1
+261.15  shot gear_14_skirmisher_human_f_5_attack_a
+261.30  shot gear_14_skirmisher_human_f_6_attack_b
+261.40  BSGear
+262.60  BSCombatClear
+262.70  BSGear class 0
+262.90  BSLook 205 -12
+263.00  BSDrive 1 0 0 2.0
+264.20  shot gear_14_skirmisher_human_f_8_running
+265.20  BSStop
+# skirmisher on orc m
+266.00  BSBody orc m
+266.10  BSCombatClass cl_skirmisher
+266.20  BSTeleport -3000 -3000 100 180
+266.25  BSGear class 0
+266.30  BSLook 30 -8
+267.50  BSGear
+267.60  shot gear_15_skirmisher_orc_m_1_stowed_front
+268.00  BSLook 205 -12
+269.20  shot gear_15_skirmisher_orc_m_2_stowed_behind
+269.60  BSGear cl_skirmisher 1
+269.70  BSLook 30 -8
+270.90  shot gear_15_skirmisher_orc_m_3_drawn_front
+271.20  BSLook 330 -8
+272.40  shot gear_15_skirmisher_orc_m_4_drawn_left_side
+272.80  BSGear class 0
+273.20  BSCombatSpawn cr_furrow_boar 300 0
+273.30  BSLook 60 -10
+274.60  BSCombatTab 0
+274.70  BSCombatFaceTarget
+274.80  BSCombatUse 1
+275.15  shot gear_15_skirmisher_orc_m_5_attack_a
+275.30  shot gear_15_skirmisher_orc_m_6_attack_b
+275.40  BSGear
+276.60  BSCombatClear
+276.70  BSGear class 0
+276.90  BSLook 205 -12
+277.00  BSDrive 1 0 0 2.0
+278.20  shot gear_15_skirmisher_orc_m_8_running
+279.20  BSStop
+# ---- the last fight runs out before the draws begin
+280.00  BSCombatClear
+# ---- the draws and the stows: three pictures a clip (1 before the switch, 2 at it, 3 after)
+# knight on light_elf m: DrawHip (switch at 0.27 s), StowHip (switch at 0.37 s)
+289.00  BSBody light_elf m
+289.10  BSCombatClass cl_knight
+289.20  BSTeleport -3000 -3000 100 180
+289.25  BSGear class 0
+289.30  BSLook 330 -8
+289.35  BSAIZoom 2
+290.80  BSGear class 1
+290.90  BSGear
+290.92  shot gear_draw_01_knight_light_elf_m_d1_before
+291.07  shot gear_draw_01_knight_light_elf_m_d2_switch
+291.29  shot gear_draw_01_knight_light_elf_m_d3_after
+291.31  BSGear
+292.30  BSGear class 0
+292.40  BSGear
+292.42  shot gear_draw_01_knight_light_elf_m_s1_before
+292.67  shot gear_draw_01_knight_light_elf_m_s2_switch
+292.89  shot gear_draw_01_knight_light_elf_m_s3_after
+292.91  BSGear
+293.60  BSAIZoom -2
+# knight on human f: DrawHip (switch at 0.27 s), StowHip (switch at 0.37 s)
+293.80  BSBody human f
+293.90  BSCombatClass cl_knight
+294.00  BSTeleport -3000 -3000 100 180
+294.05  BSGear class 0
+294.10  BSLook 330 -8
+294.15  BSAIZoom 2
+295.60  BSGear class 1
+295.70  BSGear
+295.72  shot gear_draw_02_knight_human_f_d1_before
+295.87  shot gear_draw_02_knight_human_f_d2_switch
+296.09  shot gear_draw_02_knight_human_f_d3_after
+296.11  BSGear
+297.10  BSGear class 0
+297.20  BSGear
+297.22  shot gear_draw_02_knight_human_f_s1_before
+297.47  shot gear_draw_02_knight_human_f_s2_switch
+297.69  shot gear_draw_02_knight_human_f_s3_after
+297.71  BSGear
+298.40  BSAIZoom -2
+# archer on light_elf m: DrawBackLeft (switch at 0.33 s), StowBackLeft (switch at 0.40 s)
+298.60  BSBody light_elf m
+298.70  BSCombatClass cl_archer
+298.80  BSTeleport -3000 -3000 100 180
+298.85  BSGear class 0
+298.90  BSLook 205 -12
+298.95  BSAIZoom 2
+300.40  BSGear class 1
+300.50  BSGear
+300.52  shot gear_draw_03_archer_light_elf_m_d1_before
+300.73  shot gear_draw_03_archer_light_elf_m_d2_switch
+300.95  shot gear_draw_03_archer_light_elf_m_d3_after
+300.97  BSGear
+301.90  BSGear class 0
+302.00  BSGear
+302.02  shot gear_draw_03_archer_light_elf_m_s1_before
+302.30  shot gear_draw_03_archer_light_elf_m_s2_switch
+302.52  shot gear_draw_03_archer_light_elf_m_s3_after
+302.54  BSGear
+303.20  BSAIZoom -2
+# archer on human f: DrawBackLeft (switch at 0.33 s), StowBackLeft (switch at 0.40 s)
+303.40  BSBody human f
+303.50  BSCombatClass cl_archer
+303.60  BSTeleport -3000 -3000 100 180
+303.65  BSGear class 0
+303.70  BSLook 205 -12
+303.75  BSAIZoom 2
+305.20  BSGear class 1
+305.30  BSGear
+305.32  shot gear_draw_04_archer_human_f_d1_before
+305.53  shot gear_draw_04_archer_human_f_d2_switch
+305.75  shot gear_draw_04_archer_human_f_d3_after
+305.77  BSGear
+306.70  BSGear class 0
+306.80  BSGear
+306.82  shot gear_draw_04_archer_human_f_s1_before
+307.10  shot gear_draw_04_archer_human_f_s2_switch
+307.32  shot gear_draw_04_archer_human_f_s3_after
+307.34  BSGear
+308.00  BSAIZoom -2
+# mage on light_elf m: DrawBack (switch at 0.33 s), StowBack (switch at 0.40 s)
+308.20  BSBody light_elf m
+308.30  BSCombatClass cl_mage
+308.40  BSTeleport -3000 -3000 100 180
+308.45  BSGear class 0
+308.50  BSLook 155 -12
+308.55  BSAIZoom 2
+310.00  BSGear class 1
+310.10  BSGear
+310.12  shot gear_draw_05_mage_light_elf_m_d1_before
+310.33  shot gear_draw_05_mage_light_elf_m_d2_switch
+310.55  shot gear_draw_05_mage_light_elf_m_d3_after
+310.57  BSGear
+311.50  BSGear class 0
+311.60  BSGear
+311.62  shot gear_draw_05_mage_light_elf_m_s1_before
+311.90  shot gear_draw_05_mage_light_elf_m_s2_switch
+312.12  shot gear_draw_05_mage_light_elf_m_s3_after
+312.14  BSGear
+312.80  BSAIZoom -2
+# mage on human f: DrawBack (switch at 0.33 s), StowBack (switch at 0.40 s)
+313.00  BSBody human f
+313.10  BSCombatClass cl_mage
+313.20  BSTeleport -3000 -3000 100 180
+313.25  BSGear class 0
+313.30  BSLook 155 -12
+313.35  BSAIZoom 2
+314.80  BSGear class 1
+314.90  BSGear
+314.92  shot gear_draw_06_mage_human_f_d1_before
+315.13  shot gear_draw_06_mage_human_f_d2_switch
+315.35  shot gear_draw_06_mage_human_f_d3_after
+315.37  BSGear
+316.30  BSGear class 0
+316.40  BSGear
+316.42  shot gear_draw_06_mage_human_f_s1_before
+316.70  shot gear_draw_06_mage_human_f_s2_switch
+316.92  shot gear_draw_06_mage_human_f_s3_after
+316.94  BSGear
+317.60  BSAIZoom -2
+# mender on light_elf m: DrawBack (switch at 0.33 s), StowBack (switch at 0.40 s)
+317.80  BSBody light_elf m
+317.90  BSCombatClass cl_mender
+318.00  BSTeleport -3000 -3000 100 180
+318.05  BSGear class 0
+318.10  BSLook 155 -12
+318.15  BSAIZoom 2
+319.60  BSGear class 1
+319.70  BSGear
+319.72  shot gear_draw_07_mender_light_elf_m_d1_before
+319.93  shot gear_draw_07_mender_light_elf_m_d2_switch
+320.15  shot gear_draw_07_mender_light_elf_m_d3_after
+320.17  BSGear
+321.10  BSGear class 0
+321.20  BSGear
+321.22  shot gear_draw_07_mender_light_elf_m_s1_before
+321.50  shot gear_draw_07_mender_light_elf_m_s2_switch
+321.72  shot gear_draw_07_mender_light_elf_m_s3_after
+321.74  BSGear
+322.40  BSAIZoom -2
+# mender on human f: DrawBack (switch at 0.33 s), StowBack (switch at 0.40 s)
+322.60  BSBody human f
+322.70  BSCombatClass cl_mender
+322.80  BSTeleport -3000 -3000 100 180
+322.85  BSGear class 0
+322.90  BSLook 155 -12
+322.95  BSAIZoom 2
+324.40  BSGear class 1
+324.50  BSGear
+324.52  shot gear_draw_08_mender_human_f_d1_before
+324.73  shot gear_draw_08_mender_human_f_d2_switch
+324.95  shot gear_draw_08_mender_human_f_d3_after
+324.97  BSGear
+325.90  BSGear class 0
+326.00  BSGear
+326.02  shot gear_draw_08_mender_human_f_s1_before
+326.30  shot gear_draw_08_mender_human_f_s2_switch
+326.52  shot gear_draw_08_mender_human_f_s3_after
+326.54  BSGear
+327.20  BSAIZoom -2
+# skirmisher on light_elf m: DrawHips (switch at 0.27 s), StowHips (switch at 0.37 s)
+327.40  BSBody light_elf m
+327.50  BSCombatClass cl_skirmisher
+327.60  BSTeleport -3000 -3000 100 180
+327.65  BSGear class 0
+327.70  BSLook 0 -6
+327.75  BSAIZoom 2
+329.20  BSGear class 1
+329.30  BSGear
+329.32  shot gear_draw_09_skirmisher_light_elf_m_d1_before
+329.47  shot gear_draw_09_skirmisher_light_elf_m_d2_switch
+329.69  shot gear_draw_09_skirmisher_light_elf_m_d3_after
+329.71  BSGear
+330.70  BSGear class 0
+330.80  BSGear
+330.82  shot gear_draw_09_skirmisher_light_elf_m_s1_before
+331.07  shot gear_draw_09_skirmisher_light_elf_m_s2_switch
+331.29  shot gear_draw_09_skirmisher_light_elf_m_s3_after
+331.31  BSGear
+332.00  BSAIZoom -2
+# skirmisher on human f: DrawHips (switch at 0.27 s), StowHips (switch at 0.37 s)
+332.20  BSBody human f
+332.30  BSCombatClass cl_skirmisher
+332.40  BSTeleport -3000 -3000 100 180
+332.45  BSGear class 0
+332.50  BSLook 0 -6
+332.55  BSAIZoom 2
+334.00  BSGear class 1
+334.10  BSGear
+334.12  shot gear_draw_10_skirmisher_human_f_d1_before
+334.27  shot gear_draw_10_skirmisher_human_f_d2_switch
+334.49  shot gear_draw_10_skirmisher_human_f_d3_after
+334.51  BSGear
+335.50  BSGear class 0
+335.60  BSGear
+335.62  shot gear_draw_10_skirmisher_human_f_s1_before
+335.87  shot gear_draw_10_skirmisher_human_f_s2_switch
+336.09  shot gear_draw_10_skirmisher_human_f_s3_after
+336.11  BSGear
+336.80  BSAIZoom -2
+# ---- on a mount: no clip, the pieces change at once
+337.00  BSBody light_elf m
+337.10  BSCombatClass cl_knight
+337.20  BSTeleport -3000 -3000 100 180
+337.25  BSGear class 0
+337.30  BSLook 330 -8
+337.50  BSMount
+340.50  BSGear class 1
+340.60  BSGear
+340.80  shot gear_draw_mounted_drawn
+341.10  BSGear class 0
+341.20  BSGear
+341.50  BSDismount
+# ---- running: the draw plays from the spine up over the stride; the shield leaves the back with the sword
+344.00  BSLook 205 -12
+344.10  BSDrive 1 0 0 2.4
+344.90  BSGear class 1
+345.02  shot gear_draw_running_1_before
+345.17  shot gear_draw_running_2_switch
+345.45  shot gear_draw_running_3_after
+345.50  BSGear
+346.60  BSStop
+346.80  BSGear class 0
+# ---- a blow asked for 0.05 s into the draw: the blow plays at once and the sword is in the hand for it
+348.00  BSTeleport -3000 -3000 100 180
+348.10  BSLook 60 -10
+348.20  BSCombatSpawn cr_furrow_boar 300 0
+349.60  BSCombatTab 0
+349.70  BSCombatFaceTarget
+349.80  BSGear
+349.90  BSGear class 1
+349.95  BSCombatUse 1
+350.02  BSGear
+350.04  shot gear_draw_blow_1_begun
+350.38  shot gear_draw_blow_2_hit
+351.60  BSCombatClear
+351.70  BSGear class 0
+352.50  quit

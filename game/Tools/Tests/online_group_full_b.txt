@@ -1,0 +1,15 @@
+# Online, a group of six as the player sees it: the SECOND client's script (Vaenor, knight). What is tested, and how to run
+# it, is in online_group_full_a.txt. He asks Saelis to be let in, first of two.
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+3.10 BSDev time noon
+20.00 BSNetPlace -137800 51700 ground 30
+25.00 BSNetStartTogether 3
+30.00 BSNetStartTogether 3
+31.00 BSPartyDo join Saelis
+40.00 BSNetStartTogether 3
+56.00 BSNetStartTogether 3
+56.20 BSUIGroupExpect frames 5
+56.40 BSUIGroupExpect dots 5
+58.50 quit

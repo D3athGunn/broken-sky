@@ -1,0 +1,260 @@
+# Every skill of the mage, each from its first moment to its last, with every effect off (written by Tools/VFX/make_colour_test.py; do not edit by hand).
+# Each skill on the Riftway road (camera: BSLook 165 -14), a picture every 0.12 s of its own time.
+# What to keep: BSVfxNiagara lines, every Error. Pictures: Saved/Tests/vfx_none_mage_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name colour --test vfx_none_mage --zone --timeout 1200 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSUIShow nameplates 0
+1.00 BSUIShow floating 0
+1.10 BSVfxShakeOn 0
+1.20 BSVfxHoldOn 0
+1.30 BSVfxCritChance 0
+1.40 BSDev goto -60000 34500 180
+1.50 BSVfxRowsOff ab_
+4.50 BSVfx 0
+# rune_bolt
+4.60 BSSlomo 1
+4.70 BSCombatWatchOff
+4.80 BSCombatEscape
+4.90 BSCombatClear
+5.00 BSCombatClass cl_mage
+5.10 BSBody human m cl_mage
+5.20 BSCombatLevel 10
+5.30 BSCombatBranch a
+5.40 BSCombatHealth 999
+5.60 BSDev goto -60000 34500 180
+7.60 BSStop
+7.70 BSCombatSpawn cr_furrow_boar 2000 0
+8.70 BSCombatTargetNearest cr_furrow_boar 3000
+8.80 BSCombatFaceTarget
+8.90 BSCombatTargetHealth 9999
+9.20 BSLook 165 -14
+9.60 BSSlomo 0.1
+9.63 shot vfx_none_mage_1_rune_bolt_00_before
+9.65 BSCombatUse 1
+9.690 shot vfx_none_mage_1_rune_bolt_01_004
+9.810 shot vfx_none_mage_1_rune_bolt_02_016
+9.930 shot vfx_none_mage_1_rune_bolt_03_028
+10.050 shot vfx_none_mage_1_rune_bolt_04_040
+10.170 shot vfx_none_mage_1_rune_bolt_05_052
+10.290 shot vfx_none_mage_1_rune_bolt_06_064
+10.410 shot vfx_none_mage_1_rune_bolt_07_076
+10.530 shot vfx_none_mage_1_rune_bolt_08_088
+10.650 shot vfx_none_mage_1_rune_bolt_09_100
+10.770 shot vfx_none_mage_1_rune_bolt_10_112
+10.890 shot vfx_none_mage_1_rune_bolt_11_124
+11.010 shot vfx_none_mage_1_rune_bolt_12_136
+11.130 shot vfx_none_mage_1_rune_bolt_13_148
+11.250 shot vfx_none_mage_1_rune_bolt_14_160
+11.370 shot vfx_none_mage_1_rune_bolt_15_172
+11.490 shot vfx_none_mage_1_rune_bolt_16_184
+11.610 shot vfx_none_mage_1_rune_bolt_17_196
+11.730 shot vfx_none_mage_1_rune_bolt_18_208
+11.850 shot vfx_none_mage_1_rune_bolt_19_220
+11.970 shot vfx_none_mage_1_rune_bolt_20_232
+12.090 shot vfx_none_mage_1_rune_bolt_21_244
+12.17 BSSlomo 1
+12.47 BSVfxNiagara -1
+# falling_shard
+12.57 BSSlomo 1
+12.67 BSCombatWatchOff
+12.77 BSCombatEscape
+12.87 BSCombatClear
+12.97 BSCombatClass cl_mage
+13.07 BSBody human m cl_mage
+13.17 BSCombatLevel 10
+13.27 BSCombatBranch a
+13.37 BSCombatHealth 999
+13.57 BSDev goto -60000 34500 180
+15.57 BSStop
+15.67 BSCombatSpawn cr_furrow_boar 1500 -200
+15.77 BSCombatSpawn cr_furrow_boar 1500 0
+15.87 BSCombatSpawn cr_furrow_boar 1500 200
+16.87 BSCombatTargetNearest cr_furrow_boar 3000
+16.97 BSCombatFaceTarget
+17.07 BSCombatTargetHealth 9999
+17.37 BSLook 165 -14
+17.77 BSSlomo 0.1
+17.80 shot vfx_none_mage_2_falling_shard_00_before
+17.82 BSCombatUse 2
+17.860 shot vfx_none_mage_2_falling_shard_01_004
+17.980 shot vfx_none_mage_2_falling_shard_02_016
+18.100 shot vfx_none_mage_2_falling_shard_03_028
+18.220 shot vfx_none_mage_2_falling_shard_04_040
+18.340 shot vfx_none_mage_2_falling_shard_05_052
+18.460 shot vfx_none_mage_2_falling_shard_06_064
+18.580 shot vfx_none_mage_2_falling_shard_07_076
+18.700 shot vfx_none_mage_2_falling_shard_08_088
+18.820 shot vfx_none_mage_2_falling_shard_09_100
+18.940 shot vfx_none_mage_2_falling_shard_10_112
+19.060 shot vfx_none_mage_2_falling_shard_11_124
+19.180 shot vfx_none_mage_2_falling_shard_12_136
+19.300 shot vfx_none_mage_2_falling_shard_13_148
+19.420 shot vfx_none_mage_2_falling_shard_14_160
+19.540 shot vfx_none_mage_2_falling_shard_15_172
+19.660 shot vfx_none_mage_2_falling_shard_16_184
+19.780 shot vfx_none_mage_2_falling_shard_17_196
+19.86 BSSlomo 1
+20.16 BSVfxNiagara -1
+# rune_ring
+20.26 BSSlomo 1
+20.36 BSCombatWatchOff
+20.46 BSCombatEscape
+20.56 BSCombatClear
+20.66 BSCombatClass cl_mage
+20.76 BSBody human m cl_mage
+20.86 BSCombatLevel 10
+20.96 BSCombatBranch a
+21.06 BSCombatHealth 999
+21.26 BSDev goto -60000 34500 180
+23.26 BSStop
+23.36 BSCombatSpawn cr_furrow_boar 250 -150
+23.46 BSCombatSpawn cr_furrow_boar 300 0
+23.56 BSCombatSpawn cr_furrow_boar 250 150
+24.56 BSCombatTargetNearest cr_furrow_boar 3000
+24.66 BSCombatFaceTarget
+24.76 BSCombatTargetHealth 9999
+25.06 BSLook 165 -14
+25.46 BSSlomo 0.1
+25.49 shot vfx_none_mage_3_rune_ring_00_before
+25.51 BSCombatUse 3
+25.550 shot vfx_none_mage_3_rune_ring_01_004
+25.670 shot vfx_none_mage_3_rune_ring_02_016
+25.790 shot vfx_none_mage_3_rune_ring_03_028
+25.910 shot vfx_none_mage_3_rune_ring_04_040
+26.030 shot vfx_none_mage_3_rune_ring_05_052
+26.150 shot vfx_none_mage_3_rune_ring_06_064
+26.270 shot vfx_none_mage_3_rune_ring_07_076
+26.390 shot vfx_none_mage_3_rune_ring_08_088
+26.510 shot vfx_none_mage_3_rune_ring_09_100
+26.630 shot vfx_none_mage_3_rune_ring_10_112
+26.71 BSSlomo 1
+27.01 BSVfxNiagara -1
+# stonehold
+27.11 BSSlomo 1
+27.21 BSCombatWatchOff
+27.31 BSCombatEscape
+27.41 BSCombatClear
+27.51 BSCombatClass cl_mage
+27.61 BSBody human m cl_mage
+27.71 BSCombatLevel 10
+27.81 BSCombatBranch a
+27.91 BSCombatHealth 999
+28.11 BSDev goto -60000 34500 180
+30.11 BSStop
+30.21 BSCombatSpawn cr_furrow_boar 1500 0
+31.21 BSCombatTargetNearest cr_furrow_boar 3000
+31.31 BSCombatFaceTarget
+31.41 BSCombatTargetHealth 9999
+31.71 BSLook 165 -14
+32.11 BSSlomo 0.1
+32.14 shot vfx_none_mage_4_stonehold_00_before
+32.16 BSCombatUse 4
+32.200 shot vfx_none_mage_4_stonehold_01_004
+32.320 shot vfx_none_mage_4_stonehold_02_016
+32.440 shot vfx_none_mage_4_stonehold_03_028
+32.560 shot vfx_none_mage_4_stonehold_04_040
+32.680 shot vfx_none_mage_4_stonehold_05_052
+32.800 shot vfx_none_mage_4_stonehold_06_064
+32.920 shot vfx_none_mage_4_stonehold_07_076
+33.040 shot vfx_none_mage_4_stonehold_08_088
+33.160 shot vfx_none_mage_4_stonehold_09_100
+33.280 shot vfx_none_mage_4_stonehold_10_112
+33.400 shot vfx_none_mage_4_stonehold_11_124
+33.520 shot vfx_none_mage_4_stonehold_12_136
+33.640 shot vfx_none_mage_4_stonehold_13_148
+33.760 shot vfx_none_mage_4_stonehold_14_160
+33.880 shot vfx_none_mage_4_stonehold_15_172
+34.000 shot vfx_none_mage_4_stonehold_16_184
+34.120 shot vfx_none_mage_4_stonehold_17_196
+34.20 BSSlomo 1
+34.50 BSVfxNiagara -1
+# shard_lance
+34.60 BSSlomo 1
+34.70 BSCombatWatchOff
+34.80 BSCombatEscape
+34.90 BSCombatClear
+35.00 BSCombatClass cl_mage
+35.10 BSBody human m cl_mage
+35.20 BSCombatLevel 10
+35.30 BSCombatBranch a
+35.40 BSCombatHealth 999
+35.60 BSDev goto -60000 34500 180
+37.60 BSStop
+37.70 BSCombatSpawn cr_furrow_boar 600 0
+37.80 BSCombatSpawn cr_furrow_boar 1000 0
+37.90 BSCombatSpawn cr_furrow_boar 1400 0
+38.90 BSCombatTargetNearest cr_furrow_boar 3000
+39.00 BSCombatFaceTarget
+39.10 BSCombatTargetHealth 9999
+39.40 BSLook 165 -14
+39.80 BSSlomo 0.1
+39.83 shot vfx_none_mage_5_shard_lance_00_before
+39.85 BSCombatUse 5
+39.890 shot vfx_none_mage_5_shard_lance_01_004
+40.010 shot vfx_none_mage_5_shard_lance_02_016
+40.130 shot vfx_none_mage_5_shard_lance_03_028
+40.250 shot vfx_none_mage_5_shard_lance_04_040
+40.370 shot vfx_none_mage_5_shard_lance_05_052
+40.490 shot vfx_none_mage_5_shard_lance_06_064
+40.610 shot vfx_none_mage_5_shard_lance_07_076
+40.730 shot vfx_none_mage_5_shard_lance_08_088
+40.850 shot vfx_none_mage_5_shard_lance_09_100
+40.970 shot vfx_none_mage_5_shard_lance_10_112
+41.090 shot vfx_none_mage_5_shard_lance_11_124
+41.210 shot vfx_none_mage_5_shard_lance_12_136
+41.330 shot vfx_none_mage_5_shard_lance_13_148
+41.450 shot vfx_none_mage_5_shard_lance_14_160
+41.570 shot vfx_none_mage_5_shard_lance_15_172
+41.690 shot vfx_none_mage_5_shard_lance_16_184
+41.810 shot vfx_none_mage_5_shard_lance_17_196
+41.930 shot vfx_none_mage_5_shard_lance_18_208
+42.050 shot vfx_none_mage_5_shard_lance_19_220
+42.170 shot vfx_none_mage_5_shard_lance_20_232
+42.290 shot vfx_none_mage_5_shard_lance_21_244
+42.410 shot vfx_none_mage_5_shard_lance_22_256
+42.49 BSSlomo 1
+42.79 BSVfxNiagara -1
+# rune_step
+42.89 BSSlomo 1
+42.99 BSCombatWatchOff
+43.09 BSCombatEscape
+43.19 BSCombatClear
+43.29 BSCombatClass cl_mage
+43.39 BSBody human m cl_mage
+43.49 BSCombatLevel 10
+43.59 BSCombatBranch a
+43.69 BSCombatHealth 999
+43.89 BSDev goto -60000 34500 180
+45.89 BSStop
+45.99 BSCombatSpawn cr_furrow_boar 1500 0
+46.99 BSCombatTargetNearest cr_furrow_boar 3000
+47.09 BSCombatFaceTarget
+47.19 BSCombatTargetHealth 9999
+47.49 BSLook 165 -14
+47.89 BSSlomo 0.1
+47.92 shot vfx_none_mage_6_rune_step_00_before
+47.94 BSCombatUse 6
+47.980 shot vfx_none_mage_6_rune_step_01_004
+48.100 shot vfx_none_mage_6_rune_step_02_016
+48.220 shot vfx_none_mage_6_rune_step_03_028
+48.340 shot vfx_none_mage_6_rune_step_04_040
+48.460 shot vfx_none_mage_6_rune_step_05_052
+48.580 shot vfx_none_mage_6_rune_step_06_064
+48.700 shot vfx_none_mage_6_rune_step_07_076
+48.820 shot vfx_none_mage_6_rune_step_08_088
+48.940 shot vfx_none_mage_6_rune_step_09_100
+49.060 shot vfx_none_mage_6_rune_step_10_112
+49.180 shot vfx_none_mage_6_rune_step_11_124
+49.300 shot vfx_none_mage_6_rune_step_12_136
+49.420 shot vfx_none_mage_6_rune_step_13_148
+49.50 BSSlomo 1
+49.80 BSVfxNiagara -1
+50.00 BSVfxShakeOn 1
+50.10 BSVfxHoldOn 1
+50.20 BSVfxRowsOff none
+50.30 BSUIShow nameplates 1
+50.40 BSUIShow floating 1
+50.90 quit

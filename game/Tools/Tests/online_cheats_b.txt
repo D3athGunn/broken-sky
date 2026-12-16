@@ -1,0 +1,8 @@
+# Online, stage 1: a client that cheats (lane online). The SECOND client of
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_cheats
+# Its hero (Vaenor) stands where the first client's script has him put; its camera is turned to the first client's
+# hero, the cheat. Its pictures (BSNetShot, asked by the first script) show what another player sees of a cheat: the
+# hero the server holds, never the place the cheat's own client had him at.
+3.0 BSNetWatch 1 700 160 26
+# (Its quit comes well after the first script's last snapshot, part 10's at 102 s, and that script's waits.)
+122.0 quit

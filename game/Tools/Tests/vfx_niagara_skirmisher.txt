@@ -1,0 +1,171 @@
+# The Niagara effects of the skirmisher's skills, seen at their moments (written by Tools/VFX/make_look_test.py).
+# Each skill as in the capture list's shot: the Riftway road, the same boars, the camera behind the hero.
+# What to keep: BSVfxNiagara lines, Effects: Niagara lines, every Error. Pictures: Saved/Tests/vfx_niagara_skirmisher_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name vfxlook --test vfx_niagara_skirmisher --zone --timeout 900 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSDev goto -60000 34500 180
+3.90 BSVfxNiagara -1
+# twin_cut
+4.00 BSSlomo 1
+4.10 BSCombatWatchOff
+4.20 BSCombatEscape
+4.30 BSCombatClear
+4.40 BSCombatClass cl_skirmisher
+4.50 BSBody human m cl_skirmisher
+4.60 BSCombatLevel 10
+4.70 BSCombatBranch a
+4.80 BSCombatHealth 999
+5.00 BSDev goto -60000 34500 180
+7.00 BSStop
+7.10 BSCombatSpawn cr_furrow_boar 250 0
+8.10 BSCombatTargetNearest cr_furrow_boar 3000
+8.20 BSCombatFaceTarget
+8.50 BSLook 165 -14
+8.90 BSSlomo 0.1
+8.92 BSCombatUse 1
+9.020 shot vfx_niagara_skirmisher_1_twin_cut_01_010
+9.120 shot vfx_niagara_skirmisher_1_twin_cut_02_020
+9.220 shot vfx_niagara_skirmisher_1_twin_cut_03_030
+9.320 shot vfx_niagara_skirmisher_1_twin_cut_04_040
+9.420 shot vfx_niagara_skirmisher_1_twin_cut_05_050
+9.620 shot vfx_niagara_skirmisher_1_twin_cut_06_070
+9.70 BSSlomo 1
+10.00 BSVfxNiagara -1
+# slip_step
+10.10 BSSlomo 1
+10.20 BSCombatWatchOff
+10.30 BSCombatEscape
+10.40 BSCombatClear
+10.50 BSCombatClass cl_skirmisher
+10.60 BSBody human m cl_skirmisher
+10.70 BSCombatLevel 10
+10.80 BSCombatBranch a
+10.90 BSCombatHealth 999
+11.10 BSDev goto -60000 34500 180
+13.10 BSStop
+13.20 BSCombatSpawn cr_furrow_boar 600 0
+14.20 BSCombatTargetNearest cr_furrow_boar 3000
+14.30 BSCombatFaceTarget
+14.60 BSLook 165 -14
+15.00 BSSlomo 0.1
+15.02 BSCombatUse 2
+15.070 shot vfx_niagara_skirmisher_2_slip_step_01_005
+15.140 shot vfx_niagara_skirmisher_2_slip_step_02_012
+15.220 shot vfx_niagara_skirmisher_2_slip_step_03_020
+15.320 shot vfx_niagara_skirmisher_2_slip_step_04_030
+15.470 shot vfx_niagara_skirmisher_2_slip_step_05_045
+15.720 shot vfx_niagara_skirmisher_2_slip_step_06_070
+15.80 BSSlomo 1
+16.10 BSVfxNiagara -1
+# low_cut
+16.20 BSSlomo 1
+16.30 BSCombatWatchOff
+16.40 BSCombatEscape
+16.50 BSCombatClear
+16.60 BSCombatClass cl_skirmisher
+16.70 BSBody human m cl_skirmisher
+16.80 BSCombatLevel 10
+16.90 BSCombatBranch a
+17.00 BSCombatHealth 999
+17.20 BSDev goto -60000 34500 180
+19.20 BSStop
+19.30 BSCombatSpawn cr_furrow_boar 250 0
+20.30 BSCombatTargetNearest cr_furrow_boar 3000
+20.40 BSCombatFaceTarget
+20.70 BSLook 165 -14
+21.10 BSSlomo 0.1
+21.12 BSCombatUse 3
+21.220 shot vfx_niagara_skirmisher_3_low_cut_01_010
+21.320 shot vfx_niagara_skirmisher_3_low_cut_02_020
+21.420 shot vfx_niagara_skirmisher_3_low_cut_03_030
+21.570 shot vfx_niagara_skirmisher_3_low_cut_04_045
+21.820 shot vfx_niagara_skirmisher_3_low_cut_05_070
+22.620 shot vfx_niagara_skirmisher_3_low_cut_06_150
+22.70 BSSlomo 1
+23.00 BSVfxNiagara -1
+# six_cuts
+23.10 BSSlomo 1
+23.20 BSCombatWatchOff
+23.30 BSCombatEscape
+23.40 BSCombatClear
+23.50 BSCombatClass cl_skirmisher
+23.60 BSBody human m cl_skirmisher
+23.70 BSCombatLevel 10
+23.80 BSCombatBranch a
+23.90 BSCombatHealth 999
+24.10 BSDev goto -60000 34500 180
+26.10 BSStop
+26.20 BSCombatSpawn cr_furrow_boar 250 0
+27.20 BSCombatTargetNearest cr_furrow_boar 3000
+27.30 BSCombatFaceTarget
+27.60 BSLook 165 -14
+28.00 BSSlomo 0.1
+28.02 BSCombatUse 4
+28.220 shot vfx_niagara_skirmisher_4_six_cuts_01_020
+28.470 shot vfx_niagara_skirmisher_4_six_cuts_02_045
+28.720 shot vfx_niagara_skirmisher_4_six_cuts_03_070
+28.970 shot vfx_niagara_skirmisher_4_six_cuts_04_095
+29.220 shot vfx_niagara_skirmisher_4_six_cuts_05_120
+29.520 shot vfx_niagara_skirmisher_4_six_cuts_06_150
+29.720 shot vfx_niagara_skirmisher_4_six_cuts_07_170
+30.020 shot vfx_niagara_skirmisher_4_six_cuts_08_200
+30.10 BSSlomo 1
+30.40 BSVfxNiagara -1
+# thrown_pair
+30.50 BSSlomo 1
+30.60 BSCombatWatchOff
+30.70 BSCombatEscape
+30.80 BSCombatClear
+30.90 BSCombatClass cl_skirmisher
+31.00 BSBody human m cl_skirmisher
+31.10 BSCombatLevel 10
+31.20 BSCombatBranch a
+31.30 BSCombatHealth 999
+31.50 BSDev goto -60000 34500 180
+33.50 BSStop
+33.60 BSCombatSpawn cr_furrow_boar 900 0
+34.60 BSCombatTargetNearest cr_furrow_boar 3000
+34.70 BSCombatFaceTarget
+35.00 BSLook 165 -14
+35.40 BSSlomo 0.1
+35.42 BSCombatUse 5
+35.520 shot vfx_niagara_skirmisher_5_thrown_pair_01_010
+35.670 shot vfx_niagara_skirmisher_5_thrown_pair_02_025
+35.820 shot vfx_niagara_skirmisher_5_thrown_pair_03_040
+36.020 shot vfx_niagara_skirmisher_5_thrown_pair_04_060
+36.320 shot vfx_niagara_skirmisher_5_thrown_pair_05_090
+36.40 BSSlomo 1
+36.70 BSVfxNiagara -1
+# turning_blades
+36.80 BSSlomo 1
+36.90 BSCombatWatchOff
+37.00 BSCombatEscape
+37.10 BSCombatClear
+37.20 BSCombatClass cl_skirmisher
+37.30 BSBody human m cl_skirmisher
+37.40 BSCombatLevel 10
+37.50 BSCombatBranch a
+37.60 BSCombatHealth 999
+37.80 BSDev goto -60000 34500 180
+39.80 BSStop
+39.90 BSCombatSpawn cr_furrow_boar 180 -120
+40.00 BSCombatSpawn cr_furrow_boar 220 0
+40.10 BSCombatSpawn cr_furrow_boar 180 120
+41.10 BSCombatTargetNearest cr_furrow_boar 3000
+41.20 BSCombatFaceTarget
+41.50 BSLook 165 -14
+41.90 BSSlomo 0.1
+41.92 BSCombatUse 6
+42.020 shot vfx_niagara_skirmisher_6_turning_blades_01_010
+42.120 shot vfx_niagara_skirmisher_6_turning_blades_02_020
+42.220 shot vfx_niagara_skirmisher_6_turning_blades_03_030
+42.320 shot vfx_niagara_skirmisher_6_turning_blades_04_040
+42.420 shot vfx_niagara_skirmisher_6_turning_blades_05_050
+42.570 shot vfx_niagara_skirmisher_6_turning_blades_06_065
+42.820 shot vfx_niagara_skirmisher_6_turning_blades_07_090
+42.90 BSSlomo 1
+43.20 BSVfxNiagara -1
+43.70 quit

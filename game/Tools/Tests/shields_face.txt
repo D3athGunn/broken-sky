@@ -1,0 +1,471 @@
+# Written by Tools/Gear/make_shield_tests.py from Tools/Gear/shields.py: Shield Rush and Shield Toll on four shields.
+# Read: every BSBagExpect ends in yes; the BSCombat lines show Shield Rush and Shield Toll used each time. Pictures
+# Saved/Tests/shields_face_*.png: the rush's white outline and the toll's flash and rings on the face of the shield he
+# holds (the round one, the kite, the eagle, the kraken), never in the air before his chest or off the shield's side.
+# Run: python Tools/run_batch.py --name shields --test shields_face --timeout 600 --keep 'BSGear gear|BSBagExpect|NO SUCH|no mesh|rror|BSCombatUse|uses|Vfx'
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatLog 1
+0.90 BSTeleport -3000 -3000 100 180
+1.20 BSCombatClass cl_knight
+1.30 BSCombatLevel 10
+1.40 BSCombatBranch a
+1.50 BSCombatHealth 99999
+1.70 BSCombatSpawn cr_grandmother_tusk 900 0
+2.20 BSCombatTargetNearest cr_grandmother_tusk 3000
+2.30 BSCombatFaceTarget
+2.60 BSCombatUse 2
+4.60 BSCombatFaceTarget
+4.90 BSCombatUse 6
+6.90 BSCombatStatus
+# it_watchmans_shield
+7.20 BSCombatClear
+7.40 BSTeleport -3000 -3000 100 180
+7.70 BSCombatClass cl_knight
+7.80 BSCombatLevel 10
+7.90 BSCombatBranch a
+8.00 BSCombatHealth 99999
+8.20 BSCombatSpawn cr_grandmother_tusk 900 0
+8.70 BSCombatTargetNearest cr_grandmother_tusk 3000
+8.80 BSCombatTargetHealth 99999
+8.90 BSCombatFaceTarget
+9.70 BSGear
+9.80 BSSwayCam 320 420 120 100
+10.10 BSSlomo 0.25
+10.15 BSCombatUse 2
+10.27 shot shields_face_1_watchmans_shield_rush_01
+10.39 shot shields_face_1_watchmans_shield_rush_02
+10.51 shot shields_face_1_watchmans_shield_rush_03
+10.63 shot shields_face_1_watchmans_shield_rush_04
+10.75 shot shields_face_1_watchmans_shield_rush_05
+10.87 shot shields_face_1_watchmans_shield_rush_06
+10.99 shot shields_face_1_watchmans_shield_rush_07
+11.11 shot shields_face_1_watchmans_shield_rush_08
+11.23 shot shields_face_1_watchmans_shield_rush_09
+11.35 shot shields_face_1_watchmans_shield_rush_10
+11.47 shot shields_face_1_watchmans_shield_rush_11
+11.59 shot shields_face_1_watchmans_shield_rush_12
+11.71 shot shields_face_1_watchmans_shield_rush_13
+11.83 shot shields_face_1_watchmans_shield_rush_14
+11.95 shot shields_face_1_watchmans_shield_rush_15
+12.07 shot shields_face_1_watchmans_shield_rush_16
+12.17 BSSlomo 1
+13.77 BSCombatFaceTarget
+13.87 BSSwayCam 320 380 120 100
+14.27 BSSlomo 0.1
+14.32 BSCombatUse 6
+14.38 shot shields_face_1_watchmans_shield_toll_01_a
+14.39 BSSwayCam 140 380 120 100
+14.45 shot shields_face_1_watchmans_shield_toll_01_b
+14.46 BSSwayCam 320 380 120 100
+14.52 shot shields_face_1_watchmans_shield_toll_02_a
+14.53 BSSwayCam 140 380 120 100
+14.59 shot shields_face_1_watchmans_shield_toll_02_b
+14.60 BSSwayCam 320 380 120 100
+14.66 shot shields_face_1_watchmans_shield_toll_03_a
+14.67 BSSwayCam 140 380 120 100
+14.73 shot shields_face_1_watchmans_shield_toll_03_b
+14.74 BSSwayCam 320 380 120 100
+14.80 shot shields_face_1_watchmans_shield_toll_04_a
+14.81 BSSwayCam 140 380 120 100
+14.87 shot shields_face_1_watchmans_shield_toll_04_b
+14.88 BSSwayCam 320 380 120 100
+14.94 shot shields_face_1_watchmans_shield_toll_05_a
+14.95 BSSwayCam 140 380 120 100
+15.01 shot shields_face_1_watchmans_shield_toll_05_b
+15.02 BSSwayCam 320 380 120 100
+15.08 shot shields_face_1_watchmans_shield_toll_06_a
+15.09 BSSwayCam 140 380 120 100
+15.15 shot shields_face_1_watchmans_shield_toll_06_b
+15.16 BSSwayCam 320 380 120 100
+15.22 shot shields_face_1_watchmans_shield_toll_07_a
+15.23 BSSwayCam 140 380 120 100
+15.29 shot shields_face_1_watchmans_shield_toll_07_b
+15.30 BSSwayCam 320 380 120 100
+15.36 shot shields_face_1_watchmans_shield_toll_08_a
+15.37 BSSwayCam 140 380 120 100
+15.43 shot shields_face_1_watchmans_shield_toll_08_b
+15.44 BSSwayCam 320 380 120 100
+15.50 shot shields_face_1_watchmans_shield_toll_09_a
+15.51 BSSwayCam 140 380 120 100
+15.57 shot shields_face_1_watchmans_shield_toll_09_b
+15.58 BSSwayCam 320 380 120 100
+15.64 shot shields_face_1_watchmans_shield_toll_10_a
+15.65 BSSwayCam 140 380 120 100
+15.71 shot shields_face_1_watchmans_shield_toll_10_b
+15.72 BSSwayCam 320 380 120 100
+15.78 shot shields_face_1_watchmans_shield_toll_11_a
+15.79 BSSwayCam 140 380 120 100
+15.85 shot shields_face_1_watchmans_shield_toll_11_b
+15.86 BSSwayCam 320 380 120 100
+15.92 shot shields_face_1_watchmans_shield_toll_12_a
+15.93 BSSwayCam 140 380 120 100
+15.99 shot shields_face_1_watchmans_shield_toll_12_b
+16.00 BSSwayCam 320 380 120 100
+16.06 shot shields_face_1_watchmans_shield_toll_13_a
+16.07 BSSwayCam 140 380 120 100
+16.13 shot shields_face_1_watchmans_shield_toll_13_b
+16.14 BSSwayCam 320 380 120 100
+16.20 shot shields_face_1_watchmans_shield_toll_14_a
+16.21 BSSwayCam 140 380 120 100
+16.27 shot shields_face_1_watchmans_shield_toll_14_b
+16.28 BSSwayCam 320 380 120 100
+16.34 shot shields_face_1_watchmans_shield_toll_15_a
+16.35 BSSwayCam 140 380 120 100
+16.41 shot shields_face_1_watchmans_shield_toll_15_b
+16.42 BSSwayCam 320 380 120 100
+16.48 shot shields_face_1_watchmans_shield_toll_16_a
+16.49 BSSwayCam 140 380 120 100
+16.55 shot shields_face_1_watchmans_shield_toll_16_b
+16.56 BSSwayCam 320 380 120 100
+16.62 shot shields_face_1_watchmans_shield_toll_17_a
+16.63 BSSwayCam 140 380 120 100
+16.69 shot shields_face_1_watchmans_shield_toll_17_b
+16.70 BSSwayCam 320 380 120 100
+16.76 shot shields_face_1_watchmans_shield_toll_18_a
+16.77 BSSwayCam 140 380 120 100
+16.83 shot shields_face_1_watchmans_shield_toll_18_b
+16.84 BSSwayCam 320 380 120 100
+16.94 BSSlomo 1
+17.94 BSCombatStatus
+# it_crossbound_kite
+18.24 BSCombatClear
+18.44 BSTeleport -3000 -3000 100 180
+18.74 BSCombatClass cl_knight
+18.84 BSCombatLevel 10
+18.94 BSCombatBranch a
+19.04 BSCombatHealth 99999
+19.24 BSBagGive it_crossbound_kite 1
+19.34 BSBagUse it_crossbound_kite Done
+19.44 BSBagExpect worn.off_hand it_crossbound_kite
+19.64 BSCombatSpawn cr_grandmother_tusk 900 0
+20.14 BSCombatTargetNearest cr_grandmother_tusk 3000
+20.24 BSCombatTargetHealth 99999
+20.34 BSCombatFaceTarget
+21.14 BSGear
+21.24 BSSwayCam 320 420 120 100
+21.54 BSSlomo 0.25
+21.59 BSCombatUse 2
+21.71 shot shields_face_2_crossbound_kite_rush_01
+21.83 shot shields_face_2_crossbound_kite_rush_02
+21.95 shot shields_face_2_crossbound_kite_rush_03
+22.07 shot shields_face_2_crossbound_kite_rush_04
+22.19 shot shields_face_2_crossbound_kite_rush_05
+22.31 shot shields_face_2_crossbound_kite_rush_06
+22.43 shot shields_face_2_crossbound_kite_rush_07
+22.55 shot shields_face_2_crossbound_kite_rush_08
+22.67 shot shields_face_2_crossbound_kite_rush_09
+22.79 shot shields_face_2_crossbound_kite_rush_10
+22.91 shot shields_face_2_crossbound_kite_rush_11
+23.03 shot shields_face_2_crossbound_kite_rush_12
+23.15 shot shields_face_2_crossbound_kite_rush_13
+23.27 shot shields_face_2_crossbound_kite_rush_14
+23.39 shot shields_face_2_crossbound_kite_rush_15
+23.51 shot shields_face_2_crossbound_kite_rush_16
+23.61 BSSlomo 1
+25.21 BSCombatFaceTarget
+25.31 BSSwayCam 320 380 120 100
+25.71 BSSlomo 0.1
+25.76 BSCombatUse 6
+25.82 shot shields_face_2_crossbound_kite_toll_01_a
+25.83 BSSwayCam 140 380 120 100
+25.89 shot shields_face_2_crossbound_kite_toll_01_b
+25.90 BSSwayCam 320 380 120 100
+25.96 shot shields_face_2_crossbound_kite_toll_02_a
+25.97 BSSwayCam 140 380 120 100
+26.03 shot shields_face_2_crossbound_kite_toll_02_b
+26.04 BSSwayCam 320 380 120 100
+26.10 shot shields_face_2_crossbound_kite_toll_03_a
+26.11 BSSwayCam 140 380 120 100
+26.17 shot shields_face_2_crossbound_kite_toll_03_b
+26.18 BSSwayCam 320 380 120 100
+26.24 shot shields_face_2_crossbound_kite_toll_04_a
+26.25 BSSwayCam 140 380 120 100
+26.31 shot shields_face_2_crossbound_kite_toll_04_b
+26.32 BSSwayCam 320 380 120 100
+26.38 shot shields_face_2_crossbound_kite_toll_05_a
+26.39 BSSwayCam 140 380 120 100
+26.45 shot shields_face_2_crossbound_kite_toll_05_b
+26.46 BSSwayCam 320 380 120 100
+26.52 shot shields_face_2_crossbound_kite_toll_06_a
+26.53 BSSwayCam 140 380 120 100
+26.59 shot shields_face_2_crossbound_kite_toll_06_b
+26.60 BSSwayCam 320 380 120 100
+26.66 shot shields_face_2_crossbound_kite_toll_07_a
+26.67 BSSwayCam 140 380 120 100
+26.73 shot shields_face_2_crossbound_kite_toll_07_b
+26.74 BSSwayCam 320 380 120 100
+26.80 shot shields_face_2_crossbound_kite_toll_08_a
+26.81 BSSwayCam 140 380 120 100
+26.87 shot shields_face_2_crossbound_kite_toll_08_b
+26.88 BSSwayCam 320 380 120 100
+26.94 shot shields_face_2_crossbound_kite_toll_09_a
+26.95 BSSwayCam 140 380 120 100
+27.01 shot shields_face_2_crossbound_kite_toll_09_b
+27.02 BSSwayCam 320 380 120 100
+27.08 shot shields_face_2_crossbound_kite_toll_10_a
+27.09 BSSwayCam 140 380 120 100
+27.15 shot shields_face_2_crossbound_kite_toll_10_b
+27.16 BSSwayCam 320 380 120 100
+27.22 shot shields_face_2_crossbound_kite_toll_11_a
+27.23 BSSwayCam 140 380 120 100
+27.29 shot shields_face_2_crossbound_kite_toll_11_b
+27.30 BSSwayCam 320 380 120 100
+27.36 shot shields_face_2_crossbound_kite_toll_12_a
+27.37 BSSwayCam 140 380 120 100
+27.43 shot shields_face_2_crossbound_kite_toll_12_b
+27.44 BSSwayCam 320 380 120 100
+27.50 shot shields_face_2_crossbound_kite_toll_13_a
+27.51 BSSwayCam 140 380 120 100
+27.57 shot shields_face_2_crossbound_kite_toll_13_b
+27.58 BSSwayCam 320 380 120 100
+27.64 shot shields_face_2_crossbound_kite_toll_14_a
+27.65 BSSwayCam 140 380 120 100
+27.71 shot shields_face_2_crossbound_kite_toll_14_b
+27.72 BSSwayCam 320 380 120 100
+27.78 shot shields_face_2_crossbound_kite_toll_15_a
+27.79 BSSwayCam 140 380 120 100
+27.85 shot shields_face_2_crossbound_kite_toll_15_b
+27.86 BSSwayCam 320 380 120 100
+27.92 shot shields_face_2_crossbound_kite_toll_16_a
+27.93 BSSwayCam 140 380 120 100
+27.99 shot shields_face_2_crossbound_kite_toll_16_b
+28.00 BSSwayCam 320 380 120 100
+28.06 shot shields_face_2_crossbound_kite_toll_17_a
+28.07 BSSwayCam 140 380 120 100
+28.13 shot shields_face_2_crossbound_kite_toll_17_b
+28.14 BSSwayCam 320 380 120 100
+28.20 shot shields_face_2_crossbound_kite_toll_18_a
+28.21 BSSwayCam 140 380 120 100
+28.27 shot shields_face_2_crossbound_kite_toll_18_b
+28.28 BSSwayCam 320 380 120 100
+28.38 BSSlomo 1
+29.38 BSCombatStatus
+# it_eaglewall_shield
+29.68 BSCombatClear
+29.88 BSTeleport -3000 -3000 100 180
+30.18 BSCombatClass cl_knight
+30.28 BSCombatLevel 10
+30.38 BSCombatBranch a
+30.48 BSCombatHealth 99999
+30.68 BSBagGive it_eaglewall_shield 1
+30.78 BSBagUse it_eaglewall_shield Done
+30.88 BSBagExpect worn.off_hand it_eaglewall_shield
+31.08 BSCombatSpawn cr_grandmother_tusk 900 0
+31.58 BSCombatTargetNearest cr_grandmother_tusk 3000
+31.68 BSCombatTargetHealth 99999
+31.78 BSCombatFaceTarget
+32.58 BSGear
+32.68 BSSwayCam 320 420 120 100
+32.98 BSSlomo 0.25
+33.03 BSCombatUse 2
+33.15 shot shields_face_3_eaglewall_shield_rush_01
+33.27 shot shields_face_3_eaglewall_shield_rush_02
+33.39 shot shields_face_3_eaglewall_shield_rush_03
+33.51 shot shields_face_3_eaglewall_shield_rush_04
+33.63 shot shields_face_3_eaglewall_shield_rush_05
+33.75 shot shields_face_3_eaglewall_shield_rush_06
+33.87 shot shields_face_3_eaglewall_shield_rush_07
+33.99 shot shields_face_3_eaglewall_shield_rush_08
+34.11 shot shields_face_3_eaglewall_shield_rush_09
+34.23 shot shields_face_3_eaglewall_shield_rush_10
+34.35 shot shields_face_3_eaglewall_shield_rush_11
+34.47 shot shields_face_3_eaglewall_shield_rush_12
+34.59 shot shields_face_3_eaglewall_shield_rush_13
+34.71 shot shields_face_3_eaglewall_shield_rush_14
+34.83 shot shields_face_3_eaglewall_shield_rush_15
+34.95 shot shields_face_3_eaglewall_shield_rush_16
+35.05 BSSlomo 1
+36.65 BSCombatFaceTarget
+36.75 BSSwayCam 320 380 120 100
+37.15 BSSlomo 0.1
+37.20 BSCombatUse 6
+37.26 shot shields_face_3_eaglewall_shield_toll_01_a
+37.27 BSSwayCam 140 380 120 100
+37.33 shot shields_face_3_eaglewall_shield_toll_01_b
+37.34 BSSwayCam 320 380 120 100
+37.40 shot shields_face_3_eaglewall_shield_toll_02_a
+37.41 BSSwayCam 140 380 120 100
+37.47 shot shields_face_3_eaglewall_shield_toll_02_b
+37.48 BSSwayCam 320 380 120 100
+37.54 shot shields_face_3_eaglewall_shield_toll_03_a
+37.55 BSSwayCam 140 380 120 100
+37.61 shot shields_face_3_eaglewall_shield_toll_03_b
+37.62 BSSwayCam 320 380 120 100
+37.68 shot shields_face_3_eaglewall_shield_toll_04_a
+37.69 BSSwayCam 140 380 120 100
+37.75 shot shields_face_3_eaglewall_shield_toll_04_b
+37.76 BSSwayCam 320 380 120 100
+37.82 shot shields_face_3_eaglewall_shield_toll_05_a
+37.83 BSSwayCam 140 380 120 100
+37.89 shot shields_face_3_eaglewall_shield_toll_05_b
+37.90 BSSwayCam 320 380 120 100
+37.96 shot shields_face_3_eaglewall_shield_toll_06_a
+37.97 BSSwayCam 140 380 120 100
+38.03 shot shields_face_3_eaglewall_shield_toll_06_b
+38.04 BSSwayCam 320 380 120 100
+38.10 shot shields_face_3_eaglewall_shield_toll_07_a
+38.11 BSSwayCam 140 380 120 100
+38.17 shot shields_face_3_eaglewall_shield_toll_07_b
+38.18 BSSwayCam 320 380 120 100
+38.24 shot shields_face_3_eaglewall_shield_toll_08_a
+38.25 BSSwayCam 140 380 120 100
+38.31 shot shields_face_3_eaglewall_shield_toll_08_b
+38.32 BSSwayCam 320 380 120 100
+38.38 shot shields_face_3_eaglewall_shield_toll_09_a
+38.39 BSSwayCam 140 380 120 100
+38.45 shot shields_face_3_eaglewall_shield_toll_09_b
+38.46 BSSwayCam 320 380 120 100
+38.52 shot shields_face_3_eaglewall_shield_toll_10_a
+38.53 BSSwayCam 140 380 120 100
+38.59 shot shields_face_3_eaglewall_shield_toll_10_b
+38.60 BSSwayCam 320 380 120 100
+38.66 shot shields_face_3_eaglewall_shield_toll_11_a
+38.67 BSSwayCam 140 380 120 100
+38.73 shot shields_face_3_eaglewall_shield_toll_11_b
+38.74 BSSwayCam 320 380 120 100
+38.80 shot shields_face_3_eaglewall_shield_toll_12_a
+38.81 BSSwayCam 140 380 120 100
+38.87 shot shields_face_3_eaglewall_shield_toll_12_b
+38.88 BSSwayCam 320 380 120 100
+38.94 shot shields_face_3_eaglewall_shield_toll_13_a
+38.95 BSSwayCam 140 380 120 100
+39.01 shot shields_face_3_eaglewall_shield_toll_13_b
+39.02 BSSwayCam 320 380 120 100
+39.08 shot shields_face_3_eaglewall_shield_toll_14_a
+39.09 BSSwayCam 140 380 120 100
+39.15 shot shields_face_3_eaglewall_shield_toll_14_b
+39.16 BSSwayCam 320 380 120 100
+39.22 shot shields_face_3_eaglewall_shield_toll_15_a
+39.23 BSSwayCam 140 380 120 100
+39.29 shot shields_face_3_eaglewall_shield_toll_15_b
+39.30 BSSwayCam 320 380 120 100
+39.36 shot shields_face_3_eaglewall_shield_toll_16_a
+39.37 BSSwayCam 140 380 120 100
+39.43 shot shields_face_3_eaglewall_shield_toll_16_b
+39.44 BSSwayCam 320 380 120 100
+39.50 shot shields_face_3_eaglewall_shield_toll_17_a
+39.51 BSSwayCam 140 380 120 100
+39.57 shot shields_face_3_eaglewall_shield_toll_17_b
+39.58 BSSwayCam 320 380 120 100
+39.64 shot shields_face_3_eaglewall_shield_toll_18_a
+39.65 BSSwayCam 140 380 120 100
+39.71 shot shields_face_3_eaglewall_shield_toll_18_b
+39.72 BSSwayCam 320 380 120 100
+39.82 BSSlomo 1
+40.82 BSCombatStatus
+# it_tidegrasp_shield
+41.12 BSCombatClear
+41.32 BSTeleport -3000 -3000 100 180
+41.62 BSCombatClass cl_knight
+41.72 BSCombatLevel 10
+41.82 BSCombatBranch a
+41.92 BSCombatHealth 99999
+42.12 BSBagGive it_tidegrasp_shield 1
+42.22 BSBagUse it_tidegrasp_shield Done
+42.32 BSBagExpect worn.off_hand it_tidegrasp_shield
+42.52 BSCombatSpawn cr_grandmother_tusk 900 0
+43.02 BSCombatTargetNearest cr_grandmother_tusk 3000
+43.12 BSCombatTargetHealth 99999
+43.22 BSCombatFaceTarget
+44.02 BSGear
+44.12 BSSwayCam 320 420 120 100
+44.42 BSSlomo 0.25
+44.47 BSCombatUse 2
+44.59 shot shields_face_4_tidegrasp_shield_rush_01
+44.71 shot shields_face_4_tidegrasp_shield_rush_02
+44.83 shot shields_face_4_tidegrasp_shield_rush_03
+44.95 shot shields_face_4_tidegrasp_shield_rush_04
+45.07 shot shields_face_4_tidegrasp_shield_rush_05
+45.19 shot shields_face_4_tidegrasp_shield_rush_06
+45.31 shot shields_face_4_tidegrasp_shield_rush_07
+45.43 shot shields_face_4_tidegrasp_shield_rush_08
+45.55 shot shields_face_4_tidegrasp_shield_rush_09
+45.67 shot shields_face_4_tidegrasp_shield_rush_10
+45.79 shot shields_face_4_tidegrasp_shield_rush_11
+45.91 shot shields_face_4_tidegrasp_shield_rush_12
+46.03 shot shields_face_4_tidegrasp_shield_rush_13
+46.15 shot shields_face_4_tidegrasp_shield_rush_14
+46.27 shot shields_face_4_tidegrasp_shield_rush_15
+46.39 shot shields_face_4_tidegrasp_shield_rush_16
+46.49 BSSlomo 1
+48.09 BSCombatFaceTarget
+48.19 BSSwayCam 320 380 120 100
+48.59 BSSlomo 0.1
+48.64 BSCombatUse 6
+48.70 shot shields_face_4_tidegrasp_shield_toll_01_a
+48.71 BSSwayCam 140 380 120 100
+48.77 shot shields_face_4_tidegrasp_shield_toll_01_b
+48.78 BSSwayCam 320 380 120 100
+48.84 shot shields_face_4_tidegrasp_shield_toll_02_a
+48.85 BSSwayCam 140 380 120 100
+48.91 shot shields_face_4_tidegrasp_shield_toll_02_b
+48.92 BSSwayCam 320 380 120 100
+48.98 shot shields_face_4_tidegrasp_shield_toll_03_a
+48.99 BSSwayCam 140 380 120 100
+49.05 shot shields_face_4_tidegrasp_shield_toll_03_b
+49.06 BSSwayCam 320 380 120 100
+49.12 shot shields_face_4_tidegrasp_shield_toll_04_a
+49.13 BSSwayCam 140 380 120 100
+49.19 shot shields_face_4_tidegrasp_shield_toll_04_b
+49.20 BSSwayCam 320 380 120 100
+49.26 shot shields_face_4_tidegrasp_shield_toll_05_a
+49.27 BSSwayCam 140 380 120 100
+49.33 shot shields_face_4_tidegrasp_shield_toll_05_b
+49.34 BSSwayCam 320 380 120 100
+49.40 shot shields_face_4_tidegrasp_shield_toll_06_a
+49.41 BSSwayCam 140 380 120 100
+49.47 shot shields_face_4_tidegrasp_shield_toll_06_b
+49.48 BSSwayCam 320 380 120 100
+49.54 shot shields_face_4_tidegrasp_shield_toll_07_a
+49.55 BSSwayCam 140 380 120 100
+49.61 shot shields_face_4_tidegrasp_shield_toll_07_b
+49.62 BSSwayCam 320 380 120 100
+49.68 shot shields_face_4_tidegrasp_shield_toll_08_a
+49.69 BSSwayCam 140 380 120 100
+49.75 shot shields_face_4_tidegrasp_shield_toll_08_b
+49.76 BSSwayCam 320 380 120 100
+49.82 shot shields_face_4_tidegrasp_shield_toll_09_a
+49.83 BSSwayCam 140 380 120 100
+49.89 shot shields_face_4_tidegrasp_shield_toll_09_b
+49.90 BSSwayCam 320 380 120 100
+49.96 shot shields_face_4_tidegrasp_shield_toll_10_a
+49.97 BSSwayCam 140 380 120 100
+50.03 shot shields_face_4_tidegrasp_shield_toll_10_b
+50.04 BSSwayCam 320 380 120 100
+50.10 shot shields_face_4_tidegrasp_shield_toll_11_a
+50.11 BSSwayCam 140 380 120 100
+50.17 shot shields_face_4_tidegrasp_shield_toll_11_b
+50.18 BSSwayCam 320 380 120 100
+50.24 shot shields_face_4_tidegrasp_shield_toll_12_a
+50.25 BSSwayCam 140 380 120 100
+50.31 shot shields_face_4_tidegrasp_shield_toll_12_b
+50.32 BSSwayCam 320 380 120 100
+50.38 shot shields_face_4_tidegrasp_shield_toll_13_a
+50.39 BSSwayCam 140 380 120 100
+50.45 shot shields_face_4_tidegrasp_shield_toll_13_b
+50.46 BSSwayCam 320 380 120 100
+50.52 shot shields_face_4_tidegrasp_shield_toll_14_a
+50.53 BSSwayCam 140 380 120 100
+50.59 shot shields_face_4_tidegrasp_shield_toll_14_b
+50.60 BSSwayCam 320 380 120 100
+50.66 shot shields_face_4_tidegrasp_shield_toll_15_a
+50.67 BSSwayCam 140 380 120 100
+50.73 shot shields_face_4_tidegrasp_shield_toll_15_b
+50.74 BSSwayCam 320 380 120 100
+50.80 shot shields_face_4_tidegrasp_shield_toll_16_a
+50.81 BSSwayCam 140 380 120 100
+50.87 shot shields_face_4_tidegrasp_shield_toll_16_b
+50.88 BSSwayCam 320 380 120 100
+50.94 shot shields_face_4_tidegrasp_shield_toll_17_a
+50.95 BSSwayCam 140 380 120 100
+51.01 shot shields_face_4_tidegrasp_shield_toll_17_b
+51.02 BSSwayCam 320 380 120 100
+51.08 shot shields_face_4_tidegrasp_shield_toll_18_a
+51.09 BSSwayCam 140 380 120 100
+51.15 shot shields_face_4_tidegrasp_shield_toll_18_b
+51.16 BSSwayCam 320 380 120 100
+51.26 BSSlomo 1
+52.26 BSCombatStatus
+52.36 BSSwayCam 0 0 0 0
+52.86 quit

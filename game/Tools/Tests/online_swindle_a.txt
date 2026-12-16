@@ -1,0 +1,68 @@
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 7
+20.30 BSNetGive silver 50
+# ---- 1. no quest; a round at his table
+21.00 BSNetPlace 87050 -37330 ground 90
+21.30 BSNetPlaceOther 86500 -37200 ground -135
+22.50 BSLook 90 -10
+23.00 BSNetAsk quest.choose 1 n:q_ten_silver_a_go n:o2 n:bribe
+24.00 BSNetAsk quest.shell 1 n:play
+24.30 BSNetAsk quest.shell 1 n:play
+# (BSNetAsk's first number is how many times it is sent; then the request's number, then the round it ends)
+24.60 BSNetAsk quest.shell 1 1 1 n:end
+24.90 BSNetAsk quest.shell 1 1 1 n:end
+25.20 BSNetAsk quest.shell 1 n:play
+# (round 1's end once more, after round 2 is paid: it does not end round 2)
+25.40 BSNetAsk quest.shell 1 1 1 n:end
+26.30 BSNetRequests s_round quest.refused_NotWanted_Saelis=1 quest.shell_paid_Saelis=2 quest.shell_resumed_Saelis=1 quest.shell_ended_Saelis=1 quest.refused_NoRound_Saelis=2
+26.45 BSNetSee s_paid who=Saelis silver=30
+26.50 BSNetSeeWait s_paid
+26.70 BSSwindleExpect table
+26.85 BSNetShot online_swindle_01_a_round_paid
+# ---- 2. the quest from Hobb Coyle; the accusation
+27.00 BSNetPlace 86522 -37340 ground -165
+28.00 BSLook -165 -10
+29.00 BSNpcTalk npc_hobb_coyle
+30.50 BSUIExpect quest open
+31.00 BSQuestYes
+32.00 BSQuestExpect q_ten_silver_a_go active
+32.50 BSNpcBye
+33.00 BSNetPlace 87050 -37330 ground 90
+34.00 BSLook 90 -10
+35.00 BSNpcTalk npc_tam_quickley
+37.00 BSQuestExpectCount q_ten_silver_a_go o1 1
+37.50 BSNpcBye
+39.00 BSSwindleExpect fled
+39.20 BSNetAsk quest.shell 1 n:play
+39.50 BSNetAsk quest.choose 1 n:q_ten_silver_a_go n:o2 n:watch
+# (the red line of the refusal on his screen, for the films' frame of a refused cheat)
+40.00 BSNetShot online_swindle_01b_a_cheat_refused
+41.00 BSNetRequests s_away quest.refused_NotThere_Saelis=1 quest.refused_TooFar_Saelis=1 quest.choose_done_Saelis=0
+41.20 BSNetShot online_swindle_02_he_runs
+43.00 BSNetStartTogether 2
+# ---- 3. his plea where he gave out: the watch
+44.00 BSNetPlace 88285 -39248 ground -19
+45.00 BSLook -19 -8
+46.00 BSNpcTalk npc_tam_quickley
+48.00 BSQuestAnswer 2
+50.00 BSNetRequests s_watch quest.choose_done_Saelis=1
+50.20 BSQuestExpectCount q_ten_silver_a_go o2 1
+50.40 BSSwindleExpect held
+51.00 BSNetShot online_swindle_03_the_watch_is_called
+# ---- 4. home to the three
+56.00 BSNetPlace 86522 -37340 ground -165
+57.00 BSLook -165 -10
+58.00 BSNpcTalk npc_hobb_coyle
+59.50 BSQuestExpectCount q_ten_silver_a_go o4 1
+60.50 BSQuestYes
+62.00 BSQuestExpect q_ten_silver_a_go done
+62.20 BSNetSee s_done who=Saelis silver=70 qlog=none
+62.30 BSNetSeeWait s_done
+62.50 BSQuestExpectItem it_skystep_honeycake 1
+62.70 BSNetShot online_swindle_04_paid_back
+72.00 BSNetStartTogether 2
+72.50 BSSwindleExpect held
+78.00 quit

@@ -1,0 +1,107 @@
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+# ---- pf_oswins_stable: build 3.1's picture of the place (pl_oswins_stable_day)
+0.80 BSPhotoOff
+1.10 BSDev goto -125700 50700 0
+5.10 BSWhere
+5.40 BSPhotoCamOver -125300 50300 400 0 0 0 50
+5.50 BSPhotoLookAtOver -123000 48250 300 0.5 0.5
+5.60 BSDev time own
+7.00 BSWhere
+7.10 BSQuestExpectBody ob_paddock_gate 1 level=SM_Dawnglade_FenceGate
+7.20 BSQuestExpectThingAt ob_paddock_gate 1 -124418 48511 30
+7.30 BSQuestExpectNothingAt -122750 47500 400 SM_PaddockGate
+7.40 shot pf_oswins_stable
+# ---- pf_paddock_middle: the paddock's middle from over its south rail, where the leaf stood (x=-122750 y=47500)
+7.60 BSPhotoCamOver -122750 49100 320 0 0 0 50
+7.70 BSPhotoLookAtOver -122750 47500 100 0.5 0.5
+7.80 BSDev time own
+9.20 BSWhere
+9.60 shot pf_paddock_middle
+9.80 BSPhotoOff
+# ---- A Mount of Your Own up to the choice (the steps of quests_zone_mount)
+10.00 BSUIShow all 1
+10.10 BSUIOwnPlate 1
+10.20 BSUIScale 1.0
+10.30 BSNpcLog 1
+10.40 BSQuestLog 1
+10.50 BSQuestDone the_reeves_welcome
+10.60 BSQuestDone know_your_neighbours
+10.70 BSQuestDone supper_round
+10.80 BSCombatLevel 3
+11.00 BSNpcGoto oswin 800
+13.20 BSNpcWalkTo oswin 250
+16.50 BSNpcTalk oswin
+17.50 BSQuestYes
+17.90 BSQuestExpect a_mount_of_your_own active
+18.60 BSQuestGoto ob_sweetgrass 1 120 0
+20.40 BSQuestUse
+21.20 BSQuestGoto ob_sweetgrass 2 120 0
+23.20 BSQuestUse
+24.00 BSQuestGoto ob_sweetgrass 3 120 0
+26.00 BSQuestUse
+26.80 BSQuestGoto ob_sweetgrass 4 120 0
+28.80 BSQuestUse
+29.40 BSQuestExpectItem it_sweetgrass_bundle 4
+# ---- the step wants the gate. First the old place: the hero stands at it, the interface on
+30.00 BSGroundGo -122750 47650 -90
+32.00 BSWhere
+32.05 BSQuestExpectAt -122750 47650 1.5 1286
+32.10 BSQuestExpectNothingAt -122750 47500 400 SM_PaddockGate
+32.20 BSQuestExpectBody ob_paddock_gate 1 level=SM_Dawnglade_FenceGate
+32.30 BSQuestExpectThingAt ob_paddock_gate 1 -124418 48511 30
+32.40 BSLook -90 -12
+32.60 BSUITarget none
+32.80 BSQuestUse
+33.60 BSQuestExpectMountChoice 0
+33.80 shot pf_old_place_step_open
+# (the same two pictures as before the quest, with the step open and the hero 2 m from the old place)
+34.00 BSUIShow all 0
+34.10 BSPhotoCamOver -122750 49100 320 0 0 0 50
+34.20 BSPhotoLookAtOver -122750 47500 100 0.5 0.5
+35.80 shot pf_paddock_middle_step
+36.00 BSPhotoCamOver -125300 50300 400 0 0 0 50
+36.10 BSPhotoLookAtOver -123000 48250 300 0.5 0.5
+37.60 shot pf_oswins_stable_step
+37.80 BSPhotoOff
+37.90 BSUIShow all 1
+# ---- behind the stable's middle, which hides the gate (the line from the camera to the gate crosses the stable; from
+# its west end, x=-124000, it passes beside it): a click at the gate's place on the screen does not choose it
+38.20 BSGroundGo -123000 45800 118
+40.20 BSLook 118 -4
+41.40 BSWhere
+41.45 BSQuestExpectBody ob_paddock_gate 1 level=SM_Dawnglade_FenceGate
+41.50 BSQuestExpectClick ob_paddock_gate 1 0
+41.70 shot pf_gate_hidden_by_the_stable
+# ---- in the open, 20 m east of the gate inside the paddock: the same click chooses it (no cut-off by distance)
+42.00 BSGroundGo -122400 48300 174
+44.00 BSLook 174 -4
+45.20 BSWhere
+45.30 BSQuestExpectClick ob_paddock_gate 1 1
+# ---- the hero on the path before the gateway, a place this file names: the name, the marker, a click, then F
+46.00 BSGroundGo -124325 48780 -110
+48.00 BSWhere
+48.10 BSQuestObjects 0
+48.20 BSThingMarkers
+48.40 BSLook -110 -10
+49.80 BSQuestExpectReach ob_paddock_gate 1
+49.90 BSQuestExpectClick ob_paddock_gate 1 1
+50.20 shot pf_gate_from_the_path
+50.60 BSQuestUse
+51.60 BSQuestExpectMountChoice 1
+51.80 shot pf_gate_list
+52.20 BSQuestChoose 2
+52.80 BSQuestExpectMount WhiteStag
+53.00 BSQuestExpectCount a_mount_of_your_own o2 1
+53.20 BSQuestExpectMountChoice 0
+# ---- the quest handed in: F at the gate changes the mount
+54.00 BSQuestDone a_mount_of_your_own
+54.60 BSQuestExpectReach ob_paddock_gate 1
+55.00 BSQuestUse
+56.00 BSQuestExpectMountChoice 1
+56.20 shot pf_gate_list_after_the_quest
+56.60 BSQuestChoose 1
+57.20 BSQuestExpectMount RidingHorse
+58.00 quit

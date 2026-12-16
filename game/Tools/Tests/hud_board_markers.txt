@@ -1,0 +1,79 @@
+# Run: python Tools/run_batch.py --name boards --test hud_board_markers --zone --timeout 600 --last 80 --keep "BSBoardMarkers|Quests: the board|nobody could stand"
+0.5 BSUIScale 1.0
+0.6 BSUIHelpForget 0
+0.8 BSAIOnline 0
+1.0 BSCombatLevel 8
+# ---- Dawnglade Notice Board
+2.0 BSQuestGoto ob_notice_board 1 700 180
+7.0 BSBoardMarkers
+7.2 shot hud_board_markers_01_dawnglade_front
+8.0 BSQuestGoto ob_notice_board 1 700 270
+12.0 BSBoardMarkers
+12.2 shot hud_board_markers_02_dawnglade_side
+13.0 BSQuestGoto ob_notice_board 1 700 0
+17.0 BSBoardMarkers
+17.2 shot hud_board_markers_03_dawnglade_behind
+18.0 BSQuestGoto ob_notice_board 1 300 180
+22.0 BSBoardMarkers
+22.2 shot hud_board_markers_04_dawnglade_near
+# ---- Highcrown Notice Board
+23.0 BSQuestGoto ob_highcrown_notice_board 1 700 180
+28.0 BSBoardMarkers
+28.2 shot hud_board_markers_05_highcrown_front
+29.0 BSQuestGoto ob_highcrown_notice_board 1 700 270
+33.0 BSBoardMarkers
+33.2 shot hud_board_markers_06_highcrown_side
+34.0 BSQuestGoto ob_highcrown_notice_board 1 700 0
+38.0 BSBoardMarkers
+38.2 shot hud_board_markers_07_highcrown_behind
+39.0 BSQuestGoto ob_highcrown_notice_board 1 300 180
+43.0 BSBoardMarkers
+43.2 shot hud_board_markers_08_highcrown_near
+# ---- Sheafton Notice Board
+44.0 BSQuestGoto ob_sheafton_notice_board 1 700 241
+49.0 BSBoardMarkers
+49.2 shot hud_board_markers_09_sheafton_front
+50.0 BSQuestGoto ob_sheafton_notice_board 1 700 331
+54.0 BSBoardMarkers
+54.2 shot hud_board_markers_10_sheafton_side
+55.0 BSQuestGoto ob_sheafton_notice_board 1 700 61
+59.0 BSBoardMarkers
+59.2 shot hud_board_markers_11_sheafton_behind
+60.0 BSQuestGoto ob_sheafton_notice_board 1 300 241
+64.0 BSBoardMarkers
+64.2 shot hud_board_markers_12_sheafton_near
+# ---- Hewnwood Notice Board
+65.0 BSQuestGoto ob_hewnwood_notice_board 1 700 256
+70.0 BSBoardMarkers
+70.2 shot hud_board_markers_13_hewnwood_front
+71.0 BSQuestGoto ob_hewnwood_notice_board 1 700 346
+75.0 BSBoardMarkers
+75.2 shot hud_board_markers_14_hewnwood_side
+76.0 BSQuestGoto ob_hewnwood_notice_board 1 700 76
+80.0 BSBoardMarkers
+80.2 shot hud_board_markers_15_hewnwood_behind
+81.0 BSQuestGoto ob_hewnwood_notice_board 1 300 256
+85.0 BSBoardMarkers
+85.2 shot hud_board_markers_16_hewnwood_near
+# ---- Fleecefold Notice Board
+86.0 BSQuestGoto ob_fleecefold_notice_board 1 700 54
+91.0 BSBoardMarkers
+91.2 shot hud_board_markers_17_fleecefold_front
+92.0 BSQuestGoto ob_fleecefold_notice_board 1 700 144
+96.0 BSBoardMarkers
+96.2 shot hud_board_markers_18_fleecefold_side
+97.0 BSQuestGoto ob_fleecefold_notice_board 1 700 234
+101.0 BSBoardMarkers
+101.2 shot hud_board_markers_19_fleecefold_behind
+102.0 BSQuestGoto ob_fleecefold_notice_board 1 300 54
+106.0 BSBoardMarkers
+106.2 shot hud_board_markers_20_fleecefold_near
+# ---- where Dawnglade's second board stood until hud-001 (x=-143750 y=53250)
+107.0 BSDev goto -143050 53250 180
+112.0 BSBoardMarkers
+112.2 shot hud_board_markers_21_the_bannerhouse_1
+113.0 BSDev goto -143750 52550 90
+118.0 BSBoardMarkers
+118.2 shot hud_board_markers_22_the_bannerhouse_2
+119.0 BSBoardMarkersReport
+119.6 quit

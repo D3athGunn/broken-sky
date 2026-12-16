@@ -1,0 +1,80 @@
+# What light-006's light costs (lane light, 4 Dec 2026): the ambient occlusion, the reflections, a fight in a village
+# and the forge's light, at Epic and at Low, in one start. Dawnglade's square as the performance pass has it (perf_busy,
+# place 1), a fight there (BSVfxCasters: the ten AI players nearest the hero cast every skill in turn, as perf_casters),
+# and Softhammer's Forge from inside.
+#   python Tools/Light/perf_builds.py --test perf_l6_light --windows "Epic: the square,Epic: no short-range AO,Epic: no Lumen reflections,Epic: a fight in the square,Epic: the smithy,Epic: the smithy without the fire's shadows,Low: the square,Low: no screen-space AO,Low: no screen-space reflections,Low: a fight in the square,Low: the smithy" <build> [<build> ...]
+0.2   BSGraphicsPreset 3
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+1.5   BSLight
+3.0   BSTeleport -138050 51200 1400 129
+5.5   BSLook 129 -10
+8.0   BSVfxCasters 10 0
+# window 1: Epic, the square
+11.0  BSPerf 8
+19.5  BSPerfCount
+19.6  shot perf_l6_light_01
+# window 2: Epic without Lumen's short-range ambient occlusion
+19.9  r.Lumen.ScreenProbeGather.ShortRangeAO 0
+23.0  BSPerf 8
+31.5  BSPerfCount
+31.6  shot perf_l6_light_02
+31.9  r.Lumen.ScreenProbeGather.ShortRangeAO 1
+# window 3: Epic without Lumen's reflections (the screen's own reflections only)
+32.0  r.Lumen.Reflections.Allow 0
+35.0  BSPerf 8
+43.5  BSPerfCount
+43.6  shot perf_l6_light_03
+43.9  r.Lumen.Reflections.Allow 1
+# window 4: Epic, a fight in the square
+44.0  BSVfxCasters 10 14 2
+46.0  BSPerf 8
+54.5  BSPerfCount
+54.6  shot perf_l6_light_04
+# window 5: Epic, Softhammer's Forge from inside, looking at the forge
+60.0  BSTeleport -140205 57289 1120 173
+62.0  BSLook 173 -8
+63.0  BSLanterns 0
+66.0  BSPerf 8
+74.5  BSPerfCount
+74.6  shot perf_l6_light_05
+# window 6: Epic, the smithy without the fire light's shadows
+74.9  BSLanternsSet fire shadows 0
+78.0  BSPerf 8
+86.5  BSPerfCount
+86.6  shot perf_l6_light_06
+86.9  BSLanternsSet fire shadows 1
+# window 7: Low, the square
+87.0  BSGraphicsPreset 0
+87.5  BSGraphics
+88.0  BSTeleport -138050 51200 1400 129
+90.5  BSLook 129 -10
+93.0  BSPerf 8
+101.5 BSPerfCount
+101.6 shot perf_l6_light_07
+# window 8: Low without the screen-space ambient occlusion
+101.9 r.AmbientOcclusionLevels 0
+105.0 BSPerf 8
+113.5 BSPerfCount
+113.6 shot perf_l6_light_08
+113.9 r.AmbientOcclusionLevels 1
+# window 9: Low without the screen-space reflections
+114.0 r.SSR.Quality 0
+117.0 BSPerf 8
+125.5 BSPerfCount
+125.6 shot perf_l6_light_09
+125.9 r.SSR.Quality 1
+# window 10: Low, a fight in the square
+126.0 BSVfxCasters 10 14 2
+128.0 BSPerf 8
+136.5 BSPerfCount
+136.6 shot perf_l6_light_10
+# window 11: Low, the smithy
+142.0 BSTeleport -140205 57289 1120 173
+144.0 BSLook 173 -8
+147.0 BSPerf 8
+155.5 BSPerfCount
+155.6 shot perf_l6_light_11
+156.0 BSGraphicsReset
+157.0 quit

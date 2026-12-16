@@ -1,0 +1,93 @@
+# The player's party, two more things (combat piece D), on the test level.
+# A. A member's death and standing again: a level 6 knight with an AI mender and an AI archer fights three chiselers;
+#    six seconds into the fight the test strikes the archer dead (BSAIPartyHealth 2 0). He lies where he fell, his
+#    frame is a dead one, the fight goes on without him, and five seconds after it is over he stands again beside
+#    the player with 40% of his health.
+# B. A party of other classes: the two leave, an AI mage and an AI skirmisher of level 6 join, and the three fight
+#    three chiselers and a lookout.
+# C. The knight's guard draws: an AI knight of level 6 joins as the third; the player (an archer now) shoots a
+#    chiseler, it comes for him, the AI knight plants his shield (Stand Fast) and it turns on him.
+# TEST'S HANDS, a player has none of these: BSAIPartyOf, BSAIPartyHealth (a member's health set, or struck dead),
+# BSAILeave, BSCombatClass, BSCombatLevel, BSCombatHealth, BSCombatCamp, BSCombatClear, BSCombatBot, BSCombatTargetNearest,
+# BSCombatUse, BSTeleport, BSLook, BSAIZoom, BSAISpawn.
+# What to read: A: "AI fight: ... has fallen", "AI fight: ... stands again beside the player", "BSUIState: party"
+# with "health 0/" for him while he lies, "BSAIExpectPartyFight: yes, 1 members fell and 1 stood again (1 asked)".
+# B: the "BSAIExpectPartyFight" lines and the two "BSAIPartyFight" lines (a mage's and a skirmisher's skills).
+# C: "turns from ... on ...: he guards and draws it".
+# About 175 seconds of game time, 12 pictures (Saved/Tests/aiplayers_party_more_*.png).
+# Run: python Tools/run_batch.py --name partymore --test aiplayers_party_more --timeout 900 --keep "BSAIExpectPartyFight|BSAIPartyFight|BSAIPartyOf|BSAIPartyHealth|BSAILeave|BSUIState: party|turns from|AI fight|BSCombatExpect|BSCombatBot:|Stand Fast|rror" --last 60
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 6
+1.5 BSTeleport 3000 -3000 100 180
+1.8 BSAISpawn 30
+2.0 BSLook 180 -14
+2.0 BSAIZoom -4
+# ---- A. a member falls and stands again
+3.0 BSAIPartyOf cl_mender 6
+3.2 BSAIPartyOf cl_archer 6
+6.0 BSAIPartyFight 1
+7.0 BSCombatCamp cr_rimcutter_chiseler 3 500 1900
+10.0 BSCombatBot cr_rimcutter_chiseler 3 0 30 0
+# (The knight is down to 150 of his 250 health, so that the mender has somebody to mend: aiplayers_party_fight.txt says why.)
+12.5 BSCombatHealth 150
+16.0 BSAIPartyHealth 2 0
+17.0 BSUIState
+17.4 shot aiplayers_party_more_01_a_member_has_fallen
+22.0 shot aiplayers_party_more_02_the_fight_goes_on_without_him
+30.0 BSUIState
+30.4 shot aiplayers_party_more_03_he_lies_where_he_fell
+60.0 BSUIState
+60.4 shot aiplayers_party_more_04_he_stands_again_beside_the_player
+61.0 BSAIPartyFight 0
+61.2 BSAIExpectPartyFight 2 3.0 1
+61.4 BSCombatExpectKills 3
+61.6 BSCombatExpectDead 0
+# ---- B. a mage and a skirmisher
+62.0 BSAILeave
+62.2 BSCombatClear
+62.4 BSCombatBot cr_rimcutter_chiseler 0 0 30 0
+62.6 BSTeleport 3000 -3000 100 180
+63.0 BSLook 180 -14
+63.4 BSAIPartyOf cl_mage 6
+63.6 BSAIPartyOf cl_skirmisher 6
+66.0 BSAIPartyFight 1
+66.2 BSUIState
+66.6 shot aiplayers_party_more_05_a_mage_and_a_skirmisher
+67.0 BSCombatCamp cr_rimcutter_chiseler 3 500 1900
+67.2 BSCombatCamp cr_rimcutter_lookout 1 300 2300
+70.0 BSCombatBot cr_rimcutter_chiseler 4 0 30 0
+75.0 BSUIState
+75.4 shot aiplayers_party_more_06_the_fight_begins
+80.0 shot aiplayers_party_more_07_the_fight
+86.0 BSUIState
+86.4 shot aiplayers_party_more_08_the_fight_goes_on
+120.0 BSUIState
+120.4 shot aiplayers_party_more_09_after_the_fight
+121.0 BSAIPartyFight 0
+121.2 BSAIExpectPartyFight 2 3.0 -1
+121.4 BSCombatExpectKills 7
+121.6 BSCombatExpectDead 0
+# ---- C. the knight's guard draws a creature off the player
+122.0 BSAILeave
+122.2 BSCombatClear
+122.4 BSCombatBot cr_rimcutter_chiseler 0 0 30 0
+122.6 BSCombatClass cl_archer
+122.7 BSCombatLevel 6
+123.0 BSTeleport 3000 -3000 100 180
+123.4 BSLook 180 -14
+124.0 BSAIPartyOf cl_knight 6
+127.0 BSAIPartyFight 1
+127.4 BSCombatSpawn cr_rimcutter_chiseler 2400 0
+130.0 BSCombatTargetNearest cr_rimcutter_chiseler 4000
+130.2 BSCombatFaceTarget
+130.4 BSCombatUse 2
+133.0 shot aiplayers_party_more_10_it_comes_for_the_archer
+136.0 BSUIState
+136.4 shot aiplayers_party_more_11_the_knight_guards
+140.0 BSCombatStatus
+140.4 shot aiplayers_party_more_12_it_is_on_the_knight
+170.0 BSAIPartyFight 0
+170.4 BSCombatStatus
+172.0 quit

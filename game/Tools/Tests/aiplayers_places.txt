@@ -1,0 +1,119 @@
+# The six places the owner looks at first, and who is in view at each: the first frame at the Valley Gate, Dawnglade's
+# square, the road to the barley, the Riftway towards the fall, Highcrown's gate, Gate Court. At each place two or three
+# pictures some seconds apart (who stands, walks, rides, fights, talks; who walks into a wall, a fence or another body,
+# stands in a doorway, rides through a stall), BSAINear (who is within 40 m, as name plates get them), and the ground
+# watch over the stay (nobody on a thing no way leads to, nobody inside a building).
+# L_Zone is built on the machine and is not in Git. About 5 minutes.
+# Run: python Tools/run_batch.py --name places --test aiplayers_places --zone --timeout 700 --keep "BSAIExpect|BSAINear|BSAIPlaces|BSAIGroundWatch|AI ground|BSWhere" --last 120
+# Expect: "BSAIExpectGround: yes" at each of the four watches (nobody on a roof, on a small thing's top or inside a
+# building); "BSAIExpectPlaces: yes" (piece E7: no body came into the world or left it in the camera's view within 40 m,
+# no greeting was made behind the loading screen). Each "BSAIPlaces <view>:" line says who is in view and what they do.
+1.8 BSAIWayLog 1
+2.0 BSAISpawn 0
+# 1. The first frame at the Valley Gate: the hero arrives facing east, the square ahead. No time is run forward here:
+# this is the crowd's first minute, as the owner meets it.
+2.5 BSAITeleport pl_valley_gate 500 0
+2.7 BSLook 0 -6
+3.0 BSAIGroundWatch
+8.0 BSWhere
+8.2 BSAINear 4000
+8.3 BSAIPlacesLook valley_gate_first_frame
+8.5 shot aiplayers_places_01_valley_gate_first_frame
+14.0 shot aiplayers_places_02_valley_gate_six_seconds_on
+14.5 BSLook 180 -6
+17.5 shot aiplayers_places_03_valley_gate_looking_back
+# 2. Dawnglade's square, as he walks into it in his first minute.
+18.0 BSAITeleport pl_dawnglade_square -900 0
+18.2 BSLook 0 -8
+24.0 BSAINear 4000
+24.1 BSAIPlacesLook square_from_the_west
+24.5 shot aiplayers_places_04_square_from_the_west
+30.5 shot aiplayers_places_05_square_from_the_west_later
+31.0 BSAITeleport pl_dawnglade_square -350 -150
+31.2 BSLook 210 -14
+35.5 BSAIPlacesLook square_south_west
+36.0 shot aiplayers_places_06_square_south_west
+36.5 BSLook 30 -10
+39.5 BSAIPlacesLook square_north_east
+40.0 shot aiplayers_places_07_square_north_east
+40.5 BSLook 120 -10
+43.5 BSAIPlacesLook square_market_row
+44.0 shot aiplayers_places_08_square_market_row
+44.5 BSAIExpectGround 200
+# Ten minutes of the crowd's day at once: he comes to the other places minutes later.
+45.0 BSAIFastForward 600
+# 3. The road to the barley: from the Riftway Gate east along the road, and north to the field.
+52.0 BSAITeleport pl_riftway_gate 0 0
+52.2 BSLook 0 -6
+52.5 BSAIGroundWatch
+58.0 BSAINear 4000
+58.1 BSAIPlacesLook riftway_gate_east
+58.5 shot aiplayers_places_09_riftway_gate_east
+64.5 shot aiplayers_places_10_riftway_gate_east_later
+65.0 BSLook 60 -6
+68.0 shot aiplayers_places_11_towards_the_barley
+68.5 BSAITeleport pl_barley_field -3000 -2500
+68.7 BSLook 45 -8
+75.0 BSAINear 4000
+75.1 BSAIPlacesLook the_barley
+75.5 shot aiplayers_places_12_the_barley
+81.5 shot aiplayers_places_13_the_barley_later
+# 4. The Riftway towards the fall.
+82.0 BSTeleport -60000 34500 3222 -11.7
+82.4 BSLook -11.7 -6
+88.0 BSAINear 4000
+88.1 BSAIPlacesLook the_riftway
+88.5 shot aiplayers_places_14_the_riftway
+94.5 shot aiplayers_places_15_the_riftway_later
+95.0 BSAITeleport pl_rimside_camp -1200 -600
+95.2 BSLook 20 -8
+101.0 BSAINear 4000
+101.1 BSAIPlacesLook rimside_camp
+101.5 shot aiplayers_places_16_rimside_camp
+107.5 shot aiplayers_places_17_rimside_camp_later
+108.0 BSAIExpectGround 100
+# 5. Highcrown's gate, from outside.
+108.5 BSTeleport 80000 -37250 17536 0
+108.9 BSLook 0 -4
+109.0 BSAIGroundWatch
+115.0 BSAINear 4000
+115.1 BSAIPlacesLook highcrowns_gate
+115.5 shot aiplayers_places_18_highcrowns_gate
+121.5 shot aiplayers_places_19_highcrowns_gate_later
+# 6. Gate Court.
+122.0 BSAITeleport pl_gate_court -900 0
+122.2 BSLook 0 -8
+128.0 BSAINear 4000
+128.1 BSAIPlacesLook gate_court_east
+128.5 shot aiplayers_places_20_gate_court_east
+134.5 shot aiplayers_places_21_gate_court_east_later
+135.0 BSLook 180 -8
+137.5 BSAIPlacesLook gate_court_west
+138.0 shot aiplayers_places_22_gate_court_west
+138.5 BSLook 90 -8
+141.5 shot aiplayers_places_23_gate_court_south
+142.0 BSLook 270 -8
+145.0 shot aiplayers_places_24_gate_court_north
+165.0 shot aiplayers_places_25_gate_court_north_later
+165.5 BSAIExpectGround 200
+# Coming and going before the player: in the square, with sessions of seconds, first as the code is now, with the
+# ground watch over that minute (E7 (4): e7b's minute of the code before E7 left a body on a small top, uncounted), then
+# as the code was before E7 (who logs in where he logged out comes into the world there, who leaves sits down and is
+# gone). BSAIExpectPlaces judges every body that came or went near the camera since the start; "BSAIExpectPlaces 1" says
+# what the code before E7 did in its minute.
+166.0 BSAITeleport pl_dawnglade_square -350 -150
+166.2 BSLook 210 -14
+172.0 BSAISessions 4 9
+172.5 BSAIGroundWatch
+211.5 BSAIPlacesLook square_after_a_minute_of_coming_and_going
+212.0 shot aiplayers_places_26_square_coming_and_going
+212.5 BSAIExpectGround 100
+213.0 BSAIExpectPlaces
+213.5 BSAIBeforeE7 1
+272.0 shot aiplayers_places_27_square_coming_and_going_before_e7
+272.5 BSAIExpectPlaces 1
+272.7 BSAIBeforeE7 0
+273.5 BSAISessions 180 360
+274.0 BSAIPopulation
+274.5 BSAIStats
+275.5 quit

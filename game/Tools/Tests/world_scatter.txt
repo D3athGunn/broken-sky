@@ -1,0 +1,179 @@
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+# ---- 1. dawnglade_square: vp1_dawnglade_square_day: Viewpoint 1, Dawnglade Square: the square, the fountain, Highcrown far over the roofs by day
+0.90 BSPhotoOff
+1.20 BSDev goto -140900 54200 0
+5.20 BSWhere
+8.50 BSPhotoCamOver -140200 53600 450 0 0 0 50
+8.60 BSPhotoLookAt -136000 50000 2500 0.5 0.5
+8.70 BSDev time own
+10.10 BSWhere
+10.50 shot world_scatter_dawnglade_square
+10.70 BSPerf 6
+17.10 BSPerf 6
+23.50 BSPerf 6
+# ---- 2. dawnglade_above: l5_square_above: Dawnglade's square from 26 m up
+30.00 BSPhotoOff
+30.10 ShowFlag.LightFunctions 0
+30.30 BSCombatWatchOff
+30.60 BSDev goto -138500 55200 0
+34.60 BSWhere
+37.90 BSPhotoCamOver -138500 55200 2600 0 0 0 60
+38.00 BSPhotoLookAtOver -138500 51400 0 0.5 0.5
+38.10 BSDev time own
+39.50 BSWhere
+39.90 shot world_scatter_dawnglade_above
+40.00 ShowFlag.LightFunctions 2
+# ---- 3. dawnglade_fields: tr_fields_from_dawnglade: The fields east of Dawnglade, from 50 m up, along the Riftway
+40.10 BSPhotoOff
+40.40 BSDev goto -126000 51000 0
+46.40 BSWhere
+49.70 BSPhotoCamOver -126000 51000 5000 0 0 0 50
+49.80 BSPhotoLookAtOver -90000 42000 0 0.5 0.5
+49.90 BSDev time own
+51.50 BSWhere
+51.90 shot world_scatter_dawnglade_fields
+52.10 BSPerf 6
+58.50 BSPerf 6
+64.90 BSPerf 6
+# ---- 4. stable: pl_oswins_stable_day: Oswin's Stable by day
+71.40 BSPhotoOff
+71.70 BSDev goto -125700 50700 0
+75.70 BSWhere
+79.00 BSPhotoCamOver -125300 50300 400 0 0 0 50
+79.10 BSPhotoLookAtOver -123000 48250 300 0.5 0.5
+79.20 BSDev time own
+80.60 BSWhere
+81.00 shot world_scatter_stable
+# ---- 5. hamlet: v1_fleecefold_approach: Fleecefold from its path: the herders' hamlet across the rift
+81.10 BSPhotoOff
+81.20 ShowFlag.LightFunctions 0
+81.40 BSCombatWatchOff
+81.50 BSCombatClear
+81.80 BSDev goto 109198 87767 49
+91.80 BSCombatClass cl_mage
+91.90 BSBody human m cl_mage
+92.00 BSGear class 0
+92.30 BSLook 49 -8
+92.90 BSWhere
+95.20 BSCombatWatch player 650 49 -8
+95.30 BSDev time own
+96.70 BSWhere
+97.10 shot world_scatter_hamlet
+97.20 BSCombatWatchOff
+97.30 ShowFlag.LightFunctions 2
+97.40 BSPhotoOff
+97.70 BSDev goto -61700 34900 0
+103.70 BSWhere
+107.00 BSPhotoCamOver -61700 34900 260 0 0 0 50
+107.10 BSPhotoLookAtOver -30000 26800 300 0.5 0.5
+107.20 BSDev time own
+108.80 BSWhere
+109.20 shot world_scatter_road
+# ---- 7. field_edge: pl_barley_field_day: The fields: the Barley Field by day
+109.30 BSPhotoOff
+109.60 BSDev goto -111000 26500 0
+113.60 BSWhere
+116.90 BSPhotoCamOver -111500 27000 600 0 0 0 50
+117.00 BSPhotoLookAtOver -115000 30500 100 0.5 0.5
+117.10 BSDev time own
+118.50 BSWhere
+118.90 shot world_scatter_field_edge
+119.00 BSPhotoOff
+119.10 ShowFlag.LightFunctions 0
+119.30 BSCombatWatchOff
+119.40 BSCombatClear
+119.70 BSDev goto 80500 -40500 -65
+129.70 BSCombatClass cl_mage
+129.80 BSBody human m cl_mage
+129.90 BSGear class 0
+130.20 BSLook -65 4
+130.80 BSWhere
+133.10 BSCombatWatch player 550 -65 4
+133.20 BSDev time own
+134.60 BSWhere
+135.00 shot world_scatter_castle_wall
+135.10 BSCombatWatchOff
+135.20 ShowFlag.LightFunctions 2
+# ---- 9. castle_road: l8_castle_from_road: The castle from the road below, at the bridge's end
+135.30 BSPhotoOff
+135.40 ShowFlag.LightFunctions 0
+135.60 BSCombatWatchOff
+135.90 BSDev goto 78500 -37250 0
+145.90 BSWhere
+148.20 BSPhotoCamOver 78500 -37250 450 0 0 0 60
+148.30 BSPhotoLookAt 84000 -37250 18300 0.5 0.5
+148.40 BSDev time own
+149.80 BSWhere
+150.20 shot world_scatter_castle_road
+150.80 BSWhere
+150.90 ShowFlag.LightFunctions 2
+# ---- 10. gate_bridge: pl_west_gate_day: Highcrown's West Gate from the bridge's end by day
+151.00 BSPhotoOff
+151.30 BSDev goto 78000 -37250 0
+161.30 BSWhere
+163.60 BSPhotoCamOver 78500 -37250 450 0 0 0 50
+163.70 BSPhotoLookAt 84000 -37250 18300 0.5 0.5
+163.80 BSDev time own
+165.20 BSWhere
+165.60 shot world_scatter_gate_bridge
+165.80 BSPerf 6
+172.20 BSPerf 6
+178.60 BSPerf 6
+# ---- 11. dawnglade_ring: a free camera
+185.20 BSPhotoOff
+185.50 BSDev goto -154000 40500 0
+197.50 BSWhere
+197.80 BSPhotoCamOver -155160 39560 2200 0 0 0 55
+197.90 BSPhotoLookAtOver -151000 42800 0 0.5 0.5
+198.00 BSDev time own
+199.60 BSWhere
+200.00 shot world_scatter_dawnglade_ring
+# ---- 12. hamlet_ring: a free camera
+200.20 BSPhotoOff
+200.50 BSDev goto 106500 102500 0
+212.50 BSWhere
+212.80 BSPhotoCamOver 106500 104000 2200 0 0 0 55
+212.90 BSPhotoLookAtOver 107000 99000 0 0.5 0.5
+213.00 BSDev time own
+214.60 BSWhere
+215.00 shot world_scatter_hamlet_ring
+# ---- 13. farm_ring: a free camera
+215.20 BSPhotoOff
+215.50 BSDev goto -113500 59250 0
+227.50 BSWhere
+227.80 BSPhotoCamOver -112000 59250 2200 0 0 0 55
+227.90 BSPhotoLookAtOver -117000 59250 0 0.5 0.5
+228.00 BSDev time own
+229.60 BSWhere
+230.00 shot world_scatter_farm_ring
+# ---- 14. castle_meadow: a free camera
+230.20 BSPhotoOff
+230.50 BSDev goto 76000 -44000 0
+242.50 BSWhere
+242.80 BSPhotoCamOver 74500 -47500 2600 0 0 0 55
+242.90 BSPhotoLookAtOver 81500 -40500 300 0.5 0.5
+243.00 BSDev time own
+244.60 BSWhere
+245.00 shot world_scatter_castle_meadow
+# ---- 15. castle_wall_above: a free camera
+245.20 BSPhotoOff
+245.50 BSDev goto 78500 -50000 0
+257.50 BSWhere
+257.80 BSPhotoCamOver 77000 -53500 1800 0 0 0 55
+257.90 BSPhotoLookAtOver 80500 -44000 300 0.5 0.5
+258.00 BSDev time own
+259.60 BSWhere
+260.00 shot world_scatter_castle_wall_above
+# ---- 16. white_tree: a free camera
+260.20 BSPhotoOff
+260.50 BSDev goto 79200 -38900 0
+272.50 BSWhere
+272.80 BSPhotoCamOver 78600 -41800 1500 0 0 0 50
+272.90 BSPhotoLookAtOver 80800 -39688 500 0.5 0.5
+273.00 BSDev time own
+274.60 BSWhere
+275.00 shot world_scatter_white_tree
+276.00 quit

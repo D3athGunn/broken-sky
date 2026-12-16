@@ -1,0 +1,1152 @@
+# Read: every line with a last word ends in yes or its answer; no Error line. BSGear lines name SM_<Kind>_Common_<N>.
+# Run: python Tools/run_batch.py --name weapons_rules --test weapons_rules --timeout 600 --keep 'BSBagExpect|BSVendor|BSQuestExpect|BSQuestComplete|BSGear gear|BSTipCheck|swapped|empty|rror'
+1.00 BSCombatLog 1
+1.20 BSTeleport 3000 -3000 100 180
+# ---- 1. Each class's start weapon in his hands, as a new hero's (the class's +ClassGear= row).
+1.60 BSCombatClass cl_knight
+1.90 BSBagExpect worn.main_hand it_watchmans_sword
+1.90 BSBagExpect worn.off_hand it_watchmans_shield
+1.90 BSBagExpect power 1.00
+2.00 BSGear
+2.40 BSCombatClass cl_archer
+2.70 BSBagExpect worn.main_hand it_ashwood_bow
+2.70 BSBagExpect worn.off_hand none
+2.70 BSBagExpect power 1.00
+2.80 BSGear
+3.20 BSCombatClass cl_skirmisher
+3.50 BSBagExpect worn.main_hand it_needle_daggers
+3.50 BSBagExpect worn.off_hand none
+3.50 BSBagExpect power 1.00
+3.60 BSGear
+4.00 BSCombatClass cl_mage
+4.30 BSBagExpect worn.main_hand it_shardtip_staff
+4.30 BSBagExpect worn.off_hand none
+4.30 BSBagExpect power 1.00
+4.40 BSGear
+4.80 BSCombatClass cl_mender
+5.10 BSBagExpect worn.main_hand it_curlwood_crook
+5.10 BSBagExpect worn.off_hand none
+5.10 BSBagExpect power 1.00
+5.20 BSGear
+5.60 BSCombatClass cl_knight
+# ---- 2. The traders' weapons at the table's price; another's ware refused; Highcrown's unique dear.
+5.90 BSVendor npc_bolka
+6.00 BSBagExpect sold.npc_bolka.it_drovers_sword 12
+6.00 BSBagMoney 12
+6.10 BSVendorBuy npc_bolka it_drovers_sword 1 Done
+6.20 BSBagExpect silver 0
+6.20 BSBagExpect count.it_drovers_sword 1
+6.30 BSBagTake it_drovers_sword 1
+6.40 BSBagExpect sold.npc_bolka.it_woodsmans_cleaver 18
+6.40 BSBagMoney 18
+6.50 BSVendorBuy npc_bolka it_woodsmans_cleaver 1 Done
+6.60 BSBagExpect silver 0
+6.60 BSBagExpect count.it_woodsmans_cleaver 1
+6.70 BSBagTake it_woodsmans_cleaver 1
+6.80 BSBagExpect sold.npc_bolka.it_roadwardens_sword 20
+6.80 BSBagMoney 20
+6.90 BSVendorBuy npc_bolka it_roadwardens_sword 1 Done
+7.00 BSBagExpect silver 0
+7.00 BSBagExpect count.it_roadwardens_sword 1
+7.10 BSBagTake it_roadwardens_sword 1
+7.20 BSBagExpect sold.npc_bolka.it_painted_bow 12
+7.20 BSBagMoney 12
+7.30 BSVendorBuy npc_bolka it_painted_bow 1 Done
+7.40 BSBagExpect silver 0
+7.40 BSBagExpect count.it_painted_bow 1
+7.50 BSBagTake it_painted_bow 1
+7.60 BSBagExpect sold.npc_bolka.it_ringhook_knives 8
+7.60 BSBagMoney 8
+7.70 BSVendorBuy npc_bolka it_ringhook_knives 1 Done
+7.80 BSBagExpect silver 0
+7.80 BSBagExpect count.it_ringhook_knives 1
+7.90 BSBagTake it_ringhook_knives 1
+8.00 BSBagExpect sold.npc_bolka.it_shellguard_daggers 14
+8.00 BSBagMoney 14
+8.10 BSVendorBuy npc_bolka it_shellguard_daggers 1 Done
+8.20 BSBagExpect silver 0
+8.20 BSBagExpect count.it_shellguard_daggers 1
+8.30 BSBagTake it_shellguard_daggers 1
+8.40 BSBagExpect sold.npc_bolka.it_birch_crescent_staff 14
+8.40 BSBagMoney 14
+8.50 BSVendorBuy npc_bolka it_birch_crescent_staff 1 Done
+8.60 BSBagExpect silver 0
+8.60 BSBagExpect count.it_birch_crescent_staff 1
+8.70 BSBagTake it_birch_crescent_staff 1
+9.00 BSVendor npc_tamsin
+9.10 BSBagExpect sold.npc_tamsin.it_rimside_sabre 24
+9.10 BSBagMoney 24
+9.20 BSVendorBuy npc_tamsin it_rimside_sabre 1 Done
+9.30 BSBagExpect silver 0
+9.30 BSBagExpect count.it_rimside_sabre 1
+9.40 BSBagTake it_rimside_sabre 1
+9.50 BSBagExpect sold.npc_tamsin.it_hunters_bow 15
+9.50 BSBagMoney 15
+9.60 BSVendorBuy npc_tamsin it_hunters_bow 1 Done
+9.70 BSBagExpect silver 0
+9.70 BSBagExpect count.it_hunters_bow 1
+9.80 BSBagTake it_hunters_bow 1
+9.90 BSBagExpect sold.npc_tamsin.it_rippled_daggers 16
+9.90 BSBagMoney 16
+10.00 BSVendorBuy npc_tamsin it_rippled_daggers 1 Done
+10.10 BSBagExpect silver 0
+10.10 BSBagExpect count.it_rippled_daggers 1
+10.20 BSBagTake it_rippled_daggers 1
+10.30 BSBagExpect sold.npc_tamsin.it_amethyst_root_staff 9
+10.30 BSBagMoney 9
+10.40 BSVendorBuy npc_tamsin it_amethyst_root_staff 1 Done
+10.50 BSBagExpect silver 0
+10.50 BSBagExpect count.it_amethyst_root_staff 1
+10.60 BSBagTake it_amethyst_root_staff 1
+10.90 BSVendor npc_quillane
+11.00 BSBagExpect sold.npc_quillane.it_leafblade_sword 19
+11.00 BSBagMoney 19
+11.10 BSVendorBuy npc_quillane it_leafblade_sword 1 Done
+11.20 BSBagExpect silver 0
+11.20 BSBagExpect count.it_leafblade_sword 1
+11.30 BSBagTake it_leafblade_sword 1
+11.40 BSBagExpect sold.npc_quillane.it_smiths_sword 26
+11.40 BSBagMoney 26
+11.50 BSVendorBuy npc_quillane it_smiths_sword 1 Done
+11.60 BSBagExpect silver 0
+11.60 BSBagExpect count.it_smiths_sword 1
+11.70 BSBagTake it_smiths_sword 1
+11.80 BSBagExpect sold.npc_quillane.it_pale_crescent_sword 42
+11.80 BSBagMoney 42
+11.90 BSVendorBuy npc_quillane it_pale_crescent_sword 1 Done
+12.00 BSBagExpect silver 0
+12.00 BSBagExpect count.it_pale_crescent_sword 1
+12.10 BSBagTake it_pale_crescent_sword 1
+12.20 BSBagExpect sold.npc_quillane.it_sunburst_blade 72
+12.20 BSBagMoney 72
+12.30 BSVendorBuy npc_quillane it_sunburst_blade 1 Done
+12.40 BSBagExpect silver 0
+12.40 BSBagExpect count.it_sunburst_blade 1
+12.50 BSBagTake it_sunburst_blade 1
+12.60 BSBagExpect sold.npc_quillane.it_cloudguard_blade 60
+12.60 BSBagMoney 60
+12.70 BSVendorBuy npc_quillane it_cloudguard_blade 1 Done
+12.80 BSBagExpect silver 0
+12.80 BSBagExpect count.it_cloudguard_blade 1
+12.90 BSBagTake it_cloudguard_blade 1
+13.00 BSBagExpect sold.npc_quillane.it_runering_sword 72
+13.00 BSBagMoney 72
+13.10 BSVendorBuy npc_quillane it_runering_sword 1 Done
+13.20 BSBagExpect silver 0
+13.20 BSBagExpect count.it_runering_sword 1
+13.30 BSBagTake it_runering_sword 1
+13.40 BSBagExpect sold.npc_quillane.it_wyrmblood_blade 132
+13.40 BSBagMoney 132
+13.50 BSVendorBuy npc_quillane it_wyrmblood_blade 1 Done
+13.60 BSBagExpect silver 0
+13.60 BSBagExpect count.it_wyrmblood_blade 1
+13.70 BSBagTake it_wyrmblood_blade 1
+13.80 BSBagExpect sold.npc_quillane.it_duskpinion_sword 180
+13.80 BSBagMoney 180
+13.90 BSVendorBuy npc_quillane it_duskpinion_sword 1 Done
+14.00 BSBagExpect silver 0
+14.00 BSBagExpect count.it_duskpinion_sword 1
+14.10 BSBagTake it_duskpinion_sword 1
+14.20 BSBagExpect sold.npc_quillane.it_bonecoral_blade 108
+14.20 BSBagMoney 108
+14.30 BSVendorBuy npc_quillane it_bonecoral_blade 1 Done
+14.40 BSBagExpect silver 0
+14.40 BSBagExpect count.it_bonecoral_blade 1
+14.50 BSBagTake it_bonecoral_blade 1
+14.60 BSBagExpect sold.npc_quillane.it_hornback_bow 23
+14.60 BSBagMoney 23
+14.70 BSVendorBuy npc_quillane it_hornback_bow 1 Done
+14.80 BSBagExpect silver 0
+14.80 BSBagExpect count.it_hornback_bow 1
+14.90 BSBagTake it_hornback_bow 1
+15.00 BSBagExpect sold.npc_quillane.it_willow_bow 16
+15.00 BSBagMoney 16
+15.10 BSVendorBuy npc_quillane it_willow_bow 1 Done
+15.20 BSBagExpect silver 0
+15.20 BSBagExpect count.it_willow_bow 1
+15.30 BSBagTake it_willow_bow 1
+15.40 BSBagExpect sold.npc_quillane.it_coilsnake_bow 126
+15.40 BSBagMoney 126
+15.50 BSVendorBuy npc_quillane it_coilsnake_bow 1 Done
+15.60 BSBagExpect silver 0
+15.60 BSBagExpect count.it_coilsnake_bow 1
+15.70 BSBagTake it_coilsnake_bow 1
+15.80 BSBagExpect sold.npc_quillane.it_livebough_bow 144
+15.80 BSBagMoney 144
+15.90 BSVendorBuy npc_quillane it_livebough_bow 1 Done
+16.00 BSBagExpect silver 0
+16.00 BSBagExpect count.it_livebough_bow 1
+16.10 BSBagTake it_livebough_bow 1
+16.20 BSBagExpect sold.npc_quillane.it_blackgold_bow 204
+16.20 BSBagMoney 204
+16.30 BSVendorBuy npc_quillane it_blackgold_bow 1 Done
+16.40 BSBagExpect silver 0
+16.40 BSBagExpect count.it_blackgold_bow 1
+16.50 BSBagTake it_blackgold_bow 1
+16.60 BSBagExpect sold.npc_quillane.it_duskleaf_daggers 23
+16.60 BSBagMoney 23
+16.70 BSVendorBuy npc_quillane it_duskleaf_daggers 1 Done
+16.80 BSBagExpect silver 0
+16.80 BSBagExpect count.it_duskleaf_daggers 1
+16.90 BSBagTake it_duskleaf_daggers 1
+17.00 BSBagExpect sold.npc_quillane.it_starsickle_knives 132
+17.00 BSBagMoney 132
+17.10 BSVendorBuy npc_quillane it_starsickle_knives 1 Done
+17.20 BSBagExpect silver 0
+17.20 BSBagExpect count.it_starsickle_knives 1
+17.30 BSBagTake it_starsickle_knives 1
+17.40 BSBagExpect sold.npc_quillane.it_scorpion_tail_daggers 180
+17.40 BSBagMoney 180
+17.50 BSVendorBuy npc_quillane it_scorpion_tail_daggers 1 Done
+17.60 BSBagExpect silver 0
+17.60 BSBagExpect count.it_scorpion_tail_daggers 1
+17.70 BSBagTake it_scorpion_tail_daggers 1
+17.80 BSBagExpect sold.npc_quillane.it_nightrose_daggers 108
+17.80 BSBagMoney 108
+17.90 BSVendorBuy npc_quillane it_nightrose_daggers 1 Done
+18.00 BSBagExpect silver 0
+18.00 BSBagExpect count.it_nightrose_daggers 1
+18.10 BSBagTake it_nightrose_daggers 1
+18.20 BSBagExpect sold.npc_quillane.it_tigerstripe_daggers 156
+18.20 BSBagMoney 156
+18.30 BSVendorBuy npc_quillane it_tigerstripe_daggers 1 Done
+18.40 BSBagExpect silver 0
+18.40 BSBagExpect count.it_tigerstripe_daggers 1
+18.50 BSBagTake it_tigerstripe_daggers 1
+18.60 BSBagExpect sold.npc_quillane.it_ringed_ember_staff 19
+18.60 BSBagMoney 19
+18.70 BSVendorBuy npc_quillane it_ringed_ember_staff 1 Done
+18.80 BSBagExpect silver 0
+18.80 BSBagExpect count.it_ringed_ember_staff 1
+18.90 BSBagTake it_ringed_ember_staff 1
+19.00 BSBagExpect sold.npc_quillane.it_tideorb_staff 126
+19.00 BSBagMoney 126
+19.10 BSVendorBuy npc_quillane it_tideorb_staff 1 Done
+19.20 BSBagExpect silver 0
+19.20 BSBagExpect count.it_tideorb_staff 1
+19.30 BSBagTake it_tideorb_staff 1
+19.40 BSBagExpect sold.npc_quillane.it_lilybud_staff 108
+19.40 BSBagMoney 108
+19.50 BSVendorBuy npc_quillane it_lilybud_staff 1 Done
+19.60 BSBagExpect silver 0
+19.60 BSBagExpect count.it_lilybud_staff 1
+19.70 BSBagTake it_lilybud_staff 1
+19.80 BSBagExpect sold.npc_quillane.it_green_serpent_staff 132
+19.80 BSBagMoney 132
+19.90 BSVendorBuy npc_quillane it_green_serpent_staff 1 Done
+20.00 BSBagExpect silver 0
+20.00 BSBagExpect count.it_green_serpent_staff 1
+20.10 BSBagTake it_green_serpent_staff 1
+20.30 BSVendorBuy npc_bolka it_wyrmblood_blade 1 NotSold
+20.40 BSBagMoney 131
+20.50 BSVendorBuy npc_quillane it_wyrmblood_blade 1 TooPoor
+20.60 BSBagMoney 1
+20.70 BSVendorBuy npc_quillane it_wyrmblood_blade 1 Done
+20.80 BSBagExpect silver 0
+20.90 BSBagTake it_wyrmblood_blade 1
+# ---- 3. The quests' weapons, once for each class: his own class's and no other's.
+21.20 BSQuestHoldCredits 1
+# q_thin_the_rim for a knight: it_vinewrought_sabre
+21.60 BSQuestReset
+21.70 BSCombatClass cl_knight
+22.00 BSNpcStart npc_rugan
+22.20 BSQuestStart thin_the_rim
+22.30 BSQuestFinish thin_the_rim
+22.50 BSNpcGoto rugan 250
+23.70 BSNpcTalk rugan
+24.70 BSQuestComplete 0
+25.10 BSQuestExpect thin_the_rim done
+25.10 BSQuestExpectItem it_vinewrought_sabre 1
+25.20 BSBagTake it_vinewrought_sabre 9
+25.30 BSBagTake it_tuskring_shield 9
+25.40 BSBagTake it_rimside_tea 9
+25.50 BSBagTake it_wyrmscale_gloves 9
+# q_thin_the_rim for a archer: no weapon
+25.90 BSQuestReset
+26.00 BSCombatClass cl_archer
+26.30 BSNpcStart npc_rugan
+26.50 BSQuestStart thin_the_rim
+26.60 BSQuestFinish thin_the_rim
+26.80 BSNpcGoto rugan 250
+28.00 BSNpcTalk rugan
+29.00 BSQuestComplete 0
+29.40 BSQuestExpect thin_the_rim done
+29.40 BSQuestExpectItem it_vinewrought_sabre 0
+29.50 BSBagTake it_tuskring_shield 9
+29.60 BSBagTake it_rimside_tea 9
+29.70 BSBagTake it_wyrmscale_gloves 9
+# q_thin_the_rim for a skirmisher: no weapon
+30.10 BSQuestReset
+30.20 BSCombatClass cl_skirmisher
+30.50 BSNpcStart npc_rugan
+30.70 BSQuestStart thin_the_rim
+30.80 BSQuestFinish thin_the_rim
+31.00 BSNpcGoto rugan 250
+32.20 BSNpcTalk rugan
+33.20 BSQuestComplete 0
+33.60 BSQuestExpect thin_the_rim done
+33.60 BSQuestExpectItem it_vinewrought_sabre 0
+33.70 BSBagTake it_tuskring_shield 9
+33.80 BSBagTake it_rimside_tea 9
+33.90 BSBagTake it_wyrmscale_gloves 9
+# q_thin_the_rim for a mage: no weapon
+34.30 BSQuestReset
+34.40 BSCombatClass cl_mage
+34.70 BSNpcStart npc_rugan
+34.90 BSQuestStart thin_the_rim
+35.00 BSQuestFinish thin_the_rim
+35.20 BSNpcGoto rugan 250
+36.40 BSNpcTalk rugan
+37.40 BSQuestComplete 0
+37.80 BSQuestExpect thin_the_rim done
+37.80 BSQuestExpectItem it_vinewrought_sabre 0
+37.90 BSBagTake it_tuskring_shield 9
+38.00 BSBagTake it_rimside_tea 9
+38.10 BSBagTake it_wyrmscale_gloves 9
+# q_thin_the_rim for a mender: no weapon
+38.50 BSQuestReset
+38.60 BSCombatClass cl_mender
+38.90 BSNpcStart npc_rugan
+39.10 BSQuestStart thin_the_rim
+39.20 BSQuestFinish thin_the_rim
+39.40 BSNpcGoto rugan 250
+40.60 BSNpcTalk rugan
+41.60 BSQuestComplete 0
+42.00 BSQuestExpect thin_the_rim done
+42.00 BSQuestExpectItem it_vinewrought_sabre 0
+42.10 BSBagTake it_tuskring_shield 9
+42.20 BSBagTake it_rimside_tea 9
+42.30 BSBagTake it_wyrmscale_gloves 9
+# q_the_dark_beacon for a knight: it_emberwing_blade
+42.70 BSQuestReset
+42.80 BSCombatClass cl_knight
+43.10 BSNpcStart npc_corin
+43.30 BSQuestStart the_dark_beacon
+43.40 BSQuestFinish the_dark_beacon
+43.60 BSNpcGoto corin 250
+44.80 BSNpcTalk corin
+45.80 BSQuestComplete 0
+46.20 BSQuestExpect the_dark_beacon done
+46.20 BSQuestExpectItem it_emberwing_blade 1
+46.20 BSQuestExpectItem it_shardglass_bow 0
+46.20 BSQuestExpectItem it_emberwing_knives 0
+46.20 BSQuestExpectItem it_cradled_orb_staff 0
+46.20 BSQuestExpectItem it_dawnsun_staff 0
+46.30 BSBagTake it_emberwing_blade 9
+46.40 BSBagTake it_nightvane_gauntlets 9
+# q_the_dark_beacon for a archer: it_shardglass_bow
+46.80 BSQuestReset
+46.90 BSCombatClass cl_archer
+47.20 BSNpcStart npc_corin
+47.40 BSQuestStart the_dark_beacon
+47.50 BSQuestFinish the_dark_beacon
+47.70 BSNpcGoto corin 250
+48.90 BSNpcTalk corin
+49.90 BSQuestComplete 0
+50.30 BSQuestExpect the_dark_beacon done
+50.30 BSQuestExpectItem it_emberwing_blade 0
+50.30 BSQuestExpectItem it_shardglass_bow 1
+50.30 BSQuestExpectItem it_emberwing_knives 0
+50.30 BSQuestExpectItem it_cradled_orb_staff 0
+50.30 BSQuestExpectItem it_dawnsun_staff 0
+50.40 BSBagTake it_shardglass_bow 9
+50.50 BSBagTake it_nightvane_gauntlets 9
+# q_the_dark_beacon for a skirmisher: it_emberwing_knives
+50.90 BSQuestReset
+51.00 BSCombatClass cl_skirmisher
+51.30 BSNpcStart npc_corin
+51.50 BSQuestStart the_dark_beacon
+51.60 BSQuestFinish the_dark_beacon
+51.80 BSNpcGoto corin 250
+53.00 BSNpcTalk corin
+54.00 BSQuestComplete 0
+54.40 BSQuestExpect the_dark_beacon done
+54.40 BSQuestExpectItem it_emberwing_blade 0
+54.40 BSQuestExpectItem it_shardglass_bow 0
+54.40 BSQuestExpectItem it_emberwing_knives 1
+54.40 BSQuestExpectItem it_cradled_orb_staff 0
+54.40 BSQuestExpectItem it_dawnsun_staff 0
+54.50 BSBagTake it_emberwing_knives 9
+54.60 BSBagTake it_nightvane_gauntlets 9
+# q_the_dark_beacon for a mage: it_cradled_orb_staff
+55.00 BSQuestReset
+55.10 BSCombatClass cl_mage
+55.40 BSNpcStart npc_corin
+55.60 BSQuestStart the_dark_beacon
+55.70 BSQuestFinish the_dark_beacon
+55.90 BSNpcGoto corin 250
+57.10 BSNpcTalk corin
+58.10 BSQuestComplete 0
+58.50 BSQuestExpect the_dark_beacon done
+58.50 BSQuestExpectItem it_emberwing_blade 0
+58.50 BSQuestExpectItem it_shardglass_bow 0
+58.50 BSQuestExpectItem it_emberwing_knives 0
+58.50 BSQuestExpectItem it_cradled_orb_staff 1
+58.50 BSQuestExpectItem it_dawnsun_staff 0
+58.60 BSBagTake it_cradled_orb_staff 9
+58.70 BSBagTake it_nightvane_gauntlets 9
+# q_the_dark_beacon for a mender: it_dawnsun_staff
+59.10 BSQuestReset
+59.20 BSCombatClass cl_mender
+59.50 BSNpcStart npc_corin
+59.70 BSQuestStart the_dark_beacon
+59.80 BSQuestFinish the_dark_beacon
+60.00 BSNpcGoto corin 250
+61.20 BSNpcTalk corin
+62.20 BSQuestComplete 0
+62.60 BSQuestExpect the_dark_beacon done
+62.60 BSQuestExpectItem it_emberwing_blade 0
+62.60 BSQuestExpectItem it_shardglass_bow 0
+62.60 BSQuestExpectItem it_emberwing_knives 0
+62.60 BSQuestExpectItem it_cradled_orb_staff 0
+62.60 BSQuestExpectItem it_dawnsun_staff 1
+62.70 BSBagTake it_dawnsun_staff 9
+62.80 BSBagTake it_nightvane_gauntlets 9
+# q_first_wind for a knight: no weapon
+63.20 BSQuestReset
+63.30 BSCombatClass cl_knight
+63.60 BSNpcStart npc_saelis
+63.80 BSQuestStart first_wind
+63.90 BSQuestFinish first_wind
+64.10 BSNpcGoto saelis 250
+65.30 BSNpcTalk saelis
+66.30 BSQuestComplete 0
+66.70 BSQuestExpect first_wind done
+66.70 BSQuestExpectItem it_frostbloom_staff 0
+66.70 BSQuestExpectItem it_spiralwind_staff 0
+66.80 BSBagTake it_shattered_sky_shield 9
+66.90 BSBagTake it_sailcloth_glider 9
+67.00 BSBagTake it_frostbloom_breastplate 9
+# q_first_wind for a archer: no weapon
+67.40 BSQuestReset
+67.50 BSCombatClass cl_archer
+67.80 BSNpcStart npc_saelis
+68.00 BSQuestStart first_wind
+68.10 BSQuestFinish first_wind
+68.30 BSNpcGoto saelis 250
+69.50 BSNpcTalk saelis
+70.50 BSQuestComplete 0
+70.90 BSQuestExpect first_wind done
+70.90 BSQuestExpectItem it_frostbloom_staff 0
+70.90 BSQuestExpectItem it_spiralwind_staff 0
+71.00 BSBagTake it_shattered_sky_shield 9
+71.10 BSBagTake it_sailcloth_glider 9
+71.20 BSBagTake it_frostbloom_breastplate 9
+# q_first_wind for a skirmisher: no weapon
+71.60 BSQuestReset
+71.70 BSCombatClass cl_skirmisher
+72.00 BSNpcStart npc_saelis
+72.20 BSQuestStart first_wind
+72.30 BSQuestFinish first_wind
+72.50 BSNpcGoto saelis 250
+73.70 BSNpcTalk saelis
+74.70 BSQuestComplete 0
+75.10 BSQuestExpect first_wind done
+75.10 BSQuestExpectItem it_frostbloom_staff 0
+75.10 BSQuestExpectItem it_spiralwind_staff 0
+75.20 BSBagTake it_shattered_sky_shield 9
+75.30 BSBagTake it_sailcloth_glider 9
+75.40 BSBagTake it_frostbloom_breastplate 9
+# q_first_wind for a mage: it_frostbloom_staff
+75.80 BSQuestReset
+75.90 BSCombatClass cl_mage
+76.20 BSNpcStart npc_saelis
+76.40 BSQuestStart first_wind
+76.50 BSQuestFinish first_wind
+76.70 BSNpcGoto saelis 250
+77.90 BSNpcTalk saelis
+78.90 BSQuestComplete 0
+79.30 BSQuestExpect first_wind done
+79.30 BSQuestExpectItem it_frostbloom_staff 1
+79.30 BSQuestExpectItem it_spiralwind_staff 0
+79.40 BSBagTake it_frostbloom_staff 9
+79.50 BSBagTake it_shattered_sky_shield 9
+79.60 BSBagTake it_sailcloth_glider 9
+79.70 BSBagTake it_frostbloom_breastplate 9
+# q_first_wind for a mender: it_spiralwind_staff
+80.10 BSQuestReset
+80.20 BSCombatClass cl_mender
+80.50 BSNpcStart npc_saelis
+80.70 BSQuestStart first_wind
+80.80 BSQuestFinish first_wind
+81.00 BSNpcGoto saelis 250
+82.20 BSNpcTalk saelis
+83.20 BSQuestComplete 0
+83.60 BSQuestExpect first_wind done
+83.60 BSQuestExpectItem it_frostbloom_staff 0
+83.60 BSQuestExpectItem it_spiralwind_staff 1
+83.70 BSBagTake it_spiralwind_staff 9
+83.80 BSBagTake it_shattered_sky_shield 9
+83.90 BSBagTake it_sailcloth_glider 9
+84.00 BSBagTake it_frostbloom_breastplate 9
+# q_the_glide_home for a knight: it_gilded_lion_blade
+84.40 BSQuestReset
+84.50 BSCombatClass cl_knight
+84.80 BSNpcStart npc_maera
+85.00 BSQuestStart the_glide_home
+85.10 BSQuestFinish the_glide_home
+85.30 BSNpcGoto maera 250
+86.50 BSNpcTalk maera
+87.50 BSQuestComplete 0
+87.90 BSQuestExpect the_glide_home done
+87.90 BSQuestExpectItem it_gilded_lion_blade 1
+87.90 BSQuestExpectItem it_whitestag_bow 0
+87.90 BSQuestExpectItem it_hummingbird_daggers 0
+87.90 BSQuestExpectItem it_thorned_eclipse_staff 0
+87.90 BSQuestExpectItem it_hourglass_lyre_staff 0
+88.00 BSBagTake it_gilded_lion_blade 9
+88.10 BSBagTake it_eaglewall_shield 9
+88.20 BSBagTake it_dawnsun_breastplate 9
+# q_the_glide_home for a archer: it_whitestag_bow
+88.60 BSQuestReset
+88.70 BSCombatClass cl_archer
+89.00 BSNpcStart npc_maera
+89.20 BSQuestStart the_glide_home
+89.30 BSQuestFinish the_glide_home
+89.50 BSNpcGoto maera 250
+90.70 BSNpcTalk maera
+91.70 BSQuestComplete 0
+92.10 BSQuestExpect the_glide_home done
+92.10 BSQuestExpectItem it_gilded_lion_blade 0
+92.10 BSQuestExpectItem it_whitestag_bow 1
+92.10 BSQuestExpectItem it_hummingbird_daggers 0
+92.10 BSQuestExpectItem it_thorned_eclipse_staff 0
+92.10 BSQuestExpectItem it_hourglass_lyre_staff 0
+92.20 BSBagTake it_whitestag_bow 9
+92.30 BSBagTake it_eaglewall_shield 9
+92.40 BSBagTake it_dawnsun_breastplate 9
+# q_the_glide_home for a skirmisher: it_hummingbird_daggers
+92.80 BSQuestReset
+92.90 BSCombatClass cl_skirmisher
+93.20 BSNpcStart npc_maera
+93.40 BSQuestStart the_glide_home
+93.50 BSQuestFinish the_glide_home
+93.70 BSNpcGoto maera 250
+94.90 BSNpcTalk maera
+95.90 BSQuestComplete 0
+96.30 BSQuestExpect the_glide_home done
+96.30 BSQuestExpectItem it_gilded_lion_blade 0
+96.30 BSQuestExpectItem it_whitestag_bow 0
+96.30 BSQuestExpectItem it_hummingbird_daggers 1
+96.30 BSQuestExpectItem it_thorned_eclipse_staff 0
+96.30 BSQuestExpectItem it_hourglass_lyre_staff 0
+96.40 BSBagTake it_hummingbird_daggers 9
+96.50 BSBagTake it_eaglewall_shield 9
+96.60 BSBagTake it_dawnsun_breastplate 9
+# q_the_glide_home for a mage: it_thorned_eclipse_staff
+97.00 BSQuestReset
+97.10 BSCombatClass cl_mage
+97.40 BSNpcStart npc_maera
+97.60 BSQuestStart the_glide_home
+97.70 BSQuestFinish the_glide_home
+97.90 BSNpcGoto maera 250
+99.10 BSNpcTalk maera
+100.10 BSQuestComplete 0
+100.50 BSQuestExpect the_glide_home done
+100.50 BSQuestExpectItem it_gilded_lion_blade 0
+100.50 BSQuestExpectItem it_whitestag_bow 0
+100.50 BSQuestExpectItem it_hummingbird_daggers 0
+100.50 BSQuestExpectItem it_thorned_eclipse_staff 1
+100.50 BSQuestExpectItem it_hourglass_lyre_staff 0
+100.60 BSBagTake it_thorned_eclipse_staff 9
+100.70 BSBagTake it_eaglewall_shield 9
+100.80 BSBagTake it_dawnsun_breastplate 9
+# q_the_glide_home for a mender: it_hourglass_lyre_staff
+101.20 BSQuestReset
+101.30 BSCombatClass cl_mender
+101.60 BSNpcStart npc_maera
+101.80 BSQuestStart the_glide_home
+101.90 BSQuestFinish the_glide_home
+102.10 BSNpcGoto maera 250
+103.30 BSNpcTalk maera
+104.30 BSQuestComplete 0
+104.70 BSQuestExpect the_glide_home done
+104.70 BSQuestExpectItem it_gilded_lion_blade 0
+104.70 BSQuestExpectItem it_whitestag_bow 0
+104.70 BSQuestExpectItem it_hummingbird_daggers 0
+104.70 BSQuestExpectItem it_thorned_eclipse_staff 0
+104.70 BSQuestExpectItem it_hourglass_lyre_staff 1
+104.80 BSBagTake it_hourglass_lyre_staff 9
+104.90 BSBagTake it_eaglewall_shield 9
+105.00 BSBagTake it_dawnsun_breastplate 9
+105.30 BSQuestReset
+# ---- 4. Every weapon in the hand of its class (weapons-002): its own power, and what a trader gives for it.
+105.70 BSCombatClass cl_knight
+105.80 BSBagGive it_watchmans_sword 1
+105.90 BSBagUse it_watchmans_sword Done
+106.00 BSBagExpect worn.main_hand it_watchmans_sword
+106.00 BSBagExpect power 1.0000
+106.00 BSBagExpect sells.it_watchmans_sword 3
+106.10 BSBagGive it_drovers_sword 1
+106.20 BSBagUse it_drovers_sword Done
+106.30 BSBagExpect worn.main_hand it_drovers_sword
+106.30 BSBagExpect power 1.0600
+106.30 BSBagExpect sells.it_drovers_sword 6
+106.40 BSBagGive it_woodsmans_cleaver 1
+106.50 BSBagUse it_woodsmans_cleaver Done
+106.60 BSBagExpect worn.main_hand it_woodsmans_cleaver
+106.60 BSBagExpect power 1.1200
+106.60 BSBagExpect sells.it_woodsmans_cleaver 9
+106.70 BSBagGive it_roadwardens_sword 1
+106.80 BSBagUse it_roadwardens_sword Done
+106.90 BSBagExpect worn.main_hand it_roadwardens_sword
+106.90 BSBagExpect power 1.1400
+106.90 BSBagExpect sells.it_roadwardens_sword 10
+107.00 BSBagGive it_rimside_sabre 1
+107.10 BSBagUse it_rimside_sabre Done
+107.20 BSBagExpect worn.main_hand it_rimside_sabre
+107.20 BSBagExpect power 1.1800
+107.20 BSBagExpect sells.it_rimside_sabre 12
+107.30 BSBagGive it_leafblade_sword 1
+107.40 BSBagUse it_leafblade_sword Done
+107.50 BSBagExpect worn.main_hand it_leafblade_sword
+107.50 BSBagExpect power 1.1200
+107.50 BSBagExpect sells.it_leafblade_sword 9
+107.60 BSBagGive it_smiths_sword 1
+107.70 BSBagUse it_smiths_sword Done
+107.80 BSBagExpect worn.main_hand it_smiths_sword
+107.80 BSBagExpect power 1.2000
+107.80 BSBagExpect sells.it_smiths_sword 13
+107.90 BSBagGive it_pale_crescent_sword 1
+108.00 BSBagUse it_pale_crescent_sword Done
+108.10 BSBagExpect worn.main_hand it_pale_crescent_sword
+108.10 BSBagExpect power 1.2420
+108.10 BSBagExpect sells.it_pale_crescent_sword 21
+108.20 BSBagGive it_sunburst_blade 1
+108.30 BSBagUse it_sunburst_blade Done
+108.40 BSBagExpect worn.main_hand it_sunburst_blade
+108.40 BSBagExpect power 1.3340
+108.40 BSBagExpect sells.it_sunburst_blade 36
+108.50 BSBagGive it_cloudguard_blade 1
+108.60 BSBagUse it_cloudguard_blade Done
+108.70 BSBagExpect worn.main_hand it_cloudguard_blade
+108.70 BSBagExpect power 1.3110
+108.70 BSBagExpect sells.it_cloudguard_blade 30
+108.80 BSBagGive it_vinewrought_sabre 1
+108.90 BSBagUse it_vinewrought_sabre Done
+109.00 BSBagExpect worn.main_hand it_vinewrought_sabre
+109.00 BSBagExpect power 1.2190
+109.00 BSBagExpect sells.it_vinewrought_sabre 18
+109.10 BSBagGive it_runering_sword 1
+109.20 BSBagUse it_runering_sword Done
+109.30 BSBagExpect worn.main_hand it_runering_sword
+109.30 BSBagExpect power 1.3570
+109.30 BSBagExpect sells.it_runering_sword 36
+109.40 BSBagGive it_wyrmblood_blade 1
+109.50 BSBagUse it_wyrmblood_blade Done
+109.60 BSBagExpect worn.main_hand it_wyrmblood_blade
+109.60 BSBagExpect power 1.5080
+109.60 BSBagExpect sells.it_wyrmblood_blade 66
+109.70 BSBagGive it_gilded_lion_blade 1
+109.80 BSBagUse it_gilded_lion_blade Done
+109.90 BSBagExpect worn.main_hand it_gilded_lion_blade
+109.90 BSBagExpect power 1.4820
+109.90 BSBagExpect sells.it_gilded_lion_blade 60
+110.00 BSBagGive it_duskpinion_sword 1
+110.10 BSBagUse it_duskpinion_sword Done
+110.20 BSBagExpect worn.main_hand it_duskpinion_sword
+110.20 BSBagExpect power 1.5600
+110.20 BSBagExpect sells.it_duskpinion_sword 90
+110.30 BSBagGive it_bonecoral_blade 1
+110.40 BSBagUse it_bonecoral_blade Done
+110.50 BSBagExpect worn.main_hand it_bonecoral_blade
+110.50 BSBagExpect power 1.4560
+110.50 BSBagExpect sells.it_bonecoral_blade 54
+110.60 BSBagGive it_emberwing_blade 1
+110.70 BSBagUse it_emberwing_blade Done
+110.80 BSBagExpect worn.main_hand it_emberwing_blade
+110.80 BSBagExpect power 1.4300
+110.80 BSBagExpect sells.it_emberwing_blade 54
+110.90 BSBagGive it_ashhorn_sword 1
+111.00 BSBagUse it_ashhorn_sword Done
+111.10 BSBagExpect worn.main_hand it_ashhorn_sword
+111.10 BSBagExpect power 1.8880
+111.10 BSBagExpect sells.it_ashhorn_sword 348
+111.10 BSBagTake it_watchmans_sword 9
+111.10 BSBagTake it_drovers_sword 9
+111.10 BSBagTake it_woodsmans_cleaver 9
+111.10 BSBagTake it_roadwardens_sword 9
+111.10 BSBagTake it_rimside_sabre 9
+111.10 BSBagTake it_leafblade_sword 9
+111.10 BSBagTake it_smiths_sword 9
+111.10 BSBagTake it_pale_crescent_sword 9
+111.10 BSBagTake it_sunburst_blade 9
+111.10 BSBagTake it_cloudguard_blade 9
+111.10 BSBagTake it_vinewrought_sabre 9
+111.10 BSBagTake it_runering_sword 9
+111.10 BSBagTake it_wyrmblood_blade 9
+111.10 BSBagTake it_gilded_lion_blade 9
+111.10 BSBagTake it_duskpinion_sword 9
+111.10 BSBagTake it_bonecoral_blade 9
+111.10 BSBagTake it_emberwing_blade 9
+111.10 BSBagTake it_ashhorn_sword 9
+111.50 BSCombatClass cl_archer
+111.60 BSBagGive it_ashwood_bow 1
+111.70 BSBagUse it_ashwood_bow Done
+111.80 BSBagExpect worn.main_hand it_ashwood_bow
+111.80 BSBagExpect power 1.0000
+111.80 BSBagExpect sells.it_ashwood_bow 3
+111.90 BSBagGive it_painted_bow 1
+112.00 BSBagUse it_painted_bow Done
+112.10 BSBagExpect worn.main_hand it_painted_bow
+112.10 BSBagExpect power 1.0600
+112.10 BSBagExpect sells.it_painted_bow 6
+112.20 BSBagGive it_hunters_bow 1
+112.30 BSBagUse it_hunters_bow Done
+112.40 BSBagExpect worn.main_hand it_hunters_bow
+112.40 BSBagExpect power 1.0800
+112.40 BSBagExpect sells.it_hunters_bow 7
+112.50 BSBagGive it_hornback_bow 1
+112.60 BSBagUse it_hornback_bow Done
+112.70 BSBagExpect worn.main_hand it_hornback_bow
+112.70 BSBagExpect power 1.1600
+112.70 BSBagExpect sells.it_hornback_bow 11
+112.80 BSBagGive it_willow_bow 1
+112.90 BSBagUse it_willow_bow Done
+113.00 BSBagExpect worn.main_hand it_willow_bow
+113.00 BSBagExpect power 1.1000
+113.00 BSBagExpect sells.it_willow_bow 8
+113.10 BSBagGive it_coilsnake_bow 1
+113.20 BSBagUse it_coilsnake_bow Done
+113.30 BSBagExpect worn.main_hand it_coilsnake_bow
+113.30 BSBagExpect power 1.4560
+113.30 BSBagExpect sells.it_coilsnake_bow 63
+113.40 BSBagGive it_shardglass_bow 1
+113.50 BSBagUse it_shardglass_bow Done
+113.60 BSBagExpect worn.main_hand it_shardglass_bow
+113.60 BSBagExpect power 1.4300
+113.60 BSBagExpect sells.it_shardglass_bow 48
+113.70 BSBagGive it_livebough_bow 1
+113.80 BSBagUse it_livebough_bow Done
+113.90 BSBagExpect worn.main_hand it_livebough_bow
+113.90 BSBagExpect power 1.5080
+113.90 BSBagExpect sells.it_livebough_bow 72
+114.00 BSBagGive it_blackgold_bow 1
+114.10 BSBagUse it_blackgold_bow Done
+114.20 BSBagExpect worn.main_hand it_blackgold_bow
+114.20 BSBagExpect power 1.6120
+114.20 BSBagExpect sells.it_blackgold_bow 102
+114.30 BSBagGive it_whitestag_bow 1
+114.40 BSBagUse it_whitestag_bow Done
+114.50 BSBagExpect worn.main_hand it_whitestag_bow
+114.50 BSBagExpect power 1.4820
+114.50 BSBagExpect sells.it_whitestag_bow 60
+114.60 BSBagGive it_ashhorn_bow 1
+114.70 BSBagUse it_ashhorn_bow Done
+114.80 BSBagExpect worn.main_hand it_ashhorn_bow
+114.80 BSBagExpect power 1.8880
+114.80 BSBagExpect sells.it_ashhorn_bow 348
+114.80 BSBagTake it_ashwood_bow 9
+114.80 BSBagTake it_painted_bow 9
+114.80 BSBagTake it_hunters_bow 9
+114.80 BSBagTake it_hornback_bow 9
+114.80 BSBagTake it_willow_bow 9
+114.80 BSBagTake it_coilsnake_bow 9
+114.80 BSBagTake it_shardglass_bow 9
+114.80 BSBagTake it_livebough_bow 9
+114.80 BSBagTake it_blackgold_bow 9
+114.80 BSBagTake it_whitestag_bow 9
+114.80 BSBagTake it_ashhorn_bow 9
+115.20 BSCombatClass cl_skirmisher
+115.30 BSBagGive it_needle_daggers 1
+115.40 BSBagUse it_needle_daggers Done
+115.50 BSBagExpect worn.main_hand it_needle_daggers
+115.50 BSBagExpect power 1.0000
+115.50 BSBagExpect sells.it_needle_daggers 3
+115.60 BSBagGive it_ringhook_knives 1
+115.70 BSBagUse it_ringhook_knives Done
+115.80 BSBagExpect worn.main_hand it_ringhook_knives
+115.80 BSBagExpect power 1.0200
+115.80 BSBagExpect sells.it_ringhook_knives 4
+115.90 BSBagGive it_shellguard_daggers 1
+116.00 BSBagUse it_shellguard_daggers Done
+116.10 BSBagExpect worn.main_hand it_shellguard_daggers
+116.10 BSBagExpect power 1.0800
+116.10 BSBagExpect sells.it_shellguard_daggers 7
+116.20 BSBagGive it_rippled_daggers 1
+116.30 BSBagUse it_rippled_daggers Done
+116.40 BSBagExpect worn.main_hand it_rippled_daggers
+116.40 BSBagExpect power 1.1000
+116.40 BSBagExpect sells.it_rippled_daggers 8
+116.50 BSBagGive it_duskleaf_daggers 1
+116.60 BSBagUse it_duskleaf_daggers Done
+116.70 BSBagExpect worn.main_hand it_duskleaf_daggers
+116.70 BSBagExpect power 1.1600
+116.70 BSBagExpect sells.it_duskleaf_daggers 11
+116.80 BSBagGive it_starsickle_knives 1
+116.90 BSBagUse it_starsickle_knives Done
+117.00 BSBagExpect worn.main_hand it_starsickle_knives
+117.00 BSBagExpect power 1.5080
+117.00 BSBagExpect sells.it_starsickle_knives 66
+117.10 BSBagGive it_scorpion_tail_daggers 1
+117.20 BSBagUse it_scorpion_tail_daggers Done
+117.30 BSBagExpect worn.main_hand it_scorpion_tail_daggers
+117.30 BSBagExpect power 1.6120
+117.30 BSBagExpect sells.it_scorpion_tail_daggers 90
+117.40 BSBagGive it_hummingbird_daggers 1
+117.50 BSBagUse it_hummingbird_daggers Done
+117.60 BSBagExpect worn.main_hand it_hummingbird_daggers
+117.60 BSBagExpect power 1.4820
+117.60 BSBagExpect sells.it_hummingbird_daggers 60
+117.70 BSBagGive it_nightrose_daggers 1
+117.80 BSBagUse it_nightrose_daggers Done
+117.90 BSBagExpect worn.main_hand it_nightrose_daggers
+117.90 BSBagExpect power 1.4560
+117.90 BSBagExpect sells.it_nightrose_daggers 54
+118.00 BSBagGive it_tigerstripe_daggers 1
+118.10 BSBagUse it_tigerstripe_daggers Done
+118.20 BSBagExpect worn.main_hand it_tigerstripe_daggers
+118.20 BSBagExpect power 1.5600
+118.20 BSBagExpect sells.it_tigerstripe_daggers 78
+118.30 BSBagGive it_emberwing_knives 1
+118.40 BSBagUse it_emberwing_knives Done
+118.50 BSBagExpect worn.main_hand it_emberwing_knives
+118.50 BSBagExpect power 1.4300
+118.50 BSBagExpect sells.it_emberwing_knives 51
+118.60 BSBagGive it_ashhorn_knives 1
+118.70 BSBagUse it_ashhorn_knives Done
+118.80 BSBagExpect worn.main_hand it_ashhorn_knives
+118.80 BSBagExpect power 1.8880
+118.80 BSBagExpect sells.it_ashhorn_knives 336
+118.80 BSBagTake it_needle_daggers 9
+118.80 BSBagTake it_ringhook_knives 9
+118.80 BSBagTake it_shellguard_daggers 9
+118.80 BSBagTake it_rippled_daggers 9
+118.80 BSBagTake it_duskleaf_daggers 9
+118.80 BSBagTake it_starsickle_knives 9
+118.80 BSBagTake it_scorpion_tail_daggers 9
+118.80 BSBagTake it_hummingbird_daggers 9
+118.80 BSBagTake it_nightrose_daggers 9
+118.80 BSBagTake it_tigerstripe_daggers 9
+118.80 BSBagTake it_emberwing_knives 9
+118.80 BSBagTake it_ashhorn_knives 9
+119.20 BSCombatClass cl_mage
+119.30 BSBagGive it_shardtip_staff 1
+119.40 BSBagUse it_shardtip_staff Done
+119.50 BSBagExpect worn.main_hand it_shardtip_staff
+119.50 BSBagExpect power 1.0000
+119.50 BSBagExpect sells.it_shardtip_staff 3
+119.60 BSBagGive it_amethyst_root_staff 1
+119.70 BSBagUse it_amethyst_root_staff Done
+119.80 BSBagExpect worn.main_hand it_amethyst_root_staff
+119.80 BSBagExpect power 1.0200
+119.80 BSBagExpect sells.it_amethyst_root_staff 4
+119.90 BSBagGive it_ringed_ember_staff 1
+120.00 BSBagUse it_ringed_ember_staff Done
+120.10 BSBagExpect worn.main_hand it_ringed_ember_staff
+120.10 BSBagExpect power 1.1200
+120.10 BSBagExpect sells.it_ringed_ember_staff 9
+120.20 BSBagGive it_cradled_orb_staff 1
+120.30 BSBagUse it_cradled_orb_staff Done
+120.40 BSBagExpect worn.main_hand it_cradled_orb_staff
+120.40 BSBagExpect power 1.4300
+120.40 BSBagExpect sells.it_cradled_orb_staff 60
+120.50 BSBagGive it_tideorb_staff 1
+120.60 BSBagUse it_tideorb_staff Done
+120.70 BSBagExpect worn.main_hand it_tideorb_staff
+120.70 BSBagExpect power 1.4560
+120.70 BSBagExpect sells.it_tideorb_staff 63
+120.80 BSBagGive it_frostbloom_staff 1
+120.90 BSBagUse it_frostbloom_staff Done
+121.00 BSBagExpect worn.main_hand it_frostbloom_staff
+121.00 BSBagExpect power 1.6240
+121.00 BSBagExpect sells.it_frostbloom_staff 132
+121.10 BSBagGive it_thorned_eclipse_staff 1
+121.20 BSBagUse it_thorned_eclipse_staff Done
+121.30 BSBagExpect worn.main_hand it_thorned_eclipse_staff
+121.30 BSBagExpect power 1.6530
+121.30 BSBagExpect sells.it_thorned_eclipse_staff 162
+121.40 BSBagGive it_ashhorn_staff 1
+121.50 BSBagUse it_ashhorn_staff Done
+121.60 BSBagExpect worn.main_hand it_ashhorn_staff
+121.60 BSBagExpect power 1.8880
+121.60 BSBagExpect sells.it_ashhorn_staff 372
+121.60 BSBagTake it_shardtip_staff 9
+121.60 BSBagTake it_amethyst_root_staff 9
+121.60 BSBagTake it_ringed_ember_staff 9
+121.60 BSBagTake it_cradled_orb_staff 9
+121.60 BSBagTake it_tideorb_staff 9
+121.60 BSBagTake it_frostbloom_staff 9
+121.60 BSBagTake it_thorned_eclipse_staff 9
+121.60 BSBagTake it_ashhorn_staff 9
+122.00 BSCombatClass cl_mender
+122.10 BSBagGive it_curlwood_crook 1
+122.20 BSBagUse it_curlwood_crook Done
+122.30 BSBagExpect worn.main_hand it_curlwood_crook
+122.30 BSBagExpect power 1.0000
+122.30 BSBagExpect sells.it_curlwood_crook 3
+122.40 BSBagGive it_birch_crescent_staff 1
+122.50 BSBagUse it_birch_crescent_staff Done
+122.60 BSBagExpect worn.main_hand it_birch_crescent_staff
+122.60 BSBagExpect power 1.0800
+122.60 BSBagExpect sells.it_birch_crescent_staff 7
+122.70 BSBagGive it_dawnsun_staff 1
+122.80 BSBagUse it_dawnsun_staff Done
+122.90 BSBagExpect worn.main_hand it_dawnsun_staff
+122.90 BSBagExpect power 1.4300
+122.90 BSBagExpect sells.it_dawnsun_staff 48
+123.00 BSBagGive it_lilybud_staff 1
+123.10 BSBagUse it_lilybud_staff Done
+123.20 BSBagExpect worn.main_hand it_lilybud_staff
+123.20 BSBagExpect power 1.4560
+123.20 BSBagExpect sells.it_lilybud_staff 54
+123.30 BSBagGive it_green_serpent_staff 1
+123.40 BSBagUse it_green_serpent_staff Done
+123.50 BSBagExpect worn.main_hand it_green_serpent_staff
+123.50 BSBagExpect power 1.5080
+123.50 BSBagExpect sells.it_green_serpent_staff 66
+123.60 BSBagGive it_spiralwind_staff 1
+123.70 BSBagUse it_spiralwind_staff Done
+123.80 BSBagExpect worn.main_hand it_spiralwind_staff
+123.80 BSBagExpect power 1.6240
+123.80 BSBagExpect sells.it_spiralwind_staff 108
+123.90 BSBagGive it_hourglass_lyre_staff 1
+124.00 BSBagUse it_hourglass_lyre_staff Done
+124.10 BSBagExpect worn.main_hand it_hourglass_lyre_staff
+124.10 BSBagExpect power 1.6530
+124.10 BSBagExpect sells.it_hourglass_lyre_staff 120
+124.20 BSBagGive it_ashhorn_rod 1
+124.30 BSBagUse it_ashhorn_rod Done
+124.40 BSBagExpect worn.main_hand it_ashhorn_rod
+124.40 BSBagExpect power 1.8880
+124.40 BSBagExpect sells.it_ashhorn_rod 288
+124.40 BSBagTake it_curlwood_crook 9
+124.40 BSBagTake it_birch_crescent_staff 9
+124.40 BSBagTake it_dawnsun_staff 9
+124.40 BSBagTake it_lilybud_staff 9
+124.40 BSBagTake it_green_serpent_staff 9
+124.40 BSBagTake it_spiralwind_staff 9
+124.40 BSBagTake it_hourglass_lyre_staff 9
+124.40 BSBagTake it_ashhorn_rod 9
+124.80 BSCombatClass cl_knight
+# ---- 5. Every weapon sold to Quillane for real (the judge's look, weapons-002): half its price into the purse, out of the bag.
+124.90 BSBagExpect silver 325
+125.00 BSBagGive it_watchmans_sword 1
+125.10 BSVendorSell npc_quillane it_watchmans_sword 1 Done
+125.20 BSBagExpect silver 328
+125.20 BSBagExpect count.it_watchmans_sword 0
+125.30 BSBagGive it_drovers_sword 1
+125.40 BSVendorSell npc_quillane it_drovers_sword 1 Done
+125.50 BSBagExpect silver 334
+125.50 BSBagExpect count.it_drovers_sword 0
+125.60 BSBagGive it_woodsmans_cleaver 1
+125.70 BSVendorSell npc_quillane it_woodsmans_cleaver 1 Done
+125.80 BSBagExpect silver 343
+125.80 BSBagExpect count.it_woodsmans_cleaver 0
+125.90 BSBagGive it_roadwardens_sword 1
+126.00 BSVendorSell npc_quillane it_roadwardens_sword 1 Done
+126.10 BSBagExpect silver 353
+126.10 BSBagExpect count.it_roadwardens_sword 0
+126.20 BSBagGive it_rimside_sabre 1
+126.30 BSVendorSell npc_quillane it_rimside_sabre 1 Done
+126.40 BSBagExpect silver 365
+126.40 BSBagExpect count.it_rimside_sabre 0
+126.50 BSBagGive it_leafblade_sword 1
+126.60 BSVendorSell npc_quillane it_leafblade_sword 1 Done
+126.70 BSBagExpect silver 374
+126.70 BSBagExpect count.it_leafblade_sword 0
+126.80 BSBagGive it_smiths_sword 1
+126.90 BSVendorSell npc_quillane it_smiths_sword 1 Done
+127.00 BSBagExpect silver 387
+127.00 BSBagExpect count.it_smiths_sword 0
+127.10 BSBagGive it_pale_crescent_sword 1
+127.20 BSVendorSell npc_quillane it_pale_crescent_sword 1 Done
+127.30 BSBagExpect silver 408
+127.30 BSBagExpect count.it_pale_crescent_sword 0
+127.40 BSBagGive it_sunburst_blade 1
+127.50 BSVendorSell npc_quillane it_sunburst_blade 1 Done
+127.60 BSBagExpect silver 444
+127.60 BSBagExpect count.it_sunburst_blade 0
+127.70 BSBagGive it_cloudguard_blade 1
+127.80 BSVendorSell npc_quillane it_cloudguard_blade 1 Done
+127.90 BSBagExpect silver 474
+127.90 BSBagExpect count.it_cloudguard_blade 0
+128.00 BSBagGive it_vinewrought_sabre 1
+128.10 BSVendorSell npc_quillane it_vinewrought_sabre 1 Done
+128.20 BSBagExpect silver 492
+128.20 BSBagExpect count.it_vinewrought_sabre 0
+128.30 BSBagGive it_runering_sword 1
+128.40 BSVendorSell npc_quillane it_runering_sword 1 Done
+128.50 BSBagExpect silver 528
+128.50 BSBagExpect count.it_runering_sword 0
+128.60 BSBagGive it_wyrmblood_blade 1
+128.70 BSVendorSell npc_quillane it_wyrmblood_blade 1 Done
+128.80 BSBagExpect silver 594
+128.80 BSBagExpect count.it_wyrmblood_blade 0
+128.90 BSBagGive it_gilded_lion_blade 1
+129.00 BSVendorSell npc_quillane it_gilded_lion_blade 1 Done
+129.10 BSBagExpect silver 654
+129.10 BSBagExpect count.it_gilded_lion_blade 0
+129.20 BSBagGive it_duskpinion_sword 1
+129.30 BSVendorSell npc_quillane it_duskpinion_sword 1 Done
+129.40 BSBagExpect silver 744
+129.40 BSBagExpect count.it_duskpinion_sword 0
+129.50 BSBagGive it_bonecoral_blade 1
+129.60 BSVendorSell npc_quillane it_bonecoral_blade 1 Done
+129.70 BSBagExpect silver 798
+129.70 BSBagExpect count.it_bonecoral_blade 0
+129.80 BSBagGive it_emberwing_blade 1
+129.90 BSVendorSell npc_quillane it_emberwing_blade 1 Done
+130.00 BSBagExpect silver 852
+130.00 BSBagExpect count.it_emberwing_blade 0
+130.10 BSBagGive it_ashhorn_sword 1
+130.20 BSVendorSell npc_quillane it_ashhorn_sword 1 Done
+130.30 BSBagExpect silver 1200
+130.30 BSBagExpect count.it_ashhorn_sword 0
+130.40 BSBagGive it_ashwood_bow 1
+130.50 BSVendorSell npc_quillane it_ashwood_bow 1 Done
+130.60 BSBagExpect silver 1203
+130.60 BSBagExpect count.it_ashwood_bow 0
+130.70 BSBagGive it_painted_bow 1
+130.80 BSVendorSell npc_quillane it_painted_bow 1 Done
+130.90 BSBagExpect silver 1209
+130.90 BSBagExpect count.it_painted_bow 0
+131.00 BSBagGive it_hunters_bow 1
+131.10 BSVendorSell npc_quillane it_hunters_bow 1 Done
+131.20 BSBagExpect silver 1216
+131.20 BSBagExpect count.it_hunters_bow 0
+131.30 BSBagGive it_hornback_bow 1
+131.40 BSVendorSell npc_quillane it_hornback_bow 1 Done
+131.50 BSBagExpect silver 1227
+131.50 BSBagExpect count.it_hornback_bow 0
+131.60 BSBagGive it_willow_bow 1
+131.70 BSVendorSell npc_quillane it_willow_bow 1 Done
+131.80 BSBagExpect silver 1235
+131.80 BSBagExpect count.it_willow_bow 0
+131.90 BSBagGive it_coilsnake_bow 1
+132.00 BSVendorSell npc_quillane it_coilsnake_bow 1 Done
+132.10 BSBagExpect silver 1298
+132.10 BSBagExpect count.it_coilsnake_bow 0
+132.20 BSBagGive it_shardglass_bow 1
+132.30 BSVendorSell npc_quillane it_shardglass_bow 1 Done
+132.40 BSBagExpect silver 1346
+132.40 BSBagExpect count.it_shardglass_bow 0
+132.50 BSBagGive it_livebough_bow 1
+132.60 BSVendorSell npc_quillane it_livebough_bow 1 Done
+132.70 BSBagExpect silver 1418
+132.70 BSBagExpect count.it_livebough_bow 0
+132.80 BSBagGive it_blackgold_bow 1
+132.90 BSVendorSell npc_quillane it_blackgold_bow 1 Done
+133.00 BSBagExpect silver 1520
+133.00 BSBagExpect count.it_blackgold_bow 0
+133.10 BSBagGive it_whitestag_bow 1
+133.20 BSVendorSell npc_quillane it_whitestag_bow 1 Done
+133.30 BSBagExpect silver 1580
+133.30 BSBagExpect count.it_whitestag_bow 0
+133.40 BSBagGive it_ashhorn_bow 1
+133.50 BSVendorSell npc_quillane it_ashhorn_bow 1 Done
+133.60 BSBagExpect silver 1928
+133.60 BSBagExpect count.it_ashhorn_bow 0
+133.70 BSBagGive it_needle_daggers 1
+133.80 BSVendorSell npc_quillane it_needle_daggers 1 Done
+133.90 BSBagExpect silver 1931
+133.90 BSBagExpect count.it_needle_daggers 0
+134.00 BSBagGive it_ringhook_knives 1
+134.10 BSVendorSell npc_quillane it_ringhook_knives 1 Done
+134.20 BSBagExpect silver 1935
+134.20 BSBagExpect count.it_ringhook_knives 0
+134.30 BSBagGive it_shellguard_daggers 1
+134.40 BSVendorSell npc_quillane it_shellguard_daggers 1 Done
+134.50 BSBagExpect silver 1942
+134.50 BSBagExpect count.it_shellguard_daggers 0
+134.60 BSBagGive it_rippled_daggers 1
+134.70 BSVendorSell npc_quillane it_rippled_daggers 1 Done
+134.80 BSBagExpect silver 1950
+134.80 BSBagExpect count.it_rippled_daggers 0
+134.90 BSBagGive it_duskleaf_daggers 1
+135.00 BSVendorSell npc_quillane it_duskleaf_daggers 1 Done
+135.10 BSBagExpect silver 1961
+135.10 BSBagExpect count.it_duskleaf_daggers 0
+135.20 BSBagGive it_starsickle_knives 1
+135.30 BSVendorSell npc_quillane it_starsickle_knives 1 Done
+135.40 BSBagExpect silver 2027
+135.40 BSBagExpect count.it_starsickle_knives 0
+135.50 BSBagGive it_scorpion_tail_daggers 1
+135.60 BSVendorSell npc_quillane it_scorpion_tail_daggers 1 Done
+135.70 BSBagExpect silver 2117
+135.70 BSBagExpect count.it_scorpion_tail_daggers 0
+135.80 BSBagGive it_hummingbird_daggers 1
+135.90 BSVendorSell npc_quillane it_hummingbird_daggers 1 Done
+136.00 BSBagExpect silver 2177
+136.00 BSBagExpect count.it_hummingbird_daggers 0
+136.10 BSBagGive it_nightrose_daggers 1
+136.20 BSVendorSell npc_quillane it_nightrose_daggers 1 Done
+136.30 BSBagExpect silver 2231
+136.30 BSBagExpect count.it_nightrose_daggers 0
+136.40 BSBagGive it_tigerstripe_daggers 1
+136.50 BSVendorSell npc_quillane it_tigerstripe_daggers 1 Done
+136.60 BSBagExpect silver 2309
+136.60 BSBagExpect count.it_tigerstripe_daggers 0
+136.70 BSBagGive it_emberwing_knives 1
+136.80 BSVendorSell npc_quillane it_emberwing_knives 1 Done
+136.90 BSBagExpect silver 2360
+136.90 BSBagExpect count.it_emberwing_knives 0
+137.00 BSBagGive it_ashhorn_knives 1
+137.10 BSVendorSell npc_quillane it_ashhorn_knives 1 Done
+137.20 BSBagExpect silver 2696
+137.20 BSBagExpect count.it_ashhorn_knives 0
+137.30 BSBagGive it_shardtip_staff 1
+137.40 BSVendorSell npc_quillane it_shardtip_staff 1 Done
+137.50 BSBagExpect silver 2699
+137.50 BSBagExpect count.it_shardtip_staff 0
+137.60 BSBagGive it_curlwood_crook 1
+137.70 BSVendorSell npc_quillane it_curlwood_crook 1 Done
+137.80 BSBagExpect silver 2702
+137.80 BSBagExpect count.it_curlwood_crook 0
+137.90 BSBagGive it_amethyst_root_staff 1
+138.00 BSVendorSell npc_quillane it_amethyst_root_staff 1 Done
+138.10 BSBagExpect silver 2706
+138.10 BSBagExpect count.it_amethyst_root_staff 0
+138.20 BSBagGive it_ringed_ember_staff 1
+138.30 BSVendorSell npc_quillane it_ringed_ember_staff 1 Done
+138.40 BSBagExpect silver 2715
+138.40 BSBagExpect count.it_ringed_ember_staff 0
+138.50 BSBagGive it_birch_crescent_staff 1
+138.60 BSVendorSell npc_quillane it_birch_crescent_staff 1 Done
+138.70 BSBagExpect silver 2722
+138.70 BSBagExpect count.it_birch_crescent_staff 0
+138.80 BSBagGive it_cradled_orb_staff 1
+138.90 BSVendorSell npc_quillane it_cradled_orb_staff 1 Done
+139.00 BSBagExpect silver 2782
+139.00 BSBagExpect count.it_cradled_orb_staff 0
+139.10 BSBagGive it_tideorb_staff 1
+139.20 BSVendorSell npc_quillane it_tideorb_staff 1 Done
+139.30 BSBagExpect silver 2845
+139.30 BSBagExpect count.it_tideorb_staff 0
+139.40 BSBagGive it_dawnsun_staff 1
+139.50 BSVendorSell npc_quillane it_dawnsun_staff 1 Done
+139.60 BSBagExpect silver 2893
+139.60 BSBagExpect count.it_dawnsun_staff 0
+139.70 BSBagGive it_lilybud_staff 1
+139.80 BSVendorSell npc_quillane it_lilybud_staff 1 Done
+139.90 BSBagExpect silver 2947
+139.90 BSBagExpect count.it_lilybud_staff 0
+140.00 BSBagGive it_green_serpent_staff 1
+140.10 BSVendorSell npc_quillane it_green_serpent_staff 1 Done
+140.20 BSBagExpect silver 3013
+140.20 BSBagExpect count.it_green_serpent_staff 0
+140.30 BSBagGive it_frostbloom_staff 1
+140.40 BSVendorSell npc_quillane it_frostbloom_staff 1 Done
+140.50 BSBagExpect silver 3145
+140.50 BSBagExpect count.it_frostbloom_staff 0
+140.60 BSBagGive it_thorned_eclipse_staff 1
+140.70 BSVendorSell npc_quillane it_thorned_eclipse_staff 1 Done
+140.80 BSBagExpect silver 3307
+140.80 BSBagExpect count.it_thorned_eclipse_staff 0
+140.90 BSBagGive it_spiralwind_staff 1
+141.00 BSVendorSell npc_quillane it_spiralwind_staff 1 Done
+141.10 BSBagExpect silver 3415
+141.10 BSBagExpect count.it_spiralwind_staff 0
+141.20 BSBagGive it_hourglass_lyre_staff 1
+141.30 BSVendorSell npc_quillane it_hourglass_lyre_staff 1 Done
+141.40 BSBagExpect silver 3535
+141.40 BSBagExpect count.it_hourglass_lyre_staff 0
+141.50 BSBagGive it_ashhorn_staff 1
+141.60 BSVendorSell npc_quillane it_ashhorn_staff 1 Done
+141.70 BSBagExpect silver 3907
+141.70 BSBagExpect count.it_ashhorn_staff 0
+141.80 BSBagGive it_ashhorn_rod 1
+141.90 BSVendorSell npc_quillane it_ashhorn_rod 1 Done
+142.00 BSBagExpect silver 4195
+142.00 BSBagExpect count.it_ashhorn_rod 0
+142.50 quit

@@ -1,0 +1,75 @@
+# The settings window's Graphics tab (task server-007, 1 Dec 2026), clicked as a player clicks it: Escape, Settings,
+# the Graphics tab on the header's rule; a preset's button; one group's arrow (the preset becomes Custom); Reset; the
+# tick box of V-sync; the frame cap, the resolution scale and the window's mode by their arrows; General again; Back.
+# The clicks are fractions of the settings window (900 x 728 design pixels). A test starts at the defaults, saves
+# nothing and leaves its window's mode and size alone.
+# Run: python Tools/run_batch.py --name settings --test settings_graphics_window --timeout 300 --keep "^BSGraphics|^BSSettingsTab|^BSUIState: settings|^Graphics:|rror|recognized"
+# Pictures: Saved/Tests/settings_graphics_window_*.png.
+0.5  BSUIScale 1.0
+0.6  BSUIDebug 1
+1.4  BSLook 140 -22
+3.0  BSUIKey Escape
+4.0  BSUIClick pause 0.5 0.446
+5.0  BSSettingsTabExpect general
+5.2  shot settings_graphics_window_1_general
+# --- the Graphics tab
+6.0  BSUIClick settings 0.2356 0.0556
+6.6  BSSettingsTabExpect graphics
+6.8  BSGraphicsExpect preset 3
+7.0  BSUIState
+7.2  shot settings_graphics_window_2_graphics_epic
+# --- the preset's buttons: Low, then Medium
+8.0  BSUIClick settings 0.3278 0.1786
+8.6  BSGraphicsExpect preset 0
+8.8  shot settings_graphics_window_3_low
+9.4  BSUIClick settings 0.4567 0.1786
+10.0 BSGraphicsExpect preset 1
+# --- one group up by its right arrow: Shadows to High, the preset is Custom
+10.4 BSUIClick settings 0.4622 0.3764
+11.0 BSGraphicsExpect shadows 2
+11.1 BSGraphicsExpect preset -1
+11.3 shot settings_graphics_window_4_custom
+# --- and down again by its left arrow: Medium everywhere, a preset again
+11.8 BSUIClick settings 0.2756 0.3764
+12.4 BSGraphicsExpect shadows 1
+12.5 BSGraphicsExpect preset 1
+# --- an arrow at its end does nothing: view distance at Low, the left arrow
+12.8 BSUIClick settings 0.2756 0.3160
+13.2 BSGraphicsExpect view 0
+13.4 BSUIClick settings 0.2756 0.3160
+13.8 BSGraphicsExpect view 0
+# --- the display's column: V-sync's tick box, the frame cap, the resolution scale, the window's mode
+14.2 BSUIClick settings 0.75 0.4972
+14.8 BSGraphicsExpect vsync 1
+15.0 BSUIClick settings 0.9378 0.5577
+15.6 BSGraphicsExpect cap 30
+15.8 BSUIClick settings 0.9378 0.5577
+16.4 BSGraphicsExpect cap 60
+16.6 BSUIClick settings 0.9378 0.4368
+17.2 BSGraphicsExpect scale 50
+17.4 BSUIClick settings 0.9378 0.4368
+18.0 BSGraphicsExpect scale 55
+18.1 BSGraphicsWindow 2
+18.3 BSUIClick settings 0.7511 0.3160
+18.8 BSGraphicsExpect window 1
+19.0 shot settings_graphics_window_5_display_changed
+19.4 BSUIClick settings 0.9378 0.3160
+20.0 BSGraphicsExpect window 2
+# --- Reset graphics: everything at its default again (the window's mode and size stay)
+20.4 BSUIClick settings 0.6533 0.8022
+21.0 BSGraphicsExpect preset 3
+21.1 BSGraphicsExpect scale 0
+21.2 BSGraphicsExpect cap 0
+21.3 BSGraphicsExpect vsync 0
+21.5 shot settings_graphics_window_6_reset
+# --- General again: the window as it always was, and its sliders where they were
+22.0 BSUIClick settings 0.1067 0.0556
+22.6 BSSettingsTabExpect general
+22.8 BSUIState
+23.0 shot settings_graphics_window_7_general_again
+# --- Back closes the settings; the menu is there again; Escape closes it
+23.6 BSUIClick settings 0.8789 0.9298
+24.2 BSUIState
+24.6 BSUIKey Escape
+25.2 BSUIState
+26.0 quit

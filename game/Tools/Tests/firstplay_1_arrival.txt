@@ -1,0 +1,172 @@
+# Read: every BSUIExpect, BSQuestExpect, BSBagExpect "yes"; "BSQuestWalkXY: yes" for every leg; the times between the
+# Pictures: Saved/Tests/firstplay_1NN_*.png (the player's camera, the interface on), firstplay_1_arrival_load_*.png (the loading
+0.5 BSUIDebug 1
+0.6 BSNpcLog 1
+0.6 BSQuestLog 1
+0.6 BSAIChatLog 1
+0.6 BSCombatLog 1
+0.6 BSAudioLog 1
+1.0 BSSaveWipe
+1.2 BSUIHelpForget 1
+# 1. The title as it first appears.
+59.0 BSAudioStatus
+60.0 BSLoadingExpect up no
+60.1 BSLoadingState
+60.2 BSUIState
+60.3 BSUIExpect titlepage title
+60.4 BSUIExpect titlebody new
+60.6 shot firstplay_101_the_title
+# 2. New Hero: the page as it opens, then a human man, a knight, the name typed.
+# Build 3.1: the title opens on the login; Enter logs in (any name will do), then the hero list's buttons.
+61.4 BSUIKey Enter
+62.0 BSUIClick create.panel 0.5 0.4072
+64.0 shot firstplay_102_the_new_hero_page_as_it_opens
+65.0 BSUIClick create.panel 0.425 0.147
+65.6 BSUIClick create.panel 0.5 0.3831
+66.2 BSUIType Auven
+67.0 BSUIState
+67.1 BSUIExpect titlepage new
+67.2 BSUIExpect body human_man_cl_knight
+67.4 shot firstplay_103_chosen_and_named
+# 3. Enter the World: the loading screen (its own pictures), then the first frame, untouched.
+69.0 BSUIClick select.enter 0.5 0.5
+69.3 BSLoadingExpect up yes
+76.5 shot firstplay_103a_eight_seconds_after_enter_the_world
+80.5 shot firstplay_103b_twelve_seconds_after_enter_the_world
+100.0 BSLoadingExpect up no
+100.1 BSLoadingState
+100.2 BSUIExpect titlepage none
+100.3 BSUIExpect onland yes
+100.35 BSUIExpect cameraclear yes
+100.4 BSWhere
+100.5 BSUIState
+100.6 BSQuestMarkers
+100.8 shot firstplay_104_the_first_frame
+# Ten seconds of standing there, as a new player who reads the screen: who speaks, what the chat says, what points the way.
+102.0 BSAudioStatus
+106.0 shot firstplay_105_six_seconds_in
+111.0 BSUIState
+111.2 shot firstplay_106_eleven_seconds_in
+# 4. Hegga at the Valley Gate: the walk, the prompt, F, her words, Y.
+112.0 BSNpcWalkTo hegga 250
+117.0 BSUIState
+117.2 shot firstplay_107_at_hegga_the_prompt
+118.0 BSNpcKey
+119.5 BSUIState
+119.7 shot firstplay_108_heggas_offer
+124.0 BSQuestYes
+124.6 BSQuestExpect the_reeves_welcome active
+124.8 BSUIState
+125.0 BSQuestMarkers
+125.6 shot firstplay_109_the_first_quest_taken
+# 5. The valley road to the fountain, along the road's line (Tools/Village/dawnglade_layout.json, lanes.valley_road).
+127.0 BSQuestWalkXY -146000 56400 200 40
+133.0 shot firstplay_110_on_the_valley_road
+160.0 BSQuestWalkXY -141500 55200 200 40
+190.0 BSQuestWalkXY -139600 53300 200 40
+210.0 shot firstplay_111_the_square_ahead
+210.6 BSNpcWalkTo maera 260
+216.0 BSWhere
+216.2 BSUIState
+216.4 shot firstplay_112_at_the_reeve
+217.0 BSNpcKey
+218.5 BSUIState
+218.7 shot firstplay_113_the_first_hand_in
+222.0 BSQuestYes
+222.6 BSQuestExpect the_reeves_welcome done
+222.7 BSQuestExpectSilver 5
+222.8 BSQuestExpectItem it_millwheel_loaf 2
+223.0 BSUIState
+223.4 shot firstplay_114_the_reward_and_the_next_offer
+# 6. Know Your Neighbours, offered in the same breath.
+227.0 BSQuestYes
+227.6 BSQuestExpect know_your_neighbours active
+227.8 BSUIState
+228.0 BSQuestMarkers
+228.6 shot firstplay_115_the_second_quest_taken
+# Ossenka on Market Row, 23 m from the Reeve.
+230.0 BSNpcWalkTo ossenka 250
+240.0 BSWhere
+240.2 shot firstplay_116_at_ossenka
+240.8 BSNpcKey
+242.0 BSUIState
+242.2 BSQuestExpectCount know_your_neighbours o2 1
+242.4 shot firstplay_117_ossenkas_greeting
+# Hobrek at the Sixth Chair, across the square (east of the fountain).
+245.0 BSQuestWalkXY -137000 51500 150 30
+270.0 BSNpcWalkTo hobrek 250
+280.0 BSWhere
+280.2 shot firstplay_118_at_hobrek
+280.8 BSNpcKey
+282.0 BSUIState
+282.2 BSQuestExpectCount know_your_neighbours o1 1
+282.4 shot firstplay_119_hobreks_greeting
+# Yrvane at the Bannerhouse, on the square's west side.
+283.0 BSAudioStatus
+285.0 BSQuestWalkXY -140300 51500 150 30
+310.0 BSQuestWalkXY -142300 54500 150 30
+335.0 BSNpcWalkTo yrvane 250
+343.0 BSWhere
+343.2 shot firstplay_120_at_yrvane
+343.8 BSNpcKey
+345.0 BSUIState
+345.2 BSQuestExpectCount know_your_neighbours o4 1
+345.4 shot firstplay_121_yrvanes_greeting
+# The knight's trainer in the Yard: back to the road, west along it, down the yard lane.
+348.0 BSQuestWalkXY -142500 55400 150 30
+370.0 BSQuestWalkXY -146000 56400 150 30
+395.0 BSQuestWalkXY -145250 58250 150 30
+420.0 shot firstplay_122_the_yard
+420.6 BSNpcWalkTo haathek 250
+430.0 BSWhere
+430.4 BSNpcKey
+432.0 BSUIState
+432.2 BSQuestExpectCount know_your_neighbours o3 1
+432.4 BSQuestExpect know_your_neighbours ready
+432.6 shot firstplay_123_the_trainers_greeting
+# Back to the Reeve by the road.
+435.0 BSQuestWalkXY -145250 58250 150 30
+455.0 BSQuestWalkXY -146000 56400 150 30
+480.0 BSQuestWalkXY -141500 55200 150 40
+510.0 BSQuestWalkXY -139600 53300 150 30
+535.0 BSNpcWalkTo maera 260
+541.0 BSWhere
+541.4 BSNpcKey
+543.0 BSUIState
+543.2 shot firstplay_124_the_second_hand_in
+547.0 BSQuestYes
+547.6 BSQuestExpect know_your_neighbours done
+547.8 BSBagExpect level 2
+548.0 BSUIState
+548.6 shot firstplay_125_the_first_level
+552.0 shot firstplay_126_four_seconds_after_the_level
+553.0 BSQuestNo
+553.6 BSUIState
+# 7. The bag, the map and the quest log, opened once each as the help lines name their keys.
+555.0 BSUIKey B
+556.2 BSUIState
+556.4 shot firstplay_127_the_bag
+557.0 BSUIKey B
+558.0 BSUIKey M
+559.4 BSUIState
+559.6 shot firstplay_128_the_map
+560.2 BSUIKey M
+561.0 BSUIKey L
+562.2 BSUIState
+562.4 shot firstplay_129_the_quest_log
+563.0 BSUIKey L
+563.6 BSQuestStatus 0
+563.8 BSBag
+# 8. Leaving: Escape, the menu, "Title screen". The hero is saved where he stands.
+565.0 BSUIKey Escape
+566.0 BSUIState
+566.2 shot firstplay_130_escape_once
+566.6 BSUIWindow menu 1
+567.0 BSUIClick pause 0.5 0.554
+569.5 BSUIState
+569.6 BSUIExpect titlepage title
+569.7 BSUIExpect titlebody saved
+570.0 shot firstplay_131_the_title_with_the_saved_hero
+570.6 BSSaveDump
+571.0 BSAudioStatus
+571.5 quit

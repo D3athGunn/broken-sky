@@ -1,0 +1,126 @@
+# LAND1's views (lane level, 23 Nov 2026), written by Tools/Land/make_land_layout.py. Copy to Tools/Tests/zone_land1.txt, then:
+# python Tools/run_batch.py --name land1 --test zone_land1 --zone --timeout 400 --keep "^BSWhere"
+# Pictures: Saved/Tests/zone_land1_*.png (and the title's still also as Saved/Photo/land1_title.png). The interface is hidden.
+0.5 BSUIShow all 0
+1.0 BSCombatClear
+# 01_title: the title's login camera (build 3.1: the rim, 22 degrees, yaw +6.65, pitch +2)
+2.0 BSPhotoOff
+2.2 BSAITeleportXY -91000 -45800
+2.4 BSAIFace 8.1
+2.7 BSPhotoCam -90600 -45700 25299 8.06 0.56 0 22
+6.8 BSWhere
+7.1 shot zone_land1_01_title
+7.6 BSPhotoShot land1_title 3 1920
+12.0 BSPhotoOff
+12.2 BSAITeleportXY -91000 -45800
+12.4 BSAIFace 4.0
+12.7 BSPhotoCam -90400 -45600 25158 4.00 -3.00 0 70
+16.8 BSWhere
+17.1 shot zone_land1_02_rim_like_the_marked_picture
+# 03_rim_long_lens_left: the left of the city from the rim, 30 degrees
+18.0 BSPhotoOff
+18.2 BSAITeleportXY -91000 -45800
+18.4 BSAIFace -8.0
+18.7 BSPhotoCam -90400 -45600 25158 -8.00 -1.80 0 30
+22.8 BSWhere
+23.1 shot zone_land1_03_rim_long_lens_left
+# 04_rim_long_lens_right: the right of the city from the rim, 30 degrees
+24.0 BSPhotoOff
+24.2 BSAITeleportXY -91000 -45800
+24.4 BSAIFace 11.0
+24.7 BSPhotoCam -90400 -45600 25158 11.00 -1.80 0 30
+28.8 BSWhere
+29.1 shot zone_land1_04_rim_long_lens_right
+# 05_s1_farm_by_the_fall: s1_farm_by_the_fall from 130 m, 24 m up
+30.0 BSPhotoOff
+30.2 BSAITeleportXY 82902 -22409
+30.4 BSAIFace 39.7
+30.7 BSPhotoCam 82902 -22409 19735 39.73 -8.75 0 55
+34.8 BSWhere
+35.1 shot zone_land1_05_s1_farm_by_the_fall
+# 06_s2_hamlet_south: s2_hamlet_south from 130 m, 24 m up
+36.0 BSPhotoOff
+36.2 BSAITeleportXY 111825 -11970
+36.4 BSAIFace 41.2
+36.7 BSPhotoCam 111825 -11970 20505 41.24 -8.81 0 55
+40.8 BSWhere
+41.1 shot zone_land1_06_s2_hamlet_south
+# 07_w1_windmill_south: w1_windmill_south from 130 m, 24 m up
+42.0 BSPhotoOff
+42.2 BSAITeleportXY 102198 -26429
+42.4 BSAIFace 37.6
+42.7 BSPhotoCam 102198 -26429 20523 37.59 -8.75 0 55
+46.8 BSWhere
+47.1 shot zone_land1_07_w1_windmill_south
+# 08_t1_tower_rift: t1_tower_rift from 130 m, 24 m up
+48.0 BSPhotoOff
+48.2 BSAITeleportXY 133498 -372
+48.4 BSAIFace 43.0
+48.7 BSPhotoCam 133498 -372 20494 43.03 -9.44 0 55
+52.8 BSWhere
+53.1 shot zone_land1_08_t1_tower_rift
+# 09_s3_cottages_city_foot: s3_cottages_city_foot from 130 m, 24 m up
+54.0 BSPhotoOff
+54.2 BSAITeleportXY 70880 -28934
+54.4 BSAIFace 38.2
+54.7 BSPhotoCam 70880 -28934 19325 38.17 -8.75 0 55
+58.8 BSWhere
+59.1 shot zone_land1_09_s3_cottages_city_foot
+# 10_n1_hamlet_north: n1_hamlet_north from 130 m, 24 m up
+60.0 BSPhotoOff
+60.2 BSAITeleportXY 89804 -75211
+60.4 BSAIFace 22.7
+60.7 BSPhotoCam 89804 -75211 21514 22.67 -8.75 0 55
+64.8 BSWhere
+65.1 shot zone_land1_10_n1_hamlet_north
+# 11_n2_farm_north: n2_farm_north from 130 m, 24 m up
+66.0 BSPhotoOff
+66.2 BSAITeleportXY 114638 -85692
+66.4 BSAIFace 20.7
+66.7 BSPhotoCam 114638 -85692 23459 20.69 -12.00 0 55
+70.8 BSWhere
+71.1 shot zone_land1_11_n2_farm_north
+# 12_w2_windmill_north: w2_windmill_north from 130 m, 24 m up
+72.0 BSPhotoOff
+72.2 BSAITeleportXY 64182 -83155
+72.4 BSAIFace 18.6
+72.7 BSPhotoCam 64182 -83155 21955 18.64 -8.75 0 55
+76.8 BSWhere
+77.1 shot zone_land1_12_w2_windmill_north
+# 13_n3_hamlet_west_rim: n3_hamlet_west_rim from 130 m, 24 m up
+78.0 BSPhotoOff
+78.2 BSAITeleportXY 47509 -82432
+78.4 BSAIFace 17.6
+78.7 BSPhotoCam 47509 -82432 21078 17.60 -8.75 0 55
+82.8 BSWhere
+83.1 shot zone_land1_13_n3_hamlet_west_rim
+# 14_t2_tower_rim: t2_tower_rim from 130 m, 24 m up
+84.0 BSPhotoOff
+84.2 BSAITeleportXY 52094 -67820
+84.4 BSAIFace 23.7
+84.7 BSPhotoCam 52094 -67820 19958 23.67 -8.75 0 55
+88.8 BSWhere
+89.1 shot zone_land1_14_t2_tower_rim
+# 15_c1_shrine_skysteps: c1_shrine_skysteps from 130 m, 24 m up
+90.0 BSPhotoOff
+90.2 BSAITeleportXY 51928 -40024
+90.4 BSAIFace 34.8
+90.7 BSPhotoCam 51928 -40024 18453 34.82 -8.75 0 55
+94.8 BSWhere
+95.1 shot zone_land1_15_c1_shrine_skysteps
+# 16_gate_road_north: from the gate road at eye height towards n1_hamlet_north
+96.0 BSPhotoOff
+96.2 BSAITeleportXY 78600 -38100
+96.4 BSAIFace -53.9
+96.7 BSPhotoCam 78600 -38400 17435 -53.89 -1.00 0 70
+100.8 BSWhere
+101.1 shot zone_land1_16_gate_road_north
+# 17_gate_road_south: from the gate road at eye height towards s1_farm_by_the_fall
+102.0 BSPhotoOff
+102.2 BSAITeleportXY 78600 -38100
+102.4 BSAIFace 59.5
+102.7 BSPhotoCam 78600 -38400 17435 59.52 -1.00 0 70
+106.8 BSWhere
+107.1 shot zone_land1_17_gate_road_south
+108.0 BSPhotoOff
+109.0 quit

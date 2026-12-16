@@ -1,0 +1,79 @@
+# Combat, the five classes: each fights one boar with what stage 1 has built of its skills.
+# Knight: a cast-time blow, a guard, then auto-attack alone finishes it. Archer: an arrow in flight, a drawn shot,
+# its cooldown. Mage: a cast broken by a step, a root, a bolt. Mender: a heal on itself, a spark. Skirmisher:
+# two cuts in one, a slow, and a skill that waits for stage 2. The hero is level 4, so slots 3 and 4 are known.
+# About 80 seconds. Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_classes.txt -TimeoutSeconds 420
+1.0 BSCombatLog 1
+1.0 BSCombatDebug 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 215 -24
+1.4 BSAIZoom -3
+1.5 BSCombatLevel 4
+
+# ---- Knight: Ringing Blow (0.6 s cast), Stand Fast (half damage), then nothing pressed: auto-attack.
+2.0 BSCombatClass cl_knight
+2.2 BSCombatSpawn cr_furrow_boar 300 0
+3.0 BSCombatTab 0
+3.1 BSCombatFaceTarget
+3.2 BSCombatUse 3
+4.4 BSCombatUse 4
+4.5 BSCombatUse 2
+5.0 BSCombatStatus
+5.5 shot combat_classes_01_knight
+13.5 BSCombatStatus
+14.0 BSCombatClear
+
+# ---- Archer: Quick Shot from 25 m (an arrow flies), Drawn Shot (1.5 s cast), Drawn Shot again: not ready.
+15.0 BSCombatClass cl_archer
+15.2 BSCombatSpawn cr_furrow_boar 2500 0
+16.0 BSCombatTab 0
+16.1 BSCombatFaceTarget
+16.2 BSCombatUse 1
+17.0 shot combat_classes_02_archer_arrow
+17.5 BSCombatUse 2
+19.3 BSCombatUse 2
+19.5 BSCombatUse 3
+19.7 BSCombatStatus
+28.0 BSCombatStatus
+28.5 BSCombatClear
+
+# ---- Mage: Rune Bolt begun and broken by a step, Stonehold (a root: the boar stands), Rune Bolt again.
+30.0 BSCombatClass cl_mage
+30.2 BSCombatSpawn cr_furrow_boar 2500 0
+31.0 BSCombatTab 0
+31.1 BSCombatFaceTarget
+31.2 BSCombatUse 1
+31.7 BSDrive 0 1 0 0.3
+32.5 BSCombatFaceTarget
+32.6 BSCombatUse 4
+33.7 BSCombatFaceTarget
+33.8 BSCombatUse 1
+34.2 BSCombatStatus
+34.6 shot combat_classes_03_mage_cast
+44.0 BSCombatStatus
+44.5 BSCombatClear
+
+# ---- Mender: Mending Light on itself (2 s cast), Dawn Spark.
+46.0 BSCombatClass cl_mender
+46.2 BSCombatHealth 40
+46.4 BSCombatUse 2
+49.0 BSCombatStatus
+49.2 BSCombatSpawn cr_furrow_boar 2000 0
+50.0 BSCombatTab 0
+50.1 BSCombatFaceTarget
+50.2 BSCombatUse 1
+60.0 BSCombatStatus
+60.5 BSCombatClear
+
+# ---- Skirmisher: Twin Cut (two hits), Low Cut (a slow), Six Cuts (a channel: stage 2).
+62.0 BSCombatClass cl_skirmisher
+62.2 BSCombatSpawn cr_furrow_boar 300 0
+63.0 BSCombatTab 0
+63.1 BSCombatFaceTarget
+63.2 BSCombatUse 1
+64.3 BSCombatUse 3
+64.6 BSCombatStatus
+65.4 BSCombatUse 4
+65.6 shot combat_classes_04_skirmisher
+73.0 BSCombatStatus
+74.0 quit

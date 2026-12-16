@@ -1,0 +1,118 @@
+# Run: python Tools/run_batch.py --name demon_rewards --test demon_rewards --timeout 400 --keep "BSDemonExpect|BSBagExpect|Demon:|gains|BSCombatStatus|rror"
+#! -Extra -BSSaveSlot=Test_demon_rewards
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSSaveWipe
+1.2 BSCombatLog 1
+
+# ---- 1. Nothing owed
+1.5 BSCombatClass cl_knight
+1.6 BSCombatLevel 10
+1.8 BSDemonExpect choice 0
+1.9 BSDemonChoose 0
+2.2 BSDemonExpect refused nothingowed
+2.3 BSDemonExpect item it_ashhorn_sword,0
+2.4 BSDemonExpect rewarded 0
+
+# ---- 2. The Knight: the Ashhorn Sword
+2.6 BSDemonSet 31 0 1
+3.0 BSDemonExpect choice 1
+3.6 shot demon_r01_choice_knight
+3.8 BSDemonChoose 0
+4.2 BSDemonExpect item it_ashhorn_sword,1
+4.3 BSDemonExpect rewarded 1
+4.4 BSDemonExpect owed 0
+4.5 BSDemonExpect choice 0
+4.6 BSDemonChoose 1
+4.9 BSDemonExpect refused nothingowed
+5.0 BSDemonExpect item it_ashhorn_heart,0
+5.2 BSBagUse it_ashhorn_sword
+5.4 BSGear it_ashhorn_sword 1
+5.6 BSUILookAtHero 150 -6
+5.7 BSAIZoom -3
+6.8 shot demon_r02_knight_sword
+7.0 BSGear class 0
+
+# ---- the Archer: the Ashhorn Bow
+7.5 BSCombatClass cl_archer
+7.6 BSCombatLevel 10
+7.7 BSDemonSet 31 0 1
+8.2 BSDemonExpect choice 1
+8.8 shot demon_r03_choice_archer
+9.0 BSDemonChoose 0
+9.4 BSDemonExpect item it_ashhorn_bow,1
+9.5 BSDemonExpect rewarded 1
+9.6 BSDemonChoose 0
+9.9 BSDemonExpect refused nothingowed
+10.0 BSDemonExpect item it_ashhorn_bow,1
+10.2 BSBagUse it_ashhorn_bow
+10.4 BSGear it_ashhorn_bow 1
+10.6 BSUILookAtHero 150 -6
+11.8 shot demon_r04_archer_bow
+12.0 BSGear class 0
+
+# ---- the Skirmisher: the Ashhorn Knives
+12.5 BSCombatClass cl_skirmisher
+12.6 BSCombatLevel 10
+12.7 BSDemonSet 31 0 1
+13.2 BSDemonExpect choice 1
+13.8 shot demon_r05_choice_skirmisher
+14.0 BSDemonChoose 0
+14.4 BSDemonExpect item it_ashhorn_knives,1
+14.5 BSDemonExpect rewarded 1
+14.7 BSBagUse it_ashhorn_knives
+14.9 BSGear it_ashhorn_knives 1
+15.1 BSUILookAtHero 150 -6
+16.3 shot demon_r06_skirmisher_knives
+16.5 BSGear class 0
+
+# ---- the Mage: the Ashhorn Staff
+17.0 BSCombatClass cl_mage
+17.1 BSCombatLevel 10
+17.2 BSDemonSet 31 0 1
+17.7 BSDemonExpect choice 1
+18.3 shot demon_r07_choice_mage
+18.5 BSDemonChoose 0
+18.9 BSDemonExpect item it_ashhorn_staff,1
+19.0 BSDemonExpect rewarded 1
+19.2 BSBagUse it_ashhorn_staff
+19.4 BSGear it_ashhorn_staff 1
+19.6 BSUILookAtHero 150 -6
+20.8 shot demon_r08_mage_staff
+21.0 BSGear class 0
+
+# ---- the Mender: the Ashhorn Rod
+21.5 BSCombatClass cl_mender
+21.6 BSCombatLevel 10
+21.7 BSDemonSet 31 0 1
+22.2 BSDemonExpect choice 1
+22.8 shot demon_r09_choice_mender
+23.0 BSDemonChoose 0
+23.4 BSDemonExpect item it_ashhorn_rod,1
+23.5 BSDemonExpect rewarded 1
+23.7 BSBagUse it_ashhorn_rod
+23.9 BSGear it_ashhorn_rod 1
+24.1 BSUILookAtHero 150 -6
+25.3 shot demon_r10_mender_rod
+25.5 BSGear class 0
+
+# ---- 3. The necklace, by a Knight of level 9
+26.0 BSCombatClass cl_knight
+26.1 BSCombatLevel 9
+26.2 BSCombatStatus
+26.4 BSDemonSet 31 0 1
+26.9 BSDemonExpect choice 1
+27.2 BSDemonChoose 1
+27.6 BSDemonExpect item it_ashhorn_heart,1
+27.7 BSDemonExpect rewarded 1
+27.8 BSDemonExpect owed 0
+27.9 BSDemonChoose 0
+28.2 BSDemonExpect refused nothingowed
+28.5 BSBagUse it_ashhorn_heart
+28.8 BSCombatStatus
+29.0 BSUIWindow character 1
+30.0 shot demon_r11_necklace_worn
+30.3 BSUIWindow character 0
+30.5 BSDemonSet 31 1 0
+30.7 BSDemonExpect rewarded 1
+31.0 quit

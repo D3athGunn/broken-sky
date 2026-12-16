@@ -1,0 +1,71 @@
+# The figures' mark (lane light, task light-004, 2 Dec 2026). Every pawn's meshes are drawn into the custom depth with
+# a stencil value, and the shade lift gives those pixels a floor, a tint and a rim of their own, so that people stand
+# out from the wall behind them while the world's shade is darker (Source/BrokenSky/Light/BSFigures.h).
+# Before the Bannerhouse in Dawnglade, whose front is in its own shade, with Yrvane and Orelle at its door.
+#   python Tools/run_batch.py --name figures_mark --test figures_mark --zone --timeout 420 --keep "^BSFigures|^BSLight"
+# Read: every BSFiguresExpect line says yes. The pictures: 1 the game as it is; 2 the mark painted red (the hero, his
+# staff, Yrvane, Orelle, nothing else: no name plate, no banner, no flower); 3 the mark off (bs.Light.Figures 0): the
+# two at the door are darker and bluer than in 1; 4 the mark on again: the same as 1; 5 a creature beside the hero,
+# the mark painted red on both; 6 at the preset Low (a smaller picture drawn larger): the red still lies on the
+# figures exactly, with no edge of another colour round them.
+0.5   BSAIClear
+0.6   BSUIShow all 0
+0.7   BSUIOwnPlate 0
+0.8   BSPhotoOff
+0.9   BSCombatWatchOff
+1.0   BSCombatClear
+1.3   BSTeleport -142950 53880 1700 180
+3.8   BSCombatClass cl_mage
+3.9   BSBody human m cl_mage
+4.0   BSGear class 0
+4.3   BSLook 180 -10
+4.9   BSCombatWatch player 600 180 -10
+5.0   BSDev time own
+5.1   ShowFlag.LightFunctions 0
+8.0   BSFigures
+8.1   BSFiguresExpect marked 3
+8.2   BSFiguresExpect unmarked 0
+8.3   BSFiguresExpect others 0
+8.4   BSLightExpect materials 1
+9.0   shot figures_mark_1_as_it_is
+9.6   BSLightSet material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift FigureShow 1
+11.6  shot figures_mark_2_the_mark_in_red
+12.2  BSLightOwn 0
+# The mark off: taken from every mesh at the next look, half a second apart at most.
+12.4  bs.Light.Figures 0
+13.4  BSFigures
+13.5  BSFiguresExpect marked 0
+15.0  shot figures_mark_3_the_mark_off
+15.6  bs.Light.Figures 1
+16.6  BSFiguresExpect marked 3
+16.7  BSFiguresExpect unmarked 0
+18.0  shot figures_mark_4_the_mark_on_again
+# A creature spawned now is marked in the frame after it is spawned. The slow look is switched off meanwhile, so
+# that only the look after the spawn can have done it. The BSFigures line notes the counts before the spawn; the
+# three "more" checks ask what has come since: one pawn more, a marked mesh more, a mesh more marked when new (the
+# judge's second read: the plain counts could pass without the creature).
+18.4  bs.Light.Figures.SlowLook 0
+18.5  BSCombatHealth 99999
+18.6  BSFigures
+18.8  BSCombatSpawn cr_furrow_boar 250 120
+19.5  BSFiguresExpect morepawns 1
+19.6  BSFiguresExpect moremarked 1
+19.7  BSFiguresExpect morenew 1
+19.75 BSFiguresExpect unmarked 0
+19.8  bs.Light.Figures.SlowLook 1
+20.0  BSLightSet material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift FigureShow 1
+22.0  BSFigures
+22.1  BSFiguresExpect unmarked 0
+22.5  shot figures_mark_5_a_creature_in_red
+# The preset Low draws a smaller picture and makes it larger: the mark must still lie on the figures.
+# A change of quality writes the file's values again, so the red is asked for after it.
+23.0  BSCombatClear
+23.2  BSGraphicsPreset 0
+26.5  BSFiguresExpect unmarked 0
+26.6  BSLightSet material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift FigureShow 1
+28.6  shot figures_mark_6_in_red_at_low
+29.2  BSGraphicsPreset 3
+31.0  BSLightOwn 0
+31.2  BSCombatWatchOff
+31.3  ShowFlag.LightFunctions 2
+33.0  quit

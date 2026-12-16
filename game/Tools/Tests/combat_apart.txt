@@ -1,0 +1,191 @@
+# Combat, bodies never share a place: a creature stops at its reach, a Tusk Rush ends short of a hero who stands
+# in its line, bodies that meet are pushed apart, several creatures spread round him; a creature made in the very
+# place an AI player stands moves off him; the Lost Lamb keeps up with a running hero, waits for a rider, and is
+# lost and found again. A watch counts every moment two bodies overlap (BSCombatApartWatch), and BSCombatApart
+# writes an error line when they did for longer or deeper than it is told. Pictures from the side and from above
+# through a fixed camera (BSCombatWatch). About 110 seconds of game time on L_Dev.
+# Run: python Tools/run_batch.py --name apart --test combat_apart --keep "BSCombatApart|BSCombatExpectNear|rush ends|covers the ground|follower's news"
+# Expect: every BSCombatApart line ends "yes: no two share a place"; every BSCombatExpectNear ends "yes"; each
+# rush "ends after ... cm: it struck and stops N cm short of Saelis" (or "it struck nobody and stops N cm short of
+# Furrow Boar" when another boar stood in its line); four lines "a follower's news". No error lines.
+1.0 BSCombatLog 1
+# Since piece B only two creatures fight one hero at once and the others wait 6 m off. This test is about bodies
+# that crowd, so here every creature fights him at once, as before.
+1.1 BSCombatEngagers 0
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 200 -24
+1.4 BSAIZoom -3
+1.6 BSCombatClass cl_knight
+
+# ---- 1. One boar: the rush at a knight who stands, then the bite. 15 m ahead; he walks 9.6 m nearer and stands.
+2.0 BSCombatSpawn cr_furrow_boar 1500 0
+2.5 BSCombatApartWatch 1
+3.0 BSDrive 1 0 0 1.6
+4.8 BSCombatWatch player 650 90 -8
+6.6 shot combat_apart_01_after_the_rush_from_the_side
+6.8 BSCombatWatch player 600 180 -89
+7.4 shot combat_apart_02_after_the_rush_from_above
+7.6 BSCombatApart 0.3 30
+8.0 BSCombatHealth 125
+10.0 BSCombatHealth 125
+11.0 BSCombatWatch player 650 90 -8
+11.6 shot combat_apart_03_the_bite_from_the_side
+12.2 BSCombatApart 0.3 30
+12.3 BSCombatHealth 125
+
+# ---- 2. He runs into it for two seconds: it gives way as fast as he comes; when he stops they stand apart.
+12.4 BSCombatWatch player 1100 90 -8
+12.5 BSDrive 1 0 0 2.0
+13.0 shot combat_apart_04_he_runs_into_it
+13.4 BSCombatApart 0.3 30
+14.2 BSCombatHealth 125
+14.9 BSCombatWatch player 650 90 -8
+15.4 shot combat_apart_05_when_he_stops_from_the_side
+15.8 BSCombatApart 0.3 30
+
+# ---- 3. Five boars in front of him, all at once: five rushes that end short of him, then five round him.
+16.0 BSCombatClear
+16.1 BSCombatEscape
+16.2 BSCombatHealth 125
+16.3 BSTeleport 3000 3000 100 180
+16.5 BSLook 200 -24
+16.6 BSCombatApartWatch 1
+17.0 BSCombatSpawn cr_furrow_boar 650 -500
+17.0 BSCombatSpawn cr_furrow_boar 700 -250
+17.0 BSCombatSpawn cr_furrow_boar 650 0
+17.0 BSCombatSpawn cr_furrow_boar 700 250
+17.0 BSCombatSpawn cr_furrow_boar 650 500
+17.5 BSCombatWatch player 800 180 -89
+20.0 BSCombatHealth 125
+20.5 BSCombatHealth 125
+21.0 BSCombatHealth 125
+21.3 BSCombatHealth 125
+21.6 BSCombatHealth 125
+21.9 BSCombatHealth 125
+22.2 BSCombatHealth 125
+22.5 BSCombatHealth 125
+22.8 BSCombatHealth 125
+23.0 shot combat_apart_06_five_after_their_rushes_from_above
+23.1 BSCombatHealth 125
+23.3 BSCombatApart 0.3 30
+23.5 BSCombatWatch player 700 90 -8
+23.6 BSCombatHealth 125
+24.1 shot combat_apart_07_five_from_the_side
+24.2 BSCombatHealth 125
+24.8 BSCombatHealth 125
+25.4 BSCombatHealth 125
+26.0 BSCombatHealth 125
+26.5 BSCombatWatch player 800 180 -89
+26.6 BSCombatHealth 125
+27.2 shot combat_apart_08_five_round_him_from_above
+27.3 BSCombatHealth 125
+27.6 BSCombatApart 0.3 30
+27.9 BSCombatHealth 125
+# He steps five metres to his right: they come after him and stand round him again.
+28.0 BSDrive 0 1 0 0.8
+28.5 BSCombatHealth 125
+29.1 BSCombatHealth 125
+29.7 BSCombatHealth 125
+30.3 BSCombatHealth 125
+30.9 BSCombatHealth 125
+31.5 BSCombatWatch player 800 180 -89
+31.6 BSCombatHealth 125
+32.1 shot combat_apart_09_round_him_again_from_above
+32.2 BSCombatHealth 125
+32.5 BSCombatApart 0.3 30
+
+# ---- 4. Four boars from four sides.
+33.0 BSCombatClear
+33.1 BSCombatEscape
+33.2 BSCombatHealth 125
+33.3 BSTeleport 3000 6000 100 180
+33.5 BSLook 200 -24
+33.6 BSCombatApartWatch 1
+34.0 BSCombatSpawn cr_furrow_boar 650 0
+34.0 BSCombatSpawn cr_furrow_boar -650 0
+34.0 BSCombatSpawn cr_furrow_boar 0 650
+34.0 BSCombatSpawn cr_furrow_boar 0 -650
+34.5 BSCombatWatch player 800 180 -89
+37.5 BSCombatHealth 125
+38.0 BSCombatHealth 125
+38.4 BSCombatHealth 125
+38.8 BSCombatHealth 125
+39.2 BSCombatHealth 125
+39.6 BSCombatHealth 125
+40.0 BSCombatHealth 125
+40.2 shot combat_apart_10_four_sides_from_above
+40.4 BSCombatHealth 125
+40.6 BSCombatWatch player 700 45 -8
+40.9 BSCombatHealth 125
+41.2 shot combat_apart_11_four_sides_from_the_side
+41.4 BSCombatHealth 125
+41.6 BSCombatApart 0.3 30
+
+# ---- 5. Grandmother Tusk, a longer body: her rush ends short of him too.
+42.0 BSCombatClear
+42.1 BSCombatEscape
+42.2 BSCombatHealth 125
+42.3 BSTeleport 3000 -6000 100 180
+42.5 BSLook 200 -24
+42.6 BSCombatApartWatch 1
+43.0 BSCombatSpawn cr_grandmother_tusk 750 0
+43.2 BSCombatWatch player 700 90 -8
+45.5 BSCombatHealth 125
+46.5 BSCombatHealth 125
+47.0 shot combat_apart_12_grandmother_tusk_from_the_side
+47.2 BSCombatHealth 125
+47.4 BSCombatWatch player 650 180 -89
+48.0 shot combat_apart_13_grandmother_tusk_from_above
+48.2 BSCombatApart 0.3 30
+
+# ---- 6. AI players: a sheep, then a horse, made in the very place one of them stands.
+49.0 BSCombatClear
+49.1 BSCombatEscape
+49.2 BSCombatWatchOff
+49.3 BSAISpawn 20
+49.5 BSAITeleport pl_dawnglade_square 900 -700
+49.6 BSLook 150 -32
+53.0 BSCombatApartWatch 1
+53.1 BSCombatSpawnOnAI cr_glade_sheep 0
+53.4 BSCombatWatch cr_glade_sheep 450 0 -89
+55.5 shot combat_apart_14_a_sheep_and_an_ai_player_from_above
+55.8 BSCombatWatch cr_glade_sheep 450 60 -10
+56.4 shot combat_apart_15_a_sheep_and_an_ai_player_from_the_side
+56.6 BSCombatApart 1.5 90
+57.0 BSCombatSpawnOnAI cr_meadow_horse 0
+57.3 BSCombatWatch cr_meadow_horse 600 0 -89
+59.5 shot combat_apart_16_a_horse_and_an_ai_player_from_above
+# (the horse is made where the sheep stands too: the limits are for bodies made inside each other)
+59.8 BSCombatApart 1.5 150 2 130
+
+# ---- 7. The Lost Lamb keeps up. It follows at its walk (2.2 m/s) by the design; he runs 84 m at 6 m/s.
+61.0 BSCombatClear
+61.1 BSAIClear
+61.2 BSCombatWatchOff
+61.3 BSTeleport -3000 -6000 100 0
+61.5 BSLook 20 -22
+# The lamb stands in his way, 4 m ahead: he runs into it, it steps out of his way and comes after him.
+62.0 BSCombatSpawn cr_lost_lamb 400 0
+62.5 BSCombatApartWatch 1
+63.5 BSCombatFollow cr_lost_lamb 1
+64.0 BSDrive 1 0 0 14
+66.0 BSCombatApart 0.3 30
+66.1 BSWhere
+71.0 BSCombatExpectNear cr_lost_lamb 700
+74.0 shot combat_apart_17_the_lamb_keeps_up
+77.5 BSCombatExpectNear cr_lost_lamb 700
+79.5 BSCombatExpectNear cr_lost_lamb 300
+# He rides off: the red line says why it stays.
+80.0 BSMount
+81.2 shot combat_apart_18_it_will_not_follow_a_rider
+82.0 BSDrive 1 0 0 2.0
+84.5 BSDismount
+86.4 shot combat_apart_19_with_him_again
+91.0 BSCombatExpectNear cr_lost_lamb 300
+# He is put 70 m and more away: it is lost, and the screen says so. He walks back 48 m: it comes again.
+91.5 BSTeleport 0 -6000 100 0
+92.6 shot combat_apart_20_lost
+93.0 BSDrive 1 0 0 8
+104.5 BSCombatExpectNear cr_lost_lamb 300
+104.8 shot combat_apart_21_found
+105.5 quit

@@ -1,0 +1,23 @@
+# The Dark Beacon's own party (server-004, 30 Nov 2026): the design's reaction rx_party_invite. A hero who has the quest
+# and comes within 40 m of the Watch's Post is asked in by a party of the tower's AI players with three or more in it,
+# if one stands within 80 m; accepted, the whole party is his. Without the quest nobody of it asks.
+# What to keep: the "AI players:" lines "asks the player in" and "joined the party of the player", the whisper itself.
+# NOT PROVEN HERE: that a party stands near the post at every moment (they come and go on their routines; the wait below
+# is 8 seconds; an invite lapses after 60), and the fight beside him (aiplayers_party_zone does that).
+# TEST COMMANDS a player does not have: BSCombatLevel, BSAITeleport, BSQuestStart, BSAIAccept (the /accept he would type).
+# About 45 seconds of game time, 3 pictures (Saved/Tests/aiplayers_beacon_party_*.png).
+# Run (PowerShell): python Tools/run_batch.py --name beacon_party --test aiplayers_beacon_party --zone --timeout 500 --keep "asks the player in|joined the party|whispers|BSAINear:"
+0.5 BSAIChatLog 1
+1.0 BSCombatLevel 6
+1.5 BSAITeleport pl_watch_post
+# Without the quest: twenty seconds, and nobody of the tower's parties asks.
+20.0 BSAINear 8000
+20.5 shot aiplayers_beacon_party_01_no_quest
+21.0 BSQuestStart the_dark_beacon
+# With it: asked as soon as a party of three is within 80 m.
+29.0 BSAINear 8000
+29.5 shot aiplayers_beacon_party_02_asked
+30.0 BSAIAccept
+40.0 BSAINear 8000
+40.5 shot aiplayers_beacon_party_03_in_the_party
+42.0 quit

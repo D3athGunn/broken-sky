@@ -1,0 +1,69 @@
+#! -Extra -BSSaveSlot=Test_AstraWindows
+#! -Extra -RenderOffscreen
+0.5 BSUIScale 1
+0.6 BSAIClear
+1.0 BSSaveWipe
+2.0 BSLoadingLines
+4.0 BSLoadingShow 2 6 4.5
+4.2 BSLoadingPlace The_Lantern_Wood The_Skysteps
+6.3 BSLoadingExpect up yes
+6.5 shot interface_lantern
+9.6 BSLoadingExpect up no
+10.0 BSLoadingShow 6 230 4.5
+10.1 BSLoadingPlace The_Lantern_Wood The_Skysteps
+12.5 shot interface_wood
+15.8 BSLoadingExpect up no
+16.1 BSBody warpig m cl_skirmisher
+16.4 BSCombatClass cl_skirmisher
+16.9 BSDev record level 25
+17.8 BSBagMoney 336
+18.3 BSCamBehind -18 0
+19.6 BSUIKey C
+20.4 BSUIWindow character 1
+20.8 shot interface_character
+21.2 BSUIHover character 0.3 0.377
+22.1 shot interface_weapon
+22.4 BSUIHover character 0.69 0.442
+23.2 shot interface_armour
+23.6 BSUIHover off 0 0
+24.0 BSCamWheel 4
+25.4 shot interface_zoom
+25.8 BSCamWheel -4
+26.4 BSUIKey C
+27.2 BSDev record level 6
+28.0 BSUIKey C
+29.0 shot interface_level
+29.4 BSUIKey C
+30.0 BSQuestReset
+30.5 BSQuestGoto ob_highcrown_notice_board 1 220 0
+35.0 BSQuestUse
+36.4 shot interface_board
+36.8 BSUIKey Escape
+37.6 BSCombatLevel 25
+38.6 BSQuestUse
+39.9 shot interface_last
+40.3 BSUIKey Escape
+41.2 BSDev record level 6
+42.4 BSQuestReset
+42.9 BSNpcGoto bolka 280
+48.8 BSNpcTalk bolka
+50.0 shot interface_vendor
+50.4 BSUIHover bag 0.150 0.272
+51.1 shot interface_sell_price
+51.3 BSUIRightClick bag 0.150 0.272
+52.0 shot interface_sell_confirm
+52.3 BSUIHover off
+52.5 BSUIRightClick bag 0.150 0.272
+53.3 shot interface_sold
+54.0 BSUIKey Escape
+54.9 BSNpcGoto hegga 240
+60.0 BSNpcTalk hegga
+61.7 shot interface_offer
+62.2 BSUIKey Escape
+62.9 BSQuestGoto ob_highcrown_notice_board 1 180 0
+68.3 shot interface_minimap
+68.6 BSUIKey M
+69.7 shot interface_map
+70.2 BSUIKey M
+70.9 BSSaveWipe
+71.5 quit

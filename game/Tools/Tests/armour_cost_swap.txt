@@ -1,0 +1,17 @@
+# Read: the three BSWornCost lines of a run (draws, triangles, frame, game, render and card times) beside the other
+0.50 BSUIShow all 0
+0.60 bs.Worn.FollowerTick 0
+1.00 BSAISpawn 130
+1.30 BSLook 150 -32
+2.20 BSAILevel full
+2.50 AllowAsyncRenderThreadUpdates
+8.80 BSPerfCount
+9.00 BSWornCount
+9.20 BSWornCost crowd_1 5
+15.00 shot armour_cost_swap_1
+16.00 BSWornCost crowd_2 5
+22.00 shot armour_cost_swap_2
+23.00 BSWornCost crowd_3 5
+29.00 BSPerfCount
+29.20 BSWornCount
+30.00 quit

@@ -1,0 +1,71 @@
+# The dash's end (the reviewer's third finding, 22 Nov 2026): a charge, a dash or a leap never leaves its hero
+# standing in another body or in a wall, and never takes him off a ledge: it ends on the last free place he could walk on.
+# 1. Slip Step cut short in its target's middle (BSCombatDashCut -1, as a stun would cut it): the combat log says
+#    "would end in Cliff Wyrmling: back N cm to the last free place of the dash", and he stands free.
+# 2. Slip Step uncut: he ends beyond the wyrmling, free.
+# 3. Shield Rush: the knight ends before the wyrmling, free.
+# 4. Leap Back with a wall 4 m behind the archer: "(something was in the way)", he stands before it, free.
+# 5. Leap Back on a platform 3 m up, its edge 3 m behind him: "(the ground ends there)", his feet still at 3 m.
+# About 45 seconds on L_Dev.
+# Run: python Tools/run_batch.py --name dash --test combat_dash_end --timeout 300 --keep "BSCombatExpect|BSCombatDashCut|BSWhere|BSCombatUse|ends .* cm from|last free place"
+# Read: five "BSCombatExpectFree" lines "yes" and none "NO"; one line "back N cm to the last free place of the dash";
+# one "(something was in the way)"; one "(the ground ends there)" with the fifth BSCombatExpectFree's feet at z 250 or higher.
+1.0 BSCombatLog 1
+1.5 BSCombatClass cl_skirmisher
+1.6 BSCombatLevel 4
+# ---- 1. cut short in the target's middle
+2.0 BSTeleport -3000 -3000 100 180
+2.5 BSLook 205 -20
+3.0 BSCombatHealth 200
+3.2 BSCombatSpawn cr_cliff_wyrmling 500 0
+4.4 BSCombatTab 0
+4.5 BSCombatFaceTarget
+4.6 BSCombatDashCut -1
+4.7 BSCombatUse 2
+5.0 shot combat_dash_end_01_cut_in_the_target
+5.3 BSCombatExpectFree
+5.4 BSWhere
+5.6 BSCombatClear
+# ---- 2. uncut: beyond it
+7.0 BSCombatHealth 200
+7.2 BSTeleport -3000 -3000 100 180
+7.6 BSCombatSpawn cr_cliff_wyrmling 500 0
+14.0 BSCombatTab 0
+14.1 BSCombatFaceTarget
+14.2 BSCombatUse 2
+14.6 shot combat_dash_end_02_through
+14.9 BSCombatExpectFree
+15.0 BSWhere
+15.2 BSCombatClear
+# ---- 3. the knight's charge
+16.0 BSCombatClass cl_knight
+16.1 BSCombatLevel 4
+16.3 BSTeleport -3000 -3000 100 180
+16.8 BSCombatSpawn cr_cliff_wyrmling 1000 0
+17.2 BSCombatTab 0
+17.3 BSCombatFaceTarget
+17.4 BSCombatUse 2
+18.2 shot combat_dash_end_03_charge
+18.4 BSCombatExpectFree
+18.5 BSWhere
+18.7 BSCombatClear
+# ---- 4. a leap back at a wall: a slab stood on end, 4 m behind him (he faces west, the wall is east of him)
+20.0 BSCombatClass cl_archer
+20.1 BSCombatLevel 4
+20.2 BSGroundSlab -2600 -3000 0 0 85 0 600 800
+20.4 BSTeleport -3000 -3000 100 180
+20.8 BSLook 240 -15
+27.0 BSCombatUse 4
+27.6 shot combat_dash_end_04_leap_at_a_wall
+27.9 BSCombatExpectFree
+28.0 BSWhere
+# ---- 5. a leap back on a platform 3 m up: its east edge 3 m behind him
+29.0 BSGroundSlab -1500 -1000 300 0 0 0 1200 600
+29.2 BSTeleport -600 -1000 430 180
+29.6 BSLook 240 -15
+43.0 BSCombatExpectFree 250
+43.1 BSCombatUse 4
+43.7 shot combat_dash_end_05_leap_at_an_edge
+44.0 BSCombatExpectFree 250
+44.1 BSWhere
+45.0 quit

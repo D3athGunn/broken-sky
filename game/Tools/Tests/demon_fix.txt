@@ -1,0 +1,95 @@
+#               ringoff: the ring's middle under his right foot
+# Run: python Tools/run_batch.py --name fix --test demon_fix --zone --timeout 600 --size 1600x900 --keep "BSDemonExpect|BSDemonMeasured|Demon: measured|Demon: the"
+#! -Extra -BSSaveSlot=Test_demon_fix
+#! -Extra -BSLoading
+0.50 BSUIScale 1.0
+0.70 BSUIHelpForget 0
+0.90 BSSaveWipe
+1.10 BSCombatClass cl_knight
+1.30 BSCombatLevel 10
+2.10 BSDemonWait 0 0 120
+3.10 BSDemonSet 31 0 0
+3.60 BSDemonGo centre
+9.60 BSDemonGo centre
+10.40 BSDemonMeasure 1
+10.60 BSDemonUse
+11.60 BSDemonWait 1 0 60
+11.62 BSCombatHealth 999
+11.70 shot demon_x01_arrived
+# The hero 9.75 m before him: when the fight begins he has that way to walk. In this approach no fireball comes before
+# his sword: his walk's start and stop end 190 cm short of where he stands to strike (0.9 m from the hero), so 2.8 m
+# from the hero's body, nearer than his fireball's least 4.5 m (measured 8 Dec 2026: 554 cm to go, then 190).
+# (9.75 m, 4.5 m below and every distance from him here are half as long again as before 8 Dec 2026: so is he.)
+11.80 BSDemonGo demon 9.75 0
+12.00 BSDemonWaitPhase fighting 40
+12.02 BSCombatHealth 999
+12.04 BSDemonExpect kneel 0.8,1.3
+12.05 BSDemonExpect floor 7
+12.06 BSDemonExpect strength 3250,19,24,38,48,30.4,38.4
+12.07 BSDemonExpect size 1.5,105,217.5
+12.08 BSDemonWall 1
+12.10 shot demon_x02_fight_begins
+# His stance, his walk's start, his walk, his stop before the hero, his first blows.
+15.00 BSCombatHealth 999
+18.00 BSCombatHealth 999
+18.50 shot demon_x03_at_the_hero
+18.52 BSDemonWall 0
+18.54 BSDemonExpect camerafree 300
+# The stomp, the hero 4.5 m before him. He begins it by himself as soon as his first two blows are over (it is free 5 s
+# into the fight; he began it 8.8 s into it on 7 Dec), so the script stands at its wait before that: right after the
+# picture, 6.7 s into the fight, and the walk's checks come after the stomp. (A wait that finds the wind-up already
+# under way goes on at once: every later line is then late by as much, the foot's picture falls on the frame he
+# comes free in and makes it a long one, and the death below falls after the next stomp's blow.)
+18.60 BSDemonGo demon 4.5 0
+18.70 BSCombatTargetNearest cr_demon 6000
+18.80 BSDemonWaitAbility ab_demon_stomp 30
+18.82 BSCombatHealth 999
+# (After the foot is down, 1.84 s into the wind-up: a picture holds the game for a long frame, and a blow cannot land
+# inside a frame. Before it, the blow would be measured late by that frame.)
+20.76 shot demon_x04_stomp_foot_down
+20.90 BSCombatHealth 999
+23.30 BSCombatHealth 999
+25.70 BSCombatHealth 999
+25.76 BSDemonExpect heldstill 1
+25.78 BSDemonExpect slide 5
+25.80 BSDemonExpect contactat 1.80,1.90
+25.81 BSDemonExpect ringframes 0
+25.82 BSDemonExpect ringlag -1,1
+25.84 BSDemonExpect ringtoe 1
+25.86 BSDemonExpect ringoff 15
+25.88 BSDemonExpect stomplen 3.6,4.1
+25.90 BSDemonExpect inclip 5
+25.91 BSDemonExpect stomponce 1
+25.92 BSDemonMeasured
+# His death, in the wind-up of his next stomp, his foot in the air: that stomp makes no ring and no cracks. The next
+# stomp is free 12 s after the first one's wind-up began; the script stands at its wait 9.9 s after it, and he falls
+# half a second into the wind-up (it is 1.47 s long). Then the sword thrown, lying, burning out and faded (9.5 s after
+# his fall), and the way back.
+26.00 BSCombatHealth 999
+28.40 BSCombatHealth 999
+28.60 BSDemonGo demon 4.5 0
+28.70 BSDemonWaitAbility ab_demon_stomp 40
+28.72 BSCombatHealth 999
+28.74 BSUIShow all 0
+28.76 BSCombatWatch cr_demon 1050 190 -14
+29.20 BSDemonHealth 0
+30.00 BSDemonExpect flames 3
+33.60 BSDemonExpect floorfade 0,3,1,4
+33.80 shot demon_x05_sword_lies
+35.70 shot demon_x06_sword_burns_out
+39.70 BSDemonExpect swordstill 0.3
+39.72 BSDemonExpect swordpath 3
+39.74 BSDemonExpect stompmade 1
+39.76 BSDemonExpect portal 1
+39.78 BSDemonExpect portalfires 0
+39.79 BSDemonExpect floor 0
+39.80 BSDemonMeasured
+39.82 BSDemonFloorAgain
+39.84 BSDemonExpect floor 0
+39.90 BSCombatWatchOff
+40.00 BSUIShow all 1
+# The next fight: the whole floor again.
+40.10 BSDemonReset
+40.20 BSDemonWaitPhase kneeling 20
+40.40 BSDemonExpect floor 7
+40.60 quit

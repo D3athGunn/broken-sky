@@ -1,0 +1,37 @@
+# Effects, the budget: what happens when a crowd fights at once. Eighty Rune Bolt impacts are begun in one frame in
+# rings round the hero, the nearest first: the cap (48 live effects) lets the nearest 48 play and drops the rest,
+# and the counters say so (dropped_by_cap). Then 120 more out to 100 m: those beyond 70 m are not begun at all
+# (skipped_far). Then the tremble: heavy with the player's switch on, and nothing with it off. Then the hold by hand: nothing with the
+# player's switch off (holds stays 0), both bodies with it on (holds 2).
+# About 12 seconds. Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_cap.txt -Width 1920 -Height 1080
+1.0 BSCombatLog 1
+1.2 BSTeleport -3000 3000 100 180
+1.4 BSLook 180 -32
+1.5 BSAIZoom -8
+1.6 BSCombatClass cl_mage
+3.0 BSVfxStats 1
+3.2 BSVfxCrowd sk_rune_bolt impact 80 2500
+3.3 shot vfx_cap_01_eighty_asked_for
+4.0 BSVfxStats 1
+5.0 BSVfxCrowd sk_hew impact 120 10000
+5.5 BSVfxStats 1
+6.5 BSVfxLog 1
+6.6 BSVfxShake heavy
+6.7 shot vfx_cap_02_heavy_tremble
+7.5 BSVfxShakeOn 0
+7.6 BSVfxShake heavy
+8.0 BSVfxStats 1
+8.2 BSVfxShakeOn 1
+8.5 BSVfxHoldOn 0
+8.6 BSCombatSpawn cr_furrow_boar 300 0
+9.4 BSCombatTargetNearest cr_furrow_boar 4000
+9.5 BSCombatFaceTarget
+9.6 BSVfxHold 140
+10.0 BSVfxStats 0
+10.5 BSVfxHoldOn 1
+10.6 BSVfxHold 140
+10.7 shot vfx_cap_03_held_by_hand
+11.0 BSVfxStats 0
+# The camera back where it was (a joined run goes on with the next test).
+11.2 BSAIZoom 8
+11.5 quit

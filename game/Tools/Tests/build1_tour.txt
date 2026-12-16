@@ -1,0 +1,43 @@
+6.0   BSWhere
+6.2   BSAnim
+6.5   BSAIPopulation
+7.0   BSLook -21 -8
+8.0   shot build1_01_dawnglade_square
+8.5   BSPerf 8
+17.0  BSDrive 0.27 0 0 3
+19.0  shot build1_02_walking_in_the_village
+20.5  BSDrive 1 0 0 4
+22.5  shot build1_03_running
+23.5  BSJump
+23.85 shot build1_04_jumping
+25.5  BSWhere
+26.0  BSMount
+26.3  shot build1_05_getting_on
+27.5  BSAnim
+28.0  BSTeleport -60000 34500 3320 -12
+28.5  BSLook -12 -6
+30.0  shot build1_06_on_the_riftway
+30.5  BSDrive 1 0 0 16
+31.0  BSPerf 12
+35.0  shot build1_07_galloping_to_highcrown
+38.0  BSJump
+38.35 shot build1_08_the_horse_jumps
+44.5  BSWhere
+47.0  BSDismount
+48.5  shot build1_09_on_foot_on_the_riftway
+49.0  BSTeleport -90250 -45500 25300 8
+50.0  BSLook 8 -5
+51.5  BSPerf 6
+58.0  shot build1_10_the_ledge
+58.5  BSTeleport 50 23150 6700 -27
+59.5  BSLook -27 -3
+62.5  shot build1_11_the_great_fall_and_highcrown
+63.0  BSTeleport 69000 -36325 17500 -9
+64.0  BSLook -9 8
+67.0  shot build1_12_highcrowns_gate
+67.5  BSTeleport -139250 53500 1450 160
+68.5  BSLook 160 -10
+69.0  BSAIPopulation
+72.0  shot build1_13_people_in_dawnglade
+72.5  BSWhere
+73.0  quit

@@ -1,0 +1,54 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui_lane
+6.0 BSUIScale 1.0
+6.1 BSUIDebug 1
+6.4 BSSaveWipe
+7.4 BSUIState
+7.5 BSUIExpect titlebody new
+7.6 BSUIExpect facescamera no
+7.7 shot ui_mends_title_01_the_title_his_back
+# New hero: he turns round.
+8.5 BSUIClick title.login 0.5 0.171
+10.6 BSUIState
+10.7 BSUIExpect facescamera yes
+10.8 BSUIExpect between 0
+10.9 shot ui_mends_title_02_new_hero_his_face
+# Another race and another class: the same stage.
+11.7 BSUIClick create.panel 0.575 0.147
+12.1 BSUIClick create.panel 0.5 0.6434
+13.4 BSUIExpect body orc_man_cl_skirmisher
+13.5 BSUIExpect facescamera yes
+13.6 shot ui_mends_title_03_an_orc_his_face
+# Back: the title's own page, his back again.
+14.4 BSUIClick select.back 0.5 0.5
+16.4 BSUIState
+16.5 BSUIExpect facescamera no
+16.6 shot ui_mends_title_04_back_on_the_title
+# Into the world: as it was.
+17.4 BSUIClick title.login 0.5 0.171
+18.4 BSUIType Vaenor
+19.4 BSUIExpect facescamera yes
+19.5 BSUIClick select.enter 0.5 0.5
+21.6 BSUIState
+21.7 BSUIExpect titlebody down
+21.8 BSUIExpect facescamera no
+21.9 shot ui_mends_title_05_in_the_world
+# Somebody between him and the camera (in the zone AI players stand about at the gate): the knights' trainer two
+# steps before him and the camera beyond. On the new hero's page he is not drawn; afterwards he is there again.
+22.7 BSNpcStart dawnglade
+23.5 BSNpcGoto haathek 180
+24.0 BSUILookAtHero 180 -10
+25.2 BSUIExpect between 1
+25.3 shot ui_mends_title_06_somebody_between
+26.1 BSUITitle 1
+26.9 BSUIClick title.login 0.5 0.171
+28.9 BSUIState
+29.0 BSUIExpect facescamera yes
+29.1 BSUIExpect between 0
+29.2 shot ui_mends_title_07_he_is_not_drawn
+30.0 BSUIClick select.back 0.5 0.5
+30.6 BSUITitle 0
+31.8 BSUIExpect between 1
+31.9 shot ui_mends_title_08_drawn_again
+32.7 BSSaveWipe
+33.2 quit

@@ -1,0 +1,50 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_demo
+#! -Extra -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bEnabled=False
+#! -Extra -BENCHMARK
+#! -Extra -FPS=24
+# Written by Tools/Heroes/hero_visit.py. Use the zone and a private save.
+0.10000 BSUIScale 1.0
+0.30000 BSUIStage StageTurnSpeed=60
+0.60000 BSSaveWipe
+5.40000 BSUIType Lantern
+6.00000 BSUIKey Enter
+9.40000 BSUIClick create.panel 0.5 0.4072
+11.00000 BSUIType Auven
+12.00000 BSWeaponFx 1
+12.50000 BSUIClick create.panel 0.275 0.2337
+13.00000 BSUIClick create.panel 0.5 0.3831
+13.20000 BSUIHover screen 0.5 0.5
+14.80000 BSUIState
+15.00000 shot hero_demo_knight
+15.30000 BSUIClick create.panel 0.425 0.147
+15.65000 BSUIClick create.panel 0.5 0.5133
+17.70000 BSUIClick create.info 0.216 1.4485
+17.80000 BSUIHover screen 0.5 0.5
+18.55000 BSUIState
+18.65000 shot hero_demo_demo
+20.05000 BSUIState
+20.25000 BSUIClick create.panel 0.875 0.147
+20.60000 BSUIClick create.panel 0.5 0.4482
+20.85000 BSUIHover screen 0.5 0.5
+25.95000 BSUIState
+26.05000 shot hero_demo_bow
+26.35000 BSUIClick create.panel 0.425 0.147
+26.70000 BSUIClick create.panel 0.5 0.6434
+26.95000 BSUIHover screen 0.5 0.5
+32.05000 BSUIState
+32.15000 shot hero_demo_blades
+32.45000 BSUIClick select.enter 0.5 0.5
+35.45000 BSUIShow all 0
+35.55000 BSUIOwnPlate 0
+35.75000 BSTeleport -60000 34500 3239 180
+36.15000 BSLook 180 -6
+36.65000 BSBody warpig m
+37.15000 BSGear None 1
+37.45000 BSSwayCam 25 355 112 98
+37.85000 BSGear
+38.05000 shot hero_demo_grip
+38.25000 BSSwayCam 0 0 0 0
+38.45000 BSSaveWipe
+38.65000 BSSaveSlot none
+38.95000 quit

@@ -1,0 +1,203 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_drag_check
+#! -Extra -BENCHMARK
+#! -Extra -FPS=24
+# 1600 x 900. Use the game pointer. No desktop input.
+0.1000 BSUIScale 1.0
+0.6000 BSSaveWipe
+5.4000 BSUIType Lantern
+6.0000 BSUIKey Enter
+9.4000 BSUIClick create.panel 0.5 0.4072
+10.4000 BSUIClick create.panel 0.125 0.147
+10.9000 BSUIClick create.panel 0.5 0.3831
+11.4000 BSUIType Moda
+12.3000 BSUIHover screen 0.5 0.45
+12.4250 BSUIPress screen 0.5 0.45
+12.5500 BSUIState
+12.5917 BSUIHover screen 0.5026042 0.45
+12.6333 BSUIHover screen 0.5052083 0.45
+12.6750 BSUIHover screen 0.5078125 0.45
+12.7167 BSUIHover screen 0.5104167 0.45
+12.7583 BSUIHover screen 0.5130208 0.45
+12.8000 BSUIHover screen 0.5156250 0.45
+12.8417 BSUIHover screen 0.5182292 0.45
+12.8833 BSUIHover screen 0.5208333 0.45
+12.9250 BSUIHover screen 0.5234375 0.45
+12.9667 BSUIHover screen 0.5260417 0.45
+13.0083 BSUIHover screen 0.5286458 0.45
+13.0500 BSUIHover screen 0.5312500 0.45
+13.0917 BSUIHover screen 0.5338542 0.45
+13.1333 BSUIHover screen 0.5364583 0.45
+13.1750 BSUIHover screen 0.5390625 0.45
+13.2167 BSUIHover screen 0.5416667 0.45
+13.2583 BSUIHover screen 0.5442708 0.45
+13.3000 BSUIHover screen 0.5468750 0.45
+13.3417 BSUIHover screen 0.5494792 0.45
+13.3833 BSUIHover screen 0.5520833 0.45
+13.4250 BSUIHover screen 0.5546875 0.45
+13.4667 BSUIHover screen 0.5572917 0.45
+13.5083 BSUIHover screen 0.5598958 0.45
+13.5500 BSUIHover screen 0.5625000 0.45
+13.6750 BSUIState
+13.7500 shot hero_drag_check_new_slow_right
+13.8800 BSUIRelease
+14.1500 BSUIHover screen 0.5 0.45
+14.2750 BSUIPress screen 0.5 0.45
+14.4000 BSUIState
+14.4417 BSUIHover screen 0.4843750 0.45
+14.4833 BSUIHover screen 0.4687500 0.45
+14.5250 BSUIHover screen 0.4531250 0.45
+14.5667 BSUIHover screen 0.4375000 0.45
+14.6917 BSUIState
+14.7667 shot hero_drag_check_new_fast_left
+14.8967 BSUIRelease
+15.1667 BSUIHover screen 0.5 0.45
+15.2917 BSUIPress screen 0.5 0.45
+15.4167 BSUIState
+15.4583 BSUIHover screen 0.4973958 0.45
+15.5000 BSUIHover screen 0.4947917 0.45
+15.5417 BSUIHover screen 0.4921875 0.45
+15.5833 BSUIHover screen 0.4895833 0.45
+15.6250 BSUIHover screen 0.4869792 0.45
+15.6667 BSUIHover screen 0.4843750 0.45
+15.7083 BSUIHover screen 0.4817708 0.45
+15.7500 BSUIHover screen 0.4791667 0.45
+15.7917 BSUIHover screen 0.4765625 0.45
+15.8333 BSUIHover screen 0.4739583 0.45
+15.8750 BSUIHover screen 0.4713542 0.45
+15.9167 BSUIHover screen 0.4687500 0.45
+15.9583 BSUIHover screen 0.4661458 0.45
+16.0000 BSUIHover screen 0.4635417 0.45
+16.0417 BSUIHover screen 0.4609375 0.45
+16.0833 BSUIHover screen 0.4583333 0.45
+16.1250 BSUIHover screen 0.4557292 0.45
+16.1667 BSUIHover screen 0.4531250 0.45
+16.2083 BSUIHover screen 0.4505208 0.45
+16.2500 BSUIHover screen 0.4479167 0.45
+16.2917 BSUIHover screen 0.4453125 0.45
+16.3333 BSUIHover screen 0.4427083 0.45
+16.3750 BSUIHover screen 0.4401042 0.45
+16.4167 BSUIHover screen 0.4375000 0.45
+16.5417 BSUIState
+16.6167 shot hero_drag_check_new_slow_left
+16.7467 BSUIRelease
+17.0167 BSUIHover screen 0.5 0.45
+17.1417 BSUIPress screen 0.5 0.45
+17.2667 BSUIState
+17.3083 BSUIHover screen 0.5156250 0.45
+17.3500 BSUIHover screen 0.5312500 0.45
+17.3917 BSUIHover screen 0.5468750 0.45
+17.4333 BSUIHover screen 0.5625000 0.45
+17.5583 BSUIState
+17.6333 shot hero_drag_check_new_fast_right
+17.7633 BSUIRelease
+17.7640 BSUIHover screen 0.35 0.45
+18.8000 BSUIState
+20.0333 BSUIState
+20.1333 shot hero_drag_check_new_released
+20.5333 BSUIHover off
+20.5540 BSUIState
+20.5540 BSUIDragTo screen 0.33 0.415 screen 0.2675 0.415
+20.5540 BSUIState
+20.6140 BSUIState
+20.6140 BSUIDragTo screen 0.50 0.415 screen 0.5625 0.415
+20.6140 BSUIState
+20.6820 BSUIState
+20.7333 BSUIClick select.enter 0.5 0.5
+23.8333 BSUIExpect body light_elf_man_cl_knight
+24.2333 BSUITitle 1
+27.5333 BSUIHover screen 0.5 0.45
+27.6583 BSUIPress screen 0.5 0.45
+27.7833 BSUIState
+27.8250 BSUIHover screen 0.5026042 0.45
+27.8667 BSUIHover screen 0.5052083 0.45
+27.9083 BSUIHover screen 0.5078125 0.45
+27.9500 BSUIHover screen 0.5104167 0.45
+27.9917 BSUIHover screen 0.5130208 0.45
+28.0333 BSUIHover screen 0.5156250 0.45
+28.0750 BSUIHover screen 0.5182292 0.45
+28.1167 BSUIHover screen 0.5208333 0.45
+28.1583 BSUIHover screen 0.5234375 0.45
+28.2000 BSUIHover screen 0.5260417 0.45
+28.2417 BSUIHover screen 0.5286458 0.45
+28.2833 BSUIHover screen 0.5312500 0.45
+28.3250 BSUIHover screen 0.5338542 0.45
+28.3667 BSUIHover screen 0.5364583 0.45
+28.4083 BSUIHover screen 0.5390625 0.45
+28.4500 BSUIHover screen 0.5416667 0.45
+28.4917 BSUIHover screen 0.5442708 0.45
+28.5333 BSUIHover screen 0.5468750 0.45
+28.5750 BSUIHover screen 0.5494792 0.45
+28.6167 BSUIHover screen 0.5520833 0.45
+28.6583 BSUIHover screen 0.5546875 0.45
+28.7000 BSUIHover screen 0.5572917 0.45
+28.7417 BSUIHover screen 0.5598958 0.45
+28.7833 BSUIHover screen 0.5625000 0.45
+28.9083 BSUIState
+28.9833 shot hero_drag_check_list_slow_right
+29.1133 BSUIRelease
+29.3833 BSUIHover screen 0.5 0.45
+29.5083 BSUIPress screen 0.5 0.45
+29.6333 BSUIState
+29.6750 BSUIHover screen 0.4843750 0.45
+29.7167 BSUIHover screen 0.4687500 0.45
+29.7583 BSUIHover screen 0.4531250 0.45
+29.8000 BSUIHover screen 0.4375000 0.45
+29.9250 BSUIState
+30.0000 shot hero_drag_check_list_fast_left
+30.1300 BSUIRelease
+30.4000 BSUIHover screen 0.5 0.45
+30.5250 BSUIPress screen 0.5 0.45
+30.6500 BSUIState
+30.6917 BSUIHover screen 0.4973958 0.45
+30.7333 BSUIHover screen 0.4947917 0.45
+30.7750 BSUIHover screen 0.4921875 0.45
+30.8167 BSUIHover screen 0.4895833 0.45
+30.8583 BSUIHover screen 0.4869792 0.45
+30.9000 BSUIHover screen 0.4843750 0.45
+30.9417 BSUIHover screen 0.4817708 0.45
+30.9833 BSUIHover screen 0.4791667 0.45
+31.0250 BSUIHover screen 0.4765625 0.45
+31.0667 BSUIHover screen 0.4739583 0.45
+31.1083 BSUIHover screen 0.4713542 0.45
+31.1500 BSUIHover screen 0.4687500 0.45
+31.1917 BSUIHover screen 0.4661458 0.45
+31.2333 BSUIHover screen 0.4635417 0.45
+31.2750 BSUIHover screen 0.4609375 0.45
+31.3167 BSUIHover screen 0.4583333 0.45
+31.3583 BSUIHover screen 0.4557292 0.45
+31.4000 BSUIHover screen 0.4531250 0.45
+31.4417 BSUIHover screen 0.4505208 0.45
+31.4833 BSUIHover screen 0.4479167 0.45
+31.5250 BSUIHover screen 0.4453125 0.45
+31.5667 BSUIHover screen 0.4427083 0.45
+31.6083 BSUIHover screen 0.4401042 0.45
+31.6500 BSUIHover screen 0.4375000 0.45
+31.7750 BSUIState
+31.8500 shot hero_drag_check_list_slow_left
+31.9800 BSUIRelease
+32.2500 BSUIHover screen 0.5 0.45
+32.3750 BSUIPress screen 0.5 0.45
+32.5000 BSUIState
+32.5417 BSUIHover screen 0.5156250 0.45
+32.5833 BSUIHover screen 0.5312500 0.45
+32.6250 BSUIHover screen 0.5468750 0.45
+32.6667 BSUIHover screen 0.5625000 0.45
+32.7917 BSUIState
+32.8667 shot hero_drag_check_list_fast_right
+32.9967 BSUIRelease
+32.9970 BSUIHover screen 0.35 0.45
+34.0000 BSUIState
+35.2667 BSUIState
+35.3667 shot hero_drag_check_list_released
+35.7667 BSUIHover off
+35.8000 BSUIState
+35.8000 BSUIDragTo screen 0.33 0.415 screen 0.2675 0.415
+35.8000 BSUIState
+35.8600 BSUIState
+35.8600 BSUIDragTo screen 0.50 0.415 screen 0.5625 0.415
+35.8600 BSUIState
+35.9200 BSUIState
+35.9667 BSSaveWipe
+36.1667 BSSaveSlot none
+36.4167 quit

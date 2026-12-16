@@ -1,0 +1,30 @@
+#! -Extra -BSTitle
+0.2 BSGraphicsPreset 3
+0.3 BSGraphics
+0.5 BSUIScale 1.0
+1.0 BSVfxLog 1
+# A name typed and Enter: the hero list, and behind it the stage with its two braziers.
+3.0 BSUIType Lantern
+3.6 BSUIKey Enter
+8.6 BSUIState
+9.0 BSVfxPlaces
+9.2 shot fx2_fire_stage_epic_1
+9.8 shot fx2_fire_stage_epic_2
+10.4 shot fx2_fire_stage_epic_3
+11.0 BSPerf 8
+19.5 BSPerfCount
+20.0 BSGraphicsPreset 0
+20.1 BSGraphics
+24.0 shot fx2_fire_stage_low_1
+24.6 shot fx2_fire_stage_low_2
+25.0 BSPerf 8
+33.5 BSPerfCount
+34.0 BSVfxNiagara 0
+38.0 BSVfxPlaces
+38.2 shot fx2_fire_stage_flat_low
+38.5 BSPerf 6
+45.0 BSPerfCount
+45.3 BSGraphicsPreset 3
+46.5 shot fx2_fire_stage_flat_epic
+47.0 BSVfxNiagara 1
+48.0 quit

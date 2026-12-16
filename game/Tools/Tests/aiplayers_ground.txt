@@ -1,0 +1,62 @@
+# No AI player stands on a roof, on a wall's top no way leads to, or inside a building: at Dawnglade after ten
+# minutes of the crowd's day, and at Highcrown's gate court. BSAIGroundWatch begins a watch that looks at every AI
+# player with a body twice a second: what is under his feet (the land, or a thing), how far that is over the land, and
+# whether a hero can have walked there (a road of the routes at that height, or steps down to the land); and whether
+# he has a roof over him and a wall on every side. BSAIExpectGround <at least so many looks> says yes or NO and names
+# whoever was found, with his place and what he stood on.
+# L_Zone is built on the machine and is not in Git. About 4.5 minutes.
+# Run: python Tools/run_batch.py --name ground --test aiplayers_ground --zone --timeout 900 --keep "BSAIExpectGround|BSAIGroundWatch|AI ground|AI ways: (of|since|a road|a point of)" --last 60
+# Expect: at the gate court "BSAIExpectGround: yes, 0 AI players stood on a roof or a wall's top no walkable way leads
+# to, 0 inside a building. N looks ..." (300 looks at bodies or more). At Dawnglade (2000 looks or more) the same line,
+# or, on 21 Nov 2026 in five runs of six, "NO" with one or two names on SM_Dawnglade_Inn or SM_Dawnglade_HouseC about
+# 220 cm over the land: open, see agents/reports/COMBAT.md. A name on SM_Dawnglade_GuildHall, SM_Dawnglade_Smithy or a
+# Highcrown mesh several metres over the land is the fault this test was written for.
+1.8 BSAIWayLog 1
+2.0 BSAISpawn 0
+2.5 BSAITeleport pl_dawnglade_square -350 -150
+2.6 BSLook 210 -14
+# Ten minutes of the crowd's day at once, so that routines are under way.
+3.0 BSAIFastForward 600
+9.0 BSAIGroundWatch
+# The forge yard, as the village's own test stands in it; the Bannerhouse is the dark-roofed hall to the right.
+10.0 BSTeleport -139475 57225 1290 177
+12.0 BSLook 177 -6
+16.0 shot aiplayers_ground_01_in_the_forge_yard
+16.5 BSLook 208 3
+20.0 shot aiplayers_ground_02_the_halls_roof_from_the_forge_yard
+45.0 shot aiplayers_ground_03_the_halls_roof_later
+# Before the hall's door.
+46.0 BSAITeleport pl_bannerhouse 1500 300
+46.5 BSLook 190 2
+52.0 shot aiplayers_ground_04_before_the_hall
+70.0 shot aiplayers_ground_05_before_the_hall_later
+# The square, and the village from above.
+71.0 BSAITeleport pl_dawnglade_square -350 -150
+72.0 BSAILookFrom -141000 61500 6500 -141000 53200 0
+76.0 shot aiplayers_ground_06_dawnglade_from_above
+76.5 BSAILookFrom -141800 57200 2200 -144775 54000 300
+80.0 shot aiplayers_ground_07_the_hall_from_above
+80.5 BSAIWatchOff
+81.0 BSLook 210 -14
+110.0 shot aiplayers_ground_08_the_square
+146.0 BSAILookFrom -141000 61500 6500 -141000 53200 0
+150.0 shot aiplayers_ground_09_dawnglade_from_above_later
+150.5 BSAIWatchOff
+151.0 BSAIExpectGround 2000
+# Highcrown's gate court.
+152.0 BSAITeleport pl_gate_court 0 0
+153.0 BSLook 0 -8
+160.0 BSAIGroundWatch
+168.0 shot aiplayers_ground_10_the_gate_court
+168.5 BSLook 180 -8
+172.0 shot aiplayers_ground_11_the_gate_court_west
+172.5 BSAILookFrom 91500 -35800 2600 85200 -38600 500
+176.0 shot aiplayers_ground_12_the_gate_court_from_above
+176.5 BSAIWatchOff
+177.0 BSLook 90 -8
+210.0 shot aiplayers_ground_13_the_gate_court_later
+250.0 BSAILookFrom 91500 -35800 2600 85200 -38600 500
+254.0 shot aiplayers_ground_14_the_gate_court_from_above_later
+254.5 BSAIWatchOff
+255.0 BSAIExpectGround 300
+257.0 quit

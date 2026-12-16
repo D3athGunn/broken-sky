@@ -1,0 +1,43 @@
+# Read: the BSWhere lines of the ride (x, y along the deck's line, z coming down with the deck, and the hero on the far
+0.5   BSUIScale 1.0
+0.8   BSAIOnline 0
+1.0   BSCombatClass cl_knight
+1.5   BSTeleport 48419 1567 4870 66.25
+2.5   BSMount RidingHorse
+5.0   BSWhere
+# --- the north-west gate from the side, then from behind
+5.2   BSAILookFromAbs 47604 2198 4930 48419 1567 4869 55 0.5 0.5
+6.0   shot hamlets_bridge_ride_01_north_gate_side
+6.4   BSAIWatchOff
+6.6   BSLook 66.25 -5
+7.2   shot hamlets_bridge_ride_02_north_gate_behind
+# --- the ride over the bridge
+7.5   BSDrive 1 0 0 16
+8.5   BSWhere
+9.5   BSWhere
+10.0  shot hamlets_bridge_ride_03_on_the_deck_a
+10.5  BSWhere
+11.5  BSWhere
+12.5  BSWhere
+13.0  shot hamlets_bridge_ride_04_on_the_deck_b
+13.5  BSWhere
+14.5  BSWhere
+15.5  BSWhere
+16.0  shot hamlets_bridge_ride_05_on_the_deck_c
+16.5  BSWhere
+17.5  BSWhere
+18.5  BSWhere
+19.5  BSWhere
+20.5  BSWhere
+21.5  BSWhere
+22.5  BSWhere
+23.5  BSStop
+24.0  BSWhere
+24.3  shot hamlets_bridge_ride_06_far_bank
+# --- the south-east gate from the side
+25.0  BSTeleport 51278 8066 4206 66.25
+27.0  BSWhere
+27.2  BSAILookFromAbs 50262 8240 4286 51278 8066 4206 55 0.5 0.5
+28.0  shot hamlets_bridge_ride_07_south_gate_side
+28.4  BSAIWatchOff
+29.0  quit

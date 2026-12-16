@@ -1,0 +1,54 @@
+0.5  BSUIScale 1.0
+1.0  BSCombatLog 1
+1.2  BSTeleport -3000 -3000 100 180
+1.4  BSLook 215 -24
+2.0  BSCombatSpawn cr_furrow_boar 500 0
+3.0  BSCombatHealth 2
+3.1  BSUIToastLook reset
+4.0  BSUIToastLook
+4.1  shot ui_death_steady_01
+4.5  BSUIToastLook
+4.6  shot ui_death_steady_02
+5.0  BSUIToastLook
+5.1  shot ui_death_steady_03
+5.5  BSUIToastLook
+5.6  shot ui_death_steady_04
+6.0  BSUIToastLook
+6.1  shot ui_death_steady_05
+6.5  BSUIToastLook
+6.6  shot ui_death_steady_06
+# Something for the bag while he lies dead: its toast waits behind the death's.
+6.8  BSUIGive it_boar_tusk 1
+7.0  BSUIToastLook
+7.1  shot ui_death_steady_07
+7.5  BSUIToastLook
+7.6  shot ui_death_steady_08
+8.0  BSUIToastLook
+8.1  shot ui_death_steady_09
+8.5  BSUIToastLook
+8.6  shot ui_death_steady_10
+9.0  BSUIToastLook
+9.1  shot ui_death_steady_11
+9.5  BSUIToastLook
+9.6  shot ui_death_steady_12
+10.0 BSUIToastLook
+10.1 shot ui_death_steady_13
+10.5 BSUIToastLook
+10.6 shot ui_death_steady_14
+11.0 BSUIToastLook
+11.1 shot ui_death_steady_15
+12.0 BSUIToastLook
+12.1 shot ui_death_steady_16
+13.0 BSUIToastLook
+13.5 BSUIToastLook
+13.6 shot ui_death_steady_17
+14.0 BSUIToastLook
+14.5 BSUIToastLook
+15.0 BSUIToastLook
+15.5 BSUIToastLook
+15.6 BSCombatStatus
+15.7 shot ui_death_steady_18_standing_again
+16.0 BSUIToastLook
+16.5 BSUIToastLook
+17.0 BSUIToastLook expect Tusk
+17.5 quit

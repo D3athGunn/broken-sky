@@ -1,0 +1,53 @@
+# Online, stage 3, part 3: a dash, a charge and a leap are run by the server (task online-003): the SECOND client's
+# script (Vaenor, an archer). It acts once the first client's part (online_dash_a.txt, Saelis) has ended, while that
+# client stays. The server makes him level 4 (a test's gift). Leap Back carries him 8 m backwards on all three
+# machines, facing as before. He walks on after the leap and none of his places is refused (the move check goes on
+# from where the leap left him). Then a boar 10 m off, 53 degrees to his right: outside the volley's fan of 50 degrees
+# along his facing, inside the 75 degrees in which a fan turns to the unit "under his pointer" (set by hand). With
+# nobody chosen, Splitting Volley is turned to it by the server and its arrows hurt the boar. At the end: his own
+# window had moved him most of the leap's way when its end came (heard.dash.1.most: the leap is his first dash; one
+# end, and it is not little, over or stray), and no own state ever came to this client for the other player's hero
+# since it joined (heard.own_state_other_ever=0). Much later, when the first client's script has the server set Saelis
+# on a slab over his head (its p_top), this client sets its copy of him there at once, through the slab
+# (heard.proxy_set_through=1 since the check before the slab, p_slab_before: eased there instead, he stayed
+# under it in this window). And when it has the server set Saelis 3 m on past a block only the edge of his capsule
+# would meet (its p_edge), this client sets its copy of him there at once too (heard.proxy_set_through=1 since
+# p_edge_before, looked at 12.5 s after the first script's step, so that a clock of this client's that began earlier
+# still looks after it; a line between the two middles would miss the block: the judge's eighth read).
+# The two clients' scripts run by their own clocks, which begin up to 11 s apart from run to run (this one's later, as
+# a rule, but once 4 s earlier) and drift a second or two: this script's part lies in a gap of the first one's (140 to 174 s there), and its
+# late checks lie clear of the steps they follow there, whatever the offset of the clocks. What it asks of the
+# server's counts is this hero's own (combat.dash_shown_taken_Vaenor, combat.aim_taken_Vaenor: a server started for
+# tests counts each player's hero by name as well), so nothing it expects depends on how far the first client's script
+# has got by then. Only such a count passes as his: a count of all players together named with his name, and a count of
+# a hero who is not there, are no counts at all (net.clock_void_Vaenor_nosuch=1, combat.aim_taken_Nobody_nosuch=1: the
+# judge's ninth read).
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_dash -Headless
+2.00 EnableCheats
+3.00 BSNetWatch 0
+22.50 BSLook 0 -12
+142.00 BSNetPlace -62000 36000 ground 0
+142.10 BSNetPlaceOther -62600 35400 ground 45
+142.30 BSNetWatch 0
+142.40 BSNetWatchOther 1 900 200 30
+144.00 BSNetGive made 4
+146.00 BSNetSee l_start who=Vaenor class=cl_archer level=4 x_over=-62020 x_under=-61980 yaw_over=-5 yaw_under=5
+148.00 BSCombatUse 4
+150.00 BSNetSee l_leapt who=Vaenor x_over=-62860 x_under=-62740 y_over=35960 y_under=36040 yaw_over=-5 yaw_under=5
+150.20 BSNetGuard l_leapt_guard who=Vaenor refused=0 runs_late_clean=0
+150.40 BSNetRequests l_leapt_server combat.dash_shown_taken_Vaenor_clean=1 combat.dash_shown_unknown_Vaenor=0 combat.dash_shown_bad_stamp_Vaenor=0
+152.00 BSDrive 1 0 0 1.5
+155.00 BSNetSee l_walked who=Vaenor x_over=-62400 mode=walking
+155.20 BSNetGuard l_walked_guard who=Vaenor refused=0 runs_late_clean=0
+157.00 BSNetSpawn cr_furrow_boar 600 800
+158.00 BSNetAim unit Furrow_Boar
+158.20 BSCombatUse 3
+160.20 BSNetUnit l_volley_boar Furrow_Boar hp_under=60
+160.40 BSNetRequests l_volley_server combat.aim_taken_Vaenor=1 combat.aim_left_out_Vaenor=0 net.clock_void_Vaenor_nosuch=1 combat.aim_taken_Nobody_nosuch=1
+162.20 BSNetHurt Furrow_Boar 1000
+164.00 BSNetSent l_private heard.own_state_other_ever=0 heard.dash.1.most_clean=1 heard.dash_shown_any_ever=1 heard.dash_shown_little_ever=0 heard.dash_shown_over_ever_clean=0 heard.dash_shown_stray_ever=0
+290.00 BSNetSent p_slab_before heard.own_state_other_ever=0
+317.00 BSNetSent p_top_proxy heard.proxy_set_through=1
+358.00 BSNetSent p_edge_before heard.proxy_set_through=0
+390.00 BSNetSent p_edge_proxy heard.proxy_set_through=1
+393.80 quit

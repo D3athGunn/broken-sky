@@ -1,0 +1,481 @@
+{
+ "about": "L_Zone contains the sun, sky, fog and post-process volumes. See UBSLightSubsystem for runtime settings.",
+ "levels": [
+  "L_Zone"
+ ],
+ "targets": {
+  "about": "The level stores the fixed exposure and colour grade. Keep detail in the shadows.",
+  "look": {
+   "_why": "Preserve detail on the hero and ground in shade.",
+   "LocalExposureShadowContrastScale": 0.7,
+   "LumenSkylightLeaking": 0.3,
+   "ColorGammaShadows": [
+    1.16,
+    1.16,
+    1.16,
+    1.0
+   ]
+  },
+  "_room:Smithy": {
+   "LumenSkylightLeaking": 0.05,
+   "LocalExposureShadowContrastScale": 0.7,
+   "_why": "light-006: while the camera stands in the room. The shadows' blue gain is gone with the look's (light-look-001).",
+   "AutoExposureMaxBrightness": -0.7,
+   "AutoExposureMinBrightness": -0.7,
+   "ColorGainMidtones": [
+    0.96,
+    1.0,
+    1.05,
+    1.0
+   ]
+  },
+  "_room:GateCourt": {
+   "_why": "light-look-001: while the camera stands in Gate Court (rooms.GateCourt).",
+   "AutoExposureMaxBrightness": -0.2,
+   "AutoExposureMinBrightness": -0.2,
+   "LumenSkylightLeaking": 0.25
+  },
+  "_look_was": {
+   "AutoExposureMinBrightness": -0.65,
+   "AutoExposureMaxBrightness": -0.65,
+   "ColorSaturation": [
+    0.92,
+    0.92,
+    0.92,
+    1.0
+   ],
+   "ColorContrast": [
+    1.08,
+    1.08,
+    1.08,
+    1.0
+   ],
+   "LocalExposureHighlightContrastScale": 0.48,
+   "BloomIntensity": 0.45,
+   "_why": "Use fixed exposure, rich colour and controlled highlights.",
+   "ColorCorrectionShadowsMax": null,
+   "ColorGainHighlights": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ColorGainMidtones": [
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "ColorGainShadows": [
+    1.173688,
+    1.247705,
+    1.29,
+    1.0
+   ],
+   "ColorGammaShadows": [
+    1.075404,
+    1.08,
+    1.075404,
+    1.0
+   ],
+   "ColorSaturationHighlights": [
+    0.825,
+    0.825,
+    0.825,
+    1.0
+   ],
+   "ColorSaturationShadows": [
+    0.785,
+    0.785,
+    0.785,
+    1.0
+   ],
+   "LocalExposureShadowContrastScale": 1.0,
+   "LumenSkylightLeaking": 0.25,
+   "BloomGaussianIntensity": 1.0,
+   "BloomMethod": 0,
+   "ColorContrastMidtones": [
+    0.98,
+    0.98,
+    0.98,
+    1.0
+   ],
+   "ColorGain": [
+    0.98,
+    0.98,
+    0.98,
+    1.0
+   ],
+   "ColorGamma": [
+    0.94,
+    0.94,
+    0.94,
+    1.0
+   ],
+   "ColorGammaMidtones": [
+    0.93,
+    0.93,
+    0.93,
+    1.0
+   ],
+   "ColorSaturationMidtones": [
+    1.1,
+    1.1,
+    1.1,
+    1.0
+   ],
+   "DynamicGlobalIlluminationMethod": 1,
+   "FilmSlope": 0.9368,
+   "LensFlareIntensity": 0.512,
+   "ReflectionMethod": 2,
+   "_max": "The map stores the authored contrast, shadow brightness and colour."
+  },
+  "_sun_was": {
+   "ContactShadowLength": 0.08,
+   "_why": "contact shadows: small shadows where things touch the ground and each other (a cup on a table, a foot on the road) that the shadow map is too coarse for; 0.075 in build 3.1's sun"
+  },
+  "_max": "The map stores the authored contrast, shadow brightness and colour."
+ },
+ "quality": {
+  "about": "Values written on top while a quality variable has that level, and again whenever it changes (the settings window). Config/DefaultScalability.ini has what a console variable can do; this is the rest.",
+  "sg.GlobalIlluminationQuality": {
+   "0": {
+    "sky_light": {
+     "LowerHemisphereColor": [
+      0.11,
+      0.1,
+      0.08
+     ],
+     "_why": "Low has no Lumen: nothing bounces, and the sky light's lower half is black in the map, so every underside and every shaded wall lost the light the land throws back. A warm ground colour stands in for it. At the other levels the lower half stays black and Lumen brings the real bounce."
+    }
+   }
+  }
+ },
+ "lanterns": {
+  "about": "Place real light sources at the lanterns in the level.",
+  "colour": [
+   1.0,
+   0.7,
+   0.42
+  ],
+  "candelas": 30.0,
+  "radius_cm": 850.0,
+  "source_radius_cm": 60.0,
+  "fade_from_m": 50.0,
+  "draw_m": 75.0,
+  "on_below_degrees": 9.0,
+  "full_below_degrees": 2.0,
+  "day_share": 1.0,
+  "day_off_degrees": 60.0,
+  "indirect": 1.5,
+  "off_at": {
+   "variable": "sg.ShadowQuality",
+   "levels": [
+    0
+   ],
+   "why": "Low: the glass glows, no light (decided from the frame rates in the square at dusk, knowledge/light.md)"
+  },
+  "meshes": {
+   "_max placed:/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_LampPost.SM_Dawnglade_LampPost": {
+    "glass_cm": [
+     [
+      74.0,
+      0.0,
+      278.4
+     ]
+    ],
+    "what": "the village's and the hamlets' lamp posts",
+    "share": 0.0,
+    "share_in": [
+     [
+      -136500.0,
+      53800.0,
+      7000.0,
+      0.0
+     ]
+    ],
+    "share_was": 0.25,
+    "share_in_was": [
+     [
+      -136500.0,
+      53800.0,
+      7000.0,
+      0.6
+     ]
+    ]
+   },
+   "_max placed:/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_RiftwayGate.SM_Dawnglade_RiftwayGate": {
+    "glass_cm": [
+     [
+      -360.0,
+      0.0,
+      419.5
+     ],
+     [
+      360.0,
+      0.0,
+      419.5
+     ],
+     [
+      -224.8,
+      0.0,
+      442.8
+     ],
+     [
+      224.8,
+      0.0,
+      442.8
+     ]
+    ],
+    "what": "the Riftway's gate: a lantern on each post and two under the arch",
+    "share": 0.0,
+    "share_was": 0.5
+   },
+   "_max placed:/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_ValleyGate.SM_Dawnglade_ValleyGate": {
+    "glass_cm": [
+     [
+      -180.0,
+      0.0,
+      401.2
+     ],
+     [
+      180.0,
+      0.0,
+      401.2
+     ]
+    ],
+    "what": "the valley gate's two lanterns",
+    "share": 0.0,
+    "share_was": 0.5
+   },
+   "/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_Lantern.SM_Dawnglade_Lantern": {
+    "glass_cm": [
+     [
+      0.0,
+      40.0,
+      -28.0
+     ]
+    ],
+    "what": "a wall lantern",
+    "share": 0.3,
+    "share_in": [
+     [
+      -136500.0,
+      53800.0,
+      7000.0,
+      0.6
+     ]
+    ]
+   },
+   "_max placed:/Game/BrokenSky/Environment/Highcrown/Meshes/SM_Highcrown_Lantern.SM_Highcrown_Lantern": {
+    "glass_cm": [
+     [
+      0.0,
+      0.0,
+      368.0
+     ]
+    ],
+    "what": "the city's and the Falls Bridge's lamp standards: the head's glass (one material; the head spans 330 to 420 cm); share_in: the Falls Bridge's 18 (their pools light the bridge's stone and the shaded side of their pedestals)",
+    "share": 0.0,
+    "share_in": [
+     [
+      73950.0,
+      -36750.0,
+      5200.0,
+      0.0
+     ]
+    ],
+    "share_was": 0.6,
+    "share_in_was": [
+     [
+      73950.0,
+      -36750.0,
+      5200.0,
+      2.2
+     ]
+    ]
+   },
+   "_max placed:/Game/BrokenSky/Environment/Highcrown/Meshes/SM_Highcrown_LampPost.SM_Highcrown_LampPost": {
+    "glass_cm": [
+     [
+      0.0,
+      0.0,
+      347.5
+     ]
+    ],
+    "what": "the city's lamp posts",
+    "share": 0.0,
+    "share_was": 0.14
+   },
+   "_max placed:/Game/BrokenSky/Environment/Highcrown/Meshes/SM_Highcrown_CourtStandard.SM_Highcrown_CourtStandard": {
+    "glass_cm": [
+     [
+      -112.0,
+      0.0,
+      510.0
+     ],
+     [
+      112.0,
+      0.0,
+      510.0
+     ]
+    ],
+    "what": "Gate Court's standards: their two fire bowls",
+    "share": 0.0,
+    "share_was": 0.2
+   },
+   "/Game/BrokenSky/Environment/Quest/SM_SkystepsLamp_Lit.SM_SkystepsLamp_Lit": {
+    "glass_cm": [
+     [
+      0.0,
+      0.0,
+      240.0
+     ]
+    ],
+    "what": "a Skysteps lamp the player has lit",
+    "share": 0.5
+   },
+   "_max placed:/Game/BrokenSky/Environment/Village/Buildings/SM_Dawnglade_Smithy.SM_Dawnglade_Smithy": {
+    "glass_cm": [
+     [
+      -140.0,
+      347.0,
+      234.6
+     ]
+    ],
+    "share": 0.0,
+    "what": "the smithy: the lantern at its front, at 0.025 of the lanterns' strength (it hangs beside the smith: at a lamp post's strength it floods her and the forge). The forge's embers are lit by \"fires\" alone (light-look-001: a lantern's light at the embers as well flooded the smith and the forge's back wall)",
+    "share_was": 0.025
+   },
+   "_max placed:/Game/BrokenSky/Environment/Village/Buildings/SM_Dawnglade_Stable.SM_Dawnglade_Stable": {
+    "glass_cm": [
+     [
+      0.0,
+      312.0,
+      317.6
+     ]
+    ],
+    "what": "the stable's lantern under the beam",
+    "share": 0.0,
+    "share_was": 0.5
+   },
+   "_max placed:/Game/BrokenSky/Environment/Village/Watchtower/SM_Watchtower_Stair.SM_Watchtower_Stair": {
+    "glass_cm": [
+     [
+      -475.7,
+      566.9,
+      212.6
+     ],
+     [
+      553.4,
+      483.9,
+      1413.6
+     ]
+    ],
+    "what": "Kestrel Watch's two lanterns: at the stair's foot and at the deck",
+    "share": 0.0,
+    "share_was": 0.5
+   },
+   "_max placed:/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_LanternGround.SM_Dawnglade_LanternGround": {
+    "glass_cm": [
+     [
+      0.0,
+      0.0,
+      16.0
+     ]
+    ],
+    "what": "a lantern set down on the ground, a step or a deck (light-005's dressing); its glass from the mesh's source (SourceArt/Village/source/scripts/bl_village_r7.py lantern_ground: the lantern hangs from 0.5 m, its glass 0.34 m below)",
+    "share": 0.0,
+    "share_was": 0.5
+   }
+  },
+  "_values": "light-006: 22 cd (30 in light-005): the variant a, chosen with the judge (\"keep 7A's lantern pool\"). At the admin panel's dusk a lantern post's frame has 0.2 % over L* 90 at 22 cd and 0.3 % at 30 cd (review/light/light6_numbers.md).",
+  "_day": "Lamps cast light during the day.",
+  "falloff_exponent": 5.0,
+  "volumetric": 2.0,
+  "placed": "These lights are placed in the level."
+ },
+ "fires": {
+  "about": "L_Zone contains the sun, sky, fog and post-process volumes. See UBSLightSubsystem for runtime settings.",
+  "colour": [
+   1.0,
+   0.36,
+   0.1
+  ],
+  "candelas": 0.0,
+  "radius_cm": 100.0,
+  "source_radius_cm": 45.0,
+  "fade_from_m": 60.0,
+  "draw_m": 90.0,
+  "indirect": 1.0,
+  "shadows": false,
+  "meshes": {
+   "_max placed:/Game/BrokenSky/Environment/Village/Buildings/SM_Dawnglade_Smithy.SM_Dawnglade_Smithy": {
+    "points_cm": [
+     [
+      250.0,
+      40.0,
+      108.0
+     ]
+    ],
+    "near_cm": [
+     [
+      -140500.0,
+      57500.0
+     ]
+    ],
+    "what": "Softhammer's Forge in Dawnglade: over the coals, 40 cm behind the fire bed's front edge and a little above the bed (lane fx's place dawnglade_forge_fire, the bed's top 104.5 cm up; the hearth's back and sides lie 80 to 160 cm behind the bed's front, the room's side is open). light-look-001, round 71: a small soft light without shadows, 2.8 cd with a 1 m reach, so the coals' stones, the pillars' inner edges and the hood's lip catch it and it fades before the smith. The broad warm glow on the hearth's back wall is not this light: it stays the same with it switched off (lane fx's flame effect and the coals' own glow). Earlier: at 45 cm in front of the bed the hood's inside burnt white, at 85 cm the hearth's front ledge outshone the coals. The land's two other smithies have no fire and no light."
+   }
+  },
+  "_values": "light-006: 35 cd, reaching 9 m, a source of 40 cm and a bounce twice the direct light (indirect 2.0): the variant a, chosen with the judge. At 160 cd and 45 cm from the bed the wall behind the fire burned white; 85 cm out, by day the wall near the fire has L* 80 and the far wall 51 at 35 cd (82 and 56 at 50 cd; review/light/light6_numbers.md). The bounce answers the judge's look: Bolka's face and the anvil top read grey-green at 1.0.",
+  "volumetric": 2.0,
+  "candelas_was": 2.8,
+  "shadows_was": true,
+  "placed": "The forge light is in the level."
+ },
+ "rooms": {
+  "about": "L_Zone contains the sun, sky, fog and post-process volumes. See UBSLightSubsystem for runtime settings.",
+  "_Smithy": {
+   "mesh": "/Game/BrokenSky/Environment/Village/Buildings/SM_Dawnglade_Smithy.SM_Dawnglade_Smithy",
+   "box_cm": [
+    [
+     -430.0,
+     -360.0,
+     -150.0
+    ],
+    [
+     430.0,
+     390.0,
+     430.0
+    ]
+   ],
+   "blend_cm": 150.0,
+   "what": "Softhammer's Forge in Dawnglade and the land's two other smithies: the mesh is 910 x 792 cm and 7.8 m high from its foot; the box is its inside up to the roof's beams, open on one side."
+  },
+  "_GateCourt": {
+   "mesh": "/Game/BrokenSky/Environment/Highcrown/Meshes/SM_Highcrown_CourtFloor.SM_Highcrown_CourtFloor",
+   "box_cm": [
+    [
+     -2800.0,
+     -2800.0,
+     -300.0
+    ],
+    [
+     2800.0,
+     2800.0,
+     2500.0
+    ]
+   ],
+   "blend_cm": 1500.0,
+   "what": "Highcrown's Gate Court (light-look-001): a disc of 27 m round its fountain (highcrown_layout.json), walled by the gate and tall houses. While the camera stands in it more of the sky's light reaches its shade."
+  },
+  "_placed": "Room volumes are placed in the level."
+ },
+ "foliage": {
+  "about": "light-006 step 0. What a kind of the level's placed foliage does with its shadow and its wind, written by UBSLightSubsystem once when play begins (the level is not changed). The key is a piece of the mesh's name. shadow_cache: the engine's EShadowCacheInvalidationBehavior (auto, always, rigid, static); wpo_disable_cm: how far from the camera the wind still moves the kind.",
+  "Tree_": {
+   "shadow_cache": "rigid",
+   "_why": "Lantern Wood by day at Epic (build map-1, perf_lantern_wood_kinds): 52.4 fps as it was, 60.1 with the trees' wind off and 60.0 with their shadows off, and no change without the plants, the bushes or the rocks. A swaying Nanite tree makes the virtual shadow maps draw its shadow anew every frame; rigid keeps the shadow cached while the tree still sways (the shadow does not sway)."
+  }
+ }
+}

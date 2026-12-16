@@ -1,0 +1,73 @@
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSUIDebug 0
+# ---- "!": somebody with a quest to give
+2.0 BSNpcGoto hegga 450
+7.4 BSUIExpect platemark.Hegga_Roadmender marker_quest_available
+7.6 shot fx2_markers_01_has_a_quest_near
+8.4 BSNpcGoto hegga 4000
+13.8 shot fx2_markers_02_has_a_quest_at_40_m
+# ---- the gold "?": the quest is done here
+14.6 BSQuestStart the_reeves_welcome
+15.0 BSNpcGoto maera 450
+20.4 BSUIExpect platemark.Maera marker_quest_turnin
+20.6 shot fx2_markers_03_hand_in_here_near
+21.4 BSNpcGoto maera 4000
+26.8 shot fx2_markers_04_hand_in_here_at_40_m
+# ---- the grey "?": handed in here, and not done yet
+27.6 BSQuestDone the_reeves_welcome
+28.0 BSQuestStart what_the_sky_dropped
+28.4 BSNpcGoto kazrith 450
+33.8 BSUIExpect platemark.Kazrith marker_quest_inactive
+34.0 shot fx2_markers_05_not_done_yet_near
+34.8 BSNpcGoto kazrith 4000
+40.2 shot fx2_markers_06_not_done_yet_at_40_m
+# ---- the step's marker: Supper Round, three yards
+41.0 BSQuestDone know_your_neighbours
+41.4 BSQuestStart supper_round
+41.8 BSNpcGoto tobin 450
+47.2 BSUIExpect platemark.Tobin_Weir marker_quest_step
+47.4 shot fx2_markers_07_supper_for_tobin_near
+48.2 BSNpcGoto tobin 4000
+53.6 shot fx2_markers_08_supper_for_tobin_at_40_m
+54.4 BSNpcGoto dursh 450
+59.8 BSUIExpect platemark.Dursh_Hillcarrier marker_quest_step
+60.0 shot fx2_markers_09_supper_for_dursh
+60.8 BSNpcGoto oswin 450
+66.2 BSUIExpect platemark.Oswin marker_quest_inactive
+66.4 shot fx2_markers_10_oswin_waits_his_turn
+67.2 BSQuestCount supper_round o1 1
+67.6 BSNpcGoto tobin 450
+73.0 BSUIExpect platemark.Tobin_Weir none
+73.2 shot fx2_markers_11_tobin_served_his_marker_is_gone
+74.0 BSQuestCount supper_round o2 1
+74.4 BSNpcGoto dursh 450
+79.8 BSUIExpect platemark.Dursh_Hillcarrier none
+80.0 BSNpcGoto oswin 450
+85.4 BSUIExpect platemark.Oswin marker_quest_turnin
+85.6 shot fx2_markers_12_oswin_last
+# ---- the grey "!": a quest that waits for a level
+86.4 BSNpcGoto rugan 450
+91.8 BSUIExpect platemark.Rugan_Latewalker marker_quest_later
+92.0 shot fx2_markers_13_a_quest_for_later
+# ---- a thing a step needs used
+92.8 BSQuestStart the_sixth_chair
+93.2 BSQuestGoto ob_sixth_chair 1 300 0
+98.6 BSUIExpect platemark.the_sixth_chair marker_quest_step
+98.8 shot fx2_markers_14_the_chair_a_step_needs
+# ---- things to gather glow and are named by the prompt
+99.6 BSQuestStart a_mount_of_your_own
+100.0 BSQuestGoto ob_sweetgrass 1 350 0
+105.4 BSUIExpect platemark.sweetgrass none
+# The sweetgrass the quest wants glows (a soft glow and sparkles on each bundle), so that it stands out of the meadow.
+105.5 BSQuestExpectGlow ob_sweetgrass 1
+105.6 shot fx2_markers_15_sweetgrass_to_cut
+106.4 BSQuestGoto ob_sweetgrass 1 150 0
+111.8 BSUIExpect prompt F:Cut:_sweetgrass
+112.0 shot fx2_markers_16_the_prompt_names_it
+# ---- the same signs on the map
+112.8 BSNpcGoto maera 800
+118.2 BSUIWindow map 1
+119.4 shot fx2_markers_17_the_map
+120.2 BSUIWindow map 0
+121.0 quit

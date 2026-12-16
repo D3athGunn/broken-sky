@@ -1,0 +1,13 @@
+0.50  BSAIClear
+3.00  BSTeleport -138050 51200 1400 129
+5.50  BSLook 129 -10
+9.00  BSGraphics
+9.50  BSGraphicsCap 60
+10.00 BSGraphicsVSync 1
+12.00 BSPerf 4
+16.50 BSGraphics
+17.00 shot build_check_vsync_on
+18.00 BSGraphicsVSync 0
+19.00 BSGraphicsReset
+20.00 BSGraphics
+21.00 quit

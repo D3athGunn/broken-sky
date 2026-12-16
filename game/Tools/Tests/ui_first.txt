@@ -1,0 +1,84 @@
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSNpcStart dawnglade
+1.2 BSNpcClass cl_knight
+1.3 BSCombatClass cl_knight
+# Six metres from Ossenka: too far to talk (4.5 m), so F names nobody; her disc and the knight trainer's sign are
+# on the minimap; since task items-001 (3 Dec 2026) every trainer has a mark, the archers' too (his line says "Not your class.").
+2.0 BSNpcGoto ossenka 600
+3.4 BSUIState
+3.5 BSUIExpect prompt none
+3.6 BSUIExpect mark.Ossenka vendor
+3.7 BSUIExpect mark.Haathek trainer
+3.8 BSUIExpect mark.Tirenne trainer
+4.0 shot ui_first_01_marks_on_the_minimap
+4.8 BSUIKey M
+5.6 BSUIState
+5.8 shot ui_first_02_marks_on_the_map
+6.6 BSUIKey M
+# In reach: F names her.
+7.0 BSNpcGoto ossenka 250
+8.2 BSUIExpect prompt F:Talk_to_Ossenka
+8.4 shot ui_first_03_f_names_who_is_in_reach
+# Her wares, the character window beside them, and news over both: the red line just above the window beside,
+# the toast above the red line.
+9.2 BSUIShop npc_ossenka
+9.8 BSUIKey C
+10.4 BSUIExpect part.character2 shown
+10.6 BSUIToast A viewpoint found:The Sixth Chair's roof
+10.8 BSUIError You cannot afford it
+11.2 BSUIState
+11.3 shot ui_first_04_news_above_the_window_beside
+12.2 BSUIKey C
+12.6 BSUIShop none
+# A thing a quest wants (the paddock gate): nine metres off F does not name it; at a metre and a half it does.
+13.0 BSNpcStartAt dawnglade -111000 43000 0 0 0.6
+13.4 BSQuestStart a_mount_of_your_own
+13.6 BSQuestCount a_mount_of_your_own o1 4
+14.0 BSQuestGoto ob_paddock_gate 1 900
+15.2 BSUIState
+15.4 BSUIExpect prompt none
+15.6 shot ui_first_05_the_gate_out_of_reach
+16.4 BSQuestGoto ob_paddock_gate 1 150
+17.6 BSUIState
+17.7 BSUIExpect promptkey F
+17.8 shot ui_first_06_the_gate_in_reach
+# The glider. Without one a falling hero is told nothing and the slot of the small bar is locked.
+18.6 BSGlideGrant 0
+18.8 BSTeleport 3000 -3000 6000 0
+19.4 BSUIExpect prompt none
+19.5 BSUIExpect glider locked
+# With one, 90 m up: Space opens the glider.
+24.0 BSGlideGrant 1
+24.2 BSTeleport 3000 -3000 9000 0
+24.8 BSUIExpect prompt Space:Open_the_glider
+24.9 BSUIExpect glider open
+25.0 shot ui_first_07_space_opens_the_glider
+# The wing opens: the prompt goes, and the first flight brings the line about the keys.
+25.8 BSGlideBegin
+26.5 BSUIExpect prompt none
+26.6 BSUIExpect help glide
+26.7 BSUIState
+26.9 shot ui_first_08_the_keys_of_the_wing
+# Closed in the air: the prompt is back after the wing's 0.4 s. The wing has carried him 30 m east, beyond the test
+# level's floor, so he is put back 30 m over it: the prompt stands while he falls and is gone on the ground.
+27.9 BSGlideEnd
+28.7 BSUIExpect prompt Space:Open_the_glider
+29.0 BSTeleport 3000 -3000 3000 0
+29.6 BSUIExpect prompt Space:Open_the_glider
+34.0 BSUIExpect prompt none
+# The line has left by itself (it stands ten seconds), and a second flight does not bring it back.
+37.4 BSUIExpect help none
+37.6 BSTeleport 3000 -3000 9000 0
+38.2 BSGlideBegin
+38.9 BSUIExpect seen.glide 1
+39.0 BSUIExpect help none
+39.2 shot ui_first_09_the_second_flight_without_the_line
+40.0 BSGlideEnd
+40.4 BSTeleport 3000 -3000 200 0
+42.0 BSUIMinimap 0
+42.6 BSNpcStart dawnglade
+43.0 BSNpcGoto ossenka 600
+44.6 BSUIState
+44.8 shot ui_first_10_the_marks_from_near
+45.6 quit

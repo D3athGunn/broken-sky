@@ -1,0 +1,70 @@
+# Getting on and off the wyrmling, riding it at its walk, its trot and its run, and its jump, in the standalone game
+# on L_Dev, with the short clips in slow motion (BSSlomo 0.1) so that several pictures fall inside one clip.
+# Run: python Tools/run_batch.py --name wyrmling --test mount_wyrmling --keep "^BSAnim|^BSWhere|^BSSlomo"
+# Needs: SK_Wyrmling imported, ABP_Wyrmling built (python Tools/Mounts/build_mount_abp.py --name Wyrmling) and the
+# stable's row with Id="Wyrmling" and GallopSpeed=850.
+# Expect: after BSMount Wyrmling the BSAnim line names the shared getting-on clip (A_Hero_MountUp) playing; BSWhere
+# while riding says mount=Wyrmling and a speed near 150 at the walk, 360 at the trot and up to 850 at the run; after
+# BSDismount a clip plays, and the last BSWhere says mount=none with the hero on his feet beside the wyrmling's place.
+# No error lines.
+1.0   BSTeleport 0 -2500 110 0
+1.2   BSLook 150 -8
+1.5   BSAnim
+3.0   BSMount DuskLizard
+3.2   BSAnim
+3.22  BSSlomo 0.1
+3.25  shot mount_dusk_lizard_01_getting_on
+3.45  shot mount_dusk_lizard_02_getting_on
+3.65  shot mount_dusk_lizard_03_getting_on
+3.85  shot mount_dusk_lizard_04_getting_on
+4.05  shot mount_dusk_lizard_05_getting_on
+4.3   BSSlomo 1
+5.5   BSAnim
+5.6   BSWhere
+5.7   shot mount_dusk_lizard_06_seated
+6.0   BSLook 90 -8
+6.1   BSDrive 0.18 0 0 3
+8.0   BSWhere
+8.02  BSSlomo 0.1
+8.05  shot mount_dusk_lizard_07_the_walk_from_the_side
+8.3   shot mount_dusk_lizard_08_the_walk_from_the_side
+8.55  shot mount_dusk_lizard_09_the_walk_from_the_side
+8.7   BSSlomo 1
+9.4   BSDrive 0.42 0 0 3
+11.2  BSWhere
+11.22 BSSlomo 0.1
+11.25 shot mount_dusk_lizard_10_the_trot_from_the_side
+11.45 shot mount_dusk_lizard_11_the_trot_from_the_side
+11.65 shot mount_dusk_lizard_12_the_trot_from_the_side
+11.8  BSSlomo 1
+12.6  BSDrive 1 0 0 4
+14.2  BSWhere
+14.22 BSSlomo 0.1
+14.25 shot mount_dusk_lizard_13_the_run_from_the_side
+14.4  shot mount_dusk_lizard_14_the_run_from_the_side
+14.55 shot mount_dusk_lizard_15_the_run_from_the_side
+14.7  shot mount_dusk_lizard_16_the_run_from_the_side
+14.8  BSSlomo 1
+16.0  BSJump
+16.02 BSSlomo 0.1
+16.15 shot mount_dusk_lizard_17_jump_rising
+16.4  shot mount_dusk_lizard_18_jump_top
+16.65 shot mount_dusk_lizard_19_jump_falling
+16.9  shot mount_dusk_lizard_20_jump_landing
+17.0  BSSlomo 1
+18.6  BSWhere
+19.0  BSLook 150 -8
+19.5  BSDismount
+19.7  BSAnim
+19.72 BSSlomo 0.1
+19.75 shot mount_dusk_lizard_21_getting_off
+19.95 shot mount_dusk_lizard_22_getting_off
+20.15 shot mount_dusk_lizard_23_getting_off
+20.35 shot mount_dusk_lizard_24_getting_off
+20.55 shot mount_dusk_lizard_25_getting_off
+20.75 shot mount_dusk_lizard_26_getting_off
+20.9  BSSlomo 1
+22.0  BSAnim
+22.1  BSWhere
+22.2  shot mount_dusk_lizard_27_on_foot_again
+22.6  quit

@@ -1,0 +1,174 @@
+# icons-001: the icons over the stalls of the first village: the walk from 66 m to one stall, a whole turn there, and 20 s of standing.
+0.40 BSAIClear
+0.50 BSUIScale 1.0
+0.60 BSUIOwnPlate 0
+0.65 BSUIHelpForget 0
+0.70 BSDev time own
+1.00 BSNpcGoto ossenka 6600
+6.00 BSWhere
+6.40 shot ic_village_far
+7.00 BSUIIconWatch 24 village_walk
+7.10 BSNpcWalkTo ossenka 260
+8.00 shot ic_village_w00
+9.00 shot ic_village_w01
+10.00 shot ic_village_w02
+11.00 shot ic_village_w03
+12.00 shot ic_village_w04
+13.00 shot ic_village_w05
+14.00 shot ic_village_w06
+15.00 shot ic_village_w07
+16.00 shot ic_village_w08
+17.00 shot ic_village_w09
+18.00 shot ic_village_w10
+19.00 shot ic_village_w11
+20.00 shot ic_village_w12
+21.00 shot ic_village_w13
+22.00 shot ic_village_w14
+23.00 shot ic_village_w15
+24.00 shot ic_village_w16
+25.00 shot ic_village_w17
+26.00 shot ic_village_w18
+27.00 shot ic_village_w19
+28.00 shot ic_village_w20
+29.00 shot ic_village_w21
+32.00 BSWhere
+32.50 shot ic_village_at_ossenka
+33.00 BSUIIconWatch 16 village_turn
+33.20 BSLook 0 -8
+33.32 BSLook 3 -8
+33.44 BSLook 6 -8
+33.56 BSLook 9 -8
+33.68 BSLook 12 -8
+33.80 BSLook 15 -8
+33.92 BSLook 18 -8
+34.04 BSLook 21 -8
+34.16 BSLook 24 -8
+34.28 BSLook 27 -8
+34.40 BSLook 30 -8
+34.52 BSLook 33 -8
+34.64 BSLook 36 -8
+34.76 BSLook 39 -8
+34.88 BSLook 42 -8
+35.00 BSLook 45 -8
+35.12 BSLook 48 -8
+35.24 BSLook 51 -8
+35.36 BSLook 54 -8
+35.48 BSLook 57 -8
+35.60 BSLook 60 -8
+35.72 BSLook 63 -8
+35.84 BSLook 66 -8
+35.96 BSLook 69 -8
+36.08 BSLook 72 -8
+36.20 BSLook 75 -8
+36.32 BSLook 78 -8
+36.44 BSLook 81 -8
+36.56 BSLook 84 -8
+36.68 BSLook 87 -8
+36.80 BSLook 90 -8
+36.92 BSLook 93 -8
+37.04 BSLook 96 -8
+37.16 BSLook 99 -8
+37.28 BSLook 102 -8
+37.40 BSLook 105 -8
+37.52 BSLook 108 -8
+37.64 BSLook 111 -8
+37.76 BSLook 114 -8
+37.88 BSLook 117 -8
+38.00 BSLook 120 -8
+38.12 BSLook 123 -8
+38.24 BSLook 126 -8
+38.36 BSLook 129 -8
+38.48 BSLook 132 -8
+38.60 BSLook 135 -8
+38.72 BSLook 138 -8
+38.84 BSLook 141 -8
+38.96 BSLook 144 -8
+39.08 BSLook 147 -8
+39.20 BSLook 150 -8
+39.32 BSLook 153 -8
+39.44 BSLook 156 -8
+39.56 BSLook 159 -8
+39.68 BSLook 162 -8
+39.80 BSLook 165 -8
+39.92 BSLook 168 -8
+40.04 BSLook 171 -8
+40.16 BSLook 174 -8
+40.28 BSLook 177 -8
+40.40 BSLook 180 -8
+40.52 BSLook -177 -8
+40.64 BSLook -174 -8
+40.76 BSLook -171 -8
+40.88 BSLook -168 -8
+41.00 BSLook -165 -8
+41.12 BSLook -162 -8
+41.24 BSLook -159 -8
+41.36 BSLook -156 -8
+41.48 BSLook -153 -8
+41.60 BSLook -150 -8
+41.72 BSLook -147 -8
+41.84 BSLook -144 -8
+41.96 BSLook -141 -8
+42.08 BSLook -138 -8
+42.20 BSLook -135 -8
+42.32 BSLook -132 -8
+42.44 BSLook -129 -8
+42.56 BSLook -126 -8
+42.68 BSLook -123 -8
+42.80 BSLook -120 -8
+42.92 BSLook -117 -8
+43.04 BSLook -114 -8
+43.16 BSLook -111 -8
+43.28 BSLook -108 -8
+43.40 BSLook -105 -8
+43.52 BSLook -102 -8
+43.64 BSLook -99 -8
+43.76 BSLook -96 -8
+43.88 BSLook -93 -8
+44.00 BSLook -90 -8
+44.12 BSLook -87 -8
+44.24 BSLook -84 -8
+44.36 BSLook -81 -8
+44.48 BSLook -78 -8
+44.60 BSLook -75 -8
+44.72 BSLook -72 -8
+44.84 BSLook -69 -8
+44.96 BSLook -66 -8
+45.08 BSLook -63 -8
+45.20 BSLook -60 -8
+45.32 BSLook -57 -8
+45.44 BSLook -54 -8
+45.56 BSLook -51 -8
+45.68 BSLook -48 -8
+45.80 BSLook -45 -8
+45.92 BSLook -42 -8
+46.04 BSLook -39 -8
+46.16 BSLook -36 -8
+46.28 BSLook -33 -8
+46.40 BSLook -30 -8
+46.52 BSLook -27 -8
+46.64 BSLook -24 -8
+46.76 BSLook -21 -8
+46.88 BSLook -18 -8
+47.00 BSLook -15 -8
+47.12 BSLook -12 -8
+47.24 BSLook -9 -8
+47.36 BSLook -6 -8
+47.48 BSLook -3 -8
+50.00 BSNpcGoto ossenka 900
+54.00 BSUIIconWatch 20 village_still
+55.00 shot ic_village_s00
+55.50 shot ic_village_s01
+56.00 shot ic_village_s02
+56.50 shot ic_village_s03
+57.00 shot ic_village_s04
+57.50 shot ic_village_s05
+58.00 shot ic_village_s06
+58.50 shot ic_village_s07
+59.00 shot ic_village_s08
+59.50 shot ic_village_s09
+60.00 shot ic_village_s10
+60.50 shot ic_village_s11
+75.00 BSNpcGoto alder_cobb 500
+79.00 shot ic_village_at_cobb
+79.50 BSUIIconWatch 10 village_cobb
+90.00 quit

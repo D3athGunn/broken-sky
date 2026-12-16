@@ -1,0 +1,43 @@
+# The fallen fall clear (the first play, 22 Nov 2026: the hero stood in the fallen boar): a creature's body lies no
+# nearer than DeadClearGap (30 cm) to a living hero's body; one that dies with him in it slides straight back.
+# 1. A Furrow Boar at the knight; he is put in its middle and it dies in that frame (BSCombatKillTarget 1): the combat
+#    log says "Furrow Boar falls clear of Saelis: its body slides N cm back from him"; 0.7 s on its body lies 25 cm or
+#    more from his.
+# 2. A boar killed where it stands at him (90 cm off): it is not moved (no "falls clear" line), and lies clear.
+# 3. Two boars killed by the test's player in a plain fight: both lie clear of him.
+# About 50 seconds on L_Dev.
+# Run: python Tools/run_batch.py --name dead --test combat_dead_clear --timeout 300 --keep "BSCombatExpect|BSCombatKillTarget|falls clear|BSCombatBot|BSCombatApart"
+# Read: three "BSCombatExpectDeadClear" lines "yes" and none "NO"; "falls clear" once at least (section 1).
+1.0 BSCombatLog 1
+1.5 BSCombatClass cl_knight
+1.6 BSCombatLevel 4
+# ---- 1. killed with him in its middle
+2.0 BSTeleport -3000 -3000 100 180
+2.5 BSLook 205 -30
+3.0 BSCombatHealth 300
+3.2 BSCombatSpawn cr_furrow_boar 400 0
+9.0 BSCombatTab 0
+9.2 BSCombatApart 99 999 99 999
+9.5 BSCombatKillTarget 1
+9.6 shot combat_dead_clear_01_the_moment_after
+10.2 BSCombatExpectDeadClear 25
+10.4 shot combat_dead_clear_02_fallen_clear
+11.0 BSCombatClear
+# ---- 2. killed where it stands at him
+12.0 BSCombatHealth 300
+12.2 BSTeleport -3000 -1500 100 180
+12.6 BSCombatSpawn cr_furrow_boar 400 0
+18.5 BSCombatTab 0
+18.7 BSCombatKillTarget 0
+19.6 BSCombatExpectDeadClear 25
+19.8 shot combat_dead_clear_03_killed_where_it_stood
+20.2 BSCombatClear
+# ---- 3. a plain fight
+21.0 BSCombatHealth 300
+21.2 BSTeleport -3000 0 100 180
+21.6 BSCombatSpawn cr_furrow_boar 500 -150
+21.7 BSCombatSpawn cr_furrow_boar 600 150
+22.5 BSCombatBot cr_furrow_boar 2 0 60
+46.0 BSCombatExpectDeadClear 25
+46.2 shot combat_dead_clear_04_after_a_fight
+47.0 quit

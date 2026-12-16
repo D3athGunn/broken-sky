@@ -1,0 +1,113 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+# THE ZONE HAS NO WYRMLINGS, RIMCUTTERS OR FOREMAN YET (combat's camps there are the boars, horses, sheep and stags), so
+# each camp is MADE BY THE TEST COMMAND, 30 m beyond the quest's giver as the hero faces him, and then fought by the
+# test's hands. The hero's levels (6, 8, 10) are those at which a knight won these fights on the test level
+# (quests_road.txt): they prove the counting, not the balance. After each fight's check the count is topped up by the
+# test command, so that what follows is tested whatever the fight did; a NO at the check is the fight's own.
+1.8 BSCombatLevel 6
+# Thin the Rim: six wyrmlings.
+2.6 BSNpcGoto rugan 800
+4.8 BSNpcWalkTo rugan 250
+8.1 BSNpcTalk rugan
+9.1 shot quests_zone_road_01_rugan_offer
+10.1 BSQuestYes
+10.5 BSQuestExpect thin_the_rim active
+10.9 BSCombatLog 1
+# Since combat piece B the zone has the Wyrmling Shelf itself (eight in pairs): the hero goes there and fights six
+# of them, pair after pair; no camp is made for him (main chat, 20 Nov, by the combat lane's combat_road_quest.txt).
+11.3 BSAITeleportXY -45600 38400
+12.9 BSQuestFight cr_cliff_wyrmling 6 150 -40000 40500
+24.9 shot quests_zone_road_02_the_wyrmlings
+166.9 BSQuestExpect thin_the_rim ready
+167.1 BSCombatClear
+167.3 BSQuestCount thin_the_rim o1 6
+168.1 BSNpcGoto rugan 800
+170.3 BSNpcWalkTo rugan 250
+173.6 BSNpcTalk rugan
+174.6 BSQuestYes
+175.0 BSQuestExpect thin_the_rim done
+175.2 BSQuestDone thin_the_rim
+# The Dark Beacon: three chiselers and three lookouts (both count), then Foreman Brugga, who carries the lens.
+175.6 BSCombatLevel 8
+176.4 BSNpcGoto corin 800
+178.6 BSNpcWalkTo corin 250
+181.8 BSNpcTalk corin
+182.8 BSQuestYes
+183.2 BSQuestExpect the_dark_beacon active
+183.6 BSCombatCamp cr_rimcutter_chiseler 3 1200 3000
+185.2 BSQuestFight cr_rimcutter_chiseler 3 100 0 0
+197.2 shot quests_zone_road_03_the_chiselers
+289.2 BSQuestExpectCount the_dark_beacon o1 3
+289.4 BSCombatClear
+# Each camp is made from the same spot, 8 m before Corin: made from wherever the last fight left the hero, the
+# foreman once stood behind the crag's rock wall and was never reached (seen in the zone on 20 Nov).
+289.8 BSNpcGoto corin 800
+291.8 BSCombatCamp cr_rimcutter_lookout 3 1200 3000
+293.4 BSQuestFight cr_rimcutter_lookout 3 100 0 0
+397.4 BSQuestExpectCount the_dark_beacon o1 6
+397.6 BSCombatClear
+397.8 BSQuestCount the_dark_beacon o1 6
+398.2 BSCombatLevel 10
+398.6 BSNpcGoto corin 800
+400.6 BSCombatCamp cr_foreman_brugga 1 100 3000
+402.2 BSQuestFight cr_foreman_brugga 1 100 0 0
+414.2 shot quests_zone_road_04_foreman_brugga
+506.2 BSQuestExpectItem it_beacon_lens 1
+506.4 BSCombatClear
+506.6 BSQuestCount the_dark_beacon o2 1
+506.8 BSQuestGive it_beacon_lens 1
+# The brazier on Kestrel Watch is lit by play (one more lens was given by the test command, in case the fight gave
+# none); the criers change their cry when it burns.
+507.6 BSQuestGoto ob_beacon_brazier 1 160 0
+509.4 BSLook 35 -40
+509.8 shot quests_zone_road_05_the_brazier_dark
+510.2 BSQuestUse
+510.8 BSQuestExpect the_dark_beacon ready
+511.2 shot quests_zone_road_06_the_beacon_lit
+511.6 BSNpcStatus 0
+512.4 BSNpcGoto corin 800
+514.6 BSNpcWalkTo corin 250
+517.9 BSNpcTalk corin
+518.9 shot quests_zone_road_07_corin_hand_in
+519.9 BSQuestYes
+520.3 BSQuestExpect the_dark_beacon done
+520.5 BSQuestDone the_dark_beacon
+# Lamps on the Skysteps: six lamps with Wystan's taper, then the taper to Eloren at the Falls Bridge.
+521.3 BSNpcGoto wystan 800
+523.5 BSNpcWalkTo wystan 250
+526.8 BSNpcTalk wystan
+527.8 BSQuestYes
+528.2 BSQuestExpect lamps_on_the_skysteps active
+529.0 BSQuestGoto ob_skysteps_lamp 1 140 0
+530.8 BSLook 35 -22
+531.2 shot quests_zone_road_08_the_first_lamp
+531.6 BSQuestUse
+532.4 shot quests_zone_road_09_lit
+533.2 BSQuestGoto ob_skysteps_lamp 2 140 0
+535.2 BSQuestUse
+536.0 BSQuestGoto ob_skysteps_lamp 3 140 0
+538.0 BSQuestUse
+538.8 BSQuestGoto ob_skysteps_lamp 4 140 0
+540.8 BSQuestUse
+541.6 BSQuestGoto ob_skysteps_lamp 5 140 0
+543.6 BSQuestUse
+544.4 BSQuestGoto ob_skysteps_lamp 6 140 0
+546.2 BSLook 35 -22
+546.6 shot quests_zone_road_10_the_bridgehead_lamp
+547.0 BSQuestUse
+547.8 shot quests_zone_road_11_lit
+548.4 BSQuestExpectCount lamps_on_the_skysteps o1 6
+549.2 BSNpcGoto eloren 800
+551.4 BSNpcWalkTo eloren 250
+554.7 BSNpcTalk eloren
+555.7 shot quests_zone_road_12_eloren_at_the_bridge
+556.7 BSQuestYes
+557.1 BSQuestExpect lamps_on_the_skysteps done
+557.3 BSQuestDone lamps_on_the_skysteps
+557.5 BSQuestExpectItem it_lamplighters_taper 0
+558.1 BSQuestStatus 1
+558.5 quit

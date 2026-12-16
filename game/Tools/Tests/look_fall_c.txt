@@ -1,0 +1,41 @@
+# The great fall from nine places: the rift's floor (five), the Riftway (three), the ledge. Round 9 of the look.
+# Written by Tools/Look/make_look9_files.py; no checks: the pictures are the result (Saved/Tests/look_fall_c_*.png).
+# Run: cp Tools/Look/tests/look_fall_c.txt Tools/Tests/ ; python Tools/run_batch.py --name look9 --test look_fall_c --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+6.00 BSTeleport 65394 -3068 -9074 325.5
+6.50 BSLook 325.5 14.0
+10.60 BSWhere
+11.00 shot look_fall_c_01_rift_floor_as_the_tour
+11.60 BSAITeleportXY 66090 -2785
+12.10 BSLook -38.7 20.0
+15.70 BSWhere
+16.10 shot look_fall_c_02_rift_bank_60m
+16.70 BSPerf 5
+22.70 BSAITeleportXY 68081 -3319
+23.20 BSLook -45.8 4.0
+26.80 BSWhere
+27.20 shot look_fall_c_03_rift_bank_40m_the_pool
+27.80 BSAITeleportXY 58184 1460
+28.30 BSLook -33.3 16.0
+31.90 BSWhere
+32.30 shot look_fall_c_04_rift_floor_150m
+32.90 BSAITeleportXY 44799 8470
+33.40 BSLook -30.7 10.0
+37.50 BSWhere
+37.90 shot look_fall_c_05_rift_floor_300m
+38.50 BSAITeleportXY 37000 -8000
+39.00 BSLook -0.2 -6.0
+43.10 BSWhere
+43.50 shot look_fall_c_06_riftway_skysteps_foot_360m
+44.10 BSTeleport 50 23150 6752 -26.7
+44.60 BSLook -26.7 -1.9
+48.70 BSWhere
+49.10 shot look_fall_c_07_riftway_watchtower_780m
+49.70 BSTeleport -60000 34500 3222 -11.7
+50.20 BSLook -17.8 -2.0
+54.30 BSWhere
+54.70 shot look_fall_c_08_riftway_view_1400m
+55.30 BSTeleport -90250 -45500 25237 7.9
+55.80 BSLook 7.9 -8.9
+60.40 BSWhere
+60.80 shot look_fall_c_09_ledge_1700m
+61.40 quit

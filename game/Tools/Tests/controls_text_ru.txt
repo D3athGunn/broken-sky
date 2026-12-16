@@ -1,0 +1,42 @@
+#! -Extra -BSLanguage=ru
+# controls-001: the Controls tab's words in the second language, read from a text list and the game's own lines, not
+# counts: no text of the tab may lose a row or be shortened. No pictures.
+0.5 BSUIScale 1.0
+1.0 BSLanguageExpect ru
+1.2 BSKeysDefaults
+1.4 BSUICuts start 0 0
+1.6 BSUIWindow settings 1
+2.2 BSUIClick settings 0.3644 0.0556
+2.8 BSSettingsTabExpect controls
+3.0 BSTextLookup Controls 1
+3.1 BSTextLookup Press_any_key 1
+3.2 BSTextLookup Reset_to_defaults 1
+3.3 BSTextLookup Mouse_speed 1
+3.4 BSTextLookup Move_forward 1
+3.5 BSTextLookup Mixed:_it_finds_its_aim 1
+3.6 BSTextLookup Every_key_is_as_the_game_ships_it. 1
+# Every row drawn: the list scrolled to the top, the middle and the foot (a click waits for a key, Escape ends it).
+4.0 BSKeysClick MoveForward 1
+4.6 BSUIKey Escape
+5.0 BSKeysClick Slot8 1
+5.6 BSUIKey Escape
+6.0 BSKeysClick Interact 1
+6.6 BSUIKey Escape
+7.0 BSKeysClick Bag 1
+7.6 BSUIKey M
+8.0 BSKeysExpectRefused Map
+8.4 BSKeysClick EmoteWheel 1
+9.0 BSUIKey Escape
+# The lines at the foot: a change, the reset asked, the reset done.
+9.4 BSKeysClick Bag 1
+9.8 BSUIKey I
+10.2 BSKeysExpect Bag I 1
+10.6 BSKeysClickReset
+11.2 BSKeysExpectDefaults 0
+11.6 BSKeysClickReset
+12.2 BSKeysExpectDefaults 1
+12.6 BSKeysTextList controls_text_ru.txt
+13.0 BSUICuts expect 0 0
+13.4 BSUIKey Escape
+13.8 BSUIKey Escape
+14.4 quit

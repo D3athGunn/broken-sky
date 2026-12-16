@@ -1,0 +1,196 @@
+# Online: the right to ride (lane online, 12 Dec 2026). The FIRST client's script; the second is online_ride_right_b.txt.
+# heroes: Saelis,dark_elf,m,cl_skirmisher | Vaenor,orc,m,cl_archer
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_ride_right -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_ride_right -Headless -Lag 200 -Loss 5
+# In single player a hero rides once A Mount of Your Own lets him (the quest's unlock "riding", or a mount chosen at the
+# paddock: UBSQuestSubsystem::UpdateRiding), and his own call (the H key, the mount bar's button, Oswin's Whistle:
+# UBSMountComponent::CallFromPlayer) calls his own mount, the one he chose or the stable's first (DefaultMountId). Test
+# commands (BSMount) and the admin panel call any mount and are never held. Online the server holds the same rule: for
+# each own call it asks his book at once (UBSQuestSubsystem::RideRightOf, in UBSNetHeroComponent::RideRefusal) and
+# refuses a call he has no right to, or for a mount not his own; a test's or the panel's call it takes only on a server
+# started for tests (refuse_tests.ps1 checks the other kind). It sends his right and his own mount to his client in one
+# (RideRight), so its bar shows the mount locked and its own call asks nothing until he may.
+#  1. A new hero has no right: the bar's button calls nothing and asks the server nothing (mount.asked stays 0). An own
+#     call sent anyway (BSNetCheat ride: the request his client would send) is refused, and he stays on his feet on all
+#     three machines.
+#  2. A test's mount (BSMount, the admin panel's way) is taken on this server, which was started for tests.
+#  3. A Mount of Your Own handed in (BSNetGive quest): his book has the right, his client is told, and the bar's button
+#     calls his own mount, the riding horse (none chosen yet). The server counts it as his own call, taken.
+#  4. An own call for a mount that is not his (the war boar) is refused.
+#  5. F at the war boar in the paddock makes it his (the quest done, any of the paddock's animals may be chosen): his
+#     client is told, and the bar's button calls the boar.
+#  6. Requests that wait for his landing (a throw lifts him) or for his book: taken after it, the newer of two granted,
+#     dropped by his word that he wants no mount, refused when the wait ends while he still falls or before his book
+#     comes, and refused when his book comes and says no. A request for a mount the stable does not have is refused and
+#     counted as well. Each case's counts are its rises (_since: since the check before it).
+# What a pass needs: every check "yes", the script to its end, the two pictures.
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+3.1 BSNetPeopleWait rideright_bodies_a
+3.2 BSNetStartTogether 2
+4.0 BSNetPlace -119601 49035 ground -7
+4.2 BSNetPlaceOther -122400 48100 ground -135
+5.0 BSLook -7 -4
+# 1. No right yet.
+6.0 BSQuestExpectRiding 0
+6.2 BSUIMount
+8.0 BSNetSee rr_none who=Saelis riding=0 mount=none mode=walking
+8.1 BSNetSeeWait rr_none
+8.4 BSNetRequests rr_nothing mount.asked_Saelis=0 mount.taken_own_Saelis=0 mount.refused_no_right_Saelis=0
+9.0 BSNetCheat ride RidingHorse
+11.0 BSNetRequests rr_refused mount.asked_Saelis=1 mount.refused_no_right_Saelis=1 mount.taken_own_Saelis=0
+11.2 BSNetSee rr_still who=Saelis riding=0 mount=none mode=walking
+11.3 BSNetSeeWait rr_still
+# 2. A test's mount, on a server started for tests.
+12.0 BSMount WarBoar
+15.0 BSNetSee rr_test_mount who=Saelis riding=1 mount=WarBoar
+15.1 BSNetSeeWait rr_test_mount
+15.3 BSNetRequests rr_test mount.asked_Saelis=2 mount.taken_test_Saelis=1 mount.taken_own_Saelis=0
+15.5 BSDismount
+18.5 BSNetSee rr_off who=Saelis riding=0 mount=none mode=walking
+18.6 BSNetSeeWait rr_off
+# 3. The right, from the quest.
+19.0 BSNetGive quest q_a_mount_of_your_own
+21.0 BSQuestExpectRiding 1
+21.1 BSNetStartTogether 2
+21.2 BSUIMount
+24.0 BSNetSee rr_own who=Saelis riding=1 mount=RidingHorse
+24.1 BSNetSeeWait rr_own
+24.3 BSNetRequests rr_own_taken mount.asked_Saelis=3 mount.taken_own_Saelis=1 mount.refused_no_right_Saelis=1 mount.refused_not_his_Saelis=0
+24.6 BSNetShot online_ride_right_01_his_own_horse
+25.0 BSUIMount
+28.5 BSNetSee rr_off2 who=Saelis riding=0 mount=none mode=walking
+28.6 BSNetSeeWait rr_off2
+# 4. Not his own.
+29.0 BSNetCheat ride WarBoar
+31.0 BSNetRequests rr_not_his mount.asked_Saelis=4 mount.refused_not_his_Saelis=1 mount.taken_own_Saelis=1
+31.2 BSNetSee rr_still2 who=Saelis riding=0 mount=none mode=walking
+31.3 BSNetSeeWait rr_still2
+# 5. The war boar chosen in the paddock (F at it), then called.
+32.0 BSNetPlace -122353 48508 ground -115
+33.0 BSLook -115 -15
+33.5 BSUITarget none
+34.0 BSQuestUse
+36.0 BSNetRequests rr_boar quest.mount_chosen_Saelis=1
+36.2 BSQuestExpectMount WarBoar
+36.4 BSQuestExpectRiding 1
+36.5 BSNetStartTogether 2
+36.6 BSNetPlace -119601 49035 ground -7
+37.5 BSLook -7 -4
+38.0 BSUIMount
+41.0 BSNetSee rr_boar_ridden who=Saelis riding=1 mount=WarBoar
+41.1 BSNetSeeWait rr_boar_ridden
+41.3 BSNetRequests rr_own_boar mount.asked_Saelis=5 mount.taken_own_Saelis=2 mount.refused_not_his_Saelis=1
+41.6 BSNetShot online_ride_right_02_the_boar_he_chose
+42.0 BSUIMount
+45.5 BSNetSee rr_off3 who=Saelis riding=0 mount=none mode=walking
+45.6 BSNetSeeWait rr_off3
+# 6. Requests the server must wait with: he is in the air there (the server's throw lifts him), or his book is held
+#    unknown (BSNetBookHold, sent on his hero's channel before the request, so it always comes first). BSNetCheat ride
+#    asks for a mount as his own call (or "test": a test's call) and his own client does not get on, so what the server
+#    granted is checked on the server (BSNetSeeServer). Each request has one end: taken, refused or dropped. A throw's
+#    ends are judged on a clean line only (_clean): a lost packet can bring a request after he has landed, and then it is
+#    taken at once. The book's holds are judged on every line.
+#  a) A short hop (about 0.6 s in the air): the request waits for his landing and is taken; rideoff takes him off.
+46.0 BSNetThrow 0 180 300
+46.2 BSNetCheat ride WarBoar
+47.8 BSNetSeeServer rr_a_granted who=Saelis riding=1 mount=WarBoar
+48.0 BSNetRequests rr_wait_taken mount.asked_Saelis=6 mount.taken_own_Saelis_since=1 mount.taken_waited_Saelis_clean_since=1 mount.wait_dropped_Saelis=0
+48.5 BSNetCheat rideoff
+50.0 BSNetSee rr_off4 who=Saelis riding=0 mount=none
+50.1 BSNetSeeWait rr_off4
+#  b) Two requests in one hop, his own call for the boar and then a test's call for the horse: the second drops the
+#     first, and the horse is taken, as a test's call.
+51.0 BSNetThrow 0 180 300
+51.15 BSNetCheat ride WarBoar
+51.3 BSNetCheat ride RidingHorse test
+52.8 BSNetSeeServer rr_b_granted who=Saelis riding=1 mount=RidingHorse
+53.0 BSNetRequests rr_wait_newer mount.asked_Saelis=8 mount.taken_test_Saelis_since=1 mount.wait_dropped_Saelis_clean_since=1 mount.taken_own_Saelis_clean_since=0 mount.taken_waited_Saelis_clean_since=1
+53.5 BSNetCheat rideoff
+55.0 BSNetSee rr_off5 who=Saelis riding=0 mount=none
+55.1 BSNetSeeWait rr_off5
+#  c) A higher throw (about 1.9 s in the air; he loses a little health, a drop of 3.4 m by the server's measure): the
+#     wait of 1 s ends while he falls, and the request is refused. (rideoff
+#     after it: where a lost packet brought the request after his landing, it was taken, and he is taken off again.)
+56.0 BSNetThrow 0 180 950
+56.2 BSNetCheat ride WarBoar
+60.0 BSNetRequests rr_wait_ended mount.asked_Saelis=9 mount.refused_no_stand_Saelis_clean_since=1 mount.taken_own_Saelis_clean_since=0
+60.1 BSNetCheat rideoff
+62.0 BSNetSee rr_off6 who=Saelis riding=0 mount=none mode=walking
+62.1 BSNetSeeWait rr_off6
+#  d) A request that waits, then his word that he wants no mount: dropped, and nothing taken.
+#     (Not before 67 s: a landing from more than 3 m costs health since 12 Dec 2026, and that is a fight for 6 s.)
+67.0 BSNetThrow 0 180 300
+67.15 BSNetCheat ride WarBoar
+67.3 BSNetCheat rideoff
+69.0 BSNetRequests rr_wait_off mount.asked_Saelis=10 mount.wait_dropped_Saelis_clean_since=1 mount.taken_own_Saelis_clean_since=0
+69.2 BSNetSee rr_off7 who=Saelis riding=0 mount=none mode=walking
+69.3 BSNetSeeWait rr_off7
+#  e) His book held for 0.5 s, and the bar's button (his own call, with the step aside his client makes as he gets on):
+#     his client gets on at once, the server waits for his book and then takes the boar, from the place his client has.
+70.0 BSNetBookHold 0.5
+70.5 BSUIMount
+72.5 BSNetSee rr_book_taken who=Saelis riding=1 mount=WarBoar
+72.6 BSNetSeeWait rr_book_taken
+72.8 BSNetRequests rr_book_late mount.asked_Saelis=11 mount.taken_own_Saelis_since=1 mount.taken_waited_Saelis_since=1 mount.refused_no_book_Saelis_since=0 mount.refused_waited_Saelis_since=0
+73.0 BSUIMount
+75.5 BSNetSee rr_off8 who=Saelis riding=0 mount=none mode=walking
+75.6 BSNetSeeWait rr_off8
+#  f) His book held for 2 s, and the bar's button: the wait of 1 s ends before his book comes, the request is refused,
+#     and his client takes him off again.
+76.0 BSNetBookHold 2
+76.5 BSUIMount
+79.5 BSNetSee rr_book_none who=Saelis riding=0 mount=none mode=walking
+79.6 BSNetSeeWait rr_book_none
+79.8 BSNetRequests rr_book_refused mount.asked_Saelis=12 mount.refused_no_book_Saelis_since=1 mount.refused_waited_Saelis_since=1 mount.taken_own_Saelis_since=0
+#  g) His book held for 0.5 s, and his own call for a mount not his (the horse): it waits, his book comes and says no
+#     (refused_waited: refused out of the wait, not as it came).
+80.0 BSNetBookHold 0.5
+80.5 BSNetCheat ride RidingHorse
+82.0 BSNetRequests rr_book_not_his mount.asked_Saelis=13 mount.refused_not_his_Saelis_since=1 mount.refused_waited_Saelis_since=1 mount.taken_own_Saelis_since=0 mount.taken_test_Saelis_since=0 mount.taken_waited_Saelis_since=0
+82.2 BSNetSee rr_still3 who=Saelis riding=0 mount=none mode=walking
+82.3 BSNetSeeWait rr_still3
+#  h) A mount the stable does not have: refused as the server's own rule (refused_basic), and still counted as asked.
+83.0 BSNetCheat ride NoSuchMount
+84.5 BSNetRequests rr_basic mount.asked_Saelis=14 mount.refused_basic_Saelis_since=1 mount.refused_waited_Saelis_since=0 mount.taken_own_Saelis_since=0 mount.taken_test_Saelis_since=0
+84.7 BSNetSee rr_still4 who=Saelis riding=0 mount=none mode=walking
+84.8 BSNetSeeWait rr_still4
+#  i) The step aside kept with a request that waits for his book: his client sends no moves (BSNetMoves stop), so the
+#     server still has him where he stood when his book comes. It then makes the step his client made, once (step_made),
+#     and has him at its end (y=49109, 75 cm from y=49035) on the boar. His place just before is checked too.
+85.2 BSNetSeeServer rr_step_before who=Saelis riding=0 y_over=49015 y_under=49055
+85.5 BSNetBookHold 0.5
+86.0 BSNetMoves stop
+86.5 BSUIMount
+88.5 BSNetSeeServer rr_step_made who=Saelis riding=1 mount=WarBoar y_over=49095 y_under=49125
+88.7 BSNetRequests rr_step mount.asked_Saelis=15 mount.taken_own_Saelis_since=1 mount.taken_waited_Saelis_since=1 mount.step_made_Saelis_since=1
+89.0 BSNetMoves send
+91.0 BSNetSee rr_step_after who=Saelis riding=1 mount=WarBoar
+91.1 BSNetSeeWait rr_step_after
+91.4 BSUIMount
+94.0 BSNetSee rr_off9 who=Saelis riding=0 mount=none mode=walking
+94.1 BSNetSeeWait rr_off9
+#  j) In a fight (the server hurts him a little): his own call is refused, as single player refuses it. 6 s after the
+#     blow the fight is over, and the same call is taken.
+95.0 BSNetHurt self 5
+96.5 BSNetCheat ride WarBoar
+98.0 BSNetRequests rr_fight mount.asked_Saelis=16 mount.refused_fight_Saelis_since=1 mount.taken_own_Saelis_since=0 mount.refused_waited_Saelis_since=0
+98.2 BSNetSee rr_still5 who=Saelis riding=0 mount=none mode=walking
+98.3 BSNetSeeWait rr_still5
+104.0 BSNetCheat ride WarBoar
+105.5 BSNetSeeServer rr_fight_over who=Saelis riding=1 mount=WarBoar
+105.7 BSNetRequests rr_after_fight mount.asked_Saelis=17 mount.taken_own_Saelis_since=1 mount.refused_fight_Saelis_since=0
+106.2 BSNetCheat rideoff
+108.0 BSNetSee rr_off10 who=Saelis riding=0 mount=none
+108.1 BSNetSeeWait rr_off10
+#  k) A fight that begins while a request waits: his book is held for 0.8 s, he asks, and 0.2 s later the server hurts
+#     him. When his book comes the request is refused for the fight, out of the wait. (That it was out of the wait is
+#     judged on a clean line only: a lost packet can bring the request after the blow, and then it is refused as it comes.)
+109.0 BSNetBookHold 0.8
+109.5 BSNetCheat ride WarBoar
+109.7 BSNetHurt self 5
+111.5 BSNetRequests rr_fight_waits mount.asked_Saelis=18 mount.refused_fight_Saelis_since=1 mount.refused_waited_Saelis_clean_since=1 mount.taken_own_Saelis_since=0 mount.taken_waited_Saelis_since=0
+111.7 BSNetSee rr_still6 who=Saelis riding=0 mount=none mode=walking
+111.8 BSNetSeeWait rr_still6
+113.0 BSNetStartTogether 2
+114.0 quit

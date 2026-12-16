@@ -1,0 +1,104 @@
+# Read: every BSSwayExpect line ends in yes (a NO is an error line too).
+1.0 BSSwayLog 1
+1.2 BSBody dark_elf f
+1.6 BSGear cl_mage 1
+1.8 BSSwayCam 100 300 150 135
+2.2 BSSwayMark
+2.8 BSSwayStatus
+2.9 BSSwayExpect hair live 1 1
+3.0 BSSwayExpect cloak live 0 0
+3.2 shot anim_sway_hair_01_stand_side
+3.5 BSSwayMark
+3.6 BSDrive 1 0 0 3.0
+5.5 BSSlomo 0.1
+5.52 shot anim_sway_hair_02_run_side
+5.60 shot anim_sway_hair_03_run_side
+5.66 BSSwayStatus
+5.67 BSSwayExpect hair lag_max 1 40
+5.70 BSSlomo 1
+6.56 BSSlomo 0.1
+6.70 shot anim_sway_hair_04_stop_010
+6.90 shot anim_sway_hair_05_stop_030
+7.00 BSSlomo 1
+9.0 BSSwayStatus
+9.1 BSSwayExpect hair rest 0 1.5
+9.3 shot anim_sway_hair_06_rest_side
+9.5 BSSwayMark
+9.6 BSDrive 1 0 0 2.5
+10.8 BSJump
+11.05 BSSlomo 0.1
+11.20 shot anim_sway_hair_07_jump_top
+11.30 BSSlomo 1
+14.0 BSSwayExpect hair rest 0 1.5
+# ---- a warden of the Watch: a townsman's body with the cloak. From the level's start again: two runs on, the
+# level's wall stands between the side camera and him.
+14.6 BSTeleport 0 0 100 0
+15.0 BSSwayMesh TownWardenHumanM/SK_TownWardenHumanM
+15.4 BSSwayCam 90 430 110 100
+15.6 BSSwayMark
+16.2 BSSwayStatus
+16.3 BSSwayExpect cloak live 1 1
+16.5 shot anim_sway_hair_08_warden_stand
+17.0 BSSwayMark
+17.1 BSDrive 1 0 0 3.0
+19.0 BSSlomo 0.1
+19.02 shot anim_sway_hair_09_warden_run
+19.10 shot anim_sway_hair_10_warden_run
+19.16 BSSwayStatus
+19.17 BSSwayExpect cloak lag_max 4 60
+19.20 BSSlomo 1
+20.06 BSSlomo 0.1
+20.30 shot anim_sway_hair_11_warden_stop_020
+20.60 shot anim_sway_hair_12_warden_stop_050
+20.70 BSSlomo 1
+22.6 BSSwayStatus
+22.7 BSSwayExpect cloak rest 0 1.5
+22.8 BSSwayExpect cloak deep_max 0 10
+# ---- the draconid warden: the cape and the tail on one body (the assembly check's find, 21 Nov: the tail passed
+# through the cape, and still does: nothing lies along the tail for the cape to keep off; the recipe is in ANIM2.md).
+22.9 BSTeleport 0 0 100 0
+23.0 BSSwayMesh TownWardenDraconidM/SK_TownWardenDraconidM
+23.4 BSSwayMark
+24.0 BSSwayStatus
+24.1 BSSwayExpect cloak live 1 1
+24.2 BSSwayExpect tail live 1 1
+24.3 shot anim_sway_hair_13_warden_draconid_stand
+24.5 BSSwayCam 180 430 150 100
+24.9 shot anim_sway_hair_14_warden_draconid_behind
+25.1 BSSwayCam 90 430 110 100
+25.3 BSDrive 1 0 0 2.5
+27.0 BSSlomo 0.1
+27.02 shot anim_sway_hair_15_warden_draconid_run
+27.10 BSSlomo 1
+30.0 BSSwayExpect cloak rest 0 1.5
+# the tail's first two bones lie inside the pelvis' capsule by the mesh's make: the tail keeps off the body from Tail3
+# on (collide_from), so nothing holds it off its place and it comes to rest
+30.1 BSSwayExpect tail rest 0 1.5
+30.15 BSSwayStatus
+30.2 BSSwayExpect cloak deep_max 0 10
+30.25 BSSwayExpect tail offset 0 3
+# ---- the same warden from behind: a walk, a run, the stop, at rest
+30.3 BSTeleport 0 0 100 0
+30.4 BSSwayCam 180 400 170 95
+30.6 BSSwayMark
+30.7 BSDrive 0.35 0 0 1.6
+31.9 shot anim_sway_hair_16_warden_draconid_walk_behind
+32.4 BSDrive 1 0 0 2.6
+34.0 BSSlomo 0.1
+34.02 shot anim_sway_hair_17_warden_draconid_run_behind
+34.12 shot anim_sway_hair_18_warden_draconid_run_behind
+34.22 shot anim_sway_hair_19_warden_draconid_run_behind
+34.3 BSSlomo 1
+34.96 BSSlomo 0.1
+35.1 shot anim_sway_hair_20_warden_draconid_stop_010
+35.3 shot anim_sway_hair_21_warden_draconid_stop_030
+35.4 BSSlomo 1
+37.6 BSSwayStatus
+37.7 BSSwayExpect cloak rest 0 1.5
+37.8 BSSwayExpect tail rest 0 1.5
+37.9 BSSwayExpect cloak deep_max 0 10
+38.0 shot anim_sway_hair_22_warden_draconid_rest_behind
+38.1 BSSwayCam 135 400 130 95
+38.6 shot anim_sway_hair_23_warden_draconid_rest_quarter
+38.8 BSSwayCam 0 0 0 0
+39.2 quit

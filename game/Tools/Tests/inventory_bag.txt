@@ -1,0 +1,130 @@
+1.0 BSCombatLog 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 215 -24
+1.5 BSCombatClass cl_knight
+2.0 BSBagItems
+
+# ---- A new hero: an empty bag of twenty slots, no silver, his class's sword and shield.
+2.2 BSBag
+2.3 BSBagExpect used 0
+2.3 BSBagExpect slots 20
+2.3 BSBagExpect silver 0
+2.3 BSBagExpect worn.main_hand it_watchmans_sword
+2.3 BSBagExpect worn.off_hand it_watchmans_shield
+
+# ---- Stacks: 25 tusks are a stack of 20 and one of 5; a quest's three baskets share a slot; a thing the design has not is refused.
+3.0 BSBagGive it_boar_tusk 25
+3.1 BSBagGive it_reeves_letter 1
+3.2 BSBagGive it_supper_basket 3
+3.3 BSBagExpect count.it_boar_tusk 25
+3.3 BSBagExpect used 4
+3.4 BSBagGive it_no_such_thing 2
+3.5 BSBagExpect used 4
+
+# ---- A drag: the five to an empty slot, then the twenty onto them (fifteen go over, five stay). Two thrown away, four taken.
+4.0 BSBagMove 1 6
+4.1 BSBagMove 0 6
+4.2 BSBag
+4.3 BSBagDrop 0 2
+4.4 BSBagTake it_boar_tusk 4
+4.5 BSBagExpect count.it_boar_tusk 19
+4.6 BSBagTake it_supper_basket 3
+4.7 BSBagExpect used 3
+
+# ---- Coin: thirty in, fifty out is refused, twelve out.
+5.0 BSBagMoney 30
+5.1 BSBagMoney -50
+5.2 BSBagExpect silver 30
+5.3 BSBagMoney -12
+5.4 BSBagExpect silver 18
+
+# ---- Loot: Grandmother Tusk always carries her tusk and a hide; both are in the bag when she falls.
+6.0 BSCombatSpawn cr_grandmother_tusk 300 0
+7.0 BSCombatTargetNearest cr_grandmother_tusk 3000
+7.1 BSCombatFaceTarget
+7.2 BSCombatTargetHealth 1
+7.4 BSCombatUse 1
+9.0 BSBagExpect count.it_grandmothers_tusk 1
+9.0 BSBagExpect count.it_bristle_hide 1
+9.2 BSCombatClear
+9.3 BSCombatEscape
+
+# ---- A full bag: 400 whetstones fill the fifteen empty slots and 100 wait; two flasks of oil wait behind them and are
+# ---- counted as his all the same. Taking 100 whetstones takes the waiting ones; throwing the letter away makes room
+# ---- for the oil, which goes in by itself.
+10.0 BSUIWindow bag 1
+10.2 BSBagGive it_whetstone 400
+10.3 BSBagExpect used 20
+10.3 BSBagExpect waiting 100
+10.4 BSBagGive it_lamp_oil 2
+10.5 BSBagExpect waiting 102
+10.5 BSBagExpect count.it_lamp_oil 2
+10.5 BSBagExpect room.it_lamp_oil 0
+11.5 shot inventory_bag_01_full
+11.8 BSBagTake it_whetstone 100
+11.9 BSBagExpect waiting 2
+12.0 BSBagDrop 2 1
+12.1 BSBagExpect waiting 0
+12.1 BSBagExpect count.it_lamp_oil 2
+12.1 BSBagExpect used 20
+12.2 BSBag
+
+# ---- Using. A draught heals 40 at once and then waits a minute; at full health it is not needed.
+13.0 BSBagTake it_whetstone 300
+13.1 BSBagGive it_minor_mending_draught 2
+13.2 BSBagGive it_millwheel_loaf 2
+13.3 BSBagGive it_glade_cider 1
+13.35 BSCombatHealth 999
+13.4 BSBagUse it_minor_mending_draught NotNeeded
+13.5 BSBagUse it_boar_tusk NotUsable
+14.0 BSCombatHealth 40
+14.0 BSBagUse it_minor_mending_draught Done
+14.0 BSBagExpect health 64
+14.1 BSBagUse it_minor_mending_draught OnCooldown
+14.1 BSBagExpect cooling.it_minor_mending_draught 1
+14.1 BSBagExpect count.it_minor_mending_draught 1
+14.2 BSBagUse it_glade_cider Done
+14.3 BSBagExpect count.it_glade_cider 0
+# A loaf gives his health back over ten seconds (the log says how much a second), and stops when he is whole.
+15.0 BSCombatHealth 20
+15.0 BSBagUse it_millwheel_loaf Done
+15.1 BSBagExpect count.it_millwheel_loaf 1
+17.0 BSCombatStatus
+21.0 BSBagExpect health 100
+# In a fight a loaf is refused.
+21.2 BSCombatSpawn cr_furrow_boar 300 0
+22.2 BSCombatTargetNearest cr_furrow_boar 3000
+22.3 BSCombatFaceTarget
+22.4 BSCombatUse 1
+23.0 BSCombatHealth 60
+23.0 BSBagUse it_millwheel_loaf InCombat
+23.1 BSBagExpect count.it_millwheel_loaf 1
+23.3 BSCombatClear
+23.4 BSCombatEscape
+
+# ---- The Traveller's Pack: opened, the bag has 48 slots; a second pack is not needed.
+24.0 BSBagGive it_travellers_pack 2
+24.1 BSBagUse it_travellers_pack Done
+24.2 BSBagExpect slots 48
+24.3 BSBagUse it_travellers_pack NotNeeded
+24.4 BSBagExpect count.it_travellers_pack 1
+24.5 BSBag
+25.5 shot inventory_bag_02_after_the_pack
+
+# ---- The save's section: written, reset to a new hero's, read back: the same again. Then a section full of mistakes.
+26.0 BSBagSaveRoundTrip
+26.2 BSBagExpect slots 48
+26.2 BSBagExpect silver 18
+26.2 BSBagExpect count.it_boar_tusk 19
+26.2 BSBagExpect worn.off_hand it_watchmans_shield
+26.5 BSBagSaveRubbish
+26.6 BSBag
+26.7 BSBagExpect silver 0
+26.7 BSBagExpect slots 20
+26.7 BSBagExpect count.it_whetstone 45
+26.7 BSBagExpect worn.hands it_fieldhands_gloves
+# A weapon his class cannot wield goes to the bag, and his class's start weapon takes the hand (weapons-001: nobody is
+# left empty-handed).
+26.7 BSBagExpect worn.main_hand it_watchmans_sword
+26.7 BSBagExpect count.it_shardglass_bow 1
+27.5 quit

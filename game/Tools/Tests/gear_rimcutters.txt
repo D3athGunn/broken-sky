@@ -1,0 +1,86 @@
+# Read: three lines 'Creatures: <id> holds ...' (the lookout's twice: crossbow, bolt), never NO SUCH SOCKET; every
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+0.80 BSCombatLevel 8
+0.90 BSCombatHealth 9999
+1.00 BSTeleport -6000 0 100 0
+1.20 BSCombatAuto 0
+# ---- the lookout: 11 m off, it opens with its shot (1 s of aim), then every 7 s
+1.60 BSCombatSpawn cr_rimcutter_lookout 1100 0
+2.60 BSCombatWatch cr_rimcutter_lookout 360 135 -2
+2.70 shot gear_rim_1_lookout_01_stands_bolt_on
+2.80 BSQuestShotWhen tell:ab_lookouts_shot gear_rim_1_lookout_02_aims_bolt_on
+2.90 BSQuestShotWhen blow:ab_lookouts_shot:0.25 gear_rim_1_lookout_03_shot_bolt_away
+3.00 BSCombatTargetNearest cr_rimcutter_lookout 3000
+3.10 BSCombatGather cr_rimcutter_lookout 3000
+7.50 BSCombatWatch cr_rimcutter_lookout 360 135 -2
+7.70 shot gear_rim_1_lookout_04_between_shots_bolt_back
+8.00 BSCombatWatch cr_rimcutter_lookout 300 60 4
+8.20 BSQuestShotWhen tell:ab_lookouts_shot gear_rim_1_lookout_05_aims_from_its_right
+8.30 BSQuestShotWhen blow:ab_lookouts_shot:0.25 gear_rim_1_lookout_06_shot_from_its_right
+16.00 BSCombatWatch cr_rimcutter_lookout 250 110 6
+16.20 BSQuestShotWhen tell:ab_lookouts_shot gear_rim_1_lookout_07_aims_near
+16.30 BSQuestShotWhen blow:ab_lookouts_shot:0.0 gear_rim_1_lookout_08_looses_near
+24.00 BSCombatStatus
+24.20 BSCombatClear
+# ---- the chiseler: the pick on his shoulder standing and walking in, in both hands through the swing
+24.60 BSCombatHealth 9999
+24.80 BSCombatSpawn cr_rimcutter_chiseler 900 0
+26.00 BSCombatWatch cr_rimcutter_chiseler 400 120 -2
+26.30 shot gear_rim_2_chiseler_01_stands_pick_shouldered
+26.40 BSCombatWatch cr_rimcutter_chiseler 400 240 -2
+26.70 shot gear_rim_2_chiseler_02_stands_from_his_right
+27.10 BSCombatTargetNearest cr_rimcutter_chiseler 3000
+27.20 BSCombatGather cr_rimcutter_chiseler 3000
+27.90 BSCombatWatch cr_rimcutter_chiseler 400 120 -2
+28.10 shot gear_rim_2_chiseler_03_walks_in
+32.00 BSCombatWatch cr_rimcutter_chiseler 420 120 -2
+32.20 BSQuestShotWhen tell:ab_pick_swing gear_rim_2_chiseler_04_tell
+32.30 BSQuestShotWhen blow:ab_pick_swing:0.0 gear_rim_2_chiseler_05_blow
+40.00 BSCombatWatch cr_rimcutter_chiseler 420 240 -2
+40.20 BSSlomo 0.25
+40.30 shot gear_rim_2_chiseler_seq_01
+40.50 shot gear_rim_2_chiseler_seq_02
+40.70 shot gear_rim_2_chiseler_seq_03
+40.90 shot gear_rim_2_chiseler_seq_04
+41.10 shot gear_rim_2_chiseler_seq_05
+41.30 shot gear_rim_2_chiseler_seq_06
+41.50 shot gear_rim_2_chiseler_seq_07
+41.70 shot gear_rim_2_chiseler_seq_08
+41.90 shot gear_rim_2_chiseler_seq_09
+42.10 shot gear_rim_2_chiseler_seq_10
+42.30 shot gear_rim_2_chiseler_seq_11
+42.50 shot gear_rim_2_chiseler_seq_12
+42.70 BSSlomo 1
+50.00 BSCombatStatus
+50.20 BSCombatClear
+# ---- Foreman Brugga: the sledgehammer
+50.60 BSCombatHealth 9999
+50.80 BSCombatSpawn cr_foreman_brugga 900 0
+51.60 BSCombatWatch cr_foreman_brugga 430 120 -2
+51.80 shot gear_rim_3_brugga_01_comes_sledge_shouldered
+52.40 BSCombatTargetNearest cr_foreman_brugga 3000
+52.50 BSCombatGather cr_foreman_brugga 3000
+56.00 BSCombatWatch cr_foreman_brugga 430 120 -2
+56.20 BSQuestShotWhen tell:ab_sledge_swing gear_rim_3_brugga_02_tell
+56.30 BSQuestShotWhen blow:ab_sledge_swing:0.0 gear_rim_3_brugga_03_blow
+64.00 BSCombatWatch cr_foreman_brugga 430 240 -2
+64.20 BSSlomo 0.25
+64.30 shot gear_rim_3_brugga_seq_01
+64.50 shot gear_rim_3_brugga_seq_02
+64.70 shot gear_rim_3_brugga_seq_03
+64.90 shot gear_rim_3_brugga_seq_04
+65.10 shot gear_rim_3_brugga_seq_05
+65.30 shot gear_rim_3_brugga_seq_06
+65.50 shot gear_rim_3_brugga_seq_07
+65.70 shot gear_rim_3_brugga_seq_08
+65.90 shot gear_rim_3_brugga_seq_09
+66.10 shot gear_rim_3_brugga_seq_10
+66.30 shot gear_rim_3_brugga_seq_11
+66.50 shot gear_rim_3_brugga_seq_12
+66.70 BSSlomo 1
+74.00 BSCombatStatus
+74.20 BSCombatClear
+74.40 BSCombatWatchOff
+75.00 quit

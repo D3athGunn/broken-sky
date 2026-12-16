@@ -1,0 +1,90 @@
+1.0 BSCombatLog 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 215 -24
+1.5 BSCombatClass cl_knight
+1.6 BSCombatLevel 1
+
+# ---- Ossenka, general goods: her wares, and nothing to pay with.
+2.0 BSVendor npc_ossenka
+2.1 BSVendorBuy npc_ossenka it_road_biscuit 1 TooPoor
+2.2 BSBagGive it_boar_tusk 6
+2.2 BSBagGive it_bristle_hide 2
+2.2 BSBagGive it_reeves_letter 1
+2.3 BSBagExpect sells.it_boar_tusk 2
+2.3 BSBagExpect sells.it_reeves_letter 0
+2.3 BSBagExpect sells.it_minor_mending_draught 2
+# Six tusks at 2 and a hide at 3: 15 silver. A quest's letter she will not take; a trainer is no vendor.
+2.4 BSVendorSell npc_ossenka it_boar_tusk -1 Done
+2.5 BSVendorSell npc_ossenka it_bristle_hide 1 Done
+2.6 BSBagExpect silver 15
+2.7 BSVendorSell npc_ossenka it_reeves_letter 1 NotSellable
+2.8 BSVendorSell npc_haathek it_bristle_hide 1 NotAVendor
+3.0 BSVendor npc_ossenka
+# Two draughts at 4 and three biscuits at 1: 4 silver left. Then too poor for two more and for the pack (18 silver since 20 Nov); cider is another stall's.
+3.1 BSVendorBuy npc_ossenka it_minor_mending_draught 2 Done
+3.2 BSVendorBuy npc_ossenka it_road_biscuit 3 Done
+3.3 BSVendorBuy npc_ossenka it_minor_mending_draught 2 TooPoor
+3.4 BSVendorBuy npc_ossenka it_travellers_pack 1 TooPoor
+3.5 BSVendorBuy npc_ossenka it_glade_cider 1 NotSold
+3.6 BSBagExpect silver 4
+3.6 BSBagExpect count.it_road_biscuit 3
+3.6 BSBagExpect count.it_minor_mending_draught 2
+# A draught sold back fetches half.
+3.8 BSVendorSell npc_ossenka it_minor_mending_draught 1 Done
+3.9 BSBagExpect silver 6
+# A full bag: the smith's shield is refused and the silver stays.
+4.0 BSBagMoney 100
+4.1 BSBagGive it_whetstone 400
+4.2 BSVendorBuy npc_bolka it_watchmans_shield 1 BagFull
+4.3 BSBagExpect silver 106
+4.4 BSVendor npc_bolka
+4.5 BSBagTake it_whetstone 400
+4.6 BSVendorBuy npc_bolka it_watchmans_shield 1 Done
+4.7 BSBagExpect silver 98
+
+# ---- Haathek, the knights' trainer. At level 1 there is nothing to learn.
+5.0 BSTrainer npc_haathek Done
+5.1 BSTrainerLearn npc_haathek sk_ringing_blow LevelTooLow
+5.2 BSTrainerLearn npc_haathek sk_hew AlreadyKnown
+# A level gained in play: the level opens Ringing Blow, the trainer teaches it. Until then slot 3 is refused.
+5.4 BSCombatXp 100
+5.5 BSBagExpect level 2
+5.5 BSBagExpect known.sk_ringing_blow 0
+5.5 BSBagExpect teachable 1
+5.6 BSCombatSpawn cr_furrow_boar 260 0
+6.6 BSCombatTargetNearest cr_furrow_boar 3000
+6.7 BSCombatFaceTarget
+6.8 BSCombatUse 3
+# The archers' trainer teaches another class; a vendor teaches nobody.
+7.0 BSTrainer npc_tirenne OtherClass
+7.1 BSTrainerLearn npc_tirenne sk_ringing_blow OtherClass
+7.2 BSTrainerLearn npc_ossenka sk_ringing_blow NotATrainer
+7.3 BSTrainer npc_haathek Done
+7.4 BSTrainerLearn npc_haathek sk_ringing_blow Done
+7.5 BSBagExpect known.sk_ringing_blow 1
+7.5 BSBagExpect teachable 0
+7.6 BSTrainerLearn npc_haathek sk_ringing_blow AlreadyKnown
+7.7 BSCombatHealth 999
+7.75 BSCombatFaceTarget
+7.8 BSCombatUse 3
+9.5 BSCombatClear
+9.6 BSCombatEscape
+# Two more levels: Stand Fast opens at level 4, and "all" learns it.
+10.0 BSCombatXp 350
+10.1 BSBagExpect level 4
+10.1 BSBagExpect known.sk_stand_fast 0
+10.2 BSTrainerLearn npc_haathek all None
+10.3 BSBagExpect known.sk_stand_fast 1
+10.4 BSTrainer npc_haathek Done
+
+# ---- The save's section with all of this in it: written, reset, read back.
+11.0 BSCombatXp 40
+11.1 BSBagSave
+11.2 BSBagSaveRoundTrip
+11.3 BSBagExpect silver 98
+11.3 BSBagExpect xp 40
+11.3 BSBagExpect known.sk_ringing_blow 1
+11.3 BSBagExpect known.sk_stand_fast 1
+11.3 BSBagExpect count.it_watchmans_shield 1
+11.5 BSBag
+12.0 quit

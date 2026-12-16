@@ -1,0 +1,4749 @@
+{
+ "status": "designed, not in the game yet",
+ "about": "The zone's content by place. px is the zone map's pixel (1600 x 1000, north up, 2.5 m a pixel); cm is the same point in Unreal's world (X east, Y south). Heights come from the terrain. Where a place has plan_ref, the zone plan's own point wins.",
+ "regions": [
+  {
+   "id": "dawnglade",
+   "name": "Dawnglade"
+  },
+  {
+   "id": "riftway",
+   "name": "the Riftway"
+  },
+  {
+   "id": "skysteps",
+   "name": "the Skysteps"
+  },
+  {
+   "id": "highcrown",
+   "name": "Highcrown"
+  }
+ ],
+ "viewpoints": [
+  {
+   "id": 1,
+   "place": "pl_dawnglade_square",
+   "beat": "Arrival. The square, people of every race, the fountain; Highcrown far away over the roofs."
+  },
+  {
+   "id": 2,
+   "place": "pl_rimside_camp",
+   "beat": "The first stop on the Riftway. The rift on the right, the tower ahead on its crag, the camp, wyrmlings on the shelf."
+  },
+  {
+   "id": 3,
+   "place": "pl_long_look",
+   "beat": "The first ride: up the trail from the village to the ledge. Ilyra's spyglass shows the whole road still to ride."
+  },
+  {
+   "id": 4,
+   "place": "pl_kestrel_pass",
+   "beat": "The reveal, and the fight for the tower beside it. The beacon is lit here."
+  },
+  {
+   "id": 5,
+   "place": "pl_lamplighters_camp",
+   "beat": "The last camp. The taper is handed over and the climb begins."
+  },
+  {
+   "id": 6,
+   "place": "pl_falls_bridge",
+   "beat": "The arrival. The sixth lamp, the bridge above the fall, the open gate."
+  },
+  {
+   "id": 7,
+   "place": "pl_landing_green",
+   "beat": "The glide home from the Leap, over the rift and the Riftway, down to the green by the stable."
+  }
+ ],
+ "places": [
+  {
+   "id": "pl_valley_gate",
+   "name": "Valley Gate",
+   "region": "dawnglade",
+   "kind": "gate",
+   "px": [
+    186,
+    728
+   ],
+   "cm": [
+    -153500,
+    57000
+   ],
+   "radius_cm": 800,
+   "what": "A timber arch at the village's west edge where the road from Oldcraft's valley comes in. The hero arrives here, facing east: the square ahead, Highcrown far beyond the roofs.",
+   "proposal": "The zone plan has no arrival road yet. See roads.valley_road.",
+   "who": [
+    "npc_hegga"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_valley_gate"
+   ]
+  },
+  {
+   "id": "pl_dawnglade_square",
+   "name": "Dawnglade Square",
+   "region": "dawnglade",
+   "kind": "square",
+   "px": [
+    250,
+    710
+   ],
+   "cm": [
+    -137500,
+    52500
+   ],
+   "radius_cm": 2200,
+   "what": "The cobbled square, viewpoint 1. The Riftway starts here and leaves east over the stream bridge.",
+   "plan_ref": "places.dawnglade_square",
+   "viewpoint": 1,
+   "who": [
+    "npc_bram",
+    "npc_hulma"
+   ],
+   "objects": [
+    "ob_notice_board"
+   ],
+   "signs": [
+    "sg_square_post",
+    "sg_notice_board"
+   ]
+  },
+  {
+   "id": "pl_five_hands_fountain",
+   "name": "Five Hands Fountain",
+   "region": "dawnglade",
+   "kind": "landmark",
+   "px": [
+    246,
+    707
+   ],
+   "cm": [
+    -138500,
+    51750
+   ],
+   "radius_cm": 500,
+   "what": "A stone fountain: five hands, one carved by each people, hold up one bowl. The meeting spot. AI players sit on its rim and dance on it.",
+   "spots": {
+    "rim": "the low wall round the basin: sitting and dancing",
+    "steps": "the two steps on the south side: standing in groups"
+   },
+   "who": [
+    "npc_maera",
+    "npc_saevan"
+   ],
+   "objects": [
+    "ob_fountain_bowl"
+   ],
+   "signs": []
+  },
+  {
+   "id": "pl_sixth_chair",
+   "name": "The Sixth Chair",
+   "region": "dawnglade",
+   "kind": "inn",
+   "px": [
+    246,
+    688
+   ],
+   "cm": [
+    -138500,
+    47000
+   ],
+   "radius_cm": 1200,
+   "stand_cm": [
+    -138155,
+    49900
+   ],
+   "stand_yaw": -90,
+   "what": "The inn on the north side of the square, the biggest house in the village. Five carved chairs and a plain sixth stand by the hearth.",
+   "plan_ref": "massing.houses[7]",
+   "services": [
+    "food and drink",
+    "a place to sit",
+    "the tale of the broken sky"
+   ],
+   "spots": {
+    "hearth": "the six chairs",
+    "benches": "the long tables",
+    "door_step": "outside, under the sign"
+   },
+   "who": [
+    "npc_hobrek",
+    "npc_wenna",
+    "npc_jhaveth",
+    "npc_nell"
+   ],
+   "objects": [
+    "ob_sixth_chair"
+   ],
+   "signs": [
+    "sg_sixth_chair"
+   ]
+  },
+  {
+   "id": "pl_reeves_house",
+   "name": "Reeve's House",
+   "region": "dawnglade",
+   "kind": "building",
+   "px": [
+    232,
+    688
+   ],
+   "cm": [
+    -142000,
+    47000
+   ],
+   "radius_cm": 700,
+   "what": "Reeve Maera's house beside the inn, with the village roll kept in its front room. Closed; she works at the fountain.",
+   "plan_ref": "massing.houses[5]",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_bannerhouse",
+   "name": "The Bannerhouse",
+   "region": "dawnglade",
+   "kind": "guild hall",
+   "px": [
+    222,
+    716
+   ],
+   "cm": [
+    -144500,
+    54000
+   ],
+   "radius_cm": 1100,
+   "what": "The guild hall on the west side of the square. Every guild's banner hangs from its beams, and the ledger lies open on a desk inside.",
+   "plan_ref": "massing.houses[6]",
+   "services": [
+    "found a guild",
+    "join a guild",
+    "guild banners and tabards",
+    "cloth mending"
+   ],
+   "spots": {
+    "steps": "the front steps, where recruiters stand",
+    "hall": "inside, under the banners"
+   },
+   "who": [
+    "npc_orelle",
+    "npc_yrvane"
+   ],
+   "objects": [
+    "ob_guild_ledger"
+   ],
+   "signs": [
+    "sg_bannerhouse"
+   ]
+  },
+  {
+   "id": "pl_market_row",
+   "name": "Market Row",
+   "region": "dawnglade",
+   "kind": "market",
+   "px": [
+    254,
+    720
+   ],
+   "cm": [
+    -136500,
+    55000
+   ],
+   "radius_cm": 2000,
+   "what": "Five stalls along the square's south-east side, between the cobbles and the mill stream: three kept by villagers, two left open for AI players who trade.",
+   "services": [
+    "general goods",
+    "food",
+    "shard charms"
+   ],
+   "spots": {
+    "stalls": "in front of the stalls",
+    "stream_wall": "the low wall by the water, where traders stand"
+   },
+   "who": [
+    "npc_ossenka",
+    "npc_alder",
+    "npc_kazrith"
+   ],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_softhammers_forge",
+   "name": "Softhammer's Forge",
+   "region": "dawnglade",
+   "kind": "smithy",
+   "px": [
+    238,
+    730
+   ],
+   "cm": [
+    -140500,
+    57500
+   ],
+   "radius_cm": 800,
+   "what": "An open-fronted forge south of the square. Repairs, whetstones and bowstrings.",
+   "plan_ref": "massing.houses[8]",
+   "services": [
+    "repairs",
+    "supplies"
+   ],
+   "who": [
+    "npc_bolka"
+   ],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_the_yard",
+   "name": "The Yard",
+   "region": "dawnglade",
+   "kind": "training yard",
+   "px": [
+    216,
+    737
+   ],
+   "cm": [
+    -146000,
+    59250
+   ],
+   "radius_cm": 1500,
+   "what": "A fenced yard with five practice dummies and an archery butt in the village's south-west corner. The five class trainers stand here.",
+   "plan_ref": "between massing.houses[2] and massing.houses[12]",
+   "services": [
+    "class trainers"
+   ],
+   "spots": {
+    "dummies": "the five practice dummies"
+   },
+   "who": [
+    "npc_haathek",
+    "npc_tirenne",
+    "npc_vorzen",
+    "npc_edda",
+    "npc_zorna"
+   ],
+   "objects": [
+    "ob_training_dummy"
+   ],
+   "signs": [
+    "sg_the_yard"
+   ]
+  },
+  {
+   "id": "pl_stream_bridge",
+   "name": "Stream Bridge",
+   "region": "dawnglade",
+   "kind": "bridge",
+   "px": [
+    272,
+    710
+   ],
+   "cm": [
+    -132000,
+    52500
+   ],
+   "radius_cm": 1500,
+   "what": "The small stone bridge where the Riftway crosses the mill stream.",
+   "plan_ref": "places.dawnglade_stream_bridge",
+   "who": [
+    "npc_kessith",
+    "npc_thiira"
+   ],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_long_look_trailhead",
+   "name": "The Trailhead",
+   "region": "dawnglade",
+   "kind": "landmark",
+   "px": [
+    236.8,
+    670.8
+   ],
+   "cm": [
+    -140800,
+    42700
+   ],
+   "radius_cm": 800,
+   "what": "Behind the Old Wheel, where the footpath to the Long Look leaves the village: a stile, a signpost, and Ysren sitting on his crate.",
+   "plan_ref": "splines.ledge_trail[0]",
+   "who": [
+    "npc_ysren"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_trailhead"
+   ]
+  },
+  {
+   "id": "pl_old_wheel",
+   "name": "The Old Wheel",
+   "region": "dawnglade",
+   "kind": "water mill",
+   "px": [
+    236,
+    666
+   ],
+   "cm": [
+    -141000,
+    41500
+   ],
+   "radius_cm": 900,
+   "what": "The water mill at the weir, north of the village. Its wheel has turned since before the sky broke.",
+   "plan_ref": "places.water_mill",
+   "who": [
+    "npc_tobin"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_old_wheel"
+   ]
+  },
+  {
+   "id": "pl_tall_sails",
+   "name": "The Tall Sails",
+   "region": "dawnglade",
+   "kind": "windmill",
+   "px": [
+    188,
+    690
+   ],
+   "cm": [
+    -153000,
+    47500
+   ],
+   "radius_cm": 900,
+   "what": "The windmill on its knoll west of the village. The glide home steers by it.",
+   "plan_ref": "places.windmill",
+   "who": [
+    "npc_dursh"
+   ],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_oswins_stable",
+   "name": "Oswin's Stable",
+   "region": "dawnglade",
+   "kind": "stable",
+   "px": [
+    308,
+    693
+   ],
+   "cm": [
+    -123000,
+    48250
+   ],
+   "radius_cm": 1200,
+   "what": "The stable and its paddock east of the stream, by the road out of the village. One of each of the six mounts stands in the paddock.",
+   "plan_ref": "places.stable",
+   "services": [
+    "the first mount",
+    "change mount, free"
+   ],
+   "spots": {
+    "paddock_rail": "the rail on the paddock's south side",
+    "yard": "the mounting yard by the road"
+   },
+   "who": [
+    "npc_oswin",
+    "npc_kiiren"
+   ],
+   "objects": [
+    "ob_paddock_gate",
+    "ob_ride_post"
+   ],
+   "signs": [
+    "sg_stable"
+   ]
+  },
+  {
+   "id": "pl_riftway_gate",
+   "name": "Riftway Gate",
+   "region": "dawnglade",
+   "kind": "gate",
+   "px": [
+    304,
+    701.7
+   ],
+   "cm": [
+    -124000,
+    50425
+   ],
+   "radius_cm": 600,
+   "what": "Two stone posts and a lantern arch on the Riftway at the village's east edge. Races to Rimside Camp start here.",
+   "who": [
+    "npc_ithren",
+    "npc_road_warden"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_riftway_gate"
+   ]
+  },
+  {
+   "id": "pl_landing_green",
+   "name": "Landing Green",
+   "region": "dawnglade",
+   "kind": "landmark",
+   "px": [
+    290,
+    688
+   ],
+   "cm": [
+    -127500,
+    47000
+   ],
+   "radius_cm": 1500,
+   "what": "A mown green west of Oswin's stable, north of the road, marked with a ring of white stones. The glide home ends here.",
+   "plan_ref": "places.glide_landing",
+   "viewpoint": 7,
+   "who": [],
+   "objects": [
+    "ob_landing_ring"
+   ],
+   "signs": [
+    "sg_landing_green"
+   ]
+  },
+  {
+   "id": "pl_pasture",
+   "name": "The Pasture",
+   "region": "dawnglade",
+   "kind": "field",
+   "px": [
+    296,
+    768
+   ],
+   "cm": [
+    -126000,
+    67000
+   ],
+   "radius_cm": 3000,
+   "what": "A fenced pasture south-east of the village, between the houses and the mill stream.",
+   "who": [
+    "npc_uumek"
+   ],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_barley_field",
+   "name": "The Barley Field",
+   "region": "dawnglade",
+   "kind": "field",
+   "px": [
+    340,
+    622
+   ],
+   "cm": [
+    -115000,
+    30500
+   ],
+   "radius_cm": 8000,
+   "what": "Hesta Marlow's barley, north of the Riftway. Half of it is furrowed by boars.",
+   "plan_ref": "regions.field_north",
+   "who": [
+    "npc_hesta"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_barley"
+   ]
+  },
+  {
+   "id": "pl_west_field",
+   "name": "The West Field",
+   "region": "dawnglade",
+   "kind": "field",
+   "px": [
+    155,
+    785
+   ],
+   "cm": [
+    -161250,
+    71250
+   ],
+   "radius_cm": 5000,
+   "what": "Stubble west of the village. Sky shards lie in it, with Driftstones circling them.",
+   "plan_ref": "regions.field_west",
+   "who": [],
+   "objects": [
+    "ob_sky_shard"
+   ],
+   "signs": []
+  },
+  {
+   "id": "pl_south_field",
+   "name": "The South Field",
+   "region": "dawnglade",
+   "kind": "field",
+   "px": [
+    215,
+    850
+   ],
+   "cm": [
+    -146250,
+    87500
+   ],
+   "radius_cm": 4500,
+   "what": "Stubble south of the village, running down to the Low Wood. More shards, more Driftstones.",
+   "plan_ref": "regions.field_south",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_stream_field",
+   "name": "The Stream Field",
+   "region": "dawnglade",
+   "kind": "field",
+   "px": [
+    365,
+    790
+   ],
+   "cm": [
+    -108750,
+    72500
+   ],
+   "radius_cm": 4000,
+   "what": "A hay field the mill stream crosses on its way to the rift. Scenery: nothing to do here yet.",
+   "plan_ref": "regions.field_stream",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_low_wood_edge",
+   "name": "The Low Wood",
+   "region": "dawnglade",
+   "kind": "wood",
+   "px": [
+    236,
+    890
+   ],
+   "cm": [
+    -141000,
+    97500
+   ],
+   "radius_cm": 2500,
+   "what": "The edge of the wood in the south-west corner, where the clover grows. The lost lamb waits here.",
+   "plan_ref": "regions.dawn_wood",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_sweetgrass_meadow",
+   "name": "Sweetgrass Meadow",
+   "region": "dawnglade",
+   "kind": "meadow",
+   "px": [
+    400,
+    645
+   ],
+   "cm": [
+    -100000,
+    36250
+   ],
+   "radius_cm": 4000,
+   "what": "A low rise of long grass north of the Riftway, past the barley. Meadow Horses graze here.",
+   "plan_ref": "ground.hillocks[1]",
+   "who": [],
+   "objects": [
+    "ob_sweetgrass"
+   ],
+   "signs": []
+  },
+  {
+   "id": "pl_first_milestone",
+   "name": "The First Milestone",
+   "region": "riftway",
+   "kind": "landmark",
+   "px": [
+    350,
+    690.5
+   ],
+   "cm": [
+    -112500,
+    47625
+   ],
+   "radius_cm": 300,
+   "what": "A waist-high carved stone on the north side of the road. The turning point of the stable's practice lap.",
+   "who": [],
+   "objects": [],
+   "signs": [
+    "sg_milestone_1"
+   ]
+  },
+  {
+   "id": "pl_roadside_scrub",
+   "name": "Roadside Scrub",
+   "region": "riftway",
+   "kind": "wild",
+   "px": [
+    500,
+    625
+   ],
+   "cm": [
+    -75000,
+    31250
+   ],
+   "radius_cm": 3000,
+   "what": "Thorn and gorse north of the road. Furrow Boars root here, in sight of riders.",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_long_meadow",
+   "name": "The Long Meadow",
+   "region": "riftway",
+   "kind": "wild",
+   "px": [
+    470,
+    540
+   ],
+   "cm": [
+    -82500,
+    10000
+   ],
+   "radius_cm": 8000,
+   "what": "Open grass towards the mountains. A second herd of Meadow Horses, and room for them to gallop.",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_rimside_camp",
+   "name": "Rimside Camp",
+   "region": "riftway",
+   "kind": "camp",
+   "px": [
+    547,
+    627
+   ],
+   "cm": [
+    -63250,
+    31750
+   ],
+   "radius_cm": 1500,
+   "what": "The road wardens' camp at viewpoint 2, on the north side of the Riftway: three tents, a cook fire, a peddler's cart, a hitching rail.",
+   "viewpoint": 2,
+   "services": [
+    "food and supplies",
+    "a fire to sit at"
+   ],
+   "spots": {
+    "fire": "logs round the cook fire",
+    "rail": "the hitching rail by the road",
+    "signpost": "the signpost by the road, where races end"
+   },
+   "who": [
+    "npc_rugan",
+    "npc_tamsin",
+    "npc_saavi"
+   ],
+   "objects": [
+    "ob_camp_fire"
+   ],
+   "signs": [
+    "sg_rimside"
+   ]
+  },
+  {
+   "id": "pl_long_look",
+   "name": "The Long Look",
+   "region": "riftway",
+   "kind": "viewpoint",
+   "px": [
+    440,
+    318
+   ],
+   "cm": [
+    -90000,
+    -45500
+   ],
+   "radius_cm": 600,
+   "what": "The ledge on the western spur, viewpoint 3 and the key art's place, reached by the trail that climbs from Dawnglade along the hills. Ilyra's brass spyglass stands on a tripod near the edge.",
+   "plan_ref": "places.ledge",
+   "viewpoint": 3,
+   "spots": {
+    "edge": "the lip of the ledge: standing and sitting",
+    "glass": "beside the spyglass"
+   },
+   "who": [
+    "npc_ilyra"
+   ],
+   "objects": [
+    "ob_spyglass"
+   ],
+   "signs": []
+  },
+  {
+   "id": "pl_stag_rise",
+   "name": "Stag Rise",
+   "region": "riftway",
+   "kind": "wild",
+   "px": [
+    620,
+    470
+   ],
+   "cm": [
+    -45000,
+    -7500
+   ],
+   "radius_cm": 8000,
+   "what": "Rolling ground north of the road where Dapple Stags browse, far enough off to be shapes against the mountains.",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_strider_ground",
+   "name": "Strider Ground",
+   "region": "riftway",
+   "kind": "wild",
+   "px": [
+    640,
+    535
+   ],
+   "cm": [
+    -40000,
+    8750
+   ],
+   "radius_cm": 6000,
+   "what": "The plain north of the road where three Wild Rift Striders walk their circuit. They read as moving hills from the road.",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_grounded_rock",
+   "name": "The Grounded Rock",
+   "region": "riftway",
+   "kind": "landmark",
+   "px": [
+    665,
+    560
+   ],
+   "cm": [
+    -33750,
+    15000
+   ],
+   "radius_cm": 3500,
+   "what": "A floating rock that came down on a low rise north of the road. It lies tilted, its runestones still glowing; Greater Driftstones circle it and Cragback stands against it.",
+   "plan_ref": "ground.hillocks[5]",
+   "art": "a floating-rock mesh, grounded and cracked, about 25 m across",
+   "who": [],
+   "objects": [],
+   "signs": [
+    "sg_grounded_rock"
+   ]
+  },
+  {
+   "id": "pl_wyrmling_shelf",
+   "name": "The Wyrmling Shelf",
+   "region": "riftway",
+   "kind": "wild",
+   "px": [
+    640,
+    662
+   ],
+   "cm": [
+    -40000,
+    40500
+   ],
+   "radius_cm": 4500,
+   "what": "Flat sun-warmed rock between the road and the rift's rim, east of Rimside Camp. Cliff Wyrmlings bask here.",
+   "plan_ref": "ground.hillocks[6]",
+   "who": [],
+   "objects": [],
+   "signs": [
+    "sg_shelf_warning"
+   ]
+  },
+  {
+   "id": "pl_brasscrests_perch",
+   "name": "Brasscrest's Perch",
+   "region": "riftway",
+   "kind": "wild",
+   "px": [
+    722,
+    622
+   ],
+   "cm": [
+    -19500,
+    30500
+   ],
+   "radius_cm": 1500,
+   "what": "A knot of boulders on the rim further along. Old Brasscrest lies on the highest one.",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_pass_rocks",
+   "name": "The Pass Rocks",
+   "region": "riftway",
+   "kind": "wild",
+   "px": [
+    754.8,
+    565.6
+   ],
+   "cm": [
+    -11300,
+    16400
+   ],
+   "radius_cm": 2000,
+   "what": "Scree and boulders under the pass's north shoulder. Some of the rocks are Shade Lizards.",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_watch_post",
+   "name": "The Watch's Post",
+   "region": "riftway",
+   "kind": "camp",
+   "px": [
+    767.5,
+    576.6
+   ],
+   "cm": [
+    -8125,
+    19150
+   ],
+   "radius_cm": 700,
+   "what": "A lean-to, a brazier and a rack of spears on the north side of the road, just before the pass. Sergeant Corin holds it.",
+   "spots": {
+    "brazier": "round the brazier, where parties gather"
+   },
+   "who": [
+    "npc_corin",
+    "npc_shevra",
+    "npc_vethaan"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_kestrel_watch"
+   ]
+  },
+  {
+   "id": "pl_kestrel_pass",
+   "name": "Kestrel Pass",
+   "region": "riftway",
+   "kind": "viewpoint",
+   "px": [
+    790,
+    572
+   ],
+   "cm": [
+    -2500,
+    18000
+   ],
+   "radius_cm": 800,
+   "what": "The saddle where the road crosses the spur beside the tower, viewpoint 4: the Skysteps, the bridge, the city and the Great Fall open at once.",
+   "plan_ref": "places.watchtower_pass",
+   "viewpoint": 4,
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_kestrel_crag",
+   "name": "The Crag",
+   "region": "riftway",
+   "kind": "hostile camp",
+   "px": [
+    804,
+    588
+   ],
+   "cm": [
+    1000,
+    22000
+   ],
+   "radius_cm": 3200,
+   "what": "The watchtower's crag, taken by the Rimcutters: a lower ledge by the path, a middle ledge on the west flank, tents and a cook fire at the tower's foot. A path climbs to it from the pass.",
+   "plan_ref": "regions.watchtower_crag",
+   "on_crag": true,
+   "who": [],
+   "objects": [],
+   "signs": [
+    "sg_crag_path"
+   ]
+  },
+  {
+   "id": "pl_kestrel_watch",
+   "name": "Kestrel Watch",
+   "region": "riftway",
+   "kind": "tower",
+   "px": [
+    806,
+    594
+   ],
+   "cm": [
+    1500,
+    23500
+   ],
+   "radius_cm": 600,
+   "what": "The ruined grey watchtower on the rim. A broken stair inside still reaches the top, where the beacon's brazier stands without its lens.",
+   "plan_ref": "places.watchtower",
+   "on_crag": true,
+   "art": "a climbable inner stair and a brazier with a lens mount on the open top",
+   "who": [],
+   "objects": [
+    "ob_beacon_brazier"
+   ],
+   "signs": []
+  },
+  {
+   "id": "pl_lamplighters_camp",
+   "name": "Lamplighters' Camp",
+   "region": "skysteps",
+   "kind": "camp",
+   "px": [
+    938,
+    476
+   ],
+   "cm": [
+    34500,
+    -6000
+   ],
+   "radius_cm": 1200,
+   "what": "The last camp, at viewpoint 5 where the road ends and the steps begin: a lamp store, a tea stall, benches under the first trees.",
+   "viewpoint": 5,
+   "services": [
+    "food",
+    "lamp oil"
+   ],
+   "spots": {
+    "benches": "the benches facing the climb",
+    "fire": "the small fire by the lamp store"
+   },
+   "who": [
+    "npc_wystan",
+    "npc_vosha"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_skysteps_foot"
+   ]
+  },
+  {
+   "id": "pl_skysteps",
+   "name": "The Skysteps",
+   "region": "skysteps",
+   "kind": "path",
+   "px": [
+    993,
+    445
+   ],
+   "cm": [
+    48250,
+    -13750
+   ],
+   "radius_cm": 30000,
+   "what": "Five legs of mossy stone stairs and four hairpins through the wood, then the last rise to the bridge. Six lamps stand along it.",
+   "plan_ref": "splines.skysteps and splines.skysteps_top",
+   "who": [],
+   "objects": [
+    "ob_skysteps_lamp"
+   ],
+   "signs": []
+  },
+  {
+   "id": "pl_lantern_wood",
+   "name": "The Lantern Wood",
+   "region": "skysteps",
+   "kind": "wood",
+   "px": [
+    975,
+    450
+   ],
+   "cm": [
+    43750,
+    -12500
+   ],
+   "radius_cm": 15000,
+   "what": "The old wood the Skysteps climb through. Stags and hinds on its west side, Shade Lizards low on its south side.",
+   "plan_ref": "regions.skysteps_wood",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_oak_landing",
+   "name": "The Oak Landing",
+   "region": "skysteps",
+   "kind": "landmark",
+   "px": [
+    955,
+    423
+   ],
+   "cm": [
+    38750,
+    -19250
+   ],
+   "radius_cm": 500,
+   "what": "The second hairpin, under a very large oak. The third lamp stands behind the oak's trunk, a bench in front of it.",
+   "art": "one hero tree: an oak about twice the size of the wood's other trees",
+   "who": [
+    "npc_naethis"
+   ],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_falls_bridge",
+   "name": "The Falls Bridge",
+   "region": "skysteps",
+   "kind": "bridge",
+   "px": [
+    1092,
+    353
+   ],
+   "cm": [
+    73000,
+    -36750
+   ],
+   "radius_cm": 5000,
+   "what": "The arched stone bridge over the Crownwater just above the Great Fall, viewpoint 6. The sixth lamp stands at its west end.",
+   "plan_ref": "splines.bridge",
+   "viewpoint": 6,
+   "spots": {
+    "south_rail": "the rail on the downstream side, looking at the fall and down the rift",
+    "east_arch": "the dry arch at the east foot, between the bank and the first pier, where Dabney Driftwell lies"
+   },
+   "who": [
+    "npc_eloren",
+    "npc_dabney"
+   ],
+   "objects": [
+    "ob_dreambloom"
+   ],
+   "signs": [
+    "sg_falls_bridge"
+   ]
+  },
+  {
+   "id": "pl_great_fall",
+   "name": "The Great Fall",
+   "region": "skysteps",
+   "kind": "landmark",
+   "px": [
+    1094.56,
+    458.88
+   ],
+   "cm": [
+    73640,
+    -10280
+   ],
+   "radius_cm": 5000,
+   "what": "The one great waterfall: the Crownwater leaves the plateau and drops into the rift. Since light-005 (3 Dec 2026) the river bends over its last 35 m and meets the rim square, 12 m west-north-west of the old lip, and the fall leaves the lip at the river's full width, going the river's way.",
+   "plan_ref": "places.falls_lip",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_crownwater",
+   "name": "The Crownwater",
+   "region": "highcrown",
+   "kind": "river",
+   "px": [
+    1095,
+    320
+   ],
+   "cm": [
+    73750,
+    -45000
+   ],
+   "radius_cm": 3000,
+   "what": "The river out of the mountains that runs along Highcrown's west wall to the Great Fall.",
+   "plan_ref": "splines.river_plateau",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_west_gate",
+   "name": "West Gate",
+   "region": "highcrown",
+   "kind": "gate",
+   "px": [
+    1136,
+    351
+   ],
+   "cm": [
+    84000,
+    -37250
+   ],
+   "radius_cm": 800,
+   "what": "Highcrown's west gate, between two towers. It stands open.",
+   "plan_ref": "places.west_gate",
+   "who": [
+    "npc_vaenor",
+    "npc_gate_guard"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_west_gate"
+   ]
+  },
+  {
+   "id": "pl_gate_court",
+   "name": "Gate Court",
+   "region": "highcrown",
+   "kind": "square",
+   "px": [
+    1153.2,
+    347.1
+   ],
+   "cm": [
+    88300,
+    -38225
+   ],
+   "radius_cm": 2700,
+   "what": "The round paved square inside the gate. Until lap-001 (5 Dec 2026) the practice glide landed here.",
+   "plan_ref": "highcrown_layout.places.square",
+   "spots": {
+    "court": "the open paving",
+    "stair_foot": "the foot of the stair to the Wallwalk"
+   },
+   "who": [
+    "npc_vessaly",
+    "npc_zhaari"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_gate_court"
+   ]
+  },
+  {
+   "id": "pl_gate_street",
+   "name": "Gate Street",
+   "region": "highcrown",
+   "kind": "street",
+   "px": [
+    1176,
+    341.8
+   ],
+   "cm": [
+    94000,
+    -39550
+   ],
+   "radius_cm": 6500,
+   "what": "The avenue from Gate Court towards the spire, under blue and slate roofs, as far as the stair to the first terrace. The part of the city a player walks.",
+   "plan_ref": "highcrown_layout.places.avenue",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_wallwalk",
+   "name": "The Wallwalk",
+   "region": "highcrown",
+   "kind": "wall",
+   "px": [
+    1133,
+    336
+   ],
+   "cm": [
+    83250,
+    -41000
+   ],
+   "radius_cm": 2500,
+   "what": "The top of the west wall north of the gate, reached by a stair from Gate Court. The biggest view of the zone.",
+   "plan_ref": "highcrown_layout.places.wall_walk",
+   "art": "a stair from Gate Court up to the wall walk",
+   "spots": {
+    "parapet": "along the parapet, looking west"
+   },
+   "who": [
+    "npc_sylric"
+   ],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_practice_step",
+   "name": "The Practice Step",
+   "region": "highcrown",
+   "kind": "landmark",
+   "px": [
+    1134.9,
+    335.5
+   ],
+   "cm": [
+    83729,
+    -41125
+   ],
+   "radius_cm": 300,
+   "what": "A stone step on the wall's inner side, above Gate Court. First glides start here.",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_fledgling_green",
+   "name": "Fledgling Green",
+   "region": "highcrown",
+   "kind": "landmark",
+   "px": [
+    1076.0,
+    334.0
+   ],
+   "cm": [
+    69000,
+    -41500
+   ],
+   "radius_cm": 2000,
+   "what": "The open meadow across the river north-west of the Practice Step, below Highcrown's west wall. First Wind's practice glide lands here, in a ring of light on the grass with four standards round it; they stand only while that step is the hero's.",
+   "who": [],
+   "objects": [
+    "ob_glide_ring"
+   ],
+   "signs": []
+  },
+  {
+   "id": "pl_the_leap",
+   "name": "The Leap",
+   "region": "highcrown",
+   "kind": "landmark",
+   "px": [
+    1128,
+    328
+   ],
+   "cm": [
+    82000,
+    -43000
+   ],
+   "radius_cm": 400,
+   "what": "A worn stone mark on the Wallwalk's outer edge, with the parapet opened beside it. The glide home starts here.",
+   "plan_ref": "places.glide_start",
+   "spots": {
+    "queue": "the three steps behind the mark, where gliders wait their turn"
+   },
+   "who": [
+    "npc_saelis"
+   ],
+   "objects": [
+    "ob_leap_mark"
+   ],
+   "signs": [
+    "sg_the_leap"
+   ]
+  },
+  {
+   "id": "pl_open_wing",
+   "name": "The Open Wing",
+   "region": "highcrown",
+   "kind": "workshop",
+   "px": [
+    1170,
+    338.5
+   ],
+   "cm": [
+    92500,
+    -40375
+   ],
+   "radius_cm": 600,
+   "what": "Orimel's workshop on Gate Street: glider frames hang from the rafters, a sail is stretched on the bench.",
+   "services": [
+    "glider frames"
+   ],
+   "who": [
+    "npc_orimel"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_open_wing"
+   ]
+  },
+  {
+   "id": "pl_blue_roof",
+   "name": "The Blue Roof",
+   "region": "highcrown",
+   "kind": "tea house",
+   "px": [
+    1178.8,
+    345.2
+   ],
+   "cm": [
+    94700,
+    -38700
+   ],
+   "radius_cm": 800,
+   "what": "A tea house with tables on a terrace that looks back down the Skysteps.",
+   "services": [
+    "food and drink",
+    "a place to sit"
+   ],
+   "spots": {
+    "terrace": "the terrace tables"
+   },
+   "who": [
+    "npc_lissane",
+    "npc_zhuren"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_blue_roof"
+   ]
+  },
+  {
+   "id": "pl_high_mooring",
+   "name": "The High Mooring",
+   "region": "highcrown",
+   "kind": "tower",
+   "px": [
+    1179.9,
+    372.0
+   ],
+   "cm": [
+    94980,
+    -32000
+   ],
+   "radius_cm": 900,
+   "what": "The dock tower south of Gate Court, with a skyship moored at its pier. The stair is roped off; no passage is offered.",
+   "plan_ref": "highcrown_layout.places.docks[0]",
+   "who": [
+    "npc_burrok",
+    "npc_maelith"
+   ],
+   "objects": [],
+   "signs": [
+    "sg_high_mooring"
+   ]
+  },
+  {
+   "id": "pl_the_spire",
+   "name": "The Spire",
+   "region": "highcrown",
+   "kind": "landmark",
+   "px": [
+    1250,
+    325
+   ],
+   "cm": [
+    112500,
+    -43750
+   ],
+   "radius_cm": 3000,
+   "what": "The central spire. Seen from everywhere, entered by nobody: the streets beyond Gate Street are closed in this build. Since light-005 (3 Dec 2026) a shut gate with an iron portcullis stands at the foot of the second terrace's stair; the first terrace stays open. Whether the upper castle opens in a later zone is an open question (wiki, Highcrown).",
+   "plan_ref": "places.highcrown_spire",
+   "who": [],
+   "objects": [],
+   "signs": []
+  },
+  {
+   "id": "pl_sheafton",
+   "name": "Sheafton",
+   "region": "riftway",
+   "kind": "hamlet",
+   "px": [
+    840.1,
+    271.6
+   ],
+   "cm": [
+    10025,
+    -57100
+   ],
+   "radius_cm": 8000,
+   "what": "Seven farmhouses in a ring round a well on the open plain north of the Riftway, between the Long Look and the Skysteps, with a barn, a windmill and fields of oats behind. A path leads up from the Riftway's end at the Skysteps' foot.",
+   "who": [
+    "npc_orla",
+    "npc_wilda",
+    "npc_dobbek",
+    "npc_pell",
+    "npc_saarith",
+    "npc_hollis"
+   ],
+   "objects": [
+    "ob_sheafton_notice_board"
+   ],
+   "signs": [],
+   "spots": {
+    "board": "the notice board by the well, at [10820.0, -56795.1] cm: board-001's endless notices, handed in to the people here",
+    "travel": "the clear spot by the way in, at [12323.8, -54369.5] cm: travel-001's sign"
+   },
+   "quests": "See quests.json for the current quest givers.",
+   "layout": "game/Tools/Hamlets/hamlets_layout.json, group hamlet_sheafton"
+  },
+  {
+   "id": "pl_hewnwood",
+   "name": "Hewnwood",
+   "region": "riftway",
+   "kind": "hamlet",
+   "px": [
+    558.2,
+    464.4
+   ],
+   "cm": [
+    -60450,
+    -8900
+   ],
+   "radius_cm": 5500,
+   "what": "The woodcutters' hamlet at the wood's edge above the Riftway, between Dawnglade and Kestrel Watch: seven houses and the toolsmith's round a runestone, the log yard and the fresh stumps on the wood's side.",
+   "who": [
+    "npc_brakka",
+    "npc_edwy",
+    "npc_kuuthek",
+    "npc_orvenne",
+    "npc_mirren",
+    "npc_kyvash"
+   ],
+   "objects": [
+    "ob_hewnwood_notice_board"
+   ],
+   "signs": [],
+   "spots": {
+    "board": "the notice board by the well, at [-60107.2, -8140.8] cm: board-001's endless notices, handed in to the people here",
+    "travel": "the clear spot by the way in, at [-59270.1, -5618.5] cm: travel-001's sign"
+   },
+   "quests": "See quests.json for the current quest givers.",
+   "layout": "game/Tools/Hamlets/hamlets_layout.json, group hamlet_hewnwood"
+  },
+  {
+   "id": "pl_fleecefold",
+   "name": "Fleecefold",
+   "region": "riftway",
+   "kind": "hamlet",
+   "px": [
+    1254.3,
+    871.4
+   ],
+   "cm": [
+    113575,
+    92850
+   ],
+   "radius_cm": 7500,
+   "what": "The herders' hamlet over the rift, on the green land south of the Great Fall: seven houses round a well, a sheepfold, a stable and a horses' paddock. The way in is the rope bridge by the falls, then a kilometre of path over the grass.",
+   "who": [
+    "npc_bettany",
+    "npc_raathun",
+    "npc_gorra",
+    "npc_neddy",
+    "npc_ennareth",
+    "npc_hesk"
+   ],
+   "objects": [
+    "ob_fleecefold_notice_board",
+    "ob_bluecap"
+   ],
+   "signs": [],
+   "spots": {
+    "board": "the notice board by the well, at [112746.9, 92651.9] cm: board-001's endless notices, handed in to the people here",
+    "travel": "the clear spot by the way in, at [110938.5, 90444.0] cm: travel-001's sign"
+   },
+   "quests": "See quests.json for the current quest givers.",
+   "layout": "game/Tools/Hamlets/hamlets_layout.json, group hamlet_fleecefold"
+  },
+  {
+   "id": "pl_sawpit_wood",
+   "name": "Sawpit Wood",
+   "region": "riftway",
+   "kind": "wood",
+   "px": [
+    512.0,
+    462.0
+   ],
+   "cm": [
+    -72000,
+    -9500
+   ],
+   "radius_cm": 4500,
+   "what": "The birch and oak wood that comes up to Hewnwood's west side, where the fellers work. Fallen birches lie about in it; Jory Ashby lies in its grass.",
+   "who": [
+    "npc_jory"
+   ],
+   "objects": [
+    "ob_fallen_birch"
+   ],
+   "signs": [],
+   "note": "polish-001 (lane gear): quests-002 parts 4 and 5."
+  },
+  {
+   "id": "pl_oatfield_copse",
+   "name": "Oatfield Copse",
+   "region": "riftway",
+   "kind": "wood",
+   "px": [
+    792.0,
+    298.0
+   ],
+   "cm": [
+    -2000,
+    -50500
+   ],
+   "radius_cm": 5000,
+   "what": "A long strip of hazel and oak west of Sheafton's fields. Brown mushrooms come up under the hazels; Grubbek Earlyriser lies in a glade in it.",
+   "who": [
+    "npc_grubbek"
+   ],
+   "objects": [
+    "ob_copse_mushroom"
+   ],
+   "signs": [],
+   "note": "polish-001 (lane gear): quests-002 parts 4 and 5."
+  },
+  {
+   "id": "pl_lambswool_copse",
+   "name": "Lambswool Copse",
+   "region": "riftway",
+   "kind": "wood",
+   "px": [
+    1190.0,
+    826.0
+   ],
+   "cm": [
+    97500,
+    81500
+   ],
+   "radius_cm": 5500,
+   "what": "The copse north-west of Fleecefold that the path from the Rope Bridge runs through; the ewes graze along its edge. Vaarik lies at its south edge.",
+   "who": [
+    "npc_vaarik"
+   ],
+   "objects": [],
+   "signs": [],
+   "note": "polish-001 (lane gear): quests-002 parts 4 and 5."
+  },
+  {
+   "id": "pl_burrwood",
+   "name": "Burrwood",
+   "region": "riftway",
+   "kind": "wood",
+   "px": [
+    1320.0,
+    894.0
+   ],
+   "cm": [
+    130000,
+    98500
+   ],
+   "radius_cm": 9000,
+   "what": "The wood east of Fleecefold's green, thick with burrs. Bramble the ewe runs into it every year rather than be shorn.",
+   "who": [],
+   "objects": [],
+   "signs": [],
+   "note": "polish-001 (lane gear): quests-002 parts 4 and 5."
+  },
+  {
+   "id": "pl_hunters_hide",
+   "name": "The Hunter's Hide",
+   "region": "riftway",
+   "kind": "camp",
+   "px": [
+    514.0,
+    494.0
+   ],
+   "cm": [
+    -71500,
+    -1500
+   ],
+   "radius_cm": 1200,
+   "what": "Corran Brackwell's hide at the south edge of Sawpit Wood, between the wolves at the Long Meadow's edge and the boars of the Roadside Scrub.",
+   "who": [
+    "npc_corran"
+   ],
+   "objects": [],
+   "signs": [],
+   "note": "polish-001 (lane gear): quests-002 parts 4 and 5."
+  },
+  {
+   "id": "pl_rope_bridge",
+   "name": "The Rope Bridge",
+   "region": "riftway",
+   "kind": "bridge",
+   "px": [
+    999.4,
+    519.3
+   ],
+   "cm": [
+    49849,
+    4816
+   ],
+   "radius_cm": 3800,
+   "what": "A rope bridge of planks 71 m over the rift by the Great Fall, the herders' way to Fleecefold. Its north end is 200 m east of the Riftway's end, along the Skysteps' foot.",
+   "who": [],
+   "objects": [],
+   "signs": [],
+   "layout": "game/Tools/Hamlets/hamlets_layout.json, group rift_bridge"
+  },
+  {
+   "id": "pl_tibbets_croft",
+   "name": "Tibbet's Croft",
+   "region": "riftway",
+   "kind": "farm",
+   "px": [
+    709.32,
+    584.11
+   ],
+   "cm": [
+    -22669.0,
+    21028.0
+   ],
+   "radius_cm": 2000,
+   "what": "A cottage with a kitchen garden and a pen of five pigs, 32 m north of the Riftway between the Grounded Rock and Kestrel Pass. Granny Tibbet sits on the bench in front of it, facing the road.",
+   "who": [
+    "npc_granny_tibbet"
+   ],
+   "objects": [
+    "ob_granny_potato",
+    "ob_granny_strawberry",
+    "ob_granny_weed",
+    "ob_granny_pig_feed",
+    "ob_granny_tub",
+    "ob_granny_pig"
+   ],
+   "signs": [],
+   "quests": "q_tibbets_chores (quests-002, the granny quest)",
+   "layout": "game/Tools/QuestSites/make_quest_sites.py (the croft)"
+  },
+  {
+   "id": "pl_briarley_wood",
+   "name": "Briarley's Wood",
+   "region": "riftway",
+   "kind": "wood",
+   "px": [
+    559.7,
+    601.9
+   ],
+   "cm": [
+    -60075.0,
+    25475.0
+   ],
+   "radius_cm": 2500,
+   "what": "A small wood of conifers 90 m north of the Riftway, west of the path to the camp. Colm Briarley lies in it with a hurt leg; his dog Burr waits by the road and leads anyone who comes to him.",
+   "who": [
+    "npc_colm_briarley"
+   ],
+   "objects": [],
+   "signs": [],
+   "quests": "q_barking_dog (quests-002, the dog quest)",
+   "layout": "game/Tools/QuestSites/make_quest_sites.py"
+  },
+  {
+   "id": "pl_split_rock",
+   "name": "The Split Rock",
+   "region": "riftway",
+   "kind": "landmark",
+   "px": [
+    416.0,
+    501.6
+   ],
+   "cm": [
+    -96000.0,
+    400.0
+   ],
+   "radius_cm": 600,
+   "what": "A boulder cleft in two on the open grass west of the Long Meadow. The treasure of Colm's map is buried at its foot.",
+   "who": [],
+   "objects": [
+    "ob_treasure_mound",
+    "ob_treasure_chest"
+   ],
+   "signs": [],
+   "quests": "q_treasure_hunt (quests-002, the treasure hunt)",
+   "layout": "game/Tools/QuestSites/make_quest_sites.py"
+  },
+  {
+   "id": "pl_treasure_area",
+   "name": "The Cross on the Map",
+   "region": "riftway",
+   "kind": "area",
+   "px": [
+    425.6,
+    494.4
+   ],
+   "cm": [
+    -93600.0,
+    -1400.0
+   ],
+   "radius_cm": 4500,
+   "what": "The rough area the treasure map's cross marks: the big map shows this circle, not the spot. The mound shows its marker only within 5 m.",
+   "who": [],
+   "objects": [],
+   "signs": [],
+   "quests": "q_treasure_hunt",
+   "layout": "game/Tools/QuestSites/make_quest_sites.py"
+  }
+ ],
+ "dawnglade_houses": [
+  {
+   "plan_house": 0,
+   "px": [
+    215,
+    690
+   ],
+   "use": "Kazrith's workshop: shelves of shards behind a shuttered window"
+  },
+  {
+   "plan_house": 1,
+   "px": [
+    200,
+    712
+   ],
+   "use": "the gatehouse: the road wardens' store by the Valley Gate"
+  },
+  {
+   "plan_house": 2,
+   "px": [
+    228,
+    738
+   ],
+   "use": "the trainers' hall beside the Yard"
+  },
+  {
+   "plan_house": 3,
+   "px": [
+    270,
+    684
+   ],
+   "use": "Oswin's house, on the east bank"
+  },
+  {
+   "plan_house": 4,
+   "px": [
+    258,
+    745
+   ],
+   "use": "the weigh house, where traders settle accounts"
+  },
+  {
+   "plan_house": 5,
+   "px": [
+    232,
+    688
+   ],
+   "use": "the Reeve's House"
+  },
+  {
+   "plan_house": 6,
+   "px": [
+    222,
+    716
+   ],
+   "use": "the Bannerhouse"
+  },
+  {
+   "plan_house": 7,
+   "px": [
+    246,
+    688
+   ],
+   "use": "the Sixth Chair"
+  },
+  {
+   "plan_house": 8,
+   "px": [
+    238,
+    730
+   ],
+   "use": "Softhammer's Forge"
+  },
+  {
+   "plan_house": 9,
+   "px": [
+    270,
+    732
+   ],
+   "use": "Uumek's cottage, nearest the pasture"
+  },
+  {
+   "plan_house": 10,
+   "px": [
+    286,
+    722
+   ],
+   "use": "the fishers' cottage by the stream"
+  },
+  {
+   "plan_house": 11,
+   "px": [
+    292,
+    694
+   ],
+   "use": "Oswin's Stable"
+  },
+  {
+   "plan_house": 12,
+   "px": [
+    208,
+    735
+   ],
+   "use": "the Yard's store: dummies, targets, spare shields"
+  },
+  {
+   "plan_house": 13,
+   "px": [
+    262,
+    664
+   ],
+   "use": "the granary beside the Old Wheel"
+  }
+ ],
+ "objects": [
+  {
+   "id": "ob_notice_board",
+   "name": "notice board",
+   "kind": "board",
+   "place": "pl_dawnglade_square",
+   "points": [
+    {
+     "px": [
+      240.58,
+      711.95
+     ],
+     "cm": [
+      -139854.8,
+      52988.5
+     ]
+    }
+   ],
+   "does": "Dawnglade's notice board (design/board.json, bd_dawnglade), on the square by the lantern post, next to Bram Tolliver: F opens its window of three notices, one to hunt, one to gather, one to carry; a \"!\" stands over it while it has a notice for the hero. The village has this one board. The game stands the thing at the level's own model of it (design/board.json, \"model\"). Its old notice texts: signs.sg_notice_board."
+  },
+  {
+   "id": "ob_highcrown_notice_board",
+   "name": "notice board",
+   "kind": "board",
+   "place": "pl_gate_court",
+   "points": [
+    {
+     "px": [
+      1141.48,
+      342.6
+     ],
+     "cm": [
+      85370,
+      -39350
+     ]
+    }
+   ],
+   "does": "Highcrown's notice board (design/board.json, bd_highcrown) inside the west gate: F opens its window of three notices; a \"!\" stands over it while it has a notice for the hero. Its model is Highcrown's own (SM_Highcrown_NoticeBoard)."
+  },
+  {
+   "id": "ob_rock_shard",
+   "name": "sky shard",
+   "kind": "collect",
+   "place": "pl_grounded_rock",
+   "points": [
+    {
+     "px": [
+      672.88,
+      561.39
+     ],
+     "cm": [
+      -31780,
+      15347
+     ]
+    },
+    {
+     "px": [
+      670.51,
+      567.86
+     ],
+     "cm": [
+      -32373,
+      16966
+     ]
+    },
+    {
+     "px": [
+      663.54,
+      568.27
+     ],
+     "cm": [
+      -34115,
+      17068
+     ]
+    },
+    {
+     "px": [
+      655.99,
+      565.2
+     ],
+     "cm": [
+      -36002,
+      16300
+     ]
+    },
+    {
+     "px": [
+      656.73,
+      556.99
+     ],
+     "cm": [
+      -35817,
+      14248
+     ]
+    },
+    {
+     "px": [
+      660.77,
+      550.94
+     ],
+     "cm": [
+      -34807,
+      12734
+     ]
+    },
+    {
+     "px": [
+      667.74,
+      552.48
+     ],
+     "cm": [
+      -33066,
+      13121
+     ]
+    },
+    {
+     "px": [
+      673.34,
+      556.11
+     ],
+     "cm": [
+      -31665,
+      14028
+     ]
+    }
+   ],
+   "does": "A glowing shard broken off the Grounded Rock, in the grass round it. Gives one Sky Shard; comes back after 30 s. Eight lie 20 to 26 m from the rock's middle; a notice of Highcrown's board asks for five.",
+   "gives": "it_sky_shard",
+   "respawn_s": 30,
+   "art": "SM_SkyShard, as ob_sky_shard"
+  },
+  {
+   "id": "ob_guild_ledger",
+   "name": "guild ledger",
+   "kind": "interface",
+   "place": "pl_bannerhouse",
+   "points": [
+    {
+     "px": [
+      221.5,
+      716
+     ],
+     "cm": [
+      -144625,
+      54000
+     ]
+    }
+   ],
+   "does": "Opens the guild window: the list of guilds to join, and Found a guild.",
+   "quests": [
+    "q_a_banner_to_stand_under"
+   ]
+  },
+  {
+   "id": "ob_sixth_chair",
+   "name": "the sixth chair",
+   "kind": "sit",
+   "place": "pl_sixth_chair",
+   "points": [
+    {
+     "px": [
+      246.5,
+      687.5
+     ],
+     "cm": [
+      -138375,
+      46875
+     ]
+    }
+   ],
+   "does": "The player sits; Old Jhaveth tells the tale (lines: scene sc_sixth_chair_tale).",
+   "quests": [
+    "q_the_sixth_chair"
+   ]
+  },
+  {
+   "id": "ob_fountain_bowl",
+   "name": "fountain basin",
+   "kind": "use item",
+   "place": "pl_five_hands_fountain",
+   "points": [
+    {
+     "px": [
+      246,
+      707
+     ],
+     "cm": [
+      -138500,
+      51750
+     ]
+    }
+   ],
+   "does": "With a Wishing Coin: the wish emote, a splash and a small glow."
+  },
+  {
+   "id": "ob_sky_shard",
+   "name": "sky shard",
+   "kind": "collect",
+   "place": "pl_west_field",
+   "points": [
+    {
+     "px": [
+      128,
+      772
+     ],
+     "cm": [
+      -168000,
+      68000
+     ]
+    },
+    {
+     "px": [
+      150,
+      796
+     ],
+     "cm": [
+      -162500,
+      74000
+     ]
+    },
+    {
+     "px": [
+      176,
+      780
+     ],
+     "cm": [
+      -156000,
+      70000
+     ]
+    },
+    {
+     "px": [
+      190,
+      802
+     ],
+     "cm": [
+      -152500,
+      75500
+     ]
+    },
+    {
+     "px": [
+      178,
+      842
+     ],
+     "cm": [
+      -155500,
+      85500
+     ]
+    },
+    {
+     "px": [
+      205,
+      858
+     ],
+     "cm": [
+      -148750,
+      89500
+     ]
+    },
+    {
+     "px": [
+      232,
+      846
+     ],
+     "cm": [
+      -142000,
+      86500
+     ]
+    },
+    {
+     "px": [
+      254,
+      862
+     ],
+     "cm": [
+      -136500,
+      90500
+     ]
+    }
+   ],
+   "does": "A glowing shard half buried in stubble. Gives one Sky Shard; comes back after 30 s. Eight lie in the West Field and the South Field; the quest asks for five.",
+   "gives": "it_sky_shard",
+   "respawn_s": 30,
+   "quests": [
+    "q_what_the_sky_dropped"
+   ],
+   "art": "a teal runestone fragment with a hum and a ground glow"
+  },
+  {
+   "id": "ob_sweetgrass",
+   "name": "sweetgrass",
+   "kind": "collect",
+   "place": "pl_sweetgrass_meadow",
+   "points": [
+    {
+     "px": [
+      316,
+      675.2
+     ],
+     "cm": [
+      -121000,
+      43800
+     ]
+    },
+    {
+     "px": [
+      318.8,
+      678
+     ],
+     "cm": [
+      -120300,
+      44500
+     ]
+    },
+    {
+     "px": [
+      317.2,
+      672
+     ],
+     "cm": [
+      -120700,
+      43000
+     ]
+    },
+    {
+     "px": [
+      349.6,
+      678.4
+     ],
+     "cm": [
+      -112600,
+      44600
+     ]
+    },
+    {
+     "px": [
+      353.2,
+      681.2
+     ],
+     "cm": [
+      -111700,
+      45300
+     ]
+    },
+    {
+     "px": [
+      356,
+      677.2
+     ],
+     "cm": [
+      -111000,
+      44300
+     ]
+    },
+    {
+     "px": [
+      373.6,
+      656
+     ],
+     "cm": [
+      -106600,
+      39000
+     ]
+    },
+    {
+     "px": [
+      376.8,
+      658.8
+     ],
+     "cm": [
+      -105800,
+      39700
+     ]
+    },
+    {
+     "px": [
+      378.8,
+      655.2
+     ],
+     "cm": [
+      -105300,
+      38800
+     ]
+    },
+    {
+     "px": [
+      392,
+      640
+     ],
+     "cm": [
+      -102000,
+      35000
+     ]
+    },
+    {
+     "px": [
+      398,
+      650
+     ],
+     "cm": [
+      -100500,
+      37500
+     ]
+    },
+    {
+     "px": [
+      404,
+      641
+     ],
+     "cm": [
+      -99000,
+      35250
+     ]
+    },
+    {
+     "px": [
+      401,
+      656
+     ],
+     "cm": [
+      -99750,
+      39000
+     ]
+    }
+   ],
+   "does": "Tied bundles of tall sweetgrass with warm seed heads. Gives one Sweetgrass Bundle; comes back after 30 s. Thirteen in four patches, the first near the giver: three by Oswin's stable, three along the road east of it, three south-east of the Barley Field, four in Sweetgrass Meadow. A mount of your own asks for four; a notice of Dawnglade's board for five. Each player sees and cuts their own.",
+   "gives": "it_sweetgrass_bundle",
+   "respawn_s": 30,
+   "quests": [
+    "q_a_mount_of_your_own"
+   ],
+   "art": "SM_SweetgrassSheaf: a tied sheaf about 1.55 m tall to its seed heads, warm gold seed heads, a red tie (board-001)"
+  },
+  {
+   "id": "ob_paddock_gate",
+   "name": "paddock gate",
+   "kind": "interface",
+   "place": "pl_oswins_stable",
+   "points": [
+    {
+     "px": [
+      302.33,
+      694.04
+     ],
+     "cm": [
+      -124418,
+      48511
+     ]
+    }
+   ],
+   "does": "Opens the mount window: the six mounts side by side, one to choose. After the quest, the same window changes mount for free.",
+   "art": "The paddock's own gate in the level (SM_Dawnglade_FenceGate), at the fence's south-west corner where the path comes in: the thing is its name over that gate and the place F is pressed at. Until paddock-fence-001 (11 Dec 2026) it was a gate leaf of its own standing alone in the middle of the paddock.",
+   "quests": [
+    "q_a_mount_of_your_own"
+   ]
+  },
+  {
+   "id": "ob_ride_post",
+   "name": "lap post",
+   "kind": "ride through",
+   "place": "pl_oswins_stable",
+   "points": [
+    {
+     "px": [
+      333.92,
+      696.9
+     ],
+     "cm": [
+      -116519,
+      49224
+     ],
+     "pass_cm": [
+      -116624,
+      48664
+     ]
+    },
+    {
+     "px": [
+      412.0,
+      676.78
+     ],
+     "cm": [
+      -97001,
+      44194
+     ],
+     "pass_cm": [
+      -97453,
+      43847
+     ]
+    },
+    {
+     "px": [
+      410.87,
+      602.14
+     ],
+     "cm": [
+      -97282,
+      25536
+     ],
+     "pass_cm": [
+      -97739,
+      25877
+     ]
+    },
+    {
+     "px": [
+      331.76,
+      577.27
+     ],
+     "cm": [
+      -117061,
+      19318
+     ],
+     "pass_cm": [
+      -116910,
+      19868
+     ]
+    },
+    {
+     "px": [
+      270.57,
+      646.04
+     ],
+     "cm": [
+      -132357,
+      36510
+     ],
+     "pass_cm": [
+      -131789,
+      36464
+     ]
+    }
+   ],
+   "does": "A post with a blue pennant at the foot of each of the lap's five gates, round the Barley Field (lap-001, course layout): east along the Riftway from the stable, north past the field's east end, west along its north side, south by Dawnglade's edge. Riding through each gate in order, mounted, within 6 m of its middle (pass_cm) counts the lap. Quest-only: the posts stand only while the lap is the hero's step.",
+   "quests": [
+    "q_a_mount_of_your_own"
+   ],
+   "ordered": true,
+   "quest_only": true
+  },
+  {
+   "id": "ob_lap_finish",
+   "name": "finish post",
+   "kind": "ride through",
+   "place": "pl_oswins_stable",
+   "points": [
+    {
+     "px": [
+      334.93,
+      692.88
+     ],
+     "cm": [
+      -116267,
+      48220
+     ],
+     "pass_cm": [
+      -116624,
+      48664
+     ]
+    }
+   ],
+   "does": "The lap's finish: back through gate 1's place by the stable after the fifth gate, so the loop closes where it began. A post with a blue pennant at the gate's other foot. Quest-only: it stands only while the finish is the hero's step.",
+   "quests": [
+    "q_a_mount_of_your_own"
+   ],
+   "ordered": true,
+   "quest_only": true
+  },
+  {
+   "id": "ob_training_dummy",
+   "name": "practice dummy",
+   "kind": "attack",
+   "place": "pl_the_yard",
+   "points": [
+    {
+     "px": [
+      213,
+      736
+     ],
+     "cm": [
+      -146750,
+      59000
+     ]
+    },
+    {
+     "px": [
+      215,
+      739
+     ],
+     "cm": [
+      -146250,
+      59750
+     ]
+    },
+    {
+     "px": [
+      217,
+      736
+     ],
+     "cm": [
+      -145750,
+      59000
+     ]
+    },
+    {
+     "px": [
+      219,
+      739
+     ],
+     "cm": [
+      -145250,
+      59750
+     ]
+    },
+    {
+     "px": [
+      221,
+      736
+     ],
+     "cm": [
+      -144750,
+      59000
+     ]
+    }
+   ],
+   "does": "Takes hits and shows the numbers. Never dies."
+  },
+  {
+   "id": "ob_spyglass",
+   "name": "Ilyra's spyglass",
+   "kind": "interface",
+   "place": "pl_long_look",
+   "points": [
+    {
+     "px": [
+      438.78,
+      318.29
+     ],
+     "cm": [
+      -90306,
+      -45428
+     ]
+    }
+   ],
+   "does": "Looks through the glass: the camera cuts to three long views in turn (Kestrel Watch's dark beacon, the Great Fall, Highcrown's spire), each with one line of text.",
+   "quests": [
+    "q_the_long_look"
+   ]
+  },
+  {
+   "id": "ob_beacon_brazier",
+   "name": "beacon brazier",
+   "kind": "use item",
+   "place": "pl_kestrel_watch",
+   "points": [
+    {
+     "px": [
+      806,
+      594
+     ],
+     "cm": [
+      1500,
+      23500
+     ]
+    }
+   ],
+   "does": "With the Beacon Lens: the lens is set, the fire catches, and a beam of warm light stands over the tower. It stays lit, and it is seen from Dawnglade and from Highcrown's wall.",
+   "quests": [
+    "q_the_dark_beacon"
+   ],
+   "world_change": "beacon_lit"
+  },
+  {
+   "id": "ob_skysteps_lamp",
+   "name": "Skysteps lamp",
+   "kind": "use item",
+   "place": "pl_skysteps",
+   "points": [
+    {
+     "px": [
+      962.7,
+      462.4
+     ],
+     "cm": [
+      40677,
+      -9409
+     ]
+    },
+    {
+     "px": [
+      993,
+      445
+     ],
+     "cm": [
+      48250,
+      -13750
+     ]
+    },
+    {
+     "px": [
+      955,
+      423
+     ],
+     "cm": [
+      38750,
+      -19250
+     ]
+    },
+    {
+     "px": [
+      994.65,
+      403.26
+     ],
+     "cm": [
+      48663,
+      -24185
+     ]
+    },
+    {
+     "px": [
+      1032,
+      387
+     ],
+     "cm": [
+      58000,
+      -28250
+     ]
+    },
+    {
+     "px": [
+      1069.96,
+      354.26
+     ],
+     "cm": [
+      67489,
+      -36435
+     ]
+    }
+   ],
+   "does": "A stone lamp post. With the Lamplighter's Taper: the lamp lights, and moths gather. Six lamps, lit in any order: mid first leg, first hairpin, the Oak Landing, mid third leg, third hairpin, the bridgehead.",
+   "quests": [
+    "q_lamps_on_the_skysteps"
+   ]
+  },
+  {
+   "id": "ob_glide_ring",
+   "name": "wind ring",
+   "kind": "glide through",
+   "place": "pl_fledgling_green",
+   "points": [
+    {
+     "px": [
+      1115.0,
+      329.5
+     ],
+     "cm": [
+      78750,
+      -42625
+     ]
+    },
+    {
+     "px": [
+      1102.0,
+      331.0
+     ],
+     "cm": [
+      75500,
+      -42250
+     ]
+    },
+    {
+     "px": [
+      1089.0,
+      332.5
+     ],
+     "cm": [
+      72250,
+      -41875
+     ]
+    }
+   ],
+   "does": "The practice glide of First Wind: a jump from the Leap (or through the parapet by the Practice Step) and a coming down from the air inside the ring on Fledgling Green across the river, wing open, closed or never opened (lap-001; firstwind-001). While the step is open the game stands four standards and a ring of light on the green; these points only mark the line of the glide.",
+   "quests": [
+    "q_first_wind"
+   ],
+   "ordered": true
+  },
+  {
+   "id": "ob_leap_mark",
+   "name": "the Leap's mark",
+   "kind": "jump",
+   "place": "pl_the_leap",
+   "points": [
+    {
+     "px": [
+      1128,
+      328
+     ],
+     "cm": [
+      82000,
+      -43000
+     ]
+    }
+   ],
+   "does": "Jumping from the mark starts the glide home and its camera.",
+   "quests": [
+    "q_the_glide_home"
+   ]
+  },
+  {
+   "id": "ob_landing_ring",
+   "name": "landing ring",
+   "kind": "land",
+   "place": "pl_landing_green",
+   "points": [
+    {
+     "px": [
+      290,
+      688
+     ],
+     "cm": [
+      -127500,
+      47000
+     ]
+    }
+   ],
+   "does": "A ring of white stones, 30 m across. Landing anywhere inside 150 m of it counts; landing inside the ring makes nearby AI players cheer.",
+   "quests": [
+    "q_the_glide_home"
+   ]
+  },
+  {
+   "id": "ob_camp_fire",
+   "name": "camp fire",
+   "kind": "sit",
+   "place": "pl_rimside_camp",
+   "points": [
+    {
+     "px": [
+      547,
+      627
+     ],
+     "cm": [
+      -63250,
+      31750
+     ]
+    },
+    {
+     "px": [
+      767,
+      576
+     ],
+     "cm": [
+      -8250,
+      19000
+     ]
+    },
+    {
+     "px": [
+      938.17,
+      476.19
+     ],
+     "cm": [
+      34543,
+      -5953
+     ]
+    }
+   ],
+   "does": "A fire with logs to sit on: Rimside Camp, the Watch's Post, Lamplighters' Camp."
+  },
+  {
+   "id": "ob_sheafton_notice_board",
+   "name": "notice board",
+   "kind": "board",
+   "place": "pl_sheafton",
+   "points": [
+    {
+     "px": [
+      843.28,
+      272.82
+     ],
+     "cm": [
+      10820.0,
+      -56795.1
+     ]
+    }
+   ],
+   "does": "Sheafton's notice board (design/board.json, bd_sheafton) on the hamlet's green: F opens its window of three notices, one to hunt, one to gather, one to carry, handed in to Sheafton's own people; a \"!\" stands over it while it has a notice for the hero. Its model is the hamlets' layout's (hamlet_sheafton_010_NoticeBoard, game/Tools/Hamlets/hamlets_layout.json)."
+  },
+  {
+   "id": "ob_hewnwood_notice_board",
+   "name": "notice board",
+   "kind": "board",
+   "place": "pl_hewnwood",
+   "points": [
+    {
+     "px": [
+      559.57,
+      467.44
+     ],
+     "cm": [
+      -60107.2,
+      -8140.8
+     ]
+    }
+   ],
+   "does": "Hewnwood's notice board (design/board.json, bd_hewnwood) on the hamlet's green: F opens its window of three notices, one to hunt, one to gather, one to carry, handed in to Hewnwood's own people; a \"!\" stands over it while it has a notice for the hero. Its model is the hamlets' layout's (hamlet_hewnwood_010_NoticeBoard, game/Tools/Hamlets/hamlets_layout.json)."
+  },
+  {
+   "id": "ob_fleecefold_notice_board",
+   "name": "notice board",
+   "kind": "board",
+   "place": "pl_fleecefold",
+   "points": [
+    {
+     "px": [
+      1250.99,
+      870.61
+     ],
+     "cm": [
+      112746.9,
+      92651.9
+     ]
+    }
+   ],
+   "does": "Fleecefold's notice board (design/board.json, bd_fleecefold) on the hamlet's green: F opens its window of three notices, one to hunt, one to gather, one to carry, handed in to Fleecefold's own people; a \"!\" stands over it while it has a notice for the hero. Its model is the hamlets' layout's (hamlet_fleecefold_010_NoticeBoard, game/Tools/Hamlets/hamlets_layout.json)."
+  },
+  {
+   "id": "ob_fallen_birch",
+   "name": "fallen birch",
+   "kind": "collect",
+   "place": "pl_sawpit_wood",
+   "points": [
+    {
+     "px": [
+      526.0,
+      446.0
+     ],
+     "cm": [
+      -68500,
+      -13500
+     ]
+    },
+    {
+     "px": [
+      518.0,
+      436.0
+     ],
+     "cm": [
+      -70500,
+      -16000
+     ]
+    },
+    {
+     "px": [
+      530.0,
+      424.0
+     ],
+     "cm": [
+      -67500,
+      -19000
+     ]
+    },
+    {
+     "px": [
+      510.0,
+      448.0
+     ],
+     "cm": [
+      -72500,
+      -13000
+     ]
+    },
+    {
+     "px": [
+      522.0,
+      480.0
+     ],
+     "cm": [
+      -69500,
+      -5000
+     ]
+    },
+    {
+     "px": [
+      502.0,
+      430.0
+     ],
+     "cm": [
+      -74500,
+      -17500
+     ]
+    }
+   ],
+   "does": "A fallen birch in Sawpit Wood. F gathers a sheet of Birch Bark; there is more after 30 s. Brakka Twosaws of Hewnwood asks for six.",
+   "gives": "it_birch_bark",
+   "respawn_s": 30,
+   "quest_only": true,
+   "quests": [
+    "q_bark_for_the_roofs"
+   ],
+   "art": "SM_Wood_Log_01, the hamlets' own fallen log (Config/DefaultGame.ini +ObjectMeshes ob_fallen_birch)"
+  },
+  {
+   "id": "ob_copse_mushroom",
+   "name": "brown mushroom",
+   "kind": "collect",
+   "place": "pl_oatfield_copse",
+   "points": [
+    {
+     "px": [
+      794.0,
+      282.0
+     ],
+     "cm": [
+      -1500,
+      -54500
+     ]
+    },
+    {
+     "px": [
+      800.0,
+      288.0
+     ],
+     "cm": [
+      0,
+      -53000
+     ]
+    },
+    {
+     "px": [
+      790.0,
+      296.0
+     ],
+     "cm": [
+      -2500,
+      -51000
+     ]
+    },
+    {
+     "px": [
+      798.0,
+      306.0
+     ],
+     "cm": [
+      -500,
+      -48500
+     ]
+    },
+    {
+     "px": [
+      786.0,
+      310.0
+     ],
+     "cm": [
+      -3500,
+      -47500
+     ]
+    },
+    {
+     "px": [
+      796.0,
+      314.0
+     ],
+     "cm": [
+      -1000,
+      -46500
+     ]
+    },
+    {
+     "px": [
+      802.0,
+      298.0
+     ],
+     "cm": [
+      500,
+      -50500
+     ]
+    },
+    {
+     "px": [
+      784.0,
+      302.0
+     ],
+     "cm": [
+      -4000,
+      -49500
+     ]
+    }
+   ],
+   "does": "Brown mushrooms under the hazels of Oatfield Copse. F picks one Copse Mushroom; they come up again after 30 s. Saarith of Sheafton asks for eight.",
+   "gives": "it_copse_mushroom",
+   "respawn_s": 30,
+   "quest_only": true,
+   "quests": [
+    "q_mushrooms_for_the_pot"
+   ],
+   "art": "SM_Plant_Mushroom_01, the meadow's mushroom (Config/DefaultGame.ini +ObjectMeshes ob_copse_mushroom)"
+  },
+  {
+   "id": "ob_bluecap",
+   "name": "bluecap",
+   "kind": "collect",
+   "place": "pl_fleecefold",
+   "points": [
+    {
+     "px": [
+      1274.0,
+      874.0
+     ],
+     "cm": [
+      118500,
+      93500
+     ]
+    },
+    {
+     "px": [
+      1278.0,
+      886.0
+     ],
+     "cm": [
+      119500,
+      96500
+     ]
+    },
+    {
+     "px": [
+      1284.0,
+      878.0
+     ],
+     "cm": [
+      121000,
+      94500
+     ]
+    },
+    {
+     "px": [
+      1280.0,
+      896.0
+     ],
+     "cm": [
+      120000,
+      99000
+     ]
+    },
+    {
+     "px": [
+      1288.0,
+      890.0
+     ],
+     "cm": [
+      122000,
+      97500
+     ]
+    },
+    {
+     "px": [
+      1276.0,
+      902.0
+     ],
+     "cm": [
+      119000,
+      100500
+     ]
+    }
+   ],
+   "does": "Bluecaps on the green east of Fleecefold, the flower its blue dye comes from. F picks one; they grow again after 30 s. Ennareth asks for six.",
+   "gives": "it_bluecap",
+   "respawn_s": 30,
+   "quest_only": true,
+   "quests": [
+    "q_blue_for_the_dye"
+   ],
+   "art": "SM_Flower_Blue_01, the meadow's blue flower, larger (Config/DefaultGame.ini +ObjectMeshes ob_bluecap)"
+  },
+  {
+   "id": "ob_dreambloom",
+   "name": "dreambloom",
+   "kind": "collect",
+   "place": "pl_falls_bridge",
+   "points": [
+    {
+     "px": [
+      1100.0,
+      344.0
+     ],
+     "cm": [
+      75000,
+      -39000
+     ]
+    },
+    {
+     "px": [
+      1101.4,
+      342.8
+     ],
+     "cm": [
+      75350,
+      -39300
+     ]
+    },
+    {
+     "px": [
+      1107.2,
+      363.2
+     ],
+     "cm": [
+      76800,
+      -34200
+     ]
+    },
+    {
+     "px": [
+      1098.0,
+      360.0
+     ],
+     "cm": [
+      74500,
+      -35000
+     ]
+    },
+    {
+     "px": [
+      1114.0,
+      362.0
+     ],
+     "cm": [
+      78500,
+      -34500
+     ]
+    }
+   ],
+   "does": "A pink flower that glows and shimmers, in four patches on the east bank by the Falls Bridge, a short walk below Highcrown. Gives one Dreambloom; grows back after 45 s. Dabney Driftwell under the bridge asks for five.",
+   "gives": "it_dreambloom",
+   "respawn_s": 45,
+   "quests": [
+    "q_five_will_do"
+   ],
+   "art": "SM_Dreambloom (game/Tools/Dreamer/ue_build_bloom.py), as ob_dreambloom in Config/DefaultGame.ini"
+  },
+  {
+   "id": "ob_granny_potato",
+   "name": "potato plant",
+   "kind": "collect",
+   "respawn_s": 900,
+   "gives": "it_croft_potato",
+   "place": "pl_tibbets_croft",
+   "points": [
+    {
+     "px": [
+      706.77,
+      582.22
+     ],
+     "cm": [
+      -23307.3,
+      20554.6
+     ]
+    },
+    {
+     "px": [
+      707.19,
+      582.02
+     ],
+     "cm": [
+      -23202.6,
+      20504.7
+     ]
+    },
+    {
+     "px": [
+      707.65,
+      581.93
+     ],
+     "cm": [
+      -23088.6,
+      20483.3
+     ]
+    },
+    {
+     "px": [
+      708.06,
+      581.73
+     ],
+     "cm": [
+      -22983.9,
+      20433.4
+     ]
+    },
+    {
+     "px": [
+      706.58,
+      581.65
+     ],
+     "cm": [
+      -23353.8,
+      20412.0
+     ]
+    },
+    {
+     "px": [
+      707.04,
+      581.56
+     ],
+     "cm": [
+      -23239.8,
+      20390.6
+     ]
+    },
+    {
+     "px": [
+      707.46,
+      581.36
+     ],
+     "cm": [
+      -23135.1,
+      20340.7
+     ]
+    },
+    {
+     "px": [
+      707.92,
+      581.28
+     ],
+     "cm": [
+      -23021.2,
+      20319.3
+     ]
+    }
+   ],
+   "does": "Dug up: it vanishes and the potato goes into the bags (F, Dig up).",
+   "quests": [
+    "q_tibbets_chores"
+   ]
+  },
+  {
+   "id": "ob_granny_strawberry",
+   "name": "strawberry plant",
+   "kind": "collect",
+   "respawn_s": 900,
+   "gives": "it_croft_strawberry",
+   "place": "pl_tibbets_croft",
+   "points": [
+    {
+     "px": [
+      709.04,
+      581.44
+     ],
+     "cm": [
+      -22740.0,
+      20359.0
+     ]
+    },
+    {
+     "px": [
+      709.4,
+      581.32
+     ],
+     "cm": [
+      -22649.7,
+      20329.6
+     ]
+    },
+    {
+     "px": [
+      709.76,
+      581.2
+     ],
+     "cm": [
+      -22559.3,
+      20300.1
+     ]
+    },
+    {
+     "px": [
+      710.12,
+      581.08
+     ],
+     "cm": [
+      -22469.0,
+      20270.6
+     ]
+    },
+    {
+     "px": [
+      708.9,
+      581.02
+     ],
+     "cm": [
+      -22774.1,
+      20254.4
+     ]
+    },
+    {
+     "px": [
+      709.26,
+      580.9
+     ],
+     "cm": [
+      -22683.8,
+      20225.0
+     ]
+    },
+    {
+     "px": [
+      709.63,
+      580.78
+     ],
+     "cm": [
+      -22593.4,
+      20195.5
+     ]
+    }
+   ],
+   "does": "Picked: it vanishes and the strawberry goes into the bags (F, Pick).",
+   "quests": [
+    "q_tibbets_chores"
+   ]
+  },
+  {
+   "id": "ob_granny_weed",
+   "name": "weeds",
+   "kind": "collect",
+   "respawn_s": 900,
+   "place": "pl_tibbets_croft",
+   "points": [
+    {
+     "px": [
+      706.68,
+      582.58
+     ],
+     "cm": [
+      -23330.0,
+      20646.2
+     ]
+    },
+    {
+     "px": [
+      707.32,
+      581.72
+     ],
+     "cm": [
+      -23168.9,
+      20430.6
+     ]
+    },
+    {
+     "px": [
+      708.19,
+      581.42
+     ],
+     "cm": [
+      -22951.8,
+      20354.5
+     ]
+    },
+    {
+     "px": [
+      708.82,
+      581.8
+     ],
+     "cm": [
+      -22794.3,
+      20450.4
+     ]
+    },
+    {
+     "px": [
+      709.33,
+      580.12
+     ],
+     "cm": [
+      -22668.3,
+      20030.6
+     ]
+    },
+    {
+     "px": [
+      710.14,
+      580.28
+     ],
+     "cm": [
+      -22466.1,
+      20069.8
+     ]
+    },
+    {
+     "px": [
+      706.51,
+      580.91
+     ],
+     "cm": [
+      -23371.6,
+      20228.5
+     ]
+    },
+    {
+     "px": [
+      707.38,
+      580.34
+     ],
+     "cm": [
+      -23155.6,
+      20084.4
+     ]
+    },
+    {
+     "px": [
+      708.33,
+      579.9
+     ],
+     "cm": [
+      -22917.8,
+      19975.2
+     ]
+    },
+    {
+     "px": [
+      708.99,
+      579.98
+     ],
+     "cm": [
+      -22753.4,
+      19995.3
+     ]
+    },
+    {
+     "px": [
+      709.86,
+      579.32
+     ],
+     "cm": [
+      -22534.2,
+      19829.1
+     ]
+    },
+    {
+     "px": [
+      706.68,
+      580.27
+     ],
+     "cm": [
+      -23329.5,
+      20067.5
+     ]
+    }
+   ],
+   "does": "Pulled out of the patch: it vanishes (F, Pull).",
+   "quests": [
+    "q_tibbets_chores"
+   ]
+  },
+  {
+   "id": "ob_granny_pig_feed",
+   "name": "pig feed",
+   "kind": "collect",
+   "respawn_s": 900,
+   "gives": "it_pig_feed",
+   "place": "pl_tibbets_croft",
+   "points": [
+    {
+     "px": [
+      709.0,
+      582.86
+     ],
+     "cm": [
+      -22750.2,
+      20714.7
+     ]
+    },
+    {
+     "px": [
+      709.22,
+      582.74
+     ],
+     "cm": [
+      -22694.3,
+      20686.0
+     ]
+    },
+    {
+     "px": [
+      709.47,
+      582.71
+     ],
+     "cm": [
+      -22632.3,
+      20676.3
+     ]
+    },
+    {
+     "px": [
+      710.75,
+      582.31
+     ],
+     "cm": [
+      -22311.3,
+      20576.8
+     ]
+    },
+    {
+     "px": [
+      710.98,
+      582.19
+     ],
+     "cm": [
+      -22255.4,
+      20548.1
+     ]
+    },
+    {
+     "px": [
+      711.23,
+      582.15
+     ],
+     "cm": [
+      -22193.4,
+      20538.4
+     ]
+    }
+   ],
+   "does": "A pail of feed behind the cottage: into the bags, one pail a pig (F, Take).",
+   "quests": [
+    "q_tibbets_chores"
+   ]
+  },
+  {
+   "id": "ob_granny_tub",
+   "name": "wash tub",
+   "kind": "use",
+   "place": "pl_tibbets_croft",
+   "points": [
+    {
+     "px": [
+      706.22,
+      583.61
+     ],
+     "cm": [
+      -23446.1,
+      20902.8
+     ]
+    },
+    {
+     "px": [
+      705.47,
+      583.14
+     ],
+     "cm": [
+      -23632.0,
+      20784.6
+     ]
+    },
+    {
+     "px": [
+      705.98,
+      582.51
+     ],
+     "cm": [
+      -23504.4,
+      20627.3
+     ]
+    },
+    {
+     "px": [
+      705.01,
+      582.36
+     ],
+     "cm": [
+      -23747.7,
+      20591.0
+     ]
+    },
+    {
+     "px": [
+      706.48,
+      583.65
+     ],
+     "cm": [
+      -23379.8,
+      20912.8
+     ]
+    }
+   ],
+   "does": "A dirty tub behind the cottage: washed, it stays there clean (F, Wash).",
+   "quests": [
+    "q_tibbets_chores"
+   ]
+  },
+  {
+   "id": "ob_granny_pig",
+   "name": "pig",
+   "kind": "use item",
+   "place": "pl_tibbets_croft",
+   "points": [
+    {
+     "px": [
+      712.5,
+      583.33
+     ],
+     "cm": [
+      -21873.8,
+      20831.7
+     ]
+    },
+    {
+     "px": [
+      712.77,
+      582.06
+     ],
+     "cm": [
+      -21808.5,
+      20515.9
+     ]
+    },
+    {
+     "px": [
+      713.85,
+      582.55
+     ],
+     "cm": [
+      -21537.3,
+      20637.8
+     ]
+    },
+    {
+     "px": [
+      713.86,
+      581.54
+     ],
+     "cm": [
+      -21535.7,
+      20384.8
+     ]
+    },
+    {
+     "px": [
+      711.97,
+      582.2
+     ],
+     "cm": [
+      -22007.9,
+      20549.4
+     ]
+    }
+   ],
+   "does": "One of the five pigs in the pen (the stable's animals, rows of DefaultGame.ini): with a Pail of Pig Feed it eats from the hero's hand (F, Feed); one pail each.",
+   "quests": [
+    "q_tibbets_chores"
+   ]
+  },
+  {
+   "id": "ob_treasure_mound",
+   "name": "mound of fresh earth",
+   "kind": "use",
+   "place": "pl_split_rock",
+   "points": [
+    {
+     "px": [
+      417.0,
+      501.6
+     ],
+     "cm": [
+      -95750.0,
+      400.0
+     ]
+    }
+   ],
+   "does": "A mound of freshly dug earth at the split rock's foot. Only while the treasure hunt asks for it; its marker and pin show within 5 m. F: Dig up the treasure. It vanishes and the chest stands in its place.",
+   "quests": [
+    "q_treasure_hunt"
+   ],
+   "quest_only": true,
+   "shown_within_cm": 500
+  },
+  {
+   "id": "ob_treasure_chest",
+   "name": "buried chest",
+   "kind": "loot",
+   "place": "pl_split_rock",
+   "points": [
+    {
+     "px": [
+      417.0,
+      501.6
+     ],
+     "cm": [
+      -95750.0,
+      400.0
+     ]
+    }
+   ],
+   "does": "The chest that was under the mound. F opens its loot window; Take all ends the treasure hunt.",
+   "quests": [
+    "q_treasure_hunt"
+   ],
+   "quest_only": true
+  }
+ ],
+ "signs": [
+  {
+   "id": "sg_valley_gate",
+   "place": "pl_valley_gate",
+   "px": [
+    187,
+    728
+   ],
+   "cm": [
+    -153250,
+    57000
+   ],
+   "kind": "board on the arch",
+   "text": [
+    "Dawnglade",
+    "Five peoples, one fountain. Welcome."
+   ]
+  },
+  {
+   "id": "sg_square_post",
+   "place": "pl_dawnglade_square",
+   "px": [
+    252,
+    713
+   ],
+   "cm": [
+    -137000,
+    53250
+   ],
+   "kind": "signpost with five arms",
+   "text": [
+    "The Sixth Chair",
+    "The Bannerhouse",
+    "Market Row",
+    "The Yard",
+    "Stable and the Riftway"
+   ]
+  },
+  {
+   "id": "sg_notice_board",
+   "place": "pl_dawnglade_square",
+   "px": [
+    240.58,
+    711.95
+   ],
+   "cm": [
+    -139854.8,
+    52988.5
+   ],
+   "kind": "notice board",
+   "text": [
+    "WANTED: steady hands for the barley field. See Hesta Marlow.",
+    "LOST: one lamb, white ear, loud. See Uumek at the pasture.",
+    "Sky shards bought at fair weight. Kazrith, Market Row.",
+    "The beacon on Kestrel Watch is dark. Riders bound for Highcrown, report to Sergeant Corin at the pass.",
+    "Guilds: sign the ledger inside. Rude names refused."
+   ]
+  },
+  {
+   "id": "sg_sixth_chair",
+   "place": "pl_sixth_chair",
+   "px": [
+    246,
+    689.5
+   ],
+   "cm": [
+    -138500,
+    47375
+   ],
+   "kind": "hanging sign, a carved chair",
+   "text": [
+    "The Sixth Chair",
+    "Stew, cider, a seat by the fire"
+   ]
+  },
+  {
+   "id": "sg_bannerhouse",
+   "place": "pl_bannerhouse",
+   "px": [
+    223,
+    716
+   ],
+   "cm": [
+    -144250,
+    54000
+   ],
+   "kind": "board over the door",
+   "text": [
+    "The Bannerhouse",
+    "Guild ledger within"
+   ]
+  },
+  {
+   "id": "sg_the_yard",
+   "place": "pl_the_yard",
+   "px": [
+    218,
+    734
+   ],
+   "cm": [
+    -145500,
+    58500
+   ],
+   "kind": "board on the fence",
+   "text": [
+    "The Yard",
+    "Trainers. Mind the arrows."
+   ]
+  },
+  {
+   "id": "sg_old_wheel",
+   "place": "pl_old_wheel",
+   "px": [
+    237,
+    667
+   ],
+   "cm": [
+    -140750,
+    41750
+   ],
+   "kind": "painted board",
+   "text": [
+    "The Old Wheel",
+    "Flour ground daily"
+   ]
+  },
+  {
+   "id": "sg_stable",
+   "place": "pl_oswins_stable",
+   "px": [
+    309,
+    694.5
+   ],
+   "cm": [
+    -122750,
+    48625
+   ],
+   "kind": "board on the rail",
+   "text": [
+    "Oswin's Stable",
+    "Six kinds. Ask first."
+   ]
+  },
+  {
+   "id": "sg_landing_green",
+   "place": "pl_landing_green",
+   "px": [
+    298,
+    692.5
+   ],
+   "cm": [
+    -125500,
+    48125
+   ],
+   "kind": "small board on a stake",
+   "text": [
+    "Landing Green",
+    "Keep clear. Look up."
+   ]
+  },
+  {
+   "id": "sg_riftway_gate",
+   "place": "pl_riftway_gate",
+   "px": [
+    304.5,
+    702.5
+   ],
+   "cm": [
+    -123875,
+    50625
+   ],
+   "kind": "carved stone post",
+   "text": [
+    "The Riftway",
+    "Rimside Camp. Kestrel Watch. The Skysteps. Highcrown.",
+    "Keep the rift on your right."
+   ]
+  },
+  {
+   "id": "sg_barley",
+   "place": "pl_barley_field",
+   "px": [
+    305,
+    646
+   ],
+   "cm": [
+    -123750,
+    36500
+   ],
+   "kind": "hand-painted board",
+   "text": [
+    "Marlow's barley",
+    "Boars keep out"
+   ]
+  },
+  {
+   "id": "sg_milestone_1",
+   "place": "pl_first_milestone",
+   "px": [
+    350,
+    690
+   ],
+   "cm": [
+    -112500,
+    47500
+   ],
+   "kind": "milestone",
+   "text": [
+    "Dawnglade behind",
+    "Highcrown ahead"
+   ]
+  },
+  {
+   "id": "sg_rimside",
+   "place": "pl_rimside_camp",
+   "px": [
+    558,
+    636.5
+   ],
+   "cm": [
+    -60500,
+    34125
+   ],
+   "kind": "signpost with three arms",
+   "text": [
+    "Rimside Camp: tea and a fire",
+    "Dawnglade: back the way you came",
+    "Kestrel Watch and Highcrown: on along the rim"
+   ]
+  },
+  {
+   "id": "sg_trailhead",
+   "place": "pl_long_look_trailhead",
+   "px": [
+    237.3,
+    670.3
+   ],
+   "cm": [
+    -140675,
+    42575
+   ],
+   "kind": "signpost with one arm",
+   "text": [
+    "The Long Look",
+    "Footpath north along the hills. No carts. Mind the edge."
+   ]
+  },
+  {
+   "id": "sg_shelf_warning",
+   "place": "pl_wyrmling_shelf",
+   "px": [
+    610,
+    628
+   ],
+   "cm": [
+    -47500,
+    32000
+   ],
+   "kind": "board at the roadside",
+   "text": [
+    "Wyrmlings nest below the road",
+    "Do not feed them"
+   ]
+  },
+  {
+   "id": "sg_grounded_rock",
+   "place": "pl_grounded_rock",
+   "px": [
+    668,
+    607
+   ],
+   "cm": [
+    -33000,
+    26750
+   ],
+   "kind": "weathered board at the roadside",
+   "text": [
+    "Fallen rock, north of the road",
+    "Strider ground. Give the big one room."
+   ]
+  },
+  {
+   "id": "sg_kestrel_watch",
+   "place": "pl_watch_post",
+   "px": [
+    769,
+    578
+   ],
+   "cm": [
+    -7750,
+    19500
+   ],
+   "kind": "board on the lean-to",
+   "text": [
+    "Kestrel Watch",
+    "The Watch holds this pass"
+   ]
+  },
+  {
+   "id": "sg_crag_path",
+   "place": "pl_kestrel_crag",
+   "px": [
+    798.5,
+    570.5
+   ],
+   "cm": [
+    -375,
+    17625
+   ],
+   "kind": "board at the foot of the path",
+   "text": [
+    "Tower closed by order of the Watch",
+    "(scratched underneath) Open by order of us"
+   ]
+  },
+  {
+   "id": "sg_skysteps_foot",
+   "place": "pl_lamplighters_camp",
+   "px": [
+    946.5,
+    468.5
+   ],
+   "cm": [
+    36625,
+    -7875
+   ],
+   "kind": "carved stone post",
+   "text": [
+    "The Skysteps",
+    "On foot or in the saddle, slowly",
+    "Six lamps to the bridge"
+   ]
+  },
+  {
+   "id": "sg_falls_bridge",
+   "place": "pl_falls_bridge",
+   "px": [
+    1072,
+    356
+   ],
+   "cm": [
+    68000,
+    -36000
+   ],
+   "kind": "carved stone post",
+   "text": [
+    "The Falls Bridge",
+    "Highcrown's West Gate ahead"
+   ]
+  },
+  {
+   "id": "sg_west_gate",
+   "place": "pl_west_gate",
+   "px": [
+    1135,
+    351
+   ],
+   "cm": [
+    83750,
+    -37250
+   ],
+   "kind": "carved lintel",
+   "text": [
+    "Highcrown",
+    "West Gate"
+   ]
+  },
+  {
+   "id": "sg_gate_court",
+   "place": "pl_gate_court",
+   "px": [
+    1146,
+    349.5
+   ],
+   "cm": [
+    86500,
+    -37625
+   ],
+   "kind": "signpost with four arms",
+   "text": [
+    "The Wallwalk and the Leap",
+    "Gate Street",
+    "The Blue Roof",
+    "The High Mooring"
+   ]
+  },
+  {
+   "id": "sg_open_wing",
+   "place": "pl_open_wing",
+   "px": [
+    1170,
+    339.3
+   ],
+   "cm": [
+    92500,
+    -40175
+   ],
+   "kind": "hanging sign, an open wing",
+   "text": [
+    "Orimel",
+    "Frames and sails"
+   ]
+  },
+  {
+   "id": "sg_blue_roof",
+   "place": "pl_blue_roof",
+   "px": [
+    1186,
+    344.2
+   ],
+   "cm": [
+    96500,
+    -38950
+   ],
+   "kind": "painted board",
+   "text": [
+    "The Blue Roof",
+    "Tea"
+   ]
+  },
+  {
+   "id": "sg_high_mooring",
+   "place": "pl_high_mooring",
+   "px": [
+    1180.3,
+    374.2
+   ],
+   "cm": [
+    95075,
+    -31450
+   ],
+   "kind": "board on the rope",
+   "text": [
+    "The High Mooring",
+    "No passage today"
+   ]
+  },
+  {
+   "id": "sg_the_leap",
+   "place": "pl_the_leap",
+   "px": [
+    1129,
+    329
+   ],
+   "cm": [
+    82250,
+    -42750
+   ],
+   "kind": "carved stone",
+   "text": [
+    "The Leap",
+    "Gliders only",
+    "Open your wing as you leave the stone"
+   ]
+  }
+ ],
+ "roads": {
+  "about": "Copied from the zone plan (game/Tools/Zone/zone_plan.json) on the day of writing, so check.py can run without it. The zone plan wins where they differ. Points are map pixels.",
+  "from_zone_plan": {
+   "riftway": [
+    [
+     250,
+     710
+    ],
+    [
+     268,
+     710.5
+    ],
+    [
+     290,
+     705
+    ],
+    [
+     320,
+     698
+    ],
+    [
+     350,
+     690.5
+    ],
+    [
+     400,
+     678
+    ],
+    [
+     450,
+     665
+    ],
+    [
+     500,
+     652
+    ],
+    [
+     540,
+     642.5
+    ],
+    [
+     560,
+     638
+    ],
+    [
+     600,
+     628
+    ],
+    [
+     650,
+     615
+    ],
+    [
+     700,
+     601.5
+    ],
+    [
+     750,
+     586
+    ],
+    [
+     770,
+     579
+    ],
+    [
+     790,
+     572
+    ],
+    [
+     810,
+     563
+    ],
+    [
+     830,
+     553
+    ],
+    [
+     850,
+     543
+    ],
+    [
+     870,
+     531.5
+    ],
+    [
+     890,
+     518.5
+    ],
+    [
+     910,
+     503.5
+    ],
+    [
+     930,
+     486.5
+    ],
+    [
+     948,
+     468
+    ]
+   ],
+   "skysteps": [
+    [
+     948,
+     468
+    ],
+    [
+     993,
+     445
+    ],
+    [
+     955,
+     423
+    ],
+    [
+     1032,
+     387
+    ],
+    [
+     1010,
+     370
+    ],
+    [
+     1031,
+     365
+    ]
+   ],
+   "skysteps_top": [
+    [
+     1031,
+     365
+    ],
+    [
+     1045,
+     361
+    ],
+    [
+     1060,
+     357.5
+    ],
+    [
+     1073,
+     355
+    ]
+   ],
+   "bridge": [
+    [
+     1073,
+     355
+    ],
+    [
+     1112,
+     351
+    ]
+   ],
+   "gate_road": [
+    [
+     1112,
+     351
+    ],
+    [
+     1124,
+     351
+    ],
+    [
+     1136,
+     351
+    ]
+   ],
+   "ledge_trail": [
+    [
+     236.8,
+     670.8
+    ],
+    [
+     244,
+     672
+    ],
+    [
+     238,
+     652
+    ],
+    [
+     226,
+     627
+    ],
+    [
+     212,
+     602
+    ],
+    [
+     201,
+     572
+    ],
+    [
+     194,
+     540
+    ],
+    [
+     191,
+     505
+    ],
+    [
+     193,
+     465
+    ],
+    [
+     198,
+     435
+    ],
+    [
+     204,
+     414
+    ],
+    [
+     232,
+     402
+    ],
+    [
+     255,
+     393
+    ],
+    [
+     282,
+     383
+    ],
+    [
+     312,
+     372
+    ],
+    [
+     345,
+     362
+    ],
+    [
+     378,
+     352
+    ],
+    [
+     408,
+     341
+    ],
+    [
+     428,
+     329
+    ],
+    [
+     437,
+     321
+    ],
+    [
+     440,
+     318
+    ]
+   ]
+  },
+  "rift": {
+   "centre_px": [
+    [
+     1083,
+     473
+    ],
+    [
+     1040,
+     497
+    ],
+    [
+     1000,
+     520
+    ],
+    [
+     960,
+     538
+    ],
+    [
+     920,
+     558
+    ],
+    [
+     900,
+     564
+    ],
+    [
+     860,
+     583
+    ],
+    [
+     820,
+     605
+    ],
+    [
+     780,
+     628
+    ],
+    [
+     740,
+     654
+    ],
+    [
+     700,
+     683
+    ],
+    [
+     660,
+     716
+    ],
+    [
+     620,
+     754
+    ],
+    [
+     596,
+     782
+    ],
+    [
+     567,
+     820
+    ],
+    [
+     556,
+     840
+    ],
+    [
+     546,
+     860
+    ],
+    [
+     536,
+     880
+    ],
+    [
+     528,
+     900
+    ],
+    [
+     521,
+     920
+    ],
+    [
+     514,
+     940
+    ],
+    [
+     508,
+     960
+    ],
+    [
+     503,
+     980
+    ],
+    [
+     498,
+     1000
+    ],
+    [
+     480,
+     1080
+    ],
+    [
+     462,
+     1170
+    ],
+    [
+     450,
+     1260
+    ],
+    [
+     445,
+     1330
+    ]
+   ],
+   "rim_half_width_m": [
+    47,
+    48,
+    48,
+    48,
+    48,
+    49,
+    51,
+    53,
+    56,
+    58,
+    60,
+    62,
+    65,
+    67,
+    68,
+    69,
+    70,
+    70,
+    71,
+    71,
+    72,
+    72,
+    72,
+    72,
+    75,
+    78,
+    80,
+    80
+   ]
+  },
+  "proposals": {
+   "valley_road": {
+    "px": [
+     [
+      186,
+      728
+     ],
+     [
+      120,
+      742
+     ],
+     [
+      40,
+      752
+     ],
+     [
+      0,
+      756
+     ]
+    ],
+    "note": "the road the hero arrives by, from Oldcraft's valley in the west. Not in the zone plan yet."
+   },
+   "village_lane": {
+    "px": [
+     [
+      186,
+      728
+     ],
+     [
+      205,
+      722
+     ],
+     [
+      228,
+      714
+     ],
+     [
+      250,
+      710
+     ]
+    ],
+    "note": "from the Valley Gate past the Bannerhouse to the square: the first walk of the game."
+   },
+   "crag_path": {
+    "px": [
+     [
+      797,
+      569
+     ],
+     [
+      801,
+      576
+     ],
+     [
+      803,
+      582
+     ],
+     [
+      800,
+      590
+     ],
+     [
+      806,
+      594
+     ]
+    ],
+    "note": "the footpath from the pass up the crag to the tower's door."
+   },
+   "practice_lap": {
+    "px": [
+     [
+      306.5,
+      698.0
+     ],
+     [
+      333.5,
+      694.66
+     ],
+     [
+      410.19,
+      675.39
+     ],
+     [
+      409.04,
+      603.51
+     ],
+     [
+      332.36,
+      579.47
+     ],
+     [
+      272.84,
+      645.86
+     ],
+     [
+      333.5,
+      694.66
+     ],
+     [
+      306.5,
+      698.0
+     ]
+    ],
+    "note": "the lap of A Mount of Your Own (lap-001): from the stable yard through the five gates round the Barley Field in their order, back through the first and into the yard."
+   },
+   "strider_circuit": {
+    "px": [
+     [
+      600,
+      560
+     ],
+     [
+      640,
+      528
+     ],
+     [
+      690,
+      522
+     ],
+     [
+      705,
+      545
+     ],
+     [
+      650,
+      552
+     ]
+    ],
+    "note": "the slow loop the Wild Rift Striders walk, north of the Grounded Rock."
+   },
+   "warden_patrol": {
+    "px": [
+     [
+      304,
+      701.7
+     ],
+     [
+      560,
+      638
+     ],
+     [
+      767,
+      577
+     ]
+    ],
+    "note": "two pairs of mounted road wardens ride this stretch of the Riftway there and back."
+   },
+   "hamlet_sheafton_join": {
+    "px": [
+     [
+      840.71,
+      276.76
+     ],
+     [
+      841.83,
+      274.76
+     ],
+     [
+      844.64,
+      274.14
+     ]
+    ],
+    "note": "villages-001: where Sheafton's path meets the ring lane round its green. The path ends 4 m inside the ring lane, and the AI players' graph joins a line's end only within 3 m (the judge's read), so AI players walk this short lane from the ring lane's two sides to the path's end (Config/DefaultGame.ini, BSAIPlayerSettings DesignRoads). Since the judge's look at the pictures (4 Dec) the ring lane is a closed round and the path runs into it, so the ground is worn there all the way."
+   },
+   "hamlet_hewnwood_join": {
+    "px": [
+     [
+      556.28,
+      470.55
+     ],
+     [
+      557.87,
+      468.89
+     ],
+     [
+      560.74,
+      469.01
+     ]
+    ],
+    "note": "villages-001: where Hewnwood's path meets the ring lane round its green. The path ends 4 m inside the ring lane, and the AI players' graph joins a line's end only within 3 m (the judge's read), so AI players walk this short lane from the ring lane's two sides to the path's end (Config/DefaultGame.ini, BSAIPlayerSettings DesignRoads). Since the judge's look at the pictures (4 Dec) the ring lane is a closed round and the path runs into it, so the ground is worn there all the way."
+   },
+   "hamlet_fleecefold_join": {
+    "px": [
+     [
+      1253.02,
+      866.36
+     ],
+     [
+      1252.17,
+      868.5
+     ],
+     [
+      1249.47,
+      869.48
+     ]
+    ],
+    "note": "villages-001: where Fleecefold's path meets the ring lane round its green. The path ends 4 m inside the ring lane, and the AI players' graph joins a line's end only within 3 m (the judge's read), so AI players walk this short lane from the ring lane's two sides to the path's end (Config/DefaultGame.ini, BSAIPlayerSettings DesignRoads). Since the judge's look at the pictures (4 Dec) the ring lane is a closed round and the path runs into it, so the ground is worn there all the way."
+   }
+  }
+ }
+}

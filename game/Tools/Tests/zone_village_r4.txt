@@ -1,0 +1,101 @@
+# The village's fourth round, seen at eye level in the zone (21 Nov): the square drawn together (the market in one
+# row, a well, a second notice board with words, washing, flowers, hens that stand still), three horses and the tack
+# in Oswin's stable, the forge yard's flags bedded in earth, the boom's casks and its board's bright line, a cart, a
+# plough, tools and scarecrows at the barley field's edge, and the fountain from the square's main approach.
+# Written by Tools/Village/make_test_r4.py from Tools/Village/dawnglade_layout.json ("stops_round4": each stop's
+# "look_for" says what to see). Worn ground (the market's front, the well's apron, the track into the stable's bays)
+# shows only after a terrain build with the plan's "worn_ground" entry; before it the pieces stand on today's paint.
+# Run: python Tools/run_batch.py --name village_r4 --test zone_village_r4 --zone --timeout 600 --keep "^BSWhere|Water:"
+# Pictures: Saved/Tests/zone_village_r4_*.png.
+0.5   BSUIScale 1.0
+# 01_the_square_from_viewpoint_1: the zone plan's viewpoint 1: the market's row closes the square on the right, the well and its bench by Hulma on the left of the road, Highcrown and the bridge still in view between them
+3.0   BSTeleport -139250 53500 1491 -21
+6.4   BSLook -21 -1
+6.9   BSWhere
+7.2   shot zone_village_r4_01_the_square_from_viewpoint_1
+# 02_the_market_row: from the square's middle: five stalls side by side, goods between them, the hen coop, the handcart, worn ground before the counters; a vendor behind three of them
+7.8   BSTeleport -136750 52900 1498 87
+11.2  BSLook 87 -5
+11.7  BSWhere
+12.0  shot zone_village_r4_02_the_market_row
+# 03_the_well_and_hulma: the well under its little roof, a bucket on its rope, flower tubs, the bench beside it, Hulma standing at it
+12.6  BSTeleport -137450 52250 1491 -42
+16.0  BSLook -42 -4
+16.5  BSWhere
+16.8  shot zone_village_r4_03_the_well_and_hulma
+# 04_the_square_from_the_riftway: walking in from the bridge: stalls on the left, the well on the right, the fountain ahead, the inn behind it
+17.4  BSTeleport -134800 52650 1502 -170
+20.8  BSLook -170 -3
+21.3  BSWhere
+21.6  shot zone_village_r4_04_the_square_from_the_riftway
+# 05_the_heralds_board: the second notice board by Bram: five notices with words that can be read (WANTED, LOST, GUILDS)
+22.2  BSTeleport -139150 52900 1491 164
+25.6  BSLook 164 -2
+26.1  BSWhere
+26.4  shot zone_village_r4_05_the_heralds_board
+# 06_washing_and_flowers: the washing on its line between the two houses of the north-west rim, flower boxes under their windows, the tub and the basket
+27.0  BSTeleport -139600 51400 1488 -147
+30.4  BSLook -147 -2
+30.9  BSWhere
+31.2  shot zone_village_r4_06_washing_and_flowers
+# 07_the_inn_front: the inn's front: flower tubs at its corners, the trough by the hitching rail, barrels by the door
+31.8  BSTeleport -138755 50302 1486 -107
+35.2  BSLook -107 -2
+35.7  BSWhere
+36.0  shot zone_village_r4_07_the_inn_front
+# 08_the_stable_from_the_paddock: three horses in the stalls (a bay, a bay with its head up, a grey with its head down), a saddle on a partition, hay and sacks in the last stall; no grass in the bays' mouths once the paint is in
+36.6  BSTeleport -122450 48345 1549 -115
+40.0  BSLook -115 -2
+40.5  BSWhere
+40.8  shot zone_village_r4_08_the_stable_from_the_paddock
+# 09_a_horse_close: the horse of stall 2 from 6 m: it stands on the straw, hooves on the floor, nothing stretched or torn; the bridle on the post
+41.4  BSTeleport -123220 47635 1660 -116
+44.8  BSLook -116 -3
+45.3  BSWhere
+45.6  shot zone_village_r4_09_a_horse_close
+# 10_the_paddock_gate_track: from the Riftway side of the paddock's gate: the trough, the handcart, the track's line to the bays (pale earth once the paint is in)
+46.2  BSTeleport -124350 49225 1371 -68
+49.6  BSLook -68 -4
+50.1  BSWhere
+50.4  shot zone_village_r4_10_the_paddock_gate_track
+# 11_the_forge_yard: round 3's stop 7 again: the outer flags lie in a bank of earth, no slab stands proud of the ground, earth shows in the joints; the forge's walls in level courses
+51.0  BSTeleport -139475 57225 1292 168
+54.4  BSLook 168 -6
+54.9  BSWhere
+55.2  shot zone_village_r4_11_the_forge_yard
+# 12_the_forge_from_the_square: round 3's stop 6 again: worn stones lead from the square's side up to the forecourt
+55.8  BSTeleport -140035 56094 1320 107
+59.2  BSLook 107 -4
+59.7  BSWhere
+60.0  shot zone_village_r4_12_the_forge_from_the_square
+# 13_the_booms_board: round 3's stop 2 again: SWIM FOR THE BANK is the board's largest and brightest line
+60.6  BSTeleport 75786 -13235 16777 71
+64.0  BSLook 71 0
+64.5  BSWhere
+64.8  shot zone_village_r4_13_the_booms_board
+# 14_the_boom_from_the_east_bank: round 3's stop 1 again: thicker logs, a red cask with a pale band at every joint, a red rag on every log
+65.4  BSTeleport 76245 -13554 16819 134
+68.8  BSLook 134 -7
+69.3  BSWhere
+69.6  shot zone_village_r4_14_the_boom_from_the_east_bank
+# 15_a_swimmer_at_the_boom: round 3's stop 3 again, from the water: the boom is a row of casks and rags, not a thin line
+70.2  BSTeleport 74400 -13387 16578 86
+73.6  BSLook 86 1
+74.1  BSWhere
+74.4  shot zone_village_r4_15_a_swimmer_at_the_boom
+# 16_the_fields_edge: the barley field's south edge: the hay cart, the plough at the first furrow, the rail of tools, a scarecrow in the barley, Hesta beside them
+75.0  BSTeleport -122450 37600 2466 -81
+78.4  BSLook -81 -3
+78.9  BSWhere
+79.2  shot zone_village_r4_16_the_fields_edge
+# 17_the_scarecrow: the nearest scarecrow from 8 m, in the young barley
+79.8  BSTeleport -121550 36250 2466 -58
+83.2  BSLook -58 2
+83.7  BSWhere
+84.0  shot zone_village_r4_17_the_scarecrow
+# 18_the_fountain_from_the_south: round 3's stop 10 again (the square's main approach): with VILLAGE.fountain-view.diff applied nobody stands between the camera and the hands
+84.6  BSTeleport -138400 52550 1491 -97
+88.0  BSLook -97 7
+88.5  BSWhere
+88.8  shot zone_village_r4_18_the_fountain_from_the_south
+90.0  quit

@@ -1,0 +1,18 @@
+#! -Extra -BSSaveSlot=Test_guild
+1.0 BSQuestLog 1
+1.5 BSAIGuild
+1.6 BSQuestReset
+1.8 BSQuestDone the_reeves_welcome
+2.0 BSQuestStart a_banner_to_stand_under
+2.4 BSQuestExpect a_banner_to_stand_under active
+2.5 BSQuestExpectCount a_banner_to_stand_under o1 0
+2.7 BSQuestHoldCredits 1
+2.8 BSAIGuild Five_Hands
+3.2 BSUIExpect heroguild Five_Hands
+3.3 BSQuestExpectCount a_banner_to_stand_under o1 0
+3.4 BSQuestExpect a_banner_to_stand_under active
+3.8 BSGuildState
+# Written now: with the quests' count held nothing else saves after the join (the game saves each minute and when
+# the window closes; the test's quit ends the game before its last save finds the hero).
+4.2 BSSaveNow
+6.0 quit

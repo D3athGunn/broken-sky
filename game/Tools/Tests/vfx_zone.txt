@@ -1,0 +1,545 @@
+# Effects in the zone's daylight, from the game's own camera: the same fights at three places, on ploughed earth
+# (Dawnglade's barley field), on grass (the Sweetgrass Meadow's west edge) and on paving (Highcrown's Gate Court):
+# the mage (Rune Bolt with its cast, Falling Shard, Rune Ring), the archer (Quick Shot, Drawn Shot, Splitting
+# Volley), the knight (Stand Fast, Ringing Blow), the skirmisher (Twin Cut, Six Cuts; after the knight's guard has
+# run out) and the mender (Mending Light, Quiet Ground, Warding Glow). Then the plateau river crossed by swimming
+# (the water's own events). Then what a busy fight costs: BSPerf for four quiet seconds and for four with the
+# cap full, and the effects' own step in milliseconds (BSVfxStats).
+# L_Zone is built on the machine and is not in Git: copy it from the main checkout first (agents/CODE_LANES.md).
+# About 175 seconds of game time, about fourteen minutes of real time. Run:
+# pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_zone.txt -Map /Game/BrokenSky/Maps/L_Zone -Width 1920 -Height 1080 -TimeoutSeconds 1300
+2.00 BSCombatLog 1
+2.00 BSVfxLog 1
+2.10 BSCombatLevel 4
+# ---- Ploughed earth: Dawnglade's barley field.
+2.20 BSAITeleportXY -115000 30500
+2.70 BSWhere
+2.80 BSTeleport -115000 30500 2130 194
+3.00 BSLook 200 -14
+3.20 BSCombatClear
+3.30 BSCombatEscape
+6.20 BSCombatClass cl_mage
+6.30 BSCombatHealth 999
+6.40 BSCombatSpawn cr_furrow_boar 1500 0
+6.80 BSCombatTargetNearest cr_furrow_boar 2500
+6.90 BSCombatFaceTarget
+7.00 BSWhere
+# Rune Bolt: the cast (a circle of runes under him, light and a rune at the staff), the bolt (15 m in 0.43 s).
+7.14 BSSlomo 0.1
+7.20 BSCombatUse 1
+7.22 BSCombatAuto 0
+8.00 shot vfx_zone_earth_01_bolt_cast_800ms
+8.60 shot vfx_zone_earth_02_bolt_cast_1400ms
+8.76 shot vfx_zone_earth_03_bolt_leaves
+8.90 shot vfx_zone_earth_04_bolt_flying
+9.02 shot vfx_zone_earth_05_bolt_far
+9.15 shot vfx_zone_earth_06_bolt_lands
+9.28 shot vfx_zone_earth_07_rune_on_the_boar
+9.38 BSSlomo 1
+# Falling Shard as the boar comes (its moment 0.7 s after the key, the shard down 0.5 s later).
+9.60 BSCombatHealth 999
+9.65 BSCombatTargetNearest cr_furrow_boar 2500
+9.70 BSCombatFaceTarget
+9.84 BSSlomo 0.1
+9.90 BSCombatUse 2
+9.92 BSCombatAuto 0
+10.68 shot vfx_zone_earth_08_shard_circle
+10.90 shot vfx_zone_earth_09_shard_falling
+11.04 shot vfx_zone_earth_10_shard_falling_low
+11.14 shot vfx_zone_earth_11_shard_breaks
+11.26 shot vfx_zone_earth_12_shard_chips
+11.36 BSSlomo 1
+# Rune Ring when it is at him: the thin gold line of its 5 m, and nothing of a reward if the boar dies of it.
+12.40 BSCombatHealth 999
+12.45 BSCombatTargetNearest cr_furrow_boar 2500
+12.54 BSSlomo 0.1
+12.60 BSCombatUse 3
+12.62 BSCombatAuto 0
+13.36 shot vfx_zone_earth_13_ring_opening
+13.50 shot vfx_zone_earth_14_ring_wide
+13.66 shot vfx_zone_earth_15_ring_fading
+13.76 BSSlomo 1
+14.10 BSCombatClear
+14.20 BSCombatEscape
+# The archer: Quick Shot (the arrow from the game camera: released at 0.57 s, 15 m in 0.3 s; the hit a streak up through the boar), Drawn Shot (the glint, the gold streak; the ring at his boots quieter than the hit), Splitting Volley.
+14.40 BSCombatClass cl_archer
+14.50 BSCombatHealth 999
+14.60 BSCombatSpawn cr_furrow_boar 1500 0
+15.00 BSCombatTargetNearest cr_furrow_boar 2500
+15.10 BSCombatFaceTarget
+15.24 BSSlomo 0.1
+15.30 BSCombatUse 1
+15.32 BSCombatAuto 0
+15.90 shot vfx_zone_earth_16_arrow_leaves
+15.98 shot vfx_zone_earth_17_arrow_flying
+16.06 shot vfx_zone_earth_18_arrow_far
+16.14 shot vfx_zone_earth_19_arrow_about_to_land
+16.23 shot vfx_zone_earth_20_arrow_landed
+16.33 BSSlomo 1
+16.50 BSCombatHealth 999
+16.55 BSCombatTargetNearest cr_furrow_boar 2500
+16.60 BSCombatFaceTarget
+16.74 BSSlomo 0.1
+16.80 BSCombatUse 2
+16.82 BSCombatAuto 0
+17.60 shot vfx_zone_earth_21_drawn_800ms
+18.20 shot vfx_zone_earth_22_drawn_1400ms
+18.34 shot vfx_zone_earth_23_gold_streak
+18.44 shot vfx_zone_earth_24_gold_streak
+18.56 shot vfx_zone_earth_25_gold_lands
+18.66 BSSlomo 1
+18.90 BSCombatHealth 999
+18.95 BSCombatTargetNearest cr_furrow_boar 2500
+19.04 BSSlomo 0.1
+19.10 BSCombatUse 3
+19.12 BSCombatAuto 0
+19.74 shot vfx_zone_earth_26_volley_leaves
+19.84 shot vfx_zone_earth_27_volley_fan
+19.94 shot vfx_zone_earth_28_volley_far
+20.05 shot vfx_zone_earth_29_volley_lands
+20.15 BSSlomo 1
+20.50 BSCombatClear
+20.60 BSCombatEscape
+# The knight: Stand Fast (the guard at the shield he holds, a ring at his feet), then Ringing Blow on a boar set before him.
+20.80 BSCombatClass cl_knight
+20.90 BSCombatHealth 999
+21.00 BSCombatSpawn cr_furrow_boar 300 0
+21.30 BSCombatTargetNearest cr_furrow_boar 2500
+21.40 BSCombatFaceTarget
+21.50 BSCombatUse 4
+22.55 BSCombatTargetNearest cr_furrow_boar 2500
+22.60 BSCombatFaceTarget
+22.74 BSSlomo 0.1
+22.80 BSCombatUse 3
+22.82 BSCombatAuto 0
+23.22 shot vfx_zone_earth_30_ringing_wind_up
+23.34 shot vfx_zone_earth_31_ringing_trail
+23.43 shot vfx_zone_earth_32_ringing_blow
+23.54 shot vfx_zone_earth_33_ringing_crack
+23.70 shot vfx_zone_earth_34_ringing_after
+23.80 BSSlomo 1
+24.20 BSCombatClear
+24.30 BSCombatEscape
+# The skirmisher on Grandmother Tusk: Twin Cut, then Six Cuts (the violet cuts on the creature, a violet ring under him).
+27.80 BSCombatClear
+27.90 BSCombatEscape
+28.00 BSCombatClass cl_skirmisher
+28.10 BSCombatHealth 999
+28.20 BSCombatSpawn cr_grandmother_tusk 300 0
+28.50 BSCombatTargetNearest cr_grandmother_tusk 2500
+28.60 BSCombatFaceTarget
+28.74 BSSlomo 0.1
+28.80 BSCombatUse 1
+28.82 BSCombatAuto 0
+29.25 shot vfx_zone_earth_35_twin_first
+29.44 shot vfx_zone_earth_36_twin_cross
+29.54 BSSlomo 1
+30.00 BSCombatHealth 999
+30.05 BSCombatTargetNearest cr_grandmother_tusk 2500
+30.10 BSCombatFaceTarget
+30.24 BSSlomo 0.1
+30.30 BSCombatUse 4
+30.32 BSCombatAuto 0
+30.82 shot vfx_zone_earth_37_six_cuts
+31.32 shot vfx_zone_earth_38_six_cuts
+31.81 shot vfx_zone_earth_39_six_cuts_last
+31.91 BSSlomo 1
+32.30 BSCombatClear
+32.40 BSCombatEscape
+# The mender, last (her shell and her circle would lie over whoever came after): Mending Light at 40 health, Quiet Ground (a thin white-gold rim, the glow at her as it mends her), Warding Glow.
+32.60 BSCombatClass cl_mender
+32.80 BSCombatHealth 40
+32.94 BSSlomo 0.1
+33.00 BSCombatUse 2
+33.02 BSCombatAuto 0
+33.90 shot vfx_zone_earth_40_mending_cast_900ms
+34.80 shot vfx_zone_earth_41_mending_cast_1800ms
+35.06 shot vfx_zone_earth_42_mended
+35.30 shot vfx_zone_earth_43_mended_motes
+35.40 BSSlomo 1
+35.80 BSCombatUse 3
+36.96 BSSlomo 0.1
+37.00 shot vfx_zone_earth_44_quiet_ground
+37.07 BSSlomo 1
+37.20 BSCombatUse 4
+37.86 BSSlomo 0.1
+37.90 shot vfx_zone_earth_45_warded_in_quiet_ground
+37.97 BSSlomo 1
+38.20 BSCombatClear
+38.30 BSCombatEscape
+# ---- Grass: the west edge of the Sweetgrass Meadow.
+48.20 BSAITeleportXY -103000 36250
+48.70 BSWhere
+48.80 BSTeleport -103000 36250 2628 -6
+49.00 BSLook 0 -14
+49.20 BSCombatClear
+49.30 BSCombatEscape
+52.20 BSCombatClass cl_mage
+52.30 BSCombatHealth 999
+52.40 BSCombatSpawn cr_furrow_boar 1500 0
+52.80 BSCombatTargetNearest cr_furrow_boar 2500
+52.90 BSCombatFaceTarget
+53.00 BSWhere
+# Rune Bolt: the cast (a circle of runes under him, light and a rune at the staff), the bolt (15 m in 0.43 s).
+53.14 BSSlomo 0.1
+53.20 BSCombatUse 1
+53.22 BSCombatAuto 0
+54.00 shot vfx_zone_grass_01_bolt_cast_800ms
+54.60 shot vfx_zone_grass_02_bolt_cast_1400ms
+54.76 shot vfx_zone_grass_03_bolt_leaves
+54.90 shot vfx_zone_grass_04_bolt_flying
+55.02 shot vfx_zone_grass_05_bolt_far
+55.15 shot vfx_zone_grass_06_bolt_lands
+55.28 shot vfx_zone_grass_07_rune_on_the_boar
+55.38 BSSlomo 1
+# Falling Shard as the boar comes (its moment 0.7 s after the key, the shard down 0.5 s later).
+55.60 BSCombatHealth 999
+55.65 BSCombatTargetNearest cr_furrow_boar 2500
+55.70 BSCombatFaceTarget
+55.84 BSSlomo 0.1
+55.90 BSCombatUse 2
+55.92 BSCombatAuto 0
+56.68 shot vfx_zone_grass_08_shard_circle
+56.90 shot vfx_zone_grass_09_shard_falling
+57.04 shot vfx_zone_grass_10_shard_falling_low
+57.14 shot vfx_zone_grass_11_shard_breaks
+57.26 shot vfx_zone_grass_12_shard_chips
+57.36 BSSlomo 1
+# Rune Ring when it is at him: the thin gold line of its 5 m, and nothing of a reward if the boar dies of it.
+58.40 BSCombatHealth 999
+58.45 BSCombatTargetNearest cr_furrow_boar 2500
+58.54 BSSlomo 0.1
+58.60 BSCombatUse 3
+58.62 BSCombatAuto 0
+59.36 shot vfx_zone_grass_13_ring_opening
+59.50 shot vfx_zone_grass_14_ring_wide
+59.66 shot vfx_zone_grass_15_ring_fading
+59.76 BSSlomo 1
+60.10 BSCombatClear
+60.20 BSCombatEscape
+# The archer: Quick Shot (the arrow from the game camera: released at 0.57 s, 15 m in 0.3 s; the hit a streak up through the boar), Drawn Shot (the glint, the gold streak; the ring at his boots quieter than the hit), Splitting Volley.
+60.40 BSCombatClass cl_archer
+60.50 BSCombatHealth 999
+60.60 BSCombatSpawn cr_furrow_boar 1500 0
+61.00 BSCombatTargetNearest cr_furrow_boar 2500
+61.10 BSCombatFaceTarget
+61.24 BSSlomo 0.1
+61.30 BSCombatUse 1
+61.32 BSCombatAuto 0
+61.90 shot vfx_zone_grass_16_arrow_leaves
+61.98 shot vfx_zone_grass_17_arrow_flying
+62.06 shot vfx_zone_grass_18_arrow_far
+62.14 shot vfx_zone_grass_19_arrow_about_to_land
+62.23 shot vfx_zone_grass_20_arrow_landed
+62.33 BSSlomo 1
+62.50 BSCombatHealth 999
+62.55 BSCombatTargetNearest cr_furrow_boar 2500
+62.60 BSCombatFaceTarget
+62.74 BSSlomo 0.1
+62.80 BSCombatUse 2
+62.82 BSCombatAuto 0
+63.60 shot vfx_zone_grass_21_drawn_800ms
+64.20 shot vfx_zone_grass_22_drawn_1400ms
+64.34 shot vfx_zone_grass_23_gold_streak
+64.44 shot vfx_zone_grass_24_gold_streak
+64.56 shot vfx_zone_grass_25_gold_lands
+64.66 BSSlomo 1
+64.90 BSCombatHealth 999
+64.95 BSCombatTargetNearest cr_furrow_boar 2500
+65.04 BSSlomo 0.1
+65.10 BSCombatUse 3
+65.12 BSCombatAuto 0
+65.74 shot vfx_zone_grass_26_volley_leaves
+65.84 shot vfx_zone_grass_27_volley_fan
+65.94 shot vfx_zone_grass_28_volley_far
+66.05 shot vfx_zone_grass_29_volley_lands
+66.15 BSSlomo 1
+66.50 BSCombatClear
+66.60 BSCombatEscape
+# The knight: Stand Fast (the guard at the shield he holds, a ring at his feet), then Ringing Blow on a boar set before him.
+66.80 BSCombatClass cl_knight
+66.90 BSCombatHealth 999
+67.00 BSCombatSpawn cr_furrow_boar 300 0
+67.30 BSCombatTargetNearest cr_furrow_boar 2500
+67.40 BSCombatFaceTarget
+67.50 BSCombatUse 4
+68.55 BSCombatTargetNearest cr_furrow_boar 2500
+68.60 BSCombatFaceTarget
+68.74 BSSlomo 0.1
+68.80 BSCombatUse 3
+68.82 BSCombatAuto 0
+69.22 shot vfx_zone_grass_30_ringing_wind_up
+69.34 shot vfx_zone_grass_31_ringing_trail
+69.43 shot vfx_zone_grass_32_ringing_blow
+69.54 shot vfx_zone_grass_33_ringing_crack
+69.70 shot vfx_zone_grass_34_ringing_after
+69.80 BSSlomo 1
+70.20 BSCombatClear
+70.30 BSCombatEscape
+# The skirmisher on Grandmother Tusk: Twin Cut, then Six Cuts (the violet cuts on the creature, a violet ring under him).
+73.80 BSCombatClear
+73.90 BSCombatEscape
+74.00 BSCombatClass cl_skirmisher
+74.10 BSCombatHealth 999
+74.20 BSCombatSpawn cr_grandmother_tusk 300 0
+74.50 BSCombatTargetNearest cr_grandmother_tusk 2500
+74.60 BSCombatFaceTarget
+74.74 BSSlomo 0.1
+74.80 BSCombatUse 1
+74.82 BSCombatAuto 0
+75.25 shot vfx_zone_grass_35_twin_first
+75.44 shot vfx_zone_grass_36_twin_cross
+75.54 BSSlomo 1
+76.00 BSCombatHealth 999
+76.05 BSCombatTargetNearest cr_grandmother_tusk 2500
+76.10 BSCombatFaceTarget
+76.24 BSSlomo 0.1
+76.30 BSCombatUse 4
+76.32 BSCombatAuto 0
+76.82 shot vfx_zone_grass_37_six_cuts
+77.32 shot vfx_zone_grass_38_six_cuts
+77.81 shot vfx_zone_grass_39_six_cuts_last
+77.91 BSSlomo 1
+78.30 BSCombatClear
+78.40 BSCombatEscape
+# The mender, last (her shell and her circle would lie over whoever came after): Mending Light at 40 health, Quiet Ground (a thin white-gold rim, the glow at her as it mends her), Warding Glow.
+78.60 BSCombatClass cl_mender
+78.80 BSCombatHealth 40
+78.94 BSSlomo 0.1
+79.00 BSCombatUse 2
+79.02 BSCombatAuto 0
+79.90 shot vfx_zone_grass_40_mending_cast_900ms
+80.80 shot vfx_zone_grass_41_mending_cast_1800ms
+81.06 shot vfx_zone_grass_42_mended
+81.30 shot vfx_zone_grass_43_mended_motes
+81.40 BSSlomo 1
+81.80 BSCombatUse 3
+82.96 BSSlomo 0.1
+83.00 shot vfx_zone_grass_44_quiet_ground
+83.07 BSSlomo 1
+83.20 BSCombatUse 4
+83.86 BSSlomo 0.1
+83.90 shot vfx_zone_grass_45_warded_in_quiet_ground
+83.97 BSSlomo 1
+84.20 BSCombatClear
+84.30 BSCombatEscape
+# ---- Paving: Highcrown's Gate Court.
+94.20 BSAITeleportXY 87600 -37600
+94.70 BSWhere
+94.80 BSTeleport 87600 -37600 17465 54
+95.00 BSLook 60 -14
+95.20 BSCombatClear
+95.30 BSCombatEscape
+98.20 BSCombatClass cl_mage
+98.30 BSCombatHealth 999
+98.40 BSCombatSpawn cr_furrow_boar 1500 0
+98.80 BSCombatTargetNearest cr_furrow_boar 2500
+98.90 BSCombatFaceTarget
+99.00 BSWhere
+# Rune Bolt: the cast (a circle of runes under him, light and a rune at the staff), the bolt (15 m in 0.43 s).
+99.14 BSSlomo 0.1
+99.20 BSCombatUse 1
+99.22 BSCombatAuto 0
+100.00 shot vfx_zone_paving_01_bolt_cast_800ms
+100.60 shot vfx_zone_paving_02_bolt_cast_1400ms
+100.76 shot vfx_zone_paving_03_bolt_leaves
+100.90 shot vfx_zone_paving_04_bolt_flying
+101.02 shot vfx_zone_paving_05_bolt_far
+101.15 shot vfx_zone_paving_06_bolt_lands
+101.28 shot vfx_zone_paving_07_rune_on_the_boar
+101.38 BSSlomo 1
+# Falling Shard as the boar comes (its moment 0.7 s after the key, the shard down 0.5 s later).
+101.60 BSCombatHealth 999
+101.65 BSCombatTargetNearest cr_furrow_boar 2500
+101.70 BSCombatFaceTarget
+101.84 BSSlomo 0.1
+101.90 BSCombatUse 2
+101.92 BSCombatAuto 0
+102.68 shot vfx_zone_paving_08_shard_circle
+102.90 shot vfx_zone_paving_09_shard_falling
+103.04 shot vfx_zone_paving_10_shard_falling_low
+103.14 shot vfx_zone_paving_11_shard_breaks
+103.26 shot vfx_zone_paving_12_shard_chips
+103.36 BSSlomo 1
+# Rune Ring when it is at him: the thin gold line of its 5 m, and nothing of a reward if the boar dies of it.
+104.40 BSCombatHealth 999
+104.45 BSCombatTargetNearest cr_furrow_boar 2500
+104.54 BSSlomo 0.1
+104.60 BSCombatUse 3
+104.62 BSCombatAuto 0
+105.36 shot vfx_zone_paving_13_ring_opening
+105.50 shot vfx_zone_paving_14_ring_wide
+105.66 shot vfx_zone_paving_15_ring_fading
+105.76 BSSlomo 1
+106.10 BSCombatClear
+106.20 BSCombatEscape
+# The archer: Quick Shot (the arrow from the game camera: released at 0.57 s, 15 m in 0.3 s; the hit a streak up through the boar), Drawn Shot (the glint, the gold streak; the ring at his boots quieter than the hit), Splitting Volley.
+106.40 BSCombatClass cl_archer
+106.50 BSCombatHealth 999
+106.60 BSCombatSpawn cr_furrow_boar 1500 0
+107.00 BSCombatTargetNearest cr_furrow_boar 2500
+107.10 BSCombatFaceTarget
+107.24 BSSlomo 0.1
+107.30 BSCombatUse 1
+107.32 BSCombatAuto 0
+107.90 shot vfx_zone_paving_16_arrow_leaves
+107.98 shot vfx_zone_paving_17_arrow_flying
+108.06 shot vfx_zone_paving_18_arrow_far
+108.14 shot vfx_zone_paving_19_arrow_about_to_land
+108.23 shot vfx_zone_paving_20_arrow_landed
+108.33 BSSlomo 1
+108.50 BSCombatHealth 999
+108.55 BSCombatTargetNearest cr_furrow_boar 2500
+108.60 BSCombatFaceTarget
+108.74 BSSlomo 0.1
+108.80 BSCombatUse 2
+108.82 BSCombatAuto 0
+109.60 shot vfx_zone_paving_21_drawn_800ms
+110.20 shot vfx_zone_paving_22_drawn_1400ms
+110.34 shot vfx_zone_paving_23_gold_streak
+110.44 shot vfx_zone_paving_24_gold_streak
+110.56 shot vfx_zone_paving_25_gold_lands
+110.66 BSSlomo 1
+110.90 BSCombatHealth 999
+110.95 BSCombatTargetNearest cr_furrow_boar 2500
+111.04 BSSlomo 0.1
+111.10 BSCombatUse 3
+111.12 BSCombatAuto 0
+111.74 shot vfx_zone_paving_26_volley_leaves
+111.84 shot vfx_zone_paving_27_volley_fan
+111.94 shot vfx_zone_paving_28_volley_far
+112.05 shot vfx_zone_paving_29_volley_lands
+112.15 BSSlomo 1
+112.50 BSCombatClear
+112.60 BSCombatEscape
+# The knight: Stand Fast (the guard at the shield he holds, a ring at his feet), then Ringing Blow on a boar set before him.
+112.80 BSCombatClass cl_knight
+112.90 BSCombatHealth 999
+113.00 BSCombatSpawn cr_furrow_boar 300 0
+113.30 BSCombatTargetNearest cr_furrow_boar 2500
+113.40 BSCombatFaceTarget
+113.50 BSCombatUse 4
+114.55 BSCombatTargetNearest cr_furrow_boar 2500
+114.60 BSCombatFaceTarget
+114.74 BSSlomo 0.1
+114.80 BSCombatUse 3
+114.82 BSCombatAuto 0
+115.22 shot vfx_zone_paving_30_ringing_wind_up
+115.34 shot vfx_zone_paving_31_ringing_trail
+115.43 shot vfx_zone_paving_32_ringing_blow
+115.54 shot vfx_zone_paving_33_ringing_crack
+115.70 shot vfx_zone_paving_34_ringing_after
+115.80 BSSlomo 1
+116.20 BSCombatClear
+116.30 BSCombatEscape
+# The skirmisher on Grandmother Tusk: Twin Cut, then Six Cuts (the violet cuts on the creature, a violet ring under him).
+119.80 BSCombatClear
+119.90 BSCombatEscape
+120.00 BSCombatClass cl_skirmisher
+120.10 BSCombatHealth 999
+120.20 BSCombatSpawn cr_grandmother_tusk 300 0
+120.50 BSCombatTargetNearest cr_grandmother_tusk 2500
+120.60 BSCombatFaceTarget
+120.74 BSSlomo 0.1
+120.80 BSCombatUse 1
+120.82 BSCombatAuto 0
+121.25 shot vfx_zone_paving_35_twin_first
+121.44 shot vfx_zone_paving_36_twin_cross
+121.54 BSSlomo 1
+122.00 BSCombatHealth 999
+122.05 BSCombatTargetNearest cr_grandmother_tusk 2500
+122.10 BSCombatFaceTarget
+122.24 BSSlomo 0.1
+122.30 BSCombatUse 4
+122.32 BSCombatAuto 0
+122.82 shot vfx_zone_paving_37_six_cuts
+123.32 shot vfx_zone_paving_38_six_cuts
+123.81 shot vfx_zone_paving_39_six_cuts_last
+123.91 BSSlomo 1
+124.30 BSCombatClear
+124.40 BSCombatEscape
+# The mender, last (her shell and her circle would lie over whoever came after): Mending Light at 40 health, Quiet Ground (a thin white-gold rim, the glow at her as it mends her), Warding Glow.
+124.60 BSCombatClass cl_mender
+124.80 BSCombatHealth 40
+124.94 BSSlomo 0.1
+125.00 BSCombatUse 2
+125.02 BSCombatAuto 0
+125.90 shot vfx_zone_paving_40_mending_cast_900ms
+126.80 shot vfx_zone_paving_41_mending_cast_1800ms
+127.06 shot vfx_zone_paving_42_mended
+127.30 shot vfx_zone_paving_43_mended_motes
+127.40 BSSlomo 1
+127.80 BSCombatUse 3
+128.96 BSSlomo 0.1
+129.00 shot vfx_zone_paving_44_quiet_ground
+129.07 BSSlomo 1
+129.20 BSCombatUse 4
+129.86 BSSlomo 0.1
+129.90 shot vfx_zone_paving_45_warded_in_quiet_ground
+129.97 BSSlomo 1
+130.20 BSCombatClear
+130.30 BSCombatEscape
+# ---- Real water: the plateau river above the ford (swimming's own crossing, move_swim_zone.txt): he wades in from the west bank,
+# ---- goes afloat and swims across. The splash, the rings and the strokes' swirls come from the water's events.
+140.20 BSCombatClass cl_knight
+140.30 BSTeleport 72131 -48777 17273 12.1
+140.50 BSLook 18 -16
+141.90 BSVfxStats 1
+142.00 BSDrive 1 0 0 12
+142.86 BSSlomo 0.1
+142.90 shot vfx_zone_water_01_into_the_river
+142.97 BSSlomo 1
+143.16 BSSlomo 0.1
+143.20 shot vfx_zone_water_02_into_the_river
+143.27 BSSlomo 1
+143.56 BSSlomo 0.1
+143.60 shot vfx_zone_water_03_wading
+143.67 BSSlomo 1
+144.16 BSSlomo 0.1
+144.20 shot vfx_zone_water_04_wading
+144.27 BSSlomo 1
+144.96 BSSlomo 0.1
+145.00 shot vfx_zone_water_05_going_afloat
+145.07 BSSlomo 1
+146.16 BSSlomo 0.1
+146.20 shot vfx_zone_water_06_swimming
+146.27 BSSlomo 1
+147.56 BSSlomo 0.1
+147.60 shot vfx_zone_water_07_swimming
+147.67 BSSlomo 1
+149.46 BSSlomo 0.1
+149.50 shot vfx_zone_water_08_swimming
+149.57 BSSlomo 1
+154.50 BSVfxStats 0
+# ---- What a busy fight costs, back on the field: four seconds quiet, then four seconds with the cap full all the time
+# ---- (eighty impacts asked for every quarter of a second: 48 play, the rest are dropped).
+156.00 BSAITeleportXY -115000 30500
+156.20 BSLook 200 -16
+156.40 BSCombatClear
+156.50 BSCombatClass cl_knight
+158.00 BSVfxStats 1
+158.10 BSPerf 4
+162.40 BSVfxStats 1
+162.45 BSPerf 4
+162.50 BSVfxCrowd sk_rune_bolt impact 80 2500
+162.75 BSVfxCrowd sk_ringing_blow impact 80 2500
+163.00 BSVfxCrowd sk_drawn_shot impact 80 2500
+163.25 BSVfxCrowd sk_falling_shard impact 80 2500
+163.50 BSVfxCrowd sk_rune_bolt impact 80 2500
+163.75 BSVfxCrowd sk_ringing_blow impact 80 2500
+164.00 BSVfxCrowd sk_drawn_shot impact 80 2500
+164.25 BSVfxCrowd sk_falling_shard impact 80 2500
+164.50 BSVfxCrowd sk_rune_bolt impact 80 2500
+164.75 BSVfxCrowd sk_ringing_blow impact 80 2500
+165.00 BSVfxCrowd sk_drawn_shot impact 80 2500
+165.25 BSVfxCrowd sk_falling_shard impact 80 2500
+165.50 BSVfxCrowd sk_rune_bolt impact 80 2500
+165.75 BSVfxCrowd sk_ringing_blow impact 80 2500
+166.00 BSVfxCrowd sk_drawn_shot impact 80 2500
+166.25 BSVfxCrowd sk_falling_shard impact 80 2500
+166.80 BSVfxStats 0
+167.14 BSSlomo 0.1
+167.20 BSVfxCrowd sk_rune_bolt impact 80 2500
+167.30 shot vfx_zone_busy_the_cap_full
+167.40 BSSlomo 1
+168.00 quit

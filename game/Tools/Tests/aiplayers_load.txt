@@ -1,0 +1,38 @@
+# AI players, load test: 120 of them, and what the subsystem costs at each simulation level. Debug drawing is off.
+# Each stretch holds everyone at one level, lets the bodies appear (one a frame), then measures for eight
+# seconds and prints BSAIStats: the subsystem's own time a frame, by part. About 80 seconds.
+# The times are the subsystem's CPU time; frame rates are not judged here (the machine's frame cap decides them).
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/aiplayers_load.txt
+1.0 BSAISpawn 120
+1.2 BSAITeleport pl_dawnglade_square 900 -700
+1.3 BSLook 150 -32
+1.3 BSAIZoom -12
+2.0 BSAIPopulation
+# Counted only: no bodies at all.
+2.2 BSAILevel counted
+12.0 BSAIStats 1
+20.0 BSAIStats 1
+# Cheap: 120 bodies that slide along their routes, no physics.
+20.2 BSAILevel cheap
+32.0 BSAIStats 1
+40.0 BSAIStats 1
+40.2 shot aiplayers_load_01_all_cheap
+# Full: 120 bodies with physics, steering and reactions (never the case in play: the cap is MaxFull).
+40.4 BSAILevel full
+46.0 BSAIStats 1
+54.0 BSAIStats 1
+54.2 shot aiplayers_load_02_all_full
+# As in play: by distance from the player, with the caps.
+54.4 BSAILevel auto
+58.0 BSAIStats 1
+66.0 BSAIStats 1
+66.2 BSAIPopulation
+66.4 shot aiplayers_load_03_as_in_play
+# Everyone on the move at once: a minute of everyone's day ahead, then send a crowd riding, measured as in play.
+66.6 BSAIFastForward 60
+67.0 BSAIRide 40
+70.0 BSAIStats 1
+78.0 BSAIStats 1
+78.2 BSAIPopulation
+78.4 shot aiplayers_load_04_on_the_move
+79.0 quit

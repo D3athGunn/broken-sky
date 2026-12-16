@@ -1,0 +1,295 @@
+# The hard places for what lies on the ground (written by Tools/VFX/make_ground_test.py; do not edit by hand).
+# Every ground effect of the effects' data is cast at each place; the game's probe writes how much of each the ground hides.
+# What to keep: 'ground probe' lines, BSVfxGround lines (BSVfxGroundExpect says yes or NO at each place), every Error. Pictures: Saved/Tests/vfx_ground_road_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name ground --test vfx_ground_road --zone --timeout 1800 --keep "ground probe|BSVfxGround|rror|script ran"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSVfxShakeOn 0
+1.00 BSVfxHoldOn 0
+1.10 BSVfxCritChance 0
+1.20 BSCombatWatchOff
+1.30 BSCombatEscape
+1.40 BSCombatClear
+1.50 BSCombatClass cl_mage
+1.60 BSBody human m cl_mage
+1.70 BSCombatHealth 999
+2.00 BSDev goto -60000 34500 180
+5.00 BSDev goto -60000 34500 180
+7.00 BSStop
+7.10 BSSwayCam 0 0
+7.20 BSLook 165 -16
+7.60 BSWhere
+7.70 BSVfxGroundProbe 1
+7.90 shot vfx_ground_road_road_game_00_nothing
+8.05 BSVfxPlay ab_call_the_crew swing 0 1.5
+8.87 shot vfx_ground_road_road_game_01_ab_call_the_crew_swing
+9.27 BSVfxStats 0
+9.42 BSVfxPlay ab_call_the_crew tell 0 1.0
+10.02 shot vfx_ground_road_road_game_02_ab_call_the_crew_tell
+11.02 BSVfxStats 0
+11.17 BSVfxPlay ab_ember_spit impact 0 1.5
+11.47 shot vfx_ground_road_road_game_03_ab_ember_spit_impact
+12.92 BSVfxStats 0
+13.07 BSVfxPlay ab_ember_spit release 0 1.5
+13.27 shot vfx_ground_road_road_game_04_ab_ember_spit_release
+13.67 BSVfxStats 0
+13.82 BSVfxPlay ab_ember_spit tell 0 1.0
+14.42 shot vfx_ground_road_road_game_05_ab_ember_spit_tell
+15.42 BSVfxStats 0
+15.57 BSVfxPlay ab_lookouts_shot tell 0 1.0
+16.17 shot vfx_ground_road_road_game_06_ab_lookouts_shot_tell
+17.17 BSVfxStats 0
+17.32 BSVfxPlay ab_lunge tell 0 1.0
+17.92 shot vfx_ground_road_road_game_07_ab_lunge_tell
+18.92 BSVfxStats 0
+19.07 BSVfxPlay ab_pick_swing swing 0 1.5
+19.62 shot vfx_ground_road_road_game_08_ab_pick_swing_swing
+20.12 BSVfxStats 0
+20.27 BSVfxPlay ab_pick_swing tell 0 1.0
+20.87 shot vfx_ground_road_road_game_09_ab_pick_swing_tell
+21.87 BSVfxStats 0
+22.02 BSVfxPlay ab_shard_toss release 0 1.5
+22.22 shot vfx_ground_road_road_game_10_ab_shard_toss_release
+22.67 BSVfxStats 0
+22.82 BSVfxPlay ab_shard_toss tell 0 1.0
+23.42 shot vfx_ground_road_road_game_11_ab_shard_toss_tell
+24.42 BSVfxStats 0
+24.57 BSVfxPlay ab_shoulder_flare swing 0 1.5
+25.12 shot vfx_ground_road_road_game_12_ab_shoulder_flare_swing
+25.67 BSVfxStats 0
+25.82 BSVfxPlay ab_shoulder_flare tell 0 1.0
+26.42 shot vfx_ground_road_road_game_13_ab_shoulder_flare_tell
+27.42 BSVfxStats 0
+27.57 BSVfxPlay ab_sledge_swing swing 0 1.5
+28.12 shot vfx_ground_road_road_game_14_ab_sledge_swing_swing
+29.57 BSVfxStats 0
+29.72 BSVfxPlay ab_sledge_swing tell 0 1.0
+30.32 shot vfx_ground_road_road_game_15_ab_sledge_swing_tell
+31.32 BSVfxStats 0
+31.47 BSVfxPlay ab_stone_stamp swing 0 1.5
+32.02 shot vfx_ground_road_road_game_16_ab_stone_stamp_swing
+33.67 BSVfxStats 0
+33.82 BSVfxPlay ab_stone_stamp tell 0 1.0
+34.42 shot vfx_ground_road_road_game_17_ab_stone_stamp_tell
+35.42 BSVfxStats 0
+35.57 BSVfxPlay ab_tail_sweep swing 0 1.5
+36.12 shot vfx_ground_road_road_game_18_ab_tail_sweep_swing
+36.72 BSVfxStats 0
+36.87 BSVfxPlay ab_tail_sweep tell 0 1.0
+37.47 shot vfx_ground_road_road_game_19_ab_tail_sweep_tell
+38.47 BSVfxStats 0
+38.62 BSVfxPlay ab_tusk_rush tell 0 1.0
+39.22 shot vfx_ground_road_road_game_20_ab_tusk_rush_tell
+40.22 BSVfxStats 0
+40.37 BSVfxPlay aim_ground ground 0 1.0
+40.97 shot vfx_ground_road_road_game_21_aim_ground_ground
+41.97 BSVfxStats 0
+42.12 BSVfxPlay aim_soft cast 0 1.0
+42.72 shot vfx_ground_road_road_game_22_aim_soft_cast
+43.72 BSVfxStats 0
+43.87 BSVfxPlay level_up_column impact 0 1.5
+44.17 shot vfx_ground_road_road_game_23_level_up_column_impact
+47.32 BSVfxStats 0
+47.47 BSVfxPlay rc_coiled_lash swing 0 1.5
+48.02 shot vfx_ground_road_road_game_24_rc_coiled_lash_swing
+48.71 BSVfxStats 0
+48.86 BSVfxPlay rc_firm_stance begin 0 1.5
+49.16 shot vfx_ground_road_road_game_25_rc_firm_stance_begin
+49.81 BSVfxStats 0
+49.96 BSVfxPlay rc_long_stride begin 0 1.5
+50.26 shot vfx_ground_road_road_game_26_rc_long_stride_begin
+51.21 BSVfxStats 0
+51.36 BSVfxPlay rc_mud_coat begin 0 1.5
+51.66 shot vfx_ground_road_road_game_27_rc_mud_coat_begin
+53.11 BSVfxStats 0
+53.26 BSVfxPlay sk_anchor_shot impact 0 1.5
+53.56 shot vfx_ground_road_road_game_28_sk_anchor_shot_impact
+55.77 BSVfxStats 0
+55.92 BSVfxPlay sk_drawn_shot cast 0 1.0
+56.52 shot vfx_ground_road_road_game_29_sk_drawn_shot_cast
+57.52 BSVfxStats 0
+57.67 BSVfxPlay sk_drawn_shot impact 0 1.5
+57.97 shot vfx_ground_road_road_game_30_sk_drawn_shot_impact
+58.82 BSVfxStats 0
+58.97 BSVfxPlay sk_drawn_shot release 0 1.5
+59.27 shot vfx_ground_road_road_game_31_sk_drawn_shot_release
+60.02 BSVfxStats 0
+60.17 BSVfxPlay sk_falling_shard swing 0 1.5
+61.29 shot vfx_ground_road_road_game_32_sk_falling_shard_swing
+63.40 BSVfxStats 0
+63.55 BSVfxPlay sk_first_light cast 0 1.0
+64.15 shot vfx_ground_road_road_game_33_sk_first_light_cast
+65.15 BSVfxStats 0
+65.30 BSVfxPlay sk_first_light swing 0 1.5
+65.85 shot vfx_ground_road_road_game_34_sk_first_light_swing
+66.65 BSVfxStats 0
+66.80 BSVfxPlay sk_high_volley cast 0 1.0
+67.40 shot vfx_ground_road_road_game_35_sk_high_volley_cast
+68.40 BSVfxStats 0
+68.55 BSVfxPlay sk_high_volley ground 0 1.0
+69.15 shot vfx_ground_road_road_game_36_sk_high_volley_ground
+70.15 BSVfxStats 0
+70.30 BSVfxPlay sk_high_volley swing 0 1.5
+70.85 shot vfx_ground_road_road_game_37_sk_high_volley_swing
+71.50 BSVfxStats 0
+71.65 BSVfxPlay sk_leap_back begin 0 1.5
+71.95 shot vfx_ground_road_road_game_38_sk_leap_back_begin
+73.25 BSVfxStats 0
+73.40 BSVfxPlay sk_mending_light cast 0 1.0
+74.00 shot vfx_ground_road_road_game_39_sk_mending_light_cast
+75.00 BSVfxStats 0
+75.15 BSVfxPlay sk_mending_light impact 0 1.5
+75.45 shot vfx_ground_road_road_game_40_sk_mending_light_impact
+76.90 BSVfxStats 0
+77.05 BSVfxPlay sk_quiet_ground ground 0 1.0
+77.65 shot vfx_ground_road_road_game_41_sk_quiet_ground_ground
+78.65 BSVfxStats 0
+78.80 BSVfxPlay sk_quiet_ground impact 0 1.5
+79.10 shot vfx_ground_road_road_game_42_sk_quiet_ground_impact
+79.75 BSVfxStats 0
+79.90 BSVfxPlay sk_ringing_blow cast 0 1.0
+80.50 shot vfx_ground_road_road_game_43_sk_ringing_blow_cast
+81.50 BSVfxStats 0
+81.65 BSVfxPlay sk_ringing_blow impact 0 1.5
+81.95 shot vfx_ground_road_road_game_44_sk_ringing_blow_impact
+83.50 BSVfxStats 0
+83.65 BSVfxPlay sk_rune_bolt cast 0 1.0
+84.25 shot vfx_ground_road_road_game_45_sk_rune_bolt_cast
+85.25 BSVfxStats 0
+85.40 BSVfxPlay sk_rune_ring swing 0 1.5
+86.52 shot vfx_ground_road_road_game_46_sk_rune_ring_swing
+87.27 BSVfxStats 0
+87.42 BSVfxPlay sk_rune_step begin 0 1.5
+87.72 shot vfx_ground_road_road_game_47_sk_rune_step_begin
+88.77 BSVfxStats 0
+88.92 BSVfxPlay sk_rune_step rush 0 1.0
+89.52 shot vfx_ground_road_road_game_48_sk_rune_step_rush
+90.52 BSVfxStats 0
+90.67 BSVfxPlay sk_shard_lance cast 0 1.0
+91.27 shot vfx_ground_road_road_game_49_sk_shard_lance_cast
+92.27 BSVfxStats 0
+92.42 BSVfxPlay sk_shield_rush begin 0 1.5
+92.72 shot vfx_ground_road_road_game_50_sk_shield_rush_begin
+93.37 BSVfxStats 0
+93.52 BSVfxPlay sk_shield_rush impact 0 1.5
+93.82 shot vfx_ground_road_road_game_51_sk_shield_rush_impact
+94.67 BSVfxStats 0
+94.82 BSVfxPlay sk_shield_toll swing 0 1.5
+95.37 shot vfx_ground_road_road_game_52_sk_shield_toll_swing
+96.11 BSVfxStats 0
+96.26 BSVfxPlay sk_six_cuts cast 0 1.0
+96.86 shot vfx_ground_road_road_game_53_sk_six_cuts_cast
+97.86 BSVfxStats 0
+98.01 BSVfxPlay sk_slip_step begin 0 1.5
+98.21 shot vfx_ground_road_road_game_54_sk_slip_step_begin
+98.76 BSVfxStats 0
+98.91 BSVfxPlay sk_stand_fast begin 0 1.5
+99.21 shot vfx_ground_road_road_game_55_sk_stand_fast_begin
+99.86 BSVfxStats 0
+100.01 BSVfxPlay sk_stonehold swing 0 1.5
+101.14 shot vfx_ground_road_road_game_56_sk_stonehold_swing
+101.99 BSVfxStats 0
+102.14 BSVfxPlay sk_turning_blades swing 0 1.5
+102.69 shot vfx_ground_road_road_game_57_sk_turning_blades_swing
+103.24 BSVfxStats 0
+103.39 BSVfxPlay sk_wide_sweep swing 0 1.5
+103.94 shot vfx_ground_road_road_game_58_sk_wide_sweep_swing
+104.49 BSVfxStats 0
+104.64 BSVfxPlay state_guard cast 0 1.0
+105.24 shot vfx_ground_road_road_game_59_state_guard_cast
+106.24 BSVfxStats 0
+106.39 BSVfxPlay state_root cast 0 1.0
+106.99 shot vfx_ground_road_road_game_60_state_root_cast
+107.99 BSVfxStats 0
+108.14 BSVfxPlay state_root release 0 1.5
+108.44 shot vfx_ground_road_road_game_61_state_root_release
+109.29 BSVfxStats 0
+109.44 BSVfxPlay state_slow cast 0 1.0
+110.04 shot vfx_ground_road_road_game_62_state_slow_cast
+111.04 BSVfxStats 0
+111.29 BSVfxPlay state_guard cast 0 0.3 violet
+111.54 BSVfxPlay state_root cast 0 0.3 gold
+111.79 BSVfxPlay state_root release 0 0.3 gold
+112.04 BSVfxPlay state_slow cast 0 0.3 gold
+112.29 BSVfxPlay state_slow cast 0 0.3 blue
+112.69 BSVfxCircle sk_quiet_ground 500 1.2 0 1
+113.39 shot vfx_ground_road_road_game_c1_sk_quiet_ground_ground
+114.39 BSVfxStats 0
+114.79 BSVfxCircle sk_high_volley 500 1.2 0 1
+115.49 shot vfx_ground_road_road_game_c2_sk_high_volley_ground
+116.49 BSVfxStats 0
+116.89 BSVfxCircle aim_ground 500 1.2 0 0
+117.59 shot vfx_ground_road_road_game_c3_aim_ground_ground
+118.59 BSVfxStats 0
+118.89 BSVfxAt level_up 0 0 0 1
+119.14 shot vfx_ground_road_road_game_s1_level_up
+120.34 BSVfxStats 0
+120.64 BSVfxAt quest_use 0 0 0 1
+120.89 shot vfx_ground_road_road_game_s2_quest_use
+122.09 BSVfxStats 0
+122.39 BSVfxAt quest_done 0 0 0 1
+122.64 shot vfx_ground_road_road_game_s3_quest_done
+123.84 BSVfxStats 0
+124.14 BSVfxAt glide_land 0 0 0 1
+124.39 shot vfx_ground_road_road_game_s4_glide_land
+125.59 BSVfxStats 0
+125.89 BSVfxBurst land_dirt 0 0 0 1
+126.14 shot vfx_ground_road_road_game_s5_land_dirt
+127.34 BSVfxStats 0
+127.64 BSVfxBurst skid_dirt 0 0 0 1
+127.89 shot vfx_ground_road_road_game_s6_skid_dirt
+129.09 BSVfxStats 0
+129.39 BSVfxBurst skid_grass 0 0 0 1
+129.64 shot vfx_ground_road_road_game_s7_skid_grass
+130.84 BSVfxStats 0
+131.14 BSVfxGroundWalk 250 200
+131.44 BSVfxGroundWalk 800 200
+132.94 BSVfxGroundExpect 60 2 25
+133.04 BSVfxGroundProbe 0
+133.24 BSSwayCam 150 430 300 10
+133.74 shot vfx_ground_road_road_close_00_nothing
+133.89 BSVfxPlay ab_shoulder_flare tell 0 1.0
+134.49 shot vfx_ground_road_road_close_01_ab_shoulder_flare_tell
+135.49 BSVfxStats 0
+135.64 BSVfxPlay ab_stone_stamp tell 0 1.0
+136.24 shot vfx_ground_road_road_close_02_ab_stone_stamp_tell
+137.24 BSVfxStats 0
+137.39 BSVfxPlay ab_tusk_rush tell 0 1.0
+137.99 shot vfx_ground_road_road_close_03_ab_tusk_rush_tell
+138.99 BSVfxStats 0
+139.14 BSVfxPlay aim_soft cast 0 1.0
+139.74 shot vfx_ground_road_road_close_04_aim_soft_cast
+140.74 BSVfxStats 0
+140.89 BSVfxPlay rc_firm_stance begin 0 1.5
+141.19 shot vfx_ground_road_road_close_05_rc_firm_stance_begin
+141.84 BSVfxStats 0
+141.99 BSVfxPlay sk_drawn_shot cast 0 1.0
+142.59 shot vfx_ground_road_road_close_06_sk_drawn_shot_cast
+143.59 BSVfxStats 0
+143.74 BSVfxPlay sk_first_light swing 0 1.5
+144.29 shot vfx_ground_road_road_close_07_sk_first_light_swing
+145.09 BSVfxStats 0
+145.24 BSVfxPlay sk_ringing_blow impact 0 1.5
+145.54 shot vfx_ground_road_road_close_08_sk_ringing_blow_impact
+147.09 BSVfxStats 0
+147.24 BSVfxPlay sk_rune_bolt cast 0 1.0
+147.84 shot vfx_ground_road_road_close_09_sk_rune_bolt_cast
+148.84 BSVfxStats 0
+148.99 BSVfxPlay sk_shard_lance cast 0 1.0
+149.59 shot vfx_ground_road_road_close_10_sk_shard_lance_cast
+150.59 BSVfxStats 0
+150.74 BSVfxPlay state_guard cast 0 1.0
+151.34 shot vfx_ground_road_road_close_11_state_guard_cast
+152.34 BSVfxStats 0
+152.49 BSVfxPlay state_slow cast 0 1.0
+153.09 shot vfx_ground_road_road_close_12_state_slow_cast
+154.09 BSVfxStats 0
+154.29 BSSwayCam 0 0
+# ---- the end (each place gave its own verdict above)
+154.79 BSVfxGroundMode
+154.89 BSVfxShakeOn 1
+154.99 BSVfxHoldOn 1
+155.09 BSVfxCritChance 0.05
+155.59 quit

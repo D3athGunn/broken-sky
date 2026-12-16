@@ -1,0 +1,84 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+1.7 BSUIDebug 1
+1.8 BSCombatLog 1
+2.0 BSSaveWipe
+2.1 BSQuestDone the_reeves_welcome
+2.3 BSCombatLevel 2
+# Five quests left in their middle: Know Your Neighbours two of four, What the Sky Dropped two of five, Supper
+# Round one basket of three, Home Before Dark with the lamb following, Furrows and Tusks two of six.
+3.1 BSNpcGoto maera 800
+5.3 BSNpcWalkTo maera 250
+8.6 BSNpcTalk maera
+9.6 BSQuestExpectShown know_your_neighbours available
+9.7 BSQuestExpectSaid maera know_your_neighbours offer
+10.3 BSQuestYes
+10.7 BSQuestExpect know_your_neighbours active
+11.3 BSQuestExpectShown know_your_neighbours active
+11.4 BSUIState
+12.2 BSNpcGoto hobrek 500
+14.4 BSNpcWalkTo hobrek 250
+17.0 BSNpcTalk hobrek
+17.8 BSNpcGoto ossenka 500
+20.0 BSNpcWalkTo ossenka 250
+22.6 BSNpcTalk ossenka
+23.6 BSQuestExpectCount know_your_neighbours o2 1
+24.4 BSNpcGoto kazrith 800
+26.6 BSNpcWalkTo kazrith 250
+29.9 BSNpcTalk kazrith
+30.9 BSQuestExpectShown what_the_sky_dropped available
+31.0 BSQuestExpectSaid kazrith what_the_sky_dropped offer
+31.6 BSQuestYes
+32.0 BSQuestExpect what_the_sky_dropped active
+32.6 BSQuestExpectShown what_the_sky_dropped active
+32.7 BSUIState
+33.3 BSUITarget none
+33.5 BSQuestGoto ob_sky_shard 1 130 0
+35.5 BSQuestUse
+36.1 BSUITarget none
+36.3 BSQuestGoto ob_sky_shard 2 130 0
+38.3 BSQuestUse
+38.9 BSQuestExpectCount what_the_sky_dropped o1 2
+39.1 BSQuestStart supper_round
+39.5 BSQuestExpectItem it_supper_basket 3
+40.3 BSNpcGoto tobin 500
+42.5 BSNpcWalkTo tobin 250
+45.1 BSNpcTalk tobin
+46.1 BSQuestExpectCount supper_round o1 1
+46.9 BSNpcGoto uumek 800
+49.1 BSNpcWalkTo uumek 250
+52.4 BSNpcTalk uumek
+53.4 BSQuestExpectShown home_before_dark available
+53.5 BSQuestExpectSaid uumek home_before_dark offer
+54.1 BSQuestYes
+54.5 BSQuestExpect home_before_dark active
+55.1 BSQuestExpectShown home_before_dark active
+55.2 BSUIState
+55.8 BSUITarget none
+56.0 BSQuestGoto cr_lost_lamb 1 150 0
+58.0 BSQuestUse
+58.6 BSQuestExpectCount home_before_dark o1 1
+59.4 BSNpcGoto hesta 800
+61.6 BSNpcWalkTo hesta 250
+64.8 BSNpcTalk hesta
+65.8 BSQuestExpectShown furrows_and_tusks available
+66.0 BSQuestExpectSaid hesta furrows_and_tusks offer
+66.5 BSQuestYes
+67.0 BSQuestExpect furrows_and_tusks active
+67.5 BSQuestExpectShown furrows_and_tusks active
+67.7 BSUIState
+68.0 BSQuestFight cr_furrow_boar 2 150 -115000 30500
+218.1 BSQuestExpectCount furrows_and_tusks o1 2
+218.2 BSCombatEscape
+218.3 BSQuestExpectShown know_your_neighbours active
+218.4 BSQuestExpectShown what_the_sky_dropped active
+218.6 BSQuestExpectShown supper_round active
+218.7 BSQuestExpectShown home_before_dark active
+218.8 BSQuestExpectShown furrows_and_tusks active
+219.2 BSSaveNow
+220.2 BSSaveDump
+220.8 BSQuestStatus 1
+221.2 quit

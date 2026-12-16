@@ -1,0 +1,31 @@
+# demon_online_wall: the second client of Tools/Online/run_online.ps1 -Test demon_online_wall (Vaenor, a Knight).
+# He goes into the arena when the demon rises and stands where he arrived. His machine watches the other hero's body
+# as it draws it (BSDemonWall: wallothers) while Saelis runs at the wall, jumps at it and is thrown at it: on this
+# machine too his body never stands beyond the wall's face (a few cm are a drawn body's smoothing).
+2.0 EnableCheats
+3.0 BSNetWatch 0
+20.0 BSDemonSet 31 0 0
+22.0 BSDemonExpect stones 5
+22.2 BSDemonWaitPhase rising 120
+22.4 BSNetPlace -81647 -8136 ground 300
+23.4 BSDemonUse
+24.0 BSDemonWait 1 0 60
+24.2 BSDemonExpect inarena 1
+24.3 BSDemonWall 1
+24.5 BSDemonWaitPhase gone 120
+# (Saelis's script takes 31 s from the demon's fall to its end.)
+57.0 BSDemonWall 0
+57.02 BSDemonExpect wallothers -8,2600
+57.04 BSDemonExpect inarena 1
+57.3 BSNetShot demon_online_wall_b1_watched
+# (A second watch while the first client runs and jumps at the wall after the fall and is thrown at it, and this
+# game stays until the first client's last picture is taken on both: its script ends some 10 s after this one's
+# picture, by the clock on the wall, and the two scripts keep no time with each other.)
+# (In one run of the five whose watch here took in the 25 m throw, 8 Dec 2026, this machine's copy of him went 27.1 cm
+#  past the face while the server and his own machine held him at it. Likely the drawn copy's easing, which moves him
+#  with no sweep (lane online's code, not measured); it fails here, as it should.)
+57.6 BSDemonWall 1
+72.0 BSDemonWall 0
+72.02 BSDemonExpect wallothers -8,2600
+72.04 BSDemonExpect inarena 1
+80.0 quit

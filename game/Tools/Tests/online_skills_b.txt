@@ -1,0 +1,206 @@
+# Online, stage 3, part 3: the skill trees' open pieces on the server (task online-003): the SECOND client's script
+# (Vaenor, a knight). It acts once the first client's part (online_skills_a.txt, Saelis) has ended, while that client
+# stays. By Haathek, the knight's trainer in the Yard, the server makes him level 6 with 100 silver (a test's gifts).
+# The paid lessons and the undoing of the level 6 choice, as single player's skills_trainer.txt plays them, each asked
+# of the server: a rank above his level is refused (LevelTooLow); "learn all" teaches what he can learn and leaves the
+# choice to him (92 silver left); with nothing chosen there is nothing to undo (NoSuchItem); the Wall (86) closes the
+# Charge (OtherBranch); the trainer undoes the choice for 10 silver (76) and his window says so when the server has
+# done it and his hero shows his unit's own state of the revision the server's word named (heard.trainer.undone).
+# The Wall again (70) and a second undo (60), this time on a client that loses his hero's own state as it comes
+# (BSNetOwnState drop: his client holds the state it showed before, whole, as if nothing had come): the line is not
+# said, nor when his client shows states again, since the lost one never comes back; after 3 s his client asks the
+# server for the state again, once (combat.state_again), and the line is said when the state sent again (of a newer
+# revision, sent whole) is shown; none was given up (undone_dropped=0). Whenever the line is said his hero shows no
+# way chosen, no talent of a way and none of the talents of a way he had when he asked (undone_clear; none unclear,
+# none untreed, and only the one asked by a raw request below unproven). The Wall a third time (54)
+# and a third undo (44), with every state lost: the client asks again once, and when that answer is lost too it gives
+# the line up after 3 s more (undone_dropped=1); the bag has the silver paid all the same, and his window shows the
+# way when a state comes (asked for by hand here). Back to 60 silver (a test's gift), then the Charge (54). A click on a window that still showed "the Wall" as chosen undoes nothing and asks nothing (his own
+# client's answer: Changed); a request to undo "the Wall", which he no longer holds, changes nothing either (Changed). At level 10 the Wall's last talent is closed, and "learn all" teaches the rest (24). With 5 silver
+# left the undo is refused (TooPoor) and nothing is forgotten. Cheats: an undo asked from 21 m away (TooFar), of
+# another class's trainer (OtherClass), of a trader (NotATrainer), and with no number.
+# The first undo is asked while his own state cannot be sent (BSNetOwnState pad 1025: a list of it longer than a client
+# takes): the server does the undo, and its word to his client waits (bag.undone_waits) instead of naming a revision
+# that will never come; his window says nothing yet. When the state can be sent again (pad 0) the word goes with the
+# revision that shows the undo (bag.undone_waited), and his window says the line (the judge's sixth read).
+# Then two more undos whose word waits (the judge's seventh read), and two more that are both done (the judge's eighth
+# read; 64 silver given afterwards, so that what follows begins with 76 as before). The Wall again (70), and an undo asked while his state cannot be sent (60); before it can
+# be, the Wall is chosen again (54; a raw request, since his own window never saw the undo): the word that waited is
+# overtaken (bag.undone_wait_overtaken=1), names no state, and his window says no line (heard.trainer.undone_overtaken:
+# "you may choose again" would no longer be so). And two undos asked one after the other while his state cannot be
+# sent: the server does the first (44) and refuses the second (nothing to undo: NoSuchItem), and when the state can be
+# sent the first one's word goes with the revision that shows it; his window says the line once, by the record of
+# that very request (undone_clear: the talents of the way he had when he asked are gone; none unproven).
+# Last, two undos the server does, with the Wall chosen again between them: the Wall (38), an undo while his state
+# cannot be sent (28: its word waits), the Wall again by a raw request (22), and in the same moment his state can be
+# sent again (pad 0) and a second undo comes (12; raw, by the number his client would give it next). The second
+# one's word could go at once; it waits behind the first (bag.undone_waits=5, and bag.undone_waits_behind=1: it waits
+# only because the first one waits, its own state sendable; the judge's ninth read), so the two go in their order: the
+# first is overtaken by the Wall chosen again and says nothing (overtaken 2), the second goes and his window says its
+# line once (undone 3; the judge's eighth read: a newer word that went first left the older one with no way chosen,
+# and it could say a second line). That line is unproven (1), not clear: the raw request left no record on his
+# client of the talents he had when he asked, so there is nothing to show gone.
+# Then on the field: a Shield Rush at a boar arms his next Ringing Blow (the Charge's talent), which his own window and
+# the server know (armed) and the other window is not told; a blow with nobody chosen swings freely and lands on the
+# boar in its arc. Before the fight his race's ability heals him by 12 in a hundred of his greatest health (43 of 361).
+# The rush is a charge the server runs: it carries him to the boar on all three machines, so the armed blow is in reach.
+# His client's move stamps begin anew just after the rush's end (BSNetMoves wrap: the engine begins them anew every few
+# minutes), and his word that the rush was shown goes 0.6 s after the show's end (BSNetDashWord after 0.6), with the
+# stamp of the old count: on a clean or evenly delayed line a move of the new count reaches the server first, while
+# it still waits for his word (stamp_resets_held=1) and after it told him the rush's end. The server sees the new
+# beginning once (stamp_resets=1), reads his word one count earlier (stamp_back=1), takes it, and refuses none of his
+# places. (On a line that delays every packet by 200 ms the word, held 0.6 s, comes within about 0.1 s of the end of the
+# server's wait, and a lost packet sent again comes after it: the server then takes it as a word for no dash
+# (dash_shown_unknown), refusing nothing all the same. So that it is taken is judged on a clean line only:
+# dash_shown_taken_Vaenor_clean. 5 Dec 2026, run k44lag.)
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_skills -Headless
+2.00 EnableCheats
+3.00 BSNetWatch 0
+22.50 BSLook 0 -12
+# (The two scripts meet here: in sk200, 12 Dec 2026, a window stood still for 9 s as the town came in, and the other
+# script set both heroes far away before his aim at the wall had reached the server.)
+79.90 BSNetStartTogether 2
+80.00 BSNetPlace -146500 59200 ground 90
+80.00 BSNetPlaceOther -146300 59000 ground 90
+80.30 BSNetWatch 0
+80.40 BSNetWatchOther 1 700 160 -28
+82.00 BSNetGive level 6
+82.20 BSNetGive silver 100
+84.00 BSNetSee t_start who=Vaenor level=6 silver=100 branch=none bagdone=0
+86.00 BSTrainerLearn npc_haathek tl_ringing_blow_2 Done
+87.50 BSTrainerLearn npc_haathek all
+89.50 BSNetSee t_all who=Vaenor silver=92 branch=none bagdone=2
+91.50 BSNetAsk trainer.undo 1 50 n:npc_haathek n:a
+93.00 BSTrainerLearn npc_haathek tl_unbroken Done
+95.00 BSNetSee t_wall who=Vaenor silver=86 branch=a bagdone=51
+97.00 BSTrainerLearn npc_haathek tl_follow_through Done
+98.20 BSNetOwnState pad 1025
+98.50 BSTrainerUndo npc_haathek Done
+99.60 BSNetSent t_undo_waits heard.trainer.undone_ever=0
+99.70 BSNetRequests t_undo_waits_server trainer.undo_done=1 bag.undone_waits=1 bag.undone_waited=0 combat.own_state_too_long_over=0
+99.80 BSNetOwnState pad 0
+100.50 BSNetSee t_undone who=Vaenor silver=76 branch=none bagdone=53
+100.70 BSNetRequests t_undo_waited_server bag.undone_waits=1 bag.undone_waited=1 bag.undone_wait_given_up=0
+103.00 BSTrainerLearn npc_haathek tl_unbroken Done
+104.60 BSNetSee t_wall_b who=Vaenor silver=70 branch=a bagdone=54
+106.60 BSNetOwnState pad 1025
+106.90 BSTrainerUndo npc_haathek Done
+107.40 BSNetAsk trainer.learn 1 56 n:npc_haathek n:tl_unbroken
+108.60 BSNetRequests t_again_waits_server trainer.undo_done=2 bag.undone_waits=2 bag.undone_waited=1 bag.undone_wait_overtaken=0
+108.80 BSNetOwnState pad 0
+110.80 BSNetSee t_chose_again who=Vaenor silver=54 branch=a bagdone=56
+111.00 BSNetRequests t_overtaken_server bag.undone_waits=2 bag.undone_waited=1 bag.undone_wait_overtaken=1 bag.undone_wait_given_up=0 bag.undone_wait_other_player=0
+111.20 BSNetSent t_overtaken heard.trainer.undone_ever=1 heard.trainer.undone_overtaken_ever=1 heard.trainer.undone_unclear_ever=0 heard.trainer.undone_dropped_ever=0
+113.00 BSNetOwnState pad 1025
+113.30 BSTrainerUndo npc_haathek Done
+113.80 BSTrainerUndo npc_haathek Done
+115.00 BSNetRequests t_two_waits_server trainer.undo_done=3 bag.undone_waits=3 bag.undone_waited=1 bag.refused_NoSuchItem=2
+115.10 BSNetSent t_two_waits heard.trainer.undone_ever=1
+115.20 BSNetOwnState pad 0
+117.20 BSNetSee t_two who=Vaenor silver=44 branch=none bagdone=58
+117.40 BSNetRequests t_two_server bag.undone_waits=3 bag.undone_waited=2 bag.undone_wait_overtaken=1 bag.undone_wait_given_up=0
+117.60 BSNetSent t_two_said heard.trainer.undone_ever=2 heard.trainer.undone_clear_ever=2 heard.trainer.undone_unproven_ever=0 heard.trainer.undone_overtaken_ever=1 heard.bag.refused_NoSuchItem_ever=2
+119.40 BSTrainerLearn npc_haathek tl_unbroken Done
+121.40 BSNetSee t_wall_c who=Vaenor silver=38 branch=a bagdone=59
+123.40 BSNetOwnState pad 1025
+123.70 BSTrainerUndo npc_haathek Done
+124.20 BSNetAsk trainer.learn 1 61 n:npc_haathek n:tl_unbroken
+125.60 BSNetRequests t_both_waits_server trainer.undo_done=4 bag.undone_waits=4 bag.undone_waits_behind=0 bag.undone_waited=2 bag.undone_wait_overtaken=1
+125.80 BSNetSent t_both_waits heard.trainer.undone_ever=2
+126.60 BSNetOwnState pad 0
+126.60 BSNetAsk trainer.undo 1 62 n:npc_haathek n:a
+128.60 BSNetSee t_both who=Vaenor silver=12 branch=none bagdone=62
+128.80 BSNetRequests t_both_server trainer.undo_done=5 bag.undone_waits=5 bag.undone_waits_behind=1 bag.undone_waited=3 bag.undone_wait_overtaken=2 bag.undone_wait_given_up=0
+129.00 BSNetSent t_both_said heard.trainer.undone_ever=3 heard.trainer.undone_clear_ever=2 heard.trainer.undone_overtaken_ever=2 heard.trainer.undone_unproven_ever=1
+131.40 BSNetGive silver 64
+134.00 BSTrainerLearn npc_haathek tl_unbroken Done
+136.00 BSNetSee t_wall_again who=Vaenor silver=70 branch=a bagdone=63
+138.20 BSNetOwnState drop
+138.40 BSTrainerUndo npc_haathek Done
+140.40 BSNetSent t_held heard.trainer.undone_ever=3 heard.trainer.undone_clear_ever=2 heard.own_state_dropped_ever_over=0 combat.state_again_ever=0
+140.60 BSNetOwnState show
+141.00 BSNetSent t_still heard.trainer.undone_ever=3 combat.state_again_ever=0
+144.60 BSNetSent t_said heard.trainer.undone_ever=4 heard.trainer.undone_clear_ever=3 heard.trainer.undone_unclear_ever=0 heard.trainer.undone_dropped_ever=0 combat.state_again_ever=1
+144.80 BSNetSee t_undone_again who=Vaenor silver=60 branch=none bagdone=64
+146.80 BSTrainerLearn npc_haathek tl_unbroken Done
+148.80 BSNetSee t_wall_third who=Vaenor silver=54 branch=a bagdone=65
+151.00 BSNetOwnState drop
+151.20 BSTrainerUndo npc_haathek Done
+159.40 BSNetSent t_dropped heard.trainer.undone_ever=4 heard.trainer.undone_dropped_ever=1 combat.state_again_ever=2
+159.60 BSNetOwnState show
+159.80 BSNetAsk combat.state_again 1
+161.40 BSNetSee t_undone_third who=Vaenor silver=44 branch=none bagdone=66
+161.60 BSNetSent t_quiet heard.trainer.undone_ever=4 heard.trainer.undone_dropped_ever=1 combat.state_again_ever=3
+163.50 BSNetGive silver 16
+165.50 BSTrainerLearn npc_haathek tl_follow_through Done
+167.50 BSNetSee t_charge who=Vaenor silver=54 branch=b bagdone=67
+168.50 BSTrainerUndo npc_haathek Changed a
+169.50 BSNetAsk trainer.undo 1 69 n:npc_haathek n:a
+170.50 BSNetGive level 10
+172.50 BSTrainerLearn npc_haathek tl_iron_patience Done
+173.00 BSTrainerLearn npc_haathek all
+175.00 BSNetSee t_ten who=Vaenor level=10 silver=24 branch=b bagdone=71
+177.00 BSNetGive silver -19
+179.00 BSTrainerUndo npc_haathek Done
+181.00 BSNetSee t_poor who=Vaenor silver=5 branch=b bagdone=72
+183.00 BSNetPlace -144400 59300 ground 90
+185.00 BSNetAsk trainer.undo 1 79 n:npc_haathek n:b
+185.50 BSNetAsk trainer.undo 1 80 n:npc_vorzen n:b
+186.00 BSNetAsk trainer.undo 1 81 n:npc_ossenka n:b
+186.50 BSNetAsk trainer.undo 1 0 n:npc_haathek n:b
+188.00 BSNetRequests t_server combat.state_again=3 combat.state_again_refused=0 trainer.undo_done=7 trainer.undo_refused=7 bag.refused_NoSuchItem=2 bag.refused_OtherBranch=2 bag.refused_Changed=1 bag.refused_TooPoor=1 bag.refused_TooFar=1 bag.refused_OtherClass=1 bag.refused_NotATrainer=1 bag.refused_LevelTooLow=1 bag.unnumbered=1
+188.20 BSNetSent t_heard heard.trainer.undone_ever=4 heard.trainer.undone_clear_ever=3 heard.trainer.undone_overtaken_ever=2 heard.trainer.undone_unclear_ever=0 heard.trainer.undone_unproven_ever=1 heard.trainer.undone_untreed_ever=0 heard.trainer.undone_unnamed_ever=0 heard.trainer.undone_dropped_ever=1 heard.bag.refused_OtherBranch_ever=2 heard.bag.refused_TooPoor_ever=1 heard.bag.refused_LevelTooLow_ever=1 heard.bag.refused_NoSuchItem_ever=2 heard.bag.refused_TooFar_ever=1 heard.bag.refused_OtherClass_ever=1 heard.bag.refused_NotATrainer_ever=1 trainer.undo_ever=15 combat.state_again_ever=3
+188.50 BSNetSee t_end who=Vaenor silver=5 branch=b level=10 bagdone=81
+# (Since the armour's swap came into main, 9 Dec 2026, every new hero wears his class's start set, and the knight's
+# Watchman's set took 4 of the test's blow of 100 (k154: 266 and 309, where the test asks 259 to 264 and 303 to 307).
+# He takes the four pieces off first, so that the blow and Shrug It Off are measured on him bare, as before, whatever
+# the set's armour becomes.)
+189.00 BSBagUnequip chest
+189.30 BSBagUnequip hands
+189.60 BSBagUnequip legs
+189.90 BSBagUnequip feet
+190.50 BSNetPlace -60000 34500 ground 180
+190.50 BSNetPlaceOther -59700 34900 ground 180
+190.80 BSLook 180 -12
+192.50 BSNetHurt self 100
+193.70 BSNetSee t_hurt who=Vaenor hp_over=259 hp_under=264 combat=1 gear_chest=none gear_hands=none gear_legs=none gear_feet=none
+195.70 BSCombatUse 7
+197.20 BSNetSee t_shrug who=Vaenor hp_over=303 hp_under=307 combat=1
+# (The boars come 7 m ahead and 6 m to his left, south of him: their camps bring them back 45 s after their deaths,
+# during the mender's roof part, and his Quiet Ground singes an enemy within 6 m of its middle, near x=-60300 y=35200.
+# Straight ahead, at x=-60700 y=34500, the camps were 8 m from it, and in k152 (9 Dec 2026) a boar that came back
+# wandered into a circle and fought the mender, who was hurt before the roof part's snapshot. Here they are some 13.6 m
+# from it and 14 m from the mender; his Shield Rush reaches 4 to 12 m, and this one is 9.2 m.)
+199.20 BSNetSpawn cr_furrow_boar 700 600
+199.60 BSNetMoves wrap 30
+200.60 BSNetMoves wrap 30
+201.20 BSCombatTargetNearest cr_furrow_boar 3000
+201.90 BSNetDashWord after 0.6
+202.20 BSCombatUse 2
+202.25 BSNetMoves wrap 0.5
+203.70 BSNetSee t_armed who=Vaenor armed=sk_ringing_blow x_under=-60200
+203.90 BSNetGuard t_rush_guard who=Vaenor refused=0 runs_late=0 stamp_resets=1 stamp_resets_held_clean=1 stamp_back_clean=1 stamp_ahead=0
+204.00 BSNetSent t_rush_shown heard.dash.1.most_clean=1
+204.10 BSNetDashWord send
+205.70 BSCombatUse 3
+207.70 BSNetSee t_armed_spent who=Vaenor armed=none
+207.90 BSNetUnit t_blow_boar Furrow_Boar hp_under=60
+208.10 BSNetRequests t_blow_server combat.dash_shown_taken_Vaenor_clean=1
+# (The nearest boar that still lives: the first one's body lies at the same place, and a blow at it struck nothing,
+# so that the second boar lived on and fought the heroes near Rimside Camp (runs k136, k138 and k142; lane light's
+# reading of k138, 8 Dec 2026).)
+209.90 BSNetHurt Furrow_Boar 1000 living
+211.90 BSNetSpawn cr_furrow_boar 180 0
+213.90 BSCombatEscape
+214.40 BSNetAim swing
+214.60 BSCombatUse 1
+216.40 BSNetUnit t_swing_boar Furrow_Boar hp_under=60
+216.60 BSNetRequests t_swing_server combat.aim_taken_Vaenor=1
+218.00 BSNetSent t_private heard.own_state_other_ever=0 heard.dash_shown_any_ever=1 heard.dash_shown_little_ever=0 heard.dash_shown_over_ever=0 heard.dash_shown_stray_ever=0
+# The second boar is struck down here: left alive, it fought him on for two minutes and killed him near 338 s, so
+# a snapshot of the first client's (k_ism) could fall on his death while the word of it was on its way (k50lag). Each
+# boar's camp (BSNetSpawn) brings it back 45 s after its death, and a furrow boar attacks within 6 m (warns within
+# 10 m): he steps some 20 m away from both camps, behind the mender, out of the way of the mender's aims.
+218.20 BSNetHurt Furrow_Boar 1000 living
+218.60 BSNetPlace -59000 34900 ground 180
+400.00 quit

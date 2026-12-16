@@ -1,0 +1,63 @@
+# From a normal packaged start to F1, a story, the title and the original save.
+# Use the title and the same buttons a player uses. Keep the desktop save separate.
+#! -Person
+#! -Extra -BSSaveSlot=Test_AstraStart
+#! -Extra -BSLoadingShots=build38_load
+0.50 BSUIScale 1.0
+1.00 BSSaveWipe
+48.00 BSUIExpect titlepage title
+48.30 shot build38_title
+48.40 BSUIKey F1
+48.80 BSDevExpect panel 0
+49.10 BSUIType Lantern
+49.70 BSUIClick title.login 0.5 0.5
+52.50 BSUIClick create.panel 0.5 0.4072
+54.00 BSUIClick create.panel 0.875 0.147
+54.80 BSUIClick create.panel 0.5 0.3831
+55.80 BSUIType Tobba
+56.80 shot build38_new
+57.50 BSUIClick select.enter 0.5 0.5
+81.00 BSLoadingExpect up no
+81.10 BSUIExpect titlepage none
+81.20 BSUIExpect body warpig_man_cl_knight
+81.30 BSDevExpect level 1
+81.40 shot build38_world
+81.50 BSBagExpect used 0
+81.60 BSBagExpect waiting 0
+82.20 BSUIKey F1
+82.80 BSDevExpect panel 1
+82.85 shot build38_progression
+83.00 BSDevClick Story
+83.70 shot build38_f1
+84.50 BSDevClick 06
+106.50 BSDevExpect panel 0
+106.60 BSDevExpect level 8
+106.70 BSDevExpect at the_leap 4
+106.80 BSQuestExpect the_glide_home active
+106.90 BSLoadingExpect up no
+107.00 shot build38_leap
+108.00 BSGlideLog 1
+108.30 BSDrive 1 0 0 3.3
+111.05 BSUIKeyDown SpaceBar
+111.30 BSUIKeyUp SpaceBar
+113.00 BSGlideExpect gliding 1
+118.60 shot build38_flight
+124.60 shot build38_overlook
+126.00 BSUIKey Escape
+126.80 BSUIWindow menu 1
+127.30 BSUIClick pause 0.5 0.554
+131.10 BSUIExpect titlepage title
+131.20 BSUIExpect titlebody saved
+131.40 shot build38_list
+132.00 BSUIClick select.enter 0.5 0.5
+155.00 BSUIExpect titlepage none
+155.10 BSDevExpect level 1
+155.20 BSDevExpect recording 0 0 0 0 0
+155.30 BSQuestExpectRiding 0
+155.35 BSBagExpect used 0
+155.40 BSBagExpect waiting 0
+155.50 shot build38_original
+155.90 BSDevExpect sun own
+156.10 BSDevExpect total 9
+156.30 BSSaveWipe
+157.00 quit

@@ -1,0 +1,23 @@
+# Online, piece N (lane gear, 12 Dec 2026): the SECOND client of online_aiplayers_sit (online_aiplayers_sit_a says what the
+# test is). It writes its own BSAINetSitSee lines when the first client's script asks the server for them; its hero goes
+# far away twice, once while the AI player sits on the bench and once while one sits on the ground, and comes back.
+3.0 BSNetWatch 0
+20.0 BSNetPlace -137990 52150 ground -80
+25.0 BSNetStartTogether 2
+37.0 BSNetStartTogether 2
+37.5 BSNetPlace -81647 -8136 ground 300
+50.0 BSNetStartTogether 2
+51.0 BSNetPlace -137990 52150 ground -80
+66.0 BSAINetEmoteWatch 330 -35 40
+68.0 BSAINetEmoteWatch 0
+86.0 BSNetStartTogether 2
+86.5 BSNetPlace -81647 -8136 ground 300
+99.0 BSNetStartTogether 2
+100.0 BSNetPlace -137990 52150 ground -80
+115.0 BSAINetEmoteWatch 330 -35 40
+117.5 BSAINetEmoteWatch 0
+150.0 BSNetStartTogether 2
+# (A line right after the meeting: the clock is held only where a line is due. Without it the quit came 0 to 7 s after the
+# meeting, and on 13 Dec at once, before the first player's last snapshot.)
+150.1 BSAINetEmoteWatch 0
+157.0 quit

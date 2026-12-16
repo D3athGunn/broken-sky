@@ -1,0 +1,91 @@
+# Run: python Tools/run_batch.py --name gallop --test mount_gallop --timeout 400 --keep "BSGallopExpect|BSGallopMeasure|Gallop: |BSWhere|BSGallopStatus"
+0.5  BSGallopLog 1
+0.6  BSUIShow player 1
+1.0  BSTeleport -3000 -8000 110 0
+1.2  BSLook 0 -12
+1.5  BSGallopStatus on_foot
+2.0  BSMount RidingHorse
+3.0  BSGallopStatus mounted
+3.0  BSGallopExpect state ready 0
+3.0  BSGallopExpect charge 0.99 1.01
+3.2  shot mount_gallop_01_ready
+
+# 1. Five seconds at the normal speed (the horse's 1150 cm/s), measured over the last four.
+3.5  BSDrive 1 0 0.124 60
+4.5  BSGallopMeasure normal 4
+8.6  BSGallopExpect measured 1100 1180
+8.6  BSGallopExpect rate 0.85 1.15
+8.6  BSWhere
+
+# 2. Shift held: the gallop, measured from 0.9 s in (the speed is up after about 0.7 s) for 2.8 s; no picture inside a
+#    measure (a picture's long frame hides whole strides from the measure, not from the legs); it ends by itself at 10 s.
+#    Shift is let go just after: held on, the next gallop would begin by itself once the floor is back.
+8.7  BSGallopKey down
+8.7  BSDrive 1 0 0.248 60
+9.2  BSGallopExpect state galloping 0
+9.6  BSGallopMeasure gallop 2.8
+12.45 BSGallopExpect measured 2200 2330
+12.45 BSGallopExpect rate 1.7 2.2
+12.5 shot mount_gallop_02_draining
+13.7 BSGallopExpect charge 0.45 0.55
+16.1 BSWhere
+18.4 BSGallopExpect state galloping 0
+18.8 BSDrive 1 0 0.124 60
+18.9 BSGallopKey up
+19.2 BSGallopExpect state recovering 0
+19.2 BSGallopExpect lasted 9.9 10.1
+19.2 BSGallopExpect charge 0 0.07
+19.2 BSGallopStatus spent
+19.35 shot mount_gallop_03_under_floor
+
+# 3. The recovery at the normal speed; then a fresh press with about 40 percent back: a gallop at once (no wait for a
+#    full charge), let go after 2 s; the charge is then about 23 percent, over the floor: ready.
+19.6 BSGallopMeasure recovery 3
+22.7 BSGallopExpect measured 1100 1180
+22.7 BSGallopExpect rate 0.85 1.15
+22.75 BSGallopExpect state ready 0
+22.75 BSGallopExpect charge 0.36 0.46
+22.8 shot mount_gallop_04_part_filled
+23.0 BSGallopKey down
+23.0 BSDrive 1 0 0.248 60
+23.5 BSGallopExpect state galloping 0
+24.6 BSGallopExpect speed 2200 2330
+25.0 BSGallopKey up
+25.0 BSDrive 1 0 0.124 60
+25.4 BSGallopExpect state ready 0
+25.4 BSGallopExpect lasted 1.8 2.1
+25.4 BSGallopExpect charge 0.2 0.34
+25.4 BSGallopStatus part_spent
+28.0 BSGallopExpect speed 1080 1220
+28.0 BSWhere
+33.2 BSGallopExpect state ready 0
+33.2 BSGallopExpect charge 0.99 1.01
+33.3 shot mount_gallop_05_ready_again
+
+# 4. Shift again: a gallop of about 4 s (as long as Shift is held: the script's clock may start it a picture's frame
+#    late), let go; it is ready at once (over the floor), and full again 4 s later.
+33.5 BSGallopKey down
+33.5 BSDrive 1 0 0.248 60
+34.0 BSGallopExpect state galloping 0
+35.5 BSGallopExpect speed 2200 2330
+37.5 BSGallopKey up
+37.5 BSDrive 1 0 0.124 60
+38.0 BSGallopExpect state ready 0
+38.0 BSGallopExpect lasted 3.6 4.1
+38.0 BSGallopExpect charge 0.58 0.72
+42.0 BSGallopExpect charge 0.99 1.01
+42.0 BSWhere
+
+# 5. Getting off ends a gallop; on foot Shift is what it was (he runs at 600 cm/s with it held).
+42.5 BSGallopKey down
+42.5 BSDrive 1 0 0.248 60
+43.3 BSGallopExpect state galloping 0
+43.5 BSDismount
+43.8 BSGallopExpect state ready 0
+43.8 BSGallopStatus getting_off
+46.0 BSGallopExpect speed 560 640
+46.0 BSGallopStatus on_foot_shift
+46.5 BSGallopKey up
+46.6 BSStop
+46.8 BSWhere
+47.0 quit

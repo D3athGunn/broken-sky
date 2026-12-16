@@ -1,0 +1,5 @@
+# Then: python Tools/Zone/reach_check.py --build <build> --strict, which fails on a fault that is not in the kept list
+0.5   BSUIScale 1.0
+2.0   BSAISpawn 0
+30.0  BSAIExpectReach 12000 0
+40.0  quit

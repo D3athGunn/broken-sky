@@ -1,0 +1,146 @@
+# Read: every BSGear line with the cloak on says '(over the worn cloak: Gear_BackShieldCloak, <cm> and <deg> off
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+# light_elf f
+1.00 BSBody light_elf f
+1.10 BSTeleport -3000 -3000 100 0
+1.20 BSGear cl_knight 0
+1.25 BSWorn it_roadwardens_cloak 1
+1.30 BSGearRun 0.4
+1.40 BSSwayCam 90 380 110 110
+2.60 BSGear
+2.70 shot gear_shield_cloak_1_light_elf_f_01_stands_side
+2.80 BSSwayCam 180 330 140 110
+3.90 shot gear_shield_cloak_1_light_elf_f_02_stands_behind
+4.00 BSSwayCam 90 380 110 110
+4.10 BSDrive 1 0 0 2.4
+5.90 BSSlomo 0.1
+5.92 BSGear
+5.93 shot gear_shield_cloak_1_light_elf_f_03_run_side
+6.00 BSSlomo 1
+7.20 BSSwayCam 180 380 150 110
+7.40 BSDrive 1 0 0 2.4
+9.20 BSSlomo 0.1
+9.23 shot gear_shield_cloak_1_light_elf_f_04_run_behind
+9.30 BSSlomo 1
+10.60 BSSwayCam 150 300 140 115
+10.70 BSDrive 1 0 0 6.0
+12.50 BSSlomo 0.25
+12.60 shot gear_shield_cloak_1_light_elf_f_10_stride_behind_left
+12.75 shot gear_shield_cloak_1_light_elf_f_11_stride_behind_left
+12.90 shot gear_shield_cloak_1_light_elf_f_12_stride_behind_left
+13.05 shot gear_shield_cloak_1_light_elf_f_13_stride_behind_left
+13.30 BSSlomo 1
+15.90 BSStop
+16.00 BSWorn it_roadwardens_cloak 0
+16.60 BSSwayCam 150 330 140 110
+17.60 BSGear
+17.70 shot gear_shield_cloak_1_light_elf_f_05_cloak_off_behind_left
+# human f
+18.20 BSBody human f
+18.30 BSTeleport -3000 -3000 100 0
+18.40 BSGear cl_knight 0
+18.45 BSWorn it_roadwardens_cloak 1
+18.50 BSGearRun 0.4
+18.60 BSSwayCam 90 380 110 110
+19.80 BSGear
+19.90 shot gear_shield_cloak_2_human_f_01_stands_side
+20.00 BSSwayCam 180 330 140 110
+21.10 shot gear_shield_cloak_2_human_f_02_stands_behind
+21.20 BSSwayCam 90 380 110 110
+21.30 BSDrive 1 0 0 2.4
+23.10 BSSlomo 0.1
+23.12 BSGear
+23.13 shot gear_shield_cloak_2_human_f_03_run_side
+23.20 BSSlomo 1
+24.40 BSSwayCam 180 380 150 110
+24.60 BSDrive 1 0 0 2.4
+26.40 BSSlomo 0.1
+26.43 shot gear_shield_cloak_2_human_f_04_run_behind
+26.50 BSSlomo 1
+27.80 BSSwayCam 150 300 140 115
+27.90 BSDrive 1 0 0 6.0
+29.70 BSSlomo 0.25
+29.80 shot gear_shield_cloak_2_human_f_10_stride_behind_left
+29.95 shot gear_shield_cloak_2_human_f_11_stride_behind_left
+30.10 shot gear_shield_cloak_2_human_f_12_stride_behind_left
+30.25 shot gear_shield_cloak_2_human_f_13_stride_behind_left
+30.50 BSSlomo 1
+33.10 BSStop
+33.20 BSWorn it_roadwardens_cloak 0
+33.80 BSSwayCam 150 330 140 110
+34.80 BSGear
+34.90 shot gear_shield_cloak_2_human_f_05_cloak_off_behind_left
+# orc f
+35.40 BSBody orc f
+35.50 BSTeleport -3000 -3000 100 0
+35.60 BSGear cl_knight 0
+35.65 BSWorn it_roadwardens_cloak 1
+35.70 BSGearRun 0.4
+35.80 BSSwayCam 90 380 110 110
+37.00 BSGear
+37.10 shot gear_shield_cloak_3_orc_f_01_stands_side
+37.20 BSSwayCam 180 330 140 110
+38.30 shot gear_shield_cloak_3_orc_f_02_stands_behind
+38.40 BSSwayCam 90 380 110 110
+38.50 BSDrive 1 0 0 2.4
+40.30 BSSlomo 0.1
+40.32 BSGear
+40.33 shot gear_shield_cloak_3_orc_f_03_run_side
+40.40 BSSlomo 1
+41.60 BSSwayCam 180 380 150 110
+41.80 BSDrive 1 0 0 2.4
+43.60 BSSlomo 0.1
+43.63 shot gear_shield_cloak_3_orc_f_04_run_behind
+43.70 BSSlomo 1
+45.00 BSSwayCam 150 300 140 115
+45.10 BSDrive 1 0 0 6.0
+46.90 BSSlomo 0.25
+47.00 shot gear_shield_cloak_3_orc_f_10_stride_behind_left
+47.15 shot gear_shield_cloak_3_orc_f_11_stride_behind_left
+47.30 shot gear_shield_cloak_3_orc_f_12_stride_behind_left
+47.45 shot gear_shield_cloak_3_orc_f_13_stride_behind_left
+47.70 BSSlomo 1
+50.30 BSStop
+50.40 BSWorn it_roadwardens_cloak 0
+51.00 BSSwayCam 150 330 140 110
+52.00 BSGear
+52.10 shot gear_shield_cloak_3_orc_f_05_cloak_off_behind_left
+# dark_elf m
+52.60 BSBody dark_elf m
+52.70 BSTeleport -3000 -3000 100 0
+52.80 BSGear cl_knight 0
+52.85 BSWorn it_roadwardens_cloak 1
+52.90 BSGearRun 0.4
+53.00 BSSwayCam 90 380 110 110
+54.20 BSGear
+54.30 shot gear_shield_cloak_4_dark_elf_m_01_stands_side
+54.40 BSSwayCam 180 330 140 110
+55.50 shot gear_shield_cloak_4_dark_elf_m_02_stands_behind
+55.60 BSSwayCam 90 380 110 110
+55.70 BSDrive 1 0 0 2.4
+57.50 BSSlomo 0.1
+57.52 BSGear
+57.53 shot gear_shield_cloak_4_dark_elf_m_03_run_side
+57.60 BSSlomo 1
+58.80 BSSwayCam 180 380 150 110
+59.00 BSDrive 1 0 0 2.4
+60.80 BSSlomo 0.1
+60.83 shot gear_shield_cloak_4_dark_elf_m_04_run_behind
+60.90 BSSlomo 1
+62.20 BSSwayCam 150 300 140 115
+62.30 BSDrive 1 0 0 6.0
+64.10 BSSlomo 0.25
+64.20 shot gear_shield_cloak_4_dark_elf_m_10_stride_behind_left
+64.35 shot gear_shield_cloak_4_dark_elf_m_11_stride_behind_left
+64.50 shot gear_shield_cloak_4_dark_elf_m_12_stride_behind_left
+64.65 shot gear_shield_cloak_4_dark_elf_m_13_stride_behind_left
+64.90 BSSlomo 1
+67.50 BSStop
+67.60 BSWorn it_roadwardens_cloak 0
+68.20 BSSwayCam 150 330 140 110
+69.20 BSGear
+69.30 shot gear_shield_cloak_4_dark_elf_m_05_cloak_off_behind_left
+69.80 BSSwayCam 0 0 0 0
+70.30 quit

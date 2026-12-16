@@ -1,0 +1,23 @@
+# Slow water, variant B (the engine's own mirror at a little strength, the painted sky at half): four of look_water10's stops. Written by Tools/Look/make_look10_water_files.py; no checks: the pictures are the result (Saved/Tests/<name>_*.png).
+# Run after Tools/Rounds/look-10-water-b.json: python Tools/run_batch.py --name water10b --test look_water10_b --zone --timeout 600 --keep "^BSWhere"
+# 01_the_boom_from_the_east_bank: the village's stop 14 of job 13: a flat pale band then; now the boom's logs part the water
+6.0  BSTeleport 76245 -13554 16819 134
+9.4  BSLook 134.0 -7.0
+13.0  BSWhere
+13.4  shot look_water10_b_01_the_boom_from_the_east_bank
+# 03_a_swimmer_at_the_boom: the village's stop 15, from the water
+14.0  BSTeleport 74400 -13387 16578 86
+17.4  BSLook 86.0 1.0
+21.0  BSWhere
+21.4  shot look_water10_b_03_a_swimmer_at_the_boom
+# 06_the_falls_bridge_piers: the piers in the water: a bow wave, a wake; the old ford's riffles under the middle arch
+22.0  BSTeleport 74389 -34599 16878 -131
+25.4  BSLook -130.8 -6.0
+29.0  BSWhere
+29.4  shot look_water10_b_06_the_falls_bridge_piers
+# 07_the_river_from_the_falls_bridge: from the deck, downstream: 270 m of slow river to the boom and the lip; the far water against the sky
+30.0  BSTeleport 72727 -36709 17573 86
+33.4  BSLook 86.2 -10.0
+37.0  BSWhere
+37.4  shot look_water10_b_07_the_river_from_the_falls_bridge
+38.5  quit

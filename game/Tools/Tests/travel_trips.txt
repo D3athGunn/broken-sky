@@ -1,0 +1,118 @@
+#! -Extra -BSSaveSlot=Test_travel
+#! -Extra -BSLoading
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSSaveWipe
+1.5 BSTravelGo travel_dawnglade 3.0 -90
+2.0 BSTravelWait 0 90
+
+# ---- 1. Dawnglade's sign
+19.0 BSTravelStatus
+19.1 BSTravelList
+19.2 BSTravelExpect inlevel 8
+19.3 BSTravelExpect painted 8
+19.4 BSTravelExpect words travel_dawnglade,Dawnglade
+19.5 BSTravelExpect words travel_highcrown,Highcrown
+19.6 BSTravelExpect unlocked 1
+19.7 BSTravelExpect has travel_dawnglade
+19.8 BSTravelExpect lacks travel_highcrown
+19.9 BSTravelExpect marks 1
+20.0 BSTravelExpect prompt 1
+20.1 BSUILookAtHero 20 -4
+21.0 shot travel_01_dawnglade_sign
+
+# ---- 2. The map of the sign; a destination not reached yet
+21.5 BSNpcKey
+22.2 BSTravelExpect map 1
+22.3 BSTravelExpect marks 8
+22.4 BSTravelExpect dim 7
+22.6 shot travel_02_map_at_dawnglade
+22.8 BSTravelTo travel_highcrown
+23.1 BSTravelExpect refused locked,1
+23.2 BSTravelExpect map 1
+23.3 BSTravelExpect arrivals 0
+23.4 BSTravelExpect travelling 0
+23.5 shot travel_03_locked
+23.8 BSTravelTo travel_dawnglade
+24.1 BSTravelExpect refused here,2
+
+# ---- 3. He walks away: the map closes
+24.5 BSTravelGo travel_dawnglade 12 -90
+25.4 BSTravelExpect map 0
+
+# ---- 4. Highcrown's sign reached for the first time
+25.6 BSTravelGo travel_highcrown 3.0 90
+33.0 BSTravelStatus
+33.1 BSTravelExpect has travel_highcrown
+33.2 BSTravelExpect unlocked 2
+33.3 BSTravelExpect prompt 1
+33.4 BSUILookAtHero 20 -4
+34.2 shot travel_04_highcrown_sign
+
+# ---- 5. No travel in a fight
+34.5 BSCombatStrike 1
+34.7 BSCombatExpectFight 1
+34.9 BSNpcKey
+35.5 BSTravelExpect map 1
+35.7 BSTravelTo travel_dawnglade
+36.0 BSTravelExpect refused fight,3
+36.1 BSTravelExpect arrivals 0
+36.2 BSTravelExpect travelling 0
+36.3 BSTravelExpect loading 0
+36.4 shot travel_05_fight
+36.7 BSUIKey Escape
+37.0 BSTravelExpect map 0
+43.5 BSCombatExpectFight 0
+
+# ---- 6. Dawnglade to Highcrown
+43.7 BSTravelGo travel_dawnglade 3.0 -90
+50.5 BSTravelExpect prompt 1
+50.7 BSNpcKey
+51.3 BSTravelExpect map 1
+51.5 BSTravelTo travel_highcrown
+51.6 BSTravelExpect travelling 1
+51.65 BSTravelExpect map 0
+51.75 shot travel_06_dark
+52.0 BSTravelExpect loading 1
+52.1 BSTravelExpect prompt 0
+52.5 shot travel_07_loading
+52.6 BSTravelWait 1 40
+52.7 BSTravelExpect arrivals 1
+52.8 BSTravelExpect at travel_highcrown
+52.9 BSTravelExpect facing travel_highcrown
+53.0 BSTravelExpect last travel_dawnglade,travel_highcrown
+53.1 BSTravelExpect loading 0
+53.2 BSTravelExpect travelling 0
+53.3 BSTravelStatus
+53.4 BSUILookAtHero 0 -8
+54.2 shot travel_08_arrived_highcrown
+
+# ---- 7. And back to Dawnglade, on a horse
+54.5 BSTravelGo travel_highcrown 3.0 90
+57.0 BSMount
+61.0 BSTravelExpect mounted 1
+61.2 BSTravelExpect prompt 1
+61.4 BSNpcKey
+62.0 BSTravelExpect map 1
+62.2 BSTravelTo travel_dawnglade
+62.4 BSTravelWait 2 40
+62.5 BSTravelExpect arrivals 2
+62.6 BSTravelExpect at travel_dawnglade
+62.7 BSTravelExpect facing travel_dawnglade
+62.8 BSTravelExpect last travel_highcrown,travel_dawnglade
+62.9 BSTravelExpect mounted 0
+63.0 BSTravelExpect gotoff 1
+63.1 BSTravelStatus
+63.2 BSUILookAtHero 0 -8
+64.0 shot travel_09_arrived_dawnglade
+
+# ---- 8. The save keeps what he has reached
+64.5 BSSaveNow
+65.0 BSTravelLock
+65.1 BSTravelExpect unlocked 1
+65.3 BSSaveLoad
+78.0 BSTravelStatus
+78.1 BSTravelExpect has travel_highcrown
+78.2 BSTravelExpect unlocked 2
+78.5 BSTravelExpect painted 8
+79.0 quit

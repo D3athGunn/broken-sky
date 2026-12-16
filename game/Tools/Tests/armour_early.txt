@@ -1,0 +1,140 @@
+# Read: "BSWornParts holds" five times (4 bare; 0 bare 4 under; 1 bare 3 under; 4 bare; 0 bare 4 under), never "DOES NOT
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+0.80 BSSwayLog 1
+1.00 BSTeleport -3000 -3000 100 0
+1.10 BSBody human m
+1.20 BSGear cl_knight 0
+1.40 BSSwayCam 0 330 110 95
+# ---- before: today's human man (the knight's own body)
+3.00 shot armour_early_00_before_front_shade
+3.10 BSSwayCam 180 330 110 95
+3.70 shot armour_early_00_before_back_sun
+# ---- the new body, bare
+4.00 BSSwayCam 0 330 110 95
+6.00 BSWornParts 4 0
+6.10 shot armour_early_01_bare_front_shade
+6.20 BSSwayCam 90 330 110 95
+6.80 shot armour_early_01_bare_side
+6.90 BSSwayCam 180 330 110 95
+7.50 shot armour_early_01_bare_back_sun
+# ---- a whole set (Ordinary 2)
+7.70 BSWorn it_fieldhands_shirt 1
+7.75 BSWorn it_fieldhands_gloves 1
+7.80 BSWorn it_fieldhands_trousers 1
+7.85 BSWorn it_fieldhands_boots 1
+8.00 BSSwayCam 0 330 110 95
+9.90 BSWornParts 0 4
+10.00 shot armour_early_02_ord2_front_shade
+10.10 BSSwayCam 90 330 110 95
+10.70 shot armour_early_02_ord2_side
+10.80 BSSwayCam 180 330 110 95
+11.40 shot armour_early_02_ord2_back_sun
+11.50 BSSwayCam 35 210 135 120
+12.10 shot armour_early_02_ord2_near
+# ---- the cloak over it, and the knight's shield over the cloak
+12.30 BSWorn it_roadwardens_cloak 1
+12.40 BSSwayCam 180 330 110 95
+13.20 BSSwayMark
+13.90 BSSwayStatus
+14.00 BSSwayExpect cloak live 1 1
+14.01 BSSwayExpect cloak_left live 1 1
+14.02 BSSwayExpect cloak_right live 1 1
+14.05 BSWornStatus
+14.10 shot armour_early_03_ord2_cloak_back_sun
+14.20 BSSwayCam 90 330 110 95
+14.80 shot armour_early_03_ord2_cloak_side
+14.90 BSSwayCam 140 300 150 100
+15.50 shot armour_early_03_ord2_cloak_back_quarter
+15.60 BSSwayCam 0 330 110 95
+16.20 shot armour_early_03_ord2_cloak_front_shade
+# ---- he turns to the sun
+16.40 BSTeleport -3000 -3000 100 180
+17.60 shot armour_early_04_ord2_cloak_front_sun
+17.70 BSSwayCam 90 330 110 95
+18.30 shot armour_early_04_ord2_cloak_side_sun
+18.40 BSSwayCam 180 330 110 95
+19.00 shot armour_early_04_ord2_cloak_back_shade
+# ---- he runs and stops (the cloak's sway), from the side and from behind, then a slow intent
+19.10 BSSwayCam 90 430 110 100
+19.60 BSDrive 1 0 0 3.5
+21.60 shot armour_early_05_ord2_run_side
+23.60 shot armour_early_05_ord2_stop_side
+24.40 BSSwayCam 180 430 150 100
+25.00 BSDrive 1 0 0 3.5
+27.00 shot armour_early_05_ord2_run_back
+29.20 BSSwayCam 90 430 110 100
+29.80 BSDrive 0.35 0 0 4.0
+31.80 shot armour_early_06_ord2_walk_side
+34.50 BSTeleport -3000 -3000 100 0
+# ---- the set Medium 1, with the cloak and without
+35.00 BSWorn it_wallwalk_breastplate 1
+35.05 BSWorn it_wallwalk_gauntlets 1
+35.10 BSWorn it_wallwalk_legguards 1
+35.15 BSWorn it_wallwalk_boots 1
+35.30 BSSwayCam 0 330 110 95
+37.20 BSWornStatus
+37.30 shot armour_early_07_med1_cloak_front_shade
+37.40 BSSwayCam 90 330 110 95
+38.00 shot armour_early_07_med1_cloak_side
+38.10 BSSwayCam 180 330 110 95
+38.70 shot armour_early_07_med1_cloak_back_sun
+38.80 BSWorn it_roadwardens_cloak 0
+39.80 shot armour_early_07_med1_back_sun
+39.90 BSSwayCam 0 330 110 95
+40.50 shot armour_early_07_med1_front_shade
+# ---- the set Unique 3, without the cloak and with it
+40.70 BSWorn it_frostbloom_breastplate 1
+40.75 BSWorn it_frostbloom_gauntlets 1
+40.80 BSWorn it_frostbloom_greaves 1
+40.85 BSWorn it_frostbloom_sabatons 1
+43.00 shot armour_early_08_uni3_front_shade
+43.10 BSSwayCam 90 330 110 95
+43.70 shot armour_early_08_uni3_side
+43.80 BSSwayCam 180 330 110 95
+44.40 shot armour_early_08_uni3_back_sun
+44.50 BSWorn it_roadwardens_cloak 1
+45.90 BSWornStatus
+46.00 shot armour_early_08_uni3_cloak_back_sun
+46.10 BSSwayCam 90 330 110 95
+46.70 shot armour_early_08_uni3_cloak_side
+# ---- mixed: the Unique 3 jacket, Ordinary 2 trousers, Medium 1 boots, bare hands
+46.90 BSWorn it_fieldhands_trousers 1
+46.95 BSWorn it_wallwalk_boots 1
+47.00 BSWorn it_frostbloom_gauntlets 0
+47.20 BSSwayCam 0 330 110 95
+49.00 BSWornParts 1 3
+49.10 shot armour_early_09_mixed_front_shade
+49.20 BSSwayCam 90 330 110 95
+49.80 shot armour_early_09_mixed_side
+49.90 BSSwayCam 180 330 110 95
+50.50 shot armour_early_09_mixed_back_sun
+# ---- everything off: the cloak over the bare body
+50.70 BSWorn it_frostbloom_breastplate 0
+50.75 BSWorn it_fieldhands_trousers 0
+50.80 BSWorn it_wallwalk_boots 0
+51.60 BSWornParts 4 0
+51.70 BSWornStatus
+52.00 shot armour_early_10_bare_cloak_back_sun
+52.10 BSSwayCam 90 330 110 95
+52.70 shot armour_early_10_bare_cloak_side
+# ---- the sword and the shield drawn in the whole set: the gloves on the grips
+53.00 BSWorn it_roadwardens_cloak 0
+53.10 BSWorn it_fieldhands_shirt 1
+53.15 BSWorn it_fieldhands_gloves 1
+53.20 BSWorn it_fieldhands_trousers 1
+53.25 BSWorn it_fieldhands_boots 1
+53.30 BSTeleport -3000 -3000 100 180
+53.40 BSGear cl_knight 1
+53.50 BSSwayCam 30 260 125 110
+56.00 BSWornParts 0 4
+56.10 shot armour_early_11_ord2_sword_and_shield_sun
+56.20 BSSwayCam 335 150 125 105
+56.80 shot armour_early_11_ord2_grip_near_sun
+57.00 BSGear cl_knight 0
+# ---- the old body again: the switch goes back; the new body's pieces have no mesh on it and are not seen
+60.00 BSWornParts
+60.10 BSWornStatus
+60.30 BSSwayCam 0 0 0 0
+60.80 quit

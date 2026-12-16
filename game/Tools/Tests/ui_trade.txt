@@ -1,0 +1,131 @@
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+0.7 BSUITrainerRule 1
+1.0 BSNpcStart dawnglade
+1.2 BSNpcClass cl_knight
+1.3 BSCombatClass cl_knight
+1.4 BSCombatLevel 1
+1.6 BSNpcGoto ossenka 280
+
+# ---- Ossenka, general goods, with an empty purse: every price is red. The bag comes up with her window.
+2.8 BSNpcTalk ossenka
+3.9 BSUIExpect vendor open
+3.9 BSUIExpect bag open
+3.7 BSUIState
+3.9 shot ui_trade_01_vendor_empty_purse
+# Silver, loot, a pendant and a quest's letter; the tooltip of the third ware.
+4.8 BSBagMoney 30
+4.9 BSBagGive it_boar_tusk 6
+5.0 BSBagGive it_glowstone_pendant 1
+5.1 BSBagGive it_reeves_letter 1
+5.3 BSUIHover vendor 0.5 0.355
+6.3 BSUIState
+6.5 shot ui_trade_02_ware_tooltip
+7.4 BSUIHover off
+# The first ware chosen, two more of it, bought: three biscuits for 3 silver.
+7.5 BSUIClick vendor 0.5 0.187
+7.7 BSUIClick vendor 0.277 0.845
+7.9 BSUIClick vendor 0.277 0.845
+8.1 BSUIExpect chosen it_road_biscuit
+8.1 BSUIExpect count 3
+8.2 shot ui_trade_03_three_chosen
+9.1 BSUIClick vendor 0.718 0.845
+9.3 BSUIExpect has.it_road_biscuit 3
+9.3 BSUIExpect silver 27
+# A right click on the third ware buys one draught at 4.
+9.5 BSUIRightClick vendor 0.5 0.355
+9.7 BSUIExpect has.it_minor_mending_draught 1
+9.7 BSUIExpect silver 23
+10.0 BSUIRightClick bag 0.150 0.272
+10.2 BSUIExpect has.it_boar_tusk 5
+10.2 BSUIExpect silver 25
+10.3 BSUIRightPress bag 0.150 0.272
+10.55 BSUIBarExpect hold ring
+10.9 BSUIRightRelease
+11.0 BSUIExpect has.it_boar_tusk 0
+11.0 BSUIExpect silver 35
+11.4 BSUIRightClick bag 0.500 0.272
+11.6 BSUIExpect has.it_reeves_letter 1
+11.8 BSUIRightClick bag 0.325 0.272
+12.0 BSUIExpect has.it_glowstone_pendant 1
+12.1 BSUIState
+12.3 shot ui_trade_04_sale_asked_twice
+13.2 BSUIRightClick bag 0.325 0.272
+13.4 BSUIExpect has.it_glowstone_pendant 0
+13.4 BSUIExpect silver 39
+13.6 BSUIClick vendor 0.5 0.355
+13.8 BSUIClick vendor 0.405 0.845
+14.0 BSUIExpect count 9
+14.1 BSUIState
+14.3 shot ui_trade_05_max
+# Escape closes the window, and the bag that came up with it.
+15.2 BSUIKey Escape
+15.6 BSUIExpect vendor closed
+15.6 BSUIExpect bag closed
+# Opened again; walking off closes it.
+15.8 BSNpcTalk ossenka
+16.4 BSUIExpect vendor open
+16.6 BSNpcGoto haathek 280
+17.4 BSUIExpect vendor closed
+
+# ---- Haathek, the knights' trainer, at level 1: two skills known, two that come later.
+17.6 BSNpcTalk haathek
+18.4 BSUIExpect trainer open
+18.5 BSUIState
+18.7 shot ui_trade_06_trainer_level_1
+# A level gained in play: the third skill waits for him; a click on its row learns it.
+19.6 BSCombatXp 100
+20.4 BSUIState
+# The level's banner waits for his window (21 Nov): none over his speech and his name.
+20.45 BSUIExpect levelbanner waits
+20.5 BSUIExpect banner none
+20.6 shot ui_trade_07_trainer_teaches
+21.5 BSUIExpect known.sk_ringing_blow 0
+21.6 BSUIClick trainer 0.5 0.532
+22.0 BSUIExpect known.sk_ringing_blow 1
+22.4 BSUIState
+22.6 shot ui_trade_08_learned
+23.5 BSUIClick trainer 0.736 0.926
+23.9 BSUIExpect trainer closed
+# The archers' trainer teaches another class: no window, the red line.
+24.0 BSNpcGoto tirenne 280
+25.0 BSNpcTalk tirenne
+25.6 BSUIExpect trainer closed
+25.7 BSUIState
+25.9 shot ui_trade_09_another_class
+
+# ---- A person with a quest who also sells: Hobrek the innkeeper, once the reeve's welcome is done.
+26.8 BSNpcGoto hegga 280
+27.8 BSNpcTalk hegga
+28.4 BSQuestAccept
+28.8 BSNpcGoto maera 280
+29.8 BSNpcTalk maera
+30.4 BSQuestComplete 0
+31.0 BSQuestDecline
+31.4 BSNpcGoto hobrek 280
+32.4 BSNpcTalk hobrek
+33.2 BSUIExpect quest open
+33.2 BSUIExpect vendor closed
+33.3 BSUIState
+33.5 shot ui_trade_10_quest_with_trade_button
+# The third button puts the quest's talk by and opens his wares.
+34.4 BSUIClick quest 0.5 0.848
+35.0 BSUIExpect quest closed
+35.0 BSUIExpect vendor open
+35.0 BSUIExpect shop npc_hobrek
+35.2 shot ui_trade_11_innkeeper
+36.1 BSUIKey Escape
+36.4 BSUIExpect vendor closed
+36.6 BSNpcTalk hobrek
+37.4 BSUIClick quest 0.264 0.926
+38.2 BSQuestExpect the_sixth_chair active
+38.2 BSUIExpect vendor closed
+38.4 BSNpcTalk hobrek
+39.6 BSUIExpect vendor open
+# The character window (C) stands beside a person's window.
+39.8 BSUIKey C
+40.4 BSUIExpect part.character2 shown
+40.4 BSUIExpect part.character hidden
+40.5 BSUIState
+40.7 shot ui_trade_12_character_beside
+41.6 quit

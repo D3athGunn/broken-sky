@@ -1,0 +1,64 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.6 BSAIZoom -2
+1.7 BSQuestDone the_reeves_welcome
+1.9 BSQuestStart the_sixth_chair
+2.1 BSQuestExpect the_sixth_chair active
+# 1. The chair from the door's side (the side the earlier tests used).
+2.9 BSQuestGoto ob_sixth_chair 1 80 0
+5.0 BSWhere
+5.1 BSQuestObjects 1
+5.3 BSUIState
+5.5 BSNpcStatus 0
+5.8 BSLook 35 -22
+6.2 shot quests_comb_probe_01_the_chair_from_the_door
+6.6 BSQuestUse
+7.0 BSUIState
+10.2 BSQuestExpectSeated ob_sixth_chair
+10.4 shot quests_comb_probe_02_after_f_from_the_door
+10.8 BSNpcBye 0
+11.0 BSDrive -1 0 0 0.3
+# 2. The chair from its far side.
+12.4 BSQuestGoto ob_sixth_chair 1 80 180
+14.5 BSWhere
+14.6 BSUIState
+14.8 BSLook 215 -22
+15.2 shot quests_comb_probe_03_the_chair_from_its_far_side
+15.6 BSQuestUse
+16.0 BSUIState
+19.2 BSQuestExpectSeated ob_sixth_chair
+19.4 shot quests_comb_probe_04_after_f_from_the_far_side
+19.8 BSNpcBye 0
+20.0 BSDrive -1 0 0 0.3
+# 3. Used by name: does he sit, does it count, is the tale told and heard from the chair?
+21.4 BSQuestGoto ob_sixth_chair 1 80 0
+23.4 BSQuestUseAt ob_sixth_chair 1
+27.0 BSQuestExpectSeated ob_sixth_chair
+27.2 BSQuestExpectCount the_sixth_chair o1 1
+27.4 BSQuestExpectSaying sc_sixth_chair_tale
+27.6 BSLook 35 -22
+28.0 shot quests_comb_probe_05_seated_by_name
+40.0 BSNpcStatus 0
+40.2 BSUIState
+# 4. Dursh at the Tall Sails: from 5 m in front of him (as the comb's test), then from the square's side, 8 m east.
+41.0 BSNpcGoto dursh 500
+43.0 BSWhere
+43.2 BSLook 0 -15
+43.6 shot quests_comb_probe_06_five_metres_in_front_of_dursh
+44.0 BSNpcWalkTo dursh 250
+50.0 BSWhere
+50.2 BSNpcTalk dursh
+51.0 shot quests_comb_probe_07_after_the_walk
+51.4 BSNpcBye 0
+52.0 BSQuestWalkXY -151680 47920 100 25
+78.0 BSWhere
+78.2 BSLook 180 -10
+78.6 shot quests_comb_probe_08_eight_metres_east_of_dursh
+79.0 BSQuestWalkXY -152479 47920 250 15
+95.0 BSWhere
+95.2 BSNpcTalk dursh
+96.2 shot quests_comb_probe_09_dursh_from_the_east
+96.6 BSNpcBye 0
+97.0 BSQuestStatus 1
+97.4 quit

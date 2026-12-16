@@ -1,0 +1,35 @@
+# Build 3.1's window look (23 Nov 2026): every window and button drawn by the shared painters (FBSUIPaint::WindowPanel,
+# WindowHeader, CloseCross, Button). The bag alone, its close button under the pointer, the escape menu with a plain
+# button and then the main button under the pointer, and the menu's close button under it. The states the comb
+# (ui_comb_world) does not show. At 1920 x 1080 on the test level, about 15 seconds of play.
+# Pictures Saved/Tests/ui31_windows_*.png (5).
+# Run: python Tools/run_batch.py --name ui31 --test ui31_windows --timeout 300
+0.5 BSUIScale 1.0
+1.0 BSLook 140 -22
+1.5 BSCombatClass cl_knight
+1.6 BSCombatLevel 6
+2.0 BSBagGive it_emberwing_blade 1
+2.1 BSBagGive it_millwheel_loaf 4
+2.2 BSBagGive it_minor_mending_draught 3
+2.3 BSBagGive it_boar_tusk 5
+3.0 BSQuestStart the_reeves_welcome
+# 1. The bag alone, then its close button under the pointer (the bag is 286 x 316; its close button 24 x 24, 14 in).
+4.0 BSUIWindow bag 1
+5.0 BSUIState
+5.2 shot ui31_windows_01_the_bag
+5.6 BSUIHover bag 0.909 0.0823
+6.4 shot ui31_windows_02_the_bags_close_under_the_pointer
+6.8 BSUIHover off 0 0
+7.0 BSUIWindow bag 0
+# 2. The escape menu (360 x 498): Settings under the pointer, then Return to the game (the main button), then the close button.
+7.6 BSUIKey Escape
+8.4 BSUIHover pause 0.5 0.446
+9.2 BSUIState
+9.4 shot ui31_windows_03_the_menu_a_button_under_the_pointer
+9.8 BSUIHover pause 0.5 0.2008
+10.6 shot ui31_windows_04_the_menu_the_main_button_under_the_pointer
+11.0 BSUIHover pause 0.9278 0.0522
+11.8 shot ui31_windows_05_the_menus_close_under_the_pointer
+12.2 BSUIHover off 0 0
+12.6 BSUIKey Escape
+13.4 quit

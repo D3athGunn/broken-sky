@@ -1,0 +1,101 @@
+# Combat, the eight skills stage 1 left out, each used once by a level 4 hero on furrow boars, and the levels:
+# the knight's Shield Rush (a charge and a stun), the archer's Splitting Volley (a fan) and Leap Back, the mage's
+# Falling Shard (an area round the target) and Rune Ring (a ring that throws back), the mender's Warding Glow (a
+# shell) and Quiet Ground (a circle), the skirmisher's Slip Step (a dash through) and Six Cuts (a channel);
+# then a level 1 knight gains experience and his trainer teaches him slot 3 at level 2 and slot 4 at level 4. About 75 seconds.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_skills.txt
+1.0 BSCombatLog 1
+1.0 BSCombatDebug 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 215 -24
+1.4 BSAIZoom -3
+1.5 BSCombatLevel 4
+
+# ---- The knight: Shield Rush from 9 m.
+2.0 BSCombatClass cl_knight
+2.2 BSCombatSpawn cr_furrow_boar 900 0
+3.2 BSCombatTargetNearest cr_furrow_boar 3000
+3.3 BSCombatFaceTarget
+3.4 BSWhere
+3.5 BSCombatUse 2
+3.75 shot combat_skills_01_shield_rush
+4.6 BSWhere
+4.7 BSCombatStatus
+7.0 BSCombatClear
+7.1 BSCombatEscape
+
+# ---- The archer: three boars 12 m ahead, 3 m apart: the fan; then the leap back.
+7.5 BSCombatClass cl_archer
+7.6 BSCombatHealth 999
+7.7 BSTeleport 3000 -3000 100 180
+8.0 BSCombatSpawn cr_furrow_boar 1200 -300
+8.1 BSCombatSpawn cr_furrow_boar 1200 0
+8.2 BSCombatSpawn cr_furrow_boar 1200 300
+9.2 BSCombatUse 3
+10.0 shot combat_skills_02_splitting_volley
+10.4 BSWhere
+10.5 BSCombatUse 4
+11.4 BSWhere
+12.0 BSCombatStatus
+13.0 BSCombatClear
+13.1 BSCombatEscape
+
+# ---- The mage: the shard on the middle one of three 2 m apart; when they are at him, the ring.
+13.5 BSCombatClass cl_mage
+13.6 BSCombatHealth 999
+13.7 BSTeleport 3000 -3000 100 180
+14.0 BSCombatSpawn cr_furrow_boar 1500 -200
+14.1 BSCombatSpawn cr_furrow_boar 1500 0
+14.2 BSCombatSpawn cr_furrow_boar 1500 200
+15.2 BSCombatTargetNearest cr_furrow_boar 3000
+15.3 BSCombatFaceTarget
+15.4 BSCombatUse 2
+16.3 shot combat_skills_03_falling_shard
+20.5 BSCombatStatus
+20.6 BSCombatUse 3
+21.5 shot combat_skills_04_rune_ring
+22.0 BSCombatStatus
+23.0 BSCombatClear
+23.1 BSCombatEscape
+
+# ---- The mender at 40 health with a boar at her: the shell, then the circle.
+23.5 BSCombatClass cl_mender
+23.6 BSCombatHealth 999
+23.7 BSTeleport 3000 -3000 100 180
+24.0 BSCombatSpawn cr_furrow_boar 350 0
+25.0 BSCombatHealth 40
+25.2 BSCombatUse 4
+26.4 BSCombatUse 3
+28.0 shot combat_skills_05_quiet_ground
+36.0 BSCombatStatus
+37.0 BSCombatClear
+37.1 BSCombatEscape
+
+# ---- The skirmisher: through a boar 6 m off, then six cuts.
+37.5 BSCombatClass cl_skirmisher
+37.6 BSCombatHealth 999
+37.7 BSTeleport 3000 -3000 100 180
+38.0 BSCombatSpawn cr_furrow_boar 600 0
+39.0 BSCombatTargetNearest cr_furrow_boar 3000
+39.1 BSCombatFaceTarget
+39.2 BSWhere
+39.3 BSCombatUse 2
+39.9 BSWhere
+40.5 BSCombatFaceTarget
+40.6 BSCombatUse 4
+41.4 shot combat_skills_06_six_cuts
+43.0 BSCombatStatus
+44.0 BSCombatClear
+44.1 BSCombatEscape
+
+# ---- Levels: the design's curve (100 to level 2, 150 more to 3, 200 more to 4) and what each level opens: the
+# ---- knights' trainer teaches it (the inventory's trade; Tools/Tests/inventory_trade.txt has the refusals).
+45.0 BSCombatClass cl_knight
+45.1 BSCombatLevel 1
+45.3 BSCombatUse 3
+45.5 BSCombatXp 100
+45.7 BSTrainerLearn npc_haathek all None
+46.0 BSCombatXp 400
+46.2 BSTrainerLearn npc_haathek all None
+46.5 BSCombatStatus
+47.5 quit

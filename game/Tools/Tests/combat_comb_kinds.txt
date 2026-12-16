@@ -1,0 +1,20 @@
+# The comb of the creatures (22 Nov 2026): every kind of creatures.json, one after another, met by a knight of its own
+# level on the test level (BSCombatCombKinds, Source/BrokenSky/Combat/BSCombatComb.h): its level, health and blow
+# against the design; calm outside its aggro radius, a warning first for a territorial kind, a fight inside it; twelve
+# seconds of its blows on a hero who stands (each within the design's damage, one every interval_s) and the abilities
+# it begins; it gives up when he is far beyond its leash, evades on its way home and is whole there; then it is struck
+# dead: it lies there, he gains its xp, what it drops is of its drops, its death is heard. A kind that does not fight
+# runs when struck. About 13 minutes of game time on L_Dev; two pictures a kind (Saved/Tests/combat_comb_kinds_*.png).
+# Run: python Tools/run_batch.py --name comb --test combat_comb_kinds --timeout 900 --keep "BSCombatCombKinds"
+# Read: "BSCombatCombKinds <kind>: <check>: yes, ..." for every check; a NO is an error line; the last line
+# "BSCombatCombKinds: done, N yes and M NO over 19 kinds" names every NO.
+1.0 BSCombatLog 1
+1.0 BSVfxLog 1
+1.0 BSAudioLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 200 -18
+1.4 BSAIZoom -2
+2.0 BSCombatClass cl_knight
+3.0 BSCombatCombKinds all combat_comb_kinds 1
+# The comb ends the game three seconds after its last line; this is the longest it may take.
+1300 quit

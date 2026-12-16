@@ -1,0 +1,70 @@
+# Frame rates in and around the three hamlets at the preset Low (lane light, task villages-001, 4 Dec 2026): each hamlet
+# from its path 65 m out by day (the shot v1_<hamlet>_approach's place, looking at the hamlet) and from its way in at dusk
+# with its lamps lit (looking across the ring), and the Rope Bridge from its north end. The preset is set first and
+# given back at the end (a packaged build keeps a player's settings between runs). perf_hamlets_epic.txt and
+# perf_hamlets_low.txt differ in the preset's number only. "Before" is l6-5 (the same places without the hamlets).
+#   python Tools/Light/perf_builds.py --test perf_hamlets_low --windows "Sheafton's path,Sheafton at dusk,Hewnwood's path,Hewnwood at dusk,Fleecefold's path,Fleecefold at dusk,the Rope Bridge" l6-5 villages-1
+# Read: the seven BSPerf lines in this order; the BSGraphics line says which levels the run really had.
+0.2   BSGraphicsPreset 0
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+# --- 1. Sheafton from its path, 65 m out, looking at the hamlet, by day.
+2.5   BSDev goto 13633 -51578 -123
+8.5   BSLook -123 -8
+9.5   BSCombatStatus
+10.0  BSPerf 8
+18.5  BSPerfCount
+18.7  BSAIStats 1
+19.0  shot perf_hamlets_low_1_sheafton_path
+# --- 2. Sheafton from its way in at dusk, the lamps lit, looking across the ring.
+20.0  BSDev goto 11855 -53770 -123
+20.5  BSDev time dusk
+25.0  BSLook -123 -10
+25.5  BSLanterns
+26.0  BSPerf 8
+34.5  BSPerfCount
+34.8  shot perf_hamlets_low_2_sheafton_dusk
+35.1  BSDev time own
+# --- 3. Hewnwood from its path, 65 m out, looking at the hamlet, by day.
+36.6  BSDev goto -59648 -2058 -100
+42.6  BSLook -100 -8
+43.6  BSCombatStatus
+44.1  BSPerf 8
+52.6  BSPerfCount
+52.8  BSAIStats 1
+53.1  shot perf_hamlets_low_3_hewnwood_path
+# --- 4. Hewnwood from its way in at dusk, the lamps lit, looking across the ring.
+54.1  BSDev goto -59876 -5158 -100
+54.6  BSDev time dusk
+59.1  BSLook -100 -10
+59.6  BSLanterns
+60.1  BSPerf 8
+68.6  BSPerfCount
+68.9  shot perf_hamlets_low_4_hewnwood_dusk
+69.2  BSDev time own
+# --- 5. Fleecefold from its path, 65 m out, looking at the hamlet, by day.
+70.7  BSDev goto 109198 87767 49
+76.7  BSLook 49 -8
+77.7  BSCombatStatus
+78.2  BSPerf 8
+86.7  BSPerfCount
+86.9  BSAIStats 1
+87.2  shot perf_hamlets_low_5_fleecefold_path
+# --- 6. Fleecefold from its way in at dusk, the lamps lit, looking across the ring.
+88.2  BSDev goto 111325 89788 49
+88.7  BSDev time dusk
+93.2  BSLook 49 -10
+93.7  BSLanterns
+94.2  BSPerf 8
+102.7 BSPerfCount
+103.0 shot perf_hamlets_low_6_fleecefold_dusk
+103.3 BSDev time own
+# --- 7. The Rope Bridge from its north end, looking along the deck to the far bank.
+104.8 BSDev goto 48100 900 66
+110.8 BSLook 66 -8
+111.3 BSPerf 8
+119.8 BSPerfCount
+120.1 shot perf_hamlets_low_7_rope_bridge
+121.1 BSGraphicsReset
+122.1 quit

@@ -1,0 +1,171 @@
+#! -Extra -BSSaveSlot=Test_anim1_dead
+0.50 BSUIScale 1.0
+0.70 BSAIOnline 0
+0.90 BSCombatLog 1
+1.00 BSCombatLevel 10
+1.10 BSCombatHealth 999
+1.50 BSCombatClass cl_mage
+1.60 BSBody human m cl_mage
+3.40 BSCombatWatchOff
+3.60 BSCombatClear
+3.70 BSTeleport -3000 -9000 900 0
+3.90 BSLook 0 -8
+5.10 BSSlomo 0.1
+5.15 BSCombatSpawn cr_furrow_boar 500 0
+5.60 BSCombatWatch cr_furrow_boar 450 90 2
+5.65 BSCombatTargetNearest cr_furrow_boar 2000
+5.75 BSSlomo 1
+5.80 BSCombatKillTarget 0
+9.80 shot anim1_dead_flat_1_furrow_boar_side
+10.20 BSCombatWatchOff
+10.40 BSCombatClear
+10.50 BSTeleport -3000 -9000 900 0
+10.70 BSLook 0 -8
+11.90 BSSlomo 0.1
+11.95 BSCombatSpawn cr_furrow_boar 500 0
+12.40 BSCombatWatch cr_furrow_boar 450 0 2
+12.45 BSCombatTargetNearest cr_furrow_boar 2000
+12.55 BSSlomo 1
+12.60 BSCombatKillTarget 0
+16.60 shot anim1_dead_flat_1_furrow_boar_end
+17.00 BSCombatWatchOff
+17.20 BSCombatClear
+17.30 BSTeleport -3000 -9000 900 0
+17.50 BSLook 0 -8
+18.70 BSSlomo 0.1
+18.75 BSCombatSpawn cr_dapple_stag 500 0
+19.20 BSCombatWatch cr_dapple_stag 650 90 6
+19.25 BSCombatTargetNearest cr_dapple_stag 2000
+19.35 BSSlomo 1
+19.40 BSCombatKillTarget 0
+23.40 shot anim1_dead_flat_2_dapple_stag_side
+23.80 BSCombatWatchOff
+24.00 BSCombatClear
+24.10 BSTeleport -3000 -9000 900 0
+24.30 BSLook 0 -8
+25.50 BSSlomo 0.1
+25.55 BSCombatSpawn cr_dapple_stag 500 0
+26.00 BSCombatWatch cr_dapple_stag 650 0 6
+26.05 BSCombatTargetNearest cr_dapple_stag 2000
+26.15 BSSlomo 1
+26.20 BSCombatKillTarget 0
+30.20 shot anim1_dead_flat_2_dapple_stag_end
+30.60 BSCombatWatchOff
+30.80 BSCombatClear
+30.90 BSTeleport -3000 -9000 900 0
+31.10 BSLook 0 -8
+32.30 BSSlomo 0.1
+32.35 BSCombatSpawn cr_shade_lizard 500 0
+32.80 BSCombatWatch cr_shade_lizard 500 90 2
+32.85 BSCombatTargetNearest cr_shade_lizard 2000
+32.95 BSSlomo 1
+33.00 BSCombatKillTarget 0
+37.00 shot anim1_dead_flat_3_shade_lizard_side
+37.40 BSCombatWatchOff
+37.60 BSCombatClear
+37.70 BSTeleport -3000 -9000 900 0
+37.90 BSLook 0 -8
+39.10 BSSlomo 0.1
+39.15 BSCombatSpawn cr_shade_lizard 500 0
+39.60 BSCombatWatch cr_shade_lizard 500 0 2
+39.65 BSCombatTargetNearest cr_shade_lizard 2000
+39.75 BSSlomo 1
+39.80 BSCombatKillTarget 0
+43.80 shot anim1_dead_flat_3_shade_lizard_end
+44.30 BSSwimRamp 9000 6000 0 700 20 3000
+44.70 BSCombatWatchOff
+44.90 BSCombatClear
+45.00 BSTeleport 9000 6000 900 0
+45.20 BSLook 0 -8
+46.40 BSSlomo 0.1
+46.45 BSCombatSpawn cr_furrow_boar 500 0
+46.90 BSCombatWatch cr_furrow_boar 450 90 2
+46.95 BSCombatTargetNearest cr_furrow_boar 2000
+47.05 BSSlomo 1
+47.10 BSCombatKillTarget 0
+51.10 shot anim1_dead_ramp_1_furrow_boar_side
+51.50 BSCombatWatchOff
+51.70 BSCombatClear
+51.80 BSTeleport 9000 6000 900 0
+52.00 BSLook 0 -8
+53.20 BSSlomo 0.1
+53.25 BSCombatSpawn cr_furrow_boar 500 0
+53.70 BSCombatWatch cr_furrow_boar 450 180 2
+53.75 BSCombatTargetNearest cr_furrow_boar 2000
+53.85 BSSlomo 1
+53.90 BSCombatKillTarget 0
+57.90 shot anim1_dead_ramp_1_furrow_boar_end
+58.30 BSCombatWatchOff
+58.50 BSCombatClear
+58.60 BSTeleport 9000 6000 900 0
+58.80 BSLook 0 -8
+60.00 BSSlomo 0.1
+60.05 BSCombatSpawn cr_dapple_stag 500 0
+60.50 BSCombatWatch cr_dapple_stag 650 90 6
+60.55 BSCombatTargetNearest cr_dapple_stag 2000
+60.65 BSSlomo 1
+60.70 BSCombatKillTarget 0
+64.70 shot anim1_dead_ramp_2_dapple_stag_side
+65.10 BSCombatWatchOff
+65.30 BSCombatClear
+65.40 BSTeleport 9000 6000 900 0
+65.60 BSLook 0 -8
+66.80 BSSlomo 0.1
+66.85 BSCombatSpawn cr_dapple_stag 500 0
+67.30 BSCombatWatch cr_dapple_stag 650 180 6
+67.35 BSCombatTargetNearest cr_dapple_stag 2000
+67.45 BSSlomo 1
+67.50 BSCombatKillTarget 0
+71.50 shot anim1_dead_ramp_2_dapple_stag_end
+71.90 BSCombatWatchOff
+72.10 BSCombatClear
+72.20 BSTeleport 9000 6000 900 0
+72.40 BSLook 0 -8
+73.60 BSSlomo 0.1
+73.65 BSCombatSpawn cr_shade_lizard 500 0
+74.10 BSCombatWatch cr_shade_lizard 500 90 2
+74.15 BSCombatTargetNearest cr_shade_lizard 2000
+74.25 BSSlomo 1
+74.30 BSCombatKillTarget 0
+78.30 shot anim1_dead_ramp_3_shade_lizard_side
+78.70 BSCombatWatchOff
+78.90 BSCombatClear
+79.00 BSTeleport 9000 6000 900 0
+79.20 BSLook 0 -8
+80.40 BSSlomo 0.1
+80.45 BSCombatSpawn cr_shade_lizard 500 0
+80.90 BSCombatWatch cr_shade_lizard 500 180 2
+80.95 BSCombatTargetNearest cr_shade_lizard 2000
+81.05 BSSlomo 1
+81.10 BSCombatKillTarget 0
+85.10 shot anim1_dead_ramp_3_shade_lizard_end
+85.60 BSCombatWatchOff
+# A ledge: a boar killed at the top end of a ramp 3 m wide, where the slab stops over a drop of 7 m. The ground behind
+# it is out of reach, so it lies along the ramp it is on (not tipped over the edge). The camera is off the ramp's side.
+85.80 BSCombatClear
+85.85 BSSwimRamp 9000 1000 0 700 20 300
+85.90 BSTeleport 9250 1000 900 180
+86.10 BSLook 0 -8
+87.30 BSSlomo 0.1
+87.35 BSCombatSpawn cr_furrow_boar 170 0
+87.80 BSCombatWatch cr_furrow_boar 550 90 2
+87.85 BSCombatTargetNearest cr_furrow_boar 2000
+87.95 BSSlomo 1
+88.00 BSCombatKillTarget 0
+92.00 shot anim1_dead_ledge_furrow_boar_side
+92.40 BSCombatWatchOff
+# The steepest the bodies lie along (DeadTiltMostDeg 40): a boar killed on a ramp of 40 degrees, 3 m wide. Each body's
+# log says how far its mesh is turned once it lies still.
+92.60 BSCombatClear
+92.65 BSSwimRamp 9000 -2000 0 700 40 300
+92.70 BSTeleport 9100 -2000 900 0
+92.90 BSLook 0 -8
+94.10 BSSlomo 0.1
+94.15 BSCombatSpawn cr_furrow_boar 300 0
+94.60 BSCombatWatch cr_furrow_boar 550 90 2
+94.65 BSCombatTargetNearest cr_furrow_boar 2000
+94.75 BSSlomo 1
+94.80 BSCombatKillTarget 0
+98.80 shot anim1_dead_steep_furrow_boar_side
+99.20 BSCombatWatchOff
+99.70 quit

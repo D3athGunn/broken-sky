@@ -1,0 +1,62 @@
+# Written by Tools/Gear/make_shield_tests.py (shields-001): the traders' shields in their windows, scrolled to them.
+# Run: python Tools/run_batch.py --name shields_traders --test shields_traders --zone --timeout 600 --keep 'BSUIWheel|BSUIHover|BSUIExpect|NO SUCH|rror'
+# Read: every picture saved; each window scrolled to its shields, each shield's row and tooltip with its price.
+0.60 BSAIClear
+0.70 BSUIScale 1.0
+0.80 BSUIHelpForget 0
+0.90 BSCombatClass cl_knight
+1.00 BSBody human m cl_knight
+1.10 BSCombatLevel 8
+1.20 BSBagMoney 300
+# ---- bolka: 15 wares, 6 in view; the shields are wares 8, 9
+1.50 BSUIHover off 0 0
+1.70 BSNpcGoto bolka 280
+7.70 BSNpcTalk bolka
+9.20 BSUIHover off 0 0
+9.50 BSUIWheel vendor 0.5 0.4 99
+9.80 BSUIHover off 0 0
+10.10 BSUIWheel vendor 0.5 0.4 -7
+# from ware 8 the window shows it_watchmans_shield, it_greenband_shield
+10.90 BSUIState
+11.30 shot shields_traders_bolka_shields
+# row 1: Watchman's Shield, 8 silver
+11.60 BSUIHover vendor 0.5 0.187
+12.50 BSUIState
+12.50 BSUIExpect tooltip Watchman's_Shield
+12.90 shot shields_traders_bolka_watchmans_shield
+# row 2: Greenband Shield, 12 silver
+13.20 BSUIHover vendor 0.5 0.271
+14.10 BSUIState
+14.10 BSUIExpect tooltip Greenband_Shield
+14.50 shot shields_traders_bolka_greenband_shield
+14.80 BSUIHover off 0 0
+15.00 BSUIKey Escape
+# ---- quillane: 36 wares, 6 in view; the shields are wares 24, 25, 26
+15.30 BSUIHover off 0 0
+15.50 BSNpcGoto quillane 280
+21.50 BSNpcTalk quillane
+23.00 BSUIHover off 0 0
+23.30 BSUIWheel vendor 0.5 0.4 99
+23.60 BSUIHover off 0 0
+23.90 BSUIWheel vendor 0.5 0.4 -23
+# from ware 24 the window shows it_crossbound_kite, it_paleleaf_ward, it_tidegrasp_shield
+24.70 BSUIState
+25.10 shot shields_traders_quillane_shields
+# row 1: Crossbound Kite, 16 silver
+25.40 BSUIHover vendor 0.5 0.187
+26.30 BSUIState
+26.30 BSUIExpect tooltip Crossbound_Kite
+26.70 shot shields_traders_quillane_crossbound_kite
+# row 2: Paleleaf Ward, 40 silver
+27.00 BSUIHover vendor 0.5 0.271
+27.90 BSUIState
+27.90 BSUIExpect tooltip Paleleaf_Ward
+28.30 shot shields_traders_quillane_paleleaf_ward
+# row 3: Tidegrasp Shield, 100 silver
+28.60 BSUIHover vendor 0.5 0.355
+29.50 BSUIState
+29.50 BSUIExpect tooltip Tidegrasp_Shield
+29.90 shot shields_traders_quillane_tidegrasp_shield
+30.20 BSUIHover off 0 0
+30.40 BSUIKey Escape
+30.90 quit

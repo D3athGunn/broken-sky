@@ -1,0 +1,120 @@
+# Online, stage 1: two heroes in one world. The FIRST client's script (Saelis).
+# Written by Tools/Online/make_two_heroes.py: change it there. Played by Tools/Online/run_online.ps1, never by
+# run_game.ps1 (it needs a server and the other client), in two windows only: a client without a window
+# (-Headless: -NullRHI) draws no body, and body_drawn=1 is checked all through:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_two_heroes_lag -Lag 200 -Loss 5
+# What a pass needs: run_online.ps1's PASS (every BSNetExpect yes, every BSNetSee line the same on the server and
+# both clients, nothing refused by the server's check, the pictures there). Look at the pictures.
+2.00 EnableCheats
+3.00 BSNetWatch 1 700 160 26
+32.00 BSNetWatch 0
+32.05 BSNetWatchOther 1 700 160 26
+32.10 BSNetPerf a_act 95
+32.20 BSNetPlace -55000 33300 ground 180
+32.40 BSNetPlaceOther -54700 33700 ground 180
+33.00 BSLook 180 -12
+36.00 BSNetSee a_standing who=Saelis riding=0 gallop=0 glide=0 swim=0 mode=walking body_off_under=60 body_drawn=1
+36.20 BSNetOther BSUIExpect plate.Saelis shown
+36.50 BSNetShot online_a_01_standing
+37.50 BSNetSeeWait a_standing
+37.50 BSDrive 1 0 0 2
+38.50 BSNetSee a_walking who=Saelis mode=walking body_off_under=80 body_drawn=1
+38.60 BSNetShot online_a_02_walking
+40.50 BSNetSee a_walked who=Saelis mode=walking
+41.00 BSNetSeeWait a_walked
+41.00 BSDrive 0 1 0 1.2
+41.70 BSNetSee a_strafing who=Saelis mode=walking
+42.60 BSNetSeeWait a_strafing
+42.60 BSDrive 0 0 1 0.5
+43.40 BSNetSee a_turned who=Saelis mode=walking
+43.90 BSNetSeeWait a_turned
+43.90 BSDrive 0 0 -1 0.5
+45.20 BSJump
+47.20 BSNetSee a_landed who=Saelis mode=walking
+47.45 BSNetSeeWait a_landed
+47.45 BSLook 180 -12
+47.70 BSNetWatchOther 2 620 150 50
+48.00 BSMount RidingHorse
+48.50 BSNetShot online_a_03_getting_on
+50.50 BSNetSee a_on_horse who=Saelis riding=1 mount=RidingHorse gallop=0 mode=walking
+51.00 BSNetSeeWait a_on_horse
+51.00 BSDrive 1 0 0 2
+52.20 BSNetSee a_riding who=Saelis riding=1 mount=RidingHorse body_off_under=320 body_drawn=1
+52.25 BSNetOther BSUIExpect plate.Saelis shown
+52.30 BSNetShot online_a_04_riding
+53.50 BSNetSeeWait a_riding
+53.50 BSGallopKey down
+53.60 BSDrive 1 0 0 2.6
+54.40 BSNetSee a_galloping who=Saelis riding=1 gallop=1 body_off_under=320 body_drawn=1
+54.60 BSNetShot online_a_05_galloping
+56.25 BSNetSeeWait a_galloping
+56.25 BSDrive 1 0 0 4.5
+56.30 BSGallopKey up
+57.20 BSNetSee a_gallop_stopped who=Saelis riding=1 gallop=0
+57.25 BSNetRequests a_gallop_first mount.gallop_taken_Saelis=1 mount.gallop_taken_full_Saelis=1 mount.gallop_taken_part_Saelis=0 mount.gallop_taken_odd_Saelis=0
+58.35 BSNetSeeWait a_gallop_stopped
+58.35 BSDrive 1 0 0 2.4
+58.40 BSGallopKey down
+59.60 BSNetSee a_galloping_part_filled who=Saelis riding=1 gallop=1 body_off_under=320 body_drawn=1
+59.90 BSNetRequests a_gallops mount.gallop_taken_Saelis=2 mount.gallop_taken_part_Saelis_clean=1 mount.gallop_taken_odd_Saelis=0
+60.70 BSNetSeeWait a_galloping_part_filled
+60.70 BSGallopKey up
+62.80 BSNetSee a_rode who=Saelis riding=1 gallop=0 mode=walking
+63.20 BSNetSeeWait a_rode
+63.20 BSDismount
+65.60 BSNetSee a_off_horse who=Saelis riding=0 mount=none mode=walking
+66.10 BSNetSeeWait a_off_horse
+66.10 BSLook 180 -12
+66.30 BSMount WarBoar
+68.80 BSNetSee a_on_boar who=Saelis riding=1 mount=WarBoar
+68.90 BSNetShot online_a_06_on_boar
+69.40 BSNetSeeWait a_on_boar
+69.40 BSDrive 1 0 0 1.5
+71.40 BSNetSee a_rode_boar who=Saelis riding=1 mount=WarBoar body_off_under=320 body_drawn=1
+71.80 BSNetSeeWait a_rode_boar
+71.80 BSDismount
+74.30 BSNetSee a_off_boar who=Saelis riding=0 mount=none mode=walking
+74.90 BSNetGuard a_road who=Saelis refused=0
+75.50 BSNetSeeWait a_off_boar
+75.50 BSNetPlace 82064 -42826 20652 164.5
+75.70 BSNetPlaceOther 83729 -41125 20592 -135
+76.10 BSLook 164.5 -16
+76.50 BSGlideGrant 1
+77.50 BSNetWatchOther 2 420 110 25
+79.00 BSNetSee a_on_the_leap who=Saelis glide=0 swim=0 riding=0
+79.10 BSNetShot online_a_07_on_the_leap
+79.90 BSNetWatchOther 2 780 90 148
+80.00 BSNetSeeWait a_on_the_leap
+80.00 BSGlideBegin
+80.10 BSDrive 1 0 0 2.0
+82.70 BSNetStall 0.6
+84.00 BSNetSee a_gliding who=Saelis glide=1 mode=falling riding=0 body_off_under=320 body_drawn=1
+84.10 BSNetShot online_a_08_gliding
+88.50 BSNetSee a_gliding_on who=Saelis glide=1 mode=falling body_off_under=320 body_drawn=1
+88.60 BSNetShot online_a_09_gliding_on
+92.00 BSGlideEnd
+92.80 BSNetShot online_a_10_the_wing_closed
+96.50 BSNetSee a_dead_of_the_fall who=Saelis glide=0 dead=1
+96.70 BSNetShot online_a_11_landed
+97.90 BSNetGuard a_glide who=Saelis refused=0
+98.90 BSCombatRelease
+100.90 BSNetSee a_stood_up who=Saelis glide=0 dead=0 mode=walking
+102.50 BSNetSeeWait a_stood_up
+102.50 BSNetPlace 72131 -48777 17273 12.1
+102.70 BSNetPlaceOther 72050 -49150 ground 12.1
+103.10 BSLook 12 -12
+104.00 BSNetWatchOther 2 560 190 62
+106.50 BSNetSee a_on_the_bank who=Saelis swim=0 glide=0 mode=walking
+107.50 BSNetSeeWait a_on_the_bank
+107.50 BSDrive 1 0 0 14
+107.90 BSNetSee a_wading who=Saelis swim=0 mode=walking
+108.60 BSNetShot online_a_12_wading
+110.90 BSNetSee a_swimming who=Saelis swim=1 mode=flying body_off_under=320 body_drawn=1
+111.10 BSNetShot online_a_13_swimming
+112.80 BSNetSee a_swimming_on who=Saelis swim=1 mode=flying
+124.00 BSNetSee a_out_of_the_water who=Saelis swim=0 mode=walking
+124.20 BSNetShot online_a_14_on_the_far_bank
+126.50 BSNetSee a_the_other who=Vaenor riding=0 glide=0 swim=0
+128.50 BSNetGuard a_act who=Saelis refused=0
+130.50 BSNetWatch 1 700 160 26
+324.00 quit

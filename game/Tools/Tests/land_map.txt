@@ -1,0 +1,17 @@
+# Actual play camera. Keep both passes in the same place and light.
+0.2 BSGraphicsPreset 3
+0.3 BSGraphics
+0.4 BSUIShow all 0
+0.5 BSUIOwnPlate 0
+0.6 BSAIClear
+0.7 BSDev time own
+1 BSDev goto -137500 52500 -143.13
+1.4 BSUIShow all 1
+1.6 BSLook -143.13 -11
+4.5 shot land_minimap
+5 BSUIKey M
+6.2 BSUIState
+6.6 shot land_worldmap
+7 BSUIKey M
+8 BSGraphicsReset
+8.4 quit

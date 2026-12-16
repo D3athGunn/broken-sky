@@ -1,0 +1,90 @@
+# Online, stage 3, part 3, third piece: the people on every machine (task online-003). The FIRST client's script
+# (Saelis, mage); the second (online_people_b.txt, Vaenor, knight) does his part once this one's has ended, while this
+# client stays, so that each check is made by the client that acts (each counts its own time from its own start).
+# Played by Tools/Online/run_online.ps1 in two windows only (it needs a server and the other client): the trades and
+# the lesson are clicks on the windows' own buttons, and a client without a window (-Headless: -NullRHI) draws nothing,
+# so a click there finds no button and falls through to the view:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_people
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_people -Lag 200 -Loss 5
+# The server knows where everyone of the zone stands, with no body; each client shows the people as single player does,
+# from the same data. One hero at each place, 116 m apart (more than the 75 m at which a body goes): Saelis at Ossenka's
+# stall in Dawnglade's market row, Vaenor in its yard (his script places him). BSNetPeople makes the server and both
+# clients write the people as each has them (Net/BSNetPeople.h): how many (as many as the design gives, always
+# checked), a fingerprint of where each stands (id, copy,
+# place to the decimetre, floor; the same on all three), how many stand off the post the start gave them and how many
+# ride a patrol (three since 14 Dec 2026, each where the server's clock has him: online_riders), and on a client its bodies near its own hero, those off their
+# place, those missing within the radius and those beyond it; a server, which makes no bodies, checks that it has none.
+# Each client checks for itself which bodies it has (BSNetPeopleHere): Ossenka's here and Haathek's not, his the other way.
+# The hero's network parts on each body a client made for itself turn themselves off there (heard.own_body_part_off).
+# At the stall Saelis talks with the talk key (the game's own choice of whom); his window opens Ossenka's wares and his
+# bag, while the other window opens nothing of it (no wares, no bag, no quest's window). With an empty purse he chooses
+# road biscuits and buys one: the server refuses it (TooPoor), and his purse and bag stay empty on every machine. The
+# server gives him 30 silver (a test's gift); he buys three: the request goes to the server, which checks his place by
+# Ossenka's and his purse (27 left, the bag the server's); the other hero's bag has none. A right click on the biscuits
+# in his bag sells one back (28). Escape closes the window. Then he talks with the talk key to Maera, who gives quests:
+# on a joined client the quests stand still until their own piece, so she greets him and no window opens, in either
+# window. Then the knight's part (_b.txt).
+# Each step that changes what a snapshot shows waits until every client has written it (BSNetSeeWait).
+# Both scripts begin together (BSNetStartTogether: each holds at its line until the server has both players' scripts
+# there, at the same meeting: each script's meetings are counted from 1; two windows load at their own pace), and meet
+# again before the knight's part, so that it comes after this one.
+# What a pass needs: run_online.ps1's PASS (every BSNetExpect yes, every BSNetSee and BSNetPeople line the same on the
+# server and both clients where it must be, and one fingerprint of the places in the whole run).
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+21.00 BSNetPlace -136340 53543 ground 42
+22.00 BSLook 42 -12
+26.00 BSNetPeople p_apart away=0 riders=3 riders_off=0 bodies_over=2 bodies_off=0 floorless=0 missing=0 noground_near=0 far=0
+26.30 BSNetPeopleHere p_a_market body:npc_ossenka=1 body:npc_haathek=0 near_over=2
+26.40 BSNetSent p_a_parts_off heard.own_body_part_off_over=2
+26.50 BSNetShot online_people_01_market
+27.00 BSNetSee p_start who=Saelis silver=0 bag=none
+27.10 BSNetSeeWait p_start
+27.50 BSNpcKey
+28.50 BSUIExpect vendor open
+28.60 BSUIExpect shop npc_ossenka
+28.70 BSUIExpect bag open
+28.80 BSNetOther BSUIExpect vendor closed
+28.90 BSNetOther BSUIExpect bag closed
+29.00 BSNetOther BSUIExpect quest closed
+29.10 BSNetOther BSUIExpect shop None
+29.50 BSUIClick vendor 0.5 0.187
+29.80 BSUIExpect chosen it_road_biscuit
+30.00 BSUIClick vendor 0.718 0.845
+32.00 BSNetRequests p_refused bag.refused_TooPoor=1 trade.buy_refused=1 trade.buy_done=0
+32.20 BSNetSent p_refused_heard heard.bag.refused_TooPoor=1
+32.40 BSNetSee p_refused_bag who=Saelis silver=0 bag=none
+32.50 BSNetSeeWait p_refused_bag
+33.00 BSNetGive silver 30
+35.00 BSNetSee p_silver who=Saelis silver=30 bag=none
+35.10 BSNetSeeWait p_silver
+35.30 BSUIExpect chosen it_road_biscuit
+35.40 BSUIExpect count 1
+35.50 BSUIClick vendor 0.277 0.845
+35.70 BSUIClick vendor 0.277 0.845
+35.90 BSUIExpect count 3
+36.10 BSNetShot online_people_02_trade
+36.50 BSUIClick vendor 0.718 0.845
+38.50 BSNetSee p_bought who=Saelis silver=27 bag=0:it_road_biscuit*3
+38.60 BSNetSeeWait p_bought
+38.80 BSUIExpect has.it_road_biscuit 3
+39.00 BSNetOther BSUIExpect has.it_road_biscuit 0
+39.10 BSNetOther BSUIExpect vendor closed
+39.30 BSUIRightClick bag 0.150 0.272
+41.30 BSNetSee p_sold who=Saelis silver=28 bag=0:it_road_biscuit*2
+41.40 BSNetSeeWait p_sold
+41.60 BSUIExpect has.it_road_biscuit 2
+41.80 BSNetRequests p_trades trade.buy_done=1 trade.buy_refused=1 trade.sell_done=1
+42.00 BSUIKey Escape
+42.50 BSUIExpect vendor closed
+43.00 BSNetPlace -137638 52454 ground -162
+44.50 BSNpcKey
+45.30 BSUIExpect target Maera
+45.40 BSUIExpect quest closed
+45.50 BSUIExpect vendor closed
+45.60 BSUIExpect trainer closed
+45.70 BSNetOther BSUIExpect quest closed
+45.90 BSNetStartTogether 2
+82.00 quit

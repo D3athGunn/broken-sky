@@ -1,0 +1,27 @@
+# Combat, a follower keeps up, on the zone's own ground: at the pasture the Lost Lamb is told to follow the hero,
+# who runs 72 m across the grass at 6 m/s, stands, rides off and comes back on foot. L_Zone is built on the machine
+# and is not in Git.
+# Run: python Tools/run_batch.py --name followzone --test combat_follow_zone --zone --timeout 900 --keep "BSCombatExpectNear|follower's news|BSWhere"
+# Expect: three "BSCombatExpectNear cr_lost_lamb ...: yes"; "a follower's news ... will not follow a rider" and
+# "... is with you again"; no error lines.
+2.0 BSCombatLog 1
+2.2 BSAITeleport pl_pasture 0 0
+2.4 BSLook 200 -24
+2.4 BSAIZoom -8
+3.0 BSCombatClass cl_knight
+5.0 BSWhere
+5.5 BSCombatSpawn cr_lost_lamb 300 0
+7.0 BSCombatFollow cr_lost_lamb 1
+7.5 BSDrive 1 0 0 12
+13.5 BSCombatExpectNear cr_lost_lamb 700
+14.0 shot combat_follow_zone_01_the_lamb_keeps_up
+19.0 BSCombatExpectNear cr_lost_lamb 700
+20.5 BSCombatExpectNear cr_lost_lamb 350
+20.6 BSWhere
+21.0 BSMount
+22.4 shot combat_follow_zone_02_it_will_not_follow_a_rider
+23.0 BSDrive 1 0 0 1.5
+26.0 BSDismount
+28.0 shot combat_follow_zone_03_with_him_again
+33.0 BSCombatExpectNear cr_lost_lamb 350
+33.5 quit

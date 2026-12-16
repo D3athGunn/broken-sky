@@ -1,0 +1,97 @@
+# The crowd as different people (AI players, piece E), on the zone: the same eighty from the same dice twice, first as
+# before the piece (who is online and where each stands by the dice alone, every spot's own facing), then with the
+# mends (a spread of looks, nobody in the player's body, a point clear of a twin, each his own height, loose groups
+# turned to each other). Each time the same counts and the same five pictures: the stills' camera on the fountain
+# (agents/reports/PHOTO.md, still 07), the fountain from the square's south (the view kept clear), the tour's
+# viewpoint (Tools/Tests/zone_tour.txt: the player's start in the square), the market row from the square's middle
+# (Tools/Village/dawnglade_layout.json, stop 02) and Highcrown's Gate Court from inside the gate.
+# TEST COMMANDS a player does not have: BSAICrowdMends, BSAIFastForward, BSAICrowd, BSAIFaces, the cameras, the teleports.
+# Written by Tools/AIPlayers/make_crowd_test.py: change the views there and run it again. L_Zone is built on the machine and is not in Git.
+# About 250 seconds of game time.
+# Run: python Tools/run_batch.py --name crowd --test aiplayers_crowd --zone --timeout 900 --keep "BSAICrowd|BSAIExpect|BSAIFaces|BSBodies:|BSPerf|BSAIStats online|AI crowd|AI routes: high|BSAIStalls|BSAIRideThrough|rror" --last 120
+# Expect, in the second half only (the first half is the "before" and checks nothing): two lines "BSAIExpectCrowd after:
+# yes" (no two of one look within 15 m at the gathering places; nobody in the player's body within 20 m of him), three
+# lines "BSAIExpectFaces after_...: yes" (half or more of those in the picture show a face or a profile), one
+# "BSAIExpectClearView: yes", "BSBodies: ... 0 faults", two lines "BSAIExpectWays: yes" (nobody inside a fountain's basin;
+# riders at a walk in the court), "AI routes: high_street passes ... on either side", "AI crowd: 11 stalls of the level".
+# No error lines.
+2.0 BSAIChatLog 0
+# ---- before: the crowd as it was
+3.0 BSAIWatchOff
+3.1 BSAICrowdMends 0
+3.5 BSAITeleportXY -138150 52250
+3.7 BSAIFace 235
+3.8 BSLook 235 -10
+4.0 BSAIFastForward 600
+11.0 BSAICrowd before_at_once
+33.0 BSAICrowd before
+34.0 BSAILookFromAbs -138350 53400 1351 -138500 51750 1431 45 0.58 0.55
+36.0 BSAIFaces before_stills_camera 4500
+36.5 shot aiplayers_crowd_before_1_the_stills_camera
+37.0 BSAILookFrom -138500 53650 200 -138500 51750 -330
+39.0 BSAIFaces before_from_the_south 4500
+39.5 shot aiplayers_crowd_before_2_the_fountain_from_the_south
+40.0 BSAIWatchOff
+40.2 BSAITeleportXY -137500 52500
+40.4 BSAIFace -21
+40.5 BSLook -21 -8
+61.0 BSAIFaces before_tours_viewpoint 4500
+61.5 shot aiplayers_crowd_before_3_the_tours_viewpoint
+62.0 BSPerf 8
+71.5 BSAITeleportXY -136750 52900
+71.7 BSAIFace 87
+71.8 BSLook 87 -5
+91.0 BSAIFaces before_market_row 4500
+91.5 shot aiplayers_crowd_before_4_the_market_row
+92.0 BSAITeleportXY 86300 -37750
+92.2 BSAIFace -14
+92.3 BSLook -14 -6
+115.0 BSAIFaces before_gate_court 6000
+115.5 shot aiplayers_crowd_before_5_the_gate_court
+117.0 BSAICrowd before_at_the_end
+117.5 BSAIStats 1
+# ---- after: the crowd with the mends
+120.0 BSAIWatchOff
+120.1 BSAICrowdMends 1
+120.2 BSAIWaysWatch
+120.5 BSAITeleportXY -138150 52250
+120.7 BSAIFace 235
+120.8 BSLook 235 -10
+121.0 BSAIFastForward 600
+128.0 BSAICrowd after_at_once
+150.0 BSAICrowd after
+150.2 BSAIExpectCrowd after
+150.4 BSBodies
+151.0 BSAILookFromAbs -138350 53400 1351 -138500 51750 1431 45 0.58 0.55
+153.0 BSAIExpectFaces after_stills_camera 4500
+153.5 shot aiplayers_crowd_after_1_the_stills_camera
+154.0 BSAILookFrom -138500 53650 200 -138500 51750 -330
+156.0 BSAIExpectFaces after_from_the_south 4500
+156.2 BSAIExpectClearView
+156.5 shot aiplayers_crowd_after_2_the_fountain_from_the_south
+157.0 BSAIWatchOff
+157.2 BSAITeleportXY -137500 52500
+157.4 BSAIFace -21
+157.5 BSLook -21 -8
+178.0 BSAIFaces after_tours_viewpoint 4500
+178.5 shot aiplayers_crowd_after_3_the_tours_viewpoint
+179.0 BSPerf 8
+188.5 BSAITeleportXY -136750 52900
+188.7 BSAIFace 87
+188.8 BSLook 87 -5
+208.0 BSAIExpectFaces after_market_row 4500
+208.5 shot aiplayers_crowd_after_4_the_market_row
+209.0 BSAITeleportXY 86300 -37750
+209.2 BSAIFace -14
+209.3 BSLook -14 -6
+210.0 BSAIRideThrough pl_west_gate pl_gate_street 3
+223.0 shot aiplayers_crowd_after_6_riders_in_the_court
+232.0 BSAIFaces after_gate_court 6000
+232.5 shot aiplayers_crowd_after_5_the_gate_court
+233.0 BSAICrowdNear 4000
+233.2 BSAIStalls
+233.6 BSAIExpectWays
+234.0 BSAICrowd after_at_the_end
+234.5 BSAIStats 1
+238.0 BSAIWatchOff
+240.0 quit

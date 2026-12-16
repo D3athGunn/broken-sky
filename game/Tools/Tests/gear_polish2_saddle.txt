@@ -1,0 +1,34 @@
+# Read: every BSBagExpect ends in yes; each BSGear line names the shield's own mesh, never 'NO SUCH SOCKET' or 'no mesh';
+# Run: python Tools/run_batch.py --name saddle --test gear_polish2_saddle --timeout 300 --keep "BSGear gear|BSBagExpect|NO SUCH|no mesh|rror"
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+1.00 BSTeleport 0 -2500 110 0
+1.10 BSCombatClass cl_knight
+1.20 BSCamWheel 4
+1.70 BSBagGive it_eaglewall_shield 1
+1.80 BSBagUse it_eaglewall_shield Done
+1.90 BSBagExpect worn.off_hand it_eaglewall_shield
+2.10 BSGear None 0
+4.30 BSGear
+4.40 BSCombatWatch player 360 20 -3
+4.90 shot gear_polish2_saddle_1_on_foot_behind
+5.00 BSCombatWatch player 360 90 -3
+5.50 shot gear_polish2_saddle_2_on_foot_side
+5.60 BSCombatWatchOff
+6.00 BSDev mount RidingHorse
+6.60 BSGear
+9.50 BSGear
+9.60 BSCombatWatch player 260 90 -2
+10.20 shot gear_polish2_saddle_3_mounted_side_close
+10.30 BSCombatWatch player 280 45 -10
+10.90 shot gear_polish2_saddle_4_mounted_quarter
+11.00 BSCombatWatch player 450 20 5
+11.60 shot gear_polish2_saddle_5_mounted_behind
+11.70 BSCombatWatch player 450 90 -3
+12.30 shot gear_polish2_saddle_6_mounted_side
+12.40 BSCombatWatchOff
+12.50 BSCamBehind -20 0
+13.60 shot gear_polish2_saddle_7_mounted_game_camera
+14.00 BSDev dismount
+17.50 BSGear
+18.00 quit

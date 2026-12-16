@@ -1,0 +1,122 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_lang_tour
+# lang-002: a tour of the game's screens for checking a language's texts, one picture of each, in this order:
+# Read: "script ran to its end: True" with 0 error lines; Saved/Loc/untranslated.txt (what the screen still shows in
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+0.7 BSQuestLog 1
+1.0 BSSaveWipe
+# 01. The title and its login panel (the password field empty, its hint showing).
+7.6 BSUIExpect titlepage title
+7.8 BSUIState
+8.0 shot lang_tour_01_title_login
+# Log in: the password typed, Enter. The hero list is empty on a wiped slot.
+8.6 BSUIType Lantern
+9.2 BSUIKey Enter
+# A first hero, so that the list has one: New Hero, a human man, a Knight, a name, Enter the World.
+12.0 BSUIClick create.panel 0.5 0.4072
+13.4 BSUIClick create.panel 0.425 0.147
+14.0 BSUIClick create.panel 0.5 0.3831
+14.6 BSUIType Auven
+16.0 BSUIClick select.enter 0.5 0.5
+# 02. The title again: the hero list, Auven saved and standing on the stage.
+20.0 BSUITitle 1
+23.4 BSUIExpect titlepage title
+23.5 BSUIExpect titlebody saved
+23.8 BSUIState
+24.0 shot lang_tour_02_hero_list
+# 03. The New Hero window: an orc woman, an Archer, the name typed.
+24.6 BSSaveWipe
+25.2 BSUIClick create.panel 0.5 0.4072
+26.6 BSUIClick create.panel 0.575 0.2337
+27.2 BSUIClick create.panel 0.5 0.4482
+27.8 BSUIType Ilyra
+29.0 BSUIExpect titlepage new
+29.2 BSUIState
+29.4 shot lang_tour_03_new_hero
+# 04. Enter the World: she steps in at the Valley Gate. The things for the bag come now, so that their toasts are gone
+# and their lines are in the chat by the HUD's picture.
+30.4 BSUIClick select.enter 0.5 0.5
+31.4 BSBagGive it_minor_mending_draught 3
+31.5 BSBagGive it_millwheel_loaf 4
+31.6 BSBagGive it_boar_tusk 5
+31.7 BSBagMoney 40
+45.0 BSUIExpect titlepage none
+45.1 BSUIExpect onland yes
+45.2 BSUIExpect body orc_woman_cl_archer
+45.4 BSWhere
+45.6 BSUIState
+46.0 shot lang_tour_04_hud_dawnglade
+# 05. A quest giver: Hegga at the Valley Gate offers The Reeve's Welcome; then Y takes it.
+47.0 BSNpcGoto hegga 250
+48.5 BSNpcTalk hegga
+49.6 BSUIExpect quest open
+49.8 BSUIState
+50.2 shot lang_tour_05_quest_giver
+51.0 BSQuestYes
+51.6 BSQuestExpect the_reeves_welcome active
+# 06. The quest log with the quest in it.
+52.4 BSUIWindow log 1
+53.5 BSUIExpect part.log shown
+53.6 BSUIState
+53.8 shot lang_tour_06_quest_log
+54.4 BSUIWindow log 0
+# 07. The bag, the pointer on its first slot (the draught): the item's tooltip.
+55.0 BSUIWindow bag 1
+55.8 BSUIExpect bag open
+56.0 BSUIHover bag 0.150 0.272
+57.0 BSUIState
+57.2 shot lang_tour_07_bag_tooltip
+57.8 BSUIHover off 0 0
+58.0 BSUIWindow bag 0
+# 08. The map.
+58.8 BSUIWindow map 1
+60.1 BSUIExpect part.map shown
+60.2 BSUIState
+60.4 shot lang_tour_08_map
+61.0 BSUIWindow map 0
+# 09a. The settings window; 09b. the Esc menu with its Language row.
+61.8 BSUIWindow settings 1
+62.8 BSUIExpect settings open
+63.0 BSUIState
+63.2 shot lang_tour_09a_settings
+63.8 BSUIWindow settings 0
+64.4 BSUIWindow menu 1
+65.3 BSUIExpect part.pause shown
+65.4 BSUIState
+65.6 shot lang_tour_09b_menu
+66.2 BSUIWindow menu 0
+# 10. A trader: Ossenka (General Goods) on Market Row. A talk with no quest business opens her wares and the bag; the
+# pointer on her first ware (0.5 0.187, as quests_zone_trade clicks it). BSVendor writes her stock to the log.
+67.0 BSNpcGoto ossenka 280
+73.0 BSNpcTalk ossenka
+74.0 BSUIExpect vendor open
+74.1 BSVendor npc_ossenka
+74.3 BSUIHover vendor 0.5 0.187
+75.3 BSUIState
+75.5 shot lang_tour_10_trader
+76.0 BSUIHover off 0 0
+76.2 BSUIKey Escape
+76.6 BSUIExpect vendor closed
+76.8 BSUIWindow bag 0
+# 11. The guild book: before the ledger at the Bannerhouse (as quests_guild_book stands him), F opens it.
+77.4 BSUITarget none
+77.6 BSQuestGoto ob_guild_ledger 1 80 166
+80.6 BSUIKey F
+81.6 BSUIExpect guild open
+81.8 BSUIState
+82.0 shot lang_tour_11_guild
+82.6 BSUIKey Escape
+83.0 BSUIExpect guild closed
+# 12a. The loading screen by itself: the first still with the first line (a tip), as ui_loading shows it.
+84.0 BSLoadingShow 1 1 4
+85.6 BSLoadingExpect up yes
+86.0 shot lang_tour_12a_loading
+91.0 BSLoadingExpect up no
+# 12b. A fall that kills her: the death's notice (where she will stand again, and when).
+92.0 BSLoadingFell
+93.2 BSUIState
+93.5 shot lang_tour_12b_death
+94.5 BSSaveWipe
+94.8 BSSaveSlot none
+95.5 quit

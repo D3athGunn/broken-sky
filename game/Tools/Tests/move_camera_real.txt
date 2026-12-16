@@ -1,0 +1,21 @@
+0.5 BSCameraLog 1
+1.0 BSTeleport 6000 6000 110 -115
+1.2 BSLook -115 -14
+4.0 BSCamMark
+4.2 BSCamStatus
+5.0 BSCameraRemote 0
+# The driver's first drag comes a second after that line, for 2.75 seconds.
+12.1 BSCamStatus
+12.2 shot cam2_real_1_pinned
+13.0 BSLook -115 -14
+13.5 BSCamMark
+14.0 BSCameraRemote 2
+# The second drag.
+21.0 BSCamExpect camera_moved 45
+21.0 BSCamExpect steered 1
+21.0 BSCamExpect heading_at_camera 3
+21.0 BSCamExpect frame_turn_under 6
+21.1 BSCamStatus
+21.2 shot cam2_real_2_not_pinned
+22.0 BSCameraRemote -1
+23 quit

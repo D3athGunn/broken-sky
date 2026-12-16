@@ -1,0 +1,21 @@
+# The skill trees in play (task skills-001, design/skill_trees.md, step 12): every skill of each class's bar at level 10,
+# the old four, the tree's two (slots 5 and 6) and the race's ability (slot 7), used once through the player's own path
+# (as a key does) on Furrow Boars that stand still, in classic aiming (the boar chosen first; branch a) and in mixed
+# aiming (nobody chosen: the skill finds its aim by the pointer or as the soft target; branch b). Each use is judged by
+# what it did: the boars it struck, the hero it healed, the guard, shell, burst or hold it laid, how far he moved, and
+# in mixed aiming whom the game picked. In mixed aiming also: a blow with nobody in the soft target's angle swings
+# freely and lands on the boar in its arc, and a dash or a circle with nobody to aim at goes ahead.
+# BSCombatTrees (Source/BrokenSky/Combat/BSCombatTrees.h). About 8 minutes of game time; when the test is done the
+# script's clock jumps to its last line, and the game ends by the script's own quit.
+# Run: python Tools/run_batch.py --name trees --test skills_trees --timeout 1200 --last 80 --keep "BSCombatTrees"
+# Read: "BSCombatTrees <class> <aim> slot N <skill>: yes, ..." for every use; the last line "BSCombatTrees: done, N yes
+# and 0 NO over 10 runs".
+1.0 BSCombatLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 200 -22
+1.4 BSAIZoom -4
+2.0 BSCombatClass cl_knight
+2.1 BSCombatLevel 10
+3.0 BSCombatTrees all both 10 none 1
+# The test ends the game three seconds after its last line; this is the longest it may take.
+1000 quit

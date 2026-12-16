@@ -1,0 +1,74 @@
+# Read: "script ran to its end: True" with 0 error lines; the BSUIZoneCheck and BSUITitleCheck lines. The pictures of
+0.5 BSUIScale 1.0
+0.6 BSAIOnline 0
+0.8 BSCombatClass cl_knight
+1.0 BSUICuts start
+1.2 BSQuestStart q_the_reeves_welcome
+1.4 BSQuestStart q_a_mount_of_your_own
+# ---- the zone's name: dawnglade
+2.0 BSAITeleport pl_valley_gate 0 0
+8.0 BSAITeleport pl_valley_gate 0 0
+14.0 BSUIState
+14.2 BSUIZoneCheck Dawnglade
+14.4 shot ui_place_names_zone_dawnglade
+# ---- the zone's name: riftway
+15.0 BSAITeleport pl_roadside_scrub 0 0
+21.0 BSAITeleport pl_roadside_scrub 0 0
+27.0 BSUIState
+27.2 BSUIZoneCheck The Riftway
+27.4 shot ui_place_names_zone_riftway
+# ---- the zone's name: skysteps
+28.0 BSAITeleport pl_lamplighters_camp 0 0
+34.0 BSAITeleport pl_lamplighters_camp 0 0
+40.0 BSUIState
+40.2 BSUIZoneCheck The Skysteps
+40.4 shot ui_place_names_zone_skysteps
+# ---- the zone's name: highcrown
+41.0 BSAITeleport pl_gate_court 0 0
+47.0 BSAITeleport pl_gate_court 0 0
+53.0 BSUIState
+53.2 BSUIZoneCheck Highcrown
+53.4 shot ui_place_names_zone_highcrown
+# ---- the titles of the longest place names
+54.0 BSUIPlaceTitle Dawnglade:Riftway Gate
+55.0 BSUITitleCheck
+55.2 shot ui_place_names_title_01
+59.0 BSUIPlaceTitle Dawnglade:Softhammer's Forge
+60.0 BSUITitleCheck
+60.2 shot ui_place_names_title_02
+64.0 BSUIPlaceTitle The Riftway:The Wyrmling Shelf
+65.0 BSUITitleCheck
+65.2 shot ui_place_names_title_03
+69.0 BSUIPlaceTitle The Riftway:Lambswool Copse
+70.0 BSUITitleCheck
+70.2 shot ui_place_names_title_04
+74.0 BSUIPlaceTitle The Riftway:Brasscrest's Perch
+75.0 BSUITitleCheck
+75.2 shot ui_place_names_title_05
+79.0 BSUIPlaceTitle The Riftway:The Cross on the Map
+80.0 BSUITitleCheck
+80.2 shot ui_place_names_title_06
+84.0 BSUIPlaceTitle The Riftway:Roadside Scrub
+85.0 BSUITitleCheck
+85.2 shot ui_place_names_title_07
+89.0 BSUIPlaceTitle The Skysteps:Lamplighters' Camp
+# a toast too, under a title in two rows (Spanish, Portuguese): the title check measures against it
+89.2 BSUIToast Lamplighters' Camp:The Skysteps
+90.0 BSUITitleCheck
+90.2 shot ui_place_names_title_08
+# the names drawn smallest in one row, or in two, in Spanish and Portuguese (Tools/Lang/lang_check.py, labels_*.txt)
+94.0 BSUIPlaceTitle Dawnglade:The Bannerhouse
+95.0 BSUITitleCheck
+95.2 shot ui_place_names_title_09
+99.0 BSUIPlaceTitle The Riftway:The Hunter's Hide
+100.0 BSUITitleCheck
+100.2 shot ui_place_names_title_10
+104.0 BSUIPlaceTitle The Riftway:Rimside Camp
+105.0 BSUITitleCheck
+105.2 shot ui_place_names_title_11
+109.0 BSUIPlaceTitle Dawnglade:The West Field
+110.0 BSUITitleCheck
+110.2 shot ui_place_names_title_12
+114.0 BSUICuts expect 0 0
+114.2 BSUICuts stop
+115.0 quit

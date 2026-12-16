@@ -1,0 +1,43 @@
+#      again: the choice is undone (60) and the Charge chosen (54) by the test's hands, and the button is clicked. The
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSUIDebug 0
+1.2 BSNpcClass cl_knight
+1.3 BSCombatClass cl_knight
+1.4 BSCombatLevel 1
+1.45 BSBagMoney 100
+1.5 BSUITrainerRule 1
+1.6 BSCombatLevelUp 6
+2.0 BSNpcGoto haathek 300
+# ---- 1. the Wall chosen; the button undoes it
+6.6 BSTrainerLearn npc_haathek all
+6.8 BSBagExpect silver 92
+7.0 BSTrainerLearn npc_haathek tl_unbroken Done
+7.2 BSBagExpect silver 86
+7.3 BSCombatExpectNode tl_unbroken 1
+8.0 BSUIShop npc_haathek
+9.0 BSUIExpect trainer open
+9.2 shot trainer_undo_click_01_wall_chosen
+9.8 BSUIClick trainer 0.727 0.771
+10.6 BSBagExpect silver 76
+10.7 BSCombatExpectNode tl_unbroken 0
+10.8 BSUIExpect chathas.Your_choice_is_undone:_you_may_choose_again. yes
+11.0 shot trainer_undo_click_02_undone
+# ---- 2. the Wall again; then, in one frame, the Charge instead, and a click on the button that stood for the Wall
+11.6 BSTrainerLearn npc_haathek tl_unbroken Done
+11.8 BSBagExpect silver 70
+12.6 BSUIExpect trainer open
+12.8 shot trainer_undo_click_03_wall_again
+13.50 BSTrainerUndo npc_haathek Done
+13.50 BSTrainerLearn npc_haathek tl_follow_through Done
+13.50 BSUIClick trainer 0.727 0.771
+14.3 BSBagExpect silver 54
+14.4 BSCombatExpectNode tl_follow_through 1
+14.5 BSCombatExpectNode tl_unbroken 0
+14.6 shot trainer_undo_click_04_stale_click
+# ---- 3. drawn again, the button stands for the Charge
+15.4 BSUIClick trainer 0.727 0.771
+16.2 BSBagExpect silver 44
+16.3 BSCombatExpectNode tl_follow_through 0
+16.6 BSUIShop none
+17.0 quit

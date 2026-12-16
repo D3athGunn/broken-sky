@@ -1,0 +1,14 @@
+# Online, a group of six as the player sees it: the THIRD client's script (Linneth, knight; it draws nothing). What is
+# tested, and how to run it, is in online_group_full_a.txt. She asks Saelis to be let in, second of two.
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+20.00 BSNetPlace -137700 51500 ground 30
+25.00 BSNetStartTogether 3
+30.00 BSNetStartTogether 3
+34.00 BSPartyDo join Saelis
+40.00 BSNetStartTogether 3
+56.00 BSNetStartTogether 3
+56.20 BSUIGroupExpect frames 5
+56.40 BSUIGroupExpect dots 5
+58.50 quit

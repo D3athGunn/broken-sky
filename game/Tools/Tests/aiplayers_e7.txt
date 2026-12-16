@@ -1,0 +1,27 @@
+# Piece E7's own lines: each mend asked once as the code before E7 answered it (BSAIBeforeE7 1 inside the probe) and
+# once as it answers now, on the zone's own walls, props and people. BSAIProbeE7 prints one "BSAIExpectE7 <what>: yes"
+# or "NO" line per mend, each with what the code before E7 did at the same place; BSAIDressing says what of the zone's
+# dressing the walkers know (by its collision) and what they cannot know (a mesh with none).
+# L_Zone is built on the machine and is not in Git. About 1 minute.
+# Run: python Tools/run_batch.py --name e7 --test aiplayers_e7 --zone --timeout 300 --keep "BSAIExpectE7|BSAIDressing|BSAIProbe|rror" --last 80
+# Expect: every "BSAIExpectE7" line yes: step into a wall (shoulder in it), step across a wall near a seat, small tops
+# (a cart, a table, a crate are no ground to stand on), a body's coming inside a building, the stuck body's put, a
+# follower's asking, the claim's height, the seat's last leg, the loading screen. "BSAIDressing: ..." lists the meshes
+# of the walk places the walkers cannot see, largest first.
+1.8 BSAIWayLog 0
+2.0 BSAISpawn 0
+2.5 BSAITeleport pl_dawnglade_square -350 -150
+2.7 BSLook 210 -14
+9.0 BSAIProbeE7
+11.0 BSAIDressing 0
+# The loading screen: shown for six seconds among the square's people; the lane's reactions to the player wait for it.
+13.0 BSLoadingShow 0 0 6
+15.0 BSAIProbeScreen
+22.0 BSAIProbeScreen
+# Gate Court's props (the cart of piece E6's ground test).
+23.0 BSAITeleport pl_gate_court 0 0
+23.2 BSLook 0 -8
+30.0 BSAIProbeE7
+32.0 BSAIDressing 0
+33.0 shot aiplayers_e7_01_gate_court
+34.0 quit

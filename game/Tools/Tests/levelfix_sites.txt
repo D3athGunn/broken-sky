@@ -1,0 +1,43 @@
+# Read: every "BSLevelExpect ...: yes" (a NO is an error line), fourteen of them: a game without the command (build 3.5)
+#! -Extra -BSSaveSlot=Test_levelfix
+0.5 BSUIScale 1.0
+1.0 BSAIClear
+1.2 BSCombatLevel 3
+1.4 BSUIShow all 1
+1.6 BSSaveWipe
+1.8 BSQuestReset
+4.00 BSLevelExpect QuestSites quest_croft 53 53
+4.10 BSLevelExpect QuestSites quest_wood 1 1
+4.20 BSLevelExpect QuestSites quest_rock 1 1
+4.25 BSLevelExpect QuestSites quest_croft 1 1 mesh SM_Dawnglade_HouseG near -22669 21028 100
+4.26 BSLevelExpect QuestSites quest_rock 1 1 mesh SM_SplitRock near -96000 400 100
+4.27 BSLevelExpect QuestSites quest_wood 1 1 mesh SM_Bedroll_Dropped near -59982 25414 100
+4.30 BSLevelExpect Land31 489
+4.40 BSLevelExpect Hamlets 414
+4.50 BSLevelExpect Runes 10 10
+4.60 BSLevelExpect Travel 8 8
+4.70 BSLevelExpect CliffWays 381
+4.80 BSLevelExpect Village 424
+4.90 BSLevelExpect Highcrown 88
+4.95 BSLevelExpect Highcrown 954 954 pieces
+5.00 BSDev time noon
+5.50 BSDev goto -22331 24300 270
+16.00 BSWhere
+16.20 BSLook 270 -8
+17.00 shot levelfix_1_croft_from_the_road
+17.50 BSQuestWalkXY -22331 21800 120 20
+30.00 BSWhere
+30.20 BSLook 225 -10
+31.00 shot levelfix_2_croft_at_the_bench
+31.50 BSQuestStart q_treasure_hunt
+32.00 BSDev goto -93750 400 180
+43.00 BSWhere
+43.20 BSLook 180 -8
+44.00 shot levelfix_3_rock_from_the_grass
+44.50 BSQuestWalkXY -95450 400 60 20
+58.00 BSWhere
+58.20 BSLook 205 -22
+59.00 shot levelfix_4_rock_and_mound
+59.50 BSQuestReset
+60.00 BSDev time own
+60.50 quit

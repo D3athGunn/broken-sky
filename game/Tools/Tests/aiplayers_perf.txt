@@ -1,0 +1,16 @@
+# fx-next-10dec (lane fx, 10 Dec 2026): the AI players' thinking spread over frames, measured in single player, on the
+# zone where the game begins (the place the online heroes of online_aiplayers_perf stand). The hero stands still while
+# the crowd goes about its day; for 90 s each frame's time (BSPerf, BSAIFrames) and the crowd's own tick (BSAIFrames)
+# are measured. aiplayers_perf_off is the same with the spread off (every search for a way at once, as before 10 Dec).
+# What to read: the lines BSAIFrames (frame_p99_ms, frame_worst_ms, frames_over_50, crowd_worst_ms, long_thinking_steps)
+# and "BSAIFrames ways" (the searches that went on over frames and the longest wait), and the long thinking steps' lines.
+#   python Tools/Online/lock_run.py --what "aiplayers_perf" -- python Tools/run_batch.py --name perf --test aiplayers_perf --zone --alone --timeout 480 --keep "^BSAIFrames|^BSPerf|thinking step|^BSWhere|BSAIStats thinking|BSAIStats world|long world tick"
+1.0 BSWhere
+2.0 BSAIPopulation
+5.0 BSAIStats 1
+20.0 BSAIFrames 90
+20.0 BSPerf 90
+112.0 BSAIStats
+112.5 BSWhere
+113.0 shot aiplayers_perf_1
+115.0 quit

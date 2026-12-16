@@ -1,0 +1,173 @@
+0.3    BSUIScale 1.0
+0.5    BSUIShow all 0
+0.8    BSCombatClass cl_knight
+0.9    BSBody human m cl_knight
+1.2    BSAIClear
+1.4    BSGraphicsPreset 3
+1.7    BSCombatClear
+1.8    ShowFlag.Landscape
+1.9    landscape.OverrideLOD0ScreenSize
+2.0    landscape.OverrideLOD0Distribution
+2.1    landscape.OverrideLODDistribution
+2.3    BSAITeleportXY 71000 -46000
+10.3   BSWhere
+10.5   BSPhotoCam 73840 -49806 17305 -40 -8 0 80
+20.5   shot l8c_epic_swim_ref
+20.7   BSPhotoCam 73840 -49806 17275 -40 -8 0 80
+22.3   shot l8c_epic_swim_z-30
+22.5   BSPhotoCam 73840 -49806 17405 -40 -8 0 80
+24.1   shot l8c_epic_swim_z+100
+24.3   BSPhotoCam 73840 -49806 17505 -40 -8 0 80
+25.9   shot l8c_epic_swim_z+200
+26.1   BSPhotoCam 73840 -49806 17705 -40 -8 0 80
+27.7   shot l8c_epic_swim_z+400
+27.9   BSPhotoCam 74372 -51733 17398 -40 -8 0 80
+29.5   shot l8c_epic_swim_up20m
+29.7   BSPhotoCam 75854 -55446 17603 -40 -8 0 80
+31.3   shot l8c_epic_swim_up60m
+31.5   BSPhotoCam 73840 -49806 17305 -40 -8 0 80
+33.1   shot l8c_epic_swim_ref2
+33.3   ShowFlag.Landscape 0
+34.9   shot l8c_epic_swim_noland
+35.1   ShowFlag.Landscape 2
+35.3   r.LandscapeLOD0DistributionScale 20
+35.4   r.LandscapeLODDistributionScale 20
+35.5   landscape.OverrideLOD0ScreenSize 0.001
+38.0   shot l8c_epic_swim_landlod
+38.2   r.LandscapeLOD0DistributionScale 1
+38.3   r.LandscapeLODDistributionScale 1
+38.4   landscape.OverrideLOD0ScreenSize -1
+38.6   r.ViewDistanceScale 10
+38.7   r.ForceLOD 0
+38.8   r.StaticMeshLODDistanceScale 0.01
+41.3   shot l8c_epic_swim_vds10
+41.5   r.ViewDistanceScale 1
+41.6   r.ForceLOD -1
+41.7   r.StaticMeshLODDistanceScale 1
+41.9   r.Water.SingleLayer 0
+43.5   shot l8c_epic_swim_noslw
+43.7   r.Water.SingleLayer 1
+45.3   shot l8c_epic_swim_ref3
+45.5   BSPhotoCam 71565 -48368 17526 -50 -18 0 80
+48.0   shot l8c_epic_bank_ref
+48.2   BSPhotoCam 71565 -48368 17496 -50 -18 0 80
+49.8   shot l8c_epic_bank_z-30
+50.0   BSPhotoCam 71565 -48368 17626 -50 -18 0 80
+51.6   shot l8c_epic_bank_z+100
+51.8   BSPhotoCam 71565 -48368 17726 -50 -18 0 80
+53.4   shot l8c_epic_bank_z+200
+53.6   BSPhotoCam 71565 -48368 17926 -50 -18 0 80
+55.2   shot l8c_epic_bank_z+400
+55.4   BSPhotoCam 71565 -48368 17526 -50 -18 0 80
+57.0   shot l8c_epic_bank_ref2
+57.2   ShowFlag.Landscape 0
+58.8   shot l8c_epic_bank_noland
+59.0   ShowFlag.Landscape 2
+59.2   r.LandscapeLOD0DistributionScale 20
+59.3   r.LandscapeLODDistributionScale 20
+59.4   landscape.OverrideLOD0ScreenSize 0.001
+61.9   shot l8c_epic_bank_landlod
+62.1   r.LandscapeLOD0DistributionScale 1
+62.2   r.LandscapeLODDistributionScale 1
+62.3   landscape.OverrideLOD0ScreenSize -1
+62.5   r.ViewDistanceScale 10
+62.6   r.ForceLOD 0
+62.7   r.StaticMeshLODDistanceScale 0.01
+65.2   shot l8c_epic_bank_vds10
+65.4   r.ViewDistanceScale 1
+65.5   r.ForceLOD -1
+65.6   r.StaticMeshLODDistanceScale 1
+65.8   r.Water.SingleLayer 0
+67.4   shot l8c_epic_bank_noslw
+67.6   r.Water.SingleLayer 1
+69.2   shot l8c_epic_bank_ref3
+69.4   BSPhotoCam 47000 -52000 20000 5 -6 0 80
+73.4   shot l8c_epic_high300_z20000
+73.6   BSPhotoCam 47000 -52000 23000 5 -9 0 80
+76.1   shot l8c_epic_high300_z23000
+76.3   BSPhotoCam 50000 -75000 20000 20 -5 0 80
+79.3   shot l8c_epic_high300_up_z20000
+79.5   BSPhotoCam 50000 -75000 24000 20 -10 0 80
+82.0   shot l8c_epic_high300_up_z24000
+82.3   BSGraphicsPreset 2
+82.8   r.MaterialQualityLevel
+83.0   BSPhotoCam 73840 -49806 17305 -40 -8 0 80
+85.5   shot l8c_high_swim_ref
+85.7   BSPhotoCam 71565 -48368 17526 -50 -18 0 80
+88.2   shot l8c_high_bank_ref
+88.5   BSGraphicsPreset 0
+89.0   r.MaterialQualityLevel
+89.2   BSPhotoCam 73840 -49806 17305 -40 -8 0 80
+91.7   shot l8c_low_swim_ref
+91.9   BSPhotoCam 71565 -48368 17526 -50 -18 0 80
+94.4   shot l8c_low_bank_ref
+94.7   BSGraphicsPreset 3
+95.0   BSPhotoOff
+95.3   BSAITeleportXY 74330 -50335
+95.5   BSAIFace -50
+95.7   BSLook -50 -8
+98.7   BSWhere
+98.8   BSPhotoWhere
+98.9   shot l8a_swim_i146_y50
+99.2   BSAITeleportXY 74330 -50335
+99.4   BSAIFace -58
+99.6   BSLook -58 -8
+102.6  BSWhere
+102.7  BSPhotoWhere
+102.8  shot l8a_swim_i146_y58
+103.1  BSAITeleportXY 74215 -49849
+103.3  BSAIFace -55
+103.5  BSLook -55 -8
+106.5  BSWhere
+106.6  BSPhotoWhere
+106.7  shot l8a_swim_i147_y55
+107.0  BSAITeleportXY 74454 -50820
+107.2  BSAIFace -62
+107.4  BSLook -62 -8
+110.4  BSWhere
+110.5  BSPhotoWhere
+110.6  shot l8a_swim_i145_y62
+110.9  BSAITeleportXY 71932 -48805
+111.1  BSAIFace -48
+111.3  BSLook -48 -15
+114.3  BSWhere
+114.4  BSPhotoWhere
+114.5  shot l8a_bank_y48_p15_dx0
+114.8  BSAITeleportXY 71532 -48805
+115.0  BSAIFace -52
+115.2  BSLook -52 -14
+118.2  BSWhere
+118.3  BSPhotoWhere
+118.4  shot l8a_bank_y52_p14_dx400
+118.7  BSAITeleportXY 71732 -48805
+118.9  BSAIFace -45
+119.1  BSLook -45 -16
+122.1  BSWhere
+122.2  BSPhotoWhere
+122.3  shot l8a_bank_y45_p16_dx200
+122.6  BSAITeleportXY 71500 -41000
+122.8  BSAIFace 92
+123.0  BSLook 92 -10
+126.0  BSWhere
+126.1  BSPhotoWhere
+126.2  shot l8a_bridge_y41000_yaw92_x71500
+126.5  BSAITeleportXY 71600 -42000
+126.7  BSAIFace 95
+126.9  BSLook 95 -10
+129.9  BSWhere
+130.0  BSPhotoWhere
+130.1  shot l8a_bridge_y42000_yaw95_x71600
+130.4  BSAITeleportXY 71700 -41500
+130.6  BSAIFace 100
+130.8  BSLook 100 -10
+133.8  BSWhere
+133.9  BSPhotoWhere
+134.0  shot l8a_bridge_y41500_yaw100_x71700
+134.3  BSAITeleportXY 71400 -42500
+134.5  BSAIFace 92
+134.7  BSLook 92 -10
+137.7  BSWhere
+137.8  BSPhotoWhere
+137.9  shot l8a_bridge_y42500_yaw92_x71400
+138.9  BSLight
+139.4  quit

@@ -1,0 +1,158 @@
+# Read: every BSBagExpect, BSQuestExpectShown and BSCombatRollDrops line ends in yes; no Error line; each hand-in
+1.00 BSAIClear
+1.10 BSUIScale 1.0
+1.20 BSUIHelpForget 0
+1.30 BSTeleport 3000 -3000 100 180
+1.40 BSCombatClass cl_knight
+1.90 BSCombatLevel 8
+# ---- 1. Each quest's reward: its armour piece is given; the item that left, or that the table took away, is not
+# q_home_before_dark: it_dawnglade_cloak in place of it_fieldhands_gloves
+2.20 BSQuestStart q_home_before_dark
+2.30 BSQuestFinish q_home_before_dark
+2.60 BSBagExpect reward.q_home_before_dark.it_dawnglade_cloak 1
+2.70 BSBagExpect reward.q_home_before_dark.it_fieldhands_gloves 0
+2.80 BSQuestShow q_home_before_dark handin
+3.40 BSUIState
+3.80 shot armour_items_rewards_home_before_dark
+4.30 BSQuestExpectShown q_home_before_dark ready
+4.50 BSQuestComplete 1
+5.00 BSBagExpect count.it_dawnglade_cloak 1
+5.10 BSBagExpect count.it_fieldhands_gloves 0
+5.20 BSBagTake it_dawnglade_cloak 9
+5.30 BSQuestReset
+# q_thin_the_rim: it_wyrmscale_gloves in place of it_wyrmscale_bracers
+5.70 BSQuestStart q_thin_the_rim
+5.80 BSQuestFinish q_thin_the_rim
+6.10 BSBagExpect reward.q_thin_the_rim.it_wyrmscale_gloves 1
+6.20 BSBagExpect reward.q_thin_the_rim.it_wyrmscale_bracers 0
+6.30 BSQuestShow q_thin_the_rim handin
+6.90 BSUIState
+7.30 shot armour_items_rewards_thin_the_rim
+7.80 BSQuestExpectShown q_thin_the_rim ready
+8.00 BSQuestComplete 1
+8.50 BSBagExpect count.it_wyrmscale_gloves 1
+8.60 BSBagExpect count.it_wyrmscale_bracers 0
+8.70 BSBagTake it_wyrmscale_gloves 9
+8.80 BSQuestReset
+# q_the_long_look: it_roadwardens_gauntlets
+9.20 BSQuestStart q_the_long_look
+9.30 BSQuestFinish q_the_long_look
+9.60 BSBagExpect reward.q_the_long_look.it_roadwardens_gauntlets 1
+9.70 BSQuestShow q_the_long_look handin
+10.30 BSUIState
+10.70 shot armour_items_rewards_the_long_look
+11.20 BSQuestExpectShown q_the_long_look ready
+11.40 BSQuestComplete 1
+11.90 BSBagExpect count.it_roadwardens_gauntlets 1
+12.00 BSBagTake it_roadwardens_gauntlets 9
+12.10 BSQuestReset
+# q_the_dark_beacon: it_nightvane_gauntlets
+12.50 BSQuestStart q_the_dark_beacon
+12.60 BSQuestFinish q_the_dark_beacon
+12.90 BSBagExpect reward.q_the_dark_beacon.it_nightvane_gauntlets 1
+13.00 BSQuestShow q_the_dark_beacon handin
+13.60 BSUIState
+14.00 shot armour_items_rewards_the_dark_beacon
+14.50 BSQuestExpectShown q_the_dark_beacon ready
+14.70 BSQuestComplete 1
+15.20 BSBagExpect count.it_nightvane_gauntlets 1
+15.30 BSBagTake it_nightvane_gauntlets 9
+15.40 BSQuestReset
+# q_lamps_on_the_skysteps: it_nightvane_cuirass
+15.80 BSQuestStart q_lamps_on_the_skysteps
+15.90 BSQuestFinish q_lamps_on_the_skysteps
+16.20 BSBagExpect reward.q_lamps_on_the_skysteps.it_nightvane_cuirass 1
+16.30 BSQuestShow q_lamps_on_the_skysteps handin
+16.90 BSUIState
+17.30 shot armour_items_rewards_lamps_on_the_skysteps
+17.80 BSQuestExpectShown q_lamps_on_the_skysteps ready
+18.00 BSQuestComplete 1
+18.50 BSBagExpect count.it_nightvane_cuirass 1
+18.60 BSBagTake it_nightvane_cuirass 9
+18.70 BSQuestReset
+# q_first_wind: it_frostbloom_breastplate
+19.10 BSQuestStart q_first_wind
+19.20 BSQuestFinish q_first_wind
+19.50 BSBagExpect reward.q_first_wind.it_frostbloom_breastplate 1
+19.60 BSQuestShow q_first_wind handin
+20.20 BSUIState
+20.60 shot armour_items_rewards_first_wind
+21.10 BSQuestExpectShown q_first_wind ready
+21.30 BSQuestComplete 1
+21.80 BSBagExpect count.it_frostbloom_breastplate 1
+21.90 BSBagTake it_frostbloom_breastplate 9
+22.00 BSQuestReset
+# q_the_glide_home: it_dawnsun_breastplate in place of it_dawnglade_tabard
+22.40 BSQuestStart q_the_glide_home
+22.50 BSQuestFinish q_the_glide_home
+22.80 BSBagExpect reward.q_the_glide_home.it_dawnsun_breastplate 1
+22.90 BSBagExpect reward.q_the_glide_home.it_dawnglade_tabard 0
+23.00 BSQuestShow q_the_glide_home handin
+23.60 BSUIState
+24.00 shot armour_items_rewards_the_glide_home
+24.50 BSQuestExpectShown q_the_glide_home ready
+24.70 BSQuestComplete 1
+25.20 BSBagExpect count.it_dawnsun_breastplate 1
+25.30 BSBagExpect count.it_dawnglade_tabard 0
+25.40 BSBagTake it_dawnsun_breastplate 9
+25.50 BSQuestReset
+# q_five_will_do: it_roadwardens_boots
+25.90 BSQuestStart q_five_will_do
+26.00 BSQuestFinish q_five_will_do
+26.30 BSBagExpect reward.q_five_will_do.it_roadwardens_boots 1
+26.40 BSQuestShow q_five_will_do handin
+27.00 BSUIState
+27.40 shot armour_items_rewards_five_will_do
+27.90 BSQuestExpectShown q_five_will_do ready
+28.10 BSQuestComplete 1
+28.60 BSBagExpect count.it_roadwardens_boots 1
+28.70 BSBagTake it_roadwardens_boots 9
+28.80 BSQuestReset
+# ---- 2. The creatures' armour drops as the game read them (in thousandths), and the kill's own roll 4000 times
+29.20 BSBagExpect drop.cr_cliff_wyrmling.it_wyrmscale_vest 15
+29.30 BSCombatRollDrops cr_cliff_wyrmling 4000 it_wyrmscale_vest 21 99
+29.60 BSBagExpect drop.cr_cliff_wyrmling.it_wyrmscale_leggings 15
+29.70 BSCombatRollDrops cr_cliff_wyrmling 4000 it_wyrmscale_leggings 21 99
+30.00 BSBagExpect drop.cr_cliff_wyrmling.it_wyrmscale_boots 15
+30.10 BSCombatRollDrops cr_cliff_wyrmling 4000 it_wyrmscale_boots 21 99
+30.40 BSBagExpect drop.cr_old_brasscrest.it_brasscrest_hauberk 50
+30.50 BSCombatRollDrops cr_old_brasscrest 4000 it_brasscrest_hauberk 131 269
+30.80 BSBagExpect drop.cr_old_brasscrest.it_brasscrest_gauntlets 50
+30.90 BSCombatRollDrops cr_old_brasscrest 4000 it_brasscrest_gauntlets 131 269
+31.20 BSBagExpect drop.cr_old_brasscrest.it_brasscrest_legguards 50
+31.30 BSCombatRollDrops cr_old_brasscrest 4000 it_brasscrest_legguards 131 269
+31.60 BSBagExpect drop.cr_old_brasscrest.it_brasscrest_boots 50
+31.70 BSCombatRollDrops cr_old_brasscrest 4000 it_brasscrest_boots 131 269
+32.00 BSBagExpect drop.cr_cragback.it_dawnsun_gauntlets 30
+32.10 BSCombatRollDrops cr_cragback 4000 it_dawnsun_gauntlets 66 174
+32.40 BSBagExpect drop.cr_cragback.it_dawnsun_greaves 30
+32.50 BSCombatRollDrops cr_cragback 4000 it_dawnsun_greaves 66 174
+32.80 BSBagExpect drop.cr_cragback.it_dawnsun_sabatons 30
+32.90 BSCombatRollDrops cr_cragback 4000 it_dawnsun_sabatons 66 174
+33.20 BSBagExpect drop.cr_cragback.it_cragback_plate 30
+33.30 BSCombatRollDrops cr_cragback 4000 it_cragback_plate 66 174
+33.60 BSBagExpect drop.cr_cragback.it_cragback_gauntlets 30
+33.70 BSCombatRollDrops cr_cragback 4000 it_cragback_gauntlets 66 174
+34.00 BSBagExpect drop.cr_cragback.it_cragback_greaves 30
+34.10 BSCombatRollDrops cr_cragback 4000 it_cragback_greaves 66 174
+34.40 BSBagExpect drop.cr_cragback.it_cragback_sabatons 30
+34.50 BSCombatRollDrops cr_cragback 4000 it_cragback_sabatons 66 174
+34.80 BSBagExpect drop.cr_rimcutter_chiseler.it_rimcutters_mail 20
+34.90 BSCombatRollDrops cr_rimcutter_chiseler 4000 it_rimcutters_mail 35 125
+35.20 BSBagExpect drop.cr_rimcutter_chiseler.it_rimcutters_gauntlets 20
+35.30 BSCombatRollDrops cr_rimcutter_chiseler 4000 it_rimcutters_gauntlets 35 125
+35.60 BSBagExpect drop.cr_rimcutter_lookout.it_rimcutters_leggings 20
+35.70 BSCombatRollDrops cr_rimcutter_lookout 4000 it_rimcutters_leggings 35 125
+36.00 BSBagExpect drop.cr_rimcutter_lookout.it_rimcutters_boots 20
+36.10 BSCombatRollDrops cr_rimcutter_lookout 4000 it_rimcutters_boots 35 125
+36.40 BSBagExpect drop.cr_foreman_brugga.it_nightvane_legguards 30
+36.50 BSCombatRollDrops cr_foreman_brugga 4000 it_nightvane_legguards 66 174
+36.80 BSBagExpect drop.cr_foreman_brugga.it_nightvane_boots 30
+36.90 BSCombatRollDrops cr_foreman_brugga 4000 it_nightvane_boots 66 174
+37.20 BSBagExpect drop.cr_foreman_brugga.it_frostbloom_gauntlets 30
+37.30 BSCombatRollDrops cr_foreman_brugga 4000 it_frostbloom_gauntlets 66 174
+37.60 BSBagExpect drop.cr_foreman_brugga.it_frostbloom_greaves 30
+37.70 BSCombatRollDrops cr_foreman_brugga 4000 it_frostbloom_greaves 66 174
+38.00 BSBagExpect drop.cr_foreman_brugga.it_frostbloom_sabatons 30
+38.10 BSCombatRollDrops cr_foreman_brugga 4000 it_frostbloom_sabatons 66 174
+38.40 quit

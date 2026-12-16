@@ -1,0 +1,100 @@
+# Online, piece N (lane gear, 12 Dec 2026): the AI players sit on the server. The FIRST client of run_online.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_sit -Port 7820 -Headless   (no window: a dry run)
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_sit -Port 7820             (two windows: the GPU lock)
+#   python Tools/Tests/online_aiplayers_sit_check.py Saved/Online/<the run>                   (the three logs together)
+# The server runs the crowd (the line "# server:" below; off by default). BSAINetSit has the server give one AI player
+# what his own day gives him: a bench by Dawnglade's fountain, the ground, the way out of the world. BSAINetSitSee has the
+# server and both clients write where they have him: his seat, how he is shown on it, the clip his body plays and how far
+# his body is raised (measured on the body). This script goes on once its own line is written.
+#   s1: he walks to the bench and sits down: the server and both clients have him on it, his body raised as single player
+#       raises it. s2: this player asks the server for his seat: refused (somebody sits there), and he sits on. s2b: this
+#       window gives his body to him again while he sits, as when who he is comes after his seat: raised as before.
+#   s3, s4: the other client's hero goes far away (no body of his there) and comes back: it sees him seated at once.
+#   s5: his time there is over: both see him get up. Then he leaves the world: s6 he sits down on the ground where he
+#       is, s7 he is gone on both.
+#   g1: another one sits down on the ground. g2, g3: the other hero goes far away and comes back, and sees him sitting at
+#       once. g4: he gets up.
+#   ride, look, foot, r1: one rides for a moment, this window's copy of his body has its last update then, and he gets off.
+#       He is the one who sits next: the clips of sitting are on his whole body (on_slot), not on the upper half.
+#   l1, l2, l3: one leaves the world straight from the bench: he gets up, sits down on the ground (seen so by both for
+#       some seconds) and is gone.
+#   yield, yielded: one sets off for the other half of the bench (y1: he is on his way, says the server), and this player
+#       sits down on it first: that one gives that seat up.
+# Source/BrokenSky/AIPlayers/BSAIPlayerSeatsOnline.cpp. No client asks a server for an AI player's seat outside a test.
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80
+2.0 EnableCheats
+3.0 BSNetWatch 0
+20.0 BSNetPlace -138010 51480 ground 30
+25.0 BSNetStartTogether 2
+# ---- the bench
+26.0 BSAINetSit seat bench_2_a human
+27.0 BSAINetSitSee s1_on_the_bench bench_2_a
+28.0 BSAINetEmoteWatch 330 35 40
+29.0 BSNetShot online_aiplayers_sit_1_bench
+31.0 BSNetPlace -138040 51650 ground 20
+32.0 BSAINetSit ask
+34.0 BSNetRequests r_taken quest.refused_Taken_Saelis=1 quest.sit_done_Saelis=0
+34.5 BSAINetSit refused
+35.5 BSAINetSitSee s2_sits_on bench_2_a
+35.7 BSAINetSit body
+36.3 BSAINetSitSee s2b_a_body_again bench_2_a
+# The other hero goes away after this meeting and comes back after the next.
+37.0 BSNetStartTogether 2
+49.0 BSAINetSitSee s3_away bench_2_a/absent
+50.0 BSNetStartTogether 2
+65.0 BSAINetSitSee s4_seen_by_the_late_one bench_2_a
+66.0 BSNetShot online_aiplayers_sit_2_late_one_sees
+68.0 BSAINetSit up
+68.1 BSAINetSitSee s5_up none
+# ---- he leaves the world where he is
+69.0 BSAINetSit logout
+72.0 BSAINetSitSee s6_before_he_goes ground
+72.2 BSAINetEmoteWatch 330 35 40
+72.8 BSNetShot online_aiplayers_sit_3_before_he_goes
+76.0 BSAINetSitSee s7_gone gone
+77.0 BSAINetEmoteWatch 0
+# ---- the ground
+78.0 BSAINetSit ground
+82.0 BSAINetSitSee g1_on_the_ground ground
+83.0 BSAINetEmoteWatch 330 35 40
+84.0 BSNetShot online_aiplayers_sit_4_ground
+86.0 BSNetStartTogether 2
+98.0 BSAINetSitSee g2_away ground/absent
+99.0 BSNetStartTogether 2
+114.0 BSAINetSitSee g3_seen_by_the_late_one ground
+115.0 BSNetShot online_aiplayers_sit_5_ground_late_one_sees
+117.0 BSAINetSit up
+117.1 BSAINetSitSee g4_up none
+118.0 BSAINetEmoteWatch 0
+# ---- one who has just got off his mount, his body not looked at since (this window looks at it once as he rides)
+118.5 BSAINetSit ride
+122.0 BSAINetSit look
+122.5 BSAINetSit foot
+126.0 BSAINetSitSee r1_off_his_mount none
+# ---- one leaves the world straight from the bench
+129.0 BSAINetSit seat bench_2_a rider
+130.0 BSAINetSitSee l1_on_the_bench_again bench_2_a
+131.0 BSAINetEmoteWatch 330 35 40
+132.0 BSAINetSit logout
+132.8 BSNetShot online_aiplayers_sit_6_gets_up_to_go
+134.0 BSAINetSitSee l2_sits_before_he_goes ground
+135.0 BSAINetSitSee l3_gone gone
+136.0 BSAINetEmoteWatch 0
+# ---- a player takes the seat one walks to
+137.0 BSAINetSit free bench_2_b
+142.0 BSNetPlace -138040 51792 ground 0
+144.0 BSLook 0 -14
+145.5 BSAINetSit yield bench_2_b
+145.6 BSAINetSitSee y1_on_his_way way
+# (He stands in front of this half. If somebody of the crowd passes within 55 cm of it just now, his window gives him the other one, and that
+# is right: this line says so then.)
+145.65 BSQuestExpectSeatTaken bench_2_b 0
+145.7 BSQuestUse
+151.0 BSQuestExpectSeated bench_2_b
+151.2 BSAINetSit yielded
+152.5 BSNetShot online_aiplayers_sit_7_the_players_bench
+154.0 BSDrive 1 0 0 0.3
+157.0 BSQuestExpectSeated none
+158.0 BSNetStartTogether 2
+159.0 BSNetSee end
+163.0 quit

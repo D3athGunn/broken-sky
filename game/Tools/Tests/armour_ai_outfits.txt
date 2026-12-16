@@ -1,0 +1,25 @@
+# Run: python Tools/run_batch.py --name armour_ai_outfits --test armour_ai_outfits --zone --timeout 600 --keep "BSAIOutfits|BSWornCrowd|rror" --last 30
+# Expect: "BSAIOutfits on: checked (yes)": at least 30
+2.0 BSAIChatLog 0
+2.1 BSUIScale 1.0
+2.2 BSUIHelpForget 0
+2.3 BSAIWatchOff
+2.6 BSCombatClass cl_knight
+2.8 BSCombatLevel 6
+3.0 BSAITeleportXY -137500 52500
+3.2 BSAIFace -21
+3.5 BSAIFastForward 600
+11.0 BSAILevel full
+# moves: a picture is taken at the end of its frame, and a hitch can put the next command in the same frame)
+40.0 BSWornCrowd 2
+40.3 BSAIOutfits on 1
+40.5 BSAILookFrom -137800 55000 520 -138400 50800 120
+45.0 shot armour_ai_outfits_square_on
+46.0 BSAILookFrom -136700 52400 420 -136450 55600 80
+50.0 shot armour_ai_outfits_market_on
+# ---- 2. the same dice again: each one dressed anew comes out the same (BSWornCrowd 1 undresses and dresses again)
+51.0 BSWornCrowd 1
+52.0 BSAIOutfits again 1
+53.0 BSAIWatchOff
+53.2 BSAILevel auto
+56.0 quit

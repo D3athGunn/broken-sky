@@ -1,0 +1,449 @@
+# Then: python Tools/Demon/fire_drift.py  (it reads the log and the pictures, finds each fire's base in the picture and
+#! -Extra -BSSaveSlot=Test_demon_fires
+0.50 BSUIScale 1.0
+0.80 BSUIHelpForget 0
+1.00 BSSaveWipe
+1.20 BSCombatClass cl_knight
+1.30 BSCombatLevel 10
+1.40 BSDev time noon
+1.50 BSDemonSet 31 0 0
+2.00 BSDemonGo pentagram 7 200
+8.00 BSDemonGo pentagram 7 200
+9.50 BSDemonExpect fires 5
+9.60 BSDemonExpect ready 1
+9.70 BSUIShow all 0
+10.00 BSPhotoCam -82352 -8393 4713 20.0 -62.5 0 60
+10.90 BSDemonTips pf01_like_max_above
+11.00 shot demon_pf01_like_max_above_look
+11.40 BSDemonFiresShown 2
+11.80 shot demon_pf01_like_max_above
+12.20 shot demon_pf01_like_max_above_b
+12.60 shot demon_pf01_like_max_above_c
+13.00 shot demon_pf01_like_max_above_d
+13.40 BSDemonFiresShown 0
+14.10 shot demon_pf01_like_max_above_bare
+14.20 BSDemonFiresShown 1
+14.50 BSPhotoCam -82728 -8529 3443 20.0 -8.4 0 60
+15.40 BSDemonTips pf02_like_max_side
+15.50 shot demon_pf02_like_max_side_look
+15.90 BSDemonFiresShown 2
+16.30 shot demon_pf02_like_max_side
+16.70 shot demon_pf02_like_max_side_b
+17.10 shot demon_pf02_like_max_side_c
+17.50 shot demon_pf02_like_max_side_d
+17.90 BSDemonFiresShown 0
+18.60 shot demon_pf02_like_max_side_bare
+18.70 BSDemonFiresShown 1
+19.00 BSDemonGo pentagram 13 200
+20.00 BSDemonExpect fires 5
+20.30 BSPhotoCam -81647 -8136 4913 -90.0 -89.9 0 60
+21.20 BSDemonTips pf10_from_above
+21.30 shot demon_pf10_from_above_look
+21.70 BSDemonFiresShown 2
+22.10 shot demon_pf10_from_above
+22.50 shot demon_pf10_from_above_b
+22.90 shot demon_pf10_from_above_c
+23.30 shot demon_pf10_from_above_d
+23.70 BSDemonFiresShown 0
+24.40 shot demon_pf10_from_above_bare
+24.50 BSDemonFiresShown 1
+24.80 BSPhotoCam -80847 -8136 4313 180.0 -52.4 0 60
+25.70 BSDemonTips pf20_high_0
+25.80 shot demon_pf20_high_0_look
+26.20 BSDemonFiresShown 2
+26.60 shot demon_pf20_high_0
+27.00 shot demon_pf20_high_0_b
+27.40 shot demon_pf20_high_0_c
+27.80 shot demon_pf20_high_0_d
+28.20 BSDemonFiresShown 0
+28.90 shot demon_pf20_high_0_bare
+29.00 BSDemonFiresShown 1
+29.30 BSPhotoCam -81647 -7336 4313 -90.0 -52.4 0 60
+30.20 BSDemonTips pf21_high_90
+30.30 shot demon_pf21_high_90_look
+30.70 BSDemonFiresShown 2
+31.10 shot demon_pf21_high_90
+31.50 shot demon_pf21_high_90_b
+31.90 shot demon_pf21_high_90_c
+32.30 shot demon_pf21_high_90_d
+32.70 BSDemonFiresShown 0
+33.40 shot demon_pf21_high_90_bare
+33.50 BSDemonFiresShown 1
+33.80 BSPhotoCam -82447 -8136 4313 0.0 -52.4 0 60
+34.70 BSDemonTips pf22_high_180
+34.80 shot demon_pf22_high_180_look
+35.20 BSDemonFiresShown 2
+35.60 shot demon_pf22_high_180
+36.00 shot demon_pf22_high_180_b
+36.40 shot demon_pf22_high_180_c
+36.80 shot demon_pf22_high_180_d
+37.20 BSDemonFiresShown 0
+37.90 shot demon_pf22_high_180_bare
+38.00 BSDemonFiresShown 1
+38.30 BSPhotoCam -81647 -8936 4313 90.0 -52.4 0 60
+39.20 BSDemonTips pf23_high_270
+39.30 shot demon_pf23_high_270_look
+39.70 BSDemonFiresShown 2
+40.10 shot demon_pf23_high_270
+40.50 shot demon_pf23_high_270_b
+40.90 shot demon_pf23_high_270_c
+41.30 shot demon_pf23_high_270_d
+41.70 BSDemonFiresShown 0
+42.40 shot demon_pf23_high_270_bare
+42.50 BSDemonFiresShown 1
+42.80 BSPhotoCamOver -80647 -8136 170 180.0 -6.3 0 70
+43.70 BSDemonTips pf30_low_0
+43.80 shot demon_pf30_low_0_look
+44.20 BSDemonFiresShown 2
+44.60 shot demon_pf30_low_0
+45.00 shot demon_pf30_low_0_b
+45.40 shot demon_pf30_low_0_c
+45.80 shot demon_pf30_low_0_d
+46.20 BSDemonFiresShown 0
+46.90 shot demon_pf30_low_0_bare
+47.00 BSDemonFiresShown 1
+47.30 BSPhotoCamOver -80940 -7429 170 -135.0 -6.3 0 70
+48.20 BSDemonTips pf31_low_45
+48.30 shot demon_pf31_low_45_look
+48.70 BSDemonFiresShown 2
+49.10 shot demon_pf31_low_45
+49.50 shot demon_pf31_low_45_b
+49.90 shot demon_pf31_low_45_c
+50.30 shot demon_pf31_low_45_d
+50.70 BSDemonFiresShown 0
+51.40 shot demon_pf31_low_45_bare
+51.50 BSDemonFiresShown 1
+51.80 BSPhotoCamOver -81647 -7136 170 -90.0 -6.3 0 70
+52.70 BSDemonTips pf32_low_90
+52.80 shot demon_pf32_low_90_look
+53.20 BSDemonFiresShown 2
+53.60 shot demon_pf32_low_90
+54.00 shot demon_pf32_low_90_b
+54.40 shot demon_pf32_low_90_c
+54.80 shot demon_pf32_low_90_d
+55.20 BSDemonFiresShown 0
+55.90 shot demon_pf32_low_90_bare
+56.00 BSDemonFiresShown 1
+56.30 BSPhotoCamOver -82354 -7429 170 -45.0 -6.3 0 70
+57.20 BSDemonTips pf33_low_135
+57.30 shot demon_pf33_low_135_look
+57.70 BSDemonFiresShown 2
+58.10 shot demon_pf33_low_135
+58.50 shot demon_pf33_low_135_b
+58.90 shot demon_pf33_low_135_c
+59.30 shot demon_pf33_low_135_d
+59.70 BSDemonFiresShown 0
+60.40 shot demon_pf33_low_135_bare
+60.50 BSDemonFiresShown 1
+60.80 BSPhotoCamOver -82647 -8136 170 0.0 -6.3 0 70
+61.70 BSDemonTips pf34_low_180
+61.80 shot demon_pf34_low_180_look
+62.20 BSDemonFiresShown 2
+62.60 shot demon_pf34_low_180
+63.00 shot demon_pf34_low_180_b
+63.40 shot demon_pf34_low_180_c
+63.80 shot demon_pf34_low_180_d
+64.20 BSDemonFiresShown 0
+64.90 shot demon_pf34_low_180_bare
+65.00 BSDemonFiresShown 1
+65.30 BSPhotoCamOver -82354 -8843 170 45.0 -6.3 0 70
+66.20 BSDemonTips pf35_low_225
+66.30 shot demon_pf35_low_225_look
+66.70 BSDemonFiresShown 2
+67.10 shot demon_pf35_low_225
+67.50 shot demon_pf35_low_225_b
+67.90 shot demon_pf35_low_225_c
+68.30 shot demon_pf35_low_225_d
+68.70 BSDemonFiresShown 0
+69.40 shot demon_pf35_low_225_bare
+69.50 BSDemonFiresShown 1
+69.80 BSPhotoCamOver -81647 -9136 170 90.0 -6.3 0 70
+70.70 BSDemonTips pf36_low_270
+70.80 shot demon_pf36_low_270_look
+71.20 BSDemonFiresShown 2
+71.60 shot demon_pf36_low_270
+72.00 shot demon_pf36_low_270_b
+72.40 shot demon_pf36_low_270_c
+72.80 shot demon_pf36_low_270_d
+73.20 BSDemonFiresShown 0
+73.90 shot demon_pf36_low_270_bare
+74.00 BSDemonFiresShown 1
+74.30 BSPhotoCamOver -80940 -8843 170 135.0 -6.3 0 70
+75.20 BSDemonTips pf37_low_315
+75.30 shot demon_pf37_low_315_look
+75.70 BSDemonFiresShown 2
+76.10 shot demon_pf37_low_315
+76.50 shot demon_pf37_low_315_b
+76.90 shot demon_pf37_low_315_c
+77.30 shot demon_pf37_low_315_d
+77.70 BSDemonFiresShown 0
+78.40 shot demon_pf37_low_315_bare
+78.50 BSDemonFiresShown 1
+78.80 BSPhotoCam -80547 -8136 3613 180.0 -17.2 0 70
+79.30 BSDemonTips pf40_circle_000
+79.40 shot demon_pf40_circle_000_look
+79.80 BSDemonFiresShown 2
+80.20 shot demon_pf40_circle_000
+80.60 shot demon_pf40_circle_000_b
+81.00 shot demon_pf40_circle_000_c
+81.40 shot demon_pf40_circle_000_d
+81.80 BSDemonFiresShown 0
+82.50 shot demon_pf40_circle_000_bare
+82.60 BSDemonFiresShown 1
+82.90 BSPhotoCam -80584 -7851 3613 -165.0 -17.2 0 70
+83.40 BSDemonTips pf41_circle_015
+83.50 shot demon_pf41_circle_015_look
+83.90 BSDemonFiresShown 2
+84.30 shot demon_pf41_circle_015
+84.70 shot demon_pf41_circle_015_b
+85.10 shot demon_pf41_circle_015_c
+85.50 shot demon_pf41_circle_015_d
+85.90 BSDemonFiresShown 0
+86.60 shot demon_pf41_circle_015_bare
+86.70 BSDemonFiresShown 1
+87.00 BSPhotoCam -80694 -7586 3613 -150.0 -17.2 0 70
+87.50 BSDemonTips pf42_circle_030
+87.60 shot demon_pf42_circle_030_look
+88.00 BSDemonFiresShown 2
+88.40 shot demon_pf42_circle_030
+88.80 shot demon_pf42_circle_030_b
+89.20 shot demon_pf42_circle_030_c
+89.60 shot demon_pf42_circle_030_d
+90.00 BSDemonFiresShown 0
+90.70 shot demon_pf42_circle_030_bare
+90.80 BSDemonFiresShown 1
+91.10 BSPhotoCam -80869 -7358 3613 -135.0 -17.2 0 70
+91.60 BSDemonTips pf43_circle_045
+91.70 shot demon_pf43_circle_045_look
+92.10 BSDemonFiresShown 2
+92.50 shot demon_pf43_circle_045
+92.90 shot demon_pf43_circle_045_b
+93.30 shot demon_pf43_circle_045_c
+93.70 shot demon_pf43_circle_045_d
+94.10 BSDemonFiresShown 0
+94.80 shot demon_pf43_circle_045_bare
+94.90 BSDemonFiresShown 1
+95.20 BSPhotoCam -81097 -7183 3613 -120.0 -17.2 0 70
+95.70 BSDemonTips pf44_circle_060
+95.80 shot demon_pf44_circle_060_look
+96.20 BSDemonFiresShown 2
+96.60 shot demon_pf44_circle_060
+97.00 shot demon_pf44_circle_060_b
+97.40 shot demon_pf44_circle_060_c
+97.80 shot demon_pf44_circle_060_d
+98.20 BSDemonFiresShown 0
+98.90 shot demon_pf44_circle_060_bare
+99.00 BSDemonFiresShown 1
+99.30 BSPhotoCam -81362 -7073 3613 -105.0 -17.2 0 70
+99.80 BSDemonTips pf45_circle_075
+99.90 shot demon_pf45_circle_075_look
+100.30 BSDemonFiresShown 2
+100.70 shot demon_pf45_circle_075
+101.10 shot demon_pf45_circle_075_b
+101.50 shot demon_pf45_circle_075_c
+101.90 shot demon_pf45_circle_075_d
+102.30 BSDemonFiresShown 0
+103.00 shot demon_pf45_circle_075_bare
+103.10 BSDemonFiresShown 1
+103.40 BSPhotoCam -81647 -7036 3613 -90.0 -17.2 0 70
+103.90 BSDemonTips pf46_circle_090
+104.00 shot demon_pf46_circle_090_look
+104.40 BSDemonFiresShown 2
+104.80 shot demon_pf46_circle_090
+105.20 shot demon_pf46_circle_090_b
+105.60 shot demon_pf46_circle_090_c
+106.00 shot demon_pf46_circle_090_d
+106.40 BSDemonFiresShown 0
+107.10 shot demon_pf46_circle_090_bare
+107.20 BSDemonFiresShown 1
+107.50 BSPhotoCam -81932 -7073 3613 -75.0 -17.2 0 70
+108.00 BSDemonTips pf47_circle_105
+108.10 shot demon_pf47_circle_105_look
+108.50 BSDemonFiresShown 2
+108.90 shot demon_pf47_circle_105
+109.30 shot demon_pf47_circle_105_b
+109.70 shot demon_pf47_circle_105_c
+110.10 shot demon_pf47_circle_105_d
+110.50 BSDemonFiresShown 0
+111.20 shot demon_pf47_circle_105_bare
+111.30 BSDemonFiresShown 1
+111.60 BSPhotoCam -82197 -7183 3613 -60.0 -17.2 0 70
+112.10 BSDemonTips pf48_circle_120
+112.20 shot demon_pf48_circle_120_look
+112.60 BSDemonFiresShown 2
+113.00 shot demon_pf48_circle_120
+113.40 shot demon_pf48_circle_120_b
+113.80 shot demon_pf48_circle_120_c
+114.20 shot demon_pf48_circle_120_d
+114.60 BSDemonFiresShown 0
+115.30 shot demon_pf48_circle_120_bare
+115.40 BSDemonFiresShown 1
+115.70 BSPhotoCam -82425 -7358 3613 -45.0 -17.2 0 70
+116.20 BSDemonTips pf49_circle_135
+116.30 shot demon_pf49_circle_135_look
+116.70 BSDemonFiresShown 2
+117.10 shot demon_pf49_circle_135
+117.50 shot demon_pf49_circle_135_b
+117.90 shot demon_pf49_circle_135_c
+118.30 shot demon_pf49_circle_135_d
+118.70 BSDemonFiresShown 0
+119.40 shot demon_pf49_circle_135_bare
+119.50 BSDemonFiresShown 1
+119.80 BSPhotoCam -82600 -7586 3613 -30.0 -17.2 0 70
+120.30 BSDemonTips pf50_circle_150
+120.40 shot demon_pf50_circle_150_look
+120.80 BSDemonFiresShown 2
+121.20 shot demon_pf50_circle_150
+121.60 shot demon_pf50_circle_150_b
+122.00 shot demon_pf50_circle_150_c
+122.40 shot demon_pf50_circle_150_d
+122.80 BSDemonFiresShown 0
+123.50 shot demon_pf50_circle_150_bare
+123.60 BSDemonFiresShown 1
+123.90 BSPhotoCam -82710 -7851 3613 -15.0 -17.2 0 70
+124.40 BSDemonTips pf51_circle_165
+124.50 shot demon_pf51_circle_165_look
+124.90 BSDemonFiresShown 2
+125.30 shot demon_pf51_circle_165
+125.70 shot demon_pf51_circle_165_b
+126.10 shot demon_pf51_circle_165_c
+126.50 shot demon_pf51_circle_165_d
+126.90 BSDemonFiresShown 0
+127.60 shot demon_pf51_circle_165_bare
+127.70 BSDemonFiresShown 1
+128.00 BSPhotoCam -82747 -8136 3613 0.0 -17.2 0 70
+128.50 BSDemonTips pf52_circle_180
+128.60 shot demon_pf52_circle_180_look
+129.00 BSDemonFiresShown 2
+129.40 shot demon_pf52_circle_180
+129.80 shot demon_pf52_circle_180_b
+130.20 shot demon_pf52_circle_180_c
+130.60 shot demon_pf52_circle_180_d
+131.00 BSDemonFiresShown 0
+131.70 shot demon_pf52_circle_180_bare
+131.80 BSDemonFiresShown 1
+132.10 BSPhotoCam -82710 -8421 3613 15.0 -17.2 0 70
+132.60 BSDemonTips pf53_circle_195
+132.70 shot demon_pf53_circle_195_look
+133.10 BSDemonFiresShown 2
+133.50 shot demon_pf53_circle_195
+133.90 shot demon_pf53_circle_195_b
+134.30 shot demon_pf53_circle_195_c
+134.70 shot demon_pf53_circle_195_d
+135.10 BSDemonFiresShown 0
+135.80 shot demon_pf53_circle_195_bare
+135.90 BSDemonFiresShown 1
+136.20 BSPhotoCam -82600 -8686 3613 30.0 -17.2 0 70
+136.70 BSDemonTips pf54_circle_210
+136.80 shot demon_pf54_circle_210_look
+137.20 BSDemonFiresShown 2
+137.60 shot demon_pf54_circle_210
+138.00 shot demon_pf54_circle_210_b
+138.40 shot demon_pf54_circle_210_c
+138.80 shot demon_pf54_circle_210_d
+139.20 BSDemonFiresShown 0
+139.90 shot demon_pf54_circle_210_bare
+140.00 BSDemonFiresShown 1
+140.30 BSPhotoCam -82425 -8914 3613 45.0 -17.2 0 70
+140.80 BSDemonTips pf55_circle_225
+140.90 shot demon_pf55_circle_225_look
+141.30 BSDemonFiresShown 2
+141.70 shot demon_pf55_circle_225
+142.10 shot demon_pf55_circle_225_b
+142.50 shot demon_pf55_circle_225_c
+142.90 shot demon_pf55_circle_225_d
+143.30 BSDemonFiresShown 0
+144.00 shot demon_pf55_circle_225_bare
+144.10 BSDemonFiresShown 1
+144.40 BSPhotoCam -82197 -9089 3613 60.0 -17.2 0 70
+144.90 BSDemonTips pf56_circle_240
+145.00 shot demon_pf56_circle_240_look
+145.40 BSDemonFiresShown 2
+145.80 shot demon_pf56_circle_240
+146.20 shot demon_pf56_circle_240_b
+146.60 shot demon_pf56_circle_240_c
+147.00 shot demon_pf56_circle_240_d
+147.40 BSDemonFiresShown 0
+148.10 shot demon_pf56_circle_240_bare
+148.20 BSDemonFiresShown 1
+148.50 BSPhotoCam -81932 -9199 3613 75.0 -17.2 0 70
+149.00 BSDemonTips pf57_circle_255
+149.10 shot demon_pf57_circle_255_look
+149.50 BSDemonFiresShown 2
+149.90 shot demon_pf57_circle_255
+150.30 shot demon_pf57_circle_255_b
+150.70 shot demon_pf57_circle_255_c
+151.10 shot demon_pf57_circle_255_d
+151.50 BSDemonFiresShown 0
+152.20 shot demon_pf57_circle_255_bare
+152.30 BSDemonFiresShown 1
+152.60 BSPhotoCam -81647 -9236 3613 90.0 -17.2 0 70
+153.10 BSDemonTips pf58_circle_270
+153.20 shot demon_pf58_circle_270_look
+153.60 BSDemonFiresShown 2
+154.00 shot demon_pf58_circle_270
+154.40 shot demon_pf58_circle_270_b
+154.80 shot demon_pf58_circle_270_c
+155.20 shot demon_pf58_circle_270_d
+155.60 BSDemonFiresShown 0
+156.30 shot demon_pf58_circle_270_bare
+156.40 BSDemonFiresShown 1
+156.70 BSPhotoCam -81362 -9199 3613 105.0 -17.2 0 70
+157.20 BSDemonTips pf59_circle_285
+157.30 shot demon_pf59_circle_285_look
+157.70 BSDemonFiresShown 2
+158.10 shot demon_pf59_circle_285
+158.50 shot demon_pf59_circle_285_b
+158.90 shot demon_pf59_circle_285_c
+159.30 shot demon_pf59_circle_285_d
+159.70 BSDemonFiresShown 0
+160.40 shot demon_pf59_circle_285_bare
+160.50 BSDemonFiresShown 1
+160.80 BSPhotoCam -81097 -9089 3613 120.0 -17.2 0 70
+161.30 BSDemonTips pf60_circle_300
+161.40 shot demon_pf60_circle_300_look
+161.80 BSDemonFiresShown 2
+162.20 shot demon_pf60_circle_300
+162.60 shot demon_pf60_circle_300_b
+163.00 shot demon_pf60_circle_300_c
+163.40 shot demon_pf60_circle_300_d
+163.80 BSDemonFiresShown 0
+164.50 shot demon_pf60_circle_300_bare
+164.60 BSDemonFiresShown 1
+164.90 BSPhotoCam -80869 -8914 3613 135.0 -17.2 0 70
+165.40 BSDemonTips pf61_circle_315
+165.50 shot demon_pf61_circle_315_look
+165.90 BSDemonFiresShown 2
+166.30 shot demon_pf61_circle_315
+166.70 shot demon_pf61_circle_315_b
+167.10 shot demon_pf61_circle_315_c
+167.50 shot demon_pf61_circle_315_d
+167.90 BSDemonFiresShown 0
+168.60 shot demon_pf61_circle_315_bare
+168.70 BSDemonFiresShown 1
+169.00 BSPhotoCam -80694 -8686 3613 150.0 -17.2 0 70
+169.50 BSDemonTips pf62_circle_330
+169.60 shot demon_pf62_circle_330_look
+170.00 BSDemonFiresShown 2
+170.40 shot demon_pf62_circle_330
+170.80 shot demon_pf62_circle_330_b
+171.20 shot demon_pf62_circle_330_c
+171.60 shot demon_pf62_circle_330_d
+172.00 BSDemonFiresShown 0
+172.70 shot demon_pf62_circle_330_bare
+172.80 BSDemonFiresShown 1
+173.10 BSPhotoCam -80584 -8421 3613 165.0 -17.2 0 70
+173.60 BSDemonTips pf63_circle_345
+173.70 shot demon_pf63_circle_345_look
+174.10 BSDemonFiresShown 2
+174.50 shot demon_pf63_circle_345
+174.90 shot demon_pf63_circle_345_b
+175.30 shot demon_pf63_circle_345_c
+175.70 shot demon_pf63_circle_345_d
+176.10 BSDemonFiresShown 0
+176.80 shot demon_pf63_circle_345_bare
+176.90 BSDemonFiresShown 1
+177.40 BSPhotoOff
+177.70 BSUIShow all 1
+178.20 BSDemonList
+178.70 quit

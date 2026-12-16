@@ -1,0 +1,525 @@
+# armour-002: the cloak's sway walking, running and at a gallop, film 3. Written by Tools/Heroes/make_sway_films.py.
+# Run (one window, about ten minutes): python Tools/run_batch.py --name armour_sway_film_3 --test armour_sway_film_3 --size 1280x720
+#      --timeout 1500 --keep "BSSwayStatus|BSMount|rror" --last 30
+# Then: python Tools/Heroes/make_sway_films.py --check 3, and --films 3
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSSwayLog 1
+# ---- war_pig_man
+1.0000 BSSwayCam 0 0 0 0
+1.3000 BSBody warpig m
+2.1000 BSGear unarmed 0
+2.3000 BSWorn it_fieldhands_shirt 1
+2.3500 BSWorn it_fieldhands_gloves 1
+2.4000 BSWorn it_fieldhands_trousers 1
+2.4500 BSWorn it_fieldhands_boots 1
+2.5000 BSWorn it_heather_cloak 1
+4.0000 BSTeleport 0 0 100 0
+4.5000 BSSwayCam 150 380 130 100
+4.7000 BSDrive 0.35 0 0 6.5
+6.7000 BSSlomo 0.04
+6.7833 shot armour_sway_war_pig_man_walk_f0001
+6.8167 shot armour_sway_war_pig_man_walk_f0002
+6.8500 shot armour_sway_war_pig_man_walk_f0003
+6.8833 shot armour_sway_war_pig_man_walk_f0004
+6.9167 shot armour_sway_war_pig_man_walk_f0005
+6.9500 shot armour_sway_war_pig_man_walk_f0006
+6.9833 shot armour_sway_war_pig_man_walk_f0007
+7.0167 shot armour_sway_war_pig_man_walk_f0008
+7.0500 shot armour_sway_war_pig_man_walk_f0009
+7.0833 shot armour_sway_war_pig_man_walk_f0010
+7.1167 shot armour_sway_war_pig_man_walk_f0011
+7.1500 shot armour_sway_war_pig_man_walk_f0012
+7.1833 shot armour_sway_war_pig_man_walk_f0013
+7.2167 shot armour_sway_war_pig_man_walk_f0014
+7.2500 shot armour_sway_war_pig_man_walk_f0015
+7.2833 shot armour_sway_war_pig_man_walk_f0016
+7.3167 shot armour_sway_war_pig_man_walk_f0017
+7.3500 shot armour_sway_war_pig_man_walk_f0018
+7.3833 shot armour_sway_war_pig_man_walk_f0019
+7.4167 shot armour_sway_war_pig_man_walk_f0020
+7.4500 shot armour_sway_war_pig_man_walk_f0021
+7.4833 shot armour_sway_war_pig_man_walk_f0022
+7.5167 shot armour_sway_war_pig_man_walk_f0023
+7.5500 shot armour_sway_war_pig_man_walk_f0024
+7.5833 shot armour_sway_war_pig_man_walk_f0025
+7.6167 shot armour_sway_war_pig_man_walk_f0026
+7.6500 shot armour_sway_war_pig_man_walk_f0027
+7.6833 shot armour_sway_war_pig_man_walk_f0028
+7.7167 shot armour_sway_war_pig_man_walk_f0029
+7.7500 shot armour_sway_war_pig_man_walk_f0030
+7.7833 shot armour_sway_war_pig_man_walk_f0031
+7.8167 shot armour_sway_war_pig_man_walk_f0032
+7.8500 shot armour_sway_war_pig_man_walk_f0033
+7.8833 shot armour_sway_war_pig_man_walk_f0034
+7.9167 shot armour_sway_war_pig_man_walk_f0035
+7.9500 shot armour_sway_war_pig_man_walk_f0036
+7.9833 shot armour_sway_war_pig_man_walk_f0037
+8.0167 shot armour_sway_war_pig_man_walk_f0038
+8.0500 shot armour_sway_war_pig_man_walk_f0039
+8.0833 shot armour_sway_war_pig_man_walk_f0040
+8.1167 shot armour_sway_war_pig_man_walk_f0041
+8.1500 shot armour_sway_war_pig_man_walk_f0042
+8.1833 shot armour_sway_war_pig_man_walk_f0043
+8.2167 shot armour_sway_war_pig_man_walk_f0044
+8.2500 shot armour_sway_war_pig_man_walk_f0045
+8.2833 shot armour_sway_war_pig_man_walk_f0046
+8.3167 shot armour_sway_war_pig_man_walk_f0047
+8.3500 shot armour_sway_war_pig_man_walk_f0048
+8.3833 shot armour_sway_war_pig_man_walk_f0049
+8.4167 shot armour_sway_war_pig_man_walk_f0050
+8.4500 shot armour_sway_war_pig_man_walk_f0051
+8.4833 shot armour_sway_war_pig_man_walk_f0052
+8.5167 shot armour_sway_war_pig_man_walk_f0053
+8.5500 shot armour_sway_war_pig_man_walk_f0054
+8.5833 shot armour_sway_war_pig_man_walk_f0055
+8.6167 shot armour_sway_war_pig_man_walk_f0056
+8.6500 shot armour_sway_war_pig_man_walk_f0057
+8.6833 shot armour_sway_war_pig_man_walk_f0058
+8.7167 shot armour_sway_war_pig_man_walk_f0059
+8.7500 shot armour_sway_war_pig_man_walk_f0060
+8.7833 shot armour_sway_war_pig_man_walk_f0061
+8.8167 shot armour_sway_war_pig_man_walk_f0062
+8.8500 shot armour_sway_war_pig_man_walk_f0063
+8.8833 shot armour_sway_war_pig_man_walk_f0064
+8.9167 shot armour_sway_war_pig_man_walk_f0065
+8.9500 shot armour_sway_war_pig_man_walk_f0066
+8.9833 shot armour_sway_war_pig_man_walk_f0067
+9.0167 shot armour_sway_war_pig_man_walk_f0068
+9.0500 shot armour_sway_war_pig_man_walk_f0069
+9.0833 shot armour_sway_war_pig_man_walk_f0070
+9.1167 shot armour_sway_war_pig_man_walk_f0071
+9.1500 shot armour_sway_war_pig_man_walk_f0072
+9.1833 shot armour_sway_war_pig_man_walk_f0073
+9.2167 shot armour_sway_war_pig_man_walk_f0074
+9.2500 shot armour_sway_war_pig_man_walk_f0075
+9.2833 BSSwayStatus
+9.3033 BSSlomo 1
+9.3533 BSDrive 0 0 0 0
+10.1533 BSTeleport 0 0 100 0
+10.6533 BSSwayCam 150 380 130 100
+10.8533 BSDrive 1.0 0 0 6.5
+12.8533 BSSlomo 0.04
+12.9367 shot armour_sway_war_pig_man_run_f0001
+12.9700 shot armour_sway_war_pig_man_run_f0002
+13.0033 shot armour_sway_war_pig_man_run_f0003
+13.0367 shot armour_sway_war_pig_man_run_f0004
+13.0700 shot armour_sway_war_pig_man_run_f0005
+13.1033 shot armour_sway_war_pig_man_run_f0006
+13.1367 shot armour_sway_war_pig_man_run_f0007
+13.1700 shot armour_sway_war_pig_man_run_f0008
+13.2033 shot armour_sway_war_pig_man_run_f0009
+13.2367 shot armour_sway_war_pig_man_run_f0010
+13.2700 shot armour_sway_war_pig_man_run_f0011
+13.3033 shot armour_sway_war_pig_man_run_f0012
+13.3367 shot armour_sway_war_pig_man_run_f0013
+13.3700 shot armour_sway_war_pig_man_run_f0014
+13.4033 shot armour_sway_war_pig_man_run_f0015
+13.4367 shot armour_sway_war_pig_man_run_f0016
+13.4700 shot armour_sway_war_pig_man_run_f0017
+13.5033 shot armour_sway_war_pig_man_run_f0018
+13.5367 shot armour_sway_war_pig_man_run_f0019
+13.5700 shot armour_sway_war_pig_man_run_f0020
+13.6033 shot armour_sway_war_pig_man_run_f0021
+13.6367 shot armour_sway_war_pig_man_run_f0022
+13.6700 shot armour_sway_war_pig_man_run_f0023
+13.7033 shot armour_sway_war_pig_man_run_f0024
+13.7367 shot armour_sway_war_pig_man_run_f0025
+13.7700 shot armour_sway_war_pig_man_run_f0026
+13.8033 shot armour_sway_war_pig_man_run_f0027
+13.8367 shot armour_sway_war_pig_man_run_f0028
+13.8700 shot armour_sway_war_pig_man_run_f0029
+13.9033 shot armour_sway_war_pig_man_run_f0030
+13.9367 shot armour_sway_war_pig_man_run_f0031
+13.9700 shot armour_sway_war_pig_man_run_f0032
+14.0033 shot armour_sway_war_pig_man_run_f0033
+14.0367 shot armour_sway_war_pig_man_run_f0034
+14.0700 shot armour_sway_war_pig_man_run_f0035
+14.1033 shot armour_sway_war_pig_man_run_f0036
+14.1367 shot armour_sway_war_pig_man_run_f0037
+14.1700 shot armour_sway_war_pig_man_run_f0038
+14.2033 shot armour_sway_war_pig_man_run_f0039
+14.2367 shot armour_sway_war_pig_man_run_f0040
+14.2700 shot armour_sway_war_pig_man_run_f0041
+14.3033 shot armour_sway_war_pig_man_run_f0042
+14.3367 shot armour_sway_war_pig_man_run_f0043
+14.3700 shot armour_sway_war_pig_man_run_f0044
+14.4033 shot armour_sway_war_pig_man_run_f0045
+14.4367 shot armour_sway_war_pig_man_run_f0046
+14.4700 shot armour_sway_war_pig_man_run_f0047
+14.5033 shot armour_sway_war_pig_man_run_f0048
+14.5367 shot armour_sway_war_pig_man_run_f0049
+14.5700 shot armour_sway_war_pig_man_run_f0050
+14.6033 shot armour_sway_war_pig_man_run_f0051
+14.6367 shot armour_sway_war_pig_man_run_f0052
+14.6700 shot armour_sway_war_pig_man_run_f0053
+14.7033 shot armour_sway_war_pig_man_run_f0054
+14.7367 shot armour_sway_war_pig_man_run_f0055
+14.7700 shot armour_sway_war_pig_man_run_f0056
+14.8033 shot armour_sway_war_pig_man_run_f0057
+14.8367 shot armour_sway_war_pig_man_run_f0058
+14.8700 shot armour_sway_war_pig_man_run_f0059
+14.9033 shot armour_sway_war_pig_man_run_f0060
+14.9367 shot armour_sway_war_pig_man_run_f0061
+14.9700 shot armour_sway_war_pig_man_run_f0062
+15.0033 shot armour_sway_war_pig_man_run_f0063
+15.0367 shot armour_sway_war_pig_man_run_f0064
+15.0700 shot armour_sway_war_pig_man_run_f0065
+15.1033 shot armour_sway_war_pig_man_run_f0066
+15.1367 shot armour_sway_war_pig_man_run_f0067
+15.1700 shot armour_sway_war_pig_man_run_f0068
+15.2033 shot armour_sway_war_pig_man_run_f0069
+15.2367 shot armour_sway_war_pig_man_run_f0070
+15.2700 shot armour_sway_war_pig_man_run_f0071
+15.3033 shot armour_sway_war_pig_man_run_f0072
+15.3367 shot armour_sway_war_pig_man_run_f0073
+15.3700 shot armour_sway_war_pig_man_run_f0074
+15.4033 shot armour_sway_war_pig_man_run_f0075
+15.4367 BSSwayStatus
+15.4567 BSSlomo 1
+15.5067 BSDrive 0 0 0 0
+16.3067 BSTeleport 0 0 100 0
+16.8067 BSSwayCam 150 620 190 150
+17.0067 BSMount RidingHorse
+20.0067 BSDrive 1.0 0 0 6.5
+22.0067 BSSlomo 0.04
+22.0900 shot armour_sway_war_pig_man_gallop_f0001
+22.1233 shot armour_sway_war_pig_man_gallop_f0002
+22.1567 shot armour_sway_war_pig_man_gallop_f0003
+22.1900 shot armour_sway_war_pig_man_gallop_f0004
+22.2233 shot armour_sway_war_pig_man_gallop_f0005
+22.2567 shot armour_sway_war_pig_man_gallop_f0006
+22.2900 shot armour_sway_war_pig_man_gallop_f0007
+22.3233 shot armour_sway_war_pig_man_gallop_f0008
+22.3567 shot armour_sway_war_pig_man_gallop_f0009
+22.3900 shot armour_sway_war_pig_man_gallop_f0010
+22.4233 shot armour_sway_war_pig_man_gallop_f0011
+22.4567 shot armour_sway_war_pig_man_gallop_f0012
+22.4900 shot armour_sway_war_pig_man_gallop_f0013
+22.5233 shot armour_sway_war_pig_man_gallop_f0014
+22.5567 shot armour_sway_war_pig_man_gallop_f0015
+22.5900 shot armour_sway_war_pig_man_gallop_f0016
+22.6233 shot armour_sway_war_pig_man_gallop_f0017
+22.6567 shot armour_sway_war_pig_man_gallop_f0018
+22.6900 shot armour_sway_war_pig_man_gallop_f0019
+22.7233 shot armour_sway_war_pig_man_gallop_f0020
+22.7567 shot armour_sway_war_pig_man_gallop_f0021
+22.7900 shot armour_sway_war_pig_man_gallop_f0022
+22.8233 shot armour_sway_war_pig_man_gallop_f0023
+22.8567 shot armour_sway_war_pig_man_gallop_f0024
+22.8900 shot armour_sway_war_pig_man_gallop_f0025
+22.9233 shot armour_sway_war_pig_man_gallop_f0026
+22.9567 shot armour_sway_war_pig_man_gallop_f0027
+22.9900 shot armour_sway_war_pig_man_gallop_f0028
+23.0233 shot armour_sway_war_pig_man_gallop_f0029
+23.0567 shot armour_sway_war_pig_man_gallop_f0030
+23.0900 shot armour_sway_war_pig_man_gallop_f0031
+23.1233 shot armour_sway_war_pig_man_gallop_f0032
+23.1567 shot armour_sway_war_pig_man_gallop_f0033
+23.1900 shot armour_sway_war_pig_man_gallop_f0034
+23.2233 shot armour_sway_war_pig_man_gallop_f0035
+23.2567 shot armour_sway_war_pig_man_gallop_f0036
+23.2900 shot armour_sway_war_pig_man_gallop_f0037
+23.3233 shot armour_sway_war_pig_man_gallop_f0038
+23.3567 shot armour_sway_war_pig_man_gallop_f0039
+23.3900 shot armour_sway_war_pig_man_gallop_f0040
+23.4233 shot armour_sway_war_pig_man_gallop_f0041
+23.4567 shot armour_sway_war_pig_man_gallop_f0042
+23.4900 shot armour_sway_war_pig_man_gallop_f0043
+23.5233 shot armour_sway_war_pig_man_gallop_f0044
+23.5567 shot armour_sway_war_pig_man_gallop_f0045
+23.5900 shot armour_sway_war_pig_man_gallop_f0046
+23.6233 shot armour_sway_war_pig_man_gallop_f0047
+23.6567 shot armour_sway_war_pig_man_gallop_f0048
+23.6900 shot armour_sway_war_pig_man_gallop_f0049
+23.7233 shot armour_sway_war_pig_man_gallop_f0050
+23.7567 shot armour_sway_war_pig_man_gallop_f0051
+23.7900 shot armour_sway_war_pig_man_gallop_f0052
+23.8233 shot armour_sway_war_pig_man_gallop_f0053
+23.8567 shot armour_sway_war_pig_man_gallop_f0054
+23.8900 shot armour_sway_war_pig_man_gallop_f0055
+23.9233 shot armour_sway_war_pig_man_gallop_f0056
+23.9567 shot armour_sway_war_pig_man_gallop_f0057
+23.9900 shot armour_sway_war_pig_man_gallop_f0058
+24.0233 shot armour_sway_war_pig_man_gallop_f0059
+24.0567 shot armour_sway_war_pig_man_gallop_f0060
+24.0900 shot armour_sway_war_pig_man_gallop_f0061
+24.1233 shot armour_sway_war_pig_man_gallop_f0062
+24.1567 shot armour_sway_war_pig_man_gallop_f0063
+24.1900 shot armour_sway_war_pig_man_gallop_f0064
+24.2233 shot armour_sway_war_pig_man_gallop_f0065
+24.2567 shot armour_sway_war_pig_man_gallop_f0066
+24.2900 shot armour_sway_war_pig_man_gallop_f0067
+24.3233 shot armour_sway_war_pig_man_gallop_f0068
+24.3567 shot armour_sway_war_pig_man_gallop_f0069
+24.3900 shot armour_sway_war_pig_man_gallop_f0070
+24.4233 shot armour_sway_war_pig_man_gallop_f0071
+24.4567 shot armour_sway_war_pig_man_gallop_f0072
+24.4900 shot armour_sway_war_pig_man_gallop_f0073
+24.5233 shot armour_sway_war_pig_man_gallop_f0074
+24.5567 shot armour_sway_war_pig_man_gallop_f0075
+24.5900 BSSwayStatus
+24.6100 BSSlomo 1
+24.6600 BSDrive 0 0 0 0
+25.4600 BSDismount
+27.4600 BSWorn it_heather_cloak 0
+# ---- war_pig_woman
+27.5600 BSSwayCam 0 0 0 0
+27.8600 BSBody warpig f
+28.6600 BSGear unarmed 0
+28.8600 BSWorn it_fieldhands_shirt 1
+28.9100 BSWorn it_fieldhands_gloves 1
+28.9600 BSWorn it_fieldhands_trousers 1
+29.0100 BSWorn it_fieldhands_boots 1
+29.0600 BSWorn it_heather_cloak 1
+30.5600 BSTeleport 0 0 100 0
+31.0600 BSSwayCam 150 380 130 100
+31.2600 BSDrive 0.35 0 0 6.5
+33.2600 BSSlomo 0.04
+33.3433 shot armour_sway_war_pig_woman_walk_f0001
+33.3767 shot armour_sway_war_pig_woman_walk_f0002
+33.4100 shot armour_sway_war_pig_woman_walk_f0003
+33.4433 shot armour_sway_war_pig_woman_walk_f0004
+33.4767 shot armour_sway_war_pig_woman_walk_f0005
+33.5100 shot armour_sway_war_pig_woman_walk_f0006
+33.5433 shot armour_sway_war_pig_woman_walk_f0007
+33.5767 shot armour_sway_war_pig_woman_walk_f0008
+33.6100 shot armour_sway_war_pig_woman_walk_f0009
+33.6433 shot armour_sway_war_pig_woman_walk_f0010
+33.6767 shot armour_sway_war_pig_woman_walk_f0011
+33.7100 shot armour_sway_war_pig_woman_walk_f0012
+33.7433 shot armour_sway_war_pig_woman_walk_f0013
+33.7767 shot armour_sway_war_pig_woman_walk_f0014
+33.8100 shot armour_sway_war_pig_woman_walk_f0015
+33.8433 shot armour_sway_war_pig_woman_walk_f0016
+33.8767 shot armour_sway_war_pig_woman_walk_f0017
+33.9100 shot armour_sway_war_pig_woman_walk_f0018
+33.9433 shot armour_sway_war_pig_woman_walk_f0019
+33.9767 shot armour_sway_war_pig_woman_walk_f0020
+34.0100 shot armour_sway_war_pig_woman_walk_f0021
+34.0433 shot armour_sway_war_pig_woman_walk_f0022
+34.0767 shot armour_sway_war_pig_woman_walk_f0023
+34.1100 shot armour_sway_war_pig_woman_walk_f0024
+34.1433 shot armour_sway_war_pig_woman_walk_f0025
+34.1767 shot armour_sway_war_pig_woman_walk_f0026
+34.2100 shot armour_sway_war_pig_woman_walk_f0027
+34.2433 shot armour_sway_war_pig_woman_walk_f0028
+34.2767 shot armour_sway_war_pig_woman_walk_f0029
+34.3100 shot armour_sway_war_pig_woman_walk_f0030
+34.3433 shot armour_sway_war_pig_woman_walk_f0031
+34.3767 shot armour_sway_war_pig_woman_walk_f0032
+34.4100 shot armour_sway_war_pig_woman_walk_f0033
+34.4433 shot armour_sway_war_pig_woman_walk_f0034
+34.4767 shot armour_sway_war_pig_woman_walk_f0035
+34.5100 shot armour_sway_war_pig_woman_walk_f0036
+34.5433 shot armour_sway_war_pig_woman_walk_f0037
+34.5767 shot armour_sway_war_pig_woman_walk_f0038
+34.6100 shot armour_sway_war_pig_woman_walk_f0039
+34.6433 shot armour_sway_war_pig_woman_walk_f0040
+34.6767 shot armour_sway_war_pig_woman_walk_f0041
+34.7100 shot armour_sway_war_pig_woman_walk_f0042
+34.7433 shot armour_sway_war_pig_woman_walk_f0043
+34.7767 shot armour_sway_war_pig_woman_walk_f0044
+34.8100 shot armour_sway_war_pig_woman_walk_f0045
+34.8433 shot armour_sway_war_pig_woman_walk_f0046
+34.8767 shot armour_sway_war_pig_woman_walk_f0047
+34.9100 shot armour_sway_war_pig_woman_walk_f0048
+34.9433 shot armour_sway_war_pig_woman_walk_f0049
+34.9767 shot armour_sway_war_pig_woman_walk_f0050
+35.0100 shot armour_sway_war_pig_woman_walk_f0051
+35.0433 shot armour_sway_war_pig_woman_walk_f0052
+35.0767 shot armour_sway_war_pig_woman_walk_f0053
+35.1100 shot armour_sway_war_pig_woman_walk_f0054
+35.1433 shot armour_sway_war_pig_woman_walk_f0055
+35.1767 shot armour_sway_war_pig_woman_walk_f0056
+35.2100 shot armour_sway_war_pig_woman_walk_f0057
+35.2433 shot armour_sway_war_pig_woman_walk_f0058
+35.2767 shot armour_sway_war_pig_woman_walk_f0059
+35.3100 shot armour_sway_war_pig_woman_walk_f0060
+35.3433 shot armour_sway_war_pig_woman_walk_f0061
+35.3767 shot armour_sway_war_pig_woman_walk_f0062
+35.4100 shot armour_sway_war_pig_woman_walk_f0063
+35.4433 shot armour_sway_war_pig_woman_walk_f0064
+35.4767 shot armour_sway_war_pig_woman_walk_f0065
+35.5100 shot armour_sway_war_pig_woman_walk_f0066
+35.5433 shot armour_sway_war_pig_woman_walk_f0067
+35.5767 shot armour_sway_war_pig_woman_walk_f0068
+35.6100 shot armour_sway_war_pig_woman_walk_f0069
+35.6433 shot armour_sway_war_pig_woman_walk_f0070
+35.6767 shot armour_sway_war_pig_woman_walk_f0071
+35.7100 shot armour_sway_war_pig_woman_walk_f0072
+35.7433 shot armour_sway_war_pig_woman_walk_f0073
+35.7767 shot armour_sway_war_pig_woman_walk_f0074
+35.8100 shot armour_sway_war_pig_woman_walk_f0075
+35.8433 BSSwayStatus
+35.8633 BSSlomo 1
+35.9133 BSDrive 0 0 0 0
+36.7133 BSTeleport 0 0 100 0
+37.2133 BSSwayCam 150 380 130 100
+37.4133 BSDrive 1.0 0 0 6.5
+39.4133 BSSlomo 0.04
+39.4967 shot armour_sway_war_pig_woman_run_f0001
+39.5300 shot armour_sway_war_pig_woman_run_f0002
+39.5633 shot armour_sway_war_pig_woman_run_f0003
+39.5967 shot armour_sway_war_pig_woman_run_f0004
+39.6300 shot armour_sway_war_pig_woman_run_f0005
+39.6633 shot armour_sway_war_pig_woman_run_f0006
+39.6967 shot armour_sway_war_pig_woman_run_f0007
+39.7300 shot armour_sway_war_pig_woman_run_f0008
+39.7633 shot armour_sway_war_pig_woman_run_f0009
+39.7967 shot armour_sway_war_pig_woman_run_f0010
+39.8300 shot armour_sway_war_pig_woman_run_f0011
+39.8633 shot armour_sway_war_pig_woman_run_f0012
+39.8967 shot armour_sway_war_pig_woman_run_f0013
+39.9300 shot armour_sway_war_pig_woman_run_f0014
+39.9633 shot armour_sway_war_pig_woman_run_f0015
+39.9967 shot armour_sway_war_pig_woman_run_f0016
+40.0300 shot armour_sway_war_pig_woman_run_f0017
+40.0633 shot armour_sway_war_pig_woman_run_f0018
+40.0967 shot armour_sway_war_pig_woman_run_f0019
+40.1300 shot armour_sway_war_pig_woman_run_f0020
+40.1633 shot armour_sway_war_pig_woman_run_f0021
+40.1967 shot armour_sway_war_pig_woman_run_f0022
+40.2300 shot armour_sway_war_pig_woman_run_f0023
+40.2633 shot armour_sway_war_pig_woman_run_f0024
+40.2967 shot armour_sway_war_pig_woman_run_f0025
+40.3300 shot armour_sway_war_pig_woman_run_f0026
+40.3633 shot armour_sway_war_pig_woman_run_f0027
+40.3967 shot armour_sway_war_pig_woman_run_f0028
+40.4300 shot armour_sway_war_pig_woman_run_f0029
+40.4633 shot armour_sway_war_pig_woman_run_f0030
+40.4967 shot armour_sway_war_pig_woman_run_f0031
+40.5300 shot armour_sway_war_pig_woman_run_f0032
+40.5633 shot armour_sway_war_pig_woman_run_f0033
+40.5967 shot armour_sway_war_pig_woman_run_f0034
+40.6300 shot armour_sway_war_pig_woman_run_f0035
+40.6633 shot armour_sway_war_pig_woman_run_f0036
+40.6967 shot armour_sway_war_pig_woman_run_f0037
+40.7300 shot armour_sway_war_pig_woman_run_f0038
+40.7633 shot armour_sway_war_pig_woman_run_f0039
+40.7967 shot armour_sway_war_pig_woman_run_f0040
+40.8300 shot armour_sway_war_pig_woman_run_f0041
+40.8633 shot armour_sway_war_pig_woman_run_f0042
+40.8967 shot armour_sway_war_pig_woman_run_f0043
+40.9300 shot armour_sway_war_pig_woman_run_f0044
+40.9633 shot armour_sway_war_pig_woman_run_f0045
+40.9967 shot armour_sway_war_pig_woman_run_f0046
+41.0300 shot armour_sway_war_pig_woman_run_f0047
+41.0633 shot armour_sway_war_pig_woman_run_f0048
+41.0967 shot armour_sway_war_pig_woman_run_f0049
+41.1300 shot armour_sway_war_pig_woman_run_f0050
+41.1633 shot armour_sway_war_pig_woman_run_f0051
+41.1967 shot armour_sway_war_pig_woman_run_f0052
+41.2300 shot armour_sway_war_pig_woman_run_f0053
+41.2633 shot armour_sway_war_pig_woman_run_f0054
+41.2967 shot armour_sway_war_pig_woman_run_f0055
+41.3300 shot armour_sway_war_pig_woman_run_f0056
+41.3633 shot armour_sway_war_pig_woman_run_f0057
+41.3967 shot armour_sway_war_pig_woman_run_f0058
+41.4300 shot armour_sway_war_pig_woman_run_f0059
+41.4633 shot armour_sway_war_pig_woman_run_f0060
+41.4967 shot armour_sway_war_pig_woman_run_f0061
+41.5300 shot armour_sway_war_pig_woman_run_f0062
+41.5633 shot armour_sway_war_pig_woman_run_f0063
+41.5967 shot armour_sway_war_pig_woman_run_f0064
+41.6300 shot armour_sway_war_pig_woman_run_f0065
+41.6633 shot armour_sway_war_pig_woman_run_f0066
+41.6967 shot armour_sway_war_pig_woman_run_f0067
+41.7300 shot armour_sway_war_pig_woman_run_f0068
+41.7633 shot armour_sway_war_pig_woman_run_f0069
+41.7967 shot armour_sway_war_pig_woman_run_f0070
+41.8300 shot armour_sway_war_pig_woman_run_f0071
+41.8633 shot armour_sway_war_pig_woman_run_f0072
+41.8967 shot armour_sway_war_pig_woman_run_f0073
+41.9300 shot armour_sway_war_pig_woman_run_f0074
+41.9633 shot armour_sway_war_pig_woman_run_f0075
+41.9967 BSSwayStatus
+42.0167 BSSlomo 1
+42.0667 BSDrive 0 0 0 0
+42.8667 BSTeleport 0 0 100 0
+43.3667 BSSwayCam 150 620 190 150
+43.5667 BSMount RidingHorse
+46.5667 BSDrive 1.0 0 0 6.5
+48.5667 BSSlomo 0.04
+48.6500 shot armour_sway_war_pig_woman_gallop_f0001
+48.6833 shot armour_sway_war_pig_woman_gallop_f0002
+48.7167 shot armour_sway_war_pig_woman_gallop_f0003
+48.7500 shot armour_sway_war_pig_woman_gallop_f0004
+48.7833 shot armour_sway_war_pig_woman_gallop_f0005
+48.8167 shot armour_sway_war_pig_woman_gallop_f0006
+48.8500 shot armour_sway_war_pig_woman_gallop_f0007
+48.8833 shot armour_sway_war_pig_woman_gallop_f0008
+48.9167 shot armour_sway_war_pig_woman_gallop_f0009
+48.9500 shot armour_sway_war_pig_woman_gallop_f0010
+48.9833 shot armour_sway_war_pig_woman_gallop_f0011
+49.0167 shot armour_sway_war_pig_woman_gallop_f0012
+49.0500 shot armour_sway_war_pig_woman_gallop_f0013
+49.0833 shot armour_sway_war_pig_woman_gallop_f0014
+49.1167 shot armour_sway_war_pig_woman_gallop_f0015
+49.1500 shot armour_sway_war_pig_woman_gallop_f0016
+49.1833 shot armour_sway_war_pig_woman_gallop_f0017
+49.2167 shot armour_sway_war_pig_woman_gallop_f0018
+49.2500 shot armour_sway_war_pig_woman_gallop_f0019
+49.2833 shot armour_sway_war_pig_woman_gallop_f0020
+49.3167 shot armour_sway_war_pig_woman_gallop_f0021
+49.3500 shot armour_sway_war_pig_woman_gallop_f0022
+49.3833 shot armour_sway_war_pig_woman_gallop_f0023
+49.4167 shot armour_sway_war_pig_woman_gallop_f0024
+49.4500 shot armour_sway_war_pig_woman_gallop_f0025
+49.4833 shot armour_sway_war_pig_woman_gallop_f0026
+49.5167 shot armour_sway_war_pig_woman_gallop_f0027
+49.5500 shot armour_sway_war_pig_woman_gallop_f0028
+49.5833 shot armour_sway_war_pig_woman_gallop_f0029
+49.6167 shot armour_sway_war_pig_woman_gallop_f0030
+49.6500 shot armour_sway_war_pig_woman_gallop_f0031
+49.6833 shot armour_sway_war_pig_woman_gallop_f0032
+49.7167 shot armour_sway_war_pig_woman_gallop_f0033
+49.7500 shot armour_sway_war_pig_woman_gallop_f0034
+49.7833 shot armour_sway_war_pig_woman_gallop_f0035
+49.8167 shot armour_sway_war_pig_woman_gallop_f0036
+49.8500 shot armour_sway_war_pig_woman_gallop_f0037
+49.8833 shot armour_sway_war_pig_woman_gallop_f0038
+49.9167 shot armour_sway_war_pig_woman_gallop_f0039
+49.9500 shot armour_sway_war_pig_woman_gallop_f0040
+49.9833 shot armour_sway_war_pig_woman_gallop_f0041
+50.0167 shot armour_sway_war_pig_woman_gallop_f0042
+50.0500 shot armour_sway_war_pig_woman_gallop_f0043
+50.0833 shot armour_sway_war_pig_woman_gallop_f0044
+50.1167 shot armour_sway_war_pig_woman_gallop_f0045
+50.1500 shot armour_sway_war_pig_woman_gallop_f0046
+50.1833 shot armour_sway_war_pig_woman_gallop_f0047
+50.2167 shot armour_sway_war_pig_woman_gallop_f0048
+50.2500 shot armour_sway_war_pig_woman_gallop_f0049
+50.2833 shot armour_sway_war_pig_woman_gallop_f0050
+50.3167 shot armour_sway_war_pig_woman_gallop_f0051
+50.3500 shot armour_sway_war_pig_woman_gallop_f0052
+50.3833 shot armour_sway_war_pig_woman_gallop_f0053
+50.4167 shot armour_sway_war_pig_woman_gallop_f0054
+50.4500 shot armour_sway_war_pig_woman_gallop_f0055
+50.4833 shot armour_sway_war_pig_woman_gallop_f0056
+50.5167 shot armour_sway_war_pig_woman_gallop_f0057
+50.5500 shot armour_sway_war_pig_woman_gallop_f0058
+50.5833 shot armour_sway_war_pig_woman_gallop_f0059
+50.6167 shot armour_sway_war_pig_woman_gallop_f0060
+50.6500 shot armour_sway_war_pig_woman_gallop_f0061
+50.6833 shot armour_sway_war_pig_woman_gallop_f0062
+50.7167 shot armour_sway_war_pig_woman_gallop_f0063
+50.7500 shot armour_sway_war_pig_woman_gallop_f0064
+50.7833 shot armour_sway_war_pig_woman_gallop_f0065
+50.8167 shot armour_sway_war_pig_woman_gallop_f0066
+50.8500 shot armour_sway_war_pig_woman_gallop_f0067
+50.8833 shot armour_sway_war_pig_woman_gallop_f0068
+50.9167 shot armour_sway_war_pig_woman_gallop_f0069
+50.9500 shot armour_sway_war_pig_woman_gallop_f0070
+50.9833 shot armour_sway_war_pig_woman_gallop_f0071
+51.0167 shot armour_sway_war_pig_woman_gallop_f0072
+51.0500 shot armour_sway_war_pig_woman_gallop_f0073
+51.0833 shot armour_sway_war_pig_woman_gallop_f0074
+51.1167 shot armour_sway_war_pig_woman_gallop_f0075
+51.1500 BSSwayStatus
+51.1700 BSSlomo 1
+51.2200 BSDrive 0 0 0 0
+52.0200 BSDismount
+54.0200 BSWorn it_heather_cloak 0
+54.1200 BSSwayCam 0 0 0 0
+54.4200 quit

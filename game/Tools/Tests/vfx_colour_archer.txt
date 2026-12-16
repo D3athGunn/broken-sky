@@ -1,0 +1,247 @@
+# Every skill of the archer, each from its first moment to its last (written by Tools/VFX/make_colour_test.py; do not edit by hand).
+# Each skill on the Riftway road (camera: BSLook 165 -14), a picture every 0.12 s of its own time.
+# What to keep: BSVfxNiagara lines, every Error. Pictures: Saved/Tests/vfx_colour_archer_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name colour --test vfx_colour_archer --zone --timeout 1200 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSUIShow nameplates 0
+1.00 BSUIShow floating 0
+1.10 BSVfxShakeOn 0
+1.20 BSVfxHoldOn 0
+1.30 BSVfxCritChance 0
+1.40 BSDev goto -60000 34500 180
+1.50 BSVfxRowsOff ab_
+4.50 BSVfxNiagara -1
+# quick_shot
+4.60 BSSlomo 1
+4.70 BSCombatWatchOff
+4.80 BSCombatEscape
+4.90 BSCombatClear
+5.00 BSCombatClass cl_archer
+5.10 BSBody human m cl_archer
+5.20 BSCombatLevel 10
+5.30 BSCombatBranch a
+5.40 BSCombatHealth 999
+5.60 BSDev goto -60000 34500 180
+7.60 BSStop
+7.70 BSCombatSpawn cr_furrow_boar 2000 0
+8.70 BSCombatTargetNearest cr_furrow_boar 3000
+8.80 BSCombatFaceTarget
+8.90 BSCombatTargetHealth 9999
+9.20 BSLook 165 -14
+9.60 BSSlomo 0.1
+9.63 shot vfx_colour_archer_1_quick_shot_00_before
+9.65 BSCombatUse 1
+9.690 shot vfx_colour_archer_1_quick_shot_01_004
+9.810 shot vfx_colour_archer_1_quick_shot_02_016
+9.930 shot vfx_colour_archer_1_quick_shot_03_028
+10.050 shot vfx_colour_archer_1_quick_shot_04_040
+10.170 shot vfx_colour_archer_1_quick_shot_05_052
+10.290 shot vfx_colour_archer_1_quick_shot_06_064
+10.410 shot vfx_colour_archer_1_quick_shot_07_076
+10.530 shot vfx_colour_archer_1_quick_shot_08_088
+10.61 BSSlomo 1
+10.91 BSVfxNiagara -1
+# drawn_shot
+11.01 BSSlomo 1
+11.11 BSCombatWatchOff
+11.21 BSCombatEscape
+11.31 BSCombatClear
+11.41 BSCombatClass cl_archer
+11.51 BSBody human m cl_archer
+11.61 BSCombatLevel 10
+11.71 BSCombatBranch a
+11.81 BSCombatHealth 999
+12.01 BSDev goto -60000 34500 180
+14.01 BSStop
+14.11 BSCombatSpawn cr_furrow_boar 2000 0
+15.11 BSCombatTargetNearest cr_furrow_boar 3000
+15.21 BSCombatFaceTarget
+15.31 BSCombatTargetHealth 9999
+15.61 BSLook 165 -14
+16.01 BSSlomo 0.1
+16.04 shot vfx_colour_archer_2_drawn_shot_00_before
+16.06 BSCombatUse 2
+16.100 shot vfx_colour_archer_2_drawn_shot_01_004
+16.220 shot vfx_colour_archer_2_drawn_shot_02_016
+16.340 shot vfx_colour_archer_2_drawn_shot_03_028
+16.460 shot vfx_colour_archer_2_drawn_shot_04_040
+16.580 shot vfx_colour_archer_2_drawn_shot_05_052
+16.700 shot vfx_colour_archer_2_drawn_shot_06_064
+16.820 shot vfx_colour_archer_2_drawn_shot_07_076
+16.940 shot vfx_colour_archer_2_drawn_shot_08_088
+17.060 shot vfx_colour_archer_2_drawn_shot_09_100
+17.180 shot vfx_colour_archer_2_drawn_shot_10_112
+17.300 shot vfx_colour_archer_2_drawn_shot_11_124
+17.420 shot vfx_colour_archer_2_drawn_shot_12_136
+17.540 shot vfx_colour_archer_2_drawn_shot_13_148
+17.660 shot vfx_colour_archer_2_drawn_shot_14_160
+17.780 shot vfx_colour_archer_2_drawn_shot_15_172
+17.900 shot vfx_colour_archer_2_drawn_shot_16_184
+18.020 shot vfx_colour_archer_2_drawn_shot_17_196
+18.140 shot vfx_colour_archer_2_drawn_shot_18_208
+18.260 shot vfx_colour_archer_2_drawn_shot_19_220
+18.380 shot vfx_colour_archer_2_drawn_shot_20_232
+18.46 BSSlomo 1
+18.76 BSVfxNiagara -1
+# splitting_volley
+18.86 BSSlomo 1
+18.96 BSCombatWatchOff
+19.06 BSCombatEscape
+19.16 BSCombatClear
+19.26 BSCombatClass cl_archer
+19.36 BSBody human m cl_archer
+19.46 BSCombatLevel 10
+19.56 BSCombatBranch a
+19.66 BSCombatHealth 999
+19.86 BSDev goto -60000 34500 180
+21.86 BSStop
+21.96 BSCombatSpawn cr_furrow_boar 1200 -300
+22.06 BSCombatSpawn cr_furrow_boar 1200 0
+22.16 BSCombatSpawn cr_furrow_boar 1200 300
+23.16 BSCombatTargetNearest cr_furrow_boar 3000
+23.26 BSCombatFaceTarget
+23.36 BSCombatTargetHealth 9999
+23.66 BSLook 165 -14
+24.06 BSSlomo 0.1
+24.09 shot vfx_colour_archer_3_splitting_volley_00_before
+24.11 BSCombatUse 3
+24.150 shot vfx_colour_archer_3_splitting_volley_01_004
+24.270 shot vfx_colour_archer_3_splitting_volley_02_016
+24.390 shot vfx_colour_archer_3_splitting_volley_03_028
+24.510 shot vfx_colour_archer_3_splitting_volley_04_040
+24.630 shot vfx_colour_archer_3_splitting_volley_05_052
+24.750 shot vfx_colour_archer_3_splitting_volley_06_064
+24.870 shot vfx_colour_archer_3_splitting_volley_07_076
+24.990 shot vfx_colour_archer_3_splitting_volley_08_088
+25.07 BSSlomo 1
+25.37 BSVfxNiagara -1
+# leap_back
+25.47 BSSlomo 1
+25.57 BSCombatWatchOff
+25.67 BSCombatEscape
+25.77 BSCombatClear
+25.87 BSCombatClass cl_archer
+25.97 BSBody human m cl_archer
+26.07 BSCombatLevel 10
+26.17 BSCombatBranch a
+26.27 BSCombatHealth 999
+26.47 BSDev goto -60000 34500 180
+28.47 BSStop
+28.57 BSCombatSpawn cr_furrow_boar 250 0
+29.57 BSCombatTargetNearest cr_furrow_boar 3000
+29.67 BSCombatFaceTarget
+29.77 BSCombatTargetHealth 9999
+30.07 BSLook 165 -14
+30.47 BSSlomo 0.1
+30.50 shot vfx_colour_archer_4_leap_back_00_before
+30.52 BSCombatUse 4
+30.560 shot vfx_colour_archer_4_leap_back_01_004
+30.680 shot vfx_colour_archer_4_leap_back_02_016
+30.800 shot vfx_colour_archer_4_leap_back_03_028
+30.920 shot vfx_colour_archer_4_leap_back_04_040
+31.040 shot vfx_colour_archer_4_leap_back_05_052
+31.160 shot vfx_colour_archer_4_leap_back_06_064
+31.280 shot vfx_colour_archer_4_leap_back_07_076
+31.400 shot vfx_colour_archer_4_leap_back_08_088
+31.48 BSSlomo 1
+31.78 BSVfxNiagara -1
+# anchor_shot
+31.88 BSSlomo 1
+31.98 BSCombatWatchOff
+32.08 BSCombatEscape
+32.18 BSCombatClear
+32.28 BSCombatClass cl_archer
+32.38 BSBody human m cl_archer
+32.48 BSCombatLevel 10
+32.58 BSCombatBranch a
+32.68 BSCombatHealth 999
+32.88 BSDev goto -60000 34500 180
+34.88 BSStop
+34.98 BSCombatSpawn cr_furrow_boar 2000 0
+35.98 BSCombatTargetNearest cr_furrow_boar 3000
+36.08 BSCombatFaceTarget
+36.18 BSCombatTargetHealth 9999
+36.48 BSLook 165 -14
+36.88 BSSlomo 0.1
+36.91 shot vfx_colour_archer_5_anchor_shot_00_before
+36.93 BSCombatUse 5
+36.970 shot vfx_colour_archer_5_anchor_shot_01_004
+37.090 shot vfx_colour_archer_5_anchor_shot_02_016
+37.210 shot vfx_colour_archer_5_anchor_shot_03_028
+37.330 shot vfx_colour_archer_5_anchor_shot_04_040
+37.450 shot vfx_colour_archer_5_anchor_shot_05_052
+37.570 shot vfx_colour_archer_5_anchor_shot_06_064
+37.690 shot vfx_colour_archer_5_anchor_shot_07_076
+37.810 shot vfx_colour_archer_5_anchor_shot_08_088
+37.930 shot vfx_colour_archer_5_anchor_shot_09_100
+38.050 shot vfx_colour_archer_5_anchor_shot_10_112
+38.170 shot vfx_colour_archer_5_anchor_shot_11_124
+38.290 shot vfx_colour_archer_5_anchor_shot_12_136
+38.410 shot vfx_colour_archer_5_anchor_shot_13_148
+38.530 shot vfx_colour_archer_5_anchor_shot_14_160
+38.650 shot vfx_colour_archer_5_anchor_shot_15_172
+38.770 shot vfx_colour_archer_5_anchor_shot_16_184
+38.890 shot vfx_colour_archer_5_anchor_shot_17_196
+38.97 BSSlomo 1
+39.27 BSVfxNiagara -1
+# high_volley
+39.37 BSSlomo 1
+39.47 BSCombatWatchOff
+39.57 BSCombatEscape
+39.67 BSCombatClear
+39.77 BSCombatClass cl_archer
+39.87 BSBody human m cl_archer
+39.97 BSCombatLevel 10
+40.07 BSCombatBranch a
+40.17 BSCombatHealth 999
+40.37 BSDev goto -60000 34500 180
+42.37 BSStop
+42.47 BSCombatSpawn cr_furrow_boar 1500 -200
+42.57 BSCombatSpawn cr_furrow_boar 1500 0
+42.67 BSCombatSpawn cr_furrow_boar 1500 200
+43.67 BSCombatTargetNearest cr_furrow_boar 3000
+43.77 BSCombatFaceTarget
+43.87 BSCombatTargetHealth 9999
+44.17 BSLook 165 -14
+44.57 BSSlomo 0.1
+44.60 shot vfx_colour_archer_6_high_volley_00_before
+44.62 BSCombatUse 6
+44.660 shot vfx_colour_archer_6_high_volley_01_004
+44.780 shot vfx_colour_archer_6_high_volley_02_016
+44.900 shot vfx_colour_archer_6_high_volley_03_028
+45.020 shot vfx_colour_archer_6_high_volley_04_040
+45.140 shot vfx_colour_archer_6_high_volley_05_052
+45.260 shot vfx_colour_archer_6_high_volley_06_064
+45.380 shot vfx_colour_archer_6_high_volley_07_076
+45.500 shot vfx_colour_archer_6_high_volley_08_088
+45.620 shot vfx_colour_archer_6_high_volley_09_100
+45.740 shot vfx_colour_archer_6_high_volley_10_112
+45.860 shot vfx_colour_archer_6_high_volley_11_124
+45.980 shot vfx_colour_archer_6_high_volley_12_136
+46.100 shot vfx_colour_archer_6_high_volley_13_148
+46.220 shot vfx_colour_archer_6_high_volley_14_160
+46.340 shot vfx_colour_archer_6_high_volley_15_172
+46.460 shot vfx_colour_archer_6_high_volley_16_184
+46.580 shot vfx_colour_archer_6_high_volley_17_196
+46.700 shot vfx_colour_archer_6_high_volley_18_208
+46.820 shot vfx_colour_archer_6_high_volley_19_220
+46.940 shot vfx_colour_archer_6_high_volley_20_232
+47.060 shot vfx_colour_archer_6_high_volley_21_244
+47.180 shot vfx_colour_archer_6_high_volley_22_256
+47.300 shot vfx_colour_archer_6_high_volley_23_268
+47.420 shot vfx_colour_archer_6_high_volley_24_280
+47.540 shot vfx_colour_archer_6_high_volley_25_292
+47.660 shot vfx_colour_archer_6_high_volley_26_304
+47.780 shot vfx_colour_archer_6_high_volley_27_316
+47.900 shot vfx_colour_archer_6_high_volley_28_328
+47.98 BSSlomo 1
+48.28 BSVfxNiagara -1
+48.48 BSVfxShakeOn 1
+48.58 BSVfxHoldOn 1
+48.68 BSVfxRowsOff none
+48.78 BSUIShow nameplates 1
+48.88 BSUIShow floating 1
+49.38 quit

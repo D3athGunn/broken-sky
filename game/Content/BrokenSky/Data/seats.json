@@ -1,0 +1,680 @@
+{
+ "about": "Where a body can sit, zone centimetres (X east, Y south), yaw in degrees (0 looks east, 90 south). cm: where the body stands and sits, in front of the seat's middle line; yaw: the way it faces, its back to the seat; seat_height_cm: the seat's top above the ground there; seat_cm: the middle of the seat under it; on: the thing that is the seat (two spots on a bench, twelve on the fountain's ring). Written by Tools/Quests/sync_data.py from the layouts' seat_spots; change those, not this.",
+ "seats": [
+  {
+   "id": "bench_1_a",
+   "kind": "bench",
+   "on": "bench_1",
+   "cm": [
+    -138597.3,
+    49124.1
+   ],
+   "yaw": 90.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138597.3,
+    49081.6
+   ]
+  },
+  {
+   "id": "bench_1_b",
+   "kind": "bench",
+   "on": "bench_1",
+   "cm": [
+    -138513.3,
+    49124.1
+   ],
+   "yaw": 90.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138513.3,
+    49081.6
+   ]
+  },
+  {
+   "id": "bench_2_a",
+   "kind": "bench",
+   "on": "bench_2",
+   "cm": [
+    -137912.5,
+    51708.0
+   ],
+   "yaw": 180.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -137870.0,
+    51708.0
+   ]
+  },
+  {
+   "id": "bench_2_b",
+   "kind": "bench",
+   "on": "bench_2",
+   "cm": [
+    -137912.5,
+    51792.0
+   ],
+   "yaw": 180.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -137870.0,
+    51792.0
+   ]
+  },
+  {
+   "id": "bench_3_a",
+   "kind": "bench",
+   "on": "bench_3",
+   "cm": [
+    -140611.1,
+    52173.0
+   ],
+   "yaw": 5.7,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -140653.4,
+    52168.8
+   ]
+  },
+  {
+   "id": "bench_3_b",
+   "kind": "bench",
+   "on": "bench_3",
+   "cm": [
+    -140602.7,
+    52089.4
+   ],
+   "yaw": 5.7,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -140645.0,
+    52085.2
+   ]
+  },
+  {
+   "id": "bench_4_a",
+   "kind": "bench",
+   "on": "bench_4",
+   "cm": [
+    -138885.7,
+    52195.1
+   ],
+   "yaw": -45.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138915.8,
+    52225.2
+   ]
+  },
+  {
+   "id": "bench_4_b",
+   "kind": "bench",
+   "on": "bench_4",
+   "cm": [
+    -138945.1,
+    52135.7
+   ],
+   "yaw": -45.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138975.2,
+    52165.8
+   ]
+  },
+  {
+   "id": "bench_5_a",
+   "kind": "bench",
+   "on": "bench_5",
+   "cm": [
+    -138945.1,
+    51364.3
+   ],
+   "yaw": 45.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138975.2,
+    51334.2
+   ]
+  },
+  {
+   "id": "bench_5_b",
+   "kind": "bench",
+   "on": "bench_5",
+   "cm": [
+    -138885.7,
+    51304.9
+   ],
+   "yaw": 45.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138915.8,
+    51274.8
+   ]
+  },
+  {
+   "id": "bench_6_a",
+   "kind": "bench",
+   "on": "bench_6",
+   "cm": [
+    -136274.0,
+    51764.4
+   ],
+   "yaw": 160.7,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -136233.9,
+    51750.4
+   ]
+  },
+  {
+   "id": "bench_6_b",
+   "kind": "bench",
+   "on": "bench_6",
+   "cm": [
+    -136246.2,
+    51843.7
+   ],
+   "yaw": 160.7,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -136206.1,
+    51829.6
+   ]
+  },
+  {
+   "id": "fountain_seat_01",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138155.0,
+    51750.0
+   ],
+   "yaw": 0.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138197.5,
+    51750.0
+   ]
+  },
+  {
+   "id": "fountain_seat_02",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138201.2,
+    51922.5
+   ],
+   "yaw": 30.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138238.0,
+    51901.2
+   ]
+  },
+  {
+   "id": "fountain_seat_03",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138327.5,
+    52048.8
+   ],
+   "yaw": 60.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138348.8,
+    52012.0
+   ]
+  },
+  {
+   "id": "fountain_seat_04",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138500.0,
+    52095.0
+   ],
+   "yaw": 90.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138500.0,
+    52052.5
+   ]
+  },
+  {
+   "id": "fountain_seat_05",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138672.5,
+    52048.8
+   ],
+   "yaw": 120.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138651.2,
+    52012.0
+   ]
+  },
+  {
+   "id": "fountain_seat_06",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138798.8,
+    51922.5
+   ],
+   "yaw": 150.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138762.0,
+    51901.2
+   ]
+  },
+  {
+   "id": "fountain_seat_07",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138845.0,
+    51750.0
+   ],
+   "yaw": 180.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138802.5,
+    51750.0
+   ]
+  },
+  {
+   "id": "fountain_seat_08",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138798.8,
+    51577.5
+   ],
+   "yaw": -150.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138762.0,
+    51598.8
+   ]
+  },
+  {
+   "id": "fountain_seat_09",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138672.5,
+    51451.2
+   ],
+   "yaw": -120.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138651.2,
+    51488.0
+   ]
+  },
+  {
+   "id": "fountain_seat_10",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138500.0,
+    51405.0
+   ],
+   "yaw": -90.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138500.0,
+    51447.5
+   ]
+  },
+  {
+   "id": "fountain_seat_11",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138327.5,
+    51451.2
+   ],
+   "yaw": -60.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138348.8,
+    51488.0
+   ]
+  },
+  {
+   "id": "fountain_seat_12",
+   "kind": "fountain ledge",
+   "on": "fountain_seat",
+   "cm": [
+    -138201.2,
+    51577.5
+   ],
+   "yaw": -30.0,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -138238.0,
+    51598.8
+   ]
+  },
+  {
+   "id": "hc_bench_1_a",
+   "kind": "bench",
+   "on": "hc_bench_1",
+   "cm": [
+    88626.6,
+    -40966.5
+   ],
+   "yaw": 112.4,
+   "seat_height_cm": 48.0,
+   "seat_cm": [
+    88642.8,
+    -41005.8
+   ]
+  },
+  {
+   "id": "hc_bench_1_b",
+   "kind": "bench",
+   "on": "hc_bench_1",
+   "cm": [
+    88709.9,
+    -40932.3
+   ],
+   "yaw": 112.4,
+   "seat_height_cm": 48.0,
+   "seat_cm": [
+    88726.0,
+    -40971.6
+   ]
+  },
+  {
+   "id": "hc_bench_2_a",
+   "kind": "bench",
+   "on": "hc_bench_2",
+   "cm": [
+    87190.7,
+    -40779.4
+   ],
+   "yaw": 83.4,
+   "seat_height_cm": 54.0,
+   "seat_cm": [
+    87185.8,
+    -40821.6
+   ]
+  },
+  {
+   "id": "hc_bench_2_b",
+   "kind": "bench",
+   "on": "hc_bench_2",
+   "cm": [
+    87280.1,
+    -40789.7
+   ],
+   "yaw": 83.4,
+   "seat_height_cm": 48.0,
+   "seat_cm": [
+    87275.2,
+    -40831.9
+   ]
+  },
+  {
+   "id": "hc_bench_3_a",
+   "kind": "bench",
+   "on": "hc_bench_3",
+   "cm": [
+    86394.1,
+    -36249.8
+   ],
+   "yaw": 299.9,
+   "seat_height_cm": 48.0,
+   "seat_cm": [
+    86372.9,
+    -36213.0
+   ]
+  },
+  {
+   "id": "hc_bench_3_b",
+   "kind": "bench",
+   "on": "hc_bench_3",
+   "cm": [
+    86316.1,
+    -36294.7
+   ],
+   "yaw": 299.9,
+   "seat_height_cm": 54.0,
+   "seat_cm": [
+    86294.9,
+    -36257.8
+   ]
+  },
+  {
+   "id": "hc_bench_4_a",
+   "kind": "bench",
+   "on": "hc_bench_4",
+   "cm": [
+    90591.1,
+    -36678.2
+   ],
+   "yaw": 230.5,
+   "seat_height_cm": 54.0,
+   "seat_cm": [
+    90618.2,
+    -36645.4
+   ]
+  },
+  {
+   "id": "hc_bench_4_b",
+   "kind": "bench",
+   "on": "hc_bench_4",
+   "cm": [
+    90521.7,
+    -36620.9
+   ],
+   "yaw": 230.5,
+   "seat_height_cm": 48.0,
+   "seat_cm": [
+    90548.8,
+    -36588.1
+   ]
+  },
+  {
+   "id": "hc_bench_5_a",
+   "kind": "bench",
+   "on": "hc_bench_5",
+   "cm": [
+    87662.9,
+    -35944.0
+   ],
+   "yaw": 286.4,
+   "seat_height_cm": 48.0,
+   "seat_cm": [
+    87650.9,
+    -35903.2
+   ]
+  },
+  {
+   "id": "hc_bench_5_b",
+   "kind": "bench",
+   "on": "hc_bench_5",
+   "cm": [
+    87576.6,
+    -35969.5
+   ],
+   "yaw": 286.4,
+   "seat_height_cm": 48.0,
+   "seat_cm": [
+    87564.6,
+    -35928.7
+   ]
+  },
+  {
+   "id": "hc_bench_6_a",
+   "kind": "bench",
+   "on": "hc_bench_6",
+   "cm": [
+    86271.1,
+    -39471.0
+   ],
+   "yaw": 32.7,
+   "seat_height_cm": 48.0,
+   "seat_cm": [
+    86235.4,
+    -39494.0
+   ]
+  },
+  {
+   "id": "hc_bench_6_b",
+   "kind": "bench",
+   "on": "hc_bench_6",
+   "cm": [
+    86319.7,
+    -39546.7
+   ],
+   "yaw": 32.7,
+   "seat_height_cm": 48.0,
+   "seat_cm": [
+    86284.0,
+    -39569.7
+   ]
+  },
+  {
+   "id": "hc_fountain_seat_1",
+   "kind": "bench",
+   "on": "hc_fountain_rim",
+   "cm": [
+    88575.3,
+    -38430.9
+   ],
+   "yaw": 324.7,
+   "seat_height_cm": 46.0,
+   "seat_cm": [
+    88540.7,
+    -38406.3
+   ]
+  },
+  {
+   "id": "hc_fountain_seat_2",
+   "kind": "bench",
+   "on": "hc_fountain_rim",
+   "cm": [
+    88348.5,
+    -38573.4
+   ],
+   "yaw": 279.7,
+   "seat_height_cm": 46.0,
+   "seat_cm": [
+    88341.4,
+    -38531.5
+   ]
+  },
+  {
+   "id": "hc_fountain_seat_3",
+   "kind": "bench",
+   "on": "hc_fountain_rim",
+   "cm": [
+    88087.4,
+    -38513.9
+   ],
+   "yaw": 234.7,
+   "seat_height_cm": 46.0,
+   "seat_cm": [
+    88111.9,
+    -38479.2
+   ]
+  },
+  {
+   "id": "hc_fountain_seat_4",
+   "kind": "bench",
+   "on": "hc_fountain_rim",
+   "cm": [
+    87944.8,
+    -38287.1
+   ],
+   "yaw": 189.7,
+   "seat_height_cm": 46.0,
+   "seat_cm": [
+    87986.7,
+    -38279.9
+   ]
+  },
+  {
+   "id": "hc_fountain_seat_5",
+   "kind": "bench",
+   "on": "hc_fountain_rim",
+   "cm": [
+    88004.4,
+    -38025.9
+   ],
+   "yaw": 144.7,
+   "seat_height_cm": 46.0,
+   "seat_cm": [
+    88039.0,
+    -38050.5
+   ]
+  },
+  {
+   "id": "hc_fountain_seat_6",
+   "kind": "bench",
+   "on": "hc_fountain_rim",
+   "cm": [
+    88231.2,
+    -37883.3
+   ],
+   "yaw": 99.7,
+   "seat_height_cm": 46.0,
+   "seat_cm": [
+    88238.3,
+    -37925.2
+   ]
+  },
+  {
+   "id": "hc_fountain_seat_7",
+   "kind": "bench",
+   "on": "hc_fountain_rim",
+   "cm": [
+    88492.3,
+    -37942.9
+   ],
+   "yaw": 54.7,
+   "seat_height_cm": 46.0,
+   "seat_cm": [
+    88467.7,
+    -37977.6
+   ]
+  },
+  {
+   "id": "hc_fountain_seat_8",
+   "kind": "bench",
+   "on": "hc_fountain_rim",
+   "cm": [
+    88634.9,
+    -38169.7
+   ],
+   "yaw": 9.7,
+   "seat_height_cm": 46.0,
+   "seat_cm": [
+    88593.0,
+    -38176.8
+   ]
+  },
+  {
+   "id": "tibbets_bench_b",
+   "kind": "bench",
+   "on": "tibbets_bench",
+   "cm": [
+    -22277.6,
+    21318.4
+   ],
+   "yaw": 71.9,
+   "seat_height_cm": 49.6,
+   "seat_cm": [
+    -22290.8,
+    21278.0
+   ]
+  }
+ ]
+}

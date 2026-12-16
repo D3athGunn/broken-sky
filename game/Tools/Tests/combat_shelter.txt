@@ -1,0 +1,33 @@
+# The shelter (the playtest of the packaged build, 22 Nov 2026, its item 2): "A creature attacks behind a loading
+# screen, and the title is no shelter." While a loading screen or the title hides the world, no creature begins a blow,
+# a charge or a cast on the player's hero, he takes no damage and nothing begins a fight with him (FBSShelter); when
+# the screen lifts, those already fighting him go on and the others start fresh.
+# The admin panel's move into the Barley Field, among its boars, with the loading screen on as in a person's game
+# (-BSLoading): BSCombatExpectSpared, asked under the screen, says in the frame it lifts that his health is unchanged.
+# About 65 seconds on L_Zone (the first screen of the run is left to lift before the panel is opened).
+# Run: python Tools/run_batch.py --name shelter --test combat_shelter --zone --loading --timeout 900 --keep "BSCombatExpect|Shelter:|BSDevClick|BSDevExpect|BSCombatStatus|BSWhere|begins|rush"
+# Read: "BSCombatExpectSpared: the screen lifted after N s; <hero>'s health H when asked, H now, out of a fight: yes"
+# with the two boars 3 m off; a "Shelter: ... takes nothing" line is a blow refused under it (none is needed); after
+# the lift "BSCombatExpectFight 1: ... in a fight: yes" (the boars start fresh).
+1.0 BSCombatLog 1
+2.0 BSCombatLevel 4
+2.5 BSCombatHealth 200
+40.0 BSWhere
+40.2 BSCombatStatus
+41.0 BSUIKey F1
+42.0 BSDevExpect panel 1
+41.6 BSDevClick Places
+42.1 BSDevExpect page Places
+42.5 BSDevClick Highcrown court
+# Two boars made 3 m from him while the screen is still up (the first run of this test, 23:30 UTC, met none in reach):
+# they begin nothing on him under it, and start fresh once it lifts.
+46.0 BSWhere
+46.1 BSCombatSpawn cr_furrow_boar 300 -60
+46.2 BSCombatSpawn cr_furrow_boar 300 60
+46.5 BSCombatExpectSpared 30
+46.7 shot combat_shelter_01_under_the_screen
+61.0 BSCombatExpectFight 1
+62.0 BSCombatStatus
+62.1 BSWhere
+62.4 shot combat_shelter_02_after_the_screen
+64.0 quit

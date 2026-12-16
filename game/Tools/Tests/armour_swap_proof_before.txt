@@ -1,0 +1,63 @@
+# armour-swap-light-001: the proof's BEFORE pictures. Written by game/Tools/Items/make_swap_proof.py: do not edit by hand.
+# It ran on the game of 8 Dec 2026 before the swap (main at 732cae14c, bs.NewHeroes off): a new Knight in no armour,
+# the traders' wares and the two quests' rewards of that day. The same steps and cameras as armour_swap_proof.
+# TEST COMMANDS a player does not have: BSCombatClass, BSCombatLevel, BSDev, BSCombatWatch, BSNpcGoto, BSQuest*, BSBag*.
+# L_Zone is built on the machine and is not in Git. About 50 seconds of game time; nine pictures (after the swap two
+# more, of the character window alone: the longest name in every place, then three rows taken off by a right click).
+# Run: python Tools/run_batch.py --name armour_swap_proof_before --test armour_swap_proof_before --zone --timeout 420 --keep "BSGear|BSUIState|BSQuest|rror" --last 40
+#! -Extra -BSSaveSlot=Test_armour_swap_proof_before
+1.00 BSUIScale 1.0
+1.10 BSUIHelpForget 0
+1.20 BSAIOnline 0
+1.30 BSQuestReset
+1.60 BSCombatClass cl_knight
+2.00 BSCombatLevel 6
+2.20 BSBagMoneySet 200
+# ---- 1. a start set: a new Knight, from the front and from behind, and his character window
+2.40 BSDev goto -60000 34500 180
+3.60 BSLook 180 -6
+4.00 BSGear
+4.20 BSCombatWatch player 330 0 -3
+6.20 shot armour_swap_proof_before_start_knight_front
+7.20 BSCombatWatch player 330 155 -3
+8.70 shot armour_swap_proof_before_start_knight_back
+9.70 BSCombatWatchOff
+10.10 BSUIWindow character 1
+11.60 shot armour_swap_proof_before_start_knight_window
+12.60 BSUIWindow character 0
+# ---- 2. the traders' shelves: Orelle in Dawnglade, Quillane at Highcrown's Gate Court; first page and last
+13.00 BSNpcGoto orelle 280
+19.00 BSNpcTalk orelle
+20.50 BSUIState
+20.90 shot armour_swap_proof_before_shelf_orelle
+21.90 BSUIWheel vendor 0.5 0.4 -30
+22.90 BSUIState
+23.30 shot armour_swap_proof_before_shelf_orelle_end
+24.30 BSUIKey Escape
+24.70 BSNpcBye 0
+25.10 BSNpcGoto quillane 280
+31.10 BSNpcTalk quillane
+32.60 BSUIState
+33.00 shot armour_swap_proof_before_shelf_quillane
+34.00 BSUIWheel vendor 0.5 0.4 -30
+35.00 BSUIState
+35.40 shot armour_swap_proof_before_shelf_quillane_end
+36.40 BSUIKey Escape
+36.80 BSNpcBye 0
+# ---- 3. a quest reward: the hand-in windows of Home Before Dark and Thin the Rim
+37.20 BSQuestStart q_home_before_dark
+37.50 BSQuestFinish q_home_before_dark
+37.80 BSQuestShow q_home_before_dark handin
+38.70 BSUIState
+39.10 shot armour_swap_proof_before_reward_home_before_dark
+40.10 BSQuestComplete 1
+40.70 BSQuestStart q_thin_the_rim
+41.00 BSQuestFinish q_thin_the_rim
+41.30 BSQuestShow q_thin_the_rim handin
+42.20 BSUIState
+42.60 shot armour_swap_proof_before_reward_thin_the_rim
+43.60 BSQuestComplete 1
+44.20 BSQuestReset
+44.60 BSSaveWipe
+44.80 BSSaveSlot none
+45.20 quit

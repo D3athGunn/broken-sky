@@ -1,0 +1,132 @@
+0.3    BSUIScale 1.0
+0.5    BSUIShow all 0
+0.8    BSCombatClass cl_knight
+0.9    BSBody human m cl_knight
+1.2    BSAIClear
+1.4    BSGraphicsPreset 3
+1.7    fx.EnableNiagaraLightRendering
+1.8    r.Streaming.PoolSize
+1.9    r.Shadow.Virtual.MaxPhysicalPages
+2.0    r.LumenScene.SurfaceCache.AtlasSize
+2.1    D3D12.ResidencyDebugBudgetMB
+2.2    r.Streaming.PoolSize 150
+2.3    r.Shadow.Virtual.MaxPhysicalPages 1024
+2.4    r.LumenScene.SurfaceCache.AtlasSize 1024
+2.5    D3D12.ResidencyDebugBudgetMB 2200
+2.6    r.Streaming.PoolSize
+2.7    r.Shadow.Virtual.MaxPhysicalPages
+2.8    r.LumenScene.SurfaceCache.AtlasSize
+2.9    D3D12.ResidencyDebugBudgetMB
+3.0    BSAITeleportXY -137300 53000
+3.4    BSAIFace 180
+5.0    BSLook 180 -12
+20.0   shot l7q_sun_ref
+21.0   stat unit
+24.0   shot l7q_sun_unit
+24.5   stat unit
+69.0   BSWhere
+69.2   BSAITeleportXY -137300 53000
+69.4   BSAIFace 180
+69.7   BSLook 180 -12
+70.4   shot l7q_sun_p0_y180_a
+70.7   shot l7q_sun_p0_y180_b
+71.0   BSLook 150 -12
+71.7   shot l7q_sun_p0_y150_a
+72.0   shot l7q_sun_p0_y150_b
+72.3   BSLook 210 -12
+73.0   shot l7q_sun_p0_y210_a
+73.3   shot l7q_sun_p0_y210_b
+73.6   BSLook 240 -12
+74.3   shot l7q_sun_p0_y240_a
+74.6   shot l7q_sun_p0_y240_b
+74.9   BSLook 120 -12
+75.6   shot l7q_sun_p0_y120_a
+75.9   shot l7q_sun_p0_y120_b
+76.1   BSAITeleportXY -137300 53300
+76.3   BSAIFace 180
+76.6   BSLook 180 -12
+77.3   shot l7q_sun_p1_y180_a
+77.6   shot l7q_sun_p1_y180_b
+77.9   BSLook 150 -12
+78.6   shot l7q_sun_p1_y150_a
+78.9   shot l7q_sun_p1_y150_b
+79.2   BSLook 210 -12
+79.9   shot l7q_sun_p1_y210_a
+80.2   shot l7q_sun_p1_y210_b
+80.5   BSLook 240 -12
+81.2   shot l7q_sun_p1_y240_a
+81.5   shot l7q_sun_p1_y240_b
+81.8   BSLook 120 -12
+82.5   shot l7q_sun_p1_y120_a
+82.8   shot l7q_sun_p1_y120_b
+83.0   BSAITeleportXY -137300 52700
+83.2   BSAIFace 180
+83.5   BSLook 180 -12
+84.2   shot l7q_sun_p2_y180_a
+84.5   shot l7q_sun_p2_y180_b
+84.8   BSLook 150 -12
+85.5   shot l7q_sun_p2_y150_a
+85.8   shot l7q_sun_p2_y150_b
+86.1   BSLook 210 -12
+86.8   shot l7q_sun_p2_y210_a
+87.1   shot l7q_sun_p2_y210_b
+87.4   BSLook 240 -12
+88.1   shot l7q_sun_p2_y240_a
+88.4   shot l7q_sun_p2_y240_b
+88.7   BSLook 120 -12
+89.4   shot l7q_sun_p2_y120_a
+89.7   shot l7q_sun_p2_y120_b
+116.6  BSWhere
+116.8  BSAITeleportXY -137300 53000
+117.0  BSAIFace 180
+117.3  BSLook 180 -12
+118.0  shot l7q_shade_p0_y180_a
+118.3  shot l7q_shade_p0_y180_b
+118.6  BSLook 150 -12
+119.3  shot l7q_shade_p0_y150_a
+119.6  shot l7q_shade_p0_y150_b
+119.9  BSLook 210 -12
+120.6  shot l7q_shade_p0_y210_a
+120.9  shot l7q_shade_p0_y210_b
+121.2  BSLook 240 -12
+121.9  shot l7q_shade_p0_y240_a
+122.2  shot l7q_shade_p0_y240_b
+122.5  BSLook 120 -12
+123.2  shot l7q_shade_p0_y120_a
+123.5  shot l7q_shade_p0_y120_b
+123.7  BSAITeleportXY -137300 53300
+123.9  BSAIFace 180
+124.2  BSLook 180 -12
+124.9  shot l7q_shade_p1_y180_a
+125.2  shot l7q_shade_p1_y180_b
+125.5  BSLook 150 -12
+126.2  shot l7q_shade_p1_y150_a
+126.5  shot l7q_shade_p1_y150_b
+126.8  BSLook 210 -12
+127.5  shot l7q_shade_p1_y210_a
+127.8  shot l7q_shade_p1_y210_b
+128.1  BSLook 240 -12
+128.8  shot l7q_shade_p1_y240_a
+129.1  shot l7q_shade_p1_y240_b
+129.4  BSLook 120 -12
+130.1  shot l7q_shade_p1_y120_a
+130.4  shot l7q_shade_p1_y120_b
+130.6  BSAITeleportXY -137300 52700
+130.8  BSAIFace 180
+131.1  BSLook 180 -12
+131.8  shot l7q_shade_p2_y180_a
+132.1  shot l7q_shade_p2_y180_b
+132.4  BSLook 150 -12
+133.1  shot l7q_shade_p2_y150_a
+133.4  shot l7q_shade_p2_y150_b
+133.7  BSLook 210 -12
+134.4  shot l7q_shade_p2_y210_a
+134.7  shot l7q_shade_p2_y210_b
+135.0  BSLook 240 -12
+135.7  shot l7q_shade_p2_y240_a
+136.0  shot l7q_shade_p2_y240_b
+136.3  BSLook 120 -12
+137.0  shot l7q_shade_p2_y120_a
+137.3  shot l7q_shade_p2_y120_b
+138.3  BSLight
+138.8  quit

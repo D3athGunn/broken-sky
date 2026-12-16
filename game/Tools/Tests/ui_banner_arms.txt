@@ -1,0 +1,35 @@
+# The same two faces of a pole, the gold borders, the terrace and Dawnglade. No change to the clock.
+#! -Extra -RenderOffscreen
+#! -Extra -BSSaveSlot=Test_AstraCloth
+0.3 BSUIShow all 0
+0.5 BSAIOnline 0
+1.0 BSAITeleportXY -138200 53300
+1.7 BSPhotoCamOver -138556 53984 420 0 0 0 45
+1.8 BSPhotoLookAtOver -137830 54560 330 0.5 0.5
+5.5 shot arms_dawnglade
+6.1 BSPhotoCamOver -137130 55000 420 0 0 0 45
+6.2 BSPhotoLookAtOver -137830 54560 330 0.5 0.5
+8.1 shot arms_village_back
+8.5 BSPhotoOff
+9.1 BSTeleport 90660 -38757 17550 -13
+9.5 BSPhotoCam 89650 -38528 17854 -13 0 0 57
+9.6 BSPhotoLookAt 91310 -38915 17860 0.5 0.5
+14.5 shot arms_pair
+15.0 BSPhotoCam 90100 -39282 17835 -13 0 0 57
+15.1 BSPhotoLookAt 91173 -39527 17900 0.5 0.5
+16.8 shot arms_approach
+17.6 shot arms_wind
+18.2 BSPhotoCam 92006 -39716 17935 167 0 0 64
+18.3 BSPhotoLookAt 91173 -39527 17900 0.5 0.5
+19.9 shot arms_reverse
+20.4 BSPhotoCam 90210 -39306 17936 -13 0 0 32
+20.5 BSPhotoLookAt 91173 -39527 17936 0.5 0.5
+22.5 shot arms_detail
+23.1 BSPhotoOff
+23.5 BSTeleport 97600 -44750 20550 5
+24.2 BSPhotoCam 97300 -44820 20210 5 0 0 70
+24.3 BSPhotoLookAt 98573 -44706 20230 0.5 0.5
+28.5 shot arms_terrace
+28.9 BSPhotoOff
+29.4 BSSaveWipe
+30.0 quit

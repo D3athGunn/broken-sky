@@ -1,0 +1,144 @@
+# Run: python Tools/run_batch.py --name shell_choose --test quests_shell_choose --zone --timeout 600 --keep "BSShell|BSCamPress|BSCamRelease|BSUIClick|BSUIExpect|BSQuestExpect|Quests:|Interface: the banner" --last 110
+#! -Extra -BSSaveSlot=Test_shell_choose
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSQuestReset
+1.6 BSCombatClass cl_ranger
+1.8 BSCombatLevel 7
+2.0 BSQuestHoldCredits 1
+2.2 BSBagMoney 80
+2.3 BSShellWait 90
+2.4 BSNpcGoto npc_tam_quickley 200
+4.0 BSShellExpectLook 0
+# 1. the mouse
+4.4 BSShellPlay
+11.8 shot shell_c01_choose_a_cup
+# (two other banners ask for the line's place, one after the other: they wait for it and the line stays)
+12.2 BSUIBanner Elsewhere: Another Title
+12.8 BSUIExpect banner Choose_a_cup
+14.4 BSUIBanner Elsewhere: A Third Title
+15.0 BSUIExpect banner Choose_a_cup
+18.4 BSShellExpectChoosing 6
+18.6 shot shell_c02_the_line_stays
+18.8 BSShellPoint 1 0.6
+19.8 BSShellExpectLit 1
+20.0 shot shell_c03_pointer_on_the_left_cup
+20.2 BSShellPoint 3 0.6
+21.2 BSShellExpectLit 3
+21.4 BSShellPoint 0 0.5
+22.2 BSShellExpectLit 0
+22.4 BSShellPoint 2 0.5
+23.2 BSShellExpectLit 2
+23.4 shot shell_c04_pointer_on_the_middle_cup
+23.6 BSShellPress 2 left
+24.2 BSShellExpectPicked 2 mouse
+24.4 BSUIExpect banner Empty!
+24.6 shot shell_c05_chosen_by_a_click
+28.4 BSShellExpectIdle
+28.6 BSShellExpect 1 10
+# 2. the keys that turn and step, and Interact
+29.0 BSShellPlay
+# (the later of the two banners that waited shows now that "Empty!" has gone)
+29.6 BSUIExpect banner A_Third_Title
+36.6 BSShellExpectChoosing 0
+36.8 BSShellExpectLit 0
+37.0 BSUIKey D
+37.4 BSShellExpectLit 2
+37.6 BSUIKey D
+38.0 BSShellExpectLit 3
+38.2 shot shell_c06_keys_on_the_right_cup
+38.4 BSUIKey D
+38.8 BSShellExpectLit 3
+39.0 BSUIKey A
+39.4 BSShellExpectLit 2
+39.6 BSUIKey Q
+40.0 BSShellExpectLit 1
+40.2 BSUIKey F
+40.8 BSShellExpectPicked 1 interact
+41.2 shot shell_c07_chosen_by_a_key
+45.0 BSShellExpectIdle
+45.2 BSShellExpect 2 20
+# 3. a number key
+45.6 BSShellPlay
+53.2 BSShellExpectChoosing 0
+53.4 BSUIKey Three
+54.0 BSShellExpectPicked 3 number
+58.2 BSShellExpectIdle
+58.4 BSShellExpect 3 30
+# 4. presses beside the cups: nothing chosen, the picture and the hero hold still
+58.8 BSShellPlay
+60.4 BSCamPress left 300 300
+60.7 BSCamRelease left
+61.0 BSCamPress right 300 300
+61.4 BSShellExpectStill 2
+61.6 BSCamRelease right
+66.4 BSShellExpectChoosing 0
+66.6 BSCamPress left 300 300
+66.9 BSCamRelease left
+67.2 BSCamPress right 420 300
+67.6 BSShellExpectStill 4
+67.8 BSCamRelease right
+68.2 BSShellExpectChoosing 0
+# (the game's menu over the table: it has the pointer and Escape first, the round's layer takes no press, no cup is chosen)
+68.3 BSUIWindow menu 1
+68.7 BSShellExpectOver menu
+68.8 shot shell_c07b_the_menu_over_the_table
+69.2 BSUIClick pause 0.5 0.446
+69.8 BSShellExpectOver settings
+70.0 BSUIKey Escape
+70.5 BSShellExpectOver menu
+70.7 BSShellPress 1 left
+71.3 BSShellExpectStill 4 1
+71.5 BSUIKey Escape
+72.0 BSShellExpectOver none
+72.2 BSShellExpectChoosing 0
+72.4 BSShellPress 1 right
+73.0 BSShellExpectPicked 1 mouse
+77.2 BSShellExpectIdle
+77.4 BSShellExpect 4 40
+# 5. Escape while the round waits
+77.8 BSShellPlay
+85.4 BSShellExpectChoosing 0
+85.6 BSUIKey Escape
+86.6 BSShellExpectIdle
+86.8 BSShellExpect 5 50
+87.0 BSQuestExpectSilver 30
+# 6. presses that must not count
+87.4 BSShellPlay
+90.4 BSShellPress 2 left
+95.0 BSShellExpectChoosing 0
+95.2 BSUIKey Three
+95.2 BSShellPress 1 left
+95.8 BSShellExpectPicked 1 mouse
+96.0 BSShellPress 3 left
+96.0 BSUIKey Two
+96.6 BSShellExpectPicked 1 mouse
+100.2 BSShellExpectIdle
+100.4 BSShellExpect 6 60
+# 7. the interface a quarter larger
+100.8 BSUIScale 1.25
+101.2 BSShellPlay
+108.8 BSShellExpectChoosing 0
+109.0 BSShellPress 1 left -1.3
+109.6 BSShellExpectChoosing 0
+109.7 shot shell_c08_a_larger_interface
+109.9 BSShellPress 3 left 0.9
+110.5 BSShellExpectPicked 3 mouse
+114.7 BSShellExpectIdle
+114.9 BSShellExpect 7 70
+115.1 BSUIScale 1.0
+115.3 BSQuestExpectSilver 10
+# 8. the picture closed under the round
+115.7 BSShellPlay
+123.3 BSShellExpectChoosing 0
+123.5 BSShellDropLayer
+# (a number key in the same moment chooses nothing: no "Empty!" follows, checked at 125.7)
+123.5 BSUIKey Three
+124.3 BSShellExpectIdle
+124.5 BSShellExpect 8 80
+124.7 BSQuestExpectSilver 0
+125.7 BSUIExpect banner none
+126.1 BSNpcStatus 0
+126.5 quit

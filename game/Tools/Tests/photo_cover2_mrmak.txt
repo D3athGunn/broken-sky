@@ -1,0 +1,85 @@
+0.5 BSUIScale 1.0
+1.0 BSCombatClass cl_knight
+# ---- c1 a draconid knight on the white stag at a gallop on the Riftway
+3.00 BSPhotoFreeze 0
+3.05 BSStop
+3.10 BSDismount
+3.60 BSBody draconid m cl_knight
+4.10 BSAITeleportXY -60000 34500
+4.30 BSAIFace -13.8
+4.50 BSMount WhiteStag
+7.00 BSDrive 1 0 0 8
+7.00 BSPhotoFreezeIn 4.0
+11.60 BSWhere
+11.80 BSPhotoCamLooking 201.2 -3 700 40 0
+11.90 BSPhotoLookAtHero 0 0.42 0.56
+12.00 BSPhotoDof 0 2.8 36
+12.30 BSPhotoShot cover2_c1_draconid_stag_a -1 0
+15.80 BSPhotoCamLooking 131.2 -3 700 40 0
+15.90 BSPhotoLookAtHero 0 0.58 0.56
+16.00 BSPhotoDof 0 2.8 36
+16.30 BSPhotoShot cover2_c1_draconid_stag_b -1 0
+19.80 BSPhotoCamLooking 76.2 -2 1000 38 0
+19.90 BSPhotoLookAtHero 0 0.45 0.58
+20.00 BSPhotoDof 0 2.8 36
+20.30 BSPhotoShot cover2_c1_draconid_stag_side -1 0
+# ---- c2 an orc on the war boar at a gallop out of Dawnglade
+24.80 BSPhotoFreeze 0
+24.85 BSStop
+24.90 BSDismount
+25.40 BSBody orc m cl_knight
+25.90 BSAITeleportXY -128500 51500
+26.10 BSAIFace -14
+26.30 BSMount WarBoar
+28.80 BSDrive 1 0 0 8
+28.80 BSPhotoFreezeIn 4.0
+33.40 BSWhere
+33.60 BSPhotoCamLooking 201 -3 650 40 0
+33.70 BSPhotoLookAtHero 0 0.42 0.56
+33.80 BSPhotoDof 0 2.8 36
+34.10 BSPhotoShot cover2_c2_orc_boar_a -1 0
+37.60 BSPhotoCamLooking 131 -3 650 40 0
+37.70 BSPhotoLookAtHero 0 0.58 0.56
+37.80 BSPhotoDof 0 2.8 36
+38.10 BSPhotoShot cover2_c2_orc_boar_b -1 0
+# ---- c3 a dark elf woman on the dusk lizard on the Riftway, the great fall ahead
+42.60 BSPhotoFreeze 0
+42.65 BSStop
+42.70 BSDismount
+43.20 BSBody dark_elf f cl_knight
+43.70 BSAITeleportXY -60000 34500
+43.90 BSAIFace -13.8
+44.10 BSMount DuskLizard
+46.60 BSDrive 1 0 0 8
+46.60 BSPhotoFreezeIn 6.0
+53.20 BSWhere
+53.40 BSPhotoCamLooking 11.2 -5 650 45 0
+53.50 BSPhotoLookAtHero 0 0.38 0.64
+53.60 BSPhotoDof 0 2.8 36
+53.90 BSPhotoShot cover2_c3_darkelf_lizard_back -1 0
+57.40 BSPhotoCamLooking 201.2 -3 650 40 0
+57.50 BSPhotoLookAtHero 0 0.42 0.56
+57.60 BSPhotoDof 0 2.8 36
+57.90 BSPhotoShot cover2_c3_darkelf_lizard_front -1 0
+# ---- c5 the light elf knight on the white stag at a gallop out of Gate Court
+62.40 BSPhotoFreeze 0
+62.45 BSStop
+62.50 BSDismount
+63.00 BSBody light_elf m cl_knight
+63.50 BSTeleport 86800 -37250 17500 180
+63.70 BSMount WhiteStag
+66.20 BSDrive 1 0 0 8
+66.20 BSPhotoFreezeIn 3.0
+69.80 BSWhere
+70.00 BSPhotoCamLooking -25 -3 700 40 0
+70.10 BSPhotoLookAtHero 0 0.60 0.56
+70.20 BSPhotoDof 0 2.8 36
+70.50 BSPhotoShot cover2_c5_elf_stag_court_a -1 0
+74.00 BSPhotoCamLooking 25 -3 700 40 0
+74.10 BSPhotoLookAtHero 0 0.40 0.56
+74.20 BSPhotoDof 0 2.8 36
+74.50 BSPhotoShot cover2_c5_elf_stag_court_b -1 0
+79.00 BSPhotoFreeze 0
+79.20 BSPhotoOff
+79.60 BSPhotoExpect camera off
+80.50 quit

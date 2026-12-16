@@ -1,0 +1,70 @@
+# Land on each real collision surface, then take a normal moving jump. The hero on the lower rail
+# drops about four metres. Read BSWhere and BSCombatStatus across the landing and the Landing log.
+#! -Extra -BSSaveSlot=Test_AstraTower6
+#! -Extra -RenderOffscreen
+0.35 BSAIClear
+0.50 BSSaveWipe
+0.80 BSDev reset
+1.00 BSUIScale 1
+1.15 BSCombatClass cl_knight
+1.25 BSCombatLevel 8
+1.40 BSCombatHealth 99999
+1.60 BSTeleport 2077 22999 7090 -41
+1.70 BSLook -41 -20
+4.00 BSWhere
+4.05 BSCombatStatus
+4.20 BSJump
+4.23 BSDrive 1 0 0 0.65
+4.75 BSWhere
+5.55 BSWhere
+5.60 BSCombatStatus
+5.68 shot tower_stair
+6.10 BSCombatHealth 99999
+6.25 BSTeleport 766 23449 8050 -176
+6.40 BSLook -176 -25
+8.40 BSWhere
+8.45 BSCombatStatus
+8.60 BSJump
+8.63 BSDrive 1 0 0 0.78
+9.25 BSWhere
+10.45 BSWhere
+10.52 BSCombatStatus
+10.60 shot tower_watch
+11.00 BSCombatRelease
+14.00 BSCombatHealth 99999
+14.15 BSTeleport 84600 -32047 21080 159
+14.25 BSLook 159 -26
+16.40 BSWhere
+16.45 BSCombatStatus
+16.65 BSJump
+16.68 BSDrive 1 0 0 1.1
+17.25 BSWhere
+18.35 BSWhere
+19.70 BSWhere
+19.75 BSCombatStatus
+20.00 BSCombatRelease
+25.30 BSCombatHealth 99999
+25.45 BSTeleport 83900 -39520 22530 180
+25.55 BSLook 180 -27
+27.40 BSWhere
+27.45 BSCombatStatus
+27.70 BSJump
+27.75 BSDrive 1 0 0 2.6
+28.55 BSWhere
+29.95 BSWhere
+31.60 BSWhere
+32.80 BSCombatStatus
+33.00 BSCombatRelease
+38.40 BSCombatHealth 99999
+38.55 BSTeleport 83900 -34980 22530 180
+38.65 BSLook 180 -35
+40.60 BSWhere
+40.65 BSCombatStatus
+40.85 BSJump
+40.88 BSDrive 1 0 0 2.6
+41.50 BSWhere
+42.90 BSWhere
+45.00 BSWhere
+45.90 BSCombatStatus
+46.15 BSCombatRelease
+49.00 quit

@@ -1,0 +1,226 @@
+# The six moments of the reviewer's look of 20 Nov 2026 (review/astra/2026-11-20-effects-in-daylight.md), on the
+# zone, from the game's own camera, with the fights that lead to them and nothing else; the pictures carry the
+# numbers they have in vfx_zone:
+#   vfx_six_earth_15_ring_fading             the mage's Rune Ring: the thin gold line of its area; no white ring, no dust, no column of light for a boar
+#   vfx_six_earth_23_gold_streak             the archer's Drawn Shot leaves: the ring at his boots quieter than what flies and lands
+#   vfx_six_grass_20_arrow_landed            Quick Shot lands: a white streak up through the boar
+#   vfx_six_grass_30_ringing_wind_up         the knight guarding (Stand Fast): the guard at the shield he holds, his body and the boar in plain sight
+#   vfx_six_grass_45_warded_in_quiet_ground  the mender's Quiet Ground: a thin white-gold rim, the meadow its own green, the glow at her
+#   vfx_six_paving_38_six_cuts               the skirmisher's Six Cuts: violet cuts on the creature, no panel
+# L_Zone is built on the machine and is not in Git: copy it from the main checkout first (agents/CODE_LANES.md).
+# About 60 seconds of game time, six to eight minutes of real time. Run:
+# pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_six.txt -Map /Game/BrokenSky/Maps/L_Zone -Width 1920 -Height 1080 -TimeoutSeconds 600
+2.00 BSCombatLog 1
+2.00 BSVfxLog 1
+2.10 BSCombatLevel 4
+# ---- Ploughed earth: Dawnglade's barley field.
+2.20 BSAITeleportXY -115000 30500
+2.70 BSWhere
+2.80 BSTeleport -115000 30500 2130 194
+3.00 BSLook 200 -14
+3.20 BSCombatClear
+3.30 BSCombatEscape
+6.20 BSCombatClass cl_mage
+6.30 BSCombatHealth 999
+6.40 BSCombatSpawn cr_furrow_boar 1500 0
+6.80 BSCombatTargetNearest cr_furrow_boar 2500
+6.90 BSCombatFaceTarget
+7.00 BSWhere
+# Rune Bolt: the cast (a circle of runes under him, light and a rune at the staff), the bolt (15 m in 0.43 s).
+7.14 BSSlomo 0.1
+7.20 BSCombatUse 1
+7.22 BSCombatAuto 0
+8.00 shot vfx_six_earth_01_bolt_cast_800ms
+8.60 shot vfx_six_earth_02_bolt_cast_1400ms
+8.76 shot vfx_six_earth_03_bolt_leaves
+8.90 shot vfx_six_earth_04_bolt_flying
+9.02 shot vfx_six_earth_05_bolt_far
+9.15 shot vfx_six_earth_06_bolt_lands
+9.28 shot vfx_six_earth_07_rune_on_the_boar
+9.38 BSSlomo 1
+# Falling Shard as the boar comes (its moment 0.7 s after the key, the shard down 0.5 s later).
+9.60 BSCombatHealth 999
+9.65 BSCombatTargetNearest cr_furrow_boar 2500
+9.70 BSCombatFaceTarget
+9.84 BSSlomo 0.1
+9.90 BSCombatUse 2
+9.92 BSCombatAuto 0
+10.68 shot vfx_six_earth_08_shard_circle
+10.90 shot vfx_six_earth_09_shard_falling
+11.04 shot vfx_six_earth_10_shard_falling_low
+11.14 shot vfx_six_earth_11_shard_breaks
+11.26 shot vfx_six_earth_12_shard_chips
+11.36 BSSlomo 1
+# Rune Ring when it is at him: the thin gold line of its 5 m, and nothing of a reward if the boar dies of it.
+12.40 BSCombatHealth 999
+12.45 BSCombatTargetNearest cr_furrow_boar 2500
+12.54 BSSlomo 0.1
+12.60 BSCombatUse 3
+12.62 BSCombatAuto 0
+13.36 shot vfx_six_earth_13_ring_opening
+13.50 shot vfx_six_earth_14_ring_wide
+13.66 shot vfx_six_earth_15_ring_fading
+13.76 BSSlomo 1
+14.10 BSCombatClear
+14.20 BSCombatEscape
+# The archer: Quick Shot (the arrow from the game camera: released at 0.57 s, 15 m in 0.3 s; the hit a streak up through the boar), Drawn Shot (the glint, the gold streak; the ring at his boots quieter than the hit), Splitting Volley.
+14.40 BSCombatClass cl_archer
+14.50 BSCombatHealth 999
+14.60 BSCombatSpawn cr_furrow_boar 1500 0
+15.00 BSCombatTargetNearest cr_furrow_boar 2500
+15.10 BSCombatFaceTarget
+15.24 BSSlomo 0.1
+15.30 BSCombatUse 1
+15.32 BSCombatAuto 0
+15.90 shot vfx_six_earth_16_arrow_leaves
+15.98 shot vfx_six_earth_17_arrow_flying
+16.06 shot vfx_six_earth_18_arrow_far
+16.14 shot vfx_six_earth_19_arrow_about_to_land
+16.23 shot vfx_six_earth_20_arrow_landed
+16.33 BSSlomo 1
+16.50 BSCombatHealth 999
+16.55 BSCombatTargetNearest cr_furrow_boar 2500
+16.60 BSCombatFaceTarget
+16.74 BSSlomo 0.1
+16.80 BSCombatUse 2
+16.82 BSCombatAuto 0
+17.60 shot vfx_six_earth_21_drawn_800ms
+18.20 shot vfx_six_earth_22_drawn_1400ms
+18.34 shot vfx_six_earth_23_gold_streak
+18.44 shot vfx_six_earth_24_gold_streak
+18.56 shot vfx_six_earth_25_gold_lands
+18.66 BSSlomo 1
+18.90 BSCombatHealth 999
+18.95 BSCombatTargetNearest cr_furrow_boar 2500
+19.04 BSSlomo 0.1
+19.10 BSCombatUse 3
+19.12 BSCombatAuto 0
+19.74 shot vfx_six_earth_26_volley_leaves
+19.84 shot vfx_six_earth_27_volley_fan
+19.94 shot vfx_six_earth_28_volley_far
+20.05 shot vfx_six_earth_29_volley_lands
+20.15 BSSlomo 1
+20.50 BSCombatClear
+20.60 BSCombatEscape
+# ---- Paving: Highcrown's Gate Court.
+21.20 BSAITeleportXY 87600 -37600
+21.70 BSWhere
+21.80 BSTeleport 87600 -37600 17465 54
+22.00 BSLook 60 -14
+22.20 BSCombatClear
+22.30 BSCombatEscape
+# The skirmisher on Grandmother Tusk: Twin Cut, then Six Cuts (the violet cuts on the creature, a violet ring under him).
+25.20 BSCombatClear
+25.30 BSCombatEscape
+25.40 BSCombatClass cl_skirmisher
+25.50 BSCombatHealth 999
+25.60 BSCombatSpawn cr_grandmother_tusk 300 0
+25.90 BSCombatTargetNearest cr_grandmother_tusk 2500
+26.00 BSCombatFaceTarget
+26.14 BSSlomo 0.1
+26.20 BSCombatUse 1
+26.22 BSCombatAuto 0
+26.65 shot vfx_six_paving_35_twin_first
+26.84 shot vfx_six_paving_36_twin_cross
+26.94 BSSlomo 1
+27.40 BSCombatHealth 999
+27.45 BSCombatTargetNearest cr_grandmother_tusk 2500
+27.50 BSCombatFaceTarget
+27.64 BSSlomo 0.1
+27.70 BSCombatUse 4
+27.72 BSCombatAuto 0
+28.22 shot vfx_six_paving_37_six_cuts
+28.72 shot vfx_six_paving_38_six_cuts
+29.21 shot vfx_six_paving_39_six_cuts_last
+29.31 BSSlomo 1
+29.70 BSCombatClear
+29.80 BSCombatEscape
+# ---- Grass: the west edge of the Sweetgrass Meadow.
+31.20 BSAITeleportXY -103000 36250
+31.70 BSWhere
+31.80 BSTeleport -103000 36250 2628 -6
+32.00 BSLook 0 -14
+32.20 BSCombatClear
+32.30 BSCombatEscape
+# The archer: Quick Shot (the arrow from the game camera: released at 0.57 s, 15 m in 0.3 s; the hit a streak up through the boar), Drawn Shot (the glint, the gold streak; the ring at his boots quieter than the hit), Splitting Volley.
+37.20 BSCombatClass cl_archer
+37.30 BSCombatHealth 999
+37.40 BSCombatSpawn cr_furrow_boar 1500 0
+37.80 BSCombatTargetNearest cr_furrow_boar 2500
+37.90 BSCombatFaceTarget
+38.04 BSSlomo 0.1
+38.10 BSCombatUse 1
+38.12 BSCombatAuto 0
+38.70 shot vfx_six_grass_16_arrow_leaves
+38.78 shot vfx_six_grass_17_arrow_flying
+38.86 shot vfx_six_grass_18_arrow_far
+38.94 shot vfx_six_grass_19_arrow_about_to_land
+39.03 shot vfx_six_grass_20_arrow_landed
+39.13 BSSlomo 1
+39.30 BSCombatHealth 999
+39.35 BSCombatTargetNearest cr_furrow_boar 2500
+39.40 BSCombatFaceTarget
+39.54 BSSlomo 0.1
+39.60 BSCombatUse 2
+39.62 BSCombatAuto 0
+40.40 shot vfx_six_grass_21_drawn_800ms
+41.00 shot vfx_six_grass_22_drawn_1400ms
+41.14 shot vfx_six_grass_23_gold_streak
+41.24 shot vfx_six_grass_24_gold_streak
+41.36 shot vfx_six_grass_25_gold_lands
+41.46 BSSlomo 1
+41.70 BSCombatHealth 999
+41.75 BSCombatTargetNearest cr_furrow_boar 2500
+41.84 BSSlomo 0.1
+41.90 BSCombatUse 3
+41.92 BSCombatAuto 0
+42.54 shot vfx_six_grass_26_volley_leaves
+42.64 shot vfx_six_grass_27_volley_fan
+42.74 shot vfx_six_grass_28_volley_far
+42.85 shot vfx_six_grass_29_volley_lands
+42.95 BSSlomo 1
+43.30 BSCombatClear
+43.40 BSCombatEscape
+# The knight: Stand Fast (the guard at the shield he holds, a ring at his feet), then Ringing Blow on a boar set before him.
+43.60 BSCombatClass cl_knight
+43.70 BSCombatHealth 999
+43.80 BSCombatSpawn cr_furrow_boar 300 0
+44.10 BSCombatTargetNearest cr_furrow_boar 2500
+44.20 BSCombatFaceTarget
+44.30 BSCombatUse 4
+45.35 BSCombatTargetNearest cr_furrow_boar 2500
+45.40 BSCombatFaceTarget
+45.54 BSSlomo 0.1
+45.60 BSCombatUse 3
+45.62 BSCombatAuto 0
+46.02 shot vfx_six_grass_30_ringing_wind_up
+46.14 shot vfx_six_grass_31_ringing_trail
+46.23 shot vfx_six_grass_32_ringing_blow
+46.34 shot vfx_six_grass_33_ringing_crack
+46.50 shot vfx_six_grass_34_ringing_after
+46.60 BSSlomo 1
+47.00 BSCombatClear
+47.10 BSCombatEscape
+# The mender, last (her shell and her circle would lie over whoever came after): Mending Light at 40 health, Quiet Ground (a thin white-gold rim, the glow at her as it mends her), Warding Glow.
+50.60 BSCombatClass cl_mender
+50.80 BSCombatHealth 40
+50.94 BSSlomo 0.1
+51.00 BSCombatUse 2
+51.02 BSCombatAuto 0
+51.90 shot vfx_six_grass_40_mending_cast_900ms
+52.80 shot vfx_six_grass_41_mending_cast_1800ms
+53.06 shot vfx_six_grass_42_mended
+53.30 shot vfx_six_grass_43_mended_motes
+53.40 BSSlomo 1
+53.80 BSCombatUse 3
+54.96 BSSlomo 0.1
+55.00 shot vfx_six_grass_44_quiet_ground
+55.07 BSSlomo 1
+55.20 BSCombatUse 4
+55.86 BSSlomo 0.1
+55.90 shot vfx_six_grass_45_warded_in_quiet_ground
+55.97 BSSlomo 1
+56.20 BSCombatClear
+56.30 BSCombatEscape
+56.90 BSVfxStats 0
+57.30 quit

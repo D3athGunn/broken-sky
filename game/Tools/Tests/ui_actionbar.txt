@@ -1,0 +1,116 @@
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSCombatLog 1
+1.2 BSTeleport -2500 -2500 100 180
+1.4 BSLook 215 -24
+1.5 BSCombatClass cl_knight
+1.6 BSCombatLevel 4
+2.2 BSUIBarExpect layout design
+2.2 BSUIBarExpect place.1 sk_hew
+2.2 BSUIBarExpect place.4 sk_stand_fast
+2.2 BSUIBarExpect place.8 none
+2.3 BSBagGive it_minor_mending_draught 2
+2.4 BSBagGive it_millwheel_loaf 1
+2.5 BSBagGive it_boar_tusk 3
+2.8 BSUIKey B
+3.2 BSUIExpect bag open
+
+# ---- From the bag to the bar: the draught (slot 1) to place 8, the loaf (slot 2) to place 9; a tusk (slot 3) is refused.
+3.5 BSUIDragTo bag 0.150 0.272 actionbar 0.6213 0.421
+3.8 BSUIBarExpect place.8 it_minor_mending_draught
+3.8 BSUIBarExpect count.8 2
+3.8 BSUIBarExpect usable.8 1
+3.8 BSUIBarExpect layout own
+4.0 BSUIDragTo bag 0.325 0.272 actionbar 0.7021 0.421
+4.3 BSUIBarExpect place.9 it_millwheel_loaf
+4.3 BSUIBarExpect count.9 1
+4.5 BSUIDragTo bag 0.500 0.272 actionbar 0.7829 0.421
+4.7 BSUIBarExpect place.10 none
+4.7 BSUIBarExpect error That_cannot_go_on_the_action_bar
+4.7 BSUIExpect has.it_boar_tusk 3
+4.8 BSUIState
+5.0 shot ui_actionbar_01_items_on_the_bar
+
+# ---- Hew from place 1 to place 10 (a drag of the bar's own places): place 1 is empty now.
+5.8 BSUIDragTo actionbar 0.0557 0.421 actionbar 0.7829 0.421
+6.1 BSUIBarExpect place.10 sk_hew
+6.1 BSUIBarExpect place.1 none
+6.1 BSUIBarExpect place.2 sk_shield_rush
+6.2 BSUIBar
+
+# ---- A boar. In the fight: key 8 drinks a draught.
+6.5 BSUIKey B
+6.8 BSCombatSpawn cr_furrow_boar 300 0
+7.2 BSCombatTab 0
+7.3 BSCombatFaceTarget
+7.4 BSCombatAuto 1
+9.0 BSCombatExpectFight 1
+9.1 BSCombatAuto 0
+9.2 BSCombatHealth 40
+9.3 BSUIBarHealthMark
+9.4 BSUIKey Eight
+9.7 BSUIBarExpect healthrose yes
+9.7 BSUIBarExpect count.8 1
+9.7 BSUIBarExpect cooldown.8 yes
+9.8 shot ui_actionbar_02_draught_in_the_fight
+# Key 9: the loaf is refused in a fight, with its red line; the count stays.
+10.4 BSUIKey Nine
+10.6 BSUIBarExpect error You_cannot_do_that_in_a_fight
+10.6 BSUIBarExpect count.9 1
+10.7 shot ui_actionbar_03_loaf_refused_in_the_fight
+# Key 1 holds nothing now; key 0 swings Hew (its cooldown sweep shows on place 10).
+# (Proved by the skill itself, not by a shared cooldown: BSUIBarUseMark counts what the hero begins.)
+12.4 BSCombatFaceTarget
+12.45 BSUIBarUseMark
+12.5 BSUIBarExpect cooldown.10 no
+12.6 BSUIKey One
+12.8 BSUIBarExpect cooldown.10 no
+12.8 BSUIBarExpect used.sk_hew 0
+12.9 BSUIKey Zero
+13.1 BSUIBarExpect cooldown.10 yes
+13.1 BSUIBarExpect used.sk_hew 1
+13.2 shot ui_actionbar_04_hew_from_place_7
+
+# ---- After the fight the loaf is eaten by key 9: the place keeps it, greyed, with 0; one more brings it back.
+14.0 BSCombatKillTarget
+22.0 BSCombatExpectFight 0
+22.1 BSCombatHealth 40
+22.3 BSUIKey Nine
+22.6 BSUIExpect has.it_millwheel_loaf 0
+22.6 BSUIBarExpect place.9 it_millwheel_loaf
+22.6 BSUIBarExpect count.9 0
+22.6 BSUIBarExpect usable.9 0
+22.7 shot ui_actionbar_05_loaf_greyed_at_0
+23.4 BSUIKey Nine
+23.6 BSUIBarExpect error You_have_no_Millwheel_Loaf_left
+24.0 BSBagGive it_millwheel_loaf 1
+24.3 BSUIBarExpect count.9 1
+24.3 BSUIBarExpect usable.9 1
+
+# ---- The skills window on P: Shield Rush (the second row) dragged from it to the empty place 1.
+25.0 BSUIKey P
+25.5 BSUIBarExpect skills open
+25.6 BSUIHover skills 0.123 0.388
+26.4 shot ui_actionbar_06_skills_window
+26.5 BSUIHover off
+26.8 BSUIDragTo skills 0.123 0.388 actionbar 0.0557 0.421
+27.1 BSUIBarExpect place.1 sk_shield_rush
+27.1 BSUIBarExpect place.2 sk_shield_rush
+# A click on place 1 uses it when the button is let go (the dead boar is let go first, so there is no target: the red
+# line says so, as combat refuses Shield Rush; nothing else is begun).
+27.25 BSUITarget none
+27.3 BSUIBarUseMark
+27.6 BSUIClick actionbar 0.0557 0.421
+27.9 BSUIBarExpect error No_target
+27.9 BSUIBarExpect used.sk_shield_rush 0
+27.9 BSUIBarExpect used.sk_hew 0
+27.9 BSUIState
+28.0 BSUIBar
+28.2 shot ui_actionbar_07_shield_rush_from_the_window
+# Off the bar onto nothing clears a place; P closes the window.
+29.0 BSUIDragTo actionbar 0.0557 0.421 screen 0.5 0.35
+29.3 BSUIBarExpect place.1 none
+29.5 BSUIKey P
+29.9 BSUIBarExpect skills closed
+30.5 BSUIBar
+31.0 quit

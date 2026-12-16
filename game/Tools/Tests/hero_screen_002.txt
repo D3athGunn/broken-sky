@@ -1,0 +1,52 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_screen_002
+# hero-screen-002: the New Hero page for each race, the same steps and cameras as hero_screen_after (hero-screen-001),
+# then the human knight in a 16:10 and a 21:9 window (the dais's foot against the screen's foot), and the zone's
+# post-process volumes as the stage sees them (BSLightLevel). The shots are named hs2_<race>_<class>; run once before
+# the change and once after, each into its own folder.
+# Run: python Tools/run_batch.py --name hero_screen_002 --test hero_screen_002 --size 1920x1080 --zone --timeout 300 --keep "studio|backdrop|set on show|BSLightLevel volume|rror"
+0.10 BSUIScale 1.0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+9.40 BSUIClick create.panel 0.5 0.4072
+11.00 BSUIClick create.panel 0.125 0.147
+11.80 BSUIClick create.panel 0.5 0.5133
+12.60 BSUIClick create.panel 0.9 0.754
+16.60 BSUIState
+16.80 shot hs2_light_elf_mage
+17.60 BSUIClick create.panel 0.275 0.2337
+18.40 BSUIClick create.panel 0.5 0.6434
+19.20 BSUIClick create.panel 0.9 0.754
+23.20 BSUIState
+23.40 shot hs2_dark_elf_skirmisher
+24.20 BSUIClick create.panel 0.575 0.147
+25.00 BSUIClick create.panel 0.5 0.3831
+25.80 BSUIClick create.panel 0.9 0.754
+29.80 BSUIState
+30.00 shot hs2_orc_knight
+30.80 BSUIClick create.panel 0.725 0.2337
+31.60 BSUIClick create.panel 0.5 0.5783
+32.40 BSUIClick create.panel 0.9 0.754
+36.40 BSUIState
+36.60 shot hs2_draconid_mender
+37.40 BSUIClick create.panel 0.875 0.147
+38.20 BSUIClick create.panel 0.5 0.4482
+39.00 BSUIClick create.panel 0.9 0.754
+43.00 BSUIState
+43.20 shot hs2_warpig_archer
+44.00 BSUIClick create.panel 0.425 0.147
+44.80 BSUIClick create.panel 0.5 0.3831
+45.60 BSUIClick create.panel 0.9 0.754
+46.40 BSUIType Auven
+50.40 BSUIState
+50.60 shot hs2_human_knight
+51.50 BSLightLevel
+52.00 r.SetRes 1728x1080w
+56.50 BSUIState
+56.70 shot hs2_human_knight_16x10
+57.50 r.SetRes 1920x822w
+62.00 BSUIState
+62.20 shot hs2_human_knight_21x9
+63.00 r.SetRes 1920x1080w
+66.50 quit

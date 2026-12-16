@@ -1,0 +1,32 @@
+# Online: jumping a low fence with a server that checks every move (task ai-001, point 6: "the client and the server
+# disagree about it"). Played by the FIRST client of Tools/Online/run_online.ps1, never by run_game.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_fence
+# Saelis is put 3.3 m outside the south rail of Oswin's paddock, runs at it and jumps in; then turns round, walks at the
+# rail from inside (it stops him) and jumps out again. A hero in the air near a fence's top passes it on his own client
+# (Movement/BSLowFences.h), and the server lets a move in the air pass a low fence by the same rule.
+# What a pass needs: the server's count of refused places for Saelis at 0 (BSNetGuard), every BSNetSee line the same on
+# the three machines with him inside the paddock after the first jump (y under 48560) and outside after the second.
+3.0 BSNetWatch 0
+24.0 BSNetWatchOther 2 620 150 50
+25.0 BSNetPlace -122800 48955 ground -90
+28.0 BSLook -90 -12
+29.0 BSNetSee before who=Saelis mode=walking y_over=48700
+30.0 BSDrive 1 0 0 1.5
+30.28 BSJump
+33.0 BSNetSee inside who=Saelis mode=walking y_under=48560
+33.5 BSNetGuard after_in who=Saelis refused=0
+34.0 BSNetShot online_fence_1_inside
+# From inside, with no jump: the rail stops him on his client and on the server alike.
+35.0 BSLook 90 -12
+36.0 BSDrive 1 0 0 1.5
+38.5 BSNetSee stopped who=Saelis mode=walking y_under=48610
+39.0 BSNetGuard after_walk who=Saelis refused=0
+# Back out over the rail.
+40.0 BSNetPlace -122800 48295 ground 90
+43.0 BSLook 90 -12
+44.0 BSDrive 1 0 0 1.5
+44.28 BSJump
+47.0 BSNetSee outside who=Saelis mode=walking y_over=48690
+47.5 BSNetGuard end who=Saelis refused=0
+48.0 BSNetShot online_fence_2_outside
+50.0 quit

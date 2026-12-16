@@ -1,0 +1,60 @@
+# Online, piece Z (lane gear, 13 Dec 2026): a realm full of real players has no AI player in it, so none in a party either; and
+# the second way to fill a party (the server fills the places by itself). A realm of five, and a party is full at three here.
+# Three players, the third one late:
+#   pwsh -File Tools/Online/run_third.ps1 -Test online_party_realm -Port 7824 -Headless -ThirdWhen 'BSAINetParty server here'
+# The FIRST client's script (Saelis); Vaenor is online_party_realm_b.txt, Linneth, who joins late, online_party_realm_c.txt.
+#  1. Two players are in the realm, and three AI players. Saelis is alone: nobody fills a place for her. She asks Vaenor: three
+#     seconds after he has come, an AI player takes the third place in their party by himself. Vaenor leaves: a second AI player
+#     takes his place beside Saelis and the first. Vaenor comes back and has it again.
+#  2. Linneth joins: one AI player leaves the realm for her. It is one of the two in no party; the party keeps its own.
+#  3. The realm is for three from now on (a test's word): it is full of real players. The AI player leaves it, though he is in
+#     a party: he is out of the party, which stays with its two players, and no client has a unit of combat for him.
+#  4. Saelis asks Linneth: a party of three players. Nobody else comes into it.
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:RealmPlayers=5 -ini:Game:[/Script/BrokenSky.BSPartySettings]:bFillByItself=True -ini:Game:[/Script/BrokenSky.BSPartySettings]:FillAfterSeconds=3 -ini:Game:[/Script/BrokenSky.BSPartySettings]:MostMembersForTests=3
+2.0 EnableCheats
+2.2 BSUIDebug 1
+3.0 BSNetWatch 0
+20.0 BSNetPlace -138010 51480 ground 30
+# (Both stand there. Alone for longer than the server waits: no party. The two meet three times before the third is here, so
+# that a busy machine does not put one's part before the other's; her own first meeting is the fourth.)
+25.5 BSAINetParty online 3 30
+30.0 BSPartyExpect members 0
+30.5 BSAINetParty units 0
+30.7 BSNetStartTogether 2
+31.0 BSUISay "/invite Vaenor"
+# (He accepts, and the AI player comes.)
+50.0 BSPartyExpect members 3
+50.5 BSPartyExpect leader Saelis
+51.0 BSNetStartTogether 2
+# (Vaenor leaves. Saelis and the AI player are still a party: another AI player takes his place. Vaenor comes back, and the
+# one who came last gives it to him again.)
+62.0 BSPartyExpect members 3
+62.5 BSNetRequests r_alone party.filler_taken_Saelis=2 party.left_asked_Vaenor=1
+62.7 BSNetStartTogether 2
+63.0 BSUISay "/invite Vaenor"
+80.0 BSPartyExpect members 3
+80.5 BSPartyExpect member Vaenor
+81.0 BSAINetParty here
+82.0 BSAINetParty units 1
+# (The third client has started, and comes to this line when its world is there.)
+83.0 BSNetStartTogether 3
+83.5 BSAINetParty online 2 40
+97.0 BSPartyExpect members 3
+97.5 BSAINetParty units 1 again
+97.7 BSNetRequests r_two party_test.online_2_Saelis=1
+98.0 BSNetStartTogether 3
+98.5 BSAINetParty realm 3
+99.0 BSAINetParty online 0 40
+113.0 BSPartyExpect members 2
+113.5 BSAINetParty units 0
+114.0 BSNetStartTogether 3
+115.0 BSUISay "/invite Linneth"
+119.0 BSPartyExpect member Linneth
+119.5 BSPartyExpect members 3
+# (Longer than the server waits, and than an AI player may take to sit down and leave: still the three, nobody is online.)
+142.0 BSPartyExpect members 3
+142.5 BSAINetParty units 0
+143.0 BSAINetParty online 0 1
+144.5 BSNetRequests r_filled party.filler_taken_Saelis=2 party_test.online_3_Saelis=1 party_test.online_2_Saelis=1 party_test.online_0_Saelis=2 party_test.here_Saelis=1 party_test.realm_Saelis=1
+145.0 BSNetStartTogether 3
+153.0 quit

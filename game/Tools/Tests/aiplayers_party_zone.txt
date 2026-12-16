@@ -1,0 +1,74 @@
+# The player's party at Foreman Brugga's own camp on the Crag (the design's camp at x=2400 y=22600, on L_Zone): a
+# level 6 knight with an AI mender and an AI archer of level 6 kills the foreman and her two (a chiseler and a
+# lookout), and the player lives. The knight is played by the test's player (BSCombatBot); the members play themselves.
+# The party comes from the camp's far side, as quests_zone_beacon_path does, so the middle ledge's camp is not in it.
+# TEST'S HANDS, a player has none of these: BSAIPartyOf (an AI player of a class beside the player, in his party, at
+# a level), BSAIPartyHere (the members beside him after the test's teleport: a player's party walks after him),
+# BSCombatClass, BSCombatLevel, BSCombatClear, BSCombatDesignCamps, BSCombatBot, BSAITeleportXY, BSLook, BSAIZoom.
+# What to read: three lines "dies, killed by"; "BSCombatExpectKilled cr_foreman_brugga 1: yes" and the same for
+# her chiseler and her lookout (a kill of the party's counts as the player's);
+# "BSCombatExpectDead 0: yes" (the player lives); the "BSAIExpectPartyFight" lines; each member's "BSAIPartyFight"
+# line; "BSUIState: party" (the frames); "AI fight:" (a member who falls and stands again). The cost, with the zone's
+# eighty online: "BSAIStats online=" at 12.0 (two in the party at rest), at 30.4 (the fight) and at 60.0 (three in
+# the party at rest: a third is put in after the fight), each with the "BSAIPartyFight: N with the player" line
+# beside it (the party's upkeep and the members' own fighting and following, in ms a frame).
+# About 65 seconds of game time, 9 pictures (Saved/Tests/aiplayers_party_zone_*.png).
+# Run: python Tools/run_batch.py --name partyzone --test aiplayers_party_zone --zone --timeout 1200 --keep "BSAIExpectPartyFight|BSAIPartyFight|BSAIPartyOf|BSAIPartyHere|BSUIState: party|turns from|AI fight|dies, killed|BSCombatExpect|BSCombatBot:|BSAIStats online|rror" --last 60
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 6
+1.6 BSCombatClear
+3.0 BSAIPartyOf cl_mender 6
+3.2 BSAIPartyOf cl_archer 6
+5.0 BSAIStats 1
+8.0 BSUIState
+8.4 shot aiplayers_party_zone_01_the_party_where_the_game_begins
+# The cost at rest: eighty online, two of them in the party, nothing to fight.
+12.0 BSAIStats 0
+12.2 BSAIPartyFight 1
+# ---- the foreman's camp, from its far side
+12.6 BSCombatDesignCamps
+13.0 BSAITeleportXY 3000 23300
+13.1 BSAIPartyHere
+13.4 BSLook 225 -10
+13.4 BSAIZoom -4
+14.0 BSCombatStatus
+14.4 BSCombatBot cr_foreman_brugga 3 0 30 0
+15.0 shot aiplayers_party_zone_02_the_foremans_camp
+17.0 BSUIState
+17.4 shot aiplayers_party_zone_03_the_fight_begins
+19.0 BSLook 45 -8
+19.2 BSUIState
+19.6 shot aiplayers_party_zone_04_the_two_behind_him
+21.6 BSUIState
+22.0 BSLook 225 -10
+22.4 shot aiplayers_party_zone_05_the_fight
+24.0 BSUIState
+24.4 shot aiplayers_party_zone_06_the_fight_goes_on
+26.0 BSUIState
+26.4 BSLook 45 -8
+26.8 shot aiplayers_party_zone_07_the_two_again
+29.0 BSUIState
+30.0 BSAIPartyFight 0
+30.2 BSAIExpectPartyFight 2 3.0 -1
+30.4 BSAIStats 0
+32.0 BSLook 225 -10
+32.4 BSCombatExpectKilled cr_foreman_brugga 1
+32.5 BSCombatExpectKilled cr_rimcutter_chiseler 1
+32.6 BSCombatExpectKilled cr_rimcutter_lookout 1
+32.8 BSCombatExpectKills 3
+33.0 BSCombatExpectDead 0
+33.4 shot aiplayers_party_zone_08_the_three_lie_dead
+36.0 BSAIPartyFight 1
+36.2 BSAIStats 1
+# ---- what three in the party cost at rest (the zone's eighty online): a third joins, twenty seconds are measured.
+37.0 BSAIPartyOf cl_knight 6
+40.0 BSAIStats 1
+40.2 BSAIPartyFight 1
+60.0 BSAIStats 0
+60.2 BSAIPartyFight 0
+60.4 BSUIState
+60.6 BSCombatStatus
+60.8 shot aiplayers_party_zone_09_three_in_the_party_after_the_fight
+64.0 quit

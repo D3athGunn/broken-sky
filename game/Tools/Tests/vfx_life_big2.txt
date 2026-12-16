@@ -1,0 +1,32 @@
+# Read: python Tools/Effects/life_seen.py <log> Saved/Tests <out> --ref b2_=b2_ref
+1.00 BSVfxLog 1
+1.20 BSTeleport -3000 -3000 100 180
+1.40 BSLook 180 -8
+2.00 BSVfxWorld 1
+# ---- Butterflies 5 to 12 m from the camera, beside the hero (the camera is 6 m behind him).
+16.00 shot b2_ref
+16.20 BSVfxStand life_butterflies -100 -250 0 4000
+16.20 BSVfxStand life_butterflies 200 250 0 4000
+16.20 BSVfxStand life_butterflies 500 -150 0 4000
+18.60 BSVfxLifeProbe b2_1 80
+18.60 shot b2_1
+19.10 BSVfxLifeProbe b2_2 80
+19.10 shot b2_2
+19.60 BSVfxLifeProbe b2_3 80
+19.60 shot b2_3
+20.10 BSVfxLifeProbe b2_4 80
+20.10 shot b2_4
+# The same on the effects' own sheet (look 0), for the record.
+20.30 BSVfxLifeDebug look 0
+21.70 BSVfxLifeProbe b2_l0 80
+21.70 shot b2_l0
+21.90 BSVfxLifeDebug look 2
+# The frame with small life on and off.
+22.40 BSVfxWorld 1
+22.50 BSPerf 6
+29.00 BSVfxWorld
+29.10 BSVfxLifeOn 0
+29.40 BSPerf 6
+36.00 BSVfxLifeOn 1
+36.20 BSVfxLife
+36.40 quit

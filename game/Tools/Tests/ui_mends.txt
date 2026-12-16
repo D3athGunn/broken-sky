@@ -1,0 +1,119 @@
+# Also: a place that carries its region's name shows the large line alone (bannersub), and a speech bubble at the
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+0.7 BSUITrainerRule 1
+0.8 BSUIHelpForget 0
+1.0 BSNpcStart dawnglade
+1.2 BSNpcClass cl_knight
+1.3 BSCombatClass cl_knight
+1.4 BSCombatLevel 1
+
+# ---- 2. A level at the trainer: the banner waits for his window.
+7.0 BSNpcGoto haathek 280
+8.0 BSNpcTalk haathek
+11.4 BSUIExpect trainer open
+11.5 BSUIExpect banner none
+11.6 BSCombatXp 100
+12.3 BSUIExpect levelbanner waits
+12.3 BSUIExpect banner none
+12.4 BSUIExpect toastclear yes
+12.5 BSUIState
+12.6 shot ui_mends_01_a_level_at_the_trainer
+# Goodbye: the window closes and the banner comes.
+13.5 BSUIClick trainer 0.736 0.926
+13.9 BSUIExpect trainer closed
+# His parting words stand in the middle of the picture: the banner waits for them too.
+14.5 BSUIExpect banner none
+14.5 BSUIExpect levelbanner waits
+14.6 shot ui_mends_02_his_parting_words
+18.6 BSUIExpect banner Level_2
+18.6 BSUIExpect levelbanner none
+18.7 shot ui_mends_03_the_banner_after_goodbye
+
+# ---- 3. A toast and the windows' title rows. No target: the toast stands in the middle.
+22.6 BSUITarget none
+22.7 BSUIWindow bag 1
+22.8 BSUIWindow character 1
+23.4 BSBagGive it_minor_mending_draught 2
+24.0 BSUIExpect toastclear yes
+24.1 BSUIState
+24.2 shot ui_mends_04_toast_and_the_character_window
+25.0 BSUIWindow character 0
+25.1 BSUIWindow bag 0
+25.2 BSUIWindow log 1
+26.2 BSBagGive it_millwheel_loaf 1
+26.8 BSUIExpect toastclear yes
+26.9 shot ui_mends_05_toast_and_the_log
+27.7 BSUIWindow log 0
+27.8 BSUIWindow map 1
+29.0 BSBagGive it_boar_tusk 1
+29.6 BSUIExpect toastclear yes
+29.7 shot ui_mends_06_toast_and_the_map
+30.5 BSUIWindow map 0
+30.6 BSUIWindow settings 1
+31.8 BSBagGive it_boar_tusk 1
+32.4 BSUIExpect toastclear yes
+32.5 shot ui_mends_07_toast_and_the_settings
+33.3 BSUIWindow settings 0
+33.4 BSUIWindow menu 0
+# A vendor's window with the character window beside it, and her as the target.
+33.5 BSNpcGoto ossenka 280
+34.5 BSNpcTalk ossenka
+35.6 BSUIExpect vendor open
+35.7 BSUIWindow character 1
+36.6 BSBagGive it_boar_tusk 1
+37.2 BSUIExpect toastclear yes
+37.3 BSUIState
+37.4 shot ui_mends_08_toast_over_two_windows
+38.2 BSUIShop none
+38.3 BSUIWindow character 0
+38.4 BSUIWindow bag 0
+# ---- 6. What he deals and what he takes. The knights' trainer stands between the hero and the camera: numbers
+# over the hero go to one side, numbers over the other to the other side.
+38.6 BSNpcGoto haathek 180
+39.2 BSUITarget Haathek
+39.4 BSUILookAtHero 180 -12
+40.6 BSUIHit 18 taken player
+40.6 BSUIHit 8 dealt target
+40.75 BSUIHit 8 dealt target
+40.9 BSUIHit 14 taken player
+40.9 BSUIHit 8 dealt target
+41.1 shot ui_mends_09_numbers_with_him_between
+41.9 BSUIHit 112 crit target
+41.9 BSUIHit 23 taken player
+42.0 BSUIHit 9 heal player
+42.2 shot ui_mends_10_a_critical_hit_and_a_heal
+43.0 BSUIExpect floatsapart yes
+# From behind, as one fights: the other right before him.
+43.1 BSUILookAtHero 0 -15
+44.2 BSUIHit 18 taken player
+44.2 BSUIHit 8 dealt target
+44.35 BSUIHit 8 dealt target
+44.5 BSUIHit 14 taken player
+44.7 shot ui_mends_11_numbers_from_behind
+45.5 BSUIExpect floatsapart yes
+
+# ---- A place that carries its region's name: the large line alone (the Skysteps in the Skysteps said it twice).
+46.0 BSUIPlaceTitle the Skysteps: The Lantern Wood
+46.9 BSUIExpect banner The_Lantern_Wood
+46.9 BSUIExpect bannersub the_Skysteps
+47.0 shot ui_mends_12_a_title_of_two_lines
+51.5 BSUIPlaceTitle the Skysteps: The Skysteps
+52.4 BSUIExpect banner The_Skysteps
+52.4 BSUIExpect bannersub none
+52.5 shot ui_mends_13_the_same_name_once
+
+# ---- A speech bubble at the picture's edge: the trainer stands at the left edge and speaks; then at the right.
+56.8 BSNpcGoto haathek 600
+57.4 BSUITarget Haathek
+57.6 BSUILookAtHero 76 -12
+58.8 BSUIBubble Bronze dents. Knights do not. Stand straight, and say it again.
+59.6 BSUIState
+59.7 shot ui_mends_14_a_bubble_at_the_left_edge
+60.5 BSUILookAtHero -76 -12
+61.7 BSUIBubble Bronze dents. Knights do not. Stand straight, and say it again.
+62.5 shot ui_mends_15_a_bubble_at_the_right_edge
+63.3 BSUIExpect bubblesinside yes
+63.4 BSUITarget none
+63.5 BSUIHelpForget 1
+64.2 quit

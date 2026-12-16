@@ -1,0 +1,83 @@
+# runs: Lantern Wood (fireflies in its shade, motes in its sunbeams; looking into its trees), Gate Court (pigeons, motes) and
+# Read: python Tools/Effects/life_seen.py <log> Saved/Tests <out>; every "BSVfxLife:" and "BSVfxLifeWhere" line.
+1.00 BSVfxLog 1
+# ---- A. Lantern Wood, looking into its trees.
+2.00 BSAITeleportXY 43750 -12500
+2.20 BSLook 100 -4
+2.40 BSVfxWorld 1
+14.00 BSVfxLife
+14.20 BSVfxLifeProbe z9k_wood_1 80
+14.20 shot z9k_wood_1
+15.20 BSVfxLifeProbe z9k_wood_2 80
+15.20 shot z9k_wood_2
+15.40 BSLook 40 -4
+19.00 BSVfxLifeProbe z9k_wood_3 80
+19.00 shot z9k_wood_3
+20.00 BSVfxLifeWhere 12
+# ---- B. Gate Court: pigeons and motes; then looking up 26 degrees at the High Mooring for its birds.
+21.00 BSAITeleportXY 86300 -37828
+21.20 BSLook 0 -6
+21.40 BSVfxWorld 1
+31.00 BSVfxLife
+31.20 BSVfxLifeProbe z9k_court_1 80
+31.20 shot z9k_court_1
+32.20 BSVfxLifeProbe z9k_court_2 80
+32.20 shot z9k_court_2
+32.40 BSLook 36 26
+37.00 BSVfxLifeWhere 20
+38.00 BSVfxLifeProbe z9k_mooring_1 80
+38.00 shot z9k_mooring_1
+40.00 BSVfxLifeProbe z9k_mooring_2 80
+40.00 shot z9k_mooring_2
+42.00 BSVfxLifeProbe z9k_mooring_3 80
+42.00 shot z9k_mooring_3
+# ---- C. The plain at the Riftway meadow, looking a little up: a watch for the flock.
+43.00 BSTeleport -60000 34500 3222 -11.7
+43.20 BSLook -11.7 8
+43.40 BSVfxWorld 1
+52.00 BSVfxLife
+52.20 BSVfxLifeProbe z9k_plain_1 80
+52.20 shot z9k_plain_1
+55.20 BSVfxLifeProbe z9k_plain_2 80
+55.20 shot z9k_plain_2
+58.20 BSVfxLifeProbe z9k_plain_3 80
+58.20 shot z9k_plain_3
+61.20 BSVfxLifeProbe z9k_plain_4 80
+61.20 shot z9k_plain_4
+64.20 BSVfxLifeProbe z9k_plain_5 80
+64.20 shot z9k_plain_5
+67.20 BSVfxLifeProbe z9k_plain_6 80
+67.20 shot z9k_plain_6
+70.20 BSVfxLifeProbe z9k_plain_7 80
+70.20 shot z9k_plain_7
+70.40 BSVfxLife
+# ---- D. The mill stream: from the bridge's middle, looking down the stream (right) and up it (left).
+71.00 BSAITeleportXY -132000 52500
+71.20 BSLook 60 -14
+71.40 BSVfxWorld 1
+82.00 BSVfxLife
+82.20 BSVfxLifeWhere 12
+82.40 BSVfxLifeProbe z9k_stream_1 80
+82.40 shot z9k_stream_1
+83.40 BSLook -120 -14
+86.00 BSVfxLifeProbe z9k_stream_2 80
+86.00 shot z9k_stream_2
+# ---- E. The Barley Field: butterflies 12 to 55 degrees off the camera's line, 4 to 11 m out; the frame's cost.
+87.00 BSTeleport -115000 30500 2130 97
+87.20 BSLook 97 -7
+87.40 BSVfxWorld 1
+99.00 BSVfxLife
+99.20 BSVfxLifeProbe z9k_barley_1 80
+99.20 shot z9k_barley_1
+100.20 BSVfxLifeProbe z9k_barley_2 80
+100.20 shot z9k_barley_2
+101.20 BSVfxLifeProbe z9k_barley_3 80
+101.20 shot z9k_barley_3
+101.40 BSVfxWorld 1
+101.50 BSPerf 6
+107.80 BSVfxWorld
+107.90 BSVfxLifeOn 0
+108.20 BSPerf 6
+114.50 BSVfxLifeOn 1
+114.70 BSVfxLife
+114.90 quit

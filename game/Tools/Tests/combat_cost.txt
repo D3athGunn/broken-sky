@@ -1,0 +1,22 @@
+# Read: the five BSPerf lines in order (empty; in view off, on; out of view off, on), game_ms first. About 60 seconds.
+1.0 BSTeleport 0 -9000 100 90
+1.2 BSLook 90 -8
+3.0 BSPerf 6
+# Forty bodies take ten seconds to appear (one every quarter of a second).
+9.5 BSCombatCamp cr_meadow_horse 40 2500 7000
+21.0 BSCombatSaving 0
+21.5 BSCombatStatus
+22.0 BSPerf 6
+28.5 BSCombatSaving 1
+29.6 BSCombatStatus
+30.0 BSPerf 6
+36.3 BSLook 270 -8
+36.5 BSCombatSaving 0
+37.5 BSPerf 6
+44.0 BSCombatSaving 1
+45.2 BSCombatStatus
+45.5 BSPerf 6
+52.0 BSCombatStatus
+52.2 BSLook 90 -8
+53.0 shot combat_cost_01_forty_horses
+54.0 quit

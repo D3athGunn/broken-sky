@@ -1,0 +1,98 @@
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 6
+1.6 BSTeleport -6000 0 100 0
+1.8 BSAIZoom -2
+# ---- 1. the Pick Swing: he stands and is struck
+2.0 BSCombatAuto 0
+2.2 BSCombatSpawn cr_rimcutter_chiseler 900 0
+3.2 BSCombatStatus
+3.4 BSLook 38 -12
+3.6 BSQuestHurtWatch
+3.8 BSQuestShotWhen tell:ab_pick_swing beacon_tell_pick_swing
+4.0 BSCombatTargetNearest cr_rimcutter_chiseler 3000
+4.2 BSCombatGather cr_rimcutter_chiseler 3000
+15.0 BSQuestExpectHurt ab_pick_swing 1 2
+# ---- 1b. the same swing, answered: the hands fight a fresh chiseler and step out of each swing
+15.2 BSCombatClear
+15.6 BSCombatHealth 9999
+15.8 BSTeleport -6000 0 100 0
+16.2 BSCombatSpawn cr_rimcutter_chiseler 900 0
+17.2 BSQuestHurtWatch
+17.4 BSQuestClear -5100 0 1500 60 30 0
+78.0 BSQuestExpectHurt ab_pick_swing 0 0
+78.2 BSQuestExpectDodges 1
+# ---- 2. the lookout's aimed shot: he stands 11 m off and is struck; the bolt is seen in the air
+78.6 BSCombatClear
+78.8 BSCombatHealth 9999
+79.0 BSTeleport -6000 0 100 0
+79.2 BSCombatAuto 0
+79.4 BSCombatSpawn cr_rimcutter_lookout 1100 0
+80.4 BSLook 38 -12
+80.6 BSQuestHurtWatch
+80.8 BSQuestShotWhen tell:ab_lookouts_shot beacon_tell_lookouts_shot
+81.0 BSQuestShotWhen blow:ab_lookouts_shot:0.25 beacon_bolt_in_the_air
+81.2 BSCombatTargetNearest cr_rimcutter_lookout 3000
+81.4 BSCombatGather cr_rimcutter_lookout 3000
+86.0 BSQuestExpectHurt ab_lookouts_shot 1 1
+# he walks at it without a blow: it steps back between its shots, as far as it has room
+86.2 BSDrive 1 0 0 2.2
+89.0 shot beacon_lookout_steps_back
+89.4 BSCombatStatus
+# ---- 2b. answered: an archer fights a fresh lookout from his own range and steps out of the bolt's line
+# (9 Dec 2026: a level 6 archer could kill it within its first tell, before any bolt flew, when the fight's dice fell
+# his way; the dice are one stream for the whole run, so a change in an earlier part moves them. A level 4 archer is
+# noticed from 11 m, and the lookout opens with its shot the moment it stands there: the hands begin 0.2 s after it,
+# so the first bolt is certain and there is time to step out of it.)
+90.0 BSCombatClear
+90.2 BSCombatClass cl_archer
+90.3 BSCombatLevel 4
+90.6 BSTeleport -6000 0 100 0
+90.8 BSQuestHurtWatch
+91.0 BSCombatSpawn cr_rimcutter_lookout 1100 0
+91.2 BSQuestClear -4900 0 1500 60 30 0
+150.0 BSQuestExpectHurt ab_lookouts_shot 0 0
+150.2 BSQuestExpectDodges 1
+# ---- 3. Foreman Brugga: the Sledge Swing and the call; a knight who stands (level 8, so that he lives through it)
+150.6 BSCombatClear
+150.8 BSCombatClass cl_knight
+150.9 BSCombatLevel 8
+151.0 BSCombatHealth 9999
+151.2 BSTeleport -6000 0 100 0
+151.4 BSCombatAuto 0
+151.6 BSCombatSpawn cr_foreman_brugga 900 0
+151.8 BSCombatSpawn cr_rimcutter_chiseler 2300 500
+152.0 BSCombatSpawn cr_rimcutter_lookout 2500 -500
+153.0 BSLook 38 -12
+153.2 BSQuestHurtWatch
+153.4 BSQuestShotWhen tell:ab_sledge_swing beacon_tell_sledge_swing
+153.6 BSQuestShotWhen tell:ab_call_the_crew beacon_tell_call_the_crew
+153.8 BSQuestShotWhen blow:ab_call_the_crew:1.3 beacon_crew_answers
+154.0 BSCombatTargetNearest cr_foreman_brugga 3000
+154.2 BSCombatGather cr_foreman_brugga 3000
+154.4 BSCombatExpectState cr_rimcutter_chiseler fight 0 4000
+# she is brought under half her health before her first Sledge Swing is due (four seconds into the fight), so the
+# whistle and the swing follow each other whichever comes first (set later, the second swing once came before the call
+# and the check below was early: the run of 11:13 UTC)
+158.0 BSCombatTargetHealth 180
+165.0 BSQuestExpectHurt ab_sledge_swing 1 2
+168.0 BSCombatExpectState cr_rimcutter_chiseler fight 1 4000
+168.2 BSCombatStatus
+168.4 shot beacon_brugga_and_her_crew
+# ---- 3b. answered: the hands fight her and her crew (a level 8 knight); out of every Sledge Swing
+169.0 BSCombatClear
+169.2 BSCombatHealth 9999
+169.4 BSTeleport -6000 0 100 0
+169.6 BSCombatSpawn cr_foreman_brugga 1100 0
+169.8 BSCombatSpawn cr_rimcutter_chiseler 2300 500
+170.0 BSCombatSpawn cr_rimcutter_lookout 2500 -500
+171.0 BSQuestHurtWatch
+171.2 BSQuestClear -4500 0 2600 150 30 0
+180.0 shot beacon_the_hands_at_brugga
+322.0 BSQuestExpectHurt ab_sledge_swing 0 0
+322.2 BSQuestExpectDodges 1
+322.4 BSCombatExpectKills 5
+322.6 BSQuestExpectShots
+323.0 BSCombatStatus
+324.0 quit

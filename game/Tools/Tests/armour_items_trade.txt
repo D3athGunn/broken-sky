@@ -1,0 +1,494 @@
+# Read: every BSBagExpect line ends in yes, every BSVendorBuy, BSVendorSell and BSBagUnequip in what it asks for; no
+1.00 BSAIClear
+1.10 BSUIScale 1.0
+1.20 BSUIHelpForget 0
+1.30 BSTeleport 3000 -3000 100 180
+1.40 BSCombatClass cl_knight
+1.90 BSCombatLevel 8
+2.00 BSBagMoneySet 2000
+# ---- 1. A new hero of each class starts in his class's Ordinary set and no cloak. (A hero gets his start set when his
+#      class is chosen, where nothing is worn yet: before each next class the pieces are taken off and thrown away.)
+2.20 BSBagExpect worn.chest it_watchmans_jerkin
+2.30 BSBagExpect worn.hands it_watchmans_gloves
+2.40 BSBagExpect worn.legs it_watchmans_breeches
+2.50 BSBagExpect worn.feet it_watchmans_boots
+2.60 BSBagExpect worn.back none
+2.70 BSBagUnequip chest Done
+2.90 BSBagTake it_watchmans_jerkin 9
+3.00 BSBagUnequip hands Done
+3.20 BSBagTake it_watchmans_gloves 9
+3.30 BSBagUnequip legs Done
+3.50 BSBagTake it_watchmans_breeches 9
+3.60 BSBagUnequip feet Done
+3.80 BSBagTake it_watchmans_boots 9
+3.90 BSCombatClass cl_mage
+4.40 BSBagExpect worn.chest it_scribes_vest
+4.50 BSBagExpect worn.hands it_scribes_gloves
+4.60 BSBagExpect worn.legs it_scribes_trousers
+4.70 BSBagExpect worn.feet it_scribes_boots
+4.80 BSBagExpect worn.back none
+4.90 BSBagUnequip chest Done
+5.10 BSBagTake it_scribes_vest 9
+5.20 BSBagUnequip hands Done
+5.40 BSBagTake it_scribes_gloves 9
+5.50 BSBagUnequip legs Done
+5.70 BSBagTake it_scribes_trousers 9
+5.80 BSBagUnequip feet Done
+6.00 BSBagTake it_scribes_boots 9
+6.10 BSCombatClass cl_archer
+6.60 BSBagExpect worn.chest it_foresters_tunic
+6.70 BSBagExpect worn.hands it_foresters_gloves
+6.80 BSBagExpect worn.legs it_foresters_trousers
+6.90 BSBagExpect worn.feet it_foresters_boots
+7.00 BSBagExpect worn.back none
+7.10 BSBagUnequip chest Done
+7.30 BSBagTake it_foresters_tunic 9
+7.40 BSBagUnequip hands Done
+7.60 BSBagTake it_foresters_gloves 9
+7.70 BSBagUnequip legs Done
+7.90 BSBagTake it_foresters_trousers 9
+8.00 BSBagUnequip feet Done
+8.20 BSBagTake it_foresters_boots 9
+8.30 BSCombatClass cl_mender
+8.80 BSBagExpect worn.chest it_bonesetters_coat
+8.90 BSBagExpect worn.hands it_bonesetters_gloves
+9.00 BSBagExpect worn.legs it_bonesetters_trousers
+9.10 BSBagExpect worn.feet it_bonesetters_boots
+9.20 BSBagExpect worn.back none
+9.30 BSBagUnequip chest Done
+9.50 BSBagTake it_bonesetters_coat 9
+9.60 BSBagUnequip hands Done
+9.80 BSBagTake it_bonesetters_gloves 9
+9.90 BSBagUnequip legs Done
+10.10 BSBagTake it_bonesetters_trousers 9
+10.20 BSBagUnequip feet Done
+10.40 BSBagTake it_bonesetters_boots 9
+10.50 BSCombatClass cl_skirmisher
+11.00 BSBagExpect worn.chest it_couriers_vest
+11.10 BSBagExpect worn.hands it_couriers_gloves
+11.20 BSBagExpect worn.legs it_couriers_trousers
+11.30 BSBagExpect worn.feet it_couriers_boots
+11.40 BSBagExpect worn.back none
+# ---- 2. Each of the table's wares bought at its price and sold back for half, the purse after each
+# npc_ossenka: 8 of the table's wares
+11.50 BSBagMoneySet 2000
+11.60 BSBagExpect sold.npc_ossenka.it_foresters_tunic 6
+11.70 BSVendorBuy npc_ossenka it_foresters_tunic 1 Done
+11.80 BSBagExpect count.it_foresters_tunic 1
+11.90 BSBagExpect silver 1994
+12.00 BSBagExpect sells.it_foresters_tunic 3
+12.10 BSVendorSell npc_ossenka it_foresters_tunic 1 Done
+12.20 BSBagExpect count.it_foresters_tunic 0
+12.30 BSBagExpect silver 1997
+12.40 BSBagMoneySet 2000
+12.50 BSBagExpect sold.npc_ossenka.it_foresters_gloves 6
+12.60 BSVendorBuy npc_ossenka it_foresters_gloves 1 Done
+12.70 BSBagExpect count.it_foresters_gloves 1
+12.80 BSBagExpect silver 1994
+12.90 BSBagExpect sells.it_foresters_gloves 3
+13.00 BSVendorSell npc_ossenka it_foresters_gloves 1 Done
+13.10 BSBagExpect count.it_foresters_gloves 0
+13.20 BSBagExpect silver 1997
+13.30 BSBagMoneySet 2000
+13.40 BSBagExpect sold.npc_ossenka.it_foresters_trousers 6
+13.50 BSVendorBuy npc_ossenka it_foresters_trousers 1 Done
+13.60 BSBagExpect count.it_foresters_trousers 1
+13.70 BSBagExpect silver 1994
+13.80 BSBagExpect sells.it_foresters_trousers 3
+13.90 BSVendorSell npc_ossenka it_foresters_trousers 1 Done
+14.00 BSBagExpect count.it_foresters_trousers 0
+14.10 BSBagExpect silver 1997
+14.20 BSBagMoneySet 2000
+14.30 BSBagExpect sold.npc_ossenka.it_foresters_boots 6
+14.40 BSVendorBuy npc_ossenka it_foresters_boots 1 Done
+14.50 BSBagExpect count.it_foresters_boots 1
+14.60 BSBagExpect silver 1994
+14.70 BSBagExpect sells.it_foresters_boots 3
+14.80 BSVendorSell npc_ossenka it_foresters_boots 1 Done
+14.90 BSBagExpect count.it_foresters_boots 0
+15.00 BSBagExpect silver 1997
+15.10 BSBagMoneySet 2000
+15.20 BSBagExpect sold.npc_ossenka.it_couriers_vest 6
+15.30 BSVendorBuy npc_ossenka it_couriers_vest 1 Done
+15.40 BSBagExpect count.it_couriers_vest 1
+15.50 BSBagExpect silver 1994
+15.60 BSBagExpect sells.it_couriers_vest 3
+15.70 BSVendorSell npc_ossenka it_couriers_vest 1 Done
+15.80 BSBagExpect count.it_couriers_vest 0
+15.90 BSBagExpect silver 1997
+16.00 BSBagMoneySet 2000
+16.10 BSBagExpect sold.npc_ossenka.it_couriers_gloves 6
+16.20 BSVendorBuy npc_ossenka it_couriers_gloves 1 Done
+16.30 BSBagExpect count.it_couriers_gloves 1
+16.40 BSBagExpect silver 1994
+16.50 BSBagExpect sells.it_couriers_gloves 3
+16.60 BSVendorSell npc_ossenka it_couriers_gloves 1 Done
+16.70 BSBagExpect count.it_couriers_gloves 0
+16.80 BSBagExpect silver 1997
+16.90 BSBagMoneySet 2000
+17.00 BSBagExpect sold.npc_ossenka.it_couriers_trousers 6
+17.10 BSVendorBuy npc_ossenka it_couriers_trousers 1 Done
+17.20 BSBagExpect count.it_couriers_trousers 1
+17.30 BSBagExpect silver 1994
+17.40 BSBagExpect sells.it_couriers_trousers 3
+17.50 BSVendorSell npc_ossenka it_couriers_trousers 1 Done
+17.60 BSBagExpect count.it_couriers_trousers 0
+17.70 BSBagExpect silver 1997
+17.80 BSBagMoneySet 2000
+17.90 BSBagExpect sold.npc_ossenka.it_couriers_boots 6
+18.00 BSVendorBuy npc_ossenka it_couriers_boots 1 Done
+18.10 BSBagExpect count.it_couriers_boots 1
+18.20 BSBagExpect silver 1994
+18.30 BSBagExpect sells.it_couriers_boots 3
+18.40 BSVendorSell npc_ossenka it_couriers_boots 1 Done
+18.50 BSBagExpect count.it_couriers_boots 0
+18.60 BSBagExpect silver 1997
+# npc_orelle: 18 of the table's wares
+18.70 BSBagMoneySet 2000
+18.80 BSBagExpect sold.npc_orelle.it_bonesetters_coat 6
+18.90 BSVendorBuy npc_orelle it_bonesetters_coat 1 Done
+19.00 BSBagExpect count.it_bonesetters_coat 1
+19.10 BSBagExpect silver 1994
+19.20 BSBagExpect sells.it_bonesetters_coat 3
+19.30 BSVendorSell npc_orelle it_bonesetters_coat 1 Done
+19.40 BSBagExpect count.it_bonesetters_coat 0
+19.50 BSBagExpect silver 1997
+19.60 BSBagMoneySet 2000
+19.70 BSBagExpect sold.npc_orelle.it_bonesetters_gloves 6
+19.80 BSVendorBuy npc_orelle it_bonesetters_gloves 1 Done
+19.90 BSBagExpect count.it_bonesetters_gloves 1
+20.00 BSBagExpect silver 1994
+20.10 BSBagExpect sells.it_bonesetters_gloves 3
+20.20 BSVendorSell npc_orelle it_bonesetters_gloves 1 Done
+20.30 BSBagExpect count.it_bonesetters_gloves 0
+20.40 BSBagExpect silver 1997
+20.50 BSBagMoneySet 2000
+20.60 BSBagExpect sold.npc_orelle.it_bonesetters_trousers 6
+20.70 BSVendorBuy npc_orelle it_bonesetters_trousers 1 Done
+20.80 BSBagExpect count.it_bonesetters_trousers 1
+20.90 BSBagExpect silver 1994
+21.00 BSBagExpect sells.it_bonesetters_trousers 3
+21.10 BSVendorSell npc_orelle it_bonesetters_trousers 1 Done
+21.20 BSBagExpect count.it_bonesetters_trousers 0
+21.30 BSBagExpect silver 1997
+21.40 BSBagMoneySet 2000
+21.50 BSBagExpect sold.npc_orelle.it_bonesetters_boots 6
+21.60 BSVendorBuy npc_orelle it_bonesetters_boots 1 Done
+21.70 BSBagExpect count.it_bonesetters_boots 1
+21.80 BSBagExpect silver 1994
+21.90 BSBagExpect sells.it_bonesetters_boots 3
+22.00 BSVendorSell npc_orelle it_bonesetters_boots 1 Done
+22.10 BSBagExpect count.it_bonesetters_boots 0
+22.20 BSBagExpect silver 1997
+22.30 BSBagMoneySet 2000
+22.40 BSBagExpect sold.npc_orelle.it_fieldhands_shirt 6
+22.50 BSVendorBuy npc_orelle it_fieldhands_shirt 1 Done
+22.60 BSBagExpect count.it_fieldhands_shirt 1
+22.70 BSBagExpect silver 1994
+22.80 BSBagExpect sells.it_fieldhands_shirt 3
+22.90 BSVendorSell npc_orelle it_fieldhands_shirt 1 Done
+23.00 BSBagExpect count.it_fieldhands_shirt 0
+23.10 BSBagExpect silver 1997
+23.20 BSBagMoneySet 2000
+23.30 BSBagExpect sold.npc_orelle.it_fieldhands_trousers 6
+23.40 BSVendorBuy npc_orelle it_fieldhands_trousers 1 Done
+23.50 BSBagExpect count.it_fieldhands_trousers 1
+23.60 BSBagExpect silver 1994
+23.70 BSBagExpect sells.it_fieldhands_trousers 3
+23.80 BSVendorSell npc_orelle it_fieldhands_trousers 1 Done
+23.90 BSBagExpect count.it_fieldhands_trousers 0
+24.00 BSBagExpect silver 1997
+24.10 BSBagMoneySet 2000
+24.20 BSBagExpect sold.npc_orelle.it_fieldhands_boots 6
+24.30 BSVendorBuy npc_orelle it_fieldhands_boots 1 Done
+24.40 BSBagExpect count.it_fieldhands_boots 1
+24.50 BSBagExpect silver 1994
+24.60 BSBagExpect sells.it_fieldhands_boots 3
+24.70 BSVendorSell npc_orelle it_fieldhands_boots 1 Done
+24.80 BSBagExpect count.it_fieldhands_boots 0
+24.90 BSBagExpect silver 1997
+25.00 BSBagMoneySet 2000
+25.10 BSBagExpect sold.npc_orelle.it_scribes_vest 6
+25.20 BSVendorBuy npc_orelle it_scribes_vest 1 Done
+25.30 BSBagExpect count.it_scribes_vest 1
+25.40 BSBagExpect silver 1994
+25.50 BSBagExpect sells.it_scribes_vest 3
+25.60 BSVendorSell npc_orelle it_scribes_vest 1 Done
+25.70 BSBagExpect count.it_scribes_vest 0
+25.80 BSBagExpect silver 1997
+25.90 BSBagMoneySet 2000
+26.00 BSBagExpect sold.npc_orelle.it_scribes_gloves 6
+26.10 BSVendorBuy npc_orelle it_scribes_gloves 1 Done
+26.20 BSBagExpect count.it_scribes_gloves 1
+26.30 BSBagExpect silver 1994
+26.40 BSBagExpect sells.it_scribes_gloves 3
+26.50 BSVendorSell npc_orelle it_scribes_gloves 1 Done
+26.60 BSBagExpect count.it_scribes_gloves 0
+26.70 BSBagExpect silver 1997
+26.80 BSBagMoneySet 2000
+26.90 BSBagExpect sold.npc_orelle.it_scribes_trousers 6
+27.00 BSVendorBuy npc_orelle it_scribes_trousers 1 Done
+27.10 BSBagExpect count.it_scribes_trousers 1
+27.20 BSBagExpect silver 1994
+27.30 BSBagExpect sells.it_scribes_trousers 3
+27.40 BSVendorSell npc_orelle it_scribes_trousers 1 Done
+27.50 BSBagExpect count.it_scribes_trousers 0
+27.60 BSBagExpect silver 1997
+27.70 BSBagMoneySet 2000
+27.80 BSBagExpect sold.npc_orelle.it_scribes_boots 6
+27.90 BSVendorBuy npc_orelle it_scribes_boots 1 Done
+28.00 BSBagExpect count.it_scribes_boots 1
+28.10 BSBagExpect silver 1994
+28.20 BSBagExpect sells.it_scribes_boots 3
+28.30 BSVendorSell npc_orelle it_scribes_boots 1 Done
+28.40 BSBagExpect count.it_scribes_boots 0
+28.50 BSBagExpect silver 1997
+28.60 BSBagMoneySet 2000
+28.70 BSBagExpect sold.npc_orelle.it_madder_cloak 8
+28.80 BSVendorBuy npc_orelle it_madder_cloak 1 Done
+28.90 BSBagExpect count.it_madder_cloak 1
+29.00 BSBagExpect silver 1992
+29.10 BSBagExpect sells.it_madder_cloak 4
+29.20 BSVendorSell npc_orelle it_madder_cloak 1 Done
+29.30 BSBagExpect count.it_madder_cloak 0
+29.40 BSBagExpect silver 1996
+29.50 BSBagMoneySet 2000
+29.60 BSBagExpect sold.npc_orelle.it_ochre_cloak 8
+29.70 BSVendorBuy npc_orelle it_ochre_cloak 1 Done
+29.80 BSBagExpect count.it_ochre_cloak 1
+29.90 BSBagExpect silver 1992
+30.00 BSBagExpect sells.it_ochre_cloak 4
+30.10 BSVendorSell npc_orelle it_ochre_cloak 1 Done
+30.20 BSBagExpect count.it_ochre_cloak 0
+30.30 BSBagExpect silver 1996
+30.40 BSBagMoneySet 2000
+30.50 BSBagExpect sold.npc_orelle.it_ashgrey_cloak 8
+30.60 BSVendorBuy npc_orelle it_ashgrey_cloak 1 Done
+30.70 BSBagExpect count.it_ashgrey_cloak 1
+30.80 BSBagExpect silver 1992
+30.90 BSBagExpect sells.it_ashgrey_cloak 4
+31.00 BSVendorSell npc_orelle it_ashgrey_cloak 1 Done
+31.10 BSBagExpect count.it_ashgrey_cloak 0
+31.20 BSBagExpect silver 1996
+31.30 BSBagMoneySet 2000
+31.40 BSBagExpect sold.npc_orelle.it_walnut_cloak 8
+31.50 BSVendorBuy npc_orelle it_walnut_cloak 1 Done
+31.60 BSBagExpect count.it_walnut_cloak 1
+31.70 BSBagExpect silver 1992
+31.80 BSBagExpect sells.it_walnut_cloak 4
+31.90 BSVendorSell npc_orelle it_walnut_cloak 1 Done
+32.00 BSBagExpect count.it_walnut_cloak 0
+32.10 BSBagExpect silver 1996
+32.20 BSBagMoneySet 2000
+32.30 BSBagExpect sold.npc_orelle.it_heather_cloak 8
+32.40 BSVendorBuy npc_orelle it_heather_cloak 1 Done
+32.50 BSBagExpect count.it_heather_cloak 1
+32.60 BSBagExpect silver 1992
+32.70 BSBagExpect sells.it_heather_cloak 4
+32.80 BSVendorSell npc_orelle it_heather_cloak 1 Done
+32.90 BSBagExpect count.it_heather_cloak 0
+33.00 BSBagExpect silver 1996
+33.10 BSBagMoneySet 2000
+33.20 BSBagExpect sold.npc_orelle.it_charcoal_cloak 8
+33.30 BSVendorBuy npc_orelle it_charcoal_cloak 1 Done
+33.40 BSBagExpect count.it_charcoal_cloak 1
+33.50 BSBagExpect silver 1992
+33.60 BSBagExpect sells.it_charcoal_cloak 4
+33.70 BSVendorSell npc_orelle it_charcoal_cloak 1 Done
+33.80 BSBagExpect count.it_charcoal_cloak 0
+33.90 BSBagExpect silver 1996
+34.00 BSBagMoneySet 2000
+34.10 BSBagExpect sold.npc_orelle.it_fieldhands_gloves 6
+34.20 BSVendorBuy npc_orelle it_fieldhands_gloves 1 Done
+34.30 BSBagExpect count.it_fieldhands_gloves 1
+34.40 BSBagExpect silver 1994
+34.50 BSBagExpect sells.it_fieldhands_gloves 3
+34.60 BSVendorSell npc_orelle it_fieldhands_gloves 1 Done
+34.70 BSBagExpect count.it_fieldhands_gloves 0
+34.80 BSBagExpect silver 1997
+# npc_bolka: 4 of the table's wares
+34.90 BSBagMoneySet 2000
+35.00 BSBagExpect sold.npc_bolka.it_watchmans_jerkin 6
+35.10 BSVendorBuy npc_bolka it_watchmans_jerkin 1 Done
+35.20 BSBagExpect count.it_watchmans_jerkin 1
+35.30 BSBagExpect silver 1994
+35.40 BSBagExpect sells.it_watchmans_jerkin 3
+35.50 BSVendorSell npc_bolka it_watchmans_jerkin 1 Done
+35.60 BSBagExpect count.it_watchmans_jerkin 0
+35.70 BSBagExpect silver 1997
+35.80 BSBagMoneySet 2000
+35.90 BSBagExpect sold.npc_bolka.it_watchmans_gloves 6
+36.00 BSVendorBuy npc_bolka it_watchmans_gloves 1 Done
+36.10 BSBagExpect count.it_watchmans_gloves 1
+36.20 BSBagExpect silver 1994
+36.30 BSBagExpect sells.it_watchmans_gloves 3
+36.40 BSVendorSell npc_bolka it_watchmans_gloves 1 Done
+36.50 BSBagExpect count.it_watchmans_gloves 0
+36.60 BSBagExpect silver 1997
+36.70 BSBagMoneySet 2000
+36.80 BSBagExpect sold.npc_bolka.it_watchmans_breeches 6
+36.90 BSVendorBuy npc_bolka it_watchmans_breeches 1 Done
+37.00 BSBagExpect count.it_watchmans_breeches 1
+37.10 BSBagExpect silver 1994
+37.20 BSBagExpect sells.it_watchmans_breeches 3
+37.30 BSVendorSell npc_bolka it_watchmans_breeches 1 Done
+37.40 BSBagExpect count.it_watchmans_breeches 0
+37.50 BSBagExpect silver 1997
+37.60 BSBagMoneySet 2000
+37.70 BSBagExpect sold.npc_bolka.it_watchmans_boots 6
+37.80 BSVendorBuy npc_bolka it_watchmans_boots 1 Done
+37.90 BSBagExpect count.it_watchmans_boots 1
+38.00 BSBagExpect silver 1994
+38.10 BSBagExpect sells.it_watchmans_boots 3
+38.20 BSVendorSell npc_bolka it_watchmans_boots 1 Done
+38.30 BSBagExpect count.it_watchmans_boots 0
+38.40 BSBagExpect silver 1997
+# npc_tamsin: 1 of the table's wares
+38.50 BSBagMoneySet 2000
+38.60 BSBagExpect sold.npc_tamsin.it_rimside_cloak 28
+38.70 BSVendorBuy npc_tamsin it_rimside_cloak 1 Done
+38.80 BSBagExpect count.it_rimside_cloak 1
+38.90 BSBagExpect silver 1972
+39.00 BSBagExpect sells.it_rimside_cloak 14
+39.10 BSVendorSell npc_tamsin it_rimside_cloak 1 Done
+39.20 BSBagExpect count.it_rimside_cloak 0
+39.30 BSBagExpect silver 1986
+# npc_zhaari: 1 of the table's wares
+39.40 BSBagMoneySet 2000
+39.50 BSBagExpect sold.npc_zhaari.it_crownwater_cloak 32
+39.60 BSVendorBuy npc_zhaari it_crownwater_cloak 1 Done
+39.70 BSBagExpect count.it_crownwater_cloak 1
+39.80 BSBagExpect silver 1968
+39.90 BSBagExpect sells.it_crownwater_cloak 16
+40.00 BSVendorSell npc_zhaari it_crownwater_cloak 1 Done
+40.10 BSBagExpect count.it_crownwater_cloak 0
+40.20 BSBagExpect silver 1984
+# npc_quillane: 10 of the table's wares
+40.30 BSBagMoneySet 2000
+40.40 BSBagExpect sold.npc_quillane.it_wallwalk_breastplate 32
+40.50 BSVendorBuy npc_quillane it_wallwalk_breastplate 1 Done
+40.60 BSBagExpect count.it_wallwalk_breastplate 1
+40.70 BSBagExpect silver 1968
+40.80 BSBagExpect sells.it_wallwalk_breastplate 16
+40.90 BSVendorSell npc_quillane it_wallwalk_breastplate 1 Done
+41.00 BSBagExpect count.it_wallwalk_breastplate 0
+41.10 BSBagExpect silver 1984
+41.20 BSBagMoneySet 2000
+41.30 BSBagExpect sold.npc_quillane.it_wallwalk_gauntlets 32
+41.40 BSVendorBuy npc_quillane it_wallwalk_gauntlets 1 Done
+41.50 BSBagExpect count.it_wallwalk_gauntlets 1
+41.60 BSBagExpect silver 1968
+41.70 BSBagExpect sells.it_wallwalk_gauntlets 16
+41.80 BSVendorSell npc_quillane it_wallwalk_gauntlets 1 Done
+41.90 BSBagExpect count.it_wallwalk_gauntlets 0
+42.00 BSBagExpect silver 1984
+42.10 BSBagMoneySet 2000
+42.20 BSBagExpect sold.npc_quillane.it_wallwalk_legguards 32
+42.30 BSVendorBuy npc_quillane it_wallwalk_legguards 1 Done
+42.40 BSBagExpect count.it_wallwalk_legguards 1
+42.50 BSBagExpect silver 1968
+42.60 BSBagExpect sells.it_wallwalk_legguards 16
+42.70 BSVendorSell npc_quillane it_wallwalk_legguards 1 Done
+42.80 BSBagExpect count.it_wallwalk_legguards 0
+42.90 BSBagExpect silver 1984
+43.00 BSBagMoneySet 2000
+43.10 BSBagExpect sold.npc_quillane.it_wallwalk_boots 32
+43.20 BSVendorBuy npc_quillane it_wallwalk_boots 1 Done
+43.30 BSBagExpect count.it_wallwalk_boots 1
+43.40 BSBagExpect silver 1968
+43.50 BSBagExpect sells.it_wallwalk_boots 16
+43.60 BSVendorSell npc_quillane it_wallwalk_boots 1 Done
+43.70 BSBagExpect count.it_wallwalk_boots 0
+43.80 BSBagExpect silver 1984
+43.90 BSBagMoneySet 2000
+44.00 BSBagExpect sold.npc_quillane.it_kestrel_plate 32
+44.10 BSVendorBuy npc_quillane it_kestrel_plate 1 Done
+44.20 BSBagExpect count.it_kestrel_plate 1
+44.30 BSBagExpect silver 1968
+44.40 BSBagExpect sells.it_kestrel_plate 16
+44.50 BSVendorSell npc_quillane it_kestrel_plate 1 Done
+44.60 BSBagExpect count.it_kestrel_plate 0
+44.70 BSBagExpect silver 1984
+44.80 BSBagMoneySet 2000
+44.90 BSBagExpect sold.npc_quillane.it_kestrel_gauntlets 32
+45.00 BSVendorBuy npc_quillane it_kestrel_gauntlets 1 Done
+45.10 BSBagExpect count.it_kestrel_gauntlets 1
+45.20 BSBagExpect silver 1968
+45.30 BSBagExpect sells.it_kestrel_gauntlets 16
+45.40 BSVendorSell npc_quillane it_kestrel_gauntlets 1 Done
+45.50 BSBagExpect count.it_kestrel_gauntlets 0
+45.60 BSBagExpect silver 1984
+45.70 BSBagMoneySet 2000
+45.80 BSBagExpect sold.npc_quillane.it_kestrel_greaves 32
+45.90 BSVendorBuy npc_quillane it_kestrel_greaves 1 Done
+46.00 BSBagExpect count.it_kestrel_greaves 1
+46.10 BSBagExpect silver 1968
+46.20 BSBagExpect sells.it_kestrel_greaves 16
+46.30 BSVendorSell npc_quillane it_kestrel_greaves 1 Done
+46.40 BSBagExpect count.it_kestrel_greaves 0
+46.50 BSBagExpect silver 1984
+46.60 BSBagMoneySet 2000
+46.70 BSBagExpect sold.npc_quillane.it_kestrel_sabatons 32
+46.80 BSVendorBuy npc_quillane it_kestrel_sabatons 1 Done
+46.90 BSBagExpect count.it_kestrel_sabatons 1
+47.00 BSBagExpect silver 1968
+47.10 BSBagExpect sells.it_kestrel_sabatons 16
+47.20 BSVendorSell npc_quillane it_kestrel_sabatons 1 Done
+47.30 BSBagExpect count.it_kestrel_sabatons 0
+47.40 BSBagExpect silver 1984
+47.50 BSBagMoneySet 2000
+47.60 BSBagExpect sold.npc_quillane.it_roadwardens_brigandine 28
+47.70 BSVendorBuy npc_quillane it_roadwardens_brigandine 1 Done
+47.80 BSBagExpect count.it_roadwardens_brigandine 1
+47.90 BSBagExpect silver 1972
+48.00 BSBagExpect sells.it_roadwardens_brigandine 14
+48.10 BSVendorSell npc_quillane it_roadwardens_brigandine 1 Done
+48.20 BSBagExpect count.it_roadwardens_brigandine 0
+48.30 BSBagExpect silver 1986
+48.40 BSBagMoneySet 2000
+48.50 BSBagExpect sold.npc_quillane.it_roadwardens_leggings 28
+48.60 BSVendorBuy npc_quillane it_roadwardens_leggings 1 Done
+48.70 BSBagExpect count.it_roadwardens_leggings 1
+48.80 BSBagExpect silver 1972
+48.90 BSBagExpect sells.it_roadwardens_leggings 14
+49.00 BSVendorSell npc_quillane it_roadwardens_leggings 1 Done
+49.10 BSBagExpect count.it_roadwardens_leggings 0
+49.20 BSBagExpect silver 1986
+# ---- 3. The worn things that left the game with the swap are sold by nobody
+49.30 BSBagExpect sold.npc_ossenka.it_dawnglade_tabard 0
+49.40 BSBagExpect sold.npc_ossenka.it_guild_tabard 0
+49.50 BSBagExpect sold.npc_ossenka.it_wyrmscale_bracers 0
+49.60 BSBagExpect sold.npc_orelle.it_dawnglade_tabard 0
+49.70 BSBagExpect sold.npc_orelle.it_guild_tabard 0
+49.80 BSBagExpect sold.npc_orelle.it_wyrmscale_bracers 0
+49.90 BSBagExpect sold.npc_bolka.it_dawnglade_tabard 0
+50.00 BSBagExpect sold.npc_bolka.it_guild_tabard 0
+50.10 BSBagExpect sold.npc_bolka.it_wyrmscale_bracers 0
+50.20 BSBagExpect sold.npc_tamsin.it_dawnglade_tabard 0
+50.30 BSBagExpect sold.npc_tamsin.it_guild_tabard 0
+50.40 BSBagExpect sold.npc_tamsin.it_wyrmscale_bracers 0
+50.50 BSBagExpect sold.npc_zhaari.it_dawnglade_tabard 0
+50.60 BSBagExpect sold.npc_zhaari.it_guild_tabard 0
+50.70 BSBagExpect sold.npc_zhaari.it_wyrmscale_bracers 0
+50.80 BSBagExpect sold.npc_quillane.it_dawnglade_tabard 0
+50.90 BSBagExpect sold.npc_quillane.it_guild_tabard 0
+51.00 BSBagExpect sold.npc_quillane.it_wyrmscale_bracers 0
+51.10 BSBagMoneySet 2000
+# ---- 4. Orelle's window, one of her pieces' tooltip, the end of her list and a cloak's tooltip (the pictures)
+51.20 BSUIHover off 0 0
+51.40 BSNpcGoto orelle 280
+57.40 BSNpcTalk orelle
+58.90 BSUIState
+59.30 shot armour_items_trade_orelle
+59.80 BSUIHover vendor 0.5 0.44
+60.70 BSUIState
+61.10 shot armour_items_trade_orelle_tooltip
+61.60 BSUIHover off 0 0
+61.80 BSUIWheel vendor 0.5 0.4 -30
+62.60 BSUIState
+63.00 shot armour_items_trade_orelle_end
+63.50 BSUIHover vendor 0.5 0.19
+64.40 shot armour_items_trade_orelle_cloak
+64.90 BSUIHover off 0 0
+65.10 BSUIKey Escape
+65.60 quit

@@ -1,0 +1,19 @@
+# Online, stage 1's first check (task online-001): the FIRST of two clients joined to a local dedicated server.
+# Started by Tools/Online/stage1_check.ps1, never by run_game.ps1 (it needs a server to join).
+# Read: the BSWhere lines (does the hero stand, does it move after BSDrive) and the pictures (is the other hero there).
+# The times are seconds since this client's controller began; the second client arrives about two minutes later.
+10 BSWhere
+12 shot online_a_1_joined
+20 BSDrive 1 0 0 4
+23 BSWhere
+30 BSWhere
+32 shot online_a_2_walked
+200 BSWhere
+202 shot online_a_3_with_b
+215 BSLook 180 -10
+220 shot online_a_4_look_back
+230 BSDrive 1 0 0 4
+233 BSWhere
+240 BSWhere
+242 shot online_a_5_end
+300 quit

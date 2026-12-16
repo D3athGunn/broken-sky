@@ -1,0 +1,71 @@
+# Online: a hero who stands still where another player's window finds no floor (lane online). The FIRST client's script.
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_hold -Headless
+# The server sends nothing while a hero stands still, so what another window does with him on its own is never put right.
+# On 6 Dec 2026 a window found no floor under a hero the server had standing at an edge, and showed him 57 m (h58) and
+# 62 m (h72) lower until he moved; on 7 Dec (x95w) one kept him falling half a second longer, 184 cm down a slope. Here
+# his floor is a block 3 m high that the server and his own client have, and that stops nothing in the other window
+# (BSNetBlock ... ghost): all three must have him standing on its top, for as long as he stands, within 10 cm of height.
+# Then the other window moves him off the top by itself and lets him fall (BSNetShove, _b.txt), and must bring him back
+# with no word from the server. He walks off it, and all three have him on the ground. Last the same stand and shove on
+# a block the other window does not have at all (alone): there the engine takes no step for him, and left him falling.
+# Last, a copy of him that the other window makes anew while he stands on such a block.
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+4.0 BSNetPlace -60000 34500 ground 180
+4.2 BSNetPlaceOther -59400 34300 ground 180
+5.0 BSLook 180 -12
+8.0 BSNetSee hold_start who=Saelis mode=walking z_under=3150
+8.5 BSNetSeeWait hold_start
+9.0 BSNetBlock 0 300 300 ism ghost
+# (On its top: a fall of some centimetres, and he stands.)
+10.0 BSNetPlace -60000 34200 3400 180
+12.0 BSNetSee hold_top who=Saelis mode=walking z_over=3343 z_under=3363
+12.5 BSNetSeeWait hold_top
+# (The two scripts' clocks can come apart on a busy machine: o196c, 12 Dec 2026, this one 5 s behind. They meet again here,
+# so that the other window looks at him when he is on the block.)
+12.9 BSNetStartTogether 2
+13.0 BSNetShot online_hold_01_on_the_block
+# (He has not moved, and the server has sent nothing more of him. At 15 the other window shoves him.)
+18.0 BSNetSee hold_shoved who=Saelis mode=walking z_over=3343 z_under=3363
+18.5 BSNetSeeWait hold_shoved
+22.0 BSNetSee hold_top_later who=Saelis mode=walking z_over=3343 z_under=3363
+22.5 BSNetGuard hold_guard who=Saelis refused=0
+23.0 BSNetSeeWait hold_top_later
+# He walks off it: the hold lets him go, and he falls and lands as anyone does.
+24.0 BSDrive 1 0 0 1.5
+28.0 BSNetSee hold_off who=Saelis mode=walking z_under=3150
+29.0 BSNetSeeWait hold_off
+29.5 BSNetBlock off both
+31.0 BSNetSee hold_end who=Saelis mode=walking z_under=3150
+32.0 BSNetSeeWait hold_end
+# The same on a block the other window does not have.
+33.0 BSNetPlace -60000 34500 ground 180
+34.5 BSNetBlock 0 300 300 ism alone
+35.5 BSNetPlace -60000 34200 3400 180
+37.5 BSNetSee hold_alone who=Saelis mode=walking z_over=3343 z_under=3363
+38.0 BSNetSeeWait hold_alone
+# (At 41 the other window shoves him.)
+44.0 BSNetSee hold_alone_later who=Saelis mode=walking z_over=3343 z_under=3363
+44.5 BSNetGuard hold_alone_guard who=Saelis refused=0
+45.0 BSNetSeeWait hold_alone_later
+46.0 BSNetBlock off both
+# A copy of him made anew while he stands on a floor the other window cannot name (lane fx's demon_online_wall, 8 Dec
+# 2026: the arena's rock, which each machine makes for itself, and the other client's copy of a hero who stood still
+# from his arrival had no way of moving, "other", where the server said walking, in 5 runs of 6). The other hero goes
+# 480 m away, further than the server sends a hero to a window (HeroSeenDistance, 300 m), for 10 s, so that his window
+# lets this hero go; meanwhile this one stands on a block the other window does not have (alone). Then the other comes
+# back beside him, and his window makes its copy of him there: all three have him walking on its top (and his window
+# gives it the server's mode by itself: _b.txt, heard.proxy_held_mode_made).
+47.0 BSNetPlaceOther -81647 -8136 ground 300
+48.0 BSNetPlace -60000 34500 ground 180
+# (The mark for this part's refusals: at 46 the block went from under him, and the server refused his next move as
+# walking where there is no ground, once, as in round 154 (o154).)
+48.5 BSNetGuard hold_fresh_before who=Saelis
+49.5 BSNetBlock 0 300 300 ism alone
+50.5 BSNetPlace -60000 34200 3400 180
+57.0 BSNetPlaceOther -59400 34300 ground 180
+61.0 BSNetSee hold_fresh who=Saelis mode=walking z_over=3343 z_under=3363
+61.5 BSNetSeeWait hold_fresh
+62.0 BSNetGuard hold_fresh_guard who=Saelis since=hold_fresh_before refused_since=0
+62.5 BSNetBlock off both
+65.0 quit

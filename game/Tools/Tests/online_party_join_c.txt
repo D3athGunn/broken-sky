@@ -1,0 +1,18 @@
+# Online, piece Z: the THIRD client's script (Linneth) of online_party_join (online_party_join_a.txt says what is tested). Her
+# program starts when the AI players are in Saelis's party already. She ends before the two others.
+2.0 EnableCheats
+3.0 BSNetWatch 0
+6.0 BSNetPlace -138110 51700 ground 0
+12.0 BSNetStartTogether 3
+16.0 BSAINetParty units 2
+18.0 BSNetStartTogether 3
+# (They fall, and Saelis leaves: both are taken back here too.)
+18.8 BSAINetParty units 2 dead
+19.4 BSNetStartTogether 3
+20.0 BSAINetParty units 0
+22.0 BSNetStartTogether 3
+26.0 BSAINetParty units 1 again
+27.0 BSPartyExpect members 0
+27.5 BSNetSent j_c_heard heard.party.bad_notice=0 party.invite=0
+28.0 BSNetStartTogether 3
+30.0 quit

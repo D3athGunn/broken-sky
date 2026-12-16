@@ -1,0 +1,26 @@
+0.5 BSUIScale 1.0
+1.0 BSVfxLog 1
+1.2 BSAIOnline 12
+2.0 BSDev goto -60000 34500 180
+4.2 BSLook 165 -14
+6.0 BSCombatLevel 1
+7.0 shot fx2_level_up_00_before
+7.5 BSCombatXp 100 None 2
+7.8 shot fx2_level_up_01_at_0_3_s
+8.3 shot fx2_level_up_02_at_0_8_s
+8.8 shot fx2_level_up_03_at_1_3_s
+9.3 shot fx2_level_up_04_at_1_8_s
+9.8 shot fx2_level_up_05_at_2_3_s
+10.3 shot fx2_level_up_06_at_2_8_s
+11.2 shot fx2_level_up_07_gone
+# ---- another player gains a level beside the hero
+11.8 BSAIPartyOf cl_mage 1
+12.0 BSAIZoom -3
+14.6 shot fx2_level_up_08_other_before
+15.2 BSCombatXp 100 other 2
+15.5 shot fx2_level_up_09_other_at_0_3_s
+16.0 shot fx2_level_up_10_other_at_0_8_s
+16.5 shot fx2_level_up_11_other_at_1_3_s
+17.5 shot fx2_level_up_12_other_at_2_3_s
+18.5 BSVfxStats 0
+19.5 quit

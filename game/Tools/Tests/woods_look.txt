@@ -1,0 +1,121 @@
+# The woods from above and from the viewpoints, in the uncooked game (lane light, task light-003): the seven field views
+# and the seven viewpoints by day, with the cameras of Tools/Capture/shots.json. For a quick look after a rebuild of the
+# map; the before-and-after pictures themselves come from a packaged build (Tools/Capture/capture.py).
+#   python Tools/run_batch.py --name woods_look --test woods_look --zone --alone --timeout 600 --keep "^BSFarTrees|rror"
+0.5   BSAIClear
+0.6   BSUIShow all 0
+0.8   BSGraphicsPreset 3
+2.1   BSPhotoOff
+2.4   BSDev goto -126000 51000 0
+8.4   BSWhere
+8.7   BSPhotoCamOver -126000 51000 5000 0 0 0 50
+8.8   BSPhotoLookAtOver -90000 42000 0 0.5 0.5
+8.9   BSDev time own
+10.5  BSWhere
+13.0  shot woods_tr_fields_from_dawnglade
+13.6  BSPhotoOff
+13.9  BSDev goto -76000 38500 0
+19.9  BSWhere
+20.2  BSPhotoCamOver -76000 38500 4500 0 0 0 50
+20.3  BSPhotoLookAtOver -40000 29500 0 0.5 0.5
+20.4  BSDev time own
+22.0  BSWhere
+24.5  shot woods_tr_fields_road_east
+25.1  BSPhotoOff
+25.4  BSDev goto -44000 30500 0
+31.4  BSWhere
+31.7  BSPhotoCamOver -44000 30500 4500 0 0 0 50
+31.8  BSPhotoLookAtOver -80000 39500 0 0.5 0.5
+31.9  BSDev time own
+33.5  BSWhere
+36.0  shot woods_tr_fields_road_west
+36.6  BSPhotoOff
+36.9  BSDev goto -61700 34900 0
+42.9  BSWhere
+43.2  BSPhotoCamOver -61700 34900 6000 0 0 0 50
+43.3  BSPhotoLookAtOver -58000 5000 0 0.5 0.5
+43.4  BSDev time own
+45.0  BSWhere
+47.5  shot woods_tr_fields_north
+48.1  BSPhotoOff
+48.4  BSDev goto -61700 34900 0
+54.4  BSWhere
+54.7  BSPhotoCamOver -61700 34900 6000 0 0 0 50
+54.8  BSPhotoLookAtOver -65000 65000 0 0.5 0.5
+54.9  BSDev time own
+56.5  BSWhere
+59.0  shot woods_tr_fields_south
+59.6  BSPhotoOff
+59.9  BSDev goto -8000 20000 0
+65.9  BSWhere
+66.2  BSPhotoCamOver -8000 20000 5000 0 0 0 50
+66.3  BSPhotoLookAtOver 20000 6000 0 0.5 0.5
+66.4  BSDev time own
+68.0  BSWhere
+70.5  shot woods_tr_fields_east_plain
+71.1  BSPhotoOff
+71.4  BSDev goto -61700 34900 0
+77.4  BSWhere
+77.7  BSPhotoCamOver -61700 34900 260 0 0 0 50
+77.8  BSPhotoLookAtOver -30000 26800 300 0.5 0.5
+77.9  BSDev time own
+79.5  BSWhere
+82.0  shot woods_tr_road_riders_eye
+82.6  BSPhotoOff
+82.9  BSDev goto -140900 54200 0
+86.9  BSWhere
+87.2  BSPhotoCamOver -140200 53600 450 0 0 0 50
+87.3  BSPhotoLookAt -136000 50000 2500 0.5 0.5
+87.4  BSDev time own
+88.8  BSWhere
+91.3  shot woods_vp1_dawnglade_square_day
+91.9  BSPhotoOff
+92.2  BSDev goto -67200 33300 0
+96.2  BSWhere
+96.5  BSPhotoCamOver -66500 33200 450 0 0 0 50
+96.6  BSPhotoLookAt 1500 23500 3500 0.5 0.5
+96.7  BSDev time own
+98.1  BSWhere
+100.6 shot woods_vp2_rimside_camp_day
+101.2 BSPhotoOff
+101.5 BSDev goto -89700 -45300 0
+105.5 BSWhere
+105.8 BSPhotoCamOver -89300 -45300 220 0 0 0 50
+105.9 BSPhotoLookAt 100000 -41000 22000 0.5 0.5
+106.0 BSDev time own
+107.4 BSWhere
+109.9 shot woods_vp3_long_look_day
+110.5 BSPhotoOff
+110.8 BSDev goto -3000 18300 0
+114.8 BSWhere
+115.1 BSPhotoCamOver -2500 18000 250 0 0 0 50
+115.2 BSPhotoLookAt 88000 -38000 20000 0.5 0.5
+115.3 BSDev time own
+116.7 BSWhere
+119.2 shot woods_vp4_kestrel_pass_day
+119.8 BSPhotoOff
+120.1 BSDev goto 33000 -4900 0
+130.1 BSWhere
+130.4 BSPhotoCamOver 33500 -5200 400 0 0 0 50
+130.5 BSPhotoLookAt 60000 -25000 12000 0.5 0.5
+130.6 BSDev time own
+132.0 BSWhere
+134.5 shot woods_vp5_lamplighters_camp_day
+135.1 BSPhotoOff
+135.4 BSDev goto 68700 -36300 0
+145.4 BSWhere
+145.7 BSPhotoCamOver 69200 -36300 350 0 0 0 50
+145.8 BSPhotoLookAt 84000 -37250 18200 0.5 0.5
+145.9 BSDev time own
+147.3 BSWhere
+149.8 shot woods_vp6_falls_bridge_day
+150.4 BSPhotoOff
+150.7 BSDev goto -127000 48800 0
+154.7 BSWhere
+155.0 BSPhotoCamOver -126500 48500 350 0 0 0 50
+155.1 BSPhotoLookAt -60000 30000 3000 0.5 0.5
+155.2 BSDev time own
+156.6 BSWhere
+159.1 shot woods_vp7_landing_green_day
+160.1 BSPhotoOff
+160.6 quit

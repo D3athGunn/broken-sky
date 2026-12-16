@@ -1,0 +1,126 @@
+# Online, piece Z (lane gear, 12 Dec 2026): AI players fill a real player's party. The FIRST client's script (Saelis, mage);
+# the second is online_party_fill_b.txt (Vaenor, knight):
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_party_fill -Port 7820 -Headless   (no window: a dry run)
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_party_fill -Port 7821 -Headless -Lag 200 -Loss 5
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_party_fill -Port 7820             (two windows: the GPU lock)
+# The server runs the crowd, and a party is full at three here (the test's own cap, below). The rules of the places (five,
+# a filler who gives way, who leads, the loot's turn) are BSPartyRulesCheck's, on each client. BSAINetParty is in
+# Source/BrokenSky/AIPlayers/BSAIPlayerPartyTest.cpp: it reads what this client was sent (frames, bodies, units of combat).
+#  1. Saelis asks two AI players by their names, as a player asks: both come at once, each with a frame and a unit of combat
+#     on her client; a third is refused (the party is full). Vaenor, no member, sees the two units too, and no others.
+#  2. She walks off: they follow her.
+#  3. She asks Vaenor: the last who came gives him his place. He has the party: Saelis, himself, the AI player who is left.
+#  4. A boar that she strikes first: the AI player fights it on both clients. The kill is shared by the two players alone, as
+#     if he were not there (the same experience as in online_party), the loot is Saelis's turn. A second: Vaenor's turn.
+#  5. The AI player is struck dead: both clients see him lie there, and stand again after the fight. His unit of combat is
+#     taken and another given in one frame: both clients make their copy of it anew.
+#  6. The AI player strikes three boars, each first and dead (the server has him beside each). One near the two players: they
+#     share it, as any kill. One that was put 200 m away from both: nobody has anything of it. One beside Vaenor while
+#     Saelis, who leads, is 150 m away: it is Vaenor's kill alone (at his level 12 a boar of level 1 teaches him nothing).
+#  7. Saelis leaves: Vaenor leads, walks off, and the AI player follows him. Vaenor leaves: the party is no more, and no AI
+#     player has a unit of combat on either client.
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80 -ini:Game:[/Script/BrokenSky.BSPartySettings]:MostMembersForTests=3
+2.0 EnableCheats
+2.2 BSUIDebug 1
+3.0 BSNetWatch 0
+3.1 BSDev time noon
+3.2 BSPartyRulesCheck
+20.0 BSNetPlace -138010 51480 ground 30
+25.0 BSNetStartTogether 2
+# ---- 1. two AI players, and a third refused
+26.0 BSAINetParty units 0
+27.0 BSAINetParty invite 1
+28.0 BSAINetParty in 1
+28.2 BSPartyExpect members 2
+28.4 BSPartyExpect leader Saelis
+29.0 BSAINetParty invite 2
+30.0 BSAINetParty in 2
+30.2 BSPartyExpect members 3
+31.0 BSAINetParty invite 3
+33.0 BSAINetParty out 3
+33.2 BSNetRequests f_filled party.filler_taken_Saelis=2 party.refused_full_Saelis=1
+33.4 BSAINetParty units 2
+33.6 BSUIExpect party 2
+33.8 BSNetShot online_party_fill_1_filled
+34.0 BSNetStartTogether 2
+# ---- 2. they follow
+35.0 BSNetPlace -137990 49560 ground 30
+36.0 BSAINetParty near 1 12 60
+36.2 BSAINetParty near 2 12 60
+37.0 BSNetShot online_party_fill_2_they_follow
+38.0 BSNetStartTogether 2
+# ---- 3. a player takes the last one's place
+39.0 BSUISay "/invite Vaenor"
+# (Vaenor accepts.)
+42.0 BSNetStartTogether 2
+43.0 BSPartyExpect members 3
+43.2 BSPartyExpect member Vaenor
+43.4 BSAINetParty in 1
+43.6 BSAINetParty out 2
+43.8 BSNetShot online_party_fill_3_a_player_for_one_of_them
+44.0 BSNetStartTogether 2
+# ---- 4. two boars
+45.0 BSNetPlace -122625 48125 ground 180
+46.0 BSNetPlaceOther -122425 48325 ground 180
+48.0 BSAINetParty here
+50.0 BSAINetParty near 1 12 30
+50.2 BSLook 180 -12
+50.4 BSNetStartTogether 2
+51.0 BSNetSpawn cr_furrow_boar 1500 0
+54.0 BSNetUnit f_boar1 Furrow_Boar dead=0 kind=cr_furrow_boar
+54.5 BSCombatTargetNearest cr_furrow_boar 4000
+55.0 BSCombatUse 1
+56.0 BSAINetParty fights 15
+56.2 BSNetShot online_party_fill_4_he_fights
+76.0 BSNetUnit f_boar1_dead Furrow_Boar dead=1
+76.5 BSNetRequests f_kill1 party.kill_shared_Saelis=1 party.kill_shared_Vaenor=1 party.kill_owned_Saelis=1 party.kill_owned_Vaenor=0 party.loot_turn_Saelis=1 party.loot_turn_Vaenor=0 party.kill_xp_Saelis=6 party.kill_xp_Vaenor=6
+76.7 BSAINetParty dealt 1
+77.0 BSCombatEscape
+78.0 BSNetStartTogether 2
+79.0 BSNetSpawn cr_furrow_boar 1500 400
+82.0 BSCombatTargetNearest cr_furrow_boar 4000
+82.5 BSCombatUse 1
+83.5 BSAINetParty fights 15
+104.0 BSNetRequests f_kill2 party.kill_shared_Saelis=2 party.kill_shared_Vaenor=2 party.loot_turn_Saelis=1 party.loot_turn_Vaenor=1
+104.5 BSAINetParty dealt 1
+105.0 BSCombatEscape
+# ---- 5. he falls, and stands again
+106.0 BSNetStartTogether 2
+106.5 BSAINetParty fall 1
+107.0 BSAINetParty dead 1
+107.2 BSNetShot online_party_fill_5_he_lies_there
+108.0 BSAINetParty in 1 60
+109.0 BSNetStartTogether 2
+# (His unit of combat is taken and another given in one frame, so no client hears that he had none: each makes its copy anew.)
+109.1 BSAINetParty units 1 again
+109.3 BSNetStartTogether 2
+109.4 BSAINetParty regrant 1
+109.5 BSAINetParty units 1 fresh
+109.6 BSNetStartTogether 2
+# (The new one falls too, and stands again, on both clients: the server hears it.)
+109.7 BSAINetParty fall 1
+109.8 BSAINetParty dead 1
+109.9 BSAINetParty in 1 60
+# ---- 6. his kills, near the players and far from them
+110.0 BSNetSpawn cr_furrow_boar 1500 0
+110.3 BSNetSpawn cr_furrow_boar 1500 400
+110.6 BSNetSpawn cr_furrow_boar 1500 -400
+113.0 BSAINetParty strike 1 near
+113.8 BSNetRequests f_near party_test.here_Saelis=1 party_test.fall_Saelis=2 party_test.dealt_Saelis=2 party_test.regrant_Saelis=1 party_test.strike_near_Saelis=1 party.kill_xp_Saelis=18 party.kill_xp_Vaenor=18 party.loot_turn_Saelis=2 party.loot_turn_Vaenor=1
+114.2 BSAINetParty strike 1 far
+116.0 BSNetRequests f_far party_test.strike_far_Saelis=1 combat.kills_Vaenor=0 combat.kills_Saelis=3 party.kill_shared_Saelis=3 party.kill_shared_Vaenor=3 party.kill_xp_Saelis=18 party.kill_xp_Vaenor=18 party.loot_turn_Saelis=2 party.loot_turn_Vaenor=1
+116.5 BSNetStartTogether 2
+# (Saelis goes 150 m away. The third boar stands by Vaenor.)
+116.7 BSNetPlace -138010 51480 ground 30
+119.0 BSAINetParty strike 1 second
+120.5 BSNetRequests f_second party_test.strike_second_Saelis=1 combat.kills_Vaenor=1 combat.kills_Saelis=3 party.kill_xp_Saelis=18
+# ---- 7. Saelis leaves; then Vaenor
+121.0 BSUISay "/leave"
+122.0 BSPartyExpect members 0
+124.0 BSAINetParty units 1 again
+125.0 BSNetStartTogether 2
+# (Vaenor walks off, has him follow, and leaves.)
+126.0 BSNetStartTogether 2
+127.0 BSAINetParty units 0
+128.0 BSNetRequests f_end party.filler_taken_Saelis=2 party.filler_taken_Vaenor=0
+131.0 quit

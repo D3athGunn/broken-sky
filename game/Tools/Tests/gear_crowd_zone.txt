@@ -1,0 +1,42 @@
+# Read: BSWornCrowd 2: the AI players in the level and what they wear, by item and by class, and never 'guilds with no
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+2.00 BSAISpawn 0
+3.00 BSAIFastForward 600
+4.00 BSAITeleport pl_gate_court 0 0
+4.10 BSLook 0 -8
+18.00 BSWornCrowd 2
+18.05 BSAIOutfits gate_court 0
+18.10 BSWornCount
+18.20 shot gear_crowd_zone_01_gate_court
+18.70 BSLook 180 -8
+21.00 BSWornCount
+21.10 shot gear_crowd_zone_02_gate_court_west
+21.60 BSLook 90 -14
+21.70 BSAIZoom 4
+24.00 shot gear_crowd_zone_03_gate_court_near
+24.50 BSAIZoom -4
+24.60 BSAILookFrom 91500 -35800 2600 85200 -38600 500
+28.00 shot gear_crowd_zone_04_gate_court_from_above
+28.50 BSAIWatchOff
+29.00 BSAITeleport pl_gate_street 0 0
+29.10 BSLook 0 -8
+41.00 BSWornCount
+41.10 shot gear_crowd_zone_05_gate_street
+41.60 BSAITeleport pl_riftway_gate 350 -450
+41.70 BSLook 95 -20
+41.80 BSAIZoom -6
+54.00 BSWornCount
+54.10 shot gear_crowd_zone_06_road_riftway_gate
+54.60 BSAITeleport pl_roadside_scrub 0 0
+54.70 BSLook 0 -14
+67.00 BSWornCount
+67.10 shot gear_crowd_zone_07_road_roadside_scrub
+67.60 BSAITeleport pl_dawnglade_square 900 -700
+67.70 BSLook 150 -28
+80.00 BSWornCrowd 2
+80.05 BSAIOutfits dawnglade_square 0
+80.10 BSWornCount
+80.20 shot gear_crowd_zone_08_dawnglade_square
+80.70 BSWornCost zone_square 5
+86.50 quit

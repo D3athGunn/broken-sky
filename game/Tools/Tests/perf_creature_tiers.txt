@@ -1,0 +1,31 @@
+# Creature tiers (lane perf, 30 Nov 2026; UBSCombatSettings AwakeRadius): six Shade Lizards on the Lantern Wood's
+# low south side. The hero stands about 70 m west of them: looking at them they are seen and slow; turned away they
+# sleep; walked up to within 40 m they are awake; struck, they fight. About 60 seconds.
+# Run: python Tools/run_batch.py --name tiers --test perf_creature_tiers --zone --timeout 300 --keep "^BSCreatures:|^BSTest|rror|turns|notices|attacks"
+# Read the BSCreatures lines' "awake= slow= asleep=" after each step (the line before it says which step):
+#   1 looking at them: the lizards slow (not asleep); 2 turned away: asleep rises; 3 looking again: slow again;
+#   4 walked up: awake; 5 struck: the one struck fights.
+2.0  BSCombatLog 1
+2.2  BSCombatClass cl_archer
+3.0  BSAITeleportXY 33750 -1600
+12.0 BSLook 0 -6
+16.0 BSCombatStatus
+16.2 shot perf_tiers_1_looking
+# 2. Turned away for four seconds.
+17.0 BSLook 180 -6
+21.0 BSCombatStatus
+21.2 shot perf_tiers_2_turned_away
+# 3. Looking again.
+22.0 BSLook 0 -6
+25.0 BSCombatStatus
+25.2 shot perf_tiers_3_looking_again
+# 4. Walked up to about 25 m of the nearest.
+26.0 BSDrive 1 0 0 8.5
+35.0 BSCombatStatus
+35.2 shot perf_tiers_4_near
+# 5. Struck: the nearest is shot at.
+36.0 BSCombatTargetNearest cr_shade_lizard 8000
+36.5 BSCombatUse 1
+40.0 BSCombatStatus
+40.2 shot perf_tiers_5_struck
+46.0 quit

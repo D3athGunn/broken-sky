@@ -1,0 +1,211 @@
+# The Niagara effects of the knight's four skills, as film strips: a picture every thirtieth of a second (written by Tools/VFX/make_look_test.py).
+# Each skill as in the capture list's shot: the Riftway road, the same boars, the camera behind the hero.
+# What to keep: BSVfxNiagara lines, Effects: Niagara lines, every Error. Pictures: Saved/Tests/vfx_film_knight_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name vfxlook --test vfx_film_knight --zone --timeout 900 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSDev goto -60000 34500 180
+3.90 BSVfxNiagara
+# hew
+4.00 BSSlomo 1
+4.10 BSCombatWatchOff
+4.20 BSCombatEscape
+4.30 BSCombatClear
+4.40 BSCombatClass cl_knight
+4.50 BSBody human m cl_knight
+4.60 BSCombatLevel 10
+4.70 BSCombatHealth 999
+4.90 BSDev goto -60000 34500 180
+6.90 BSStop
+7.00 BSCombatSpawn cr_furrow_boar 250 0
+8.00 BSCombatTargetNearest cr_furrow_boar 3000
+8.10 BSCombatFaceTarget
+8.40 BSLook 165 -14
+8.80 BSSlomo 0.04
+8.82 BSCombatUse 1
+9.020 shot vfx_film_knight_1_hew_01_020
+9.053 shot vfx_film_knight_1_hew_02_023
+9.087 shot vfx_film_knight_1_hew_03_027
+9.120 shot vfx_film_knight_1_hew_04_030
+9.153 shot vfx_film_knight_1_hew_05_033
+9.187 shot vfx_film_knight_1_hew_06_037
+9.220 shot vfx_film_knight_1_hew_07_040
+9.253 shot vfx_film_knight_1_hew_08_043
+9.287 shot vfx_film_knight_1_hew_09_047
+9.320 shot vfx_film_knight_1_hew_10_050
+9.353 shot vfx_film_knight_1_hew_11_053
+9.387 shot vfx_film_knight_1_hew_12_057
+9.420 shot vfx_film_knight_1_hew_13_060
+9.453 shot vfx_film_knight_1_hew_14_063
+9.487 shot vfx_film_knight_1_hew_15_067
+9.520 shot vfx_film_knight_1_hew_16_070
+9.553 shot vfx_film_knight_1_hew_17_073
+9.587 shot vfx_film_knight_1_hew_18_077
+9.620 shot vfx_film_knight_1_hew_19_080
+9.653 shot vfx_film_knight_1_hew_20_083
+9.687 shot vfx_film_knight_1_hew_21_087
+9.720 shot vfx_film_knight_1_hew_22_090
+9.80 BSSlomo 1
+10.10 BSVfxNiagara
+# shield_rush
+10.20 BSSlomo 1
+10.30 BSCombatWatchOff
+10.40 BSCombatEscape
+10.50 BSCombatClear
+10.60 BSCombatClass cl_knight
+10.70 BSBody human m cl_knight
+10.80 BSCombatLevel 10
+10.90 BSCombatHealth 999
+11.10 BSDev goto -60000 34500 180
+13.10 BSStop
+13.20 BSCombatSpawn cr_furrow_boar 900 0
+14.20 BSCombatTargetNearest cr_furrow_boar 3000
+14.30 BSCombatFaceTarget
+14.60 BSLook 165 -14
+15.00 BSSlomo 0.04
+15.02 BSCombatUse 2
+15.020 shot vfx_film_knight_2_shield_rush_01_000
+15.053 shot vfx_film_knight_2_shield_rush_02_003
+15.087 shot vfx_film_knight_2_shield_rush_03_007
+15.120 shot vfx_film_knight_2_shield_rush_04_010
+15.153 shot vfx_film_knight_2_shield_rush_05_013
+15.187 shot vfx_film_knight_2_shield_rush_06_017
+15.220 shot vfx_film_knight_2_shield_rush_07_020
+15.253 shot vfx_film_knight_2_shield_rush_08_023
+15.287 shot vfx_film_knight_2_shield_rush_09_027
+15.320 shot vfx_film_knight_2_shield_rush_10_030
+15.353 shot vfx_film_knight_2_shield_rush_11_033
+15.387 shot vfx_film_knight_2_shield_rush_12_037
+15.420 shot vfx_film_knight_2_shield_rush_13_040
+15.453 shot vfx_film_knight_2_shield_rush_14_043
+15.487 shot vfx_film_knight_2_shield_rush_15_047
+15.520 shot vfx_film_knight_2_shield_rush_16_050
+15.553 shot vfx_film_knight_2_shield_rush_17_053
+15.587 shot vfx_film_knight_2_shield_rush_18_057
+15.620 shot vfx_film_knight_2_shield_rush_19_060
+15.653 shot vfx_film_knight_2_shield_rush_20_063
+15.687 shot vfx_film_knight_2_shield_rush_21_067
+15.720 shot vfx_film_knight_2_shield_rush_22_070
+15.753 shot vfx_film_knight_2_shield_rush_23_073
+15.787 shot vfx_film_knight_2_shield_rush_24_077
+15.820 shot vfx_film_knight_2_shield_rush_25_080
+15.853 shot vfx_film_knight_2_shield_rush_26_083
+15.887 shot vfx_film_knight_2_shield_rush_27_087
+15.920 shot vfx_film_knight_2_shield_rush_28_090
+15.953 shot vfx_film_knight_2_shield_rush_29_093
+15.987 shot vfx_film_knight_2_shield_rush_30_097
+16.020 shot vfx_film_knight_2_shield_rush_31_100
+16.053 shot vfx_film_knight_2_shield_rush_32_103
+16.087 shot vfx_film_knight_2_shield_rush_33_107
+16.120 shot vfx_film_knight_2_shield_rush_34_110
+16.20 BSSlomo 1
+16.50 BSVfxNiagara
+# ringing_blow
+16.60 BSSlomo 1
+16.70 BSCombatWatchOff
+16.80 BSCombatEscape
+16.90 BSCombatClear
+17.00 BSCombatClass cl_knight
+17.10 BSBody human m cl_knight
+17.20 BSCombatLevel 10
+17.30 BSCombatHealth 999
+17.50 BSDev goto -60000 34500 180
+19.50 BSStop
+19.60 BSCombatSpawn cr_furrow_boar 250 0
+20.60 BSCombatTargetNearest cr_furrow_boar 3000
+20.70 BSCombatFaceTarget
+21.00 BSLook 165 -14
+21.40 BSSlomo 0.04
+21.42 BSCombatUse 3
+21.720 shot vfx_film_knight_3_ringing_blow_01_030
+21.753 shot vfx_film_knight_3_ringing_blow_02_033
+21.787 shot vfx_film_knight_3_ringing_blow_03_037
+21.820 shot vfx_film_knight_3_ringing_blow_04_040
+21.853 shot vfx_film_knight_3_ringing_blow_05_043
+21.887 shot vfx_film_knight_3_ringing_blow_06_047
+21.920 shot vfx_film_knight_3_ringing_blow_07_050
+21.953 shot vfx_film_knight_3_ringing_blow_08_053
+21.987 shot vfx_film_knight_3_ringing_blow_09_057
+22.020 shot vfx_film_knight_3_ringing_blow_10_060
+22.053 shot vfx_film_knight_3_ringing_blow_11_063
+22.087 shot vfx_film_knight_3_ringing_blow_12_067
+22.120 shot vfx_film_knight_3_ringing_blow_13_070
+22.153 shot vfx_film_knight_3_ringing_blow_14_073
+22.187 shot vfx_film_knight_3_ringing_blow_15_077
+22.220 shot vfx_film_knight_3_ringing_blow_16_080
+22.253 shot vfx_film_knight_3_ringing_blow_17_083
+22.287 shot vfx_film_knight_3_ringing_blow_18_087
+22.320 shot vfx_film_knight_3_ringing_blow_19_090
+22.353 shot vfx_film_knight_3_ringing_blow_20_093
+22.387 shot vfx_film_knight_3_ringing_blow_21_097
+22.420 shot vfx_film_knight_3_ringing_blow_22_100
+22.453 shot vfx_film_knight_3_ringing_blow_23_103
+22.487 shot vfx_film_knight_3_ringing_blow_24_107
+22.520 shot vfx_film_knight_3_ringing_blow_25_110
+22.553 shot vfx_film_knight_3_ringing_blow_26_113
+22.587 shot vfx_film_knight_3_ringing_blow_27_117
+22.620 shot vfx_film_knight_3_ringing_blow_28_120
+22.653 shot vfx_film_knight_3_ringing_blow_29_123
+22.687 shot vfx_film_knight_3_ringing_blow_30_127
+22.720 shot vfx_film_knight_3_ringing_blow_31_130
+22.753 shot vfx_film_knight_3_ringing_blow_32_133
+22.787 shot vfx_film_knight_3_ringing_blow_33_137
+22.820 shot vfx_film_knight_3_ringing_blow_34_140
+22.853 shot vfx_film_knight_3_ringing_blow_35_143
+22.887 shot vfx_film_knight_3_ringing_blow_36_147
+22.920 shot vfx_film_knight_3_ringing_blow_37_150
+23.00 BSSlomo 1
+23.30 BSVfxNiagara
+# stand_fast
+23.40 BSSlomo 1
+23.50 BSCombatWatchOff
+23.60 BSCombatEscape
+23.70 BSCombatClear
+23.80 BSCombatClass cl_knight
+23.90 BSBody human m cl_knight
+24.00 BSCombatLevel 10
+24.10 BSCombatHealth 999
+24.30 BSDev goto -60000 34500 180
+26.30 BSStop
+26.40 BSCombatSpawn cr_furrow_boar 250 0
+27.40 BSCombatTargetNearest cr_furrow_boar 3000
+27.50 BSCombatFaceTarget
+27.80 BSLook 165 -14
+28.20 BSSlomo 0.04
+28.22 BSCombatUse 4
+28.220 shot vfx_film_knight_4_stand_fast_01_000
+28.253 shot vfx_film_knight_4_stand_fast_02_003
+28.287 shot vfx_film_knight_4_stand_fast_03_007
+28.320 shot vfx_film_knight_4_stand_fast_04_010
+28.353 shot vfx_film_knight_4_stand_fast_05_013
+28.387 shot vfx_film_knight_4_stand_fast_06_017
+28.420 shot vfx_film_knight_4_stand_fast_07_020
+28.453 shot vfx_film_knight_4_stand_fast_08_023
+28.487 shot vfx_film_knight_4_stand_fast_09_027
+28.520 shot vfx_film_knight_4_stand_fast_10_030
+28.553 shot vfx_film_knight_4_stand_fast_11_033
+28.587 shot vfx_film_knight_4_stand_fast_12_037
+28.620 shot vfx_film_knight_4_stand_fast_13_040
+28.653 shot vfx_film_knight_4_stand_fast_14_043
+28.687 shot vfx_film_knight_4_stand_fast_15_047
+28.720 shot vfx_film_knight_4_stand_fast_16_050
+28.753 shot vfx_film_knight_4_stand_fast_17_053
+28.787 shot vfx_film_knight_4_stand_fast_18_057
+28.820 shot vfx_film_knight_4_stand_fast_19_060
+28.853 shot vfx_film_knight_4_stand_fast_20_063
+28.887 shot vfx_film_knight_4_stand_fast_21_067
+28.920 shot vfx_film_knight_4_stand_fast_22_070
+28.953 shot vfx_film_knight_4_stand_fast_23_073
+28.987 shot vfx_film_knight_4_stand_fast_24_077
+29.020 shot vfx_film_knight_4_stand_fast_25_080
+29.053 shot vfx_film_knight_4_stand_fast_26_083
+29.087 shot vfx_film_knight_4_stand_fast_27_087
+29.120 shot vfx_film_knight_4_stand_fast_28_090
+29.153 shot vfx_film_knight_4_stand_fast_29_093
+29.187 shot vfx_film_knight_4_stand_fast_30_097
+29.220 shot vfx_film_knight_4_stand_fast_31_100
+29.30 BSSlomo 1
+29.60 BSVfxNiagara
+30.10 quit

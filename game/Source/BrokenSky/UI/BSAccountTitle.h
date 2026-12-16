@@ -1,0 +1,59 @@
+#pragma once
+
+#include "CoreMinimal.h"
+#include "BSUITypes.h"
+
+enum class EBSAccountPage : uint8 { Local, Login, Register, Confirm, Forgot, Reset, Realms, Heroes, Retry };
+enum class EBSAccountAction : uint8 { Submit, Register, Forgot, Resend, Back, Solo, Refresh, Choose, NewHero, Move };
+enum class EBSAccountCall : uint8 { Login, Register, Confirm, RequestReset, Reset, Resend, Realms, Heroes, Name, Create, Enter };
+
+struct FBSRealmRow
+{
+	int32 Id = 0;
+	FString Name;
+	int32 Players = 0;
+	int32 Limit = 0;
+	int32 Mine = 0;
+	bool bUp = false;
+};
+
+struct FBSAccountHero
+{
+	int64 Id = 0;
+	FBSUIHeroChoice Choice;
+	int32 Level = 1;
+	bool bOnline = false;
+};
+
+/** Only the current title's view. UBSNetAccount owns the session across travel. */
+struct FBSAccountTitle
+{
+	EBSAccountPage Page = EBSAccountPage::Local;
+	FString Code;
+	FString Notice;
+	bool bError = false;
+	bool bBusy = false;
+	bool bJoining = false;
+	FBSUIHeroChoice DefaultChoice;
+	bool bChecking = false;
+	bool bFree = false;
+	double CheckAt = 0.;
+	double RetryAt = 0.;
+	TArray<FBSRealmRow> Realms;
+	TArray<FBSAccountHero> Heroes;
+	int32 Realm = INDEX_NONE;
+	int32 Selected = INDEX_NONE;
+	int32 Most = 0;
+
+	bool Active() const { return Page != EBSAccountPage::Local; }
+	bool HasCode() const { return Page == EBSAccountPage::Confirm || Page == EBSAccountPage::Reset; }
+	bool TwoFields() const { return Page == EBSAccountPage::Login || Page == EBSAccountPage::Register || Page == EBSAccountPage::Reset; }
+	bool IsList() const { return Page == EBSAccountPage::Heroes || Page == EBSAccountPage::Realms; }
+	int32 FirstVisible() const
+	{
+		const bool bRealms = Page == EBSAccountPage::Realms;
+		return FMath::Max(0, (bRealms ? Realm : Selected) - (bRealms ? 9 : 7));
+	}
+	bool CanCreate() const { return Heroes.Num() < Most; }
+	FString Message(double Now) const;
+};

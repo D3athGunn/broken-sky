@@ -1,0 +1,102 @@
+0.5 BSUIScale 1.0
+1.0 BSCombatClass cl_knight
+# ---- c1 a draconid knight on the white stag at a gallop east on the Riftway
+3.00 BSPhotoFreeze 0
+3.05 BSStop
+3.10 BSBody draconid m cl_knight
+3.60 BSAITeleportXY -60000 34500
+3.80 BSAIFace -13.8
+4.00 BSMount WhiteStag
+6.50 BSDrive 1 0 0 8
+6.50 BSPhotoFreezeIn 4.0
+11.00 BSWhere
+11.20 BSPhotoCamLooking 201.2 -2 650 40 0
+11.30 BSPhotoLookAtHero 80 0.42 0.52
+11.40 BSPhotoDof 0 2.8 36
+11.70 BSPhotoShot cover_c1_draconid_stag_riftway_a -1 0
+15.70 BSPhotoCamLooking 131.2 -2 650 40 0
+15.80 BSPhotoLookAtHero 80 0.58 0.52
+15.90 BSPhotoDof 0 2.8 36
+16.20 BSPhotoShot cover_c1_draconid_stag_riftway_b -1 0
+# ---- c2 an orc on the war boar at a gallop east out of Dawnglade, the flower meadows
+21.00 BSPhotoFreeze 0
+21.05 BSStop
+21.10 BSDismount
+21.60 BSBody orc m cl_knight
+22.10 BSAITeleportXY -128500 51500
+22.30 BSAIFace -14
+22.50 BSMount WarBoar
+25.00 BSDrive 1 0 0 8
+25.00 BSPhotoFreezeIn 4.0
+29.50 BSWhere
+29.70 BSPhotoCamLooking 131 -2 600 40 0
+29.80 BSPhotoLookAtHero 80 0.58 0.52
+29.90 BSPhotoDof 0 2.8 36
+30.20 BSPhotoShot cover_c2_orc_boar_meadow_a -1 0
+34.20 BSPhotoCamLooking 201 -2 600 40 0
+34.30 BSPhotoLookAtHero 80 0.42 0.52
+34.40 BSPhotoDof 0 2.8 36
+34.70 BSPhotoShot cover_c2_orc_boar_meadow_b -1 0
+# ---- c3 a dark elf woman on the dusk lizard at a gallop west out of Highcrown's gate, the gate and towers behind
+39.50 BSPhotoFreeze 0
+39.55 BSStop
+39.60 BSDismount
+40.10 BSBody dark_elf f cl_knight
+40.60 BSTeleport 86800 -37250 17500 180
+40.80 BSMount DuskLizard
+43.30 BSDrive 1 0 0 8
+43.30 BSPhotoFreezeIn 4.2
+48.00 BSWhere
+48.20 BSPhotoCamLooking 25 -3 700 40 0
+48.30 BSPhotoLookAtHero 80 0.40 0.54
+48.40 BSPhotoDof 0 2.8 36
+48.70 BSPhotoShot cover_c3_darkelf_lizard_gate_a -1 0
+52.70 BSPhotoCamLooking -25 -3 700 40 0
+52.80 BSPhotoLookAtHero 80 0.60 0.54
+52.90 BSPhotoDof 0 2.8 36
+53.20 BSPhotoShot cover_c3_darkelf_lizard_gate_b -1 0
+# ---- c4 a draconid on the glider over the plateau's rim (the glide home from the Leap)
+58.00 BSPhotoFreeze 0
+58.05 BSStop
+58.10 BSDismount
+58.60 BSBody draconid m cl_knight
+59.10 BSGlideGrant 1
+60.90 BSTeleport 82064 -42826 20652 164.5
+61.20 BSPhotoOff
+62.40 BSGlideBegin
+62.40 BSPhotoFreezeIn 16.5
+62.50 BSDrive 1 0 0 3.2
+66.50 BSGlideHome
+79.60 BSWhere
+79.80 BSPhotoCamLooking 14.5 -6 700 42 0
+79.90 BSPhotoLookAtHero 0 0.45 0.45
+80.00 BSPhotoDof 0 2.8 36
+80.30 BSPhotoShot cover_c4_draconid_glider_a -1 0
+84.30 BSPhotoCamLooking 90 -8 600 45 0
+84.40 BSPhotoLookAtHero 0 0.38 0.42
+84.50 BSPhotoDof 0 2.8 36
+84.80 BSPhotoShot cover_c4_draconid_glider_b -1 0
+# ---- c5 the light elf knight on the white stag at a gallop west out of Highcrown's gate
+89.60 BSPhotoFreeze 0
+89.65 BSStop
+89.70 BSDismount
+90.20 BSBody light_elf m cl_knight
+90.70 BSTeleport 86800 -37250 17500 180
+90.90 BSMount WhiteStag
+93.40 BSDrive 1 0 0 8
+93.40 BSPhotoFreezeIn 4.2
+98.10 BSWhere
+98.30 BSPhotoCamLooking -25 -3 650 40 0
+98.40 BSPhotoLookAtHero 80 0.60 0.52
+98.50 BSPhotoDof 0 2.8 36
+98.80 BSPhotoShot cover_c5_elf_stag_gate_a -1 0
+102.80 BSPhotoCamLooking 25 -3 650 40 0
+102.90 BSPhotoLookAtHero 80 0.40 0.52
+103.00 BSPhotoDof 0 2.8 36
+103.30 BSPhotoShot cover_c5_elf_stag_gate_b -1 0
+# ---- the end: the hero's own camera, time runs
+108.00 BSPhotoFreeze 0
+108.20 BSPhotoOff
+108.60 BSPhotoExpect camera off
+109.00 BSPhotoExpect time runs
+110.00 quit

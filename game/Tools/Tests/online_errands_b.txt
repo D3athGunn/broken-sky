@@ -1,0 +1,20 @@
+# Online, stage 3, part 3: a gift, a chest, fed animals and a glass. The SECOND client's script (Vaenor, knight); the first
+# is online_errands_a.txt (what the test does, and how to run it). He has no part in Saelis's quests: Colm still lies in his
+# world, he cannot give what he does not carry, and where Saelis's chest stands he finds nothing.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 8
+25.50 BSLook -150 -20
+27.00 BSNetAsk quest.give 1 n:q_barking_dog n:npc_colm_briarley n:it_terrace_pear
+38.00 BSNetStartTogether 2
+38.20 BSQuestExpectPose npc_colm_briarley lie
+38.50 BSNetShot online_errands_02_vaenors_colm
+39.00 BSNetRequests e_b quest.refused_NotCarried_Vaenor=1 quest.give_done_Vaenor=0
+46.00 BSLook -45 -20
+68.00 BSNetStartTogether 2
+68.20 BSNetShot online_errands_04_vaenor_sees_none
+68.50 BSQuestUse
+69.50 BSQuestExpect q_treasure_hunt unavailable
+166.00 quit

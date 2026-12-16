@@ -1,0 +1,406 @@
+# pig-fall-001: the War Pigs felled with sword and shield: the blade in the grip turned off the snout, and as before.
+# Written by Tools/Heroes/make_chars_tests.py --fall: change that, not this file.
+# Run (one window, about eight minutes): python Tools/run_batch.py --name chars_pig_fall --test chars_pig_fall --zone
+#      --size 1920x1080 --timeout 900 --keep "rror|BSCombatExpectDead|BSGearExpect|BSCombatDieNow|BSBody"
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+# ---- WarPigMan, cl_knight
+1.00 BSCombatClass cl_knight
+1.10 BSCombatLevel 5
+1.20 BSDev goto -63250 31750 180
+1.80 BSBody warpig m cl_knight
+1.90 BSGear class 1
+3.90 BSCombatClear
+4.00 BSCombatHealth 999
+4.10 BSDev goto -63250 31750 180
+4.70 bs.OldWay.FallGrip 0
+4.80 BSGear class 1
+4.90 BSSwayCam 25 330 136 60
+6.70 BSGearExpect fall 0
+6.80 BSSlomo 0.1
+6.90 BSCombatDieNow
+7.10 BSGearExpect fall 19.8..59.5
+7.20 shot chars_pig_fall_WarPigMan_knight_turned_front_fall_030
+7.50 shot chars_pig_fall_WarPigMan_knight_turned_front_fall_060
+7.60 shot chars_pig_fall_WarPigMan_knight_turned_front_fall_070
+7.70 shot chars_pig_fall_WarPigMan_knight_turned_front_fall_080
+7.85 shot chars_pig_fall_WarPigMan_knight_turned_front_fall_095
+8.20 shot chars_pig_fall_WarPigMan_knight_turned_front_fall_130
+8.30 BSSlomo 1
+8.80 BSCombatExpectDead 1
+8.85 BSGearExpect fall -40,70,0
+8.90 BSSlomo 0.05
+8.95 shot chars_pig_fall_WarPigMan_knight_turned_front_lying
+9.00 BSCombatRelease
+9.05 shot chars_pig_fall_WarPigMan_knight_turned_front_up_005
+9.10 shot chars_pig_fall_WarPigMan_knight_turned_front_up_010
+9.16 shot chars_pig_fall_WarPigMan_knight_turned_front_up_016
+9.20 BSGearExpect fall 19.8..59.5
+9.25 shot chars_pig_fall_WarPigMan_knight_turned_front_up_025
+9.35 shot chars_pig_fall_WarPigMan_knight_turned_front_up_035
+9.45 BSGearExpect fall 0
+9.50 BSSlomo 1
+10.70 shot chars_pig_fall_WarPigMan_knight_turned_front_stands
+11.00 BSCombatClear
+11.10 BSCombatHealth 999
+11.20 BSDev goto -63250 31750 180
+11.80 bs.OldWay.FallGrip 1
+11.90 BSGear class 1
+12.00 BSSwayCam 25 330 136 60
+13.80 BSGearExpect fall 0
+13.90 BSSlomo 0.1
+14.00 BSCombatDieNow
+14.20 BSGearExpect fall 0
+14.30 shot chars_pig_fall_WarPigMan_knight_held_front_fall_030
+14.60 shot chars_pig_fall_WarPigMan_knight_held_front_fall_060
+14.70 shot chars_pig_fall_WarPigMan_knight_held_front_fall_070
+14.80 shot chars_pig_fall_WarPigMan_knight_held_front_fall_080
+14.95 shot chars_pig_fall_WarPigMan_knight_held_front_fall_095
+15.30 shot chars_pig_fall_WarPigMan_knight_held_front_fall_130
+15.40 BSSlomo 1
+15.90 BSCombatExpectDead 1
+15.95 BSGearExpect fall 0
+16.00 BSSlomo 0.05
+16.05 shot chars_pig_fall_WarPigMan_knight_held_front_lying
+16.10 BSCombatRelease
+16.15 shot chars_pig_fall_WarPigMan_knight_held_front_up_005
+16.20 shot chars_pig_fall_WarPigMan_knight_held_front_up_010
+16.26 shot chars_pig_fall_WarPigMan_knight_held_front_up_016
+16.30 BSGearExpect fall 0
+16.35 shot chars_pig_fall_WarPigMan_knight_held_front_up_025
+16.45 shot chars_pig_fall_WarPigMan_knight_held_front_up_035
+16.55 BSGearExpect fall 0
+16.60 BSSlomo 1
+17.80 shot chars_pig_fall_WarPigMan_knight_held_front_stands
+18.10 BSCombatClear
+18.20 BSCombatHealth 999
+18.30 BSDev goto -63250 31750 180
+18.90 bs.OldWay.FallGrip 0
+19.00 BSGear class 1
+19.10 BSSwayCam 100 330 136 60
+20.90 BSGearExpect fall 0
+21.00 BSSlomo 0.1
+21.10 BSCombatDieNow
+21.30 BSGearExpect fall 19.8..59.5
+21.40 shot chars_pig_fall_WarPigMan_knight_turned_side_fall_030
+21.70 shot chars_pig_fall_WarPigMan_knight_turned_side_fall_060
+21.80 shot chars_pig_fall_WarPigMan_knight_turned_side_fall_070
+21.90 shot chars_pig_fall_WarPigMan_knight_turned_side_fall_080
+22.05 shot chars_pig_fall_WarPigMan_knight_turned_side_fall_095
+22.40 shot chars_pig_fall_WarPigMan_knight_turned_side_fall_130
+22.50 BSSlomo 1
+23.00 BSCombatExpectDead 1
+23.05 BSGearExpect fall -40,70,0
+23.10 BSSlomo 0.05
+23.15 shot chars_pig_fall_WarPigMan_knight_turned_side_lying
+23.20 BSCombatRelease
+23.25 shot chars_pig_fall_WarPigMan_knight_turned_side_up_005
+23.30 shot chars_pig_fall_WarPigMan_knight_turned_side_up_010
+23.36 shot chars_pig_fall_WarPigMan_knight_turned_side_up_016
+23.40 BSGearExpect fall 19.8..59.5
+23.45 shot chars_pig_fall_WarPigMan_knight_turned_side_up_025
+23.55 shot chars_pig_fall_WarPigMan_knight_turned_side_up_035
+23.65 BSGearExpect fall 0
+23.70 BSSlomo 1
+24.90 shot chars_pig_fall_WarPigMan_knight_turned_side_stands
+25.20 BSCombatClear
+25.30 BSCombatHealth 999
+25.40 BSDev goto -63250 31750 180
+26.00 bs.OldWay.FallGrip 1
+26.10 BSGear class 1
+26.20 BSSwayCam 100 330 136 60
+28.00 BSGearExpect fall 0
+28.10 BSSlomo 0.1
+28.20 BSCombatDieNow
+28.40 BSGearExpect fall 0
+28.50 shot chars_pig_fall_WarPigMan_knight_held_side_fall_030
+28.80 shot chars_pig_fall_WarPigMan_knight_held_side_fall_060
+28.90 shot chars_pig_fall_WarPigMan_knight_held_side_fall_070
+29.00 shot chars_pig_fall_WarPigMan_knight_held_side_fall_080
+29.15 shot chars_pig_fall_WarPigMan_knight_held_side_fall_095
+29.50 shot chars_pig_fall_WarPigMan_knight_held_side_fall_130
+29.60 BSSlomo 1
+30.10 BSCombatExpectDead 1
+30.15 BSGearExpect fall 0
+30.20 BSSlomo 0.05
+30.25 shot chars_pig_fall_WarPigMan_knight_held_side_lying
+30.30 BSCombatRelease
+30.35 shot chars_pig_fall_WarPigMan_knight_held_side_up_005
+30.40 shot chars_pig_fall_WarPigMan_knight_held_side_up_010
+30.46 shot chars_pig_fall_WarPigMan_knight_held_side_up_016
+30.50 BSGearExpect fall 0
+30.55 shot chars_pig_fall_WarPigMan_knight_held_side_up_025
+30.65 shot chars_pig_fall_WarPigMan_knight_held_side_up_035
+30.75 BSGearExpect fall 0
+30.80 BSSlomo 1
+32.00 shot chars_pig_fall_WarPigMan_knight_held_side_stands
+# ---- WarPigWoman, cl_knight
+32.30 BSCombatClass cl_knight
+32.40 BSCombatLevel 5
+32.50 BSDev goto -63250 31750 180
+33.10 BSBody warpig f cl_knight
+33.20 BSGear class 1
+35.20 BSCombatClear
+35.30 BSCombatHealth 999
+35.40 BSDev goto -63250 31750 180
+36.00 bs.OldWay.FallGrip 0
+36.10 BSGear class 1
+36.20 BSSwayCam 25 330 133 60
+38.00 BSGearExpect fall 0
+38.10 BSSlomo 0.1
+38.20 BSCombatDieNow
+38.40 BSGearExpect fall 19.8..59.5
+38.50 shot chars_pig_fall_WarPigWoman_knight_turned_front_fall_030
+38.80 shot chars_pig_fall_WarPigWoman_knight_turned_front_fall_060
+38.90 shot chars_pig_fall_WarPigWoman_knight_turned_front_fall_070
+39.00 shot chars_pig_fall_WarPigWoman_knight_turned_front_fall_080
+39.15 shot chars_pig_fall_WarPigWoman_knight_turned_front_fall_095
+39.50 shot chars_pig_fall_WarPigWoman_knight_turned_front_fall_130
+39.60 BSSlomo 1
+40.10 BSCombatExpectDead 1
+40.15 BSGearExpect fall -40,70,0
+40.20 BSSlomo 0.05
+40.25 shot chars_pig_fall_WarPigWoman_knight_turned_front_lying
+40.30 BSCombatRelease
+40.35 shot chars_pig_fall_WarPigWoman_knight_turned_front_up_005
+40.40 shot chars_pig_fall_WarPigWoman_knight_turned_front_up_010
+40.46 shot chars_pig_fall_WarPigWoman_knight_turned_front_up_016
+40.50 BSGearExpect fall 19.8..59.5
+40.55 shot chars_pig_fall_WarPigWoman_knight_turned_front_up_025
+40.65 shot chars_pig_fall_WarPigWoman_knight_turned_front_up_035
+40.75 BSGearExpect fall 0
+40.80 BSSlomo 1
+42.00 shot chars_pig_fall_WarPigWoman_knight_turned_front_stands
+42.30 BSCombatClear
+42.40 BSCombatHealth 999
+42.50 BSDev goto -63250 31750 180
+43.10 bs.OldWay.FallGrip 1
+43.20 BSGear class 1
+43.30 BSSwayCam 25 330 133 60
+45.10 BSGearExpect fall 0
+45.20 BSSlomo 0.1
+45.30 BSCombatDieNow
+45.50 BSGearExpect fall 0
+45.60 shot chars_pig_fall_WarPigWoman_knight_held_front_fall_030
+45.90 shot chars_pig_fall_WarPigWoman_knight_held_front_fall_060
+46.00 shot chars_pig_fall_WarPigWoman_knight_held_front_fall_070
+46.10 shot chars_pig_fall_WarPigWoman_knight_held_front_fall_080
+46.25 shot chars_pig_fall_WarPigWoman_knight_held_front_fall_095
+46.60 shot chars_pig_fall_WarPigWoman_knight_held_front_fall_130
+46.70 BSSlomo 1
+47.20 BSCombatExpectDead 1
+47.25 BSGearExpect fall 0
+47.30 BSSlomo 0.05
+47.35 shot chars_pig_fall_WarPigWoman_knight_held_front_lying
+47.40 BSCombatRelease
+47.45 shot chars_pig_fall_WarPigWoman_knight_held_front_up_005
+47.50 shot chars_pig_fall_WarPigWoman_knight_held_front_up_010
+47.56 shot chars_pig_fall_WarPigWoman_knight_held_front_up_016
+47.60 BSGearExpect fall 0
+47.65 shot chars_pig_fall_WarPigWoman_knight_held_front_up_025
+47.75 shot chars_pig_fall_WarPigWoman_knight_held_front_up_035
+47.85 BSGearExpect fall 0
+47.90 BSSlomo 1
+49.10 shot chars_pig_fall_WarPigWoman_knight_held_front_stands
+49.40 BSCombatClear
+49.50 BSCombatHealth 999
+49.60 BSDev goto -63250 31750 180
+50.20 bs.OldWay.FallGrip 0
+50.30 BSGear class 1
+50.40 BSSwayCam 100 330 133 60
+52.20 BSGearExpect fall 0
+52.30 BSSlomo 0.1
+52.40 BSCombatDieNow
+52.60 BSGearExpect fall 19.8..59.5
+52.70 shot chars_pig_fall_WarPigWoman_knight_turned_side_fall_030
+53.00 shot chars_pig_fall_WarPigWoman_knight_turned_side_fall_060
+53.10 shot chars_pig_fall_WarPigWoman_knight_turned_side_fall_070
+53.20 shot chars_pig_fall_WarPigWoman_knight_turned_side_fall_080
+53.35 shot chars_pig_fall_WarPigWoman_knight_turned_side_fall_095
+53.70 shot chars_pig_fall_WarPigWoman_knight_turned_side_fall_130
+53.80 BSSlomo 1
+54.30 BSCombatExpectDead 1
+54.35 BSGearExpect fall -40,70,0
+54.40 BSSlomo 0.05
+54.45 shot chars_pig_fall_WarPigWoman_knight_turned_side_lying
+54.50 BSCombatRelease
+54.55 shot chars_pig_fall_WarPigWoman_knight_turned_side_up_005
+54.60 shot chars_pig_fall_WarPigWoman_knight_turned_side_up_010
+54.66 shot chars_pig_fall_WarPigWoman_knight_turned_side_up_016
+54.70 BSGearExpect fall 19.8..59.5
+54.75 shot chars_pig_fall_WarPigWoman_knight_turned_side_up_025
+54.85 shot chars_pig_fall_WarPigWoman_knight_turned_side_up_035
+54.95 BSGearExpect fall 0
+55.00 BSSlomo 1
+56.20 shot chars_pig_fall_WarPigWoman_knight_turned_side_stands
+56.50 BSCombatClear
+56.60 BSCombatHealth 999
+56.70 BSDev goto -63250 31750 180
+57.30 bs.OldWay.FallGrip 1
+57.40 BSGear class 1
+57.50 BSSwayCam 100 330 133 60
+59.30 BSGearExpect fall 0
+59.40 BSSlomo 0.1
+59.50 BSCombatDieNow
+59.70 BSGearExpect fall 0
+59.80 shot chars_pig_fall_WarPigWoman_knight_held_side_fall_030
+60.10 shot chars_pig_fall_WarPigWoman_knight_held_side_fall_060
+60.20 shot chars_pig_fall_WarPigWoman_knight_held_side_fall_070
+60.30 shot chars_pig_fall_WarPigWoman_knight_held_side_fall_080
+60.45 shot chars_pig_fall_WarPigWoman_knight_held_side_fall_095
+60.80 shot chars_pig_fall_WarPigWoman_knight_held_side_fall_130
+60.90 BSSlomo 1
+61.40 BSCombatExpectDead 1
+61.45 BSGearExpect fall 0
+61.50 BSSlomo 0.05
+61.55 shot chars_pig_fall_WarPigWoman_knight_held_side_lying
+61.60 BSCombatRelease
+61.65 shot chars_pig_fall_WarPigWoman_knight_held_side_up_005
+61.70 shot chars_pig_fall_WarPigWoman_knight_held_side_up_010
+61.76 shot chars_pig_fall_WarPigWoman_knight_held_side_up_016
+61.80 BSGearExpect fall 0
+61.85 shot chars_pig_fall_WarPigWoman_knight_held_side_up_025
+61.95 shot chars_pig_fall_WarPigWoman_knight_held_side_up_035
+62.05 BSGearExpect fall 0
+62.10 BSSlomo 1
+63.30 shot chars_pig_fall_WarPigWoman_knight_held_side_stands
+# ---- WarPigMan, cl_skirmisher
+63.60 BSCombatClass cl_skirmisher
+63.70 BSCombatLevel 5
+63.80 BSDev goto -63250 31750 180
+64.40 BSBody warpig m cl_skirmisher
+64.50 BSGear class 1
+66.50 BSCombatClear
+66.60 BSCombatHealth 999
+66.70 BSDev goto -63250 31750 180
+67.30 bs.OldWay.FallGrip 0
+67.40 BSGear class 1
+67.50 BSSwayCam 100 330 136 60
+69.30 BSGearExpect fall 0
+69.40 BSSlomo 0.1
+69.50 BSCombatDieNow
+69.70 BSGearExpect fall 19.8..59.5
+69.80 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_fall_030
+70.10 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_fall_060
+70.20 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_fall_070
+70.30 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_fall_080
+70.45 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_fall_095
+70.80 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_fall_130
+70.90 BSSlomo 1
+71.40 BSCombatExpectDead 1
+71.45 BSGearExpect fall -40,70,0
+71.50 BSSlomo 0.05
+71.55 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_lying
+71.60 BSCombatRelease
+71.65 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_up_005
+71.70 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_up_010
+71.76 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_up_016
+71.80 BSGearExpect fall 19.8..59.5
+71.85 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_up_025
+71.95 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_up_035
+72.05 BSGearExpect fall 0
+72.10 BSSlomo 1
+73.30 shot chars_pig_fall_WarPigMan_skirmisher_turned_side_stands
+73.60 BSCombatClear
+73.70 BSCombatHealth 999
+73.80 BSDev goto -63250 31750 180
+74.40 bs.OldWay.FallGrip 1
+74.50 BSGear class 1
+74.60 BSSwayCam 100 330 136 60
+76.40 BSGearExpect fall 0
+76.50 BSSlomo 0.1
+76.60 BSCombatDieNow
+76.80 BSGearExpect fall 0
+76.90 shot chars_pig_fall_WarPigMan_skirmisher_held_side_fall_030
+77.20 shot chars_pig_fall_WarPigMan_skirmisher_held_side_fall_060
+77.30 shot chars_pig_fall_WarPigMan_skirmisher_held_side_fall_070
+77.40 shot chars_pig_fall_WarPigMan_skirmisher_held_side_fall_080
+77.55 shot chars_pig_fall_WarPigMan_skirmisher_held_side_fall_095
+77.90 shot chars_pig_fall_WarPigMan_skirmisher_held_side_fall_130
+78.00 BSSlomo 1
+78.50 BSCombatExpectDead 1
+78.55 BSGearExpect fall 0
+78.60 BSSlomo 0.05
+78.65 shot chars_pig_fall_WarPigMan_skirmisher_held_side_lying
+78.70 BSCombatRelease
+78.75 shot chars_pig_fall_WarPigMan_skirmisher_held_side_up_005
+78.80 shot chars_pig_fall_WarPigMan_skirmisher_held_side_up_010
+78.86 shot chars_pig_fall_WarPigMan_skirmisher_held_side_up_016
+78.90 BSGearExpect fall 0
+78.95 shot chars_pig_fall_WarPigMan_skirmisher_held_side_up_025
+79.05 shot chars_pig_fall_WarPigMan_skirmisher_held_side_up_035
+79.15 BSGearExpect fall 0
+79.20 BSSlomo 1
+80.40 shot chars_pig_fall_WarPigMan_skirmisher_held_side_stands
+# ---- HumanMan, cl_knight
+80.70 BSCombatClass cl_knight
+80.80 BSCombatLevel 5
+80.90 BSDev goto -63250 31750 180
+81.50 BSBody human m cl_knight
+81.60 BSGear class 1
+83.60 BSCombatClear
+83.70 BSCombatHealth 999
+83.80 BSDev goto -63250 31750 180
+84.40 bs.OldWay.FallGrip 0
+84.50 BSGear class 1
+84.60 BSSwayCam 100 330 123 60
+86.40 BSGearExpect fall 0
+86.50 BSSlomo 0.1
+86.60 BSCombatDieNow
+86.80 BSGearExpect fall 14.3..43.0
+86.90 shot chars_pig_fall_HumanMan_knight_turned_side_fall_030
+87.20 shot chars_pig_fall_HumanMan_knight_turned_side_fall_060
+87.30 shot chars_pig_fall_HumanMan_knight_turned_side_fall_070
+87.40 shot chars_pig_fall_HumanMan_knight_turned_side_fall_080
+87.55 shot chars_pig_fall_HumanMan_knight_turned_side_fall_095
+87.90 shot chars_pig_fall_HumanMan_knight_turned_side_fall_130
+88.00 BSSlomo 1
+88.50 BSCombatExpectDead 1
+88.55 BSGearExpect fall -40,42,0
+88.60 BSSlomo 0.05
+88.65 shot chars_pig_fall_HumanMan_knight_turned_side_lying
+88.70 BSCombatRelease
+88.75 shot chars_pig_fall_HumanMan_knight_turned_side_up_005
+88.80 shot chars_pig_fall_HumanMan_knight_turned_side_up_010
+88.86 shot chars_pig_fall_HumanMan_knight_turned_side_up_016
+88.90 BSGearExpect fall 14.3..43.0
+88.95 shot chars_pig_fall_HumanMan_knight_turned_side_up_025
+89.05 shot chars_pig_fall_HumanMan_knight_turned_side_up_035
+89.15 BSGearExpect fall 0
+89.20 BSSlomo 1
+90.40 shot chars_pig_fall_HumanMan_knight_turned_side_stands
+90.70 BSCombatClear
+90.80 BSCombatHealth 999
+90.90 BSDev goto -63250 31750 180
+91.50 bs.OldWay.FallGrip 1
+91.60 BSGear class 1
+91.70 BSSwayCam 100 330 123 60
+93.50 BSGearExpect fall 0
+93.60 BSSlomo 0.1
+93.70 BSCombatDieNow
+93.90 BSGearExpect fall 0
+94.00 shot chars_pig_fall_HumanMan_knight_held_side_fall_030
+94.30 shot chars_pig_fall_HumanMan_knight_held_side_fall_060
+94.40 shot chars_pig_fall_HumanMan_knight_held_side_fall_070
+94.50 shot chars_pig_fall_HumanMan_knight_held_side_fall_080
+94.65 shot chars_pig_fall_HumanMan_knight_held_side_fall_095
+95.00 shot chars_pig_fall_HumanMan_knight_held_side_fall_130
+95.10 BSSlomo 1
+95.60 BSCombatExpectDead 1
+95.65 BSGearExpect fall 0
+95.70 BSSlomo 0.05
+95.75 shot chars_pig_fall_HumanMan_knight_held_side_lying
+95.80 BSCombatRelease
+95.85 shot chars_pig_fall_HumanMan_knight_held_side_up_005
+95.90 shot chars_pig_fall_HumanMan_knight_held_side_up_010
+95.96 shot chars_pig_fall_HumanMan_knight_held_side_up_016
+96.00 BSGearExpect fall 0
+96.05 shot chars_pig_fall_HumanMan_knight_held_side_up_025
+96.15 shot chars_pig_fall_HumanMan_knight_held_side_up_035
+96.25 BSGearExpect fall 0
+96.30 BSSlomo 1
+97.50 shot chars_pig_fall_HumanMan_knight_held_side_stands
+97.80 bs.OldWay.FallGrip 0
+97.90 BSSwayCam 0 0 0 0
+98.40 quit

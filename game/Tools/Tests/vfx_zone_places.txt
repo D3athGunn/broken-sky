@@ -1,0 +1,126 @@
+# Read: "Effects place <id> (<row>): at x= y= z=, in the sun; read from the placed mesh ..." once for each place that was found (what it was
+1.0 BSVfxLog 1
+# ---- A. Dawnglade: the Five Hands Fountain, the inn, the forge.
+2.00 BSTeleport -138500 52950 1560 -90
+2.20 BSLook -90 2
+8.00 BSVfxWorld 1
+8.20 BSVfxPlaces
+9.00 BSAITeleportXY -138500 52950
+9.20 BSLook -90 2
+11.20 BSVfxGround
+11.56 BSSlomo 0.1
+11.60 shot vfx_zplaces_a1_dawnglade_fountain_from_the_south_1
+11.70 shot vfx_zplaces_a1_dawnglade_fountain_from_the_south_2
+11.80 shot vfx_zplaces_a1_dawnglade_fountain_from_the_south_3
+11.90 shot vfx_zplaces_a1_dawnglade_fountain_from_the_south_4
+11.98 BSSlomo 1
+13.00 BSAITeleportXY -138500 54700
+13.20 BSLook -90 1
+15.20 BSVfxGround
+15.56 BSSlomo 0.1
+15.60 shot vfx_zplaces_a2_dawnglade_fountain_from_across_the_square_1
+15.70 shot vfx_zplaces_a2_dawnglade_fountain_from_across_the_square_2
+15.80 shot vfx_zplaces_a2_dawnglade_fountain_from_across_the_square_3
+15.90 shot vfx_zplaces_a2_dawnglade_fountain_from_across_the_square_4
+15.98 BSSlomo 1
+17.00 BSAITeleportXY -138155 50450
+17.20 BSLook -90 16
+19.20 BSVfxGround
+19.56 BSSlomo 0.1
+19.60 shot vfx_zplaces_a3_the_inn_and_its_chimney_1
+19.70 shot vfx_zplaces_a3_the_inn_and_its_chimney_2
+19.80 shot vfx_zplaces_a3_the_inn_and_its_chimney_3
+19.90 shot vfx_zplaces_a3_the_inn_and_its_chimney_4
+19.98 BSSlomo 1
+21.00 BSAITeleportXY -139850 56400
+21.20 BSLook 120 10
+23.20 BSVfxGround
+23.56 BSSlomo 0.1
+23.60 shot vfx_zplaces_a4_the_forge_from_the_square_side_1
+23.70 shot vfx_zplaces_a4_the_forge_from_the_square_side_2
+23.80 shot vfx_zplaces_a4_the_forge_from_the_square_side_3
+23.90 shot vfx_zplaces_a4_the_forge_from_the_square_side_4
+23.98 BSSlomo 1
+25.00 BSAITeleportXY -140150 56950
+25.20 BSLook 120 2
+27.20 BSVfxGround
+27.56 BSSlomo 0.1
+27.60 shot vfx_zplaces_a5_the_forge_fire_close_1
+27.70 shot vfx_zplaces_a5_the_forge_fire_close_2
+27.80 shot vfx_zplaces_a5_the_forge_fire_close_3
+27.90 shot vfx_zplaces_a5_the_forge_fire_close_4
+27.98 BSSlomo 1
+29.00 BSVfxPlaces
+29.10 BSVfxWorld
+29.20 BSVfxWorldExpect places 100
+# ---- B. Highcrown's Gate Court: the fountain as it is found from the gate, then from its ring.
+29.50 BSTeleport 85391 -37406 17450 -6.4
+29.70 BSLook -14 0
+35.96 BSSlomo 0.1
+36.00 shot vfx_zplaces_b1_gate_court_fountain_from_the_gate_1
+36.10 shot vfx_zplaces_b1_gate_court_fountain_from_the_gate_2
+36.20 shot vfx_zplaces_b1_gate_court_fountain_from_the_gate_3
+36.30 shot vfx_zplaces_b1_gate_court_fountain_from_the_gate_4
+36.38 BSSlomo 1
+37.20 BSAITeleportXY 87250 -37990
+37.40 BSLook -13 6
+39.56 BSSlomo 0.1
+39.60 shot vfx_zplaces_b2_gate_court_fountain_from_its_ring_1
+39.70 shot vfx_zplaces_b2_gate_court_fountain_from_its_ring_2
+39.80 shot vfx_zplaces_b2_gate_court_fountain_from_its_ring_3
+39.90 shot vfx_zplaces_b2_gate_court_fountain_from_its_ring_4
+39.98 BSSlomo 1
+40.80 BSVfxPlaces
+# ---- C. Kestrel Watch: the beacon is switched on by hand, as the quest's state beacon_lit does. From the path at the tower's foot,
+# ---- from 21 m, and from two points of the Riftway below (68 m and 97 m from the tower).
+41.20 BSVfxPlace kestrel_watch_beacon 1
+41.40 BSTeleport 600 22850 6900 36
+41.60 BSLook 36 42
+47.60 BSVfxPlaces
+47.70 BSVfxGround
+47.96 BSSlomo 0.1
+48.00 shot vfx_zplaces_c1_beacon_from_the_towers_foot_1
+48.10 shot vfx_zplaces_c1_beacon_from_the_towers_foot_2
+48.20 shot vfx_zplaces_c1_beacon_from_the_towers_foot_3
+48.30 shot vfx_zplaces_c1_beacon_from_the_towers_foot_4
+48.38 BSSlomo 1
+49.20 BSAITeleportXY -125 22125
+49.40 BSLook 40 28
+51.56 BSSlomo 0.1
+51.60 shot vfx_zplaces_c2_beacon_from_21_m_1
+51.70 shot vfx_zplaces_c2_beacon_from_21_m_2
+51.80 shot vfx_zplaces_c2_beacon_from_21_m_3
+51.90 shot vfx_zplaces_c2_beacon_from_21_m_4
+51.98 BSSlomo 1
+52.80 BSAITeleportXY -2500 18000
+53.00 BSLook 54 14
+55.96 BSSlomo 0.1
+56.00 shot vfx_zplaces_c3_beacon_from_the_riftway_68_m_1
+56.30 shot vfx_zplaces_c3_beacon_from_the_riftway_68_m_2
+56.38 BSSlomo 1
+57.20 BSAITeleportXY -7500 19750
+57.40 BSLook 23 10
+60.36 BSSlomo 0.1
+60.40 shot vfx_zplaces_c4_beacon_from_the_riftway_97_m_1
+60.70 shot vfx_zplaces_c4_beacon_from_the_riftway_97_m_2
+60.78 BSSlomo 1
+61.40 BSVfxPlaces
+61.60 BSVfxPlace kestrel_watch_beacon 0
+64.36 BSSlomo 0.1
+64.40 shot vfx_zplaces_c5_beacon_out_again
+64.48 BSSlomo 1
+64.80 BSVfxPlace kestrel_watch_beacon -1
+# ---- D. The camp fire of the Rimside Camp.
+65.20 BSTeleport -63250 32600 4200 -90
+65.40 BSLook -90 -8
+71.40 BSVfxPlaces
+71.50 BSVfxGround
+71.76 BSSlomo 0.1
+71.80 shot vfx_zplaces_d1_the_camp_fire_1
+71.90 shot vfx_zplaces_d1_the_camp_fire_2
+72.00 shot vfx_zplaces_d1_the_camp_fire_3
+72.10 shot vfx_zplaces_d1_the_camp_fire_4
+72.18 BSSlomo 1
+73.00 BSVfxWorld
+73.20 BSVfxStats
+73.60 quit

@@ -1,0 +1,26 @@
+# The player's keys are kept, part 1 of 2 (task controls-001, 5 Dec 2026). With -BSUserSettings a run reads the
+# player's saved keys and saves what changes, as a person's game does. This part changes keys in the Controls tab and
+# the mouse, and quits; part 2 is a new start of the game and expects them, then puts every key back (saved too).
+# Run the two one after another:
+#   python Tools/run_batch.py --name keptkeys --test controls_saved_1 --test controls_saved_2 --keep "^BSKeys|rror"
+# They leave this checkout's saved keys as the game ships them.
+#! -Extra -BSUserSettings
+0.5 BSUIScale 1.0
+0.8 BSKeysDefaults
+0.9 BSKeysExpectDefaults 1
+1.4 BSUIKey Escape
+2.2 BSUIClick pause 0.5 0.446
+3.0 BSUIClick settings 0.3644 0.0556
+3.6 BSSettingsTabExpect controls
+4.0 BSKeysClick Bag 1
+4.3 BSUIKey I
+4.6 BSKeysExpect Bag I 1
+5.0 BSKeysClick Slot1 1
+5.3 BSUIKey F6
+5.6 BSKeysExpect Slot1 F6 1
+6.0 BSKeysClick MoveForward 2 1
+6.3 BSKeysExpect MoveForward None 2
+6.5 BSKeysMouse 1.5 1
+6.7 BSKeysExpectMouse 1.5 1
+7.0 BSKeysList
+7.5 quit

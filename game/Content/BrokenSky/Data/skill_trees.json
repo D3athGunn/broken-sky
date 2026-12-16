@@ -1,0 +1,2555 @@
+{
+ "status": "Class skills, ranks, prices and prerequisites.",
+ "about": "Skill trees for the five classes at levels 1 to 10, and how every skill aims when no target is chosen (mixed combat). Written for task design-001 of 1 Dec 2026. The twenty skills that are in the game are copied from classes.json with their numbers unchanged; forty nodes are new. design/skill_trees.md is the page; design/check_new.py checks this file against the game's data.",
+ "checked_against": {
+  "data": [
+   "game/Content/BrokenSky/Data/classes.json",
+   "game/Content/BrokenSky/Data/effects_niagara.json",
+   "game/Content/BrokenSky/Data/quests.json"
+  ],
+  "code": [
+   "game/Source/BrokenSky/Combat/BSCombatTypes.h (FBSSkillSpec, EBSSkillTarget, EBSSkillResult)",
+   "BSCombatData.cpp (LoadClasses, ClipForSkill)",
+   "BSCombatComponent.cpp (CheckSkill, UseSkill, StartSkill, ReleaseSkill, StartDash, Knows)",
+   "BSCombatSubsystem.h (TabTarget, SelectAtScreen, UsePlayerSkill, AddGroundEffect, GetHostilesNear)",
+   "BSCombatSettings.h (FacingHalfAngle 75, TabHalfAngle 60, TabRange 4000, CritChance 0.05, DashSpeed 2400, AreaFallSeconds 0.5)",
+   "Items/BSItemTypes.h (FBSTrainerOffer)"
+  ]
+ },
+ "rules": {
+  "resource": "none. The game has no resource bar: a skill is limited by its cooldown and by the global pause of 1.0 s (classes.json). Every node here keeps that. A resource is an open question, not part of this design.",
+  "how_a_node_is_got": "By level, from the class trainer in the Yard, for silver. The four skills in the game stay as they are: slots 1 and 2 known at level 1, slot 3 taught at level 2 and slot 4 at level 4, free. A new node is offered when the hero has the level and every node in 'requires'.",
+  "the_choice": "At level 6 the trainer offers two talents and teaches one. It opens that branch's last node at level 10 and closes the other branch's. The trainer undoes the choice for 'branch_change_silver': both branch talents are forgotten, their silver is not given back, and the hero chooses again.",
+  "branch_change_silver": 10,
+  "silver": "The six nodes a hero can hold cost 3, 5, 6, 8, 10 and 12 silver: 44 in all. The thirty-seven quests in the game pay 336 silver in their fixed rewards (quests.json, 10 Dec 2026); Ten Silver a Go's ending with the watch adds 20 and pays back what the cups took.",
+  "node_kinds": {
+   "skill": "a button on the action bar. The bar has ten slots (keys 1 to 0); slots 5 and 6 are new",
+   "rank": "raises the numbers of a skill the hero has. The numbers in 'power' replace the skill's",
+   "talent": "changes skills the hero has ('changes'), makes one skill strengthen the next use of another ('empower'), or changes the hero ('unit')"
+  },
+  "levels": "Five numbers grow with the level and the weapon, as now: damage, heal, damage_per_s, heal_per_s and absorb (and heal_at_end). Each is at level 1 here and is multiplied by 1 + 0.08 x (level - 1) (classes.json, power_per_level) and by the weapon's factor. Nothing else grows: seconds, distances, slows, chances and multipliers are the same at every level.",
+  "fairness": "The Dark Beacon was tuned for the four base skills at level 6. With this tree a level 6 hero also has one rank, slot 5 and a branch talent. Run the five-class series again before the tree goes in (the bot's series: UBSCombatSubsystem::StartSeries; the tests quests_zone_beacon_a and _b).",
+  "angles": "cone_deg is the whole angle, edge to edge, as FBSSkillSpec::ConeDegrees is: 160 is 80 degrees to each side of the facing.",
+  "order_of_changes": "A hero's skill is built in this order: the class's skill by its id (never a second copy), then the rank the hero holds, then the talents. A rank and a talent set only the fields they name, one by one; a field they do not name keeps its value. So Falling Shard's rank 2 changes its damage and leaves Scattered Chips' radius and burning alone.",
+  "stacking": {
+   "ground_circles": "A unit inside two circles of the same skill takes the ticks of one of them, the stronger. Circles of different skills both count.",
+   "holds": "A unit that was held (root_s) cannot be held again for as long as the hold lasted, counted from its end. So four mages cannot hold a camp for good.",
+   "multipliers_on_a_target": "target_damage_taken_multiplier does not add up: the largest one on a unit counts.",
+   "empower": "Using the 'after' skill arms the bonus as soon as the skill starts, whether or not it struck anyone. The bonus is spent when the 'next' skill starts, and covers every hit of that use."
+  }
+ },
+ "aiming": {
+  "what_the_game_does_now": {
+   "enemy": "needs a chosen target (Tab, or a click on it): alive, hostile, inside range_cm and outside min_range_cm, within 75 degrees of the hero's facing (FacingHalfAngle), and for the player's ranged skills in sight. With none the skill is refused: 'no target'.",
+   "cone": "no target asked: the nearest max_targets hostiles inside cone_deg of the hero's facing, out to range_cm (Splitting Volley).",
+   "self_area": "no target asked: every hostile within radius_cm (Rune Ring).",
+   "ground": "under the chosen target if one is in reach, friend or foe, else at the hero's own feet. The code says: there is no pointing at the ground yet.",
+   "ally_or_self": "a chosen friend in reach, else the hero.",
+   "self": "the hero. A move (Leap Back) goes along the hero's facing."
+  },
+  "modes": {
+   "unit": "The skill needs one enemy. It takes, in this order: 1. the chosen target, as now; 2. the enemy under the mouse pointer, when the pointer is shown and over the world; 3. the soft target. For 2 and 3 only enemies the skill could be used on count: alive, hostile, no nearer than min_range_cm and no further than range_cm, within 75 degrees of the facing (2) or 'soft_target_half_angle_deg' (3), and in sight where the skill asks for sight. Of those, 3 takes the one whose direction is nearest the facing; of two within 5 degrees of each other, the nearer. A unit taken by 2 or 3 becomes the target and is marked as picked by the game. If none is found, 'with_no_target' says what happens.",
+   "friend": "The skill needs one friend. It takes: 1. the chosen target if it is a friend in reach; 2. the friend under the mouse pointer (a body or a party frame); 3. the hero.",
+   "front": "The skill strikes a shape in front of the hero and never asks for a target: a fan or arc (cone_deg, length_cm) or a line (length_cm, width_cm). It lies along the hero's facing. If an enemy the shape could reach is the target, or else is under the pointer, and it is within 75 degrees of the facing, the shape's middle turns to that enemy: the aim is helped, never forced. The chosen target comes before the one under the pointer.",
+   "point": "The skill lands on a circle on the ground. Its middle is: 1. under the target, if there is one in reach, as now (so a mender's circle stays on the knight he chose, wherever the pointer lies); 2. the mouse's ground point, when the pointer is shown and over the world, pulled in to range_cm and to a point the hero can see; 3. the skill's own 'with_no_target': 'ahead' is 'ground_ahead_cm' along the facing, 'own_feet' is the hero's feet. A player who wants the circle somewhere else than under his target presses Escape first.",
+   "around": "A ring round the hero. Nothing is aimed.",
+   "self": "The hero. A move goes along the hero's facing."
+  },
+  "with_no_target": {
+   "free_swing": "Only for a blow with no cast time. The clip plays; at the clip's hit moment the blow lands on the nearest enemy in a 90 degree arc inside range_cm, if there is one. If there is none it hits nothing. The global pause is spent either way, a cooldown only if something was hit.",
+   "refuse": "Refused with 'no target', as now.",
+   "ahead": "Done along the facing with nobody struck (a dash), or at a point ahead (a circle).",
+   "self": "Done on the hero.",
+   "own_feet": "Laid at the hero's feet.",
+   "none_needed": "The skill never asks for a target."
+  },
+  "which_direction": "The hero's facing, not the camera's. While the right button steers they are the same. A drag with the left button turns the camera round a hero who keeps his facing (the play camera, game/SYSTEMS.md), so the camera can look at his face; a skill aimed by the camera would then fire backwards.",
+  "the_mouse_point": "Used only while the pointer is shown and over the world, not over a window. During a drag the game hides the pointer, and the order falls through to the next step.",
+  "settings": {
+   "combat_aim": "classic or mixed. Classic is the game as it is now. Mixed is this design, and the proposed default. One row in the settings window (task server-006).",
+   "soft_target_half_angle_deg": 35,
+   "soft_target_tie_deg": 5,
+   "soft_target_becomes_target": true,
+   "aim_help_half_angle_deg": 75,
+   "free_swing_arc_deg": 90,
+   "ground_ahead_cm": 800
+  },
+  "who_it_is_for": "The player's hero only. AI players, party members and creatures choose a target and call UseSkill as now.",
+  "chosen_and_picked": "A target the player chose (Tab, a click) is never replaced: if it is dead, out of reach or behind him the skill is refused with the reason, as now. A target the game picked is only a convenience: when the next skill cannot be used on it, the game picks again by steps 2 and 3. Escape, Tab or a click makes the target the player's own.",
+  "during_a_cast": "The aim is worked out once, when the skill starts, and kept to its release (the unit, the point or the direction). If the unit dies before the release, the game does what it does now for a chosen target.",
+  "the_rings": "Stage 2 draws two rings. The soft ring lies under the enemy that slot 1's skill would take now, and is drawn only when no target is chosen. The ground ring is drawn at the point a 'point' skill would land on, only while that skill's key is held, with that skill's radius as the hero's talents make it."
+ },
+ "classes": [
+  {
+   "id": "cl_knight",
+   "name": "Knight",
+   "branches": [
+    {
+     "id": "a",
+     "name": "the Wall",
+     "about": "Stays longer under the shield. For a knight who holds a place while others strike."
+    },
+    {
+     "id": "b",
+     "name": "the Charge",
+     "about": "Opens harder and more often. For a knight who fights alone."
+    }
+   ],
+   "nodes": [
+    {
+     "id": "sk_hew",
+     "name": "Hew",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 1,
+     "cost_silver": 0,
+     "got_by": "known from the start",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 1,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "free_swing",
+      "note": "The swing always plays. With no enemy in the front arc it hits nothing and costs the global pause."
+     },
+     "range_cm": 250,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 0,
+     "resource": "none",
+     "power": {
+      "damage": [
+       9,
+       12
+      ]
+     },
+     "does": "A quick sword cut, for use between the bigger blows.",
+     "effect": {
+      "row": "sk_hew",
+      "moments": [
+       "impact",
+       "swing"
+      ],
+      "look": "a short steel arc and a few sparks where it lands"
+     },
+     "hit_stop_ms": 40,
+     "camera_shake": "none",
+     "animation": "one-handed slash"
+    },
+    {
+     "id": "sk_shield_rush",
+     "name": "Shield Rush",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 1,
+     "cost_silver": 0,
+     "got_by": "known from the start",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 2,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "refuse",
+      "note": "Stage 3: with no target he runs 12 m straight ahead and the first enemy in his lane takes the blow and the stun.",
+      "later": {
+       "stage": 3,
+       "with_no_target": "ahead_first_in_lane"
+      }
+     },
+     "range_cm": 1200,
+     "min_range_cm": 400,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 12,
+     "resource": "none",
+     "power": {
+      "damage": [
+       8,
+       10
+      ],
+      "stun_s": 1.0
+     },
+     "does": "Runs at the target, shield first, and stuns it for a second.",
+     "effect": {
+      "row": "sk_shield_rush",
+      "moments": [
+       "begin",
+       "impact",
+       "rush"
+      ],
+      "look": "a dust trail on the ground, then a white ring where the shield hits"
+     },
+     "hit_stop_ms": 90,
+     "camera_shake": "medium",
+     "animation": "charge, shield bash"
+    },
+    {
+     "id": "sk_ringing_blow",
+     "name": "Ringing Blow",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 2,
+     "cost_silver": 0,
+     "got_by": "the class trainer in the Yard, free",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 3,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "refuse",
+      "note": "It has a wind-up, so it is refused without a target, as every cast is. The soft target is fixed when the wind-up begins."
+     },
+     "range_cm": 250,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 1.2,
+     "cooldown_s": 8,
+     "resource": "none",
+     "power": {
+      "damage": [
+       29,
+       36
+      ]
+     },
+     "does": "A two-handed overhead blow after a short wind-up. The big hit.",
+     "effect": {
+      "row": "sk_ringing_blow",
+      "moments": [
+       "cast",
+       "impact",
+       "swing"
+      ],
+      "look": "the blade leaves a bright trail, the ground cracks in a small star, a bell-like ring"
+     },
+     "hit_stop_ms": 140,
+     "camera_shake": "heavy",
+     "animation": "overhead chop"
+    },
+    {
+     "id": "tl_hew_2",
+     "name": "Hew, rank 2",
+     "kind": "rank",
+     "status": "new",
+     "level": 3,
+     "cost_silver": 3,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_hew"
+     ],
+     "branch": null,
+     "choice": null,
+     "of": "sk_hew",
+     "rank": 2,
+     "power": {
+      "damage": [
+       11,
+       14
+      ]
+     },
+     "was": {
+      "damage": [
+       9,
+       12
+      ]
+     },
+     "does": "Hew cuts for 11 to 14."
+    },
+    {
+     "id": "sk_stand_fast",
+     "name": "Stand Fast",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 4,
+     "cost_silver": 0,
+     "got_by": "the class trainer in the Yard, free",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 4,
+     "target": "self",
+     "aim": {
+      "mode": "self",
+      "with_no_target": "none_needed"
+     },
+     "range_cm": 0,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 30,
+     "resource": "none",
+     "power": {
+      "damage_taken_multiplier": 0.5,
+      "duration_s": 6
+     },
+     "does": "Plants the shield. Takes half damage for six seconds.",
+     "effect": {
+      "row": "sk_stand_fast",
+      "moments": [
+       "begin"
+      ],
+      "look": "a pale shield shape stands in front of the knight and flashes at each blocked hit"
+     },
+     "hit_stop_ms": 0,
+     "camera_shake": "none",
+     "animation": "brace behind shield"
+    },
+    {
+     "id": "sk_wide_sweep",
+     "name": "Wide Sweep",
+     "kind": "skill",
+     "status": "new",
+     "level": 5,
+     "cost_silver": 5,
+     "got_by": "the class trainer in the Yard",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 5,
+     "target": "arc",
+     "damage_kind": "slashing",
+     "aim": {
+      "mode": "front",
+      "with_no_target": "none_needed",
+      "note": "Along the facing. With a target within 75 degrees of the facing, the middle of the arc turns to the target."
+     },
+     "range_cm": 300,
+     "area": {
+      "shape": "cone",
+      "cone_deg": 160,
+      "length_cm": 300,
+      "max_targets": 4
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 10,
+     "resource": "none",
+     "power": {
+      "damage": [
+       14,
+       18
+      ],
+      "cone_deg": 160,
+      "max_targets": 4
+     },
+     "does": "A flat cut from shoulder to shoulder. Hits up to four enemies in front.",
+     "effect": {
+      "row": "sk_wide_sweep",
+      "moments": [
+       "swing",
+       "impact"
+      ],
+      "look": "a broad half-moon of bright steel a full 3 m out at chest height, a low ring of dust under it, sparks on each one struck"
+     },
+     "hit_stop_ms": 80,
+     "camera_shake": "light",
+     "animation": "wide flat slash"
+    },
+    {
+     "id": "tl_follow_through",
+     "name": "Follow Through",
+     "kind": "talent",
+     "status": "new",
+     "level": 6,
+     "cost_silver": 6,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_shield_rush",
+      "sk_ringing_blow"
+     ],
+     "branch": "b",
+     "choice": "ch_knight_6",
+     "changes": [
+      {
+       "skill": "sk_shield_rush",
+       "set": {
+        "stun_s": 1.5
+       },
+       "was": {
+        "stun_s": 1.0
+       }
+      }
+     ],
+     "empower": {
+      "after": "sk_shield_rush",
+      "next": "sk_ringing_blow",
+      "within_s": 4,
+      "cast_time_s": 0,
+      "damage_multiplier": 1.25
+     },
+     "does": "Shield Rush stuns for a second and a half. A Ringing Blow within four seconds of it needs no wind-up and hits a quarter harder.",
+     "needs_code": "empower"
+    },
+    {
+     "id": "tl_unbroken",
+     "name": "Unbroken",
+     "kind": "talent",
+     "status": "new",
+     "level": 6,
+     "cost_silver": 6,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_stand_fast"
+     ],
+     "branch": "a",
+     "choice": "ch_knight_6",
+     "changes": [
+      {
+       "skill": "sk_stand_fast",
+       "set": {
+        "duration_s": 8,
+        "cooldown_s": 24
+       },
+       "was": {
+        "duration_s": 6,
+        "cooldown_s": 30
+       }
+      }
+     ],
+     "does": "Stand Fast lasts eight seconds and is ready again after 24."
+    },
+    {
+     "id": "tl_ringing_blow_2",
+     "name": "Ringing Blow, rank 2",
+     "kind": "rank",
+     "status": "new",
+     "level": 7,
+     "cost_silver": 8,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_ringing_blow"
+     ],
+     "branch": null,
+     "choice": null,
+     "of": "sk_ringing_blow",
+     "rank": 2,
+     "power": {
+      "damage": [
+       35,
+       43
+      ]
+     },
+     "was": {
+      "damage": [
+       29,
+       36
+      ]
+     },
+     "does": "Ringing Blow hits for 35 to 43."
+    },
+    {
+     "id": "sk_shield_toll",
+     "name": "Shield Toll",
+     "kind": "skill",
+     "status": "new",
+     "level": 8,
+     "cost_silver": 10,
+     "got_by": "the class trainer in the Yard",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 6,
+     "target": "self_area",
+     "damage_kind": "blunt",
+     "aim": {
+      "mode": "around",
+      "with_no_target": "none_needed"
+     },
+     "range_cm": 0,
+     "area": {
+      "shape": "circle_round_hero",
+      "radius_cm": 450,
+      "max_targets": 0
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 18,
+     "resource": "none",
+     "power": {
+      "damage": [
+       12,
+       15
+      ],
+      "radius_cm": 450,
+      "slow": 0.5,
+      "slow_s": 3
+     },
+     "does": "Beats the sword on the shield. The ring of sound hurts everything within 4.5 m and slows it for three seconds.",
+     "effect": {
+      "row": "sk_shield_toll",
+      "moments": [
+       "begin",
+       "swing",
+       "impact"
+      ],
+      "look": "a hard white flash on the shield's face, then a pale ring races out along the ground with a fainter second ring behind it; dust jumps where they pass; the slow marker on each one struck"
+     },
+     "hit_stop_ms": 90,
+     "camera_shake": "medium",
+     "animation": "sword beaten on the shield"
+    },
+    {
+     "id": "tl_iron_patience",
+     "name": "Iron Patience",
+     "kind": "talent",
+     "status": "new",
+     "level": 10,
+     "cost_silver": 12,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "tl_unbroken"
+     ],
+     "branch": "a",
+     "choice": null,
+     "changes": [
+      {
+       "skill": "sk_stand_fast",
+       "set": {
+        "damage_taken_multiplier": 0.4
+       },
+       "was": {
+        "damage_taken_multiplier": 0.5
+       }
+      }
+     ],
+     "unit": {
+      "health_bonus_add": 0.1
+     },
+     "does": "A tenth more health. Under Stand Fast the knight takes four tenths of the damage, where it was half.",
+     "needs_code": "unit bonus"
+    },
+    {
+     "id": "tl_long_charge",
+     "name": "Long Charge",
+     "kind": "talent",
+     "status": "new",
+     "level": 10,
+     "cost_silver": 12,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "tl_follow_through"
+     ],
+     "branch": "b",
+     "choice": null,
+     "changes": [
+      {
+       "skill": "sk_shield_rush",
+       "set": {
+        "range_cm": 1500,
+        "cooldown_s": 8,
+        "radius_cm": 250
+       },
+       "was": {
+        "range_cm": 1200,
+        "cooldown_s": 12,
+        "radius_cm": 0
+       }
+      }
+     ],
+     "does": "Shield Rush reaches 15 m, is ready again after eight seconds, and its blow and stun also land on enemies within 2.5 m of the target.",
+     "needs_code": "a charge with a radius"
+    }
+   ]
+  },
+  {
+   "id": "cl_archer",
+   "name": "Archer",
+   "branches": [
+    {
+     "id": "a",
+     "name": "the Long Draw",
+     "about": "The full draw comes sooner and reaches further. For an archer who stands and aims."
+    },
+    {
+     "id": "b",
+     "name": "the Quick Foot",
+     "about": "Leaps more often and shoots out of the leap. For an archer who is always moving."
+    }
+   ],
+   "nodes": [
+    {
+     "id": "sk_quick_shot",
+     "name": "Quick Shot",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 1,
+     "cost_silver": 0,
+     "got_by": "known from the start",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 1,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "refuse",
+      "note": "Stage 3: with no target the arrow flies 30 m along the facing and strikes the first enemy within 60 cm of its line.",
+      "later": {
+       "stage": 3,
+       "with_no_target": "ahead_first_on_line"
+      }
+     },
+     "range_cm": 3000,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 0,
+     "resource": "none",
+     "power": {
+      "damage": [
+       8,
+       11
+      ]
+     },
+     "does": "A fast arrow. Can be loosed on the move.",
+     "effect": {
+      "row": "sk_quick_shot",
+      "moments": [
+       "impact",
+       "release",
+       "travel"
+      ],
+      "look": "a thin pale streak and a puff of feathers on the hit"
+     },
+     "hit_stop_ms": 30,
+     "camera_shake": "none",
+     "animation": "snap shot",
+     "projectile_speed_cm_s": 5000
+    },
+    {
+     "id": "sk_drawn_shot",
+     "name": "Drawn Shot",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 1,
+     "cost_silver": 0,
+     "got_by": "known from the start",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 2,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "refuse",
+      "note": "The soft target is fixed when the draw begins."
+     },
+     "range_cm": 3500,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 1.5,
+     "cooldown_s": 6,
+     "resource": "none",
+     "power": {
+      "damage": [
+       28,
+       34
+      ]
+     },
+     "does": "Stand still to draw. In solo play, hold the key for up to 25% more damage.",
+     "effect": {
+      "row": "sk_drawn_shot",
+      "moments": [
+       "cast",
+       "impact",
+       "release",
+       "travel"
+      ],
+      "look": "the arrowhead gathers a gold glint while drawn and leaves a long gold streak"
+     },
+     "hit_stop_ms": 110,
+     "camera_shake": "medium",
+     "animation": "full draw, release",
+     "projectile_speed_cm_s": 6500
+    },
+    {
+     "id": "sk_splitting_volley",
+     "name": "Splitting Volley",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 2,
+     "cost_silver": 0,
+     "got_by": "the class trainer in the Yard, free",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 3,
+     "target": "cone",
+     "aim": {
+      "mode": "front",
+      "with_no_target": "none_needed",
+      "note": "The fan already opens along the facing. New: with a target within 75 degrees of the facing, the fan's middle arrow points at the target."
+     },
+     "range_cm": 2000,
+     "area": {
+      "shape": "cone",
+      "cone_deg": 50,
+      "length_cm": 2000,
+      "max_targets": 5
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 10,
+     "resource": "none",
+     "power": {
+      "damage": [
+       12,
+       15
+      ],
+      "cone_deg": 50,
+      "max_targets": 5
+     },
+     "does": "Five arrows in a fan. Hits everything in front.",
+     "effect": {
+      "row": "sk_splitting_volley",
+      "moments": [
+       "impact",
+       "release",
+       "travel"
+      ],
+      "look": "five streaks fan out and a line of dust kicks up where they land"
+     },
+     "hit_stop_ms": 60,
+     "camera_shake": "light",
+     "animation": "sideways fan shot",
+     "projectile_speed_cm_s": 5000
+    },
+    {
+     "id": "tl_quick_shot_2",
+     "name": "Quick Shot, rank 2",
+     "kind": "rank",
+     "status": "new",
+     "level": 3,
+     "cost_silver": 3,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_quick_shot"
+     ],
+     "branch": null,
+     "choice": null,
+     "of": "sk_quick_shot",
+     "rank": 2,
+     "power": {
+      "damage": [
+       10,
+       13
+      ]
+     },
+     "was": {
+      "damage": [
+       8,
+       11
+      ]
+     },
+     "does": "Quick Shot hits for 10 to 13."
+    },
+    {
+     "id": "sk_leap_back",
+     "name": "Leap Back",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 4,
+     "cost_silver": 0,
+     "got_by": "the class trainer in the Yard, free",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 4,
+     "target": "self",
+     "aim": {
+      "mode": "self",
+      "with_no_target": "none_needed",
+      "note": "Backwards along the facing, as now."
+     },
+     "range_cm": 0,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 15,
+     "resource": "none",
+     "power": {
+      "move_cm": -800
+     },
+     "does": "Jumps eight metres backwards, out of reach.",
+     "effect": {
+      "row": "sk_leap_back",
+      "moments": [
+       "begin",
+       "rush"
+      ],
+      "look": "a ring of dust at the take-off and a blur along the jump"
+     },
+     "hit_stop_ms": 0,
+     "camera_shake": "none",
+     "animation": "backward leap"
+    },
+    {
+     "id": "sk_anchor_shot",
+     "name": "Anchor Shot",
+     "kind": "skill",
+     "status": "new",
+     "level": 5,
+     "cost_silver": 5,
+     "got_by": "the class trainer in the Yard",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 5,
+     "target": "enemy",
+     "damage_kind": "piercing",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "refuse"
+     },
+     "range_cm": 3000,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 16,
+     "resource": "none",
+     "power": {
+      "damage": [
+       10,
+       12
+      ],
+      "root_s": 2.5
+     },
+     "does": "An arrow that trails a cord and pegs it to the ground. Holds the target where it stands for two and a half seconds.",
+     "effect": {
+      "row": "sk_anchor_shot",
+      "moments": [
+       "release",
+       "travel",
+       "impact"
+      ],
+      "look": "a dark arrow with a short pale cord streaming behind it; where it lands a peg of pale light drives into the ground, and the root's own ring holds round the feet until it ends"
+     },
+     "hit_stop_ms": 70,
+     "camera_shake": "light",
+     "animation": "low snap shot",
+     "projectile_speed_cm_s": 5500
+    },
+    {
+     "id": "tl_light_feet",
+     "name": "Light Feet",
+     "kind": "talent",
+     "status": "new",
+     "level": 6,
+     "cost_silver": 6,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_leap_back",
+      "sk_drawn_shot"
+     ],
+     "branch": "b",
+     "choice": "ch_archer_6",
+     "changes": [
+      {
+       "skill": "sk_leap_back",
+       "set": {
+        "cooldown_s": 10
+       },
+       "was": {
+        "cooldown_s": 15
+       }
+      }
+     ],
+     "empower": {
+      "after": "sk_leap_back",
+      "next": "sk_drawn_shot",
+      "within_s": 4,
+      "cast_time_s": 0,
+      "damage_multiplier": 1.0
+     },
+     "does": "Leap Back is ready again after ten seconds. A Drawn Shot within four seconds of the leap is loosed at once.",
+     "needs_code": "empower"
+    },
+    {
+     "id": "tl_steady_draw",
+     "name": "Steady Draw",
+     "kind": "talent",
+     "status": "new",
+     "level": 6,
+     "cost_silver": 6,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_drawn_shot"
+     ],
+     "branch": "a",
+     "choice": "ch_archer_6",
+     "changes": [
+      {
+       "skill": "sk_drawn_shot",
+       "set": {
+        "cast_time_s": 1.2,
+        "range_cm": 4000
+       },
+       "was": {
+        "cast_time_s": 1.5,
+        "range_cm": 3500
+       }
+      }
+     ],
+     "does": "Drawn Shot is drawn in 1.2 seconds and reaches 40 m."
+    },
+    {
+     "id": "tl_drawn_shot_2",
+     "name": "Drawn Shot, rank 2",
+     "kind": "rank",
+     "status": "new",
+     "level": 7,
+     "cost_silver": 8,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_drawn_shot"
+     ],
+     "branch": null,
+     "choice": null,
+     "of": "sk_drawn_shot",
+     "rank": 2,
+     "power": {
+      "damage": [
+       33,
+       40
+      ]
+     },
+     "was": {
+      "damage": [
+       28,
+       34
+      ]
+     },
+     "does": "Drawn Shot hits for 33 to 40."
+    },
+    {
+     "id": "sk_high_volley",
+     "name": "High Volley",
+     "kind": "skill",
+     "status": "new",
+     "level": 8,
+     "cost_silver": 10,
+     "got_by": "the class trainer in the Yard",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 6,
+     "target": "ground",
+     "damage_kind": "piercing",
+     "aim": {
+      "mode": "point",
+      "with_no_target": "ahead",
+      "note": "Under the target if one is chosen; else at the mouse's ground point within 30 m; else 8 m ahead along the facing."
+     },
+     "range_cm": 3000,
+     "area": {
+      "shape": "circle_at_point",
+      "radius_cm": 500
+     },
+     "cast_time_s": 1.0,
+     "cooldown_s": 20,
+     "resource": "none",
+     "power": {
+      "damage_per_s": 9,
+      "radius_cm": 500,
+      "duration_s": 4
+     },
+     "does": "A sheaf of arrows shot high. They fall for four seconds on a circle 5 m in radius and hurt every enemy inside.",
+     "effect": {
+      "row": "sk_high_volley",
+      "moments": [
+       "cast",
+       "release",
+       "ground",
+       "impact"
+      ],
+      "look": "the arrows leave the bow in a steep sheaf and are gone; a second later they fall in the circle for four seconds, each a thin gold streak that stands quivering in the ground; a faint gold rim marks the circle"
+     },
+     "hit_stop_ms": 0,
+     "camera_shake": "light, at each second of the fall",
+     "animation": "bow raised high, three quick looses"
+    },
+    {
+     "id": "tl_clean_line",
+     "name": "Clean Line",
+     "kind": "talent",
+     "status": "new",
+     "level": 10,
+     "cost_silver": 12,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "tl_steady_draw"
+     ],
+     "branch": "a",
+     "choice": null,
+     "changes": [
+      {
+       "skill": "sk_drawn_shot",
+       "set": {
+        "crit_chance_add": 0.15
+       },
+       "was": {
+        "crit_chance_add": 0.0
+       }
+      }
+     ],
+     "does": "Drawn Shot's chance of a critical hit is 20 in a hundred, where every blow has 5.",
+     "needs_code": "a skill's own critical chance"
+    },
+    {
+     "id": "tl_low_volley",
+     "name": "Low Volley",
+     "kind": "talent",
+     "status": "new",
+     "level": 10,
+     "cost_silver": 12,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "tl_light_feet",
+      "sk_splitting_volley"
+     ],
+     "branch": "b",
+     "choice": null,
+     "changes": [
+      {
+       "skill": "sk_splitting_volley",
+       "set": {
+        "cooldown_s": 7,
+        "slow": 0.7,
+        "slow_s": 2
+       },
+       "was": {
+        "cooldown_s": 10,
+        "slow": 0,
+        "slow_s": 0
+       }
+      }
+     ],
+     "does": "Splitting Volley is ready again after seven seconds, and each arrow slows what it hits to seven tenths of its speed for two seconds."
+    }
+   ]
+  },
+  {
+   "id": "cl_mage",
+   "name": "Mage",
+   "branches": [
+    {
+     "id": "a",
+     "name": "the Binder",
+     "about": "Holds more enemies, and hurts what is held. For a mage who keeps the fight at a distance."
+    },
+    {
+     "id": "b",
+     "name": "the Breaker",
+     "about": "Bigger shards and a bolt straight after them. For a mage who ends the fight quickly."
+    }
+   ],
+   "nodes": [
+    {
+     "id": "sk_rune_bolt",
+     "name": "Rune Bolt",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 1,
+     "cost_silver": 0,
+     "got_by": "known from the start",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 1,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "refuse",
+      "note": "The soft target is fixed when the cast begins."
+     },
+     "range_cm": 3000,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 1.5,
+     "cooldown_s": 0,
+     "resource": "none",
+     "power": {
+      "damage": [
+       16,
+       20
+      ]
+     },
+     "does": "A bolt of rune light, the mage's everyday spell.",
+     "effect": {
+      "row": "sk_rune_bolt",
+      "moments": [
+       "cast",
+       "impact",
+       "release",
+       "travel"
+      ],
+      "look": "a teal bolt with a gold core and a rune that flares on the target for a moment"
+     },
+     "hit_stop_ms": 60,
+     "camera_shake": "light",
+     "animation": "staff thrust",
+     "projectile_speed_cm_s": 3500
+    },
+    {
+     "id": "sk_falling_shard",
+     "name": "Falling Shard",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 1,
+     "cost_silver": 0,
+     "got_by": "known from the start",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 2,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "refuse",
+      "note": "Stage 2: with no unit, the shard falls on the mouse's ground point within 30 m and hits everything within its 3 m.",
+      "later": {
+       "stage": 2,
+       "with_no_target": "mouse_ground_point"
+      }
+     },
+     "range_cm": 3000,
+     "area": {
+      "shape": "circle_at_target",
+      "radius_cm": 300
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 6,
+     "resource": "none",
+     "power": {
+      "damage": [
+       18,
+       22
+      ],
+      "radius_cm": 300
+     },
+     "does": "Drops a shard of runestone on the target. Hits others standing close.",
+     "effect": {
+      "row": "sk_falling_shard",
+      "moments": [
+       "begin",
+       "impact",
+       "swing"
+      ],
+      "look": "a teal shard falls from above with a thin trail and breaks in a ring of glowing chips"
+     },
+     "hit_stop_ms": 100,
+     "camera_shake": "medium",
+     "animation": "hand pulled down"
+    },
+    {
+     "id": "sk_rune_ring",
+     "name": "Rune Ring",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 2,
+     "cost_silver": 0,
+     "got_by": "the class trainer in the Yard, free",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 3,
+     "target": "self_area",
+     "aim": {
+      "mode": "around",
+      "with_no_target": "none_needed"
+     },
+     "range_cm": 0,
+     "area": {
+      "shape": "circle_round_hero",
+      "radius_cm": 500,
+      "max_targets": 0
+     },
+     "cast_time_s": 1.2,
+     "cooldown_s": 14,
+     "resource": "none",
+     "power": {
+      "damage": [
+       12,
+       15
+      ],
+      "radius_cm": 500,
+      "knockback_cm": 400
+     },
+     "does": "A ring of light bursts out from the mage and pushes enemies back.",
+     "effect": {
+      "row": "sk_rune_ring",
+      "moments": [
+       "begin",
+       "impact",
+       "swing"
+      ],
+      "look": "a gold ring of runes on the ground expands outward and fades"
+     },
+     "hit_stop_ms": 80,
+     "camera_shake": "medium",
+     "animation": "staff struck on the ground"
+    },
+    {
+     "id": "tl_rune_bolt_2",
+     "name": "Rune Bolt, rank 2",
+     "kind": "rank",
+     "status": "new",
+     "level": 3,
+     "cost_silver": 3,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_rune_bolt"
+     ],
+     "branch": null,
+     "choice": null,
+     "of": "sk_rune_bolt",
+     "rank": 2,
+     "power": {
+      "damage": [
+       19,
+       24
+      ]
+     },
+     "was": {
+      "damage": [
+       16,
+       20
+      ]
+     },
+     "does": "Rune Bolt hits for 19 to 24."
+    },
+    {
+     "id": "sk_stonehold",
+     "name": "Stonehold",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 4,
+     "cost_silver": 0,
+     "got_by": "the class trainer in the Yard, free",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 4,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "refuse"
+     },
+     "range_cm": 2500,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 20,
+     "resource": "none",
+     "power": {
+      "root_s": 4.0
+     },
+     "does": "Stone closes around the target's feet and holds it for four seconds.",
+     "effect": {
+      "row": "sk_stonehold",
+      "moments": [
+       "begin",
+       "swing"
+      ],
+      "look": "grey stone with teal seams grows up around the feet and crumbles when it ends"
+     },
+     "hit_stop_ms": 0,
+     "camera_shake": "none",
+     "animation": "closing fist"
+    },
+    {
+     "id": "sk_shard_lance",
+     "name": "Shard Lance",
+     "kind": "skill",
+     "status": "new",
+     "level": 5,
+     "cost_silver": 5,
+     "got_by": "the class trainer in the Yard",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 5,
+     "target": "line",
+     "damage_kind": "stone",
+     "aim": {
+      "mode": "front",
+      "with_no_target": "none_needed",
+      "note": "Along the facing. With a target within 75 degrees of the facing, the line turns to the target when the cast begins."
+     },
+     "range_cm": 2200,
+     "area": {
+      "shape": "line",
+      "length_cm": 2200,
+      "width_cm": 200,
+      "max_targets": 0
+     },
+     "cast_time_s": 1.0,
+     "cooldown_s": 12,
+     "resource": "none",
+     "power": {
+      "damage": [
+       20,
+       25
+      ],
+      "width_cm": 200
+     },
+     "does": "A spear of runestone thrown straight ahead. It goes through every enemy on its line for 22 m.",
+     "effect": {
+      "row": "sk_shard_lance",
+      "moments": [
+       "cast",
+       "release",
+       "impact"
+      ],
+      "look": "a splinter of teal runestone as long as a spear forms over the staff, then goes out as one straight bar of teal light with a gold core, 22 m long and gone in a quarter second; a rune flares on everyone it passed through"
+     },
+     "hit_stop_ms": 90,
+     "camera_shake": "medium",
+     "animation": "staff levelled and thrust"
+    },
+    {
+     "id": "tl_scattered_chips",
+     "name": "Scattered Chips",
+     "kind": "talent",
+     "status": "new",
+     "level": 6,
+     "cost_silver": 6,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_falling_shard"
+     ],
+     "branch": "b",
+     "choice": "ch_mage_6",
+     "changes": [
+      {
+       "skill": "sk_falling_shard",
+       "set": {
+        "radius_cm": 400,
+        "linger_damage_per_s": 3,
+        "linger_s": 4
+       },
+       "was": {
+        "radius_cm": 300,
+        "linger_damage_per_s": 0,
+        "linger_s": 0
+       }
+      }
+     ],
+     "does": "Falling Shard reaches 4 m from where it falls, and its chips burn on the ground for four seconds: 3 damage a second to enemies inside.",
+     "needs_code": "a hit that leaves a ground circle"
+    },
+    {
+     "id": "tl_wide_hold",
+     "name": "Wide Hold",
+     "kind": "talent",
+     "status": "new",
+     "level": 6,
+     "cost_silver": 6,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_stonehold"
+     ],
+     "branch": "a",
+     "choice": "ch_mage_6",
+     "changes": [
+      {
+       "skill": "sk_stonehold",
+       "set": {
+        "radius_cm": 300,
+        "cooldown_s": 16
+       },
+       "was": {
+        "radius_cm": 0,
+        "cooldown_s": 20
+       }
+      }
+     ],
+     "does": "Stonehold also holds every enemy within 3 m of the target, each once, and is ready again after 16 seconds.",
+     "needs_code": "a hold with a radius: the root lands once on each hostile in a circle round the target"
+    },
+    {
+     "id": "tl_falling_shard_2",
+     "name": "Falling Shard, rank 2",
+     "kind": "rank",
+     "status": "new",
+     "level": 7,
+     "cost_silver": 8,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_falling_shard"
+     ],
+     "branch": null,
+     "choice": null,
+     "of": "sk_falling_shard",
+     "rank": 2,
+     "power": {
+      "damage": [
+       22,
+       27
+      ]
+     },
+     "was": {
+      "damage": [
+       18,
+       22
+      ]
+     },
+     "does": "Falling Shard hits for 22 to 27."
+    },
+    {
+     "id": "sk_rune_step",
+     "name": "Rune Step",
+     "kind": "skill",
+     "status": "new",
+     "level": 8,
+     "cost_silver": 10,
+     "got_by": "the class trainer in the Yard",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 6,
+     "target": "self",
+     "aim": {
+      "mode": "self",
+      "with_no_target": "none_needed",
+      "note": "Forwards along the facing, which is the camera's direction while the right button steers."
+     },
+     "range_cm": 0,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 18,
+     "resource": "none",
+     "power": {
+      "move_cm": 1000,
+      "arrives_at_once": true
+     },
+     "does": "The mage is 10 m further on, at once. A wall or a drop stops the step short, as it stops a dash.",
+     "effect": {
+      "row": "sk_rune_step",
+      "moments": [
+       "begin",
+       "rush"
+      ],
+      "look": "the mage breaks into teal chips that stream along a gold rune line on the ground and close up again ten metres on; a rune ring fades where they left"
+     },
+     "hit_stop_ms": 0,
+     "camera_shake": "none",
+     "animation": "step into the staff",
+     "needs_code": "a dash that arrives at once"
+    },
+    {
+     "id": "tl_cracking_hold",
+     "name": "Cracking Hold",
+     "kind": "talent",
+     "status": "new",
+     "level": 10,
+     "cost_silver": 12,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "tl_wide_hold"
+     ],
+     "branch": "a",
+     "choice": null,
+     "changes": [
+      {
+       "skill": "sk_stonehold",
+       "set": {
+        "target_damage_taken_multiplier": 1.2
+       },
+       "was": {
+        "target_damage_taken_multiplier": 1.0
+       }
+      }
+     ],
+     "does": "An enemy held by Stonehold takes a fifth more damage until the hold ends.",
+     "needs_code": "a damage multiplier laid on a target"
+    },
+    {
+     "id": "tl_shard_and_bolt",
+     "name": "Shard and Bolt",
+     "kind": "talent",
+     "status": "new",
+     "level": 10,
+     "cost_silver": 12,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "tl_scattered_chips"
+     ],
+     "branch": "b",
+     "choice": null,
+     "empower": {
+      "after": "sk_falling_shard",
+      "next": "sk_rune_bolt",
+      "within_s": 4,
+      "cast_time_s": 0,
+      "damage_multiplier": 1.0
+     },
+     "does": "A Rune Bolt within four seconds of a Falling Shard is cast at once.",
+     "needs_code": "empower"
+    }
+   ]
+  },
+  {
+   "id": "cl_mender",
+   "name": "Mender",
+   "branches": [
+    {
+     "id": "a",
+     "name": "the Tender",
+     "about": "Heals sooner and wards more. For a mender in a party."
+    },
+    {
+     "id": "b",
+     "name": "the Kindler",
+     "about": "The quiet ground burns hotter and holds enemies in it. For a mender alone."
+    }
+   ],
+   "nodes": [
+    {
+     "id": "sk_dawn_spark",
+     "name": "Dawn Spark",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 1,
+     "cost_silver": 0,
+     "got_by": "known from the start",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 1,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "refuse"
+     },
+     "range_cm": 2500,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 0,
+     "resource": "none",
+     "power": {
+      "damage": [
+       8,
+       10
+      ]
+     },
+     "does": "A spark of warm light. Instant.",
+     "effect": {
+      "row": "sk_dawn_spark",
+      "moments": [
+       "impact",
+       "release",
+       "travel"
+      ],
+      "look": "a small warm-gold spark that pops like a seed"
+     },
+     "hit_stop_ms": 30,
+     "camera_shake": "none",
+     "animation": "flick of the rod",
+     "projectile_speed_cm_s": 4000
+    },
+    {
+     "id": "sk_mending_light",
+     "name": "Mending Light",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 1,
+     "cost_silver": 0,
+     "got_by": "known from the start",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 2,
+     "target": "ally_or_self",
+     "aim": {
+      "mode": "friend",
+      "with_no_target": "self",
+      "note": "As now: a chosen friend in reach, else the mender. New: a friend under the mouse pointer (a body or a party frame) comes before the mender."
+     },
+     "range_cm": 3000,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 2.0,
+     "cooldown_s": 0,
+     "resource": "none",
+     "power": {
+      "heal": [
+       30,
+       36
+      ]
+     },
+     "does": "Heals a friend or the mender.",
+     "effect": {
+      "row": "sk_mending_light",
+      "moments": [
+       "cast",
+       "impact"
+      ],
+      "look": "soft gold motes rise around the target and sink into it"
+     },
+     "hit_stop_ms": 0,
+     "camera_shake": "none",
+     "animation": "both hands raised"
+    },
+    {
+     "id": "sk_quiet_ground",
+     "name": "Quiet Ground",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 2,
+     "cost_silver": 0,
+     "got_by": "the class trainer in the Yard, free",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 3,
+     "target": "ground",
+     "aim": {
+      "mode": "point",
+      "with_no_target": "own_feet",
+      "note": "Now: under the target if one is in reach, else at the mender's feet. New: with no target, the mouse's ground point comes before the feet."
+     },
+     "range_cm": 2500,
+     "area": {
+      "shape": "circle_at_point",
+      "radius_cm": 600
+     },
+     "cast_time_s": 1.1,
+     "cooldown_s": 20,
+     "resource": "none",
+     "power": {
+      "heal_per_s": 7,
+      "damage_per_s": 5,
+      "radius_cm": 600,
+      "duration_s": 8
+     },
+     "does": "A circle of calm on the ground. Friends inside heal, enemies inside are singed.",
+     "effect": {
+      "row": "sk_quiet_ground",
+      "moments": [
+       "begin",
+       "ground",
+       "impact"
+      ],
+      "look": "a circle of pale grass-green light with slow gold motes drifting up"
+     },
+     "hit_stop_ms": 0,
+     "camera_shake": "none",
+     "animation": "rod planted"
+    },
+    {
+     "id": "tl_dawn_spark_2",
+     "name": "Dawn Spark, rank 2",
+     "kind": "rank",
+     "status": "new",
+     "level": 3,
+     "cost_silver": 3,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_dawn_spark"
+     ],
+     "branch": null,
+     "choice": null,
+     "of": "sk_dawn_spark",
+     "rank": 2,
+     "power": {
+      "damage": [
+       10,
+       12
+      ]
+     },
+     "was": {
+      "damage": [
+       8,
+       10
+      ]
+     },
+     "does": "Dawn Spark hits for 10 to 12."
+    },
+    {
+     "id": "sk_warding_glow",
+     "name": "Warding Glow",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 4,
+     "cost_silver": 0,
+     "got_by": "the class trainer in the Yard, free",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 4,
+     "target": "ally_or_self",
+     "aim": {
+      "mode": "friend",
+      "with_no_target": "self",
+      "note": "As Mending Light."
+     },
+     "range_cm": 3000,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 12,
+     "resource": "none",
+     "power": {
+      "absorb": 40,
+      "duration_s": 10
+     },
+     "does": "Wraps a friend in light that soaks up the next hits.",
+     "effect": {
+      "row": "sk_warding_glow",
+      "moments": [
+       "begin"
+      ],
+      "look": "a thin shell of gold light that ripples when struck and breaks like glass"
+     },
+     "hit_stop_ms": 0,
+     "camera_shake": "none",
+     "animation": "open palm forward"
+    },
+    {
+     "id": "sk_glimmer",
+     "name": "Glimmer",
+     "kind": "skill",
+     "status": "new",
+     "level": 5,
+     "cost_silver": 5,
+     "got_by": "the class trainer in the Yard",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 5,
+     "target": "ally_or_self",
+     "aim": {
+      "mode": "friend",
+      "with_no_target": "self"
+     },
+     "range_cm": 3000,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 8,
+     "resource": "none",
+     "power": {
+      "heal": [
+       16,
+       20
+      ]
+     },
+     "does": "A small heal at once, for when Mending Light would come too late.",
+     "effect": {
+      "row": "sk_glimmer",
+      "moments": [
+       "begin",
+       "impact"
+      ],
+      "look": "one quick warm flash at the rod's tip and the same flash, larger, on the one healed, with a few gold motes that rise and are gone in half a second"
+     },
+     "hit_stop_ms": 0,
+     "camera_shake": "none",
+     "animation": "rod flicked upward"
+    },
+    {
+     "id": "tl_bright_ground",
+     "name": "Bright Ground",
+     "kind": "talent",
+     "status": "new",
+     "level": 6,
+     "cost_silver": 6,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_quiet_ground"
+     ],
+     "branch": "b",
+     "choice": "ch_mender_6",
+     "changes": [
+      {
+       "skill": "sk_quiet_ground",
+       "set": {
+        "damage_per_s": 7,
+        "radius_cm": 700
+       },
+       "was": {
+        "damage_per_s": 5,
+        "radius_cm": 600
+       }
+      }
+     ],
+     "does": "Quiet Ground reaches 7 m from its middle and singes enemies for 7 a second."
+    },
+    {
+     "id": "tl_sure_hands",
+     "name": "Sure Hands",
+     "kind": "talent",
+     "status": "new",
+     "level": 6,
+     "cost_silver": 6,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_mending_light",
+      "sk_warding_glow"
+     ],
+     "branch": "a",
+     "choice": "ch_mender_6",
+     "changes": [
+      {
+       "skill": "sk_mending_light",
+       "set": {
+        "cast_time_s": 1.6
+       },
+       "was": {
+        "cast_time_s": 2.0
+       }
+      },
+      {
+       "skill": "sk_warding_glow",
+       "set": {
+        "absorb": 55
+       },
+       "was": {
+        "absorb": 40
+       }
+      }
+     ],
+     "does": "Mending Light is cast in 1.6 seconds. Warding Glow soaks up 55 damage."
+    },
+    {
+     "id": "tl_mending_light_2",
+     "name": "Mending Light, rank 2",
+     "kind": "rank",
+     "status": "new",
+     "level": 7,
+     "cost_silver": 8,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_mending_light"
+     ],
+     "branch": null,
+     "choice": null,
+     "of": "sk_mending_light",
+     "rank": 2,
+     "power": {
+      "heal": [
+       36,
+       43
+      ]
+     },
+     "was": {
+      "heal": [
+       30,
+       36
+      ]
+     },
+     "does": "Mending Light heals 36 to 43."
+    },
+    {
+     "id": "sk_first_light",
+     "name": "First Light",
+     "kind": "skill",
+     "status": "new",
+     "level": 8,
+     "cost_silver": 10,
+     "got_by": "the class trainer in the Yard",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 6,
+     "target": "self_area",
+     "damage_kind": "light",
+     "aim": {
+      "mode": "around",
+      "with_no_target": "none_needed"
+     },
+     "range_cm": 0,
+     "area": {
+      "shape": "circle_round_hero",
+      "radius_cm": 600,
+      "max_targets": 0
+     },
+     "cast_time_s": 0.8,
+     "cooldown_s": 24,
+     "resource": "none",
+     "power": {
+      "damage": [
+       14,
+       18
+      ],
+      "heal": [
+       14,
+       18
+      ],
+      "radius_cm": 600
+     },
+     "does": "A wave of morning light from the mender. Friends within 6 m are healed, enemies within 6 m are burned.",
+     "effect": {
+      "row": "sk_first_light",
+      "moments": [
+       "cast",
+       "swing",
+       "impact"
+      ],
+      "look": "the rod is raised and a low disc of warm gold opens on the ground under the mender, then a soft wave of light rolls out 6 m; friends it passes glow for a moment, enemies take a short gold flare"
+     },
+     "hit_stop_ms": 60,
+     "camera_shake": "light",
+     "animation": "rod raised, then brought down",
+     "needs_code": "a ring that heals friends as well as hurting enemies"
+    },
+    {
+     "id": "tl_last_glow",
+     "name": "Last Glow",
+     "kind": "talent",
+     "status": "new",
+     "level": 10,
+     "cost_silver": 12,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "tl_sure_hands"
+     ],
+     "branch": "a",
+     "choice": null,
+     "changes": [
+      {
+       "skill": "sk_warding_glow",
+       "set": {
+        "heal_at_end": 15
+       },
+       "was": {
+        "heal_at_end": 0
+       }
+      }
+     ],
+     "does": "When Warding Glow breaks or runs out, its wearer is healed for 15.",
+     "needs_code": "a heal when a shell ends"
+    },
+    {
+     "id": "tl_slow_ground",
+     "name": "Slow Ground",
+     "kind": "talent",
+     "status": "new",
+     "level": 10,
+     "cost_silver": 12,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "tl_bright_ground"
+     ],
+     "branch": "b",
+     "choice": null,
+     "changes": [
+      {
+       "skill": "sk_quiet_ground",
+       "set": {
+        "slow": 0.7
+       },
+       "was": {
+        "slow": 0
+       }
+      }
+     ],
+     "does": "Enemies inside Quiet Ground move at seven tenths of their speed.",
+     "needs_code": "a ground circle that slows"
+    }
+   ]
+  },
+  {
+   "id": "cl_skirmisher",
+   "name": "Skirmisher",
+   "branches": [
+    {
+     "id": "a",
+     "name": "the Step",
+     "about": "Slips through more often and is hard to hit after it. For a skirmisher who never stands."
+    },
+    {
+     "id": "b",
+     "name": "the Flurry",
+     "about": "More flurries and more critical hits. For a skirmisher who stays on one enemy."
+    }
+   ],
+   "nodes": [
+    {
+     "id": "sk_twin_cut",
+     "name": "Twin Cut",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 1,
+     "cost_silver": 0,
+     "got_by": "known from the start",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 1,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "free_swing"
+     },
+     "range_cm": 220,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 0,
+     "resource": "none",
+     "power": {
+      "damage": [
+       5,
+       7
+      ],
+      "hits": 2
+     },
+     "does": "Two fast cuts, one from each hand.",
+     "effect": {
+      "row": "sk_twin_cut",
+      "moments": [
+       "impact",
+       "swing"
+      ],
+      "look": "two crossing slashes of pale light"
+     },
+     "hit_stop_ms": 25,
+     "camera_shake": "none",
+     "animation": "left-right slash"
+    },
+    {
+     "id": "sk_slip_step",
+     "name": "Slip Step",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 1,
+     "cost_silver": 0,
+     "got_by": "known from the start",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 2,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "ahead",
+      "note": "With no target he dashes 8 m straight ahead and cuts nobody."
+     },
+     "range_cm": 800,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 8,
+     "resource": "none",
+     "power": {
+      "damage": [
+       10,
+       12
+      ],
+      "move": "through target, ends behind it"
+     },
+     "does": "Dashes through the target and comes out behind it.",
+     "effect": {
+      "row": "sk_slip_step",
+      "moments": [
+       "begin",
+       "impact",
+       "rush"
+      ],
+      "look": "a dark blur with a violet edge, and a line across the target"
+     },
+     "hit_stop_ms": 70,
+     "camera_shake": "light",
+     "animation": "low dash"
+    },
+    {
+     "id": "sk_low_cut",
+     "name": "Low Cut",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 2,
+     "cost_silver": 0,
+     "got_by": "the class trainer in the Yard, free",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 3,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "free_swing"
+     },
+     "range_cm": 220,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 10,
+     "resource": "none",
+     "power": {
+      "damage": [
+       9,
+       11
+      ],
+      "slow": 0.5,
+      "slow_s": 4
+     },
+     "does": "A cut at the legs. The target moves at half speed for four seconds.",
+     "effect": {
+      "row": "sk_low_cut",
+      "moments": [
+       "impact",
+       "swing"
+      ],
+      "look": "a low red-gold arc at knee height and a limp marker on the target"
+     },
+     "hit_stop_ms": 60,
+     "camera_shake": "light",
+     "animation": "crouching sweep"
+    },
+    {
+     "id": "tl_twin_cut_2",
+     "name": "Twin Cut, rank 2",
+     "kind": "rank",
+     "status": "new",
+     "level": 3,
+     "cost_silver": 3,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_twin_cut"
+     ],
+     "branch": null,
+     "choice": null,
+     "of": "sk_twin_cut",
+     "rank": 2,
+     "power": {
+      "damage": [
+       6,
+       8
+      ],
+      "hits": 2
+     },
+     "was": {
+      "damage": [
+       5,
+       7
+      ],
+      "hits": 2
+     },
+     "does": "Each of Twin Cut's two cuts hits for 6 to 8."
+    },
+    {
+     "id": "sk_six_cuts",
+     "name": "Six Cuts",
+     "kind": "skill",
+     "status": "in the game",
+     "level": 4,
+     "cost_silver": 0,
+     "got_by": "the class trainer in the Yard, free",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 4,
+     "target": "enemy",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "refuse",
+      "note": "The soft target is fixed when the flurry begins."
+     },
+     "range_cm": 220,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 1.9,
+     "cooldown_s": 15,
+     "resource": "none",
+     "power": {
+      "damage": [
+       7,
+       9
+      ],
+      "hits": 6,
+      "channel": true,
+      "lead_in_s": 0.4
+     },
+     "does": "Six cuts in a second and a half. Stops if the skirmisher moves.",
+     "effect": {
+      "row": "sk_six_cuts",
+      "moments": [
+       "cast",
+       "impact"
+      ],
+      "look": "a tight flurry of pale arcs, the last one brighter and wider"
+     },
+     "hit_stop_ms": 35,
+     "camera_shake": "medium on the last hit",
+     "animation": "standing flurry"
+    },
+    {
+     "id": "sk_thrown_pair",
+     "name": "Thrown Pair",
+     "kind": "skill",
+     "status": "new",
+     "level": 5,
+     "cost_silver": 5,
+     "got_by": "the class trainer in the Yard",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 5,
+     "target": "enemy",
+     "damage_kind": "slashing",
+     "aim": {
+      "mode": "unit",
+      "with_no_target": "refuse"
+     },
+     "range_cm": 1500,
+     "area": {
+      "shape": "none"
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 9,
+     "resource": "none",
+     "power": {
+      "damage": [
+       7,
+       9
+      ],
+      "hits": 2
+     },
+     "does": "Throws both knives, one after the other, up to 15 m. They come back.",
+     "effect": {
+      "row": "sk_thrown_pair",
+      "moments": [
+       "release",
+       "travel",
+       "impact"
+      ],
+      "look": "both knives leave the hands a beat apart, each a spinning pale disc with a violet edge, and come back to the hands as two thin violet threads"
+     },
+     "hit_stop_ms": 40,
+     "camera_shake": "light",
+     "animation": "double overhand throw",
+     "projectile_speed_cm_s": 4500
+    },
+    {
+     "id": "tl_from_behind",
+     "name": "From Behind",
+     "kind": "talent",
+     "status": "new",
+     "level": 6,
+     "cost_silver": 6,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_slip_step",
+      "sk_twin_cut"
+     ],
+     "branch": "a",
+     "choice": "ch_skirmisher_6",
+     "changes": [
+      {
+       "skill": "sk_slip_step",
+       "set": {
+        "cooldown_s": 5
+       },
+       "was": {
+        "cooldown_s": 8
+       }
+      }
+     ],
+     "empower": {
+      "after": "sk_slip_step",
+      "next": "sk_twin_cut",
+      "within_s": 3,
+      "cast_time_s": 0,
+      "damage_multiplier": 1.5
+     },
+     "does": "Slip Step is ready again after five seconds. A Twin Cut within three seconds of it hits half as hard again.",
+     "needs_code": "empower"
+    },
+    {
+     "id": "tl_tight_flurry",
+     "name": "Tight Flurry",
+     "kind": "talent",
+     "status": "new",
+     "level": 6,
+     "cost_silver": 6,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_six_cuts"
+     ],
+     "branch": "b",
+     "choice": "ch_skirmisher_6",
+     "changes": [
+      {
+       "skill": "sk_six_cuts",
+       "set": {
+        "cooldown_s": 11,
+        "damage": [
+         8,
+         10
+        ]
+       },
+       "was": {
+        "cooldown_s": 15,
+        "damage": [
+         7,
+         9
+        ]
+       }
+      }
+     ],
+     "does": "Six Cuts is ready again after eleven seconds and each cut hits for 8 to 10."
+    },
+    {
+     "id": "tl_low_cut_2",
+     "name": "Low Cut, rank 2",
+     "kind": "rank",
+     "status": "new",
+     "level": 7,
+     "cost_silver": 8,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "sk_low_cut"
+     ],
+     "branch": null,
+     "choice": null,
+     "of": "sk_low_cut",
+     "rank": 2,
+     "power": {
+      "damage": [
+       11,
+       14
+      ],
+      "slow": 0.5,
+      "slow_s": 5
+     },
+     "was": {
+      "damage": [
+       9,
+       11
+      ],
+      "slow": 0.5,
+      "slow_s": 4
+     },
+     "does": "Low Cut hits for 11 to 14 and slows for five seconds."
+    },
+    {
+     "id": "sk_turning_blades",
+     "name": "Turning Blades",
+     "kind": "skill",
+     "status": "new",
+     "level": 8,
+     "cost_silver": 10,
+     "got_by": "the class trainer in the Yard",
+     "requires": [],
+     "branch": null,
+     "choice": null,
+     "slot": 6,
+     "target": "self_area",
+     "damage_kind": "slashing",
+     "aim": {
+      "mode": "around",
+      "with_no_target": "none_needed"
+     },
+     "range_cm": 0,
+     "area": {
+      "shape": "circle_round_hero",
+      "radius_cm": 300,
+      "max_targets": 5
+     },
+     "cast_time_s": 0,
+     "cooldown_s": 12,
+     "resource": "none",
+     "power": {
+      "damage": [
+       8,
+       10
+      ],
+      "hits": 2,
+      "radius_cm": 300,
+      "max_targets": 5
+     },
+     "does": "One full turn with both blades out. Cuts up to five enemies within 3 m, twice each.",
+     "effect": {
+      "row": "sk_turning_blades",
+      "moments": [
+       "swing",
+       "impact"
+      ],
+      "look": "two bright arcs chase each other round the skirmisher at chest and knee height, violet at their trailing edge, and a thin ring of dust lifts"
+     },
+     "hit_stop_ms": 60,
+     "camera_shake": "medium",
+     "animation": "full spin, arms out"
+    },
+    {
+     "id": "tl_gone_already",
+     "name": "Gone Already",
+     "kind": "talent",
+     "status": "new",
+     "level": 10,
+     "cost_silver": 12,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "tl_from_behind"
+     ],
+     "branch": "a",
+     "choice": null,
+     "changes": [
+      {
+       "skill": "sk_slip_step",
+       "set": {
+        "self_damage_taken_multiplier": 0.7,
+        "self_guard_s": 2
+       },
+       "was": {
+        "self_damage_taken_multiplier": 1.0,
+        "self_guard_s": 0
+       }
+      }
+     ],
+     "does": "For two seconds after Slip Step the skirmisher takes seven tenths of the damage.",
+     "needs_code": "a guard laid on oneself by a skill aimed at an enemy"
+    },
+    {
+     "id": "tl_keen_edges",
+     "name": "Keen Edges",
+     "kind": "talent",
+     "status": "new",
+     "level": 10,
+     "cost_silver": 12,
+     "got_by": "the class trainer in the Yard",
+     "requires": [
+      "tl_tight_flurry"
+     ],
+     "branch": "b",
+     "choice": null,
+     "changes": [
+      {
+       "skill": "sk_twin_cut",
+       "set": {
+        "crit_chance_add": 0.1
+       },
+       "was": {
+        "crit_chance_add": 0.0
+       }
+      },
+      {
+       "skill": "sk_six_cuts",
+       "set": {
+        "crit_chance_add": 0.1
+       },
+       "was": {
+        "crit_chance_add": 0.0
+       }
+      }
+     ],
+     "does": "Twin Cut and Six Cuts have 15 chances in a hundred of a critical hit, where every blow has 5.",
+     "needs_code": "a skill's own critical chance"
+    }
+   ]
+  }
+ ],
+ "later": [
+  "After level 10 the same file grows downwards: a third rank of each ranked skill, a third skill in each branch, and a second choice. From there a level gives a point and a tree has more nodes than a hero has points, so 'cost_points' joins 'cost_silver'. Nothing here needs points before that.",
+  "A knight's taunt and threat belong to party play. The game has no threat list today: a creature fights whoever it noticed or was struck by.",
+  "Stage 3 of the aiming (a shot along the facing that hits the first enemy on its line) needs a projectile that sweeps. BSProjectile today meets nothing and lands on its target.",
+  "Stage 2 and stage 3 fallbacks are in each skill's aim.later: until they are built, 'with_no_target' holds."
+ ],
+ "build_list": [
+  {
+   "step": 1,
+   "what": "Read the tree",
+   "where": "Combat/BSCombatData.* (a LoadTrees beside LoadClasses), Combat/BSCombatTypes.h (FBSTreeNode: id, kind, level, cost, requires, branch, choice, the changes), BSCombatSettings.h (TreesFile)",
+   "detail": "A node of kind 'skill' that classes.json already has is the same skill: match by id and add nothing. A new one is read into the same FBSSkillSpec and added to FBSClassSpec::Skills with its slot (5 or 6); it is known only when taught, as slots 3 and 4 are. Copy skill_trees.json into Content/BrokenSky/Data with the other design files (Tools/AIPlayers/sync_data.py, DESIGN_FILES)."
+  },
+  {
+   "step": 2,
+   "what": "A hero's own skills",
+   "where": "Combat/BSCombatComponent.* (Skills, Knows, TeachSkill, GetTaught, SetTaught)",
+   "detail": "Build the unit's Skills in the order of rules.order_of_changes: the class's spec, the rank held, then the talents, each setting only the fields it names. Rebuild when a node is taught or forgotten. Taught already goes into the save's section 'combat', so node ids are saved with no new section. The stacking rules (rules.stacking) are three small checks: one circle a skill, no second hold for the hold's length, the largest multiplier."
+  },
+  {
+   "step": 3,
+   "what": "Two new target words",
+   "where": "BSCombatTypes.h (EBSSkillTarget), BSCombatData.cpp (LoadClasses), BSCombatComponent.cpp (CheckSkill, ReleaseSkill)",
+   "detail": "'arc' is the cone that is there (ReleaseSkill's Cone branch) under another word. 'line' is new: every hostile whose footprint touches a strip range_cm long and width_cm wide in front of the unit; FBSFootprint::Long and FBSFootprint::Gap do the measuring. Both start with no target, as Cone does."
+  },
+  {
+   "step": 4,
+   "what": "Small additions to a skill",
+   "where": "BSCombatTypes.h (FBSSkillSpec), BSCombatComponent.cpp (ReleaseSkill, AddHit, StartDash), BSCombatSubsystem.cpp (AddGroundEffect)",
+   "detail": "crit_chance_add; a self_area with 'heal' that heals friends in the ring (a GetFriendsNear beside GetHostilesNear); a ground circle with 'slow'; linger_damage_per_s and linger_s (a hit that leaves a ground circle); target_damage_taken_multiplier and self_damage_taken_multiplier with self_guard_s (the guard that is there, laid on another unit or on oneself by a skill aimed at an enemy); heal_at_end on a shell; a charge with radius_cm; move_cm with arrives_at_once; unit.health_bonus_add."
+  },
+  {
+   "step": 5,
+   "what": "Empower",
+   "where": "BSCombatComponent.* (StartSkill, AddHit)",
+   "detail": "One small map on the unit: skill id to (seconds left, cast time, damage multiplier). Starting the 'after' skill fills it for the 'next' skill, whether or not anyone was struck; StartSkill of the 'next' skill reads it, clears it and applies it to every hit of that use. Four talents use it."
+  },
+  {
+   "step": 6,
+   "what": "Mixed aiming, stage 1",
+   "where": "BSCombatSubsystem.* (UsePlayerSkill, a new ResolvePlayerAim, SelectAtScreen, a new GroundAtScreen), BSCombatComponent.* (UseSkill takes an aim: a unit, a point, a direction), BSCombatSettings.h (the seven settings above)",
+   "detail": "UsePlayerSkill works out the aim by the skill's mode, filtering candidates as aiming.modes.unit says, and hands it to UseSkill; the aim is kept on the cast to its release (aiming.during_a_cast). CheckSkill takes the unit from the aim where it reads Target today. A flag on the player's target says whether he chose it or the game picked it (aiming.chosen_and_picked). A Ground skill passes its point to AddGroundEffect, which already takes a location. AI players and creatures call UseSkill(Slot) and are not changed."
+  },
+  {
+   "step": 7,
+   "what": "Mixed aiming, stage 2",
+   "where": "UI (the HUD's model and one leaf widget), Effects",
+   "detail": "A thin ring under the soft target before a key is pressed; a ring on the ground at the mouse point while a 'point' skill's key is held, cast on release (key down and key up: UI/BSUISubsystem.cpp reads the slot keys); Falling Shard at a ground point; the row 'combat_aim' in the settings window."
+  },
+  {
+   "step": 8,
+   "what": "The trainer's window",
+   "where": "Items/BSItemSubsystem.* (GetTrainerOffers), Items/BSItemTypes.h (FBSTrainerOffer, EBSTrainState), UI/BSUITrade.cpp",
+   "detail": "Offers come from the tree: CostSilver is filled (it is 0 today), two more states (NeedsOtherNode, OtherBranchChosen), the two choice talents side by side, and the row that undoes the choice for 10 silver. Teaching checks the level, every node in 'requires', the branch and the purse, then takes the silver and grants the node in one step."
+  },
+  {
+   "step": 9,
+   "what": "Effects for the ten new skills",
+   "where": "Tools/VFX/fx_<class>.py, Tools/VFX/make_table.py, Content/BrokenSky/Data/effects.json and effects_niagara.json",
+   "detail": "Each new skill's 'effect' names its row (the skill's id) and its moments. Ranks and talents reuse their skill's row; the three empowered blows may play their skill's row at a higher User.Strength."
+  },
+  {
+   "step": 10,
+   "what": "Clips",
+   "where": "BSCombatData.cpp (ClipForSkill), assets/characters/hero-anim",
+   "detail": "With the seven clips there are: Wide Sweep and Turning Blades play Attack1H, Shield Toll plays nothing (range 0), Thrown Pair plays Cast. A spin, a shield beat and a throw are three clips for the animation lane, made and checked in Blender first."
+  },
+  {
+   "step": 11,
+   "what": "AI players",
+   "where": "AIPlayers/BSAIPlayerFight.cpp",
+   "detail": "A party member uses slots 5 and 6 as it uses 1 to 4, and holds the nodes of its level and one branch."
+  },
+  {
+   "step": 12,
+   "what": "Tests",
+   "where": "Tools/Tests",
+   "detail": "One test a class on L_Dev: every new node taught by the trainer; each skill, old and new, used through the player's keys in classic and in mixed, with a target, with the pointer on an enemy, with only an enemy ahead, and with nobody, each time asserting who was hit or healed; the choice made, undone and made the other way; a save and a load. Then the bot's series for both branches at level 6 and at level 10 with the same gear, noting the time to kill and the health left, at The Dark Beacon."
+  }
+ ],
+ "open_questions": [
+  "Does the game get a resource bar (stamina, focus, rune charge)? This design assumes none.",
+  "Is mixed the default, with classic as the option, or the other way round?",
+  "Are the node prices right against what the ten new quests will pay?",
+  "Do AI players take a branch? Proposed: branch a if the hero's name has an even number of letters, else b, so that the same AI player always fights the same way."
+ ]
+}

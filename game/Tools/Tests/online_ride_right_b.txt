@@ -1,0 +1,21 @@
+# Online: the right to ride (lane online, 12 Dec 2026). The SECOND client's script (Vaenor, archer): he stands by Oswin
+# in the paddock, about 28 m from Saelis, and watches; every BSNetSee of online_ride_right_a.txt is checked in his window
+# too. He has no right to ride himself: his own bar stays locked all through, checked just after Saelis is given his
+# and just after Saelis chose the boar (the scripts meet there). Then he asks all the same (BSNetCheat ride), with
+# Saelis's right and mount long given: the server refuses him by his own book.
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+3.1 BSNetPeopleWait rideright_bodies_b
+3.2 BSNetStartTogether 2
+5.0 BSLook 60 -8
+7.0 BSQuestExpectRiding 0
+# (Right after Saelis is told his right, and right after he chose the boar: the two scripts meet there.)
+21.1 BSNetStartTogether 2
+21.3 BSQuestExpectRiding 0
+36.5 BSNetStartTogether 2
+36.7 BSQuestExpectRiding 0
+45.0 BSQuestExpectRiding 0
+45.2 BSNetCheat ride WarBoar
+47.0 BSNetRequests rr_vaenor_none mount.asked_Vaenor=1 mount.refused_no_right_Vaenor=1 mount.taken_own_Vaenor=0 mount.taken_test_Vaenor=0
+113.0 BSNetStartTogether 2
+114.0 quit

@@ -1,0 +1,52 @@
+# Run: python Tools/run_batch.py --name shell_cups --test quests_shell_cups --zone --timeout 600 --keep "BSShell|Quests:" --last 40
+#! -Extra -BSSaveSlot=Test_shell_cups
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSQuestReset
+1.6 BSCombatClass cl_ranger
+1.8 BSCombatLevel 7
+2.0 BSQuestHoldCredits 1
+2.2 BSBagMoney 70
+2.3 BSShellWait 90
+2.4 BSNpcGoto npc_tam_quickley 200
+4.0 BSShellExpectLook 0
+# The new round: the cups' own wood, five lights.
+4.4 BSShellPlay
+12.0 BSShellExpectChoosing 0
+12.2 BSDev time own
+15.0 shot shell_k01_new_own_sun
+15.2 BSDev time noon
+18.0 shot shell_k02_new_noon
+18.2 BSDev time golden
+21.0 shot shell_k03_new_golden_hour
+21.2 BSDev time dusk
+24.0 shot shell_k04_new_dusk
+24.2 BSDev time dawn
+27.0 shot shell_k05_new_dawn
+27.2 BSDev time own
+# Nobody chooses for him: over 46 s after the cups stopped the round still waits and its line still stands.
+59.4 BSShellExpectChoosing 46
+59.6 BSUIKey Escape
+60.6 BSShellExpectIdle
+# The old round: begun the old way, the cups' old wood, the same five lights.
+61.0 bs.OldWay.Shell 1
+61.4 BSShellExpectLook 1
+61.8 BSShellPlay
+69.6 BSDev time own
+72.4 shot shell_k06_old_own_sun
+72.6 BSDev time noon
+75.4 shot shell_k07_old_noon
+75.6 BSDev time golden
+78.4 shot shell_k08_old_golden_hour
+78.6 BSDev time dusk
+81.4 shot shell_k09_old_dusk
+81.6 BSDev time dawn
+84.4 shot shell_k10_old_dawn
+84.6 BSDev time own
+85.0 BSShellPick 2
+91.0 bs.OldWay.Shell 0
+91.4 BSShellExpectLook 0
+91.8 BSShellExpectIdle
+92.2 quit

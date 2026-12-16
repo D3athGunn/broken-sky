@@ -1,0 +1,67 @@
+# Online, the group as the player sees it: the SECOND client's script (Vaenor, knight). What is tested, and how to run it,
+# is in online_group_ui_a.txt. He is asked twice, says no and then yes in the window, and talks on the Group tab.
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+3.10 BSDev time noon
+8.00 BSNetPlace -60360 34440 ground 0
+9.00 BSLook 0 -12
+20.00 BSNetStartTogether 3
+20.20 BSUIGroupExpect ask none
+# ---- 2.
+28.00 BSUIGroupExpect ask invite:Saelis
+28.50 BSNetShot g_ui_03_invited
+30.00 BSUIGroupAnswer decline
+30.30 BSUIGroupExpect ask none
+32.00 BSNetStartTogether 3
+32.20 BSUIGroupExpect line You_decline
+38.50 BSUIGroupExpect ask invite:Saelis
+39.00 BSUIGroupAnswer accept
+39.30 BSUIGroupExpect ask none
+42.00 BSNetStartTogether 3
+42.20 BSUIGroupExpect frames 1
+42.40 BSUIGroupExpect dots 1
+# ---- 3.
+45.00 BSUIGroupExpect line Follow_me_to_the_mill.
+46.00 BSUITab group
+46.50 BSUISay "Wait for me, I am coming."
+50.00 BSNetStartTogether 3
+# ---- 4. the request is the leader's: no window of his
+53.50 BSUIGroupExpect ask none
+54.00 BSUIGroupFrame Saelis
+54.40 BSUIGroupExpect menu Saelis:none
+54.60 BSUIKey Escape
+60.00 BSNetStartTogether 3
+60.20 BSUIGroupExpect frames 2
+70.00 BSNetStartTogether 3
+71.00 BSUIGroupExpect dots 2
+# (a double click on a row that can't be chosen, and the menu goes by itself between the two presses: the second is nobody's)
+72.00 BSUIGroupFrame Saelis
+72.40 BSUIGroupExpect menu Saelis:none
+72.60 BSUIGroupPick none gone
+73.30 BSUIGroupExpect menu closed
+# (the same once more in the frame after a picture of the interface: a test's own, as at 72.60 in one run)
+74.00 BSUIGroupFrame Saelis
+74.40 BSUIGroupExpect menu Saelis:none
+74.55 shot g_ui_b_probe
+74.60 BSUIGroupPick none gone
+75.30 BSUIGroupExpect menu closed
+# (a menu open on a member's frame goes with the member: Saelis removes her meanwhile, the group stays)
+76.00 BSUIGroupFrame Linneth
+76.60 BSUIGroupExpect menu Linneth:none
+81.00 BSNetStartTogether 3
+81.20 BSUIGroupExpect frames 1
+81.40 BSUIGroupExpect menu closed
+# ---- 6. a group of one is no more
+85.50 BSUIGroupExpect frames 0
+85.70 BSUIGroupExpect line Your_group_has_disbanded.
+# ---- 7. in Linneth's group; only she, who leads, hears who asks to be let in
+87.00 BSNetPlace -60360 33140 ground 0
+90.60 BSUIGroupExpect ask invite:Linneth
+90.80 BSUIGroupAnswer accept
+92.00 BSNetStartTogether 3
+94.00 BSUIGroupExpect frames 1
+96.50 BSUIGroupExpect ask none
+100.00 BSNetStartTogether 3
+100.20 BSUIGroupExpect frames 2
+102.00 quit

@@ -1,0 +1,46 @@
+# Read: the three "wolf's place" lines: the square and the wood's edge in the sun, the Sixth Chair's side in SHADE.
+0.5 BSUIShow all 0
+0.6 BSUIOwnPlate 0
+1.6 BSAIZoom -2
+2.0 BSCombatClass cl_knight
+2.4 BSCombatHealth 99999
+# ---- the square: the wolf's place is 400 cm east of the hero's
+2.6 BSDev goto -137950 49160 0
+8.0 BSVfxGround
+8.2 BSDev goto -138350 49160 0
+10.4 BSCombatSpawn cr_grey_wolf 400 0
+11.5 BSFeetStance cr_grey_wolf Idle
+12.0 BSFeetWatch cr_grey_wolf 330 90 40 0
+15.0 shot gear_polish2_wolf_1_sun_left
+15.2 BSFeetWatch cr_grey_wolf 330 270 40 0
+17.0 shot gear_polish2_wolf_2_sun_right
+17.2 BSDev time noon
+21.0 shot gear_polish2_wolf_3_noon_right
+21.2 BSFeetWatch cr_grey_wolf 330 90 40 0
+23.0 shot gear_polish2_wolf_4_noon_left
+23.2 BSDev time dusk
+27.0 shot gear_polish2_wolf_5_dusk_left
+27.2 BSFeetWatch cr_grey_wolf 330 270 40 0
+29.0 shot gear_polish2_wolf_6_dusk_right
+29.2 BSDev time own
+29.4 BSFeetWatchOff
+29.6 BSCombatClear
+# ---- the wood's edge: the wolf's place is 900 cm north of the hero's
+30.0 BSDev goto -80000 -2100 -90
+35.5 BSVfxGround
+35.7 BSDev goto -80000 -1200 -90
+38.0 BSCombatSpawn cr_grey_wolf 900 0
+39.5 BSFeetStance cr_grey_wolf Idle
+40.0 BSFeetWatch cr_grey_wolf 330 270 40 0
+43.0 shot gear_polish2_wolf_7_wood_edge
+43.2 BSFeetWatchOff
+43.4 BSCombatClear
+# ---- the Sixth Chair's shade: the wolf's place is 400 cm from the hero's, towards 30 degrees
+43.8 BSDev goto -136855 47950 30
+49.5 BSVfxGround
+49.7 BSDev goto -137201 47750 30
+52.0 BSCombatSpawn cr_grey_wolf 400 0
+53.5 BSFeetStance cr_grey_wolf Idle
+54.0 BSFeetWatch cr_grey_wolf 330 90 40 0
+57.0 shot gear_polish2_wolf_8_shade
+58.0 quit

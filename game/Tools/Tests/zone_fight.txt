@@ -1,0 +1,78 @@
+# Read: "Furrow Boar dies, killed by Saelis", the experience line, BSUIState after B (what the bag holds),
+6.0   BSCombatLog 1
+6.2   BSAITeleportXY -115000 30500
+6.4   BSLook 200 -18
+8.5   shot zone_fight_01_the_barley_field
+8.7   BSCombatClass cl_knight
+8.9   BSCombatAuto 1
+# The boars' bodies appear a moment after the hero arrives, and the click wants one on the screen: three tries.
+10.0  BSCombatClickNearest
+10.1  BSCombatFaceTarget
+10.2  BSDrive 1 0 0 1.0
+11.4  BSCombatClickNearest
+11.5  BSCombatFaceTarget
+11.6  BSDrive 1 0 0 1.0
+12.8  BSCombatClickNearest
+12.9  BSCombatFaceTarget
+13.0  BSDrive 1 0 0 1.0
+14.1  BSCombatFaceTarget
+14.2  BSDrive 1 0 0 1.0
+15.3  BSCombatFaceTarget
+15.4  BSDrive 1 0 0 0.4
+15.9  BSCombatFaceTarget
+16.0  BSCombatUse 1
+16.4  shot zone_fight_02_fighting
+17.5  BSCombatFaceTarget
+17.6  BSCombatUse 1
+19.1  BSCombatFaceTarget
+19.2  BSCombatUse 1
+20.7  BSCombatFaceTarget
+20.8  BSCombatUse 1
+22.3  BSCombatFaceTarget
+22.4  BSCombatUse 1
+23.9  BSCombatFaceTarget
+24.0  BSCombatUse 1
+25.5  BSCombatFaceTarget
+25.6  BSCombatUse 1
+27.1  BSCombatFaceTarget
+27.2  BSCombatUse 1
+28.7  BSCombatFaceTarget
+28.8  BSCombatUse 1
+30.3  BSCombatUse 1
+31.0  BSCombatStatus
+31.2  shot zone_fight_03_after_the_first_boar
+31.5  BSUIKey B
+32.5  BSUIState
+32.8  shot zone_fight_04_the_bag_after_the_kill
+33.2  BSUIKey B
+# The next boar kills him: one blow so that it fights, then no fighting back and five health again and again.
+33.5  BSCombatEscape
+33.7  BSCombatClickNearest
+33.9  BSCombatFaceTarget
+34.0  BSDrive 1 0 0 1.0
+35.1  BSCombatFaceTarget
+35.2  BSDrive 1 0 0 1.0
+36.3  BSCombatFaceTarget
+36.4  BSDrive 1 0 0 1.0
+37.5  BSCombatFaceTarget
+37.6  BSDrive 1 0 0 1.0
+38.7  BSCombatFaceTarget
+38.8  BSDrive 1 0 0 1.0
+39.9  BSCombatFaceTarget
+40.0  BSDrive 1 0 0 0.6
+40.7  BSCombatFaceTarget
+40.8  BSCombatUse 1
+41.0  BSCombatAuto 0
+42.5  BSCombatHealth 5
+43.0  shot zone_fight_05_five_health
+44.0  BSCombatHealth 5
+45.5  BSCombatHealth 5
+47.0  BSCombatHealth 5
+48.5  BSCombatHealth 5
+50.0  BSCombatStatus
+50.2  shot zone_fight_06_dead
+52.5  shot zone_fight_07_the_countdown
+58.0  BSWhere
+58.2  BSCombatStatus
+58.4  shot zone_fight_08_standing_again
+59.5  quit

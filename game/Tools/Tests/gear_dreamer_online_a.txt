@@ -1,0 +1,74 @@
+# dreamer-001 online: "the server owns the power and the timer; the screen and the drift are the drinker's own; the
+# others see only the sway". Two heroes join one server, on the grass south-west of the Falls Bridge's east foot. The
+# server gives this one (Saelis) three Dreamer's Draughts (a test's gift); his client only asks to drink one (the bag's
+# request, BSBagUseSlot), the server takes a charge, gives both blessings (the power for 180 s, the swimming head for
+# 30 s), times them and tells his client: his damage and healing are doubled, his screen swims and his body sways. The
+# second hero (Vaenor, _b.txt) stands 4 m off with his camera on Saelis: his own screen stays still and his hero
+# unblessed, but he sees Saelis sway (the server's notice "draught.sway"). At 55 s, while both last, a second swig starts
+# both times anew (the power at 180 s, never x4). On the server's clock (BSRuneSkip asks it): 60 s on, the head has
+# cleared and the power stays; 150 s more and the power ends. The two scripts do not keep time with each other (the
+# second has been 2 s ahead and 17 s behind; it starts when its game has loaded): so Saelis's head swims from 30 s to
+# 80 s of this script, and the second looks at it from its 48 s to its 54 s (it may be 11 s ahead or 25 s behind), then
+# at its 110 s, when all is over; this one stays in the world to 150 s.
+# Played by the FIRST client of Tools/Online/run_online.ps1, never by run_game.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test gear_dreamer_online
+# What a pass needs: run_online.ps1's PASS (no error line in the three logs: every BSBagExpect and BSRuneExpect a yes)
+# and the BSNetSee lines the same on the three machines.
+2.0 EnableCheats
+3.0 BSNetWatch 0
+21.0 BSNetPlace 74550 -39000 ground 0
+21.2 BSNetPlaceOther 74550 -38600 ground -90
+22.0 BSNetWatchOther 1 600 150 -60
+26.0 BSNetSee d_start who=Saelis bagdone=0 bag=none
+26.2 BSRuneExpect count 0
+26.4 BSBagExpect dmgx 1.0
+27.0 BSNetGive it_dreamers_draught 3
+29.0 BSNetSee d_given who=Saelis bagdone=0 bag=0:it_dreamers_draught*3
+# ---- a swig: asked of the server, which takes the charge and gives both blessings
+30.0 BSBagUseSlot 0
+32.0 BSNetSee d_drunk who=Saelis bagdone=1 bag=0:it_dreamers_draught*2
+32.2 BSRuneExpect count 2
+32.3 BSRuneExpect has dreamer_power
+32.4 BSRuneExpect has dreamer_haze
+32.5 BSRuneExpect left dreamer_power,174,180
+32.6 BSRuneExpect left dreamer_haze,24,30
+32.7 BSRuneExpect row 2
+32.8 BSBagExpect dmgx 2.0
+32.9 BSBagExpect healx 2.0
+34.0 BSBagExpect hazing 1
+34.1 BSBagExpect screen 1
+34.2 BSBagExpect swaying 1
+34.6 BSNetShot gear_dreamer_online_1_drunk
+# ---- (the second client looks at him from now on; this one waits)
+50.0 BSNetShot gear_dreamer_online_2_swaying
+# ---- a second swig while both last: both start their time anew, the power never adds up, and the screen does not ease
+#      in again (a new ease in, 3 s, would read about 0.25 a second after the swig; hazefull wants 0.9 or more). The first
+#      dose is looked at well before its last 5 s, where it eases out (at 54.8 s it read 0.93)
+50.5 BSBagExpect hazefull 1
+55.0 BSBagUseSlot 0
+56.0 BSBagExpect hazefull 1
+57.0 BSNetSee d_again who=Saelis bagdone=2 bag=0:it_dreamers_draught*1
+57.2 BSRuneExpect count 2
+57.3 BSRuneExpect left dreamer_power,174,180
+57.4 BSRuneExpect left dreamer_haze,24,30
+57.5 BSBagExpect dmgx 2.0
+57.6 BSBagExpect healx 2.0
+57.7 BSBagExpect hazing 1
+# ---- 60 s on the server's clock: the head has cleared, the power has 95 s or so left
+80.0 BSRuneSkip 60
+82.0 BSRuneExpect count 1
+82.1 BSRuneExpect left dreamer_power,86,98
+82.2 BSBagExpect hazing 0
+82.3 BSBagExpect screen 0
+82.4 BSBagExpect swaying 0
+82.5 BSBagExpect dmgx 2.0
+# ---- 150 s more: the power ends
+83.0 BSRuneSkip 150
+85.5 BSRuneExpect count 0
+85.7 BSBagExpect dmgx 1.0
+85.9 BSBagExpect healx 1.0
+86.2 BSNetShot gear_dreamer_online_3_ended
+87.0 BSNetRequests end
+# ---- he stays in the world until the second client has looked at him with his blessings over (its 110 s): gone, the
+#      second would find no other player's hero to look at
+150.0 quit

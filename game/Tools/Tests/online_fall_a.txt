@@ -1,0 +1,67 @@
+# Online: a long frame of a client in a fall (stage 3's leftover; lane online, 8 Dec 2026). The FIRST client's script.
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_fall -Headless
+# A client moves its own hero at most an eighth of a second a frame, however long the frame, while its clock goes on.
+# In a fall the server read his height by its own clock, so after a long frame of his client he was higher than the
+# server's line, and every move of the fall was refused until he landed (run h83wlag, 6 Dec 2026). Now the server moves
+# the fall's record on by the time his client lost (UBSHeroMovementComponent, AirLostCredit), at most 1 s in one time
+# in the air.
+# 1. Long frames in a fall: the mage is set 80 m over the Riftway, and 1.6 s and 2.6 s later his client stands still
+#    for 0.6 s (BSNetStall, as when the game makes a body near him). Nothing of his is refused (refused_since=0), the
+#    server credits his fall with the lost time (air_lost_ms over 300, under the 1 s it may give), and all three
+#    machines have him on the road, walking. (Each stall leaves him about half a second behind: 971 ms for the two in
+#    run fall147. One is within the check's own slack on a clean line; two were refused 46 times on the build before,
+#    run fall2old.)
+# 2. A client that holds its moves back: 170 m up, six stalls of 0.6 s in one fall (2.9 s behind in fall147). The
+#    credit stops at 1 s (air_lost_ms 1000 more, less the rounding of two totals), and the rest of his fall is refused
+#    and counted (air over 0 since the mark). He still comes down to the road on all three machines. The server's own
+#    run of his moves takes its time from his client's stamps and loses the stalls' time too, so a refusal sets him no
+#    higher than the line by the server's clock (air_pulled over 0 since the mark; open from 8 Dec, done 10 Dec 2026).
+#    The moves his client made before it heard of that are set right without a count (pull_quiet), so none is counted
+#    as apart (in fall177lag, before that, 11 were).
+# Each part's first guard is taken on the ground, before he is put in the air: the credit's ceiling is for one time in
+# the air from its start, and in two windows some of it came before a guard taken 0.6 s into the fall (run fall147w:
+# 3 ms, so 997 since the mark).
+# Each placing comes 1.5 s or more before its first stall. The server waits until his client's moves come from the place
+# it gave (awaits_place), and under 200 ms of delay that takes the placing's way there, the place's way back and a move's
+# way there again; a stall begun before then holds his moves back past the quiet moment after a placing (1.5 s). At
+# 0.9 s, in fall152lag (9 Dec 2026), one move was refused as apart ("his client has not taken the server's place yet"),
+# and the server, which keeps no air record while it waits, credited nothing for the first stall.
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+# (Each client waits for the bodies it asked for in the background for its people, then both meet again: the engine
+# readies the last of them in one frame, and in fall157 (9 Dec 2026), when they took 16.4 s, not 9, that frame
+# (0.95 s) came between the two stalls of the first fall: 846 ms credited by the mid guard and one move refused.)
+3.1 BSNetPeopleWait fall_bodies_a
+3.2 BSNetStartTogether 2
+4.0 BSNetPlace -55000 33300 ground 180
+4.2 BSNetPlaceOther -55000 33700 ground 180
+5.0 BSLook 180 -12
+5.1 BSNetGuard fall_one_before who=Saelis
+# (A fall of 25 metres kills since 12 Dec 2026. This test measures his moves and his landing, so he is kept alive.)
+5.2 BSNetUndying 1
+5.3 BSNetPlace -55000 33300 11200 180
+6.9 BSNetStall 0.6
+# (Between the two stalls: some of the first one's loss credited, and well under the second, so that a credit that gave
+# the whole second at the first stall fails here. Each stall leaves him about half a second behind. The judge, 8 Dec.)
+7.75 BSNetGuard fall_one_mid who=Saelis since=fall_one_before refused_since=0 air_lost_ms_over_since=200 air_lost_ms_under_since=800
+7.9 BSNetStall 0.6
+12.0 BSNetSee fall_one who=Saelis mode=walking z_under=3400
+12.2 BSNetGuard fall_one_guard who=Saelis since=fall_one_before refused_since=0 air_lost_ms_over_since=300 air_lost_ms_under_since=1001
+12.4 BSNetSeeWait fall_one
+13.0 BSNetShot online_fall_01_landed
+# (Both scripts meet after each part: this one waits for its snapshots (BSNetSeeWait), and the other's lines must still
+# be there for the next snapshot and picture.)
+13.2 BSNetStartTogether 2
+13.3 BSNetGuard fall_two_before who=Saelis
+13.4 BSNetPlace -55000 33300 20200 180
+14.9 BSNetStall 0.6
+15.9 BSNetStall 0.6
+16.9 BSNetStall 0.6
+17.9 BSNetStall 0.6
+18.9 BSNetStall 0.6
+19.9 BSNetStall 0.6
+23.0 BSNetSee fall_two who=Saelis mode=walking z_under=3400
+23.2 BSNetGuard fall_two_guard who=Saelis since=fall_two_before air_over_since=0 air_pulled_over_since=0 pull_quiet_over_since=0 apart_since=0 air_lost_ms_over_since=995 air_lost_ms_under_since=1001
+23.4 BSNetSeeWait fall_two
+24.0 BSNetStartTogether 2
+25.0 quit

@@ -1,0 +1,35 @@
+# Single player: the hero sits (online piece I, lane light, 12 Dec 2026). Piece I changed Quests/BSQuestSeats.cpp for a
+# joined client and the server; this shows that single player's seats are as they were. The Sixth Chair with its quest (F
+# walks him to its point and sits him down; it counts when he is seated; Old Jhaveth's tale begins; a move key stands him
+# up), a bench and the fountain's ring with no quest.
+# quests_zone_seats.txt is the older and longer one: today its F, from 2.2 m, talks to Nell Oakes beside the chair, and
+# the first spot of bench_1 is on the inn's roof (known since 6 Dec), so this one stands closer and takes bench_2.
+# Run: python Tools/run_batch.py --name seats --test seats_single --zone --timeout 900 --keep "BSQuestExpect|seated on"
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+2.0 BSQuestStart the_sixth_chair
+2.4 BSQuestExpect the_sixth_chair active
+2.8 BSQuestSeatGoto ob_sixth_chair 128
+4.6 BSUIState
+5.4 BSQuestUse
+5.6 BSQuestExpectCount the_sixth_chair o1 0
+11.0 BSQuestExpectSeated ob_sixth_chair
+11.1 BSQuestExpectCount the_sixth_chair o1 1
+11.2 BSQuestExpectSaying sc_sixth_chair_tale
+11.3 BSQuestExpectSeatTaken ob_sixth_chair 1
+11.6 shot seats_single_01_chair
+12.4 BSDrive 1 0 0 0.3
+15.0 BSQuestExpectSeated none
+15.1 BSQuestExpectSeatTaken ob_sixth_chair 0
+16.0 BSQuestSeatGoto bench_2 180
+18.0 BSQuestUse
+23.0 BSQuestExpectSeated bench_2
+23.4 shot seats_single_02_bench
+24.0 BSDrive 0 1 0 0.3
+26.5 BSQuestExpectSeated none
+27.0 BSQuestSeatGoto fountain_seat 180
+29.0 BSQuestUse
+34.0 BSQuestExpectSeated fountain_seat
+34.4 BSDrive 1 0 0 0.3
+37.0 BSQuestExpectSeated none
+38.0 quit

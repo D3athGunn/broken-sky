@@ -1,0 +1,67 @@
+#! -Extra -BSNoForestThin
+# world-grass-001, the forest (lane fx, 11 Dec 2026): forest_thin_views.txt's steps WITHOUT the thinning (-BSNoForestThin:
+# every tree of the level stands). Its pictures (ftw_*) are the without of a without and with pair; its BSPerf lines are
+# the frame rate before. Run (from the game folder, under the GPU lock):
+#   python Tools/run_batch.py --name ftw --test forest_thin_without --zone --timeout 400 --keep "Forest thinning|BSForestThin|BSPerf|BSFarTrees|rror"
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+0.75 BSForestThin
+0.80 BSForestThinExpect none
+0.90 BSPhotoOff
+1.00 ShowFlag.LightFunctions 0
+1.10 BSCombatWatchOff
+1.20 BSCombatClear
+1.30 BSDev goto -136097 32069 -90
+5.30 BSCombatClass cl_mage
+5.40 BSBody human m cl_mage
+5.50 BSGear class 0
+5.80 BSLook -90 -4
+6.40 BSWhere
+6.70 BSCombatWatch player 450 -90 -4
+6.80 BSDev time own
+9.20 BSWhere
+9.60 shot ftw_camera_08
+9.70 BSCombatWatchOff
+9.80 ShowFlag.LightFunctions 2
+10.00 BSPhotoOff
+10.10 BSPhotoCamOver -136097 35069 3000 0 0 0 55
+10.20 BSPhotoLookAtOver -136097 24069 0 0.5 0.5
+10.30 BSDev time own
+13.30 BSWhere
+13.60 shot ftw_wood_above
+13.80 BSPhotoOff
+14.10 BSDev goto -61700 34900 0
+20.10 BSWhere
+20.40 BSPhotoCamOver -61700 34900 6000 0 0 0 50
+20.50 BSPhotoLookAtOver -58000 5000 0 0.5 0.5
+20.60 BSDev time own
+22.20 BSWhere
+22.60 shot ftw_fields_north
+22.70 BSPhotoOff
+23.00 BSDev goto -8000 20000 0
+29.00 BSWhere
+29.30 BSPhotoCamOver -8000 20000 5000 0 0 0 50
+29.40 BSPhotoLookAtOver 20000 6000 0 0.5 0.5
+29.50 BSDev time own
+31.10 BSWhere
+31.50 shot ftw_fields_east_plain
+31.60 BSPhotoOff
+31.70 BSGraphicsPreset 3
+31.80 BSGraphics
+32.00 BSDev goto -136097 32069 -90
+36.00 BSLook -90 -4
+36.20 BSCombatWatch player 450 -90 -4
+36.30 BSDev time own
+39.00 BSPerf 8
+47.50 BSCombatWatchOff
+47.60 BSPhotoCamOver -136097 35069 3000 0 0 0 55
+47.70 BSPhotoLookAtOver -136097 24069 0 0.5 0.5
+47.80 BSDev time own
+50.00 BSPerf 8
+58.50 BSFarTrees
+58.70 BSForestThin
+59.00 BSPhotoOff
+59.20 BSGraphicsReset
+60.20 quit

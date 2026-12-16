@@ -1,0 +1,130 @@
+# F1 recording switches. Two related test slots. Saving into the first must leave the second unchanged.
+#! -Extra -BSSaveSlot=Test_AstraSwap
+#! -Extra -RenderOffscreen
+2.36 BSAIClear
+2.72 BSUIScale 1.0
+3.08 BSSaveWipe
+3.44 BSDev race human m
+3.80 BSDev class cl_knight
+4.16 BSDev level 5
+5.31 BSSaveNow
+5.67 BSSaveSlot Test_AstraSwap_Second
+6.03 BSSaveWipe
+6.39 BSDev race dark_elf f
+6.75 BSDev class cl_mage
+7.11 BSDev level 10
+7.47 BSDev gear
+8.52 BSSaveNow
+8.88 BSSaveSlot Test_AstraSwap
+9.24 BSSaveLoad
+11.34 BSDevExpect class cl_knight
+11.71 BSDevExpect level 5
+12.07 BSDev time golden
+12.43 BSWhere
+12.79 BSUIKey F1
+13.36 BSDevClick Heroes
+13.73 BSDevExpect page Heroes
+14.26 shot switch_heroes
+14.62 BSDev record saved 1
+15.97 BSDevExpect class cl_mage
+16.34 BSDevExpect race dark_elf f
+16.71 BSDevExpect level 10
+17.07 BSBagExpect worn.main_hand it_cradled_orb_staff
+17.44 BSDevExpect sun 12
+17.97 shot switch_saved
+18.33 BSDev record saved 0
+19.33 BSDevExpect class cl_knight
+19.70 BSDevExpect race human m
+20.07 BSDevExpect level 5
+20.64 BSDevClick Human
+21.48 BSDevExpect race human m
+22.05 BSDevClick Light Elf
+22.89 BSDevExpect race light_elf m
+23.46 BSDevClick Dark Elf
+24.30 BSDevExpect race dark_elf m
+24.87 BSDevClick Orc
+25.71 BSDevExpect race orc m
+26.28 BSDevClick Draconid
+27.12 BSDevExpect race draconid m
+27.69 BSDevClick War Pig
+28.53 BSDevExpect race warpig m
+29.10 BSDevClick Woman
+30.10 BSDevExpect race warpig f
+30.63 shot switch_warpig
+31.20 BSDevClick Archer
+32.40 BSDevExpect class cl_archer
+32.77 BSDevExpect level 5
+33.30 shot switch_archer
+33.87 BSDevClick Mender
+35.07 BSDevExpect class cl_mender
+35.44 BSDevExpect level 5
+35.97 shot switch_mender
+36.54 BSDevClick Skirmisher
+37.74 BSDevExpect class cl_skirmisher
+38.11 BSDevExpect level 5
+38.64 shot switch_skirmisher
+39.21 BSDevClick Mage
+40.41 BSDevExpect class cl_mage
+40.78 BSDevExpect level 5
+41.31 shot switch_mage
+41.88 BSDevClick Knight
+43.08 BSDevExpect class cl_knight
+43.45 BSDevExpect level 5
+43.81 BSBagExpect worn.main_hand it_leafblade_sword
+44.17 BSBagExpect worn.off_hand it_crossbound_kite
+44.70 shot switch_knight
+45.27 BSDevClick Mounts
+45.64 BSDevExpect page Mounts
+46.17 shot switch_mounts
+46.74 BSDevClick Riding Horse
+48.94 BSDevExpect mount RidingHorse
+49.47 shot switch_ridinghorse
+50.04 BSDevClick White Stag
+52.24 BSDevExpect mount WhiteStag
+52.77 shot switch_whitestag
+53.34 BSDevClick War Boar
+55.54 BSDevExpect mount WarBoar
+56.07 shot switch_warboar
+56.64 BSDevClick Wyrmling
+58.84 BSDevExpect mount Wyrmling
+59.37 shot switch_wyrmling
+59.94 BSDevClick Dusk Lizard
+62.14 BSDevExpect mount DuskLizard
+62.67 shot switch_dusklizard
+63.24 BSDevClick Rift Strider
+65.44 BSDevExpect mount RiftStrider
+65.97 shot switch_riftstrider
+66.54 BSDevClick Heroes
+67.11 BSDevClick Man
+68.66 BSDevExpect race warpig m
+69.46 BSDevExpect mount RiftStrider
+70.03 BSDevClick Orc
+71.68 BSDevExpect race orc m
+72.48 BSDevExpect mount RiftStrider
+72.85 BSDevExpect sun 12
+73.21 BSUIKey F1
+73.74 shot switch_rider
+74.10 BSWhere
+74.46 BSUIKey F1
+75.03 BSDevClick Mounts
+75.60 BSDevClick On foot
+76.50 BSDevExpect mount none
+76.86 BSUIKey F1
+77.22 BSWhere
+77.75 shot switch_onfoot
+78.11 BSSaveNow
+78.86 BSSaveLoad
+80.96 BSDevExpect race human m
+81.33 BSDevExpect class cl_knight
+81.70 BSDevExpect level 5
+82.07 BSDevExpect sun own
+82.60 shot switch_restored
+82.96 BSSaveWipe
+83.32 BSSaveSlot Test_AstraSwap_Second
+83.68 BSSaveLoad
+85.18 BSDevExpect race dark_elf f
+85.55 BSDevExpect class cl_mage
+85.92 BSDevExpect level 10
+86.28 BSSaveWipe
+86.64 BSDevExpect total 47
+87.54 quit

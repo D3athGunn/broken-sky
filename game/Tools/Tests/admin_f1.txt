@@ -1,0 +1,26 @@
+# Use Slate's own event path and an isolated save.
+#! -Extra -BSSaveSlot=Test_AdminKey
+5.0 BSDevStatus
+5.2 BSDevExpect panel 0
+5.6 BSUIKey F1
+6.2 BSDevExpect panel 1
+6.3 BSDevExpect page Progression
+6.6 shot admin_f1_open
+7.0 BSDevClick Level 5
+8.1 BSDevExpect level 5
+8.2 BSQuestExpectRiding 1
+8.3 BSQuestExpectMount RidingHorse
+8.35 BSBagExpect worn.main_hand it_leafblade_sword
+8.4 BSBagExpect worn.off_hand it_crossbound_kite
+8.45 BSBagExpect worn.chest it_wallwalk_breastplate
+8.6 BSDevClick Story
+9.0 BSDevExpect page Story
+9.2 shot admin_f1_story
+9.8 BSUIKey F1
+10.4 BSDevExpect panel 0
+10.8 BSUIKey F1
+11.2 BSDevExpect panel 1
+11.4 BSDevClick Close
+11.8 BSDevExpect panel 0
+12.0 BSDevExpect total 8
+12.5 quit

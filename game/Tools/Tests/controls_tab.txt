@@ -1,0 +1,183 @@
+# The settings' Controls tab (task controls-001, 5 Dec 2026), used as a player uses it, and the keys it changes shown
+# everywhere at once.
+#  1. The keys as the game ships them, where the interface names them: the action bar (1), the mount's and the
+#     glider's icons (H, Space), the prompt (F at Ossenka), the first-time help of the bag, the bag's round button's
+#     tooltip, the glider's tooltip, a loading tip's {Bag}.
+#  2. The tab opened as a player opens it (Escape, Settings, Controls). A click on Bag's button waits for a key
+#     ("Press any key"); Escape: nothing changes and the window stays. M for Bag: refused, the line names Map, nothing
+#     changes, the map stays shut. A click while waiting and F1 (an engine test key in this build): refused as kept.
+#     The game losing the focus while it waits: the wait ends.
+#  3. Bag to I, slot 1 to F6, talk to R, the mount to J, jump to G; Gallop's second key emptied by a right click.
+#  4. Out of the window every place names the new keys, R talks to Ossenka and I opens the bag; F and B do nothing.
+#  5. Reset to defaults: the first click asks, another click between takes it back (a right click empties Move forward's
+#     first place, Up stays in the second), the second click resets, every place names the shipped keys again.
+# TEST'S HANDS, a player has none of these: BSNpcGoto, BSUIGive (a thing for the bag's help), BSUIHelpForget, BSUIWindow,
+# BSKeysDefaults, BSKeysWatch, BSKeysAppActive (the window losing the keyboard). A test starts at the shipped keys and saves nothing.
+# Every BSKeysExpect*, BSUIExpect and BSSettingsTabExpect line writes an Error when it is not so. About 60 seconds;
+# pictures Saved/Tests/controls_tab_*.png.
+# Run: python Tools/run_batch.py --name tab --test controls_tab --timeout 300 --keep "^BSKeys|BSUIExpect|BSSettingsTab|rror" --last 40
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+0.8 BSKeysDefaults
+0.9 BSUIHelpForget 1
+1.0 BSNpcStart dawnglade
+1.3 BSCombatClass cl_knight
+2.0 BSNpcGoto ossenka 250
+# --- 1. The shipped keys, where the interface names them.
+3.4 BSUIState
+3.5 BSKeysExpectShown bar.1 1
+3.6 BSKeysExpectShown bar.12 =
+3.7 BSKeysExpectShown mount H
+3.8 BSKeysExpectShown glider Space
+3.9 BSKeysExpectShown prompt F
+4.0 BSUIExpect promptkey F
+4.1 BSKeysExpectShown glidertip Space
+4.2 BSKeysExpectShown fill.Bag B
+4.3 BSUIGive it_boar_tusk 1
+5.4 BSUIExpect help bag
+5.5 BSKeysExpectShown help B
+5.6 shot controls_tab_01_shipped_keys
+5.8 BSUIHover menu 0.706 0.5
+6.6 BSUIExpect tooltip Bag_(B)
+6.8 shot controls_tab_02_bag_button_shipped
+7.0 BSUIHover mountbar 0.723 0.5
+7.8 BSUIExpect tooltip Glider
+8.0 shot controls_tab_03_glider_tooltip_shipped
+8.2 BSUIHover off 0 0
+# --- 2. The tab, opened as a player opens it.
+8.6 BSUIKey Escape
+9.4 BSUIClick pause 0.5 0.446
+10.2 BSUIClick settings 0.3644 0.0556
+10.8 BSSettingsTabExpect controls
+11.2 shot controls_tab_04_the_tab
+# Waiting for a key, and Escape: nothing changes and the window stays open.
+11.6 BSKeysClick Bag 1
+11.9 BSKeysExpectWaiting Bag
+12.2 shot controls_tab_05_press_any_key
+12.6 BSUIKey Escape
+12.9 BSKeysExpectWaiting none
+13.0 BSKeysExpect Bag B 1
+13.1 BSKeysExpectRefused none
+13.2 BSKeysExpectWindow settings open
+# A key another action has: refused with that action named; nothing changes, and the key did not open the map.
+13.6 BSKeysClick Bag 1
+13.9 BSUIKey M
+14.2 BSKeysExpectRefused Map
+14.3 BSKeysExpect Bag B 1
+14.4 BSKeysExpect Map M 1
+14.5 BSKeysExpectWindow map closed
+14.6 BSKeysExpectWaiting none
+14.8 shot controls_tab_06_taken
+# Keys the game keeps: a click (the left mouse button) while waiting, and F1 (the engine's wireframe in this build).
+15.4 BSKeysClick Map 1
+15.7 BSKeysClick Map 1
+16.0 BSKeysExpectRefused kept
+16.1 BSKeysExpect Map M 1
+16.4 BSKeysClick Map 1
+16.7 BSUIKey F1
+17.0 BSKeysExpectRefused kept
+17.1 BSKeysExpect Map M 1
+# The game losing the focus (another program in front) ends the wait: nothing changes.
+17.4 BSKeysClick Bag 1
+17.6 BSKeysAppActive 0
+17.9 BSKeysExpectWaiting none
+18.0 BSKeysAppActive 1
+18.1 BSKeysExpect Bag B 1
+# --- 3. New keys.
+18.4 BSKeysClick Bag 1
+18.7 BSUIKey I
+19.0 BSKeysExpect Bag I 1
+19.1 BSKeysExpectRefused none
+19.4 shot controls_tab_07_bag_on_i
+19.8 BSKeysClick Slot1 1
+20.1 BSUIKey F6
+20.4 BSKeysExpect Slot1 F6 1
+20.8 BSKeysClick Interact 1
+21.1 BSUIKey R
+21.4 BSKeysExpect Interact R 1
+21.8 BSKeysClick Mount 1
+22.1 BSUIKey J
+22.4 BSKeysExpect Mount J 1
+22.8 BSKeysClick Jump 1
+23.1 BSUIKey G
+23.4 BSKeysExpect Jump G 1
+23.8 BSKeysClick Gallop 2 1
+24.1 BSKeysExpect Gallop None 2
+24.2 BSKeysExpect Gallop LeftShift 1
+24.4 BSKeysExpectDefaults 0
+24.6 shot controls_tab_08_changed
+# --- 4. Out of the window: every place names the new keys.
+25.0 BSUIKey Escape
+25.8 BSUIKey Escape
+26.4 BSKeysExpectWindow settings closed
+26.5 BSKeysExpectWindow menu closed
+26.6 BSNpcGoto ossenka 250
+28.0 BSUIState
+28.1 BSKeysExpectShown bar.1 F6
+28.2 BSKeysExpectShown mount J
+28.3 BSKeysExpectShown glider G
+28.4 BSKeysExpectShown prompt R
+28.5 BSUIExpect promptkey R
+28.6 BSKeysExpectShown glidertip G
+28.7 BSKeysExpectShown fill.Bag I
+28.8 BSUIHelpForget 1
+29.0 BSUIGive it_boar_tusk 1
+30.1 BSUIExpect help bag
+30.2 BSKeysExpectShown help I
+30.4 shot controls_tab_09_bar_prompt_help_new_keys
+30.6 BSUIHover menu 0.706 0.5
+31.4 BSUIExpect tooltip Bag_(I)
+31.6 shot controls_tab_10_bag_button_new_key
+31.8 BSUIHover mountbar 0.277 0.5
+32.6 shot controls_tab_11_mount_tooltip_new_key
+32.8 BSUIHover mountbar 0.723 0.5
+33.6 BSUIExpect tooltip Glider
+33.8 shot controls_tab_12_glider_tooltip_new_key
+34.0 BSUIHover off 0 0
+# The new keys do it and the old ones do nothing: F and B, then R (her wares) and I (the bag).
+34.4 BSKeysWatch
+34.6 BSUIKey F
+35.2 BSKeysExpectWindow vendor closed
+35.4 BSUIKey B
+35.9 BSKeysExpectWindow bag closed
+36.1 BSUIKey R
+36.9 BSKeysExpectWindow vendor open
+37.0 shot controls_tab_13_wares_on_r
+37.4 BSUIKey Escape
+37.9 BSKeysExpectWindow vendor closed
+38.1 BSUIKey I
+38.6 BSKeysExpectWindow bag open
+38.8 BSUIKey I
+39.3 BSKeysExpectWindow bag closed
+39.4 BSKeysExpectFired Interact 1
+39.5 BSKeysExpectFired Bag 2
+# --- 5. Reset to defaults: the first click asks, the second within four seconds resets; another click between takes the first back.
+# (Escape would clear Ossenka as the target first: the window is opened by the test's hand, the tab by a click.)
+39.8 BSUIWindow settings 1
+40.6 BSUIClick settings 0.3644 0.0556
+41.4 BSKeysExpectWindow settings open
+42.0 BSSettingsTabExpect controls
+42.4 BSKeysClickReset
+# Another click between takes the first back: Move forward's first place emptied by a right click (Up stays second).
+42.7 BSKeysClick MoveForward 1 1
+43.0 BSKeysExpect MoveForward None 1
+43.1 BSKeysExpect MoveForward Up 2
+43.2 BSKeysClickReset
+43.6 BSKeysExpectDefaults 0
+43.8 shot controls_tab_14_reset_asks
+44.2 BSKeysClickReset
+44.6 BSKeysExpectDefaults 1
+44.7 BSKeysExpect Bag B 1
+44.8 BSKeysExpect Gallop RightShift 2
+44.9 BSKeysExpect MoveForward W 1
+45.0 shot controls_tab_15_reset_done
+45.4 BSUIKey Escape
+46.2 BSUIKey Escape
+46.8 BSUIState
+46.9 BSKeysExpectShown bar.1 1
+47.0 BSKeysExpectShown mount H
+47.1 BSKeysExpectShown glider Space
+47.2 BSKeysExpectShown prompt F
+47.3 BSKeysExpectShown fill.Bag B
+47.4 BSKeysTextList controls_text_en.txt
+47.8 quit

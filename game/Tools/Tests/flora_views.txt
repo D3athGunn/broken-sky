@@ -1,0 +1,92 @@
+# The flora lane's views of round 3 (21 Nov 2026): the Riftway's verge and the groves on the plain, loose rock under the
+# crags, the ploughed field's headland and hedgerow, lilies and reeds on the mill stream's slow water, flower beds and
+# fruit trees at Dawnglade's houses. No checks: the pictures are the result (Saved/Tests/flora_views_*.png). Views 04
+# and 14 are the tour's own (zone_tour_06, zone_tour_01), for a pair with build 2's pictures. BSPerf beside other games
+# says nothing: the rate counts only from a run made with --alone. About 75 seconds of game time, 16 pictures.
+# Run: python Tools/run_batch.py --name flora3 --test flora_views --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+0.5 BSUIScale 1.0
+2.0 BSAITeleportXY -107767 46448
+2.6 BSLook -14 -6
+6.0 BSWhere
+6.4 shot flora_views_01_the_verge_300_m_out
+7.0 BSLook -104 -4
+9.4 shot flora_views_02_from_the_road_to_the_north_field
+10.0 BSAITeleportXY -78726 38952
+10.6 BSLook -14.5 -6
+11.0 BSPerf 3
+14.4 shot flora_views_03_the_verge_600_m_out
+15.0 BSAITeleportXY -60000 34500
+15.6 BSLook -11.7 -6
+16.0 BSPerf 3
+19.4 shot flora_views_04_the_riftway_as_in_the_tour
+20.0 BSLook 78 -4
+22.4 shot flora_views_05_across_the_meadow_to_the_rift
+23.0 BSAITeleportXY -47157 31270
+23.6 BSLook 166 -5
+27.0 shot flora_views_06_the_groves_looking_back
+27.6 BSAITeleportXY -2150 17858
+28.2 BSLook -23 -4
+28.6 BSPerf 3
+32.0 BSWhere
+32.4 shot flora_views_07_the_pass_along_the_road
+33.0 BSLook -110 -2
+35.4 shot flora_views_08_rock_under_the_crag
+36.0 BSLook 57 -4
+38.4 shot flora_views_09_rock_towards_the_watchtower
+39.0 BSAITeleportXY -108000 31000
+39.6 BSLook 0 -8
+43.0 BSWhere
+43.4 shot flora_views_10_the_rows_end_at_the_headland
+44.0 BSAITeleportXY -103000 38500
+44.6 BSLook -135 -5
+48.4 shot flora_views_11_the_hedgerow_from_outside
+49.0 BSAITeleportXY -123725 60780
+49.6 BSLook -48 -12
+53.0 BSWhere
+53.4 shot flora_views_12_lilies_on_the_mill_stream
+54.0 BSAITeleportXY -113197 65223
+54.6 BSLook 117 -9
+58.4 shot flora_views_13_slow_water_and_the_south_fields_hedge
+59.0 BSAITeleportXY -139250 53500
+59.6 BSLook -21 -6
+63.4 shot flora_views_14_the_square_as_in_the_tour
+64.0 BSAITeleportXY -142500 54000
+64.6 BSLook 180 -5
+68.4 shot flora_views_15_flower_beds_at_a_front
+69.0 BSAITeleportXY -139300 51000
+69.6 BSLook 180 -3
+73.4 shot flora_views_16_fruit_trees_at_the_houses
+# ---- round 3, second part (written by Tools/Flora/make_views.py; do not edit below by hand)
+74.0 BSAITeleportXY -4356 20527
+74.6 BSLook 30.1 2.0
+78.4 shot flora_views_17_a_rock_fall_at_the_pass
+79.0 BSAITeleportXY -1721 19665
+79.6 BSLook 100.1 -2.0
+83.4 shot flora_views_18_the_same_rock_fall_from_the_side
+84.0 BSAITeleportXY 1806 14292
+84.6 BSLook -148.7 2.0
+88.4 shot flora_views_19_a_second_rock_fall
+89.0 BSAITeleportXY -85822 41617
+89.6 BSLook 77.6 -2.0
+93.4 shot flora_views_20_a_groves_edge_aspen
+94.0 BSAITeleportXY -50484 32524
+94.6 BSLook -103.7 -2.0
+98.4 shot flora_views_21_a_groves_edge_broadleaf
+99.0 BSAITeleportXY -65174 34254
+99.6 BSLook -177.3 -3.0
+103.4 shot flora_views_22_sweeps_of_long_grass
+104.0 BSAITeleportXY -124520 60486
+104.6 BSLook 2.5 -8.0
+108.4 shot flora_views_23_reeds_and_lilies_along_the_near_bank
+109.0 BSLook -52.7 -6.0
+111.4 shot flora_views_24_the_far_bank
+112.0 BSAITeleportXY -139698 52107
+112.6 BSLook -174.3 -8.0
+116.4 shot flora_views_25_flower_beds_at_a_front
+117.0 BSAITeleportXY -141103 62149
+117.6 BSLook 110.5 -3.0
+121.4 shot flora_views_26_the_orchard
+122.0 BSAITeleportXY -106291 35479
+122.6 BSLook 90.0 -4.0
+126.4 shot flora_views_27_a_hedgerows_wild_stretch
+127.0 quit

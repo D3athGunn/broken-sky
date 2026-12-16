@@ -1,0 +1,152 @@
+# Read: the BSGear line taken in a run says how far of the way the shield is ('(40% of the way to Gear_BackShieldRun: <cm> and <deg> off ...') at BSGearRun 0.4, 100%, 50% at 0.5, none at 0; the ones
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+# dark_elf f
+1.00 BSBody dark_elf f
+1.10 BSTeleport -3000 -3000 100 0
+1.20 BSGear cl_knight 0
+1.30 BSGearRun 1
+1.40 BSSwayCam 90 380 110 110
+2.60 BSGear
+2.70 shot gear_shield_run_1_dark_elf_f_01_stands_side
+3.20 BSGearRun 1
+3.25 BSSwayCam 90 380 110 110
+3.30 BSDrive 1 0 0 2.4
+5.10 BSSlomo 0.1
+5.12 BSGear
+5.13 shot gear_shield_run_1_dark_elf_f_02_run_side
+5.17 shot gear_shield_run_1_dark_elf_f_03_run_side
+5.20 BSSlomo 1
+6.40 BSSwayCam 180 380 150 110
+6.60 BSDrive 1 0 0 2.4
+8.40 BSSlomo 0.1
+8.43 shot gear_shield_run_1_dark_elf_f_04_run_behind
+8.47 shot gear_shield_run_1_dark_elf_f_05_run_behind
+8.50 BSSlomo 1
+9.80 BSGearRun 0.5
+9.85 BSSwayCam 90 380 110 110
+9.90 BSDrive 1 0 0 2.4
+11.70 BSSlomo 0.1
+11.72 BSGear
+11.73 shot gear_shield_run_1_dark_elf_f_06_half_way_side
+11.80 BSSlomo 1
+13.00 BSSwayCam 180 380 150 110
+13.20 BSDrive 1 0 0 2.4
+15.00 BSSlomo 0.1
+15.03 shot gear_shield_run_1_dark_elf_f_07_half_way_behind
+15.10 BSSlomo 1
+16.40 BSGearRun 0
+16.45 BSSwayCam 90 380 110 110
+16.50 BSDrive 1 0 0 2.4
+18.30 BSSlomo 0.1
+18.32 BSGear
+18.33 shot gear_shield_run_1_dark_elf_f_08_as_before_side
+18.40 BSSlomo 1
+19.60 BSSwayCam 180 380 150 110
+19.80 BSDrive 1 0 0 2.4
+21.60 BSSlomo 0.1
+21.63 shot gear_shield_run_1_dark_elf_f_09_as_before_behind
+21.70 BSSlomo 1
+23.00 BSGearRun 0.4
+23.05 BSSwayCam 90 380 110 110
+23.10 BSDrive 1 0 0 2.4
+24.90 BSSlomo 0.1
+24.92 BSGear
+24.93 shot gear_shield_run_1_dark_elf_f_17_share_40_side
+25.00 BSSlomo 1
+26.20 BSSwayCam 180 380 150 110
+26.40 BSDrive 1 0 0 2.4
+28.20 BSSlomo 0.1
+28.23 shot gear_shield_run_1_dark_elf_f_18_share_40_behind
+28.30 BSSlomo 1
+29.60 BSGearRun 0.4
+29.65 BSSwayCam 150 300 140 115
+29.70 BSDrive 1 0 0 6.0
+31.50 BSSlomo 0.25
+31.60 shot gear_shield_run_1_dark_elf_f_10_stride_behind_left
+31.75 shot gear_shield_run_1_dark_elf_f_11_stride_behind_left
+31.90 shot gear_shield_run_1_dark_elf_f_12_stride_behind_left
+32.05 shot gear_shield_run_1_dark_elf_f_13_stride_behind_left
+32.20 shot gear_shield_run_1_dark_elf_f_14_stride_behind_left
+32.35 shot gear_shield_run_1_dark_elf_f_15_stride_behind_left
+32.60 BSSlomo 1
+34.90 BSStop
+35.60 BSSwayCam 90 380 110 110
+36.60 BSGear
+36.70 shot gear_shield_run_1_dark_elf_f_16_stands_again
+# orc m
+37.20 BSBody orc m
+37.30 BSTeleport -3000 -3000 100 0
+37.40 BSGear cl_knight 0
+37.50 BSGearRun 1
+37.60 BSSwayCam 90 380 110 110
+38.80 BSGear
+38.90 shot gear_shield_run_2_orc_m_01_stands_side
+39.40 BSGearRun 1
+39.45 BSSwayCam 90 380 110 110
+39.50 BSDrive 1 0 0 2.4
+41.30 BSSlomo 0.1
+41.32 BSGear
+41.33 shot gear_shield_run_2_orc_m_02_run_side
+41.37 shot gear_shield_run_2_orc_m_03_run_side
+41.40 BSSlomo 1
+42.60 BSSwayCam 180 380 150 110
+42.80 BSDrive 1 0 0 2.4
+44.60 BSSlomo 0.1
+44.63 shot gear_shield_run_2_orc_m_04_run_behind
+44.67 shot gear_shield_run_2_orc_m_05_run_behind
+44.70 BSSlomo 1
+46.00 BSGearRun 0.5
+46.05 BSSwayCam 90 380 110 110
+46.10 BSDrive 1 0 0 2.4
+47.90 BSSlomo 0.1
+47.92 BSGear
+47.93 shot gear_shield_run_2_orc_m_06_half_way_side
+48.00 BSSlomo 1
+49.20 BSSwayCam 180 380 150 110
+49.40 BSDrive 1 0 0 2.4
+51.20 BSSlomo 0.1
+51.23 shot gear_shield_run_2_orc_m_07_half_way_behind
+51.30 BSSlomo 1
+52.60 BSGearRun 0
+52.65 BSSwayCam 90 380 110 110
+52.70 BSDrive 1 0 0 2.4
+54.50 BSSlomo 0.1
+54.52 BSGear
+54.53 shot gear_shield_run_2_orc_m_08_as_before_side
+54.60 BSSlomo 1
+55.80 BSSwayCam 180 380 150 110
+56.00 BSDrive 1 0 0 2.4
+57.80 BSSlomo 0.1
+57.83 shot gear_shield_run_2_orc_m_09_as_before_behind
+57.90 BSSlomo 1
+59.20 BSGearRun 0.4
+59.25 BSSwayCam 90 380 110 110
+59.30 BSDrive 1 0 0 2.4
+61.10 BSSlomo 0.1
+61.12 BSGear
+61.13 shot gear_shield_run_2_orc_m_17_share_40_side
+61.20 BSSlomo 1
+62.40 BSSwayCam 180 380 150 110
+62.60 BSDrive 1 0 0 2.4
+64.40 BSSlomo 0.1
+64.43 shot gear_shield_run_2_orc_m_18_share_40_behind
+64.50 BSSlomo 1
+65.80 BSGearRun 0.4
+65.85 BSSwayCam 150 300 140 115
+65.90 BSDrive 1 0 0 6.0
+67.70 BSSlomo 0.25
+67.80 shot gear_shield_run_2_orc_m_10_stride_behind_left
+67.95 shot gear_shield_run_2_orc_m_11_stride_behind_left
+68.10 shot gear_shield_run_2_orc_m_12_stride_behind_left
+68.25 shot gear_shield_run_2_orc_m_13_stride_behind_left
+68.40 shot gear_shield_run_2_orc_m_14_stride_behind_left
+68.55 shot gear_shield_run_2_orc_m_15_stride_behind_left
+68.80 BSSlomo 1
+71.10 BSStop
+71.80 BSSwayCam 90 380 110 110
+72.80 BSGear
+72.90 shot gear_shield_run_2_orc_m_16_stands_again
+73.40 BSSwayCam 0 0 0 0
+73.90 quit

@@ -1,0 +1,69 @@
+# Run: python Tools/run_batch.py --name edge --test road_edge_views --zone --timeout 600
+0.35 BSWorldFill
+0.38 BSWorldFillExpect 12000 1500
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+# ---- hero_human_m_knight_start (Tools/Capture/shots.json): the Riftway road east of Dawnglade, the castle beyond
+0.80 BSDev goto -60000 34500 180
+3.80 BSWhere
+3.90 BSCombatClass cl_knight
+4.00 BSBody human m cl_knight
+4.10 BSGear class 0
+4.20 BSLook 180 -6
+5.80 BSCombatWatch player 470 0 -3
+6.30 BSCombatWatch player 470 0 -3
+8.30 BSWhere
+8.70 shot road_edge_knight__front
+9.00 ShowFlag.VisualizeBuffer 1
+9.10 r.BufferVisualizationTarget BaseColor
+10.40 shot road_edge_knight__basecolor
+10.60 r.BufferVisualizationTarget Roughness
+11.90 shot road_edge_knight__roughness
+12.10 r.BufferVisualizationTarget WorldNormal
+13.40 shot road_edge_knight__normal
+13.60 ShowFlag.VisualizeBuffer 0
+13.70 ShowFlag.DynamicShadows 0
+15.00 shot road_edge_knight__noshadow
+15.20 ShowFlag.DynamicShadows 1
+# ---- the knight's road edges, nearer and from above
+15.40 BSCombatWatch player 320 -40 -24
+17.40 shot road_edge_knight__near_a
+17.60 BSCombatWatch player 320 40 -24
+19.60 shot road_edge_knight__near_b
+19.80 ShowFlag.VisualizeBuffer 1
+19.90 r.BufferVisualizationTarget BaseColor
+21.20 shot road_edge_knight__near_b_basecolor
+21.40 ShowFlag.VisualizeBuffer 0
+21.60 BSCombatWatch player 320 -40 -24
+21.80 ShowFlag.VisualizeBuffer 1
+23.10 shot road_edge_knight__near_a_basecolor
+23.30 ShowFlag.VisualizeBuffer 0
+23.50 BSCombatWatchOff
+# ---- the Skysteps' road, the third leg (where l5_lamp_road_max stands), from a hero's camera along it
+23.70 BSDev goto 47893 -23525 -35
+33.70 BSWhere
+33.80 BSLook -35 -10
+34.00 BSCombatWatch player 520 -35 -14
+36.00 BSWhere
+36.40 shot road_edge_skysteps__view
+36.60 ShowFlag.VisualizeBuffer 1
+36.70 r.BufferVisualizationTarget BaseColor
+38.00 shot road_edge_skysteps__basecolor
+38.20 ShowFlag.VisualizeBuffer 0
+# ---- the road at Kestrel Pass (where fx3_road_lit_day stands), from a hero's camera
+38.40 BSCombatWatchOff
+38.60 BSDev goto -2500 18000 54
+46.60 BSWhere
+46.70 BSLook 54 -10
+46.90 BSCombatWatch player 520 54 -14
+48.90 BSWhere
+49.30 shot road_edge_kestrel__view
+49.50 ShowFlag.VisualizeBuffer 1
+49.60 r.BufferVisualizationTarget BaseColor
+50.90 shot road_edge_kestrel__basecolor
+51.10 ShowFlag.VisualizeBuffer 0
+51.30 BSCombatWatchOff
+51.50 BSWhere
+52.00 quit

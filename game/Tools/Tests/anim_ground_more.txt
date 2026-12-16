@@ -1,0 +1,210 @@
+# Strips: python Tools/Tests/anim_ground_sheets.py review/anim
+1.00 BSGroundLog 1
+1.10 BSGroundStair 2000 -3000 0 0 20 30 52 500 1
+# ---- the capsule's path up the stair with slower-on-a-climb on: the fit against the clips alone (the hero on foot)
+1.60 BSGroundClimb 1
+1.70 BSTeleport 1700 -3000 100 0
+2.30 BSGroundPath fit 2
+2.35 BSDrive 1 0 0 1.9
+4.95 BSGround 0
+5.05 BSTeleport 1700 -3000 100 0
+5.65 BSGroundPath clips 2
+5.70 BSDrive 1 0 0 1.9
+8.30 BSGroundPathSame fit clips 2
+8.40 BSGround 1
+# ---- the hero on foot: a run up the stair with slower-on-a-climb on and off (BSWhere's speed), a run in a turn, a landing
+8.50 BSGroundClimb 1
+8.60 BSTeleport 1900 -3000 100 0
+9.20 BSGroundMark 1
+9.25 BSDrive 1 0 0 2.0
+10.95 BSWhere
+10.97 BSGroundExpect hero climb_share 0.86 0.9
+11.02 BSStop
+11.42 BSGroundClimb 0
+11.52 BSTeleport 1900 -3000 100 0
+12.12 BSGroundMark 1
+12.17 BSDrive 1 0 0 2.0
+13.87 BSWhere
+13.89 BSGroundExpect hero climb_share 0.995 1.0
+13.94 BSStop
+14.34 BSGroundClimb 1
+14.44 BSSwayCam 180 520 160 100
+14.54 BSTeleport 0 3000 100 0
+15.34 BSGroundMark 1
+15.39 BSDrive 1 0 0.6 4.50
+16.99 BSSlomo 0.1
+17.01 shot anim_ground_more_hero_turn_1
+17.11 shot anim_ground_more_hero_turn_2
+17.21 shot anim_ground_more_hero_turn_3
+17.31 shot anim_ground_more_hero_turn_4
+17.41 shot anim_ground_more_hero_turn_5
+17.51 shot anim_ground_more_hero_turn_6
+17.61 shot anim_ground_more_hero_turn_7
+17.71 BSSlomo 1
+18.36 BSGroundStatus
+18.41 BSGroundExpect hero gap_max 0 2
+18.46 BSStop
+18.76 BSSwayCam 90 520 110 90
+18.86 BSGroundSet land_scale 1
+18.96 BSTeleport 3650 -3000 720 0
+19.76 BSGroundMark 1
+19.81 BSDrive 0.5 0 0 3
+21.16 BSSlomo 0.1
+21.18 shot anim_ground_more_hero_landing_on_1
+21.28 shot anim_ground_more_hero_landing_on_2
+21.38 shot anim_ground_more_hero_landing_on_3
+21.48 shot anim_ground_more_hero_landing_on_4
+21.58 shot anim_ground_more_hero_landing_on_5
+21.68 shot anim_ground_more_hero_landing_on_6
+21.78 shot anim_ground_more_hero_landing_on_7
+21.88 BSSlomo 1
+22.53 BSGroundStatus
+22.58 BSGroundExpect hero sink_max 3 10.5
+22.63 BSStop
+23.13 BSGroundSet land_scale 0
+23.23 BSTeleport 3650 -3000 720 0
+24.03 BSGroundMark 1
+24.08 BSDrive 0.5 0 0 3
+25.43 BSSlomo 0.1
+25.45 shot anim_ground_more_hero_landing_off_1
+25.55 shot anim_ground_more_hero_landing_off_2
+25.65 shot anim_ground_more_hero_landing_off_3
+25.75 shot anim_ground_more_hero_landing_off_4
+25.85 shot anim_ground_more_hero_landing_off_5
+25.95 shot anim_ground_more_hero_landing_off_6
+26.05 shot anim_ground_more_hero_landing_off_7
+26.15 BSSlomo 1
+26.80 BSGroundStatus
+26.85 BSGroundExpect hero sink_max 0 0.1
+26.90 BSStop
+27.40 BSGroundSet land_scale 1
+# ---- the riding horse: slower on a climb (the gallop on the level and up the stair, on and off)
+27.50 BSTeleport 1500 -3000 100 0
+28.00 BSMount RidingHorse
+32.00 BSTeleport 0 -1500 130 0
+32.80 BSGroundMark 1
+32.85 BSDrive 1 0 0 4.00
+35.35 BSGroundStatus
+35.40 BSGroundExpect mount climb_share 0.995 1.0
+35.45 BSStop
+35.75 BSTeleport 0 -1500 130 0
+36.05 BSDrive 1 0 0 2.6
+38.45 BSWhere
+38.95 BSGroundClimb 1
+39.05 BSTeleport 1700 -3000 130 0
+39.35 BSGroundMark 1
+39.40 BSDrive 1 0 0 1.5
+40.65 BSWhere
+40.67 BSGroundExpect mount climb_share 0.84 0.93
+40.72 BSStop
+41.12 BSGroundClimb 0
+41.22 BSTeleport 1700 -3000 130 0
+41.52 BSGroundMark 1
+41.57 BSDrive 1 0 0 1.5
+42.82 BSWhere
+42.84 BSGroundExpect mount climb_share 0.995 1.0
+42.89 BSStop
+43.29 BSGroundClimb 1
+# ---- the lean into a turn: a gallop and a trot in a turn, from behind, on and off
+43.39 BSSwayCam 180 700 190 110
+43.49 BSGroundSet lean_scale 1
+43.59 BSTeleport 0 3000 130 0
+44.39 BSGroundMark 1
+44.44 BSDrive 1 0 0.6 4.50
+46.04 BSSlomo 0.1
+46.06 shot anim_ground_more_gallop_turn_on_1
+46.16 shot anim_ground_more_gallop_turn_on_2
+46.26 shot anim_ground_more_gallop_turn_on_3
+46.36 shot anim_ground_more_gallop_turn_on_4
+46.46 shot anim_ground_more_gallop_turn_on_5
+46.56 shot anim_ground_more_gallop_turn_on_6
+46.66 shot anim_ground_more_gallop_turn_on_7
+46.76 BSSlomo 1
+47.41 BSGroundStatus
+47.46 BSGroundExpect mount lean_max 1.5 7.3
+47.51 BSGroundExpect mount gap_max 0 2
+47.56 BSStop
+47.86 BSTeleport 0 3000 130 0
+48.66 BSGroundMark 1
+48.71 BSDrive 0.36 0 0.6 4.50
+50.31 BSSlomo 0.1
+50.33 shot anim_ground_more_trot_turn_on_1
+50.43 shot anim_ground_more_trot_turn_on_2
+50.53 shot anim_ground_more_trot_turn_on_3
+50.63 shot anim_ground_more_trot_turn_on_4
+50.73 shot anim_ground_more_trot_turn_on_5
+50.83 shot anim_ground_more_trot_turn_on_6
+50.93 shot anim_ground_more_trot_turn_on_7
+51.03 BSSlomo 1
+51.68 BSGroundStatus
+51.73 BSGroundExpect mount gap_max 0 2
+51.78 BSStop
+52.08 BSGroundSet lean_scale 0
+52.18 BSTeleport 0 3000 130 0
+52.98 BSGroundMark 1
+53.03 BSDrive 1 0 0.6 4.50
+54.63 BSSlomo 0.1
+54.65 shot anim_ground_more_gallop_turn_off_1
+54.75 shot anim_ground_more_gallop_turn_off_2
+54.85 shot anim_ground_more_gallop_turn_off_3
+54.95 shot anim_ground_more_gallop_turn_off_4
+55.05 shot anim_ground_more_gallop_turn_off_5
+55.15 shot anim_ground_more_gallop_turn_off_6
+55.25 shot anim_ground_more_gallop_turn_off_7
+55.35 BSSlomo 1
+56.00 BSGroundStatus
+56.05 BSGroundExpect mount lean_max 0 0.1
+56.10 BSGroundExpect mount gap_max 0 2
+56.15 BSStop
+56.45 BSTeleport 0 3000 130 0
+57.25 BSGroundMark 1
+57.30 BSDrive 0.36 0 0.6 4.50
+58.90 BSSlomo 0.1
+58.92 shot anim_ground_more_trot_turn_off_1
+59.02 shot anim_ground_more_trot_turn_off_2
+59.12 shot anim_ground_more_trot_turn_off_3
+59.22 shot anim_ground_more_trot_turn_off_4
+59.32 shot anim_ground_more_trot_turn_off_5
+59.42 shot anim_ground_more_trot_turn_off_6
+59.52 shot anim_ground_more_trot_turn_off_7
+59.62 BSSlomo 1
+60.27 BSGroundStatus
+60.32 BSGroundExpect mount gap_max 0 2
+60.37 BSStop
+60.67 BSGroundSet lean_scale 1
+# ---- a landing's weight: off the stair's head, six metres down, on and off
+60.77 BSSwayCam 90 800 130 110
+60.87 BSGroundSet land_scale 1
+60.97 BSTeleport 3650 -3000 730 0
+61.77 BSGroundMark 1
+61.82 BSDrive 0.5 0 0 3
+63.07 BSSlomo 0.1
+63.09 shot anim_ground_more_landing_on_1
+63.19 shot anim_ground_more_landing_on_2
+63.29 shot anim_ground_more_landing_on_3
+63.39 shot anim_ground_more_landing_on_4
+63.49 shot anim_ground_more_landing_on_5
+63.59 shot anim_ground_more_landing_on_6
+63.69 shot anim_ground_more_landing_on_7
+63.79 BSSlomo 1
+64.44 BSGroundStatus
+64.49 BSGroundExpect mount sink_max 6 16.5
+64.54 BSStop
+65.04 BSGroundSet land_scale 0
+65.14 BSTeleport 3650 -3000 730 0
+65.94 BSGroundMark 1
+65.99 BSDrive 0.5 0 0 3
+67.24 BSSlomo 0.1
+67.26 shot anim_ground_more_landing_off_1
+67.36 shot anim_ground_more_landing_off_2
+67.46 shot anim_ground_more_landing_off_3
+67.56 shot anim_ground_more_landing_off_4
+67.66 shot anim_ground_more_landing_off_5
+67.76 shot anim_ground_more_landing_off_6
+67.86 shot anim_ground_more_landing_off_7
+67.96 BSSlomo 1
+68.61 BSGroundStatus
+68.66 BSGroundExpect mount sink_max 0 0.1
+68.71 BSStop
+69.21 BSGroundSet land_scale 1
+69.31 quit

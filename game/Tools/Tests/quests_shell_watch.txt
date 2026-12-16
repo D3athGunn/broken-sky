@@ -1,0 +1,93 @@
+# Run: python Tools/run_batch.py --name shell_watch --test quests_shell_watch --zone --timeout 600 --keep "BSShell|BSSwindle|BSQuest|Quests:|People:" --last 80
+#! -Extra -BSSaveSlot=Test_shell_watch
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSQuestReset
+1.6 BSCombatClass cl_ranger
+1.8 BSCombatLevel 7
+2.0 BSQuestHoldCredits 1
+2.2 BSBagMoney 50
+2.3 BSShellWait 90
+2.4 BSNpcGoto npc_tam_quickley 420
+5.0 BSUILookAtHero 35 -16
+5.8 shot shell_w01_the_table
+6.2 BSSwindleExpect table
+6.4 BSQuestExpectSilver 50
+# a round: the camera cuts to the table, a cup lifts and the ball rolls under it, the cups shuffle, a cup is picked
+6.6 BSNpcGoto npc_tam_quickley 200
+7.6 BSShellPlay
+8.3 shot shell_w02_ball_rolls_under
+10.4 shot shell_w03_shuffle
+14.6 shot shell_w04_pick_a_cup
+14.8 BSShellStatus
+15.0 BSShellPick 2
+16.6 shot shell_w05_empty
+17.0 BSShellStatus
+19.2 shot shell_w06_his_window_again
+19.4 BSShellExpect 1 10
+19.6 BSQuestExpectSilver 40
+# a second round, and the right cup chosen by a real press of the left mouse button on it
+20.0 BSShellPlay
+27.0 BSShellPress 3 left
+27.6 BSShellExpectPicked 3 mouse
+30.8 BSShellExpectIdle
+31.0 BSShellExpect 2 20
+31.2 BSQuestExpectSilver 30
+31.4 BSShellStatus
+# the three 5 m off: the quest
+32.0 BSNpcGoto npc_hobb_coyle 230
+33.4 BSNpcTalk npc_hobb_coyle
+34.4 shot shell_w07_offer
+34.8 BSQuestAccept
+35.2 BSQuestExpect q_ten_silver_a_go active
+# accused: honest business, and he runs
+35.6 BSNpcGoto npc_tam_quickley 220
+36.6 BSNpcTalk npc_tam_quickley
+37.0 BSQuestExpectCount q_ten_silver_a_go o1 1
+37.2 shot shell_w08_honest_business
+38.0 BSSwindleExpect fled
+38.2 BSUILookAtHero 160 -14
+39.8 shot shell_w09_he_runs
+46.6 BSNpcGoto npc_tam_quickley 380
+47.4 BSUILookAtHero 25 -8
+48.2 shot shell_w10_panting
+# a save while he pants: loaded, he pants where he gave out
+48.6 BSSaveNow
+49.0 BSSaveLoad
+51.6 BSSwindleExpect fled
+51.8 BSShellExpect 2 20
+52.0 BSQuestExpectCount q_ten_silver_a_go o1 1
+# caught: his plea, the game's first choice
+52.4 BSNpcGoto npc_tam_quickley 200
+53.4 BSNpcTalk npc_tam_quickley
+53.9 BSUILookAtHero 40 -10
+54.4 shot shell_w11_his_plea
+54.8 BSQuestAnswer 2
+55.4 BSSwindleExpect held
+55.6 BSQuestExpectSilver 30
+55.8 BSQuestExpectCount q_ten_silver_a_go o2 1
+56.0 BSNpcGoto npc_tam_quickley 700
+56.6 BSUILookAtHero 25 -10
+58.0 shot shell_w12_the_watch_comes
+62.6 BSNpcGoto npc_tam_quickley 420
+63.2 BSUILookAtHero 30 -8
+64.4 shot shell_w13_held_by_the_watch
+# he cannot be talked out of it now; the quest waits for the talk with Hobb
+65.0 BSNpcGoto npc_tam_quickley 200
+66.0 BSNpcTalk npc_tam_quickley
+67.0 BSQuestExpect q_ten_silver_a_go active
+67.2 BSQuestExpectCount q_ten_silver_a_go o4 0
+# back to the three: every silver lost, 20 more and a honeycake
+67.6 BSNpcGoto npc_hobb_coyle 230
+68.6 BSNpcTalk npc_hobb_coyle
+69.6 shot shell_w14_thanks
+70.0 BSQuestComplete 0
+70.8 BSQuestExpect q_ten_silver_a_go done
+71.0 BSQuestExpectSilver 70
+71.2 BSQuestExpectItem it_skystep_honeycake 1
+71.4 BSQuestExpectItem it_terrace_pear 0
+71.6 BSSwindleExpect held
+72.0 BSNpcStatus 0
+72.4 quit

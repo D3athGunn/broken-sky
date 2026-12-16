@@ -1,0 +1,45 @@
+# icons-001: seven quests taken in Dawnglade, and the hero far from it: on the minimap's rim their signs stand side by
+# side round the village's direction, each with its point towards its own place, and the chosen quest's arrow among them;
+# two quests to hand in to one person are one sign (and one arrow) in two colours. BSUIGoalCheck fails on any place that
+# is not shown, is drawn elsewhere or is not in its quest's colour. Then a window over the icons of people: it covers
+# what is under it and nothing else.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/icons_rim.txt -Map /Game/BrokenSky/Maps/L_Zone -Width 1920 -Height 1080
+0.40 BSAIClear
+0.50 BSUIScale 1.0
+0.60 BSUIOwnPlate 0
+0.65 BSUIHelpForget 0
+0.70 BSDev time own
+0.90 BSCombatLevel 8
+1.00 BSQuestDone the_reeves_welcome
+2.00 BSQuestStart supper_round
+2.20 BSQuestStart furrows_and_tusks
+2.40 BSQuestStart what_the_sky_dropped
+2.60 BSQuestStart know_your_neighbours
+2.80 BSQuestStart a_mount_of_your_own
+3.00 BSQuestStart word_for_highcrown
+4.00 BSTeleport -123500 50500 1500 -13
+9.00 BSUIMarks
+9.10 BSUIGoalCheck 0
+9.40 shot ic_rim_seven
+# One chosen in the log: its arrow keeps the place's own direction, the others make room.
+10.00 BSUIKey L
+10.80 BSUIClick log 0.19 0.183
+11.40 BSUIKey L
+12.40 BSUIGoalCheck 0
+12.60 shot ic_rim_chosen
+# Two to hand in to Oswin.
+13.00 BSQuestFinish supper_round
+13.20 BSQuestFinish a_mount_of_your_own
+14.40 BSUIGoalCheck 0
+14.60 shot ic_rim_two_colours
+15.00 BSUIMinimap 3
+15.80 BSUIGoalCheck 0
+16.00 shot ic_rim_widest
+16.40 BSUIMinimap 0
+17.00 BSNpcGoto wenna 700
+21.00 BSUIGoalCheck 0
+21.20 shot ic_rim_village
+21.60 BSUIKey C
+22.60 BSUIKey B
+23.60 shot ic_rim_windows
+24.20 quit

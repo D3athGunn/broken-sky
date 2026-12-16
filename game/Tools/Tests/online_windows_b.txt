@@ -1,0 +1,5 @@
+# Online, stage 1: the interface on a client joined to a server (lane online). The SECOND client of
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_windows
+# Its hero stands where the first client's script has him put, and it waits.
+3.0 BSNetWatch 1 700 160 26
+52.0 quit

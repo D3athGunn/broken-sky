@@ -1,0 +1,62 @@
+# Same normal login and ten loading pictures in each build. Each picture exercises the live lore and progress widgets.
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_AstraScreens
+0.7 BSUIScale 1.0
+1.0 BSSaveWipe
+3.0 BSLoadingLines
+4.0 BSLoadingExpect stills 10
+5.0 BSUIExpect titlepage title
+5.3 shot astra_screen_00_title
+11.3 shot astra_screen_00_held
+13.00 BSLoadingShow 1 1 2.8
+14.30 BSLoadingExpect up yes
+14.60 shot astra_screen_01
+17.30 BSLoadingExpect up no
+17.80 BSLoadingShow 2 14 2.8
+17.92 BSLoadingPlace Highcrown Highcrown
+19.10 BSLoadingExpect up yes
+19.40 shot astra_screen_02
+22.10 BSLoadingExpect up no
+22.60 BSLoadingShow 3 29 2.8
+22.72 BSLoadingPlace The_Great_Fall The_Skysteps
+23.90 BSLoadingExpect up yes
+24.20 shot astra_screen_03
+26.90 BSLoadingExpect up no
+27.40 BSLoadingShow 4 230 2.8
+27.52 BSLoadingPlace The_Long_Look The_Riftway
+28.70 BSLoadingExpect up yes
+29.00 shot astra_screen_04
+31.70 BSLoadingExpect up no
+32.20 BSLoadingShow 5 250 2.8
+32.32 BSLoadingPlace Dawnglade_Square Dawnglade
+33.50 BSLoadingExpect up yes
+33.80 shot astra_screen_05
+36.50 BSLoadingExpect up no
+37.00 BSLoadingShow 6 275 2.8
+37.12 BSLoadingPlace The_Lantern_Wood The_Skysteps
+38.30 BSLoadingExpect up yes
+38.60 shot astra_screen_06
+41.30 BSLoadingExpect up no
+41.80 BSLoadingShow 7 301 2.8
+41.92 BSLoadingPlace The_Falls_Bridge The_Skysteps
+43.10 BSLoadingExpect up yes
+43.40 shot astra_screen_07
+46.10 BSLoadingExpect up no
+46.60 BSLoadingShow 8 314 2.8
+46.72 BSLoadingPlace The_Wyrmling_Shelf The_Riftway
+47.90 BSLoadingExpect up yes
+48.20 shot astra_screen_08
+50.90 BSLoadingExpect up no
+51.40 BSLoadingShow 9 329 2.8
+51.52 BSLoadingPlace Sheafton The_Riftway
+52.70 BSLoadingExpect up yes
+53.00 shot astra_screen_09
+55.70 BSLoadingExpect up no
+56.20 BSLoadingShow 10 355 2.8
+56.32 BSLoadingPlace Lamplighters'_Camp The_Skysteps
+57.50 BSLoadingExpect up yes
+57.80 shot astra_screen_10
+60.50 BSLoadingExpect up no
+61.3 BSLoadingState
+61.6 BSUIExpect titlepage title
+62.0 quit

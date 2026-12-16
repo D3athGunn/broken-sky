@@ -1,0 +1,97 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_online_end_look
+# The six messages of the end of a connection on the title, in every language, then the list of heroes and the New Hero screen.
+# Written by make_online_end.py: change it there. Run it alone, from game/:
+#   python Tools/run_batch.py --name online_end_look --test online_end_look --zone --keep "BSOnlineEnd|Online: the message"
+0.50 BSUIScale 1.0
+1.00 BSSaveWipe
+3.00 BSOnlineEndMeanings
+4.00 BSLanguage en
+5.00 BSOnlineEndShow lost
+5.50 shot online_end_look_en_lost
+6.00 BSOnlineEndShow closed
+6.50 shot online_end_look_en_closed
+7.00 BSOnlineEndShow full
+7.50 shot online_end_look_en_full
+8.00 BSOnlineEndShow version
+8.50 shot online_end_look_en_version
+9.00 BSOnlineEndShow refused
+9.50 shot online_end_look_en_refused
+10.00 BSOnlineEndShow silent
+10.50 shot online_end_look_en_silent
+11.00 BSLanguage es-ES
+12.00 BSOnlineEndShow lost
+12.50 shot online_end_look_esES_lost
+13.00 BSOnlineEndShow closed
+13.50 shot online_end_look_esES_closed
+14.00 BSOnlineEndShow full
+14.50 shot online_end_look_esES_full
+15.00 BSOnlineEndShow version
+15.50 shot online_end_look_esES_version
+16.00 BSOnlineEndShow refused
+16.50 shot online_end_look_esES_refused
+17.00 BSOnlineEndShow silent
+17.50 shot online_end_look_esES_silent
+18.00 BSLanguage pt-BR
+19.00 BSOnlineEndShow lost
+19.50 shot online_end_look_ptBR_lost
+20.00 BSOnlineEndShow closed
+20.50 shot online_end_look_ptBR_closed
+21.00 BSOnlineEndShow full
+21.50 shot online_end_look_ptBR_full
+22.00 BSOnlineEndShow version
+22.50 shot online_end_look_ptBR_version
+23.00 BSOnlineEndShow refused
+23.50 shot online_end_look_ptBR_refused
+24.00 BSOnlineEndShow silent
+24.50 shot online_end_look_ptBR_silent
+25.00 BSLanguage zh-Hans
+26.00 BSOnlineEndShow lost
+26.50 shot online_end_look_zhHans_lost
+27.00 BSOnlineEndShow closed
+27.50 shot online_end_look_zhHans_closed
+28.00 BSOnlineEndShow full
+28.50 shot online_end_look_zhHans_full
+29.00 BSOnlineEndShow version
+29.50 shot online_end_look_zhHans_version
+30.00 BSOnlineEndShow refused
+30.50 shot online_end_look_zhHans_refused
+31.00 BSOnlineEndShow silent
+31.50 shot online_end_look_zhHans_silent
+32.00 BSLanguage ja
+33.00 BSOnlineEndShow lost
+33.50 shot online_end_look_ja_lost
+34.00 BSOnlineEndShow closed
+34.50 shot online_end_look_ja_closed
+35.00 BSOnlineEndShow full
+35.50 shot online_end_look_ja_full
+36.00 BSOnlineEndShow version
+36.50 shot online_end_look_ja_version
+37.00 BSOnlineEndShow refused
+37.50 shot online_end_look_ja_refused
+38.00 BSOnlineEndShow silent
+38.50 shot online_end_look_ja_silent
+39.00 BSLanguage ru
+40.00 BSOnlineEndShow lost
+40.50 shot online_end_look_ru_lost
+41.00 BSOnlineEndShow closed
+41.50 shot online_end_look_ru_closed
+42.00 BSOnlineEndShow full
+42.50 shot online_end_look_ru_full
+43.00 BSOnlineEndShow version
+43.50 shot online_end_look_ru_version
+44.00 BSOnlineEndShow refused
+44.50 shot online_end_look_ru_refused
+45.00 BSOnlineEndShow silent
+45.50 shot online_end_look_ru_silent
+46.00 BSLanguage en
+46.50 BSOnlineEndExpect window up
+47.00 BSUIKey Escape
+47.50 BSOnlineEndExpect window down
+47.60 BSOnlineEndExpect title up
+48.50 BSUIType Lantern
+49.50 BSUIKey Enter
+53.00 shot online_end_look_heroes
+53.50 BSUIKey Enter
+58.00 shot online_end_look_new_hero
+59.00 quit

@@ -1,0 +1,8 @@
+# Online, stage 3, part 3: mixed aiming's own path to the server, in windows: the SECOND client's script (Vaenor, a
+# knight). He stands where the first client's script (online_aim_a.txt) has him put, and his window shows what the
+# first does.
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aim
+2.00 EnableCheats
+3.00 BSNetWatch 0
+22.50 BSLook 0 -12
+58.00 quit

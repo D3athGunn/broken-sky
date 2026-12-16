@@ -1,0 +1,21 @@
+# The frame rate over slow water, for a quiet machine: 8 seconds each at the boom, from the Falls Bridge and as a swimmer. Written by Tools/Look/make_look10_water_files.py; no checks: the pictures are the result (Saved/Tests/<name>_*.png).
+# Run: python Tools/run_batch.py --name water10perf --test look_water10_perf --zone --timeout 600 --keep "^BSPerf|^BSWhere"   (three BSPerf lines, in that order)
+# 01_the_boom_from_the_east_bank: the village's stop 14 of job 13: a flat pale band then; now the boom's logs part the water
+6.0  BSTeleport 76245 -13554 16819 134
+9.4  BSLook 134.0 -7.0
+13.0  BSWhere
+13.4  BSPerf 8
+22.4  shot look_water10_perf_01_the_boom_from_the_east_bank
+# 07_the_river_from_the_falls_bridge: from the deck, downstream: 270 m of slow river to the boom and the lip; the far water against the sky
+23.0  BSTeleport 72727 -36709 17573 86
+26.4  BSLook 86.2 -10.0
+30.0  BSWhere
+30.4  BSPerf 8
+39.4  shot look_water10_perf_07_the_river_from_the_falls_bridge
+# 03_a_swimmer_at_the_boom: the village's stop 15, from the water
+40.0  BSTeleport 74400 -13387 16578 86
+43.4  BSLook 86.0 1.0
+47.0  BSWhere
+47.4  BSPerf 8
+56.4  shot look_water10_perf_03_a_swimmer_at_the_boom
+57.5  quit

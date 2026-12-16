@@ -1,0 +1,61 @@
+0.5  BSUIScale 1.0
+1.0  BSPhotoOff
+1.2  BSCombatClear
+1.4  BSUIShow all 0
+# --- epic (the settings window's preset 3); the material quality level the engine then uses is logged
+2.0  BSGraphicsPreset 3
+2.5  r.MaterialQualityLevel
+3.0  BSAITeleportXY -119013 63118
+3.2  BSAIFace -146
+3.4  BSLook -146 -35
+6.6  BSWhere
+7.0  BSPerf 8
+16.0  shot water4_epic_mill_max
+# mill_pond: the mill stream's widest, slowest water, at the Old Wheel's weir (the village's water_mill at -141414 41790), from the bank downstream: calm water mirroring the sky and the wheel, the wet band on the bank
+17.0  BSAITeleportXY -138500 45000
+17.2  BSAIFace -130
+17.4  BSLook -130 -15
+20.6  BSWhere
+21.0  BSPerf 8
+30.0  shot water4_epic_mill_pond
+# river_close: the plateau's river close, from the bank at the Falls Bridge's piers, 25 degrees down: the shallows clear over the bed, foam at the piers, the deep middle
+31.0  BSTeleport 74389 -34599 16878 -131
+31.2  BSLook -131 -25
+34.6  BSWhere
+35.0  BSPerf 8
+44.0  shot water4_epic_river_close
+# river_far: the plateau's river far, from the Falls Bridge's deck downstream (look_water10_perf's 07, the same place and time): 270 m of slow river to the boom, the far water against the sky
+45.0  BSTeleport 72727 -36709 17573 86
+45.2  BSLook 86.2 -10.0
+48.6  BSWhere
+49.0  BSPerf 8
+58.0  shot water4_epic_river_far
+# --- low (the settings window's preset 0); the material quality level the engine then uses is logged
+59.0  BSGraphicsPreset 0
+59.5  r.MaterialQualityLevel
+60.0  BSAITeleportXY -119013 63118
+60.2  BSAIFace -146
+60.4  BSLook -146 -35
+63.6  BSWhere
+64.0  BSPerf 8
+73.0  shot water4_low_mill_max
+# mill_pond: the mill stream's widest, slowest water, at the Old Wheel's weir (the village's water_mill at -141414 41790), from the bank downstream: calm water mirroring the sky and the wheel, the wet band on the bank
+74.0  BSAITeleportXY -138500 45000
+74.2  BSAIFace -130
+74.4  BSLook -130 -15
+77.6  BSWhere
+78.0  BSPerf 8
+87.0  shot water4_low_mill_pond
+# river_close: the plateau's river close, from the bank at the Falls Bridge's piers, 25 degrees down: the shallows clear over the bed, foam at the piers, the deep middle
+88.0  BSTeleport 74389 -34599 16878 -131
+88.2  BSLook -131 -25
+91.6  BSWhere
+92.0  BSPerf 8
+101.0  shot water4_low_river_close
+# river_far: the plateau's river far, from the Falls Bridge's deck downstream (look_water10_perf's 07, the same place and time): 270 m of slow river to the boom, the far water against the sky
+102.0  BSTeleport 72727 -36709 17573 86
+102.2  BSLook 86.2 -10.0
+105.6  BSWhere
+106.0  BSPerf 8
+115.0  shot water4_low_river_far
+116.0  quit

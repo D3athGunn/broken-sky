@@ -1,0 +1,584 @@
+# Written by Tools/Flora/make_round8_test.py (round 8, the fields from the player's camera): read its head first.
+0.5 BSUIShow all 0
+# ---- 01 barley, on foot
+2.50 BSCombatClear
+2.90 BSAITeleportXY -117200 30000
+3.50 BSLook 28.0 -10.0
+9.00 BSWhere
+9.30 shot flora_round8_01_barley_walk_still
+9.80 BSLook 28.0 -24
+10.60 shot flora_round8_01_barley_walk_feet
+11.10 BSLook 28.0 -10.0
+11.50 BSDrive 1 0 0 9
+13.00 BSPerf 6
+20.50 BSStop
+21.00 BSWhere
+21.50 BSAITeleportXY -117200 30000
+22.10 BSLook 28.0 -10.0
+25.60 BSDrive 1 0 0 40
+26.80 BSSlomo 0.1
+26.85 shot flora_round8_01_barley_walk_f01
+26.92 shot flora_round8_01_barley_walk_f02
+26.99 shot flora_round8_01_barley_walk_f03
+27.06 shot flora_round8_01_barley_walk_f04
+27.13 shot flora_round8_01_barley_walk_f05
+27.20 shot flora_round8_01_barley_walk_f06
+27.27 shot flora_round8_01_barley_walk_f07
+27.34 shot flora_round8_01_barley_walk_f08
+27.41 shot flora_round8_01_barley_walk_f09
+27.48 shot flora_round8_01_barley_walk_f10
+27.55 shot flora_round8_01_barley_walk_f11
+27.62 shot flora_round8_01_barley_walk_f12
+27.69 shot flora_round8_01_barley_walk_f13
+27.76 shot flora_round8_01_barley_walk_f14
+27.83 shot flora_round8_01_barley_walk_f15
+27.90 shot flora_round8_01_barley_walk_f16
+27.97 shot flora_round8_01_barley_walk_f17
+28.04 shot flora_round8_01_barley_walk_f18
+28.11 shot flora_round8_01_barley_walk_f19
+28.18 shot flora_round8_01_barley_walk_f20
+28.25 shot flora_round8_01_barley_walk_f21
+28.32 shot flora_round8_01_barley_walk_f22
+28.39 shot flora_round8_01_barley_walk_f23
+28.46 shot flora_round8_01_barley_walk_f24
+28.53 shot flora_round8_01_barley_walk_f25
+28.60 shot flora_round8_01_barley_walk_f26
+28.67 shot flora_round8_01_barley_walk_f27
+28.74 shot flora_round8_01_barley_walk_f28
+28.81 shot flora_round8_01_barley_walk_f29
+28.88 shot flora_round8_01_barley_walk_f30
+28.95 shot flora_round8_01_barley_walk_f31
+29.02 shot flora_round8_01_barley_walk_f32
+29.09 shot flora_round8_01_barley_walk_f33
+29.16 shot flora_round8_01_barley_walk_f34
+29.26 BSSlomo 1
+29.46 BSStop
+# ---- 01 barley, mounted
+29.96 BSCombatClear
+30.16 BSDismount
+30.56 BSAITeleportXY -117200 30000
+31.06 BSMount RidingHorse
+31.66 BSLook 28.0 -6.0
+37.16 BSWhere
+37.46 shot flora_round8_01_barley_ride_still
+37.96 BSLook 28.0 -24
+38.76 shot flora_round8_01_barley_ride_feet
+39.26 BSLook 28.0 -6.0
+39.66 BSDrive 1 0 0 9
+41.16 BSPerf 6
+48.66 BSStop
+49.16 BSWhere
+49.66 BSAITeleportXY -117200 30000
+50.06 BSMount RidingHorse
+50.66 BSLook 28.0 -6.0
+54.16 BSDrive 1 0 0 40
+55.36 BSSlomo 0.1
+55.41 shot flora_round8_01_barley_ride_f01
+55.48 shot flora_round8_01_barley_ride_f02
+55.55 shot flora_round8_01_barley_ride_f03
+55.62 shot flora_round8_01_barley_ride_f04
+55.69 shot flora_round8_01_barley_ride_f05
+55.76 shot flora_round8_01_barley_ride_f06
+55.83 shot flora_round8_01_barley_ride_f07
+55.90 shot flora_round8_01_barley_ride_f08
+55.97 shot flora_round8_01_barley_ride_f09
+56.04 shot flora_round8_01_barley_ride_f10
+56.11 shot flora_round8_01_barley_ride_f11
+56.18 shot flora_round8_01_barley_ride_f12
+56.25 shot flora_round8_01_barley_ride_f13
+56.32 shot flora_round8_01_barley_ride_f14
+56.39 shot flora_round8_01_barley_ride_f15
+56.46 shot flora_round8_01_barley_ride_f16
+56.53 shot flora_round8_01_barley_ride_f17
+56.60 shot flora_round8_01_barley_ride_f18
+56.67 shot flora_round8_01_barley_ride_f19
+56.74 shot flora_round8_01_barley_ride_f20
+56.81 shot flora_round8_01_barley_ride_f21
+56.88 shot flora_round8_01_barley_ride_f22
+56.95 shot flora_round8_01_barley_ride_f23
+57.02 shot flora_round8_01_barley_ride_f24
+57.09 shot flora_round8_01_barley_ride_f25
+57.16 shot flora_round8_01_barley_ride_f26
+57.23 shot flora_round8_01_barley_ride_f27
+57.30 shot flora_round8_01_barley_ride_f28
+57.37 shot flora_round8_01_barley_ride_f29
+57.44 shot flora_round8_01_barley_ride_f30
+57.51 shot flora_round8_01_barley_ride_f31
+57.58 shot flora_round8_01_barley_ride_f32
+57.65 shot flora_round8_01_barley_ride_f33
+57.72 shot flora_round8_01_barley_ride_f34
+57.82 BSSlomo 1
+58.02 BSStop
+# ---- 02 barley edge, on foot
+58.52 BSCombatClear
+58.92 BSAITeleportXY -120000 36760
+59.52 BSLook 0.0 -10.0
+65.02 BSWhere
+65.32 shot flora_round8_02_barley_edge_walk_still
+65.82 BSLook 0.0 -24
+66.62 shot flora_round8_02_barley_edge_walk_feet
+67.12 BSLook 0.0 -10.0
+67.52 BSDrive 1 0 0 9
+69.02 BSPerf 6
+76.52 BSStop
+77.02 BSWhere
+77.52 BSAITeleportXY -120000 36760
+78.12 BSLook 0.0 -10.0
+81.62 BSDrive 1 0 0 40
+82.82 BSSlomo 0.1
+82.87 shot flora_round8_02_barley_edge_walk_f01
+82.94 shot flora_round8_02_barley_edge_walk_f02
+83.01 shot flora_round8_02_barley_edge_walk_f03
+83.08 shot flora_round8_02_barley_edge_walk_f04
+83.15 shot flora_round8_02_barley_edge_walk_f05
+83.22 shot flora_round8_02_barley_edge_walk_f06
+83.29 shot flora_round8_02_barley_edge_walk_f07
+83.36 shot flora_round8_02_barley_edge_walk_f08
+83.43 shot flora_round8_02_barley_edge_walk_f09
+83.50 shot flora_round8_02_barley_edge_walk_f10
+83.57 shot flora_round8_02_barley_edge_walk_f11
+83.64 shot flora_round8_02_barley_edge_walk_f12
+83.71 shot flora_round8_02_barley_edge_walk_f13
+83.78 shot flora_round8_02_barley_edge_walk_f14
+83.85 shot flora_round8_02_barley_edge_walk_f15
+83.92 shot flora_round8_02_barley_edge_walk_f16
+83.99 shot flora_round8_02_barley_edge_walk_f17
+84.06 shot flora_round8_02_barley_edge_walk_f18
+84.13 shot flora_round8_02_barley_edge_walk_f19
+84.20 shot flora_round8_02_barley_edge_walk_f20
+84.27 shot flora_round8_02_barley_edge_walk_f21
+84.34 shot flora_round8_02_barley_edge_walk_f22
+84.41 shot flora_round8_02_barley_edge_walk_f23
+84.48 shot flora_round8_02_barley_edge_walk_f24
+84.55 shot flora_round8_02_barley_edge_walk_f25
+84.62 shot flora_round8_02_barley_edge_walk_f26
+84.69 shot flora_round8_02_barley_edge_walk_f27
+84.76 shot flora_round8_02_barley_edge_walk_f28
+84.83 shot flora_round8_02_barley_edge_walk_f29
+84.90 shot flora_round8_02_barley_edge_walk_f30
+84.97 shot flora_round8_02_barley_edge_walk_f31
+85.04 shot flora_round8_02_barley_edge_walk_f32
+85.11 shot flora_round8_02_barley_edge_walk_f33
+85.18 shot flora_round8_02_barley_edge_walk_f34
+85.28 BSSlomo 1
+85.48 BSStop
+# ---- 02 barley edge, mounted
+85.98 BSCombatClear
+86.18 BSDismount
+86.58 BSAITeleportXY -120000 36760
+87.08 BSMount RidingHorse
+87.68 BSLook 0.0 -6.0
+93.18 BSWhere
+93.48 shot flora_round8_02_barley_edge_ride_still
+93.98 BSLook 0.0 -24
+94.78 shot flora_round8_02_barley_edge_ride_feet
+95.28 BSLook 0.0 -6.0
+95.68 BSDrive 1 0 0 9
+97.18 BSPerf 6
+104.68 BSStop
+105.18 BSWhere
+105.68 BSAITeleportXY -120000 36760
+106.08 BSMount RidingHorse
+106.68 BSLook 0.0 -6.0
+110.18 BSDrive 1 0 0 40
+111.38 BSSlomo 0.1
+111.43 shot flora_round8_02_barley_edge_ride_f01
+111.50 shot flora_round8_02_barley_edge_ride_f02
+111.57 shot flora_round8_02_barley_edge_ride_f03
+111.64 shot flora_round8_02_barley_edge_ride_f04
+111.71 shot flora_round8_02_barley_edge_ride_f05
+111.78 shot flora_round8_02_barley_edge_ride_f06
+111.85 shot flora_round8_02_barley_edge_ride_f07
+111.92 shot flora_round8_02_barley_edge_ride_f08
+111.99 shot flora_round8_02_barley_edge_ride_f09
+112.06 shot flora_round8_02_barley_edge_ride_f10
+112.13 shot flora_round8_02_barley_edge_ride_f11
+112.20 shot flora_round8_02_barley_edge_ride_f12
+112.27 shot flora_round8_02_barley_edge_ride_f13
+112.34 shot flora_round8_02_barley_edge_ride_f14
+112.41 shot flora_round8_02_barley_edge_ride_f15
+112.48 shot flora_round8_02_barley_edge_ride_f16
+112.55 shot flora_round8_02_barley_edge_ride_f17
+112.62 shot flora_round8_02_barley_edge_ride_f18
+112.69 shot flora_round8_02_barley_edge_ride_f19
+112.76 shot flora_round8_02_barley_edge_ride_f20
+112.83 shot flora_round8_02_barley_edge_ride_f21
+112.90 shot flora_round8_02_barley_edge_ride_f22
+112.97 shot flora_round8_02_barley_edge_ride_f23
+113.04 shot flora_round8_02_barley_edge_ride_f24
+113.11 shot flora_round8_02_barley_edge_ride_f25
+113.18 shot flora_round8_02_barley_edge_ride_f26
+113.25 shot flora_round8_02_barley_edge_ride_f27
+113.32 shot flora_round8_02_barley_edge_ride_f28
+113.39 shot flora_round8_02_barley_edge_ride_f29
+113.46 shot flora_round8_02_barley_edge_ride_f30
+113.53 shot flora_round8_02_barley_edge_ride_f31
+113.60 shot flora_round8_02_barley_edge_ride_f32
+113.67 shot flora_round8_02_barley_edge_ride_f33
+113.74 shot flora_round8_02_barley_edge_ride_f34
+113.84 BSSlomo 1
+114.04 BSStop
+# ---- 03 ploughed, on foot
+114.54 BSCombatClear
+114.94 BSAITeleportXY -137000 83700
+115.54 BSLook 90.0 -10.0
+121.04 BSWhere
+121.34 shot flora_round8_03_ploughed_walk_still
+121.84 BSLook 90.0 -24
+122.64 shot flora_round8_03_ploughed_walk_feet
+123.14 BSLook 90.0 -10.0
+123.54 BSDrive 1 0 0 9
+125.04 BSPerf 6
+132.54 BSStop
+133.04 BSWhere
+133.54 BSAITeleportXY -137000 83700
+134.14 BSLook 90.0 -10.0
+137.64 BSDrive 1 0 0 40
+138.84 BSSlomo 0.1
+138.89 shot flora_round8_03_ploughed_walk_f01
+138.96 shot flora_round8_03_ploughed_walk_f02
+139.03 shot flora_round8_03_ploughed_walk_f03
+139.10 shot flora_round8_03_ploughed_walk_f04
+139.17 shot flora_round8_03_ploughed_walk_f05
+139.24 shot flora_round8_03_ploughed_walk_f06
+139.31 shot flora_round8_03_ploughed_walk_f07
+139.38 shot flora_round8_03_ploughed_walk_f08
+139.45 shot flora_round8_03_ploughed_walk_f09
+139.52 shot flora_round8_03_ploughed_walk_f10
+139.59 shot flora_round8_03_ploughed_walk_f11
+139.66 shot flora_round8_03_ploughed_walk_f12
+139.73 shot flora_round8_03_ploughed_walk_f13
+139.80 shot flora_round8_03_ploughed_walk_f14
+139.87 shot flora_round8_03_ploughed_walk_f15
+139.94 shot flora_round8_03_ploughed_walk_f16
+140.01 shot flora_round8_03_ploughed_walk_f17
+140.08 shot flora_round8_03_ploughed_walk_f18
+140.15 shot flora_round8_03_ploughed_walk_f19
+140.22 shot flora_round8_03_ploughed_walk_f20
+140.29 shot flora_round8_03_ploughed_walk_f21
+140.36 shot flora_round8_03_ploughed_walk_f22
+140.43 shot flora_round8_03_ploughed_walk_f23
+140.50 shot flora_round8_03_ploughed_walk_f24
+140.57 shot flora_round8_03_ploughed_walk_f25
+140.64 shot flora_round8_03_ploughed_walk_f26
+140.71 shot flora_round8_03_ploughed_walk_f27
+140.78 shot flora_round8_03_ploughed_walk_f28
+140.85 shot flora_round8_03_ploughed_walk_f29
+140.92 shot flora_round8_03_ploughed_walk_f30
+140.99 shot flora_round8_03_ploughed_walk_f31
+141.06 shot flora_round8_03_ploughed_walk_f32
+141.13 shot flora_round8_03_ploughed_walk_f33
+141.20 shot flora_round8_03_ploughed_walk_f34
+141.30 BSSlomo 1
+141.50 BSStop
+# ---- 03 ploughed, mounted
+142.00 BSCombatClear
+142.20 BSDismount
+142.60 BSAITeleportXY -137000 83700
+143.10 BSMount RidingHorse
+143.70 BSLook 90.0 -6.0
+149.20 BSWhere
+149.50 shot flora_round8_03_ploughed_ride_still
+150.00 BSLook 90.0 -24
+150.80 shot flora_round8_03_ploughed_ride_feet
+151.30 BSLook 90.0 -6.0
+151.70 BSDrive 1 0 0 9
+153.20 BSPerf 6
+160.70 BSStop
+161.20 BSWhere
+161.70 BSAITeleportXY -137000 83700
+162.10 BSMount RidingHorse
+162.70 BSLook 90.0 -6.0
+166.20 BSDrive 1 0 0 40
+167.40 BSSlomo 0.1
+167.45 shot flora_round8_03_ploughed_ride_f01
+167.52 shot flora_round8_03_ploughed_ride_f02
+167.59 shot flora_round8_03_ploughed_ride_f03
+167.66 shot flora_round8_03_ploughed_ride_f04
+167.73 shot flora_round8_03_ploughed_ride_f05
+167.80 shot flora_round8_03_ploughed_ride_f06
+167.87 shot flora_round8_03_ploughed_ride_f07
+167.94 shot flora_round8_03_ploughed_ride_f08
+168.01 shot flora_round8_03_ploughed_ride_f09
+168.08 shot flora_round8_03_ploughed_ride_f10
+168.15 shot flora_round8_03_ploughed_ride_f11
+168.22 shot flora_round8_03_ploughed_ride_f12
+168.29 shot flora_round8_03_ploughed_ride_f13
+168.36 shot flora_round8_03_ploughed_ride_f14
+168.43 shot flora_round8_03_ploughed_ride_f15
+168.50 shot flora_round8_03_ploughed_ride_f16
+168.57 shot flora_round8_03_ploughed_ride_f17
+168.64 shot flora_round8_03_ploughed_ride_f18
+168.71 shot flora_round8_03_ploughed_ride_f19
+168.78 shot flora_round8_03_ploughed_ride_f20
+168.85 shot flora_round8_03_ploughed_ride_f21
+168.92 shot flora_round8_03_ploughed_ride_f22
+168.99 shot flora_round8_03_ploughed_ride_f23
+169.06 shot flora_round8_03_ploughed_ride_f24
+169.13 shot flora_round8_03_ploughed_ride_f25
+169.20 shot flora_round8_03_ploughed_ride_f26
+169.27 shot flora_round8_03_ploughed_ride_f27
+169.34 shot flora_round8_03_ploughed_ride_f28
+169.41 shot flora_round8_03_ploughed_ride_f29
+169.48 shot flora_round8_03_ploughed_ride_f30
+169.55 shot flora_round8_03_ploughed_ride_f31
+169.62 shot flora_round8_03_ploughed_ride_f32
+169.69 shot flora_round8_03_ploughed_ride_f33
+169.76 shot flora_round8_03_ploughed_ride_f34
+169.86 BSSlomo 1
+170.06 BSStop
+# ---- 04 stubble, on foot
+170.56 BSCombatClear
+170.96 BSAITeleportXY -122600 26500
+171.56 BSLook 90.0 -10.0
+177.06 BSWhere
+177.36 shot flora_round8_04_stubble_walk_still
+177.86 BSLook 90.0 -24
+178.66 shot flora_round8_04_stubble_walk_feet
+179.16 BSLook 90.0 -10.0
+179.56 BSDrive 1 0 0 9
+181.06 BSPerf 6
+188.56 BSStop
+189.06 BSWhere
+189.56 BSAITeleportXY -122600 26500
+190.16 BSLook 90.0 -10.0
+193.66 BSDrive 1 0 0 40
+194.86 BSSlomo 0.1
+194.91 shot flora_round8_04_stubble_walk_f01
+194.98 shot flora_round8_04_stubble_walk_f02
+195.05 shot flora_round8_04_stubble_walk_f03
+195.12 shot flora_round8_04_stubble_walk_f04
+195.19 shot flora_round8_04_stubble_walk_f05
+195.26 shot flora_round8_04_stubble_walk_f06
+195.33 shot flora_round8_04_stubble_walk_f07
+195.40 shot flora_round8_04_stubble_walk_f08
+195.47 shot flora_round8_04_stubble_walk_f09
+195.54 shot flora_round8_04_stubble_walk_f10
+195.61 shot flora_round8_04_stubble_walk_f11
+195.68 shot flora_round8_04_stubble_walk_f12
+195.75 shot flora_round8_04_stubble_walk_f13
+195.82 shot flora_round8_04_stubble_walk_f14
+195.89 shot flora_round8_04_stubble_walk_f15
+195.96 shot flora_round8_04_stubble_walk_f16
+196.03 shot flora_round8_04_stubble_walk_f17
+196.10 shot flora_round8_04_stubble_walk_f18
+196.17 shot flora_round8_04_stubble_walk_f19
+196.24 shot flora_round8_04_stubble_walk_f20
+196.31 shot flora_round8_04_stubble_walk_f21
+196.38 shot flora_round8_04_stubble_walk_f22
+196.45 shot flora_round8_04_stubble_walk_f23
+196.52 shot flora_round8_04_stubble_walk_f24
+196.59 shot flora_round8_04_stubble_walk_f25
+196.66 shot flora_round8_04_stubble_walk_f26
+196.73 shot flora_round8_04_stubble_walk_f27
+196.80 shot flora_round8_04_stubble_walk_f28
+196.87 shot flora_round8_04_stubble_walk_f29
+196.94 shot flora_round8_04_stubble_walk_f30
+197.01 shot flora_round8_04_stubble_walk_f31
+197.08 shot flora_round8_04_stubble_walk_f32
+197.15 shot flora_round8_04_stubble_walk_f33
+197.22 shot flora_round8_04_stubble_walk_f34
+197.32 BSSlomo 1
+197.52 BSStop
+# ---- 04 stubble, mounted
+198.02 BSCombatClear
+198.22 BSDismount
+198.62 BSAITeleportXY -122600 26500
+199.12 BSMount RidingHorse
+199.72 BSLook 90.0 -6.0
+205.22 BSWhere
+205.52 shot flora_round8_04_stubble_ride_still
+206.02 BSLook 90.0 -24
+206.82 shot flora_round8_04_stubble_ride_feet
+207.32 BSLook 90.0 -6.0
+207.72 BSDrive 1 0 0 9
+209.22 BSPerf 6
+216.72 BSStop
+217.22 BSWhere
+217.72 BSAITeleportXY -122600 26500
+218.12 BSMount RidingHorse
+218.72 BSLook 90.0 -6.0
+222.22 BSDrive 1 0 0 40
+223.42 BSSlomo 0.1
+223.47 shot flora_round8_04_stubble_ride_f01
+223.54 shot flora_round8_04_stubble_ride_f02
+223.61 shot flora_round8_04_stubble_ride_f03
+223.68 shot flora_round8_04_stubble_ride_f04
+223.75 shot flora_round8_04_stubble_ride_f05
+223.82 shot flora_round8_04_stubble_ride_f06
+223.89 shot flora_round8_04_stubble_ride_f07
+223.96 shot flora_round8_04_stubble_ride_f08
+224.03 shot flora_round8_04_stubble_ride_f09
+224.10 shot flora_round8_04_stubble_ride_f10
+224.17 shot flora_round8_04_stubble_ride_f11
+224.24 shot flora_round8_04_stubble_ride_f12
+224.31 shot flora_round8_04_stubble_ride_f13
+224.38 shot flora_round8_04_stubble_ride_f14
+224.45 shot flora_round8_04_stubble_ride_f15
+224.52 shot flora_round8_04_stubble_ride_f16
+224.59 shot flora_round8_04_stubble_ride_f17
+224.66 shot flora_round8_04_stubble_ride_f18
+224.73 shot flora_round8_04_stubble_ride_f19
+224.80 shot flora_round8_04_stubble_ride_f20
+224.87 shot flora_round8_04_stubble_ride_f21
+224.94 shot flora_round8_04_stubble_ride_f22
+225.01 shot flora_round8_04_stubble_ride_f23
+225.08 shot flora_round8_04_stubble_ride_f24
+225.15 shot flora_round8_04_stubble_ride_f25
+225.22 shot flora_round8_04_stubble_ride_f26
+225.29 shot flora_round8_04_stubble_ride_f27
+225.36 shot flora_round8_04_stubble_ride_f28
+225.43 shot flora_round8_04_stubble_ride_f29
+225.50 shot flora_round8_04_stubble_ride_f30
+225.57 shot flora_round8_04_stubble_ride_f31
+225.64 shot flora_round8_04_stubble_ride_f32
+225.71 shot flora_round8_04_stubble_ride_f33
+225.78 shot flora_round8_04_stubble_ride_f34
+225.88 BSSlomo 1
+226.08 BSStop
+# ---- 05 oats, on foot
+226.58 BSCombatClear
+226.98 BSAITeleportXY -106500 76400
+227.58 BSLook 180.0 -10.0
+233.08 BSWhere
+233.38 shot flora_round8_05_oats_walk_still
+233.88 BSLook 180.0 -24
+234.68 shot flora_round8_05_oats_walk_feet
+235.18 BSLook 180.0 -10.0
+235.58 BSDrive 1 0 0 9
+237.08 BSPerf 6
+244.58 BSStop
+245.08 BSWhere
+245.58 BSAITeleportXY -106500 76400
+246.18 BSLook 180.0 -10.0
+249.68 BSDrive 1 0 0 40
+250.88 BSSlomo 0.1
+250.93 shot flora_round8_05_oats_walk_f01
+251.00 shot flora_round8_05_oats_walk_f02
+251.07 shot flora_round8_05_oats_walk_f03
+251.14 shot flora_round8_05_oats_walk_f04
+251.21 shot flora_round8_05_oats_walk_f05
+251.28 shot flora_round8_05_oats_walk_f06
+251.35 shot flora_round8_05_oats_walk_f07
+251.42 shot flora_round8_05_oats_walk_f08
+251.49 shot flora_round8_05_oats_walk_f09
+251.56 shot flora_round8_05_oats_walk_f10
+251.63 shot flora_round8_05_oats_walk_f11
+251.70 shot flora_round8_05_oats_walk_f12
+251.77 shot flora_round8_05_oats_walk_f13
+251.84 shot flora_round8_05_oats_walk_f14
+251.91 shot flora_round8_05_oats_walk_f15
+251.98 shot flora_round8_05_oats_walk_f16
+252.05 shot flora_round8_05_oats_walk_f17
+252.12 shot flora_round8_05_oats_walk_f18
+252.19 shot flora_round8_05_oats_walk_f19
+252.26 shot flora_round8_05_oats_walk_f20
+252.33 shot flora_round8_05_oats_walk_f21
+252.40 shot flora_round8_05_oats_walk_f22
+252.47 shot flora_round8_05_oats_walk_f23
+252.54 shot flora_round8_05_oats_walk_f24
+252.61 shot flora_round8_05_oats_walk_f25
+252.68 shot flora_round8_05_oats_walk_f26
+252.75 shot flora_round8_05_oats_walk_f27
+252.82 shot flora_round8_05_oats_walk_f28
+252.89 shot flora_round8_05_oats_walk_f29
+252.96 shot flora_round8_05_oats_walk_f30
+253.03 shot flora_round8_05_oats_walk_f31
+253.10 shot flora_round8_05_oats_walk_f32
+253.17 shot flora_round8_05_oats_walk_f33
+253.24 shot flora_round8_05_oats_walk_f34
+253.34 BSSlomo 1
+253.54 BSStop
+# ---- 05 oats, mounted
+254.04 BSCombatClear
+254.24 BSDismount
+254.64 BSAITeleportXY -106500 76400
+255.14 BSMount RidingHorse
+255.74 BSLook 180.0 -6.0
+261.24 BSWhere
+261.54 shot flora_round8_05_oats_ride_still
+262.04 BSLook 180.0 -24
+262.84 shot flora_round8_05_oats_ride_feet
+263.34 BSLook 180.0 -6.0
+263.74 BSDrive 1 0 0 9
+265.24 BSPerf 6
+272.74 BSStop
+273.24 BSWhere
+273.74 BSAITeleportXY -106500 76400
+274.14 BSMount RidingHorse
+274.74 BSLook 180.0 -6.0
+278.24 BSDrive 1 0 0 40
+279.44 BSSlomo 0.1
+279.49 shot flora_round8_05_oats_ride_f01
+279.56 shot flora_round8_05_oats_ride_f02
+279.63 shot flora_round8_05_oats_ride_f03
+279.70 shot flora_round8_05_oats_ride_f04
+279.77 shot flora_round8_05_oats_ride_f05
+279.84 shot flora_round8_05_oats_ride_f06
+279.91 shot flora_round8_05_oats_ride_f07
+279.98 shot flora_round8_05_oats_ride_f08
+280.05 shot flora_round8_05_oats_ride_f09
+280.12 shot flora_round8_05_oats_ride_f10
+280.19 shot flora_round8_05_oats_ride_f11
+280.26 shot flora_round8_05_oats_ride_f12
+280.33 shot flora_round8_05_oats_ride_f13
+280.40 shot flora_round8_05_oats_ride_f14
+280.47 shot flora_round8_05_oats_ride_f15
+280.54 shot flora_round8_05_oats_ride_f16
+280.61 shot flora_round8_05_oats_ride_f17
+280.68 shot flora_round8_05_oats_ride_f18
+280.75 shot flora_round8_05_oats_ride_f19
+280.82 shot flora_round8_05_oats_ride_f20
+280.89 shot flora_round8_05_oats_ride_f21
+280.96 shot flora_round8_05_oats_ride_f22
+281.03 shot flora_round8_05_oats_ride_f23
+281.10 shot flora_round8_05_oats_ride_f24
+281.17 shot flora_round8_05_oats_ride_f25
+281.24 shot flora_round8_05_oats_ride_f26
+281.31 shot flora_round8_05_oats_ride_f27
+281.38 shot flora_round8_05_oats_ride_f28
+281.45 shot flora_round8_05_oats_ride_f29
+281.52 shot flora_round8_05_oats_ride_f30
+281.59 shot flora_round8_05_oats_ride_f31
+281.66 shot flora_round8_05_oats_ride_f32
+281.73 shot flora_round8_05_oats_ride_f33
+281.80 shot flora_round8_05_oats_ride_f34
+281.90 BSSlomo 1
+282.10 BSStop
+# ---- the cost of the crop: the barley, mounted, three rides alike (as it is; grass.densityScale 0.6; no grass)
+# as it is
+282.60 BSDismount
+283.10 BSAITeleportXY -117200 30000
+283.60 BSMount RidingHorse
+284.20 BSLook 28.0 -6.0
+290.20 BSDrive 1 0 0 9
+291.70 BSPerf 6
+299.20 BSStop
+299.50 BSWhere
+# densityScale 0.6
+300.00 BSDismount
+300.30 grass.densityScale 0.6
+300.50 grass.FlushCache
+301.00 BSAITeleportXY -117200 30000
+301.50 BSMount RidingHorse
+302.10 BSLook 28.0 -6.0
+308.10 BSDrive 1 0 0 9
+309.60 BSPerf 6
+317.10 BSStop
+317.40 BSWhere
+317.70 grass.densityScale 1
+317.90 grass.FlushCache
+# no grass
+318.40 BSDismount
+318.70 grass.Enable 0
+318.90 grass.FlushCache
+319.40 BSAITeleportXY -117200 30000
+319.90 BSMount RidingHorse
+320.50 BSLook 28.0 -6.0
+326.50 BSDrive 1 0 0 9
+328.00 BSPerf 6
+335.50 BSStop
+335.80 BSWhere
+336.10 grass.Enable 1
+336.30 grass.FlushCache
+339.30 quit

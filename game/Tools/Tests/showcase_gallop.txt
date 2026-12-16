@@ -1,0 +1,32 @@
+# Read: every "BSGallopExpect ...: yes", the "Gallop: on/off" lines, and BSWhere along the ride (y = 42420 - 0.249 *
+0.5  BSGallopLog 1
+0.6  BSUIShow all 1
+1.0  BSDev time own
+1.2  BSDev goto -92000 42420 -14.0
+8.0  BSWhere
+9.0  BSDev mount WhiteStag
+9.1  BSLook -14 -8
+9.12 BSLook -14 -8
+9.14 BSLook -14 -8
+10.4 BSGallopExpect state ready 0
+10.5 BSDrive 1 0 0 22
+13.0 shot showcase_gallop_01_riding
+15.5 BSWhere
+15.5 BSGallopExpect speed 1100 1200
+15.6 BSGallopKey down
+17.5 BSGallopExpect state galloping 0
+18.0 BSGallopExpect speed 2200 2330
+19.0 shot showcase_gallop_02_galloping
+21.0 BSWhere
+23.5 shot showcase_gallop_03_draining
+25.4 BSGallopExpect state galloping 0
+25.9 BSGallopExpect state recovering 0
+25.9 BSGallopExpect lasted 9.9 10.1
+26.0 BSWhere
+26.2 BSGallopKey up
+28.5 shot showcase_gallop_04_recovering
+31.0 BSGallopExpect state recovering 0
+31.0 BSGallopExpect speed 1100 1200
+31.0 BSWhere
+32.6 BSStop
+34.0 quit

@@ -1,0 +1,119 @@
+# One packaged route from Login into the world. Keep the desktop player's save separate.
+#! -Person
+#! -Extra -BSSaveSlot=Test_AstraStart311
+0.50 BSUIScale 1.0
+1.00 BSSaveWipe
+48.00 BSUIExpect titlepage title
+48.30 shot build311_title
+49.10 BSUIType Lantern
+49.70 BSUIClick title.login 0.5 0.5
+52.50 BSUIClick create.panel 0.5 0.4072
+54.00 BSUIClick create.panel 0.875 0.147
+54.80 BSUIClick create.panel 0.5 0.3831
+55.80 BSUIType Tobba
+57.50 BSUIClick select.enter 0.5 0.5
+58.85 shot build311_load_02_screen
+74.00 BSLoadingExpect up no
+74.10 BSUIExpect titlepage none
+74.20 BSUIExpect body warpig_man_cl_knight
+74.30 BSDevExpect level 1
+74.50 shot build311_world
+# Walk up to Hegga, take the welcome and give it to the reeve. Visit the other F1 pages before switching heroes.
+75.00 BSNpcGoto hegga 1000
+77.80 BSNpcWalkTo hegga 250
+82.10 BSNpcKey
+83.50 shot build311_first_offer
+84.50 BSQuestYes
+85.10 BSQuestExpect the_reeves_welcome active
+86.00 BSUIKey L
+86.70 BSUIClick log 0.19 0.183
+87.30 shot build311_log
+87.80 BSUIKey L
+88.40 BSNpcGoto maera 1200
+91.30 BSNpcWalkTo maera 260
+96.00 BSNpcClick maera right
+97.10 shot build311_reeve
+98.20 BSQuestYes
+98.90 BSQuestExpect the_reeves_welcome done
+100.20 BSUIKey Escape
+101.10 BSUIKey F1
+101.80 BSDevClick Progression
+102.60 shot build311_progression
+103.00 BSDevClick Time
+103.80 shot build311_time
+104.10 BSDevClick Mobs
+104.90 shot build311_mobs
+105.40 BSDevClick Weapons
+106.20 shot build311_kits
+106.70 BSDevClick Story
+107.40 shot build311_story
+108.20 BSUIKey F1
+110.00 BSUIKey F1
+110.60 BSDevExpect panel 1
+111.00 BSDevClick Heroes
+111.60 BSDevExpect page Heroes
+112.00 BSDevClick Orc
+114.00 BSDevExpect race orc m
+114.50 BSDevClick Archer
+116.50 BSDevExpect class cl_archer
+116.80 shot build311_heroes
+117.20 BSDevClick Mounts
+117.70 BSDevExpect page Mounts
+118.30 BSDevClick Riding Horse
+121.30 BSDevExpect mount RidingHorse
+121.50 BSUIKey F1
+122.30 shot build311_rider
+122.80 BSUIKey F1
+123.50 BSDevClick Mounts
+124.00 BSDevClick On foot
+126.20 BSDevExpect mount none
+126.60 BSDevClick Places
+127.30 BSDevClick Highcrown court
+128.90 shot build311_load_03_screen
+140.00 BSDevExpect panel 0
+140.20 BSDevExpect at gate_court 5
+140.40 BSLoadingExpect up no
+140.60 BSDevExpect total 10
+140.80 shot build311_court
+# A blow fills the empty target. Kill a second, deliberately selected enemy using Quick Shot.
+141.00 BSAIClear
+141.30 BSCombatLevel 15
+141.50 BSCombatHealth 99999
+141.70 BSCombatLog 1
+141.90 BSCombatEscape
+142.00 BSCombatSpawn cr_furrow_boar -175 0
+142.80 BSCombatGather cr_furrow_boar 600
+146.80 BSCombatExpectTarget cr_furrow_boar 1
+147.00 BSCombatSpawn cr_shade_lizard 680 0
+148.20 BSCombatTargetNearest cr_shade_lizard 1000
+150.80 BSCombatExpectTarget cr_shade_lizard 0
+151.00 BSCombatTargetHealth 1
+151.30 BSCombatFaceTarget
+151.60 BSCombatUse 1
+154.30 BSCombatExpectKilled cr_shade_lizard 1
+154.50 BSCombatExpectTarget cr_furrow_boar 1
+154.70 BSCombatStatus
+155.10 shot build311_target
+156.00 BSDev reset
+156.30 BSCombatEscape
+156.50 BSCombatClear
+156.70 BSLoadingFarMoves 0
+157.00 BSTeleport 45454 -12321 7219 -27.07
+157.40 BSLook -27.07 -13
+161.50 shot build311_road
+162.00 BSTeleport -135220 48465 1308 -141.13
+162.40 BSLook -141.13 -17
+167.00 shot build311_river
+167.50 BSTeleport -138212 52173 1375 -90
+167.90 BSLook -90 -54
+172.60 shot build311_fountain
+173.10 BSUIKey F1
+173.70 BSDevClick Weapons
+174.50 BSDevClick Fill the bag
+176.90 BSBagExpect used 48
+177.30 BSUIKey F1
+178.10 BSUIKey B
+179.00 shot build311_bag
+179.60 BSUIKey B
+180.50 BSSaveWipe
+181.00 quit

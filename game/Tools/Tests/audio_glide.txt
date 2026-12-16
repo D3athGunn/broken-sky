@@ -1,0 +1,68 @@
+0.9 BSAudioMute music 1
+0.9 BSAudioMute ambience 1
+1.0 BSAudioLog 1
+1.0 BSGlideLog 1
+1.2 BSGlideGrant 1
+
+# ---- 1. From 60 m: open, cruise, dive, flare, close in the air.
+2.0 BSTeleport -9000 -9000 6092 45
+2.1 BSLook 45 -15
+2.2 BSAudioReset
+2.3 BSGlideBegin
+2.7 BSAudioExpect player.glider.open 1 1
+2.7 BSAudioExpect loop.start.glider.wind 1 1
+6.0 BSGlideStatus
+6.0 BSAudioExpectGain glider.wind 0.34 0.41
+6.0 BSAudioExpectGain glider.wind.pitch 1.04 1.08
+6.5 BSDrive 1 0 1 3
+9.3 BSGlideStatus
+9.3 BSAudioExpectGain glider.wind 0.52 0.56
+9.3 BSAudioExpectGain glider.wind.pitch 1.18 1.21
+10.0 BSDrive -1 0 -1 3
+12.8 BSGlideStatus
+12.8 BSAudioExpectGain glider.wind 0.22 0.31
+12.8 BSAudioExpectGain glider.wind.pitch 0.95 1.0
+13.5 BSGlideEnd
+13.8 BSAudioExpect player.glider.furl 1 1
+14.3 BSAudioExpectGain glider.wind 0 0
+14.3 BSAudioExpect loop.stop.glider.wind 1 1
+# He falls the rest of the way: that landing is a fall's, the hero's own thud.
+19.0 BSAudioExpect player.hero.land 1 1
+19.0 BSAudioExpect player.glider.land 0 0
+19.1 BSWhere
+
+# ---- 2. From 12 m: open, a short dive, and down onto the floor: the glider's landing, and the wing furls after it.
+20.0 BSTeleport -6000 -6000 1292 45
+20.1 BSLook 45 -15
+20.2 BSAudioReset
+20.3 BSGlideBegin
+21.0 BSDrive 1 0 0 1.2
+34.0 BSGlideStatus
+34.0 BSGlideExpect gliding 0
+34.0 BSGlideExpect ended landed
+34.1 BSAudioExpect player.glider.open 1 1
+34.1 BSAudioExpect player.glider.land 1 1
+34.1 BSAudioExpect player.hero.land 0 0
+34.1 BSAudioExpect player.glider.furl 1 1
+34.1 BSAudioExpect loop.stop.glider.wind 1 1
+34.1 BSAudioExpect out.missing 0 0
+34.1 BSAudioExpect out.unknown 0 0
+34.2 BSAudioStatus
+
+# ---- 3. To listen to: a flight from 25 m with the music and the air on (the glide's theme follows the place's rule:
+# the place's theme fades over six seconds, a few seconds of air alone, then the glide's).
+35.0 BSAudioMute music 0
+35.0 BSAudioMute ambience 0
+35.1 BSAudioLog 0
+35.5 BSTeleport -9000 -9000 2592 45
+35.6 BSLook 45 -15
+35.7 BSAudioReset
+35.8 BSAudioRecord 24
+36.3 BSGlideBegin
+40.3 BSDrive 1 0 0 2.5
+43.3 BSDrive -1 0 0 2
+56.0 BSGlideStatus
+56.1 BSAudioExpect player.glider.land 1 1
+56.2 BSAudioStatus
+57.5 BSAudioRecordStop audio_glide_flight
+59.5 quit

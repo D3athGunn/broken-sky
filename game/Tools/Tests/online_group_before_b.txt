@@ -1,0 +1,15 @@
+# Online, G's "before" pictures: the SECOND client's script (Vaenor, knight). See online_group_before_a.txt.
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+3.10 BSDev time noon
+8.00 BSNetPlace -60360 34440 ground 0
+9.00 BSLook 0 -12
+20.00 BSNetStartTogether 3
+32.00 BSUISay /accept
+36.00 BSNetStartTogether 3
+39.00 BSUISay "/p Wait for me, I am coming."
+50.00 BSNetStartTogether 3
+60.00 BSNetStartTogether 3
+66.00 BSNetStartTogether 3
+67.00 quit

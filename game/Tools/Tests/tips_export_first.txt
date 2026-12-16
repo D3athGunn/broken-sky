@@ -1,0 +1,31 @@
+# Items-001 point 3: the tooltips in English. The text of every item's tooltip and every skill's of each class, as
+# BSTipExport writes it (Saved/Rounds/tips_<class>_<language>.md), in English; the second language's comes from
+# tips_export_second.txt, the same test with the second language. Tools/Items/tooltips.py lays the two side by side.
+# Pictures of a draught, a weapon and a skill tooltip in the bag and on the bar. 3 pictures. About 15 seconds.
+# Run: python Tools/run_batch.py --name tips_export_first --test tips_export_first
+1.0 BSTeleport 3000 -3000 100 180
+1.2 BSCombatLevel 10
+1.5 BSCombatClass cl_knight
+2.0 BSTipExport tips
+2.3 BSCombatClass cl_archer
+2.6 BSTipExport tips
+2.9 BSCombatClass cl_mage
+3.2 BSTipExport tips
+3.5 BSCombatClass cl_mender
+3.8 BSTipExport tips
+4.1 BSCombatClass cl_skirmisher
+4.4 BSTipExport tips
+4.8 BSCombatClass cl_knight
+5.0 BSBagGive it_minor_mending_draught 2
+5.1 BSBagGive it_emberwing_blade 1
+5.5 BSUIWindow bag 1
+6.0 BSUIHover bag 0.15 0.272
+6.8 shot tips_export_first_01_bag_slot1
+7.2 BSUIHover bag 0.325 0.272
+8.0 shot tips_export_first_02_bag_slot2
+8.4 BSUIHover off 0 0
+8.5 BSUIWindow bag 0
+8.8 BSUIHover actionbar 0.1365 0.421
+9.6 shot tips_export_first_03_skill
+10.0 BSUIHover off 0 0
+10.5 quit

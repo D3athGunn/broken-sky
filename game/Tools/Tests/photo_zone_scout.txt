@@ -1,0 +1,272 @@
+0.5 BSUIScale 1.0
+# ---- 07 Dawnglade's square: the fountain's five hands and the people round it
+3.00 BSPhotoFreeze 0
+3.05 BSStop
+3.10 BSAITeleportXY -138150 52250
+3.30 BSAIFace 235
+3.40 BSPhotoCam -137450 52850 1351 226 0 0 40
+4.10 BSAIGather
+8.60 BSPhotoFreeze 1
+8.90 BSWhere
+9.10 BSPhotoCam -137450 52850 1351 226 0 0 40
+9.20 BSPhotoLookAt -138500 51750 1431 0.60 0.50
+9.30 BSPhotoDof 0 2.8 36
+9.60 BSPhotoShot photo_scout_07_a 1.2 1920
+13.40 BSPhotoCam -138350 53400 1351 -90 0 0 45
+13.50 BSPhotoLookAt -138500 51750 1431 0.58 0.55
+13.60 BSPhotoDof 0 2.8 36
+13.90 BSPhotoShot photo_scout_07_b 1.2 1920
+17.70 BSPhotoCam -138000 52300 1261 226 0 0 55
+17.80 BSPhotoLookAt -138500 51750 1501 0.60 0.42
+17.90 BSPhotoDof 0 2.8 36
+18.20 BSPhotoShot photo_scout_07_c 1.2 1920
+# ---- 05 The mill stream and the Stream Bridge at Dawnglade in the low sun
+21.80 BSPhotoFreeze 0
+21.85 BSStop
+21.90 BSAITeleportXY -132750 52570
+22.10 BSAIFace -8
+22.20 BSPhotoCam -130300 54500 697 230 0 0 45
+25.90 BSDrive 0.27 0 0 3
+27.40 BSPhotoFreeze 1
+27.70 BSWhere
+27.90 BSPhotoCam -130300 54500 697 230 0 0 45
+28.00 BSPhotoLookAt -132000 52500 1020 0.48 0.50
+28.10 BSPhotoDof 0 2.8 36
+28.40 BSPhotoShot photo_scout_05_a 1.2 1920
+32.20 BSPhotoCam -129300 55500 651 230 0 0 28
+32.30 BSPhotoLookAt -132000 52500 1050 0.45 0.52
+32.40 BSPhotoDof 0 2.8 36
+32.70 BSPhotoShot photo_scout_05_b 1.2 1920
+36.50 BSPhotoCam -133500 50600 1068 51 0 0 45
+36.60 BSPhotoLookAt -132000 52500 1000 0.55 0.58
+36.70 BSPhotoDof 0 2.8 36
+37.00 BSPhotoShot photo_scout_05_c 1.2 1920
+# ---- 10 A fight in the barley field at a skill's best moment: the mage's Falling Shard over three boars
+40.60 BSPhotoFreeze 0
+40.65 BSStop
+40.70 BSCombatClear
+40.80 BSTeleport -115000 30500 2200 97
+41.00 BSCombatLevel 4
+41.10 BSCombatClass cl_mage
+41.20 BSCombatHealth 999
+41.30 BSPhotoCamLooking 67 -3 650 55 300
+42.70 BSCombatSpawn cr_furrow_boar 800 -200
+42.80 BSCombatSpawn cr_furrow_boar 800 0
+42.90 BSCombatSpawn cr_furrow_boar 800 200
+44.10 BSCombatTargetNearest cr_furrow_boar 3000
+44.20 BSCombatFaceTarget
+44.50 BSCombatUse 2
+44.50 BSPhotoFreezeIn 1.13
+44.52 BSCombatAuto 0
+46.60 BSWhere
+46.80 BSPhotoCamLooking 67 -3 650 55 300
+46.90 BSPhotoLookAtHero 20 0.24 0.52
+47.00 BSPhotoDof 0 2.8 36
+47.30 BSPhotoShot photo_scout_10_a 1.2 1920
+51.10 BSPhotoCamLooking 7 -5 1300 55 400
+51.20 BSPhotoDof 0 2.8 36
+51.50 BSPhotoShot photo_scout_10_b 1.2 1920
+55.30 BSPhotoCamLooking 70 4 600 60 300
+55.40 BSPhotoLookAtHero 20 0.22 0.50
+55.50 BSPhotoDof 0 2.8 36
+55.80 BSPhotoShot photo_scout_10_c 1.2 1920
+59.40 BSPhotoFreeze 0
+59.50 BSCombatClear
+59.60 BSCombatClass cl_knight
+59.70 BSCombatDesignCamps
+# ---- 06 The Long Look's ledge with the hero looking at Highcrown
+60.20 BSPhotoFreeze 0
+60.25 BSStop
+60.30 BSAITeleportXY -89300 -45300
+60.50 BSAIFace 3
+60.60 BSPhotoCamLooking -10.7 -8 550 35 0
+60.80 BSPhotoHeroLook 100000 -41000 22000
+60.90 BSGear class 1
+64.60 BSPhotoPose Look 1.0
+66.40 BSWhere
+66.60 BSPhotoCamLooking -10.7 -8 550 35 0
+66.70 BSPhotoLookAt 100000 -41000 20500 0.64 0.40
+66.80 BSPhotoDof 0 2.8 36
+67.10 BSPhotoShot photo_scout_06_a 1.2 1920
+70.90 BSPhotoCamLooking -14 -5 330 40 0
+71.00 BSPhotoLookAt 100000 -41000 20500 0.66 0.40
+71.10 BSPhotoDof 0 2.8 36
+71.40 BSPhotoShot photo_scout_06_b 1.2 1920
+75.20 BSPhotoCamLooking -6 -14 1700 38 0
+75.30 BSPhotoLookAt 100000 -41000 20500 0.60 0.28
+75.40 BSPhotoDof 0 2.8 36
+75.70 BSPhotoShot photo_scout_06_c 1.2 1920
+# ---- 12 The hero close, three quarters from the front, with the zone behind (on the Long Look, Highcrown behind him)
+79.30 BSPhotoFreeze 0
+79.35 BSStop
+79.40 BSPhotoHeroLook 0 0 0
+79.50 BSAITeleportXY -89300 -45300
+79.60 BSAIFace 150
+79.70 BSGear class 0
+79.80 BSPhotoCamLooking 8 -2 420 30 0
+83.40 BSPhotoFreeze 1
+83.70 BSWhere
+83.90 BSPhotoCamLooking 8 -2 420 30 0
+84.00 BSPhotoLookAtHero 40 0.36 0.55
+84.10 BSPhotoDof -1 4 36
+84.40 BSPhotoShot photo_scout_12_a 1.2 1920
+88.20 BSPhotoCamLooking 14 0 380 40 0
+88.30 BSPhotoLookAtHero 30 0.64 0.55
+88.40 BSPhotoDof -1 4 36
+88.70 BSPhotoShot photo_scout_12_b 1.2 1920
+92.50 BSPhotoCamLooking -4 4 300 45 0
+92.60 BSPhotoLookAtHero 45 0.38 0.50
+92.70 BSPhotoDof -1 2.8 36
+93.00 BSPhotoShot photo_scout_12_c 1.2 1920
+# ---- 03 The Great Fall from the Riftway, the hero small before it (on the crag beside Kestrel Watch)
+96.60 BSPhotoFreeze 0
+96.65 BSStop
+96.70 BSCombatClear
+96.80 BSAITeleportXY 1500 22000
+96.90 BSAIFace -23
+97.00 BSPhotoCam -600 23350 6950 -23 0 0 48
+102.20 BSPhotoFreeze 1
+102.50 BSWhere
+102.70 BSPhotoCam -600 23350 6950 -23 0 0 48
+102.80 BSPhotoLookAt 72700 -8100 3000 0.60 0.47
+102.90 BSPhotoDof 0 2.8 36
+103.20 BSPhotoShot photo_scout_03_a 1.2 1920
+107.00 BSPhotoCam -900 23600 7200 -23 0 0 34
+107.10 BSPhotoLookAt 72700 -8100 3000 0.64 0.36
+107.20 BSPhotoDof 0 2.8 36
+107.50 BSPhotoShot photo_scout_03_b 1.2 1920
+111.30 BSPhotoCam 300 22600 6623 -23 0 0 60
+111.40 BSPhotoLookAt 72700 -8100 3000 0.62 0.47
+111.50 BSPhotoDof 0 2.8 36
+111.80 BSPhotoShot photo_scout_03_c 1.2 1920
+115.40 BSPhotoFreeze 0
+115.50 BSCombatDesignCamps
+# ---- 08 The Lantern Wood's path: the foot of the Skysteps, the hero walking in
+116.20 BSPhotoFreeze 0
+116.25 BSStop
+116.30 BSAITeleportXY 37600 -8300
+116.50 BSAIFace -27
+116.60 BSPhotoCam 36300 -7650 5115 -27 0 0 45
+120.30 BSDrive 0.27 0 0 3
+121.80 BSPhotoFreeze 1
+122.10 BSWhere
+122.30 BSPhotoCam 36300 -7650 5115 -27 0 0 45
+122.40 BSPhotoLookAtHero 20 0.45 0.60
+122.50 BSPhotoDof 0 2.8 36
+122.80 BSPhotoShot photo_scout_08_a 1.2 1920
+126.60 BSPhotoCam 35800 -6900 5161 -27 0 0 60
+126.70 BSPhotoLookAt 40115 -9592 5941 0.50 0.45
+126.80 BSPhotoDof 0 2.8 36
+127.10 BSPhotoShot photo_scout_08_b 1.2 1920
+130.90 BSPhotoCam 37000 -8000 5130 -27 0 0 40
+131.00 BSPhotoLookAtHero 20 0.40 0.60
+131.10 BSPhotoDof 0 2.8 36
+131.40 BSPhotoShot photo_scout_08_c 1.2 1920
+# ---- 04 The Great Fall from the rift's floor
+135.00 BSPhotoFreeze 0
+135.05 BSStop
+135.10 BSAITeleportXY 51548 5370
+135.30 BSAIFace -33
+135.40 BSPhotoCam 50700 5900 -9270 -33 20 0 75
+140.60 BSPhotoFreeze 1
+140.90 BSWhere
+141.10 BSPhotoCam 50700 5900 -9270 -33 20 0 90
+141.20 BSPhotoLookAt 72700 -8100 3000 0.42 0.39
+141.30 BSPhotoDof 0 2.8 36
+141.60 BSPhotoShot photo_scout_04_a 1.2 1920
+145.40 BSPhotoCam 48000 7200 -9245 -33 15 0 80
+145.50 BSPhotoLookAt 72700 -8100 3000 0.45 0.40
+145.60 BSPhotoDof 0 2.8 36
+145.90 BSPhotoShot photo_scout_04_b 1.2 1920
+149.70 BSPhotoCam 56400 2600 -9319 -33 25 0 95
+149.80 BSPhotoLookAt 72700 -8100 3000 0.45 0.42
+149.90 BSPhotoDof 0 2.8 36
+150.20 BSPhotoShot photo_scout_04_c 1.2 1920
+# ---- 09 The Falls Bridge over the Crownwater, a rider galloping across to the city
+153.80 BSPhotoFreeze 0
+153.85 BSStop
+153.90 BSAITeleportXY 70300 -36460
+154.10 BSAIFace -6
+154.20 BSPhotoCam 70800 -33200 16940 -56 0 0 42
+154.70 BSMount RidingHorse
+156.90 BSDrive 1 0 0 5
+156.90 BSPhotoFreezeIn 3.3
+161.00 BSWhere
+161.20 BSPhotoCam 70800 -33200 16940 -56 0 0 42
+161.30 BSPhotoLookAtHero 0 0.42 0.45
+161.40 BSPhotoDof 0 2.8 36
+161.70 BSPhotoShot photo_scout_09_a 1.2 1920
+165.50 BSPhotoCam 71700 -34300 16670 -56 0 0 55
+165.60 BSPhotoLookAtHero 0 0.45 0.38
+165.70 BSPhotoDof 0 2.8 36
+166.00 BSPhotoShot photo_scout_09_b 1.2 1920
+169.80 BSPhotoCam 70300 -33900 17682 -56 0 0 40
+169.90 BSPhotoLookAtHero 0 0.50 0.50
+170.00 BSPhotoDof 0 2.8 36
+170.30 BSPhotoShot photo_scout_09_c 1.2 1920
+# ---- 01 A rider coming through Highcrown's gate at a gallop
+173.90 BSPhotoFreeze 0
+173.95 BSStop
+174.20 BSTeleport 86800 -37250 17500 180
+174.40 BSPhotoCam 80900 -37050 17358 -3 0 0 40
+174.90 BSMount RidingHorse
+177.50 BSDrive 1 0 0 6
+177.50 BSPhotoFreezeIn 4.6
+183.10 BSWhere
+183.30 BSPhotoCam 80900 -37050 17358 -3 0 0 40
+183.40 BSPhotoLookAtHero 30 0.42 0.40
+183.50 BSPhotoDof 0 2.8 36
+183.80 BSPhotoShot photo_scout_01_a 1.2 1920
+187.60 BSPhotoCam 79600 -37450 17537 5 0 0 28
+187.70 BSPhotoLookAtHero 60 0.55 0.60
+187.80 BSPhotoDof 0 2.8 36
+188.10 BSPhotoShot photo_scout_01_b 1.2 1920
+191.90 BSPhotoCam 80900 -36500 17598 -30 0 0 45
+192.00 BSPhotoLookAtHero 0 0.45 0.60
+192.10 BSPhotoDof 0 2.8 36
+192.40 BSPhotoShot photo_scout_01_c 1.2 1920
+# ---- 02 Highcrown's gate from the Falls Bridge with its banners (the rider of the still before is on the gate road)
+196.30 BSWhere
+196.50 BSPhotoCam 76600 -37250 17480 0 0 0 40
+196.60 BSPhotoLookAt 84000 -37250 18000 0.50 0.66
+196.70 BSPhotoDof 0 2.8 36
+197.00 BSPhotoShot photo_scout_02_a 1.2 1920
+200.80 BSPhotoCam 74300 -36870 17500 0 0 0 20
+200.90 BSPhotoLookAt 84000 -37250 18100 0.58 0.55
+201.00 BSPhotoDof 0 2.8 36
+201.30 BSPhotoShot photo_scout_02_b 1.2 1920
+205.10 BSPhotoCam 78300 -38500 17505 12 0 0 40
+205.20 BSPhotoLookAt 84000 -37250 18000 0.60 0.50
+205.30 BSPhotoDof 0 2.8 36
+205.60 BSPhotoShot photo_scout_02_c 1.2 1920
+# ---- 11 A glider over the plateau's rim with the plain below (the glide home from the Leap)
+209.20 BSPhotoFreeze 0
+209.25 BSStop
+209.30 BSDismount
+209.50 BSGlideGrant 1
+211.30 BSTeleport 82064 -42826 20652 164.5
+211.60 BSPhotoOff
+212.80 BSGlideBegin
+212.80 BSPhotoFreezeIn 16.5
+212.90 BSDrive 1 0 0 3.2
+216.90 BSGlideHome
+230.00 BSWhere
+230.20 BSPhotoCamLooking 15 -8 900 35 0
+230.30 BSPhotoLookAtHero 0 0.35 0.62
+230.40 BSPhotoDof 0 2.8 36
+230.70 BSPhotoShot photo_scout_11_a 1.2 1920
+234.50 BSPhotoCamLooking 200 -15 700 50 0
+234.60 BSPhotoLookAtHero 0 0.50 0.62
+234.70 BSPhotoDof 0 2.8 36
+235.00 BSPhotoShot photo_scout_11_b 1.2 1920
+238.80 BSPhotoCamLooking 90 -8 600 45 0
+238.90 BSPhotoLookAtHero 0 0.38 0.42
+239.00 BSPhotoDof 0 2.8 36
+239.30 BSPhotoShot photo_scout_11_c 1.2 1920
+# ---- the end: the hero's own camera, time runs, nothing left behind
+242.90 BSPhotoExpect stills 36
+243.10 BSPhotoOff
+243.50 BSPhotoExpect camera off
+243.60 BSPhotoExpect time runs
+243.70 BSPhotoExpect clean yes
+244.40 quit

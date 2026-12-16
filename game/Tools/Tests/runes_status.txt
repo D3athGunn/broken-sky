@@ -1,0 +1,29 @@
+# L_Zone. Check all four types against their rule multipliers and the common status list.
+0.5 BSCombatSaving 0
+1.5 BSRuneGo rune_stag_meadow 2.4
+8.4 BSRuneExpect inlevel 10
+8.6 BSRuneExpect unblessed 1
+9 BSRuneExpect prompt 1
+10 BSNpcKey
+10.5 BSRuneExpect has vigour
+10.6 BSRuneExpect effect vigour,10
+10.7 BSCombatExpectStatus player vigour 550 600
+11.1 BSNpcKey
+11.7 BSRuneExpect refused resting,1
+12 BSRuneGo rune_hewnwood_edge 2.4
+18 BSRuneExpect prompt 1
+18.4 BSNpcKey
+18.8 BSRuneExpect effect might,5
+19 BSCombatExpectStatus player might 550 600
+20 BSRuneGo rune_lantern_wood 2.4
+26 BSRuneExpect prompt 1
+26.4 BSNpcKey
+26.9 BSRuneExpect effect insight,10
+27 BSCombatExpectStatus player insight 550 600
+28 BSRuneGo rune_east_wood 2.4
+34 BSRuneExpect prompt 1
+34.4 BSNpcKey
+34.9 BSRuneExpect effect warding,-10
+35 BSCombatExpectStatus player warding 550 600
+35.5 BSCombatStatus
+36 quit

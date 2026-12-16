@@ -1,0 +1,49 @@
+# Read: python Tools/Effects/life_seen.py <log> Saved/Tests <out> --tiles z9b2_mooring_1 --tiles z9b2_plain_3; the BSPerf lines in pairs.
+1.00 BSVfxLog 1
+# ---- A. Gate Court, looking up at the High Mooring.
+2.00 BSAITeleportXY 86300 -37828
+2.20 BSLook 36 26
+2.40 BSVfxWorld 1
+14.00 BSVfxLife
+14.20 BSVfxLifeProbe z9b2_mooring_1 80
+14.20 shot z9b2_mooring_1
+16.20 BSVfxLifeProbe z9b2_mooring_2 80
+16.20 shot z9b2_mooring_2
+18.20 BSVfxLifeProbe z9b2_mooring_3 80
+18.20 shot z9b2_mooring_3
+# ---- B. The plain at the Riftway meadow, looking a little up: the flock crosses within 50 m every 30 s.
+19.00 BSTeleport -60000 34500 3222 -11.7
+19.20 BSLook -11.7 8
+19.40 BSVfxWorld 1
+26.00 BSVfxLifeProbe z9b2_plain_1 80
+26.00 shot z9b2_plain_1
+29.00 BSVfxLifeProbe z9b2_plain_2 80
+29.00 shot z9b2_plain_2
+32.00 BSVfxLifeProbe z9b2_plain_3 80
+32.00 shot z9b2_plain_3
+35.00 BSVfxLifeProbe z9b2_plain_4 80
+35.00 shot z9b2_plain_4
+38.00 BSVfxLifeProbe z9b2_plain_5 80
+38.00 shot z9b2_plain_5
+41.00 BSVfxLifeProbe z9b2_plain_6 80
+41.00 shot z9b2_plain_6
+44.00 BSVfxLifeProbe z9b2_plain_7 80
+44.00 shot z9b2_plain_7
+47.00 BSVfxLifeProbe z9b2_plain_8 80
+47.00 shot z9b2_plain_8
+48.00 BSVfxLife
+# ---- C. The Barley Field: the frame with small life on and off.
+49.00 BSTeleport -115000 30500 2130 97
+49.20 BSLook 97 -7
+49.40 BSVfxWorld 1
+60.00 BSVfxLife
+60.20 BSVfxLifeProbe z9b2_barley_1 80
+60.20 shot z9b2_barley_1
+61.00 BSVfxWorld 1
+61.10 BSPerf 8
+69.50 BSVfxWorld
+69.60 BSVfxLifeOn 0
+70.00 BSPerf 8
+78.50 BSVfxLifeOn 1
+78.70 BSVfxLife
+78.90 quit

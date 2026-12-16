@@ -1,0 +1,35 @@
+# Sound in the zone: the hero's steps on the real ground of Dawnglade's square and of the Riftway, the horse on the
+# road, the AI players of the square in earshot. About 50 seconds on L_Zone.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_zone.txt -Map /Game/BrokenSky/Maps/L_Zone -TimeoutSeconds 480 [-Sound]
+# Read the BSAudioSurface lines: before Tools/Audio/ue_setup_surfaces.py has run in the editor the Landscape says
+# nothing about itself ("no surface type and no name rule ... DefaultPhysicalMaterial") and every step on it is a
+# guess (dirt); after it they name PM_Grass, PM_Dirt or PM_Stone. surface.guessed tells how many steps were guesses.
+6.0 BSWhere
+6.1 BSAudioStatus
+6.2 BSAudioSurface
+6.5 BSAudioReset
+# across the square at a run, 5 s
+7.0 BSDrive 1 0 0 5
+12.5 BSAudioSurface
+12.6 BSWhere
+12.7 BSAudioStatus
+12.8 BSAudioExpect player.hero.step 14 19
+# 15 s among the square's people
+13.0 BSAINear 3200
+28.0 BSAudioStatus
+28.1 BSAudioExpect ai.hero.step 1 100000
+# the Riftway: on the road, then beside it on the grass
+29.0 BSTeleport -60000 34500 3225 -11.7
+30.0 BSAudioSurface
+30.2 BSAudioReset
+30.5 BSMount RidingHorse
+33.0 BSDrive 1 0 0 6
+39.5 BSAudioSurface
+39.6 BSWhere
+39.7 BSAudioExpect falls.player.gallop 30 52
+40.0 BSDismount
+42.5 BSDrive 0 1 0 4
+47.0 BSAudioSurface
+47.1 BSAudioStatus
+47.5 shot audio_zone_01_beside_the_riftway
+49.5 quit

@@ -1,0 +1,97 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+1.7 BSUIDebug 1
+1.8 BSCombatLog 1
+2.8 BSSaveDump
+# The saved hero continues: every count as he left it, the baskets, the shards, the lamb to be called again.
+2.9 BSQuestExpectCount know_your_neighbours o1 1
+3.0 BSQuestExpectCount know_your_neighbours o2 1
+3.1 BSQuestExpectCount know_your_neighbours o3 0
+3.2 BSQuestExpectCount what_the_sky_dropped o1 2
+3.3 BSQuestExpectCount supper_round o1 1
+3.4 BSQuestExpectCount supper_round o2 0
+3.5 BSQuestExpectCount home_before_dark o1 1
+3.6 BSQuestExpectCount furrows_and_tusks o1 2
+3.7 BSQuestExpectShown know_your_neighbours active
+3.8 BSQuestExpectShown what_the_sky_dropped active
+3.9 BSQuestExpectShown supper_round active
+4.0 BSQuestExpectShown home_before_dark active
+4.1 BSQuestExpectShown furrows_and_tusks active
+4.2 BSQuestExpectItem it_supper_basket 2
+4.3 BSQuestExpectItem it_sky_shard 2
+4.5 BSQuestObjects 0
+# Each goes on from where it was: the shards, the baskets, the greetings, the lamb called again and led home.
+5.1 BSUITarget none
+5.3 BSQuestGoto ob_sky_shard 3 130 0
+7.3 BSQuestUse
+7.9 BSUITarget none
+8.1 BSQuestGoto ob_sky_shard 4 130 0
+10.1 BSQuestUse
+10.7 BSUITarget none
+10.9 BSQuestGoto ob_sky_shard 5 130 0
+12.9 BSQuestUse
+13.5 BSQuestExpectShown what_the_sky_dropped ready
+14.3 BSNpcGoto kazrith 800
+16.5 BSNpcWalkTo kazrith 250
+19.8 BSNpcTalk kazrith
+20.8 BSQuestExpectShown what_the_sky_dropped ready
+20.9 BSQuestExpectSaid kazrith what_the_sky_dropped completion
+21.5 BSQuestYes
+21.9 BSQuestExpect what_the_sky_dropped done
+22.5 BSQuestExpectShown what_the_sky_dropped done
+22.6 BSQuestExpectSilver 6
+22.7 BSQuestExpectItem it_shard_charm 1
+22.8 BSUIState
+22.9 BSQuestDone what_the_sky_dropped
+23.7 BSNpcGoto dursh 250
+25.9 BSNpcWalkTo dursh 250
+27.9 BSNpcTalk dursh
+28.9 BSQuestExpectCount supper_round o2 1
+29.7 BSNpcGoto haathek 500
+31.9 BSNpcWalkTo haathek 250
+34.5 BSNpcTalk haathek
+35.4 BSNpcGoto yrvane 500
+37.5 BSNpcWalkTo yrvane 250
+40.2 BSNpcTalk yrvane
+41.2 BSQuestExpectShown know_your_neighbours ready
+42.0 BSNpcGoto maera 800
+44.2 BSNpcWalkTo maera 250
+47.4 BSNpcTalk maera
+48.4 BSQuestExpectShown know_your_neighbours ready
+48.5 BSQuestExpectSaid maera know_your_neighbours completion
+49.1 BSQuestYes
+49.5 BSQuestExpect know_your_neighbours done
+50.1 BSQuestExpectShown know_your_neighbours done
+50.2 BSQuestExpectSilver 11
+50.3 BSQuestExpectItem it_travellers_pack 1
+50.4 BSUIState
+50.5 BSQuestDone know_your_neighbours
+50.7 BSQuestNo
+51.3 BSUITarget none
+51.5 BSQuestGoto cr_lost_lamb 1 150 0
+53.3 BSLook 35 -22
+53.7 shot quests_comb_save_2_01_the_lamb_after_the_save
+54.1 BSQuestUse
+54.7 BSQuestObjects 0
+55.1 BSNpcWalkTo uumek 300
+83.1 BSNpcWalkTo uumek 40000
+91.7 BSQuestObjects 0
+92.1 BSNpcWalkTo uumek 300
+133.1 BSQuestObjects 0
+133.5 BSQuestExpectShown home_before_dark ready
+133.7 BSNpcTalk uumek
+134.7 BSQuestExpectShown home_before_dark ready
+134.8 BSQuestExpectSaid uumek home_before_dark completion
+135.4 BSQuestYes
+135.8 BSQuestExpect home_before_dark done
+136.4 BSQuestExpectShown home_before_dark done
+136.5 BSQuestExpectSilver 17
+136.6 BSQuestExpectItem it_fieldhands_gloves 1
+136.7 BSUIState
+136.8 BSQuestDone home_before_dark
+137.2 BSSaveWipe
+137.8 BSQuestStatus 1
+138.2 quit

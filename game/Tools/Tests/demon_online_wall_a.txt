@@ -1,0 +1,106 @@
+# Run: pwsh -File Tools/Online/run_online.ps1 -Test demon_online_wall -Port 7793
+2.00 EnableCheats
+# (60 frames a second at the most, as on a player's screen. Without a window the game made 430, and with 200 ms of delay each
+# way that is more moves on their way than the engine keeps, 96: it dropped them, and after the server's word he stood 44 cm
+# back; 13 Dec 2026.)
+2.20 t.MaxFPS 60
+3.00 BSNetWatch 0
+20.00 BSDemonSet 31 0 0
+21.00 BSNetPlace -81647 -8136 ground 300
+40.00 BSDemonExpect stones 5
+40.20 BSDemonWallServer 1
+40.50 BSDemonUse
+41.00 BSDemonWait 1 0 60
+41.20 BSDemonExpect inarena 1
+# ---- 2. while he kneels and rises
+41.50 BSNetPlace -108015 -104232 ground 100
+42.70 BSDemonWall 1
+42.80 BSDrive 1 0 0 3.0
+43.90 BSJump
+44.60 BSJump
+45.40 BSDemonWall 0
+45.42 BSDemonExpect wall -1,3
+45.44 BSDemonExpect wallpress 30
+45.46 BSDemonExpect wallback 3
+45.48 BSDemonExpect wallfeet -6,150
+45.50 BSDemonExpect inarena 1
+45.80 BSNetPlace -105550 -106300 ground 0
+47.00 BSDemonWall 1
+47.10 BSDrive 1 0 0 3.0
+48.20 BSJump
+48.90 BSJump
+49.50 BSNetSee pressed_on_the_wall who=Saelis x_over=-105158 x_under=-105103 y_over=-106380 y_under=-106220
+49.70 BSDemonWall 0
+49.72 BSDemonExpect wall -1,3
+49.74 BSDemonExpect wallpress 30
+49.76 BSDemonExpect wallback 3
+49.78 BSDemonExpect wallfeet -6,150
+49.80 BSDemonExpect inarena 1
+49.90 BSNetShot demon_online_wall_a1_pressed
+# ---- 3. the fight begins: he is killed at once; after his fall
+50.20 BSDemonWaitPhase fighting 60
+50.22 BSDemonHealth 0
+50.42 BSDemonWaitPhase gone 60
+50.72 BSDemonChoose 0
+56.72 BSDemonExpect inarena 1
+57.02 BSNetPlace -109718 -106665 ground 190
+58.22 BSDemonWall 1
+58.32 BSDrive 1 0 0 3.0
+59.42 BSJump
+60.12 BSJump
+60.92 BSDemonWall 0
+60.94 BSDemonExpect wall -1,3
+60.96 BSDemonExpect wallpress 30
+60.98 BSDemonExpect wallback 3
+61.00 BSDemonExpect wallfeet -6,150
+61.02 BSDemonExpect inarena 1
+61.32 BSNetPlace -107285 -108368 ground 280
+62.52 BSDemonWall 1
+62.62 BSDrive 1 0 0 3.0
+63.72 BSJump
+64.42 BSJump
+65.22 BSDemonWall 0
+65.24 BSDemonExpect wall -1,3
+65.26 BSDemonExpect wallpress 30
+65.28 BSDemonExpect wallback 3
+65.30 BSDemonExpect wallfeet -6,150
+65.32 BSDemonExpect inarena 1
+65.62 BSNetPlace -106214 -104767 ground 46.875
+66.82 BSDemonWall 1
+66.92 BSDrive 1 0 0 3.0
+68.02 BSJump
+68.72 BSJump
+69.52 BSDemonWall 0
+69.54 BSDemonExpect wall -1,3
+69.56 BSDemonExpect wallpress 30
+69.58 BSDemonExpect wallback 3
+69.60 BSDemonExpect wallfeet -6,150
+69.62 BSDemonExpect inarena 1
+69.92 BSNetPlace -109259 -104950 ground 195
+71.12 BSDemonWall 1
+71.22 BSDrive 1 0 0 3.0
+72.32 BSJump
+73.02 BSJump
+73.82 BSDemonWall 0
+73.84 BSDemonExpect wall -1,3
+73.86 BSDemonExpect wallpress 30
+73.88 BSDemonExpect wallback 3
+73.90 BSDemonExpect wallfeet -6,150
+73.92 BSDemonExpect inarena 1
+74.02 BSNetShot demon_online_wall_a2_after
+# (thrown straight out, 12 m and 25 m: the server launches his body, as a blow's knockback does. Whether that launch
+#  reaches this client is the knockback's own online path, not the wall's: this machine took it only after the
+#  server's guard had refused his report as "apart" (the server had him thrown, this machine did not; 4 runs of 7);
+#  in the other 3 this machine never moved him. So what is asked here is the wall's part: on this machine he is never
+#  past its face, and never outside the arena.)
+74.32 BSNetPlace -108912 -108102 ground 235
+75.52 BSDemonWall 1
+75.62 BSDemonThrow 1200 1
+77.22 BSDemonThrow 2500 1
+79.02 BSDemonWall 0
+79.04 BSDemonExpect wall -1,2600
+79.06 BSDemonExpect wallfeet -6,80
+79.08 BSDemonExpect inarena 1
+# ---- 4. the server's own word of what it saw
+79.38 BSDemonWallServer 0
+80.88 quit

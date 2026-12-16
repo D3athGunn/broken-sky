@@ -1,0 +1,88 @@
+# The places that breathe (piece 4), each stood up by hand: a chimney, the forge, a campfire, a fountain's jet and its spill, the beacon
+# from its foot and from 300 m. L_Dev, about 32 s.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_places.txt -Width 1920 -Height 1080 -TimeoutSeconds 420
+# Read: "BSVfxPlaces:" names each with "found" and its level; "BSVfxWorldExpect places" must end in "yes"; the BSVfxWorld line's
+# "pieces now ... peak" is what they cost in quads, all eight at once.
+# Written by Tools/Effects/make_world_tests.py.
+1.0 BSVfxLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 180 -8
+2.00 BSVfxWorld 1
+2.10 BSVfxStand place_chimney 600 -2400 350 14000
+2.10 BSVfxStand place_forge 600 -1200 110 14000
+2.10 BSVfxStand place_campfire 600 0 0 14000
+2.10 BSVfxStand place_fountain_jet 600 1200 120 14000
+2.10 BSVfxStand place_fountain_spill 600 2400 330 14000
+2.10 BSVfxStand place_fountain_basin 550 2400 100 14000
+# ---- The beacon 21 m off and 11 m up (as from the foot of Kestrel Watch), and a second one 300 m off and 20 m up (as from the road).
+2.20 BSVfxStand place_beacon 2100 0 1100 120000
+2.20 BSVfxStand place_beacon 30000 3000 2000 120000
+9.00 BSVfxPlaces
+9.40 BSTeleport -3050 -600 100 180
+9.50 BSLook 180 12
+10.36 BSSlomo 0.1
+10.40 shot vfx_places_01_a_chimney_1
+10.50 shot vfx_places_01_a_chimney_2
+10.60 shot vfx_places_01_a_chimney_3
+10.70 shot vfx_places_01_a_chimney_4
+10.78 BSSlomo 1
+11.80 BSTeleport -3050 -1800 100 180
+11.90 BSLook 180 -4
+12.76 BSSlomo 0.1
+12.80 shot vfx_places_02_the_forge_1
+12.90 shot vfx_places_02_the_forge_2
+13.00 shot vfx_places_02_the_forge_3
+13.10 shot vfx_places_02_the_forge_4
+13.18 BSSlomo 1
+14.20 BSTeleport -3050 -3000 100 180
+14.30 BSLook 180 -8
+15.16 BSSlomo 0.1
+15.20 shot vfx_places_03_a_campfire_1
+15.30 shot vfx_places_03_a_campfire_2
+15.40 shot vfx_places_03_a_campfire_3
+15.50 shot vfx_places_03_a_campfire_4
+15.58 BSSlomo 1
+16.60 BSTeleport -3050 -4200 100 180
+16.70 BSLook 180 -2
+17.56 BSSlomo 0.1
+17.60 shot vfx_places_04_a_fountain_jet_1
+17.70 shot vfx_places_04_a_fountain_jet_2
+17.80 shot vfx_places_04_a_fountain_jet_3
+17.90 shot vfx_places_04_a_fountain_jet_4
+17.98 BSSlomo 1
+19.00 BSTeleport -3050 -5400 100 180
+19.10 BSLook 180 8
+19.96 BSSlomo 0.1
+20.00 shot vfx_places_05_a_fountain_spill_1
+20.10 shot vfx_places_05_a_fountain_spill_2
+20.20 shot vfx_places_05_a_fountain_spill_3
+20.30 shot vfx_places_05_a_fountain_spill_4
+20.38 BSSlomo 1
+21.40 BSTeleport -3000 -3000 100 180
+21.50 BSLook 180 26
+22.36 BSSlomo 0.1
+22.40 shot vfx_places_06_the_beacon_from_its_foot_1
+22.50 shot vfx_places_06_the_beacon_from_its_foot_2
+22.60 shot vfx_places_06_the_beacon_from_its_foot_3
+22.70 shot vfx_places_06_the_beacon_from_its_foot_4
+22.78 BSSlomo 1
+23.60 BSLook 186 2
+24.16 BSSlomo 0.1
+24.20 shot vfx_places_07_the_beacon_from_300_m_1
+24.50 shot vfx_places_07_the_beacon_from_300_m_2
+24.58 BSSlomo 1
+25.40 BSVfxPlaces
+25.50 BSVfxWorld
+25.60 BSVfxWorldExpect places 150
+# ---- Switched off by hand, they die away; switched on, they come back.
+25.80 BSVfxPlace None 0
+26.00 BSLook 180 -8
+28.36 BSSlomo 0.1
+28.40 shot vfx_places_08_switched_off
+28.48 BSSlomo 1
+28.70 BSVfxPlace None 1
+31.16 BSSlomo 0.1
+31.20 shot vfx_places_09_switched_on_again
+31.28 BSSlomo 1
+31.60 BSVfxStats
+32.00 quit

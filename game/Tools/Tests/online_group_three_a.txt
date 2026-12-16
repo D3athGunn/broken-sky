@@ -1,0 +1,99 @@
+# server: -ini:Game:[/Script/BrokenSky.BSPartySettings]:AskAgainSeconds=6
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+3.20 BSPartyRulesCheck
+21.00 BSNetPlace -143927 54058 ground 166
+# ---- 1. nobody is in a group
+24.00 BSNetStartTogether 3
+24.20 BSPartyExpect menu Vaenor:invite
+24.40 BSPartyExpect menu Linneth:invite
+24.60 BSPartyExpect part Linneth:none
+24.80 BSPartyExpect menu Saelis:no_player
+30.00 BSNetStartTogether 3
+30.20 BSNetRequests g_none party.refused_leads_none_Linneth=1 party.refused_no_party_Linneth=1 party.refused_form_Linneth=3 party.refused_no_such_hero_Linneth=1 party.refused_self_Linneth=1 party.refused_fast_Linneth=0 party.join_taken_Linneth=0
+# ---- 2. an invite: a no, too soon, a yes
+31.00 BSPartyDo invite Vaenor
+35.00 BSNetStartTogether 3
+35.20 BSPartyDo invite Vaenor
+37.00 BSNetRequests g_soon party.invite_taken_Saelis=1 party.invited_Vaenor=1 party.declined_Saelis=1 party.refused_too_soon_Saelis=1
+43.00 BSPartyDo invite Vaenor
+45.00 BSPartyExpect members 2
+45.20 BSPartyExpect leader Saelis
+45.40 BSPartyExpect menu Vaenor:mine+remove
+45.60 BSPartyExpect menu Linneth:invite
+45.80 BSPartyExpect part Vaenor:member
+49.00 BSNetStartTogether 3
+49.20 BSNetChatSeen g_a_two 1 party Vaenor For the two alone.
+# ---- 3. Linneth asks to be let in
+50.50 BSPartyExpect call join:Linneth
+52.00 BSNetStartTogether 3
+55.00 BSNetStartTogether 3
+55.20 BSPartyExpect members 2
+55.30 BSNetRequests g_forged party.join_taken_Linneth=1 party.asked_Saelis=1 party.refused_no_invite_Vaenor=1 party.refused_no_invite_Linneth=1 party.refused_waiting_Linneth=1
+# (His answer comes right after a flood of his own, and is refused as too fast: the request waits for him again. His next
+# answer counts.)
+55.50 BSNetAsk party.answer 10 99 1 999
+55.50 BSPartyDo answer no
+56.50 BSPartyExpect call join:Linneth 2
+56.60 BSPartyExpect calls 1
+59.00 BSPartyDo answer no
+59.10 BSPartyExpect calls 0
+60.00 BSNetStartTogether 3
+68.50 BSPartyExpect call join:Linneth
+69.00 BSPartyDo answer yes
+69.10 BSPartyExpect calls 0
+70.00 BSPartyExpect members 3
+70.20 BSPartyExpect leader Saelis
+70.40 BSPartyExpect menu Linneth:mine+remove
+72.00 BSUISay "/p For all three."
+75.00 BSNetStartTogether 3
+75.20 BSNetRequests g_joined party.ask_declined_Linneth=1 party.refused_fast_Saelis_over=3 party.refused_too_soon_Linneth=1 party.join_taken_Linneth=2 party.joined_Saelis=2 party.joined_Vaenor=1 party.you_joined_Linneth=1 chat.party_lines=2 chat.party_heard=5
+# ---- 4. she stands far away
+84.00 BSNetStartTogether 3
+84.20 BSPartyExpect place Linneth:-60000:34500:300:far
+84.40 BSPartyExpect place Vaenor:-143990:54175:300
+# ---- 5. only the leader puts one out
+85.00 BSNetAsk party.remove 1 92 t:Nobody_Here
+85.50 BSNetAsk party.remove 1 93 t:Saelis
+86.00 BSNetAsk party.remove 1 94
+88.00 BSNetStartTogether 3
+88.20 BSNetRequests g_not party.refused_not_leader_Vaenor=1 party.refused_not_leader_Linneth=1 party.refused_not_member_Saelis=1 party.refused_self_Saelis=1 party.refused_form_Saelis=1 party.remove_taken_Saelis=0
+88.30 BSPartyExpect members 3
+88.50 BSPartyDo remove Linneth
+89.00 BSPartyExpect members 2
+89.20 BSPartyExpect part Linneth:none
+92.00 BSUISay "/p Without her."
+95.00 BSNetStartTogether 3
+95.20 BSNetRequests g_out party.remove_taken_Saelis=1 party.you_removed_Linneth=1 party.removed_Saelis=1 party.removed_Vaenor=1 party.refused_too_soon_Linneth=2 chat.party_lines=3 chat.party_heard=7
+96.00 BSPartyDo invite Linneth
+98.00 BSPartyExpect members 3
+106.00 BSNetStartTogether 3
+# ---- 6. the leader leaves
+107.00 BSPartyDo leave
+108.00 BSPartyExpect members 0
+108.20 BSPartyExpect part Vaenor:leader
+108.40 BSPartyExpect part Linneth:member
+108.60 BSPartyExpect menu Vaenor:join
+108.80 BSPartyExpect menu Linneth:nothing
+112.00 BSNetStartTogether 3
+112.50 BSPartyDo join Vaenor
+114.00 BSPartyExpect members 3
+114.20 BSPartyExpect leader Vaenor
+114.40 BSPartyExpect menu Linneth:mine
+118.00 BSNetStartTogether 3
+# ---- 7. Linneth's player goes; then Saelis is put out, and the group is no more
+120.00 BSPartyExpect members 2
+126.00 BSNetStartTogether 2
+128.00 BSPartyExpect members 0
+129.00 BSNetRequests g_end party.gone=1 party.left_Vaenor=2 party.remove_taken_Vaenor=1 party.you_removed_Saelis=1 party.ended_Vaenor=1 party.leads_Linneth=1 party.you_lead_Vaenor=1
+# ---- 8. each invites the other at the same time (his six seconds after he was put out are over)
+137.00 BSNetStartTogether 2
+138.00 BSPartyDo invite Vaenor
+140.00 BSPartyExpect members 2
+140.20 BSPartyExpect calls 0
+142.00 BSNetStartTogether 2
+142.20 BSPartyExpect members 2
+142.40 BSNetSent g_a_heard heard.party.asked=2 heard.party.you_removed=1 heard.party.removed=1 heard.party.bad_notice=0
+144.00 BSNetStartTogether 2
+145.00 quit

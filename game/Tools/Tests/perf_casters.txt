@@ -1,0 +1,35 @@
+# The cost of the skill effects in the worst fight the plan names (task server-005): ten casters at once among the
+# 80 AI players in Dawnglade's square. Measured as lane perf measures (perf_busy, place 1), three ways in one run:
+#   1 nobody casts (what the square costs without any skill effect),
+#   2 ten casters with the flat pictures of build 3.1 (BSVfxNiagara 0),
+#   3 ten casters with the Niagara effects (BSVfxNiagara 1).
+# BSVfxCasters makes the ten AI players nearest the hero cast every skill of every class in turn, one cast each
+# two seconds (five casts a second in all); only the effects play, no damage is done.
+# After each BSPerf, BSWornCost gives the draw calls of the same fight for six seconds (the renderer's own counters).
+# Run alone on the card, the editor closed:
+#   python Tools/run_batch.py --name perf_casters --test perf_casters --zone --alone --timeout 400 --last 200 --keep "^BSPerf|^BSWornCost|^BSVfxCasters|^BSVfxNiagara|^BSVfxStats|rror|recognized"
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+3.0   BSTeleport -138050 51200 1400 129
+5.5   BSLook 129 -10
+# The ten nearest AI players get their combat units before the first measure (zero seconds: nobody casts).
+9.0   BSVfxCasters 10 0
+# --- 1. Nobody casts.
+12.0  BSPerf 8
+20.5  BSWornCost none 6
+# --- 2. Ten casters, the flat pictures.
+28.0  BSVfxNiagara 0
+28.5  BSVfxCasters 10 20 2
+31.0  BSPerf 8
+39.5  BSWornCost flat 6
+45.8  shot perf_casters_2_flat
+49.5  BSVfxStats
+# --- 3. Ten casters, Niagara.
+50.0  BSVfxNiagara 1
+50.5  BSVfxCasters 10 20 2
+53.0  BSPerf 8
+61.5  BSWornCost niagara 6
+67.8  shot perf_casters_3_niagara
+71.5  BSVfxNiagara
+72.0  BSVfxStats
+73.0  quit

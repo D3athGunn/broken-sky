@@ -1,0 +1,313 @@
+# The creatures' and people's abilities, moment by moment (written by Tools/VFX/make_colour_test.py; do not edit by hand).
+# Each moment of each ability by hand (BSVfxPlay), a picture of the place with nothing just before it, then three of the moment.
+# What to keep: every Error. Pictures: Saved/Tests/vfx_colour_creatures_*.png. Tools/VFX/colour_sheet.py measures their hues.
+# Run (PowerShell): python Tools/run_batch.py --name colour --test vfx_colour_creatures --zone --timeout 900 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSUIShow nameplates 0
+1.00 BSUIShow floating 0
+1.10 BSVfxShakeOn 0
+1.20 BSVfxHoldOn 0
+1.30 BSVfxCritChance 0
+1.40 BSCombatWatchOff
+1.50 BSCombatEscape
+1.60 BSCombatClear
+1.70 BSCombatClass cl_mage
+1.80 BSBody human m cl_mage
+1.90 BSCombatHealth 999
+2.00 BSDev goto -60000 34500 180
+5.00 BSDev goto -60000 34500 180
+7.00 BSStop
+7.30 BSLook 165 -14
+7.80 BSVfxNiagara -1
+# ab_tusk_rush
+8.30 BSSlomo 0.1
+8.35 shot vfx_colour_creatures_01_tusk_rush_tell_0
+8.40 BSVfxPlay ab_tusk_rush tell 600 1.2
+8.65 shot vfx_colour_creatures_01_tusk_rush_tell_1
+8.95 shot vfx_colour_creatures_01_tusk_rush_tell_2
+9.35 shot vfx_colour_creatures_01_tusk_rush_tell_3
+9.40 BSSlomo 1
+10.40 BSVfxStats 0
+10.90 BSSlomo 0.1
+10.95 shot vfx_colour_creatures_01_tusk_rush_rush_0
+11.00 BSVfxPlay ab_tusk_rush rush 600 1.2
+11.25 shot vfx_colour_creatures_01_tusk_rush_rush_1
+11.55 shot vfx_colour_creatures_01_tusk_rush_rush_2
+11.95 shot vfx_colour_creatures_01_tusk_rush_rush_3
+12.00 BSSlomo 1
+13.00 BSVfxStats 0
+13.50 BSSlomo 0.1
+13.55 shot vfx_colour_creatures_01_tusk_rush_impact_0
+13.60 BSVfxPlay ab_tusk_rush impact 600 1.5
+13.70 shot vfx_colour_creatures_01_tusk_rush_impact_1
+13.85 shot vfx_colour_creatures_01_tusk_rush_impact_2
+14.10 shot vfx_colour_creatures_01_tusk_rush_impact_3
+14.15 BSSlomo 1
+15.35 BSVfxStats 0
+# ab_tail_sweep
+15.85 BSSlomo 0.1
+15.90 shot vfx_colour_creatures_02_tail_sweep_tell_0
+15.95 BSVfxPlay ab_tail_sweep tell 600 1.2
+16.20 shot vfx_colour_creatures_02_tail_sweep_tell_1
+16.50 shot vfx_colour_creatures_02_tail_sweep_tell_2
+16.90 shot vfx_colour_creatures_02_tail_sweep_tell_3
+16.95 BSSlomo 1
+17.95 BSVfxStats 0
+18.45 BSSlomo 0.1
+18.50 shot vfx_colour_creatures_02_tail_sweep_swing_0
+18.55 BSVfxPlay ab_tail_sweep swing 600 1.5
+18.65 shot vfx_colour_creatures_02_tail_sweep_swing_1
+18.80 shot vfx_colour_creatures_02_tail_sweep_swing_2
+19.05 shot vfx_colour_creatures_02_tail_sweep_swing_3
+19.10 BSSlomo 1
+20.30 BSVfxStats 0
+20.80 BSSlomo 0.1
+20.85 shot vfx_colour_creatures_02_tail_sweep_impact_0
+20.90 BSVfxPlay ab_tail_sweep impact 600 1.5
+21.00 shot vfx_colour_creatures_02_tail_sweep_impact_1
+21.15 shot vfx_colour_creatures_02_tail_sweep_impact_2
+21.40 shot vfx_colour_creatures_02_tail_sweep_impact_3
+21.45 BSSlomo 1
+22.65 BSVfxStats 0
+# ab_ember_spit
+23.15 BSSlomo 0.1
+23.20 shot vfx_colour_creatures_03_ember_spit_tell_0
+23.25 BSVfxPlay ab_ember_spit tell 600 1.2
+23.50 shot vfx_colour_creatures_03_ember_spit_tell_1
+23.80 shot vfx_colour_creatures_03_ember_spit_tell_2
+24.20 shot vfx_colour_creatures_03_ember_spit_tell_3
+24.25 BSSlomo 1
+25.25 BSVfxStats 0
+25.75 BSSlomo 0.1
+25.80 shot vfx_colour_creatures_03_ember_spit_release_0
+25.85 BSVfxPlay ab_ember_spit release 600 1.5
+25.95 shot vfx_colour_creatures_03_ember_spit_release_1
+26.10 shot vfx_colour_creatures_03_ember_spit_release_2
+26.35 shot vfx_colour_creatures_03_ember_spit_release_3
+26.40 BSSlomo 1
+27.60 BSVfxStats 0
+28.10 BSSlomo 0.1
+28.15 shot vfx_colour_creatures_03_ember_spit_travel_0
+28.20 BSVfxPlay ab_ember_spit travel 600 1.2
+28.45 shot vfx_colour_creatures_03_ember_spit_travel_1
+28.75 shot vfx_colour_creatures_03_ember_spit_travel_2
+29.15 shot vfx_colour_creatures_03_ember_spit_travel_3
+29.20 BSSlomo 1
+30.20 BSVfxStats 0
+30.70 BSSlomo 0.1
+30.75 shot vfx_colour_creatures_03_ember_spit_impact_0
+30.80 BSVfxPlay ab_ember_spit impact 600 1.5
+30.90 shot vfx_colour_creatures_03_ember_spit_impact_1
+31.05 shot vfx_colour_creatures_03_ember_spit_impact_2
+31.30 shot vfx_colour_creatures_03_ember_spit_impact_3
+31.35 BSSlomo 1
+32.55 BSVfxStats 0
+# ab_lunge
+33.05 BSSlomo 0.1
+33.10 shot vfx_colour_creatures_04_lunge_tell_0
+33.15 BSVfxPlay ab_lunge tell 600 1.2
+33.40 shot vfx_colour_creatures_04_lunge_tell_1
+33.70 shot vfx_colour_creatures_04_lunge_tell_2
+34.10 shot vfx_colour_creatures_04_lunge_tell_3
+34.15 BSSlomo 1
+35.15 BSVfxStats 0
+35.65 BSSlomo 0.1
+35.70 shot vfx_colour_creatures_04_lunge_rush_0
+35.75 BSVfxPlay ab_lunge rush 600 1.2
+36.00 shot vfx_colour_creatures_04_lunge_rush_1
+36.30 shot vfx_colour_creatures_04_lunge_rush_2
+36.70 shot vfx_colour_creatures_04_lunge_rush_3
+36.75 BSSlomo 1
+37.75 BSVfxStats 0
+38.25 BSSlomo 0.1
+38.30 shot vfx_colour_creatures_04_lunge_impact_0
+38.35 BSVfxPlay ab_lunge impact 600 1.5
+38.45 shot vfx_colour_creatures_04_lunge_impact_1
+38.60 shot vfx_colour_creatures_04_lunge_impact_2
+38.85 shot vfx_colour_creatures_04_lunge_impact_3
+38.90 BSSlomo 1
+40.10 BSVfxStats 0
+# ab_stone_stamp
+40.60 BSSlomo 0.1
+40.65 shot vfx_colour_creatures_05_stone_stamp_tell_0
+40.70 BSVfxPlay ab_stone_stamp tell 600 1.2
+40.95 shot vfx_colour_creatures_05_stone_stamp_tell_1
+41.25 shot vfx_colour_creatures_05_stone_stamp_tell_2
+41.65 shot vfx_colour_creatures_05_stone_stamp_tell_3
+41.70 BSSlomo 1
+42.70 BSVfxStats 0
+43.20 BSSlomo 0.1
+43.25 shot vfx_colour_creatures_05_stone_stamp_swing_0
+43.30 BSVfxPlay ab_stone_stamp swing 600 1.5
+43.40 shot vfx_colour_creatures_05_stone_stamp_swing_1
+43.55 shot vfx_colour_creatures_05_stone_stamp_swing_2
+43.80 shot vfx_colour_creatures_05_stone_stamp_swing_3
+43.85 BSSlomo 1
+45.05 BSVfxStats 0
+45.55 BSSlomo 0.1
+45.60 shot vfx_colour_creatures_05_stone_stamp_impact_0
+45.65 BSVfxPlay ab_stone_stamp impact 600 1.5
+45.75 shot vfx_colour_creatures_05_stone_stamp_impact_1
+45.90 shot vfx_colour_creatures_05_stone_stamp_impact_2
+46.15 shot vfx_colour_creatures_05_stone_stamp_impact_3
+46.20 BSSlomo 1
+47.40 BSVfxStats 0
+# ab_shoulder_flare
+47.90 BSSlomo 0.1
+47.95 shot vfx_colour_creatures_06_shoulder_flare_tell_0
+48.00 BSVfxPlay ab_shoulder_flare tell 600 1.2
+48.25 shot vfx_colour_creatures_06_shoulder_flare_tell_1
+48.55 shot vfx_colour_creatures_06_shoulder_flare_tell_2
+48.95 shot vfx_colour_creatures_06_shoulder_flare_tell_3
+49.00 BSSlomo 1
+50.00 BSVfxStats 0
+50.50 BSSlomo 0.1
+50.55 shot vfx_colour_creatures_06_shoulder_flare_swing_0
+50.60 BSVfxPlay ab_shoulder_flare swing 600 1.5
+50.70 shot vfx_colour_creatures_06_shoulder_flare_swing_1
+50.85 shot vfx_colour_creatures_06_shoulder_flare_swing_2
+51.10 shot vfx_colour_creatures_06_shoulder_flare_swing_3
+51.15 BSSlomo 1
+52.35 BSVfxStats 0
+52.85 BSSlomo 0.1
+52.90 shot vfx_colour_creatures_06_shoulder_flare_impact_0
+52.95 BSVfxPlay ab_shoulder_flare impact 600 1.5
+53.05 shot vfx_colour_creatures_06_shoulder_flare_impact_1
+53.20 shot vfx_colour_creatures_06_shoulder_flare_impact_2
+53.45 shot vfx_colour_creatures_06_shoulder_flare_impact_3
+53.50 BSSlomo 1
+54.70 BSVfxStats 0
+# ab_shard_toss
+55.20 BSSlomo 0.1
+55.25 shot vfx_colour_creatures_07_shard_toss_tell_0
+55.30 BSVfxPlay ab_shard_toss tell 600 1.2
+55.55 shot vfx_colour_creatures_07_shard_toss_tell_1
+55.85 shot vfx_colour_creatures_07_shard_toss_tell_2
+56.25 shot vfx_colour_creatures_07_shard_toss_tell_3
+56.30 BSSlomo 1
+57.30 BSVfxStats 0
+57.80 BSSlomo 0.1
+57.85 shot vfx_colour_creatures_07_shard_toss_release_0
+57.90 BSVfxPlay ab_shard_toss release 600 1.5
+58.00 shot vfx_colour_creatures_07_shard_toss_release_1
+58.15 shot vfx_colour_creatures_07_shard_toss_release_2
+58.40 shot vfx_colour_creatures_07_shard_toss_release_3
+58.45 BSSlomo 1
+59.65 BSVfxStats 0
+60.15 BSSlomo 0.1
+60.20 shot vfx_colour_creatures_07_shard_toss_travel_0
+60.25 BSVfxPlay ab_shard_toss travel 600 1.2
+60.50 shot vfx_colour_creatures_07_shard_toss_travel_1
+60.80 shot vfx_colour_creatures_07_shard_toss_travel_2
+61.20 shot vfx_colour_creatures_07_shard_toss_travel_3
+61.25 BSSlomo 1
+62.25 BSVfxStats 0
+62.75 BSSlomo 0.1
+62.80 shot vfx_colour_creatures_07_shard_toss_impact_0
+62.85 BSVfxPlay ab_shard_toss impact 600 1.5
+62.95 shot vfx_colour_creatures_07_shard_toss_impact_1
+63.10 shot vfx_colour_creatures_07_shard_toss_impact_2
+63.35 shot vfx_colour_creatures_07_shard_toss_impact_3
+63.40 BSSlomo 1
+64.60 BSVfxStats 0
+# ab_pick_swing
+65.10 BSSlomo 0.1
+65.15 shot vfx_colour_creatures_08_pick_swing_tell_0
+65.20 BSVfxPlay ab_pick_swing tell 600 1.2
+65.45 shot vfx_colour_creatures_08_pick_swing_tell_1
+65.75 shot vfx_colour_creatures_08_pick_swing_tell_2
+66.15 shot vfx_colour_creatures_08_pick_swing_tell_3
+66.20 BSSlomo 1
+67.20 BSVfxStats 0
+67.70 BSSlomo 0.1
+67.75 shot vfx_colour_creatures_08_pick_swing_swing_0
+67.80 BSVfxPlay ab_pick_swing swing 600 1.5
+67.90 shot vfx_colour_creatures_08_pick_swing_swing_1
+68.05 shot vfx_colour_creatures_08_pick_swing_swing_2
+68.30 shot vfx_colour_creatures_08_pick_swing_swing_3
+68.35 BSSlomo 1
+69.55 BSVfxStats 0
+70.05 BSSlomo 0.1
+70.10 shot vfx_colour_creatures_08_pick_swing_impact_0
+70.15 BSVfxPlay ab_pick_swing impact 600 1.5
+70.25 shot vfx_colour_creatures_08_pick_swing_impact_1
+70.40 shot vfx_colour_creatures_08_pick_swing_impact_2
+70.65 shot vfx_colour_creatures_08_pick_swing_impact_3
+70.70 BSSlomo 1
+71.90 BSVfxStats 0
+# ab_lookouts_shot
+72.40 BSSlomo 0.1
+72.45 shot vfx_colour_creatures_09_lookouts_shot_tell_0
+72.50 BSVfxPlay ab_lookouts_shot tell 600 1.2
+72.75 shot vfx_colour_creatures_09_lookouts_shot_tell_1
+73.05 shot vfx_colour_creatures_09_lookouts_shot_tell_2
+73.45 shot vfx_colour_creatures_09_lookouts_shot_tell_3
+73.50 BSSlomo 1
+74.50 BSVfxStats 0
+75.00 BSSlomo 0.1
+75.05 shot vfx_colour_creatures_09_lookouts_shot_travel_0
+75.10 BSVfxPlay ab_lookouts_shot travel 600 1.2
+75.35 shot vfx_colour_creatures_09_lookouts_shot_travel_1
+75.65 shot vfx_colour_creatures_09_lookouts_shot_travel_2
+76.05 shot vfx_colour_creatures_09_lookouts_shot_travel_3
+76.10 BSSlomo 1
+77.10 BSVfxStats 0
+77.60 BSSlomo 0.1
+77.65 shot vfx_colour_creatures_09_lookouts_shot_impact_0
+77.70 BSVfxPlay ab_lookouts_shot impact 600 1.5
+77.80 shot vfx_colour_creatures_09_lookouts_shot_impact_1
+77.95 shot vfx_colour_creatures_09_lookouts_shot_impact_2
+78.20 shot vfx_colour_creatures_09_lookouts_shot_impact_3
+78.25 BSSlomo 1
+79.45 BSVfxStats 0
+# ab_sledge_swing
+79.95 BSSlomo 0.1
+80.00 shot vfx_colour_creatures_10_sledge_swing_tell_0
+80.05 BSVfxPlay ab_sledge_swing tell 600 1.2
+80.30 shot vfx_colour_creatures_10_sledge_swing_tell_1
+80.60 shot vfx_colour_creatures_10_sledge_swing_tell_2
+81.00 shot vfx_colour_creatures_10_sledge_swing_tell_3
+81.05 BSSlomo 1
+82.05 BSVfxStats 0
+82.55 BSSlomo 0.1
+82.60 shot vfx_colour_creatures_10_sledge_swing_swing_0
+82.65 BSVfxPlay ab_sledge_swing swing 600 1.5
+82.75 shot vfx_colour_creatures_10_sledge_swing_swing_1
+82.90 shot vfx_colour_creatures_10_sledge_swing_swing_2
+83.15 shot vfx_colour_creatures_10_sledge_swing_swing_3
+83.20 BSSlomo 1
+84.40 BSVfxStats 0
+84.90 BSSlomo 0.1
+84.95 shot vfx_colour_creatures_10_sledge_swing_impact_0
+85.00 BSVfxPlay ab_sledge_swing impact 600 1.5
+85.10 shot vfx_colour_creatures_10_sledge_swing_impact_1
+85.25 shot vfx_colour_creatures_10_sledge_swing_impact_2
+85.50 shot vfx_colour_creatures_10_sledge_swing_impact_3
+85.55 BSSlomo 1
+86.75 BSVfxStats 0
+# ab_call_the_crew
+87.25 BSSlomo 0.1
+87.30 shot vfx_colour_creatures_11_call_the_crew_tell_0
+87.35 BSVfxPlay ab_call_the_crew tell 600 1.2
+87.60 shot vfx_colour_creatures_11_call_the_crew_tell_1
+87.90 shot vfx_colour_creatures_11_call_the_crew_tell_2
+88.30 shot vfx_colour_creatures_11_call_the_crew_tell_3
+88.35 BSSlomo 1
+89.35 BSVfxStats 0
+89.85 BSSlomo 0.1
+89.90 shot vfx_colour_creatures_11_call_the_crew_swing_0
+89.95 BSVfxPlay ab_call_the_crew swing 600 1.5
+90.05 shot vfx_colour_creatures_11_call_the_crew_swing_1
+90.20 shot vfx_colour_creatures_11_call_the_crew_swing_2
+90.45 shot vfx_colour_creatures_11_call_the_crew_swing_3
+90.50 BSSlomo 1
+91.70 BSVfxStats 0
+91.90 BSSlomo 1
+92.00 BSUIShow nameplates 1
+92.10 BSUIShow floating 1
+92.20 BSVfxShakeOn 1
+92.30 BSVfxHoldOn 1
+92.80 quit

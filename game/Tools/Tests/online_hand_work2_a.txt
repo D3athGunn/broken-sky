@@ -1,0 +1,44 @@
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+20.40 BSNetGive quest q_the_reeves_welcome
+21.00 BSNetPlace -138013 54079 ground 108
+27.00 BSNpcTalk kazrith
+28.50 BSUIExpect quest open
+29.00 BSQuestYes
+30.00 BSNetSee hw_quest who=Saelis qlog=q_what_the_sky_dropped emote=none
+30.10 BSNetSeeWait hw_quest
+32.00 BSNetStartTogether 2
+33.00 BSNetPlace -167800 68000 ground 180
+40.00 BSHandWorkPose 1
+43.00 BSNetStartTogether 2
+44.00 BSQuestUse
+44.50 BSNetShot online_hand_work_01_he_lifts_it
+46.60 BSHandWorkExpect ob_sky_shard 3
+46.70 BSQuestExpectCount q_what_the_sky_dropped o1 1
+48.00 BSHandWorkPlay ob_granny_strawberry
+50.00 BSHandWorkExpect ob_granny_strawberry 3
+51.60 BSHandWorkPlay ob_granny_weed
+53.60 BSHandWorkExpect ob_granny_weed 3
+55.20 BSHandWorkPlay ob_granny_tub
+57.20 BSHandWorkExpect ob_granny_tub 3
+58.80 BSHandWorkPlay person
+60.80 BSHandWorkExpect person 3
+62.40 BSHandWorkPlay ob_skysteps_lamp
+64.40 BSHandWorkExpect ob_skysteps_lamp 3
+66.00 BSNetStartTogether 2
+66.60 BSHandWorkPlay ob_sky_shard
+67.20 BSDrive -1 0 0 0.4
+67.60 BSHandWorkExpectCut moved
+78.90 BSHandWorkExpectSeen Vaenor LiftLow 5
+79.40 BSNetStartTogether 2
+80.60 BSNetAsk hands.work 1 n:Cheer f:-167800 f:68000 f:2800 f:-167800 f:68000 f:2800
+80.90 BSNetAsk hands.work 1 n:LiftLow f:-100000 f:68000 f:2800 f:-100000 f:68000 f:2800
+81.20 BSNetAsk hands.work 1 n:LiftLow f:1 f:2
+83.00 BSNetRequests hw_cheats refused.hands.work=3
+84.40 BSHandWorkMark
+84.90 BSHandWorkPlay person
+88.40 BSNetStartTogether 2
+93.40 quit

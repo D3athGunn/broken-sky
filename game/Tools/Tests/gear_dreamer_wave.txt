@@ -1,0 +1,38 @@
+# dreamer-001: Dabney Driftwell waves at nothing by himself (npcs.json "now_and_then": the hero's clip A_Hero_LieBackWave
+# over his pose, every 30 to 60 seconds of his own clock and whenever he says his line "Hi! Hi there! Oh. Nobody.").
+# Nothing here asks him to wave (BSNpcNowAndThen only counts):
+#  1. A picture of him lying under his vapour, which rises behind his head.
+#  2. Eleven of his barks, one each 5 s: no bark comes again before his six were said, so eleven in a row hold every one
+#     of them, his "Hi there" too; with it he waves (BSNpcNowAndThen dabney 2: once or more with his line, at 62 s).
+#  3. Left alone, his own clock brings a wave within 60 s of the last (BSNpcNowAndThen dabney 3: one more by his clock
+#     since the check at 62 s, at 125 s). The two are counted apart, so neither passes for the other.
+# The log says each time why he waved ("with his line", "its time"). About 126 seconds; one picture
+# Saved/Tests/gear_dreamer_wave_1.png.
+# Run: python Tools/run_batch.py --name dreamer_wave --test gear_dreamer_wave --zone --timeout 480 --keep "NowAndThen|LieBack|Dabney|rror"
+#! -Extra -BSSaveSlot=Test_dreamer_wave
+0.5 BSUIScale 1.0
+0.6 BSSaveWipe
+0.8 BSAIClear
+0.9 BSAIOnline 0
+1.0 BSNpcLog 1
+1.2 BSNpcGoto dabney 450
+2.8 BSCamBehind -28 35
+3.0 BSUIShow all 0
+3.6 shot gear_dreamer_wave_1
+4.0 BSUIShow all 1
+# ---- his barks
+5.0 BSNpcSay dabney bark
+10.0 BSNpcSay dabney bark
+15.0 BSNpcSay dabney bark
+20.0 BSNpcSay dabney bark
+25.0 BSNpcSay dabney bark
+30.0 BSNpcSay dabney bark
+35.0 BSNpcSay dabney bark
+40.0 BSNpcSay dabney bark
+45.0 BSNpcSay dabney bark
+50.0 BSNpcSay dabney bark
+55.0 BSNpcSay dabney bark
+62.0 BSNpcNowAndThen dabney 2
+# ---- left alone
+125.0 BSNpcNowAndThen dabney 3
+126.0 quit

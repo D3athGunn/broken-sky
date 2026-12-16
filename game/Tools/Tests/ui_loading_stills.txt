@@ -1,0 +1,35 @@
+1.0 BSUIShow all 0
+# 1. Dawnglade square
+3.0 BSAITeleportXY -140090 53824
+4.0 BSLoadingView -139250 53500 1501 112500 -43750 25000 70
+16.0 shot ui_loading_view_1_dawnglade_square
+# 2. On the Riftway
+18.0 BSAITeleportXY -60881 34682
+19.0 BSLoadingView -60000 34500 3282 52500 11250 8000 75
+31.0 shot ui_loading_view_2_on_the_riftway
+# 3. The ledge
+33.0 BSAITeleportXY -91141 -45624
+34.0 BSLoadingView -90250 -45500 25262 75000 -22500 11000 62
+46.0 shot ui_loading_view_3_the_ledge
+# 4. The watchtower pass
+48.0 BSAITeleportXY -3346 18258
+49.0 BSLoadingView -2500 17950 4876 67500 -7500 12000 75
+61.0 shot ui_loading_view_4_the_watchtower_pass
+# 4b. Beside the watchtower
+63.0 BSAITeleportXY -754 23554
+64.0 BSLoadingView 50 23150 6753 70000 -12000 9500 75
+76.0 shot ui_loading_view_4b_beside_the_watchtower
+# 5. Foot of the Skysteps
+78.0 BSAITeleportXY 35320 -6410
+79.0 BSLoadingView 36000 -7000 5228 62500 -30000 16000 75
+91.0 shot ui_loading_view_5_foot_of_the_skysteps
+# 6. Highcrown's gate
+93.0 BSAITeleportXY 68110 -36191
+94.0 BSLoadingView 69000 -36325 17550 100000 -41000 23500 75
+106.0 shot ui_loading_view_6_highcrowns_gate
+# 7. The glide home
+108.0 BSAITeleportXY -99815 19416
+109.0 BSLoadingView -100500 20000 4780 -138000 52000 1400 60
+121.0 shot ui_loading_view_7_the_glide_home
+123.0 BSLoadingViewOff
+123.5 quit

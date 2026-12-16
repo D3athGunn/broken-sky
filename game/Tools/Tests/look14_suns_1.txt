@@ -1,0 +1,118 @@
+# Round 14 of the look: the sun's directions s0, s1, s2, s3, s4, s5, s6 at 4 places. Written by Tools/Look/look14_suns.py.
+# Read in the log: one 'BSPhotoShot <name>: written' per still, one 'BSPhotoSun: ... degrees up' per turned sun.
+0.5 BSUIScale 1.0
+# ---- 12 The hero close, three quarters from the front, with the zone behind (on the Long Look, Highcrown behind him)
+3.00 BSPhotoFreeze 0
+3.05 BSStop
+3.10 BSPhotoHeroLook 0 0 0
+3.20 BSAITeleportXY -89300 -45300
+3.30 BSAIFace 150
+3.40 BSGear class 0
+3.50 BSPhotoCamLooking 8 -2 420 30 0
+7.10 BSPhotoFreeze 1
+7.40 BSWhere
+7.60 BSPhotoCamLooking 14 0 380 40 0
+7.70 BSPhotoLookAtHero 30 0.64 0.55
+7.80 BSPhotoDof -1 4 36
+8.10 BSPhotoShot look14_s0_12_the_hero_close -1 0
+15.10 BSPhotoSun 22 -67.5
+19.60 BSPhotoShot look14_s1_12_the_hero_close -1 0
+26.60 BSPhotoSun 22 -100
+31.10 BSPhotoShot look14_s2_12_the_hero_close -1 0
+38.10 BSPhotoSun 22 -135
+42.60 BSPhotoShot look14_s3_12_the_hero_close -1 0
+49.60 BSPhotoSun 22 -160
+54.10 BSPhotoShot look14_s4_12_the_hero_close -1 0
+61.10 BSPhotoSun 22 110
+65.60 BSPhotoShot look14_s5_12_the_hero_close -1 0
+72.60 BSPhotoSun 16 -100
+77.10 BSPhotoShot look14_s6_12_the_hero_close -1 0
+84.10 BSPhotoSun
+84.20 BSPhotoFreeze 0
+# ---- 03 The Great Fall from the Riftway, the hero small before it (on the crag beside Kestrel Watch)
+85.00 BSPhotoFreeze 0
+85.05 BSStop
+85.10 BSCombatClear
+85.20 BSAITeleportXY 1500 22000
+85.30 BSAIFace -23
+85.40 BSPhotoCam -600 23350 6950 -23 0 0 48
+90.60 BSPhotoFreeze 1
+90.90 BSWhere
+91.10 BSPhotoCam -600 23350 6950 -23 0 0 48
+91.20 BSPhotoLookAt 72700 -8100 3000 0.60 0.47
+91.30 BSPhotoDof 0 2.8 36
+91.60 BSPhotoShot look14_s0_03_the_great_fall_from_the_riftway -1 0
+98.60 BSPhotoSun 22 -67.5
+103.10 BSPhotoShot look14_s1_03_the_great_fall_from_the_riftway -1 0
+110.10 BSPhotoSun 22 -100
+114.60 BSPhotoShot look14_s2_03_the_great_fall_from_the_riftway -1 0
+121.60 BSPhotoSun 22 -135
+126.10 BSPhotoShot look14_s3_03_the_great_fall_from_the_riftway -1 0
+133.10 BSPhotoSun 22 -160
+137.60 BSPhotoShot look14_s4_03_the_great_fall_from_the_riftway -1 0
+144.60 BSPhotoSun 22 110
+149.10 BSPhotoShot look14_s5_03_the_great_fall_from_the_riftway -1 0
+156.10 BSPhotoSun 16 -100
+160.60 BSPhotoShot look14_s6_03_the_great_fall_from_the_riftway -1 0
+167.60 BSPhotoSun
+167.70 BSPhotoFreeze 0
+167.80 BSCombatDesignCamps
+# ---- 07 Dawnglade's square: the fountain's five hands and the people round it
+168.50 BSPhotoFreeze 0
+168.55 BSStop
+168.60 BSAITeleportXY -138150 52250
+168.80 BSAIFace 235
+168.90 BSPhotoCam -137450 52850 1351 226 0 0 40
+169.60 BSAIGather
+174.10 BSPhotoFreeze 1
+174.40 BSWhere
+174.60 BSPhotoCam -138350 53400 1351 -90 0 0 45
+174.70 BSPhotoLookAt -138500 51750 1431 0.58 0.55
+174.80 BSPhotoDof 0 2.8 36
+175.10 BSPhotoShot look14_s0_07_dawnglade_square_the_five_hands -1 0
+182.10 BSPhotoSun 22 -67.5
+186.60 BSPhotoShot look14_s1_07_dawnglade_square_the_five_hands -1 0
+193.60 BSPhotoSun 22 -100
+198.10 BSPhotoShot look14_s2_07_dawnglade_square_the_five_hands -1 0
+205.10 BSPhotoSun 22 -135
+209.60 BSPhotoShot look14_s3_07_dawnglade_square_the_five_hands -1 0
+216.60 BSPhotoSun 22 -160
+221.10 BSPhotoShot look14_s4_07_dawnglade_square_the_five_hands -1 0
+228.10 BSPhotoSun 22 110
+232.60 BSPhotoShot look14_s5_07_dawnglade_square_the_five_hands -1 0
+239.60 BSPhotoSun 16 -100
+244.10 BSPhotoShot look14_s6_07_dawnglade_square_the_five_hands -1 0
+251.10 BSPhotoSun
+251.20 BSPhotoFreeze 0
+# ---- 09 The Falls Bridge over the Crownwater, a rider galloping across to the city
+252.00 BSPhotoFreeze 0
+252.05 BSStop
+252.10 BSAITeleportXY 70300 -36460
+252.30 BSAIFace -6
+252.40 BSPhotoCam 70800 -33200 16940 -56 0 0 42
+252.90 BSMount RidingHorse
+255.10 BSDrive 1 0 0 5
+255.10 BSPhotoFreezeIn 3.3
+259.20 BSWhere
+259.40 BSPhotoCam 71700 -34300 16670 -56 0 0 55
+259.50 BSPhotoLookAtHero 0 0.45 0.38
+259.60 BSPhotoDof 0 2.8 36
+259.90 BSPhotoShot look14_s0_09_the_falls_bridge -1 0
+266.90 BSPhotoSun 22 -67.5
+271.40 BSPhotoShot look14_s1_09_the_falls_bridge -1 0
+278.40 BSPhotoSun 22 -100
+282.90 BSPhotoShot look14_s2_09_the_falls_bridge -1 0
+289.90 BSPhotoSun 22 -135
+294.40 BSPhotoShot look14_s3_09_the_falls_bridge -1 0
+301.40 BSPhotoSun 22 -160
+305.90 BSPhotoShot look14_s4_09_the_falls_bridge -1 0
+312.90 BSPhotoSun 22 110
+317.40 BSPhotoShot look14_s5_09_the_falls_bridge -1 0
+324.40 BSPhotoSun 16 -100
+328.90 BSPhotoShot look14_s6_09_the_falls_bridge -1 0
+335.90 BSPhotoSun
+336.00 BSPhotoFreeze 0
+# ---- the end
+336.80 BSPhotoExpect stills 28
+337.00 BSPhotoOff
+338.30 quit

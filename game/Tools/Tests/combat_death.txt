@@ -1,0 +1,39 @@
+# Combat, the fight the creature wins: the hero is left with a sliver of health, the boar kills it, goes home
+# and is whole again; the hero lies dead, then stands again at the nearest safe place.
+# Part one: nothing of the design's places has ground on L_Dev, so the hero comes back where it began.
+# Part two: with the crowd's test routes up, the design's places are on the floor and the nearest one that is
+# an inn, a camp or a square is chosen. About 40 seconds.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_death.txt
+1.0 BSCombatLog 1
+1.0 BSCombatDebug 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 215 -24
+1.4 BSAIZoom -3
+2.0 BSCombatSpawn cr_furrow_boar 500 0
+2.5 BSCombatTab 0
+3.0 BSCombatHealth 9
+3.1 BSCombatStatus
+# Dead men cast no spells.
+8.0 BSCombatUse 1
+8.2 BSCombatStatus
+8.4 shot combat_death_01_dead
+# ...and do not turn or walk: the keys leave the body where it lies.
+8.5 BSWhere
+8.6 BSDrive 1 0 1 1.0
+9.8 BSWhere
+15.5 BSCombatStatus
+15.7 shot combat_death_02_back_at_the_start
+
+# ---- Part two: the design's places on the test floor.
+16.0 BSCombatClear
+16.2 BSAISpawn 20
+17.0 BSTeleport -2500 -2500 100 180
+17.2 BSLook 215 -24
+17.5 BSCombatSpawn cr_furrow_boar 500 0
+18.0 BSCombatHealth 9
+# This time he does not wait his six seconds out: the release (what the interface's button calls).
+22.5 BSCombatRelease
+30.0 BSCombatStatus
+30.2 BSWhere
+30.4 shot combat_death_03_back_at_the_square
+31.0 quit

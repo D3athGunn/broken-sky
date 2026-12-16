@@ -1,0 +1,19 @@
+# The frame rate before the great fall, for a quiet machine: 8 seconds each at the tour's view, the bank (60 m) and the
+# pool (40 m), the camera on the fall. Written by Tools/Look/make_look10_files.py. Three BSPerf lines, in that order.
+# Run: cp Tools/Look/tests/look_fall10_perf.txt Tools/Tests/ ; python Tools/run_batch.py --name look10perf --test look_fall10_perf --zone --timeout 600 --keep "^BSPerf|^BSWhere"
+6.00 BSTeleport 65394 -3068 -9074 325.5
+6.50 BSLook 325.5 14.0
+12.00 BSWhere
+12.50 BSPerf 8
+21.50 shot look_fall10_perf_01_rift_floor_as_the_tour
+22.50 BSAITeleportXY 66090 -2785
+23.00 BSLook -38.7 20.0
+28.50 BSWhere
+29.00 BSPerf 8
+38.00 shot look_fall10_perf_02_rift_bank_60m
+39.00 BSAITeleportXY 68081 -3319
+39.50 BSLook -45.8 4.0
+45.00 BSWhere
+45.50 BSPerf 8
+54.50 shot look_fall10_perf_03_rift_bank_40m_the_pool
+55.50 quit

@@ -1,0 +1,36 @@
+#! -Extra -BSSaveSlot=Test_GroupMap
+#! -Extra -RenderOffscreen
+0.4 BSSaveWipe
+0.5 BSCombatSaving 0
+0.6 BSUIScale 1.0
+0.7 BSUIDebug 1
+0.8 BSCombatClass cl_knight
+0.9 BSCombatLevel 6
+1.0 BSAISpawn 80
+1.3 BSAITeleport pl_five_hands_fountain 450 -350
+8.0 BSAIInvite
+10.6 BSUISay /accept party
+12.3 BSUIExpect inparty yes
+# The big map at its largest, Dawnglade's square in its middle (the shares are hud_map_zoom's).
+12.5 BSUIKey M
+13.2 BSUIWheel map 0.1724 0.7085 10
+14.0 BSUIDrag map 0.1724 0.7085 0.5 0.5211
+14.2 BSUIExpectMap zoom max 0.001
+14.4 BSAITeleportXY -138250 49600
+14.7 BSAIPartyHere
+15.2 BSAITeleportXY -137400 51900
+15.3 shot ui_group_map_01_at_the_sign
+17.0 BSAITeleportXY -138250 49600
+17.3 BSAIPartyHere
+17.8 BSAITeleportXY -137870 50500
+17.9 shot ui_group_map_02_the_arrow_on_top
+# The sign under a member answers the mouse as before.
+19.5 BSAITeleportXY -138250 49600
+19.8 BSAIPartyHere
+20.2 BSUIHover map 0.4905 0.465
+20.3 BSAITeleportXY -137400 51900
+20.9 BSUIExpect tooltip Hobrek_Twice-Fed
+21.0 shot ui_group_map_03_the_sign_answers
+21.6 BSUIHover off 0 0
+22.0 BSSaveWipe
+22.6 quit

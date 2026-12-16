@@ -1,0 +1,154 @@
+# Online, the quest boards (piece H, lane light, 10 Dec 2026): each player's own notices at one board. The FIRST
+# client's script (Saelis, mage, level 5); the second is online_boards_b.txt (Vaenor, knight, level 8). The scripts
+# meet where one waits for the other. Played by Tools/Online/run_online.ps1 (a server and two clients):
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_boards -Port 7812 -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_boards -Port 7812 -Headless -Lag 200 -Loss 5
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_boards -Port 7812        (two windows, under the GPU lock)
+# The server keeps each hero's boards in his own book and fills each place's quest from his own notice
+# (Quests/BSQuestBoard.cpp: ServeBoard); his client is told his notices and asks for the taking (quest.board).
+#  1. Saelis asks for Dawnglade's board far from it (refused twice: too far). At the board its window opens with his
+#     own three notices, none taken.
+#  2. He takes the second through the window (sweetgrass); Vaenor takes all three of his. Each one's log has only his own.
+#  3. Refused: Vaenor's notice in the third place and another that is not his there, the second again (taken already),
+#     his own third notice by the number of the one before it (a late request), "Take all" for the board as it was a
+#     notice ago, his second notice's task with the six numbers round its own (the server numbers every hero's notices
+#     with one count, so Vaenor's sweetgrass notice in the same place is among them: the server counts that one as
+#     board_theirs, checked as none just before and one just after), and the second handed in to its person before it
+#     is done.
+#  4. Both cut sweetgrass for real at the meadow's patches (the second notice of each is the same task, at his own level):
+#     Saelis three bundles, and Vaenor's count stays at none; Vaenor five, and Saelis's stays at three; Saelis his last
+#     two. Each count is the quests' own request (quest.use), as a player's F is.
+#  5. Each hands his in to Bolka Softhammer, one after the other: his own experience and silver, each said once in the
+#     chat (and each bundle once as it was cut), and a new notice in that place of his own board; the other's board
+#     stays as it was. Then Saelis asks for the notice he handed in by its number, with the task of the new notice in
+#     its place: refused (a notice gone is never taken again by its number).
+# The notices are drawn the same way on every run (BoardRandom: the board's id by its letters): Saelis's second notice
+# at level 5 is sweetgrass x5 to Bolka for 70 experience and 6 silver, Vaenor's at level 8 the same for 145 and 8.
+# What a pass needs: run_online.ps1's PASS. TEST COMMANDS a player does not have: BSNetGive, BSNetPlace, BSNetAsk,
+# BSBoardAsk (its "thing" stands him before a patch as a player walks up to it), BSBoardTake, BSBoardExpectShown,
+# BSBoardRemember, BSBoardExpectOneNew, BSBoardExpectSame, BSBoardWaitTaken, BSQuestExpect, BSSaveExpect.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+# ---- 1. out of reach; at the board, his own notices
+21.00 BSNetPlace -138300 49500 ground -100
+23.00 BSNetAsk quest.board 1 0 -1 n:open n:bd_dawnglade
+23.30 BSBoardAsk take bd_dawnglade 1 mine
+24.80 BSNetRequests h_far quest.refused_TooFar_Saelis=2 quest.board_done_Saelis=0
+25.00 BSNetPlace -139855 52740 ground 90
+26.50 BSLook 90 -10
+27.00 BSUITarget none
+27.30 BSQuestUse
+29.00 BSBoardStatus bd_dawnglade
+29.20 BSBoardExpectShown bd_dawnglade 0
+29.30 BSBoardExpectNotice bd_dawnglade 1
+29.40 BSNetRequests h_open quest.board_done_Saelis=1
+29.60 BSNetShot online_boards_01_saelis_at_the_board
+30.00 BSNetStartTogether 2
+# ---- 2. each takes his own: Saelis the first, Vaenor all three
+30.50 BSBoardTake 2
+32.50 BSNetSee h_taken who=Saelis qlog=q_board_dawnglade_2
+32.60 BSNetSeeWait h_taken
+32.65 BSBoardWaitTaken bd_dawnglade 1
+# (Vaenor takes his own once Saelis's look is done: no request of his is on its way during it)
+32.70 BSNetStartTogether 2
+33.00 BSBoardExpectShown bd_dawnglade 1
+33.20 BSBoardStatus bd_dawnglade
+33.50 BSNetShot online_boards_02_saelis_took_one
+34.00 BSNetStartTogether 2
+34.50 BSBoardExpectShown bd_dawnglade 1
+# (the judge's sixth read: a click asks only for what the window drew as his. Notice 1 is drawn as one he may not take,
+#  his taken notice 2 set to ask for the same on this machine alone; notice 2 is set back, nothing is drawn again, and
+#  notice 1 is clicked: he is told a notice he holds asks for the same, once, and nothing reaches the server)
+34.60 BSBoardClickUndrawn 1 2
+34.70 BSUIExpect errorline.A_notice_you_hold_asks_for_the_same 1
+34.80 BSNetRequests h_like quest.board_done_Saelis=2 quest.refused_NotNow_Saelis=0 quest.refused_NotYours_Saelis=0
+# ---- 3. refused: not his, taken already, a late request's number, handed in before it is done
+# (Vaenor's own notice in the third place at his level 8, the striders' hunt; then any task not his there)
+35.00 BSBoardAsk take bd_dawnglade 3 bt_dg_striders
+35.25 BSBoardAsk take bd_dawnglade 3 notmine
+35.50 BSBoardAsk take bd_dawnglade 2 mine
+35.75 BSBoardAsk take bd_dawnglade 3 oldnumber
+36.00 BSBoardAsk allold bd_dawnglade
+# (board_theirs counted only by the six numbers round his own: none before them, one after)
+36.05 BSNetRequests h_theirs_before quest.refused_NotYours_Saelis=4 quest.board_theirs_Saelis=0
+36.10 BSBoardAsk take bd_dawnglade 2 others
+36.20 BSNetRequests h_theirs quest.refused_NotYours_Saelis=10 quest.board_theirs_Saelis=1
+36.25 BSBoardAsk goto bd_dawnglade 2
+38.50 BSBoardAsk turnin bd_dawnglade 2
+40.00 BSNetRequests h_refused quest.refused_NotYours_Saelis=10 quest.board_theirs_Saelis=1 quest.refused_Taken_Saelis=1 quest.refused_NotReady_Saelis=1 quest.board_done_Saelis=2
+# ---- 4. cut for real: his three bundles, then Vaenor's five, then his last two
+40.50 BSUITarget none
+# (each patch: he is put before it, and presses F two seconds later, once the server's move has come back with delay)
+41.00 BSBoardAsk thing bd_dawnglade 1 ob_sweetgrass
+43.00 BSQuestUse
+44.00 BSBoardAsk thing bd_dawnglade 2 ob_sweetgrass
+46.00 BSQuestUse
+47.00 BSBoardAsk thing bd_dawnglade 3 ob_sweetgrass
+49.00 BSQuestUse
+50.50 BSNetSee h_cut3 who=Saelis quests=q_board_dawnglade_2:a:0:o1.3
+50.60 BSNetSee h_cut3_vaenor who=Vaenor quests=q_board_dawnglade:a:0:-,q_board_dawnglade_2:a:0:-,q_board_dawnglade_3:a:0:-
+50.70 BSNetSeeWait h_cut3_vaenor
+# (he waits back at his place by the board: the third and fifth patches stand on slopes, where a hero who stands still
+#  for long is refused once by the server's guard, "ground")
+51.00 BSNetPlace -139855 52740 ground 90
+# (Vaenor cuts his five while Saelis waits, and looks)
+52.00 BSNetStartTogether 2
+53.00 BSNetStartTogether 2
+54.00 BSBoardAsk thing bd_dawnglade 4 ob_sweetgrass
+56.00 BSQuestUse
+57.00 BSBoardAsk thing bd_dawnglade 5 ob_sweetgrass
+59.00 BSQuestUse
+60.50 BSQuestExpect q_board_dawnglade_2 ready
+61.00 BSNetSee h_cut5 who=Saelis quests=q_board_dawnglade_2:r:1:o1.5
+61.10 BSNetSeeWait h_cut5
+61.30 BSNetRequests h_cut quest.use_done_Saelis=5
+# ---- 5. handed in for his own reward; a new notice in its place
+61.40 BSBoardAsk keep bd_dawnglade 2
+61.50 BSBoardRemember bd_dawnglade
+62.00 BSBoardAsk goto bd_dawnglade 2
+64.50 BSBoardAsk talk bd_dawnglade 2
+66.00 BSUIExpect quest open
+66.50 BSQuestYes
+# (his notice's 70 experience and 6 silver, as it offered him at level 5, said once in the chat, and each of the five
+#  bundles he cut said once)
+68.00 BSSaveExpect experience 70
+68.10 BSUIExpect chatcount.You_receive:_Sweetgrass_Bundle. 5
+68.15 BSUIExpect chatcount.You_receive_6{coin}. 1
+68.20 BSUIExpect chatcount.You_gain_70_experience. 1
+68.50 BSBoardExpectOneNew bd_dawnglade
+68.70 BSBoardStatus bd_dawnglade
+68.90 BSNetShot online_boards_04_saelis_handed_in
+# (Vaenor hands his in while Saelis waits; then both look, a second apart, with no hand-in on its way)
+69.50 BSNetStartTogether 2
+# (his board kept as it is before Vaenor hands his in, and looked at after: the same)
+69.70 BSBoardRemember bd_dawnglade
+70.00 BSNetStartTogether 2
+70.50 BSBoardExpectSame bd_dawnglade
+71.00 BSNetSee h_paid who=Saelis qlog=none silver=6 bag=none
+71.10 BSNetSeeWait h_paid
+72.00 BSNetRequests h_end quest.turnin_done_Saelis=1 quest.board_done_Saelis=2 quest.use_done_Saelis=5 quest.refused_NotYours_Saelis=10
+74.00 BSNetStartTogether 2
+# (after every look of both: back at the board, he asks for the notice he handed in, as it was before: refused, and
+#  nothing taken)
+74.50 BSNetPlace -139855 52740 ground 90
+76.50 BSBoardAsk takekept bd_dawnglade 2
+78.00 BSNetRequests h_kept quest.refused_NotYours_Saelis=11 quest.board_done_Saelis=2 quest.refused_TooFar_Saelis=2
+# ---- 6. (the judge's seventh read) a click on a notice his state has replaced since the window drew it: the window
+#      drew notice 1; his state then has another there (on his machine alone: another number and reporter, its quest
+#      filled from it). The click asks for the notice he saw, by its number, and writes nothing of it into his quest; the
+#      server takes it (it is still his there): its open and this take make 4
+78.20 BSLook 90 -10
+78.40 BSUITarget none
+78.60 BSQuestUse
+80.00 BSBoardClickStale 1
+80.10 BSBoardWaitTaken bd_dawnglade 1
+# (the one taken is notice 1: its quest is in his log, on the server and both clients)
+80.50 BSNetSee h_stale_log who=Saelis qlog=q_board_dawnglade
+80.60 BSNetSeeWait h_stale_log
+81.00 BSNetRequests h_stale quest.board_done_Saelis=4 quest.refused_NotYours_Saelis=11 quest.refused_NotNow_Saelis=0
+# (the last meeting: Vaenor stays until this snapshot is written on every machine)
+81.50 BSNetStartTogether 2
+83.50 quit

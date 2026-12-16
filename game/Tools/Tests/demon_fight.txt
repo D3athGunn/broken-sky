@@ -1,0 +1,261 @@
+#     stomps: stepping to 6.7 m in the wind-up he is not struck; at 6.15 m he is. (The checks wait for the wind-up and
+#! -Extra -BSSaveSlot=Test_demon_fight
+#! -Extra -BSLoading
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSSaveWipe
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 10
+1.4 BSCombatLog 1
+2.0 BSDemonWait 0 0 120
+
+# ---- good gear of the zone at level 10 (the knight's best sword and shield, and a worn thing in every place: since
+# the swap of the heroes the Wyrmscale Gloves, which the bracers became, on the hands, and the Watchman's start pieces
+# on the chest, legs and feet)
+3.0 BSBagGive it_duskpinion_sword 1
+3.1 BSBagUse it_duskpinion_sword
+3.2 BSBagGive it_eaglewall_shield 1
+3.3 BSBagUse it_eaglewall_shield
+3.4 BSBagGive it_foremans_chain 1
+3.5 BSBagUse it_foremans_chain
+3.6 BSBagGive it_rimcutters_ring 1
+3.7 BSBagUse it_rimcutters_ring
+3.8 BSBagGive it_tuskmother_girdle 1
+3.9 BSBagUse it_tuskmother_girdle
+4.0 BSBagGive it_shadefang_charm 1
+4.1 BSBagUse it_shadefang_charm
+4.2 BSBagGive it_wyrmscale_gloves 1
+4.3 BSBagUse it_wyrmscale_gloves
+4.4 BSBagGive it_roadwardens_cloak 1
+4.5 BSBagUse it_roadwardens_cloak
+4.6 BSBagExpect worn.hands it_wyrmscale_gloves
+4.62 BSBagExpect worn.back it_roadwardens_cloak
+4.64 BSBagExpect worn.chest it_watchmans_jerkin
+4.66 BSBagExpect worn.legs it_watchmans_breeches
+4.68 BSBagExpect worn.feet it_watchmans_boots
+4.9 BSCombatStatus
+
+# ---- 1. The summoning
+5.0 BSDemonSet 31 0 0
+5.2 BSDemonExpect stones 5
+5.5 BSDemonGo centre
+11.5 BSDemonGo centre
+12.5 BSDemonExpect prompt ???
+12.6 BSDemonExpect ready 1
+12.7 BSDemonExpect phase absent
+13.0 BSDemonUse
+13.2 BSDemonExpect tripping 1
+13.3 shot demon_f01_summoning_dark
+13.95 shot demon_f02_summoning_loading
+14.0 BSDemonWait 1 0 60
+
+# ---- 2. The arena: he kneels, rises, roars and draws
+# (He kneels for half a second after the loading screen has gone, his Awakening held at 1.6 s of the clip, and it plays
+# on from there: his first move comes about a second after the screen, demon_fix.txt measures it. From the screen
+# gone: the roar 4.5 s, the blade's fire 8.35 s, the fight 9.5 s; his body is held where he knelt until he has taken
+# his stance, 11.1 s.)
+14.2 BSDemonExpect where arena
+14.25 BSDemonExpect inarena 1
+14.3 BSDemonExpect arrivals 1
+14.35 BSDemonExpect tripping 0
+14.4 shot demon_f03_arena_arrived
+14.45 BSCombatWatch cr_demon 1350 280 -10
+14.75 shot demon_f04_kneeling
+14.8 BSDemonExpect untouchable 1
+14.85 BSDemonExpect held 1
+14.9 BSDemonExpect blade 0
+14.95 BSDemonExpect body 1
+15.0 BSDemonExpect phase rising
+15.05 BSDemonExpect onfloor 60
+15.08 BSDemonExpect arenaclear 0
+15.1 BSDemonList
+17.0 BSDemonExpect phase rising
+19.0 shot demon_f05_roar
+20.4 BSDemonExpect untouchable 1
+21.4 BSDemonExpect blade 0
+23.1 BSDemonExpect blade 1
+23.15 BSDemonExpect phase rising
+23.2 BSSlomo 0.05
+23.21 BSCombatWatch cr_demon 1425 280 -6
+23.23 shot demon_f06_side_front
+23.24 BSCombatWatch cr_demon 1425 10 -6
+23.26 shot demon_f07_side_left
+23.27 BSCombatWatch cr_demon 1425 100 -6
+23.29 shot demon_f08_side_back
+23.30 BSCombatWatch cr_demon 1425 190 -6
+23.32 shot demon_f09_side_right
+23.33 BSSlomo 1
+24.0 BSDemonExpect phase fighting
+24.1 BSDemonExpect untouchable 0
+24.2 BSDemonExpect held 1
+25.6 BSDemonExpect held 0
+25.7 BSDemonExpect blade 1
+
+# ---- 3. The fireball: it bursts on him; then it misses him as he steps aside
+26 BSDemonMark
+26.1 BSCombatHealth 999
+26.2 BSDemonWaitAbility ab_demon_fireball 15
+26.3 BSCombatWatch cr_demon 1050 300 -6
+27 BSDemonExpect hand 1
+27.3 shot demon_f10_fireball_in_hand
+28.05 shot demon_f11_fireball_flies
+28.1 BSCombatWatch player 650 200 -12
+28.75 shot demon_f12_fireball_bursts
+28.9 shot demon_f13_fireball_bursts_b
+29.5 BSDemonExpect hand 0
+30 BSDemonExpect blows ab_demon_fireball,1
+30.1 BSDemonExpect blow ab_demon_fireball,15,250
+30.5 BSCombatWatchOff
+# (His next fireball is ready 8 s after the first began, near 34.3 of the script's time. He walks at 1.4 m/s, so the
+# hero is put 18 m off him twice before it, and he throws from afar instead of closing in to his sword.)
+30.6 BSDemonGo demon 18 0
+30.7 BSCombatHealth 999
+32.6 BSDemonGo demon 18 0
+33.9 BSDemonGo demon 18 0
+34 BSCombatHealth 999
+34.1 BSDemonMark
+34.2 BSDemonWaitAbility ab_demon_fireball 15
+34.22 BSDemonWaitAbility ab_demon_fireball 6 after
+34.24 BSDemonGo demon 14 25
+36.3 BSDemonExpect noblow ab_demon_fireball
+
+# ---- 4. The stomp at 4.5 m: the cracks, the blow, then the sword; then 6.7 m (out of it) and 6.15 m (in it)
+# (He is half as big again since 8 Dec 2026, and so is his stomp's reach: 6 m and a hero's own 35 cm, where the ring's
+# line is drawn: 6.35 m. 6.7 m is 35 cm outside the line and 6.15 m is 20 cm inside it.)
+36.5 BSDemonGo demon 4.5 0
+36.6 BSCombatHealth 999
+36.7 BSDemonMark
+36.8 BSCombatWatch cr_demon 1650 240 -16
+36.9 BSDemonWaitAbility ab_demon_stomp 15
+36.92 BSDemonWaitAbility ab_demon_stomp 8 after
+36.94 BSDemonExpect cracks 1
+36.96 BSDemonExpect crackglow 0.9,1
+37 shot demon_f14_cracks_fresh
+37.3 BSDemonExpect blow ab_demon_stomp,15,300
+37.35 BSDemonExpect reach ab_demon_stomp,640
+37.4 BSCombatHealth 999
+39.44 BSDemonExpect crackglow 0.3,0.7
+39.5 shot demon_f15_cracks_half_faded
+42 BSDemonExpect crackglow 0,0.02
+42.2 BSCombatWatch cr_demon 1200 300 -8
+43.2 shot demon_f16_sword_a
+44.2 shot demon_f17_sword_b
+44.7 BSCombatHealth 999
+45.2 BSDemonExpect blows attack,1
+45.3 BSDemonExpect blow attack,5,200
+45.7 BSDemonGo demon 4.5 0
+45.8 BSCombatHealth 999
+45.9 BSDemonMark
+46 BSDemonWaitAbility ab_demon_stomp 15
+46.02 BSCombatHealth 999
+47.02 BSDemonGo demon 6.7 0
+47.04 BSDemonWaitAbility ab_demon_stomp 6 after
+47.5 BSDemonExpect noblow ab_demon_stomp
+48 BSDemonGo demon 4.5 0
+48.1 BSCombatHealth 999
+48.2 BSDemonMark
+48.3 BSDemonWaitAbility ab_demon_stomp 15
+48.32 BSCombatHealth 999
+49.32 BSDemonGo demon 6.15 0
+49.34 BSDemonWaitAbility ab_demon_stomp 6 after
+49.6 BSDemonExpect blow ab_demon_stomp,15,300
+49.65 BSDemonExpect reach ab_demon_stomp,640
+
+# ---- 5. His death
+53 BSCombatHealth 999
+53.1 BSDemonGo demon 9 0
+53.2 BSCombatWatch cr_demon 1425 280 -8
+53.5 BSDemonHealth 0
+53.6 BSDemonExpect phase dying
+53.7 BSDemonExpect untouchable 0
+54 shot demon_f18_death_flames
+54.4 BSDemonExpect dissolve 0,0.02
+54.45 BSDemonExpect body 1
+54.5 BSDemonExpect blade 1
+56 BSDemonExpect dissolve 0.35,0.65
+56.05 shot demon_f19_death_particles
+57.3 BSDemonExpect dissolve 0.99,1
+57.35 BSDemonExpect body 0
+58.5 BSDemonExpect blade 1
+58.55 BSDemonExpect sword 0,0.01
+58.6 shot demon_f20_sword_burning
+59.2 BSDemonExpect choice 1
+59.3 BSDemonExpect owed 1
+59.4 BSCombatWatchOff
+59.8 shot demon_f21_choice_window
+# (Half a second after the way back is due, 7 s after his fall at 53.5: a check in the first frame after a picture's
+# long frame can come before the fight's own tick has crossed 7 s, as on 8 Dec 02:58 at 60.6.)
+61.0 BSDemonExpect phase gone
+61.05 BSDemonExpect portal 1
+# (And when it opened, by the phase's own clock: 7 s into his death, and the frame that crossed it.)
+61.1 BSDemonExpect dyinglength 7,7.25
+63.2 BSDemonExpect sword 0.99,1
+63.3 BSDemonExpect blade 0
+
+# ---- 6. The reward, the way back, once per hero
+63.5 BSDemonChoose 0
+63.9 BSDemonExpect item it_ashhorn_sword,1
+64 BSDemonExpect rewarded 1
+64.1 BSDemonExpect owed 0
+64.2 BSDemonExpect choice 0
+64.4 BSDemonChoose 1
+64.8 BSDemonExpect refused nothingowed
+64.9 BSDemonExpect item it_ashhorn_heart,0
+65 BSCombatStatus
+65.2 BSDemonGo portal 9 280
+66.2 BSUILookAtHero 0 -14
+67 shot demon_f22_way_back
+67.5 BSDemonGo portal 0
+68.2 BSDemonExpect prompt Return
+68.4 BSDemonUse
+68.45 BSHandWorkBusy 1
+68.5 BSDemonExpect tripping 0
+69.3 BSDemonExpect tripping 1
+69.4 BSDemonWait 1 1 60
+69.5 BSDemonExpect where pentagram
+69.6 BSDemonExpect inarena 0
+69.7 BSDemonExpect returns 1
+69.8 BSDemonExpect prompt none
+69.9 BSDemonSummon
+70 BSDemonExpect refused rewarded
+70.1 BSDemonExpect arrivals 1
+70.3 BSUILookAtHero 180 -16
+71 shot demon_f23_back_at_pentagram
+78.5 BSDemonExpect phase absent
+79 BSSaveNow
+79.5 BSDemonSet 31 0 0
+79.6 BSDemonExpect rewarded 0
+80 BSSaveLoad
+94 BSDemonExpect rewarded 1
+94.1 BSDemonExpect item it_ashhorn_sword,1
+94.2 BSDemonExpect stones 5
+
+# ---- 7. A hero who falls in the arena
+95 BSDemonSet 31 0 0
+95.2 BSDemonGo centre
+101 BSDemonGo centre
+102 BSDemonExpect prompt ???
+102.2 BSDemonUse
+102.5 BSDemonWait 2 1 60
+102.6 BSDemonWaitPhase rising 20
+102.9 BSDemonRise
+103.2 BSDemonExpect phase rising
+114.5 BSDemonExpect phase fighting
+114.6 BSDemonGo demon 4.5 0
+114.7 BSDemonWaitAbility ab_demon_stomp 30
+114.8 BSCombatHealth 1
+114.82 BSDemonMark
+114.84 BSDemonWaitAbility ab_demon_stomp 8 after
+114.86 BSCombatExpectDead 1
+114.88 BSDemonExpect kill ab_demon_stomp
+114.9 BSDemonExpect noblow attack
+114.92 BSDemonExpect noblow ab_demon_fireball
+# (Released by the script at once: a fallen hero also stands again by himself 6 s after dying, at the same place.)
+115 BSCombatRelease
+126 BSDemonExpect where pentagram
+126.1 BSDemonExpect inarena 0
+126.2 BSDemonExpect stones 5
+126.3 BSDemonExpect rewarded 0
+135 BSDemonExpect phase absent
+135.5 BSDemonList
+136 quit

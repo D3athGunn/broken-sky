@@ -1,0 +1,19 @@
+0.9 BSAudioMute ambience 1
+0.9 BSAudioMute music 1
+1.0 BSAudioLog 1
+2.0 BSAudioRecord 6
+3.0 BSAudioPlay hero.land
+4.5 BSAudioUI level_up
+9.0 BSAudioRecordStop audio_levels_oneshots
+9.5 BSAudioMute music 0
+10.0 BSAudioRecord 6
+10.1 BSAudioStatus
+# the theme began while its class was muted: the engine had ended it, and it is resumed where it would be
+10.2 BSAudioExpect music.resumed 1 1
+16.2 BSAudioRecordStop audio_levels_music_012
+17.0 BSAudioMix music 1
+18.0 BSAudioRecord 6
+18.1 BSAudioStatus
+24.2 BSAudioRecordStop audio_levels_music_1
+24.5 BSAudioMix music 0.12
+26.5 quit

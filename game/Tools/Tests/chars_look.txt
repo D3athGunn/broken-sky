@@ -1,0 +1,273 @@
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+1.00 BSDev goto -60000 34500 180
+4.00 BSWhere
+5.00 BSNpcClear
+# ---- HumanMan
+8.00 BSBody human m
+8.10 BSGear unarmed 0
+8.20 BSBagUnequip chest
+8.25 BSBagUnequip hands
+8.30 BSBagUnequip legs
+8.35 BSBagUnequip feet
+8.40 BSBagUnequip back
+8.45 BSWornParts 4 0
+8.50 BSSwayCam 0 350 112 98
+13.00 BSSwayCam 0 350 112 98
+14.30 shot chars_look_HumanMan_front
+14.60 BSSwayCam 90 350 112 98
+15.90 shot chars_look_HumanMan_side
+16.20 BSSwayCam 0 95 164 164
+17.50 shot chars_look_HumanMan_face
+17.80 BSSwayCam 50 95 164 164
+19.10 shot chars_look_HumanMan_face_round
+19.40 BSSwayCam 160 100 151 148
+20.70 shot chars_look_HumanMan_nape
+21.00 BSSwayCam 0 1600 250 98
+22.30 shot chars_look_HumanMan_far
+# ---- HumanWoman
+22.60 BSBody human f
+22.70 BSGear unarmed 0
+22.80 BSBagUnequip chest
+22.85 BSBagUnequip hands
+22.90 BSBagUnequip legs
+22.95 BSBagUnequip feet
+23.00 BSBagUnequip back
+23.05 BSWornParts 4 0
+23.10 BSSwayCam 0 350 112 98
+27.60 BSSwayCam 0 350 112 98
+28.90 shot chars_look_HumanWoman_front
+29.20 BSSwayCam 90 350 112 98
+30.50 shot chars_look_HumanWoman_side
+30.80 BSSwayCam 0 95 151 151
+32.10 shot chars_look_HumanWoman_face
+32.40 BSSwayCam 50 95 151 151
+33.70 shot chars_look_HumanWoman_face_round
+34.00 BSSwayCam 160 100 140 137
+35.30 shot chars_look_HumanWoman_nape
+35.60 BSSwayCam 0 1600 250 98
+36.90 shot chars_look_HumanWoman_far
+# ---- LightElfMan
+37.20 BSBody light_elf m
+37.30 BSGear unarmed 0
+37.40 BSBagUnequip chest
+37.45 BSBagUnequip hands
+37.50 BSBagUnequip legs
+37.55 BSBagUnequip feet
+37.60 BSBagUnequip back
+37.65 BSWornParts 4 0
+37.70 BSSwayCam 0 350 112 98
+42.20 BSSwayCam 0 350 112 98
+43.50 shot chars_look_LightElfMan_front
+43.80 BSSwayCam 90 350 112 98
+45.10 shot chars_look_LightElfMan_side
+45.40 BSSwayCam 0 95 175 175
+46.70 shot chars_look_LightElfMan_face
+47.00 BSSwayCam 50 95 175 175
+48.30 shot chars_look_LightElfMan_face_round
+48.60 BSSwayCam 160 100 162 158
+49.90 shot chars_look_LightElfMan_nape
+50.20 BSSwayCam 0 1600 250 98
+51.50 shot chars_look_LightElfMan_far
+# ---- LightElfWoman
+51.80 BSBody light_elf f
+51.90 BSGear unarmed 0
+52.00 BSBagUnequip chest
+52.05 BSBagUnequip hands
+52.10 BSBagUnequip legs
+52.15 BSBagUnequip feet
+52.20 BSBagUnequip back
+52.25 BSWornParts 4 0
+52.30 BSSwayCam 0 350 112 98
+56.80 BSSwayCam 0 350 112 98
+58.10 shot chars_look_LightElfWoman_front
+58.40 BSSwayCam 90 350 112 98
+59.70 shot chars_look_LightElfWoman_side
+60.00 BSSwayCam 0 95 168 168
+61.30 shot chars_look_LightElfWoman_face
+61.60 BSSwayCam 50 95 168 168
+62.90 shot chars_look_LightElfWoman_face_round
+63.20 BSSwayCam 160 100 155 151
+64.50 shot chars_look_LightElfWoman_nape
+64.80 BSSwayCam 0 1600 250 98
+66.10 shot chars_look_LightElfWoman_far
+# ---- DarkElfMan
+66.40 BSBody dark_elf m
+66.50 BSGear unarmed 0
+66.60 BSBagUnequip chest
+66.65 BSBagUnequip hands
+66.70 BSBagUnequip legs
+66.75 BSBagUnequip feet
+66.80 BSBagUnequip back
+66.85 BSWornParts 4 0
+66.90 BSSwayCam 0 350 112 98
+71.40 BSSwayCam 0 350 112 98
+72.70 shot chars_look_DarkElfMan_front
+73.00 BSSwayCam 90 350 112 98
+74.30 shot chars_look_DarkElfMan_side
+74.60 BSSwayCam 0 95 177 177
+75.90 shot chars_look_DarkElfMan_face
+76.20 BSSwayCam 50 95 177 177
+77.50 shot chars_look_DarkElfMan_face_round
+77.80 BSSwayCam 160 100 164 160
+79.10 shot chars_look_DarkElfMan_nape
+79.40 BSSwayCam 0 1600 250 98
+80.70 shot chars_look_DarkElfMan_far
+# ---- DarkElfWoman
+81.00 BSBody dark_elf f
+81.10 BSGear unarmed 0
+81.20 BSBagUnequip chest
+81.25 BSBagUnequip hands
+81.30 BSBagUnequip legs
+81.35 BSBagUnequip feet
+81.40 BSBagUnequip back
+81.45 BSWornParts 4 0
+81.50 BSSwayCam 0 350 112 98
+86.00 BSSwayCam 0 350 112 98
+87.30 shot chars_look_DarkElfWoman_front
+87.60 BSSwayCam 90 350 112 98
+88.90 shot chars_look_DarkElfWoman_side
+89.20 BSSwayCam 0 95 171 171
+90.50 shot chars_look_DarkElfWoman_face
+90.80 BSSwayCam 50 95 171 171
+92.10 shot chars_look_DarkElfWoman_face_round
+92.40 BSSwayCam 160 100 158 155
+93.70 shot chars_look_DarkElfWoman_nape
+94.00 BSSwayCam 0 1600 250 98
+95.30 shot chars_look_DarkElfWoman_far
+# ---- OrcMan
+95.60 BSBody orc m
+95.70 BSGear unarmed 0
+95.80 BSBagUnequip chest
+95.85 BSBagUnequip hands
+95.90 BSBagUnequip legs
+95.95 BSBagUnequip feet
+96.00 BSBagUnequip back
+96.05 BSWornParts 4 0
+96.10 BSSwayCam 0 350 112 98
+100.60 BSSwayCam 0 350 112 98
+101.90 shot chars_look_OrcMan_front
+102.20 BSSwayCam 90 350 112 98
+103.50 shot chars_look_OrcMan_side
+103.80 BSSwayCam 0 95 188 188
+105.10 shot chars_look_OrcMan_face
+105.40 BSSwayCam 50 95 188 188
+106.70 shot chars_look_OrcMan_face_round
+107.00 BSSwayCam 160 100 174 170
+108.30 shot chars_look_OrcMan_nape
+108.60 BSSwayCam 0 1600 250 98
+109.90 shot chars_look_OrcMan_far
+# ---- OrcWoman
+110.20 BSBody orc f
+110.30 BSGear unarmed 0
+110.40 BSBagUnequip chest
+110.45 BSBagUnequip hands
+110.50 BSBagUnequip legs
+110.55 BSBagUnequip feet
+110.60 BSBagUnequip back
+110.65 BSWornParts 4 0
+110.70 BSSwayCam 0 350 112 98
+115.20 BSSwayCam 0 350 112 98
+116.50 shot chars_look_OrcWoman_front
+116.80 BSSwayCam 90 350 112 98
+118.10 shot chars_look_OrcWoman_side
+118.40 BSSwayCam 0 95 179 179
+119.70 shot chars_look_OrcWoman_face
+120.00 BSSwayCam 50 95 179 179
+121.30 shot chars_look_OrcWoman_face_round
+121.60 BSSwayCam 160 100 165 162
+122.90 shot chars_look_OrcWoman_nape
+123.20 BSSwayCam 0 1600 250 98
+124.50 shot chars_look_OrcWoman_far
+# ---- DraconidMan
+124.80 BSBody draconid m
+124.90 BSGear unarmed 0
+125.00 BSBagUnequip chest
+125.05 BSBagUnequip hands
+125.10 BSBagUnequip legs
+125.15 BSBagUnequip feet
+125.20 BSBagUnequip back
+125.25 BSWornParts 5 0
+125.30 BSSwayCam 0 350 112 98
+129.80 BSSwayCam 0 350 112 98
+131.10 shot chars_look_DraconidMan_front
+131.40 BSSwayCam 90 350 112 98
+132.70 shot chars_look_DraconidMan_side
+133.00 BSSwayCam 0 95 183 183
+134.30 shot chars_look_DraconidMan_face
+134.60 BSSwayCam 50 95 183 183
+135.90 shot chars_look_DraconidMan_face_round
+136.20 BSSwayCam 160 100 170 166
+137.50 shot chars_look_DraconidMan_nape
+137.80 BSSwayCam 0 1600 250 98
+139.10 shot chars_look_DraconidMan_far
+# ---- DraconidWoman
+139.40 BSBody draconid f
+139.50 BSGear unarmed 0
+139.60 BSBagUnequip chest
+139.65 BSBagUnequip hands
+139.70 BSBagUnequip legs
+139.75 BSBagUnequip feet
+139.80 BSBagUnequip back
+139.85 BSWornParts 5 0
+139.90 BSSwayCam 0 350 112 98
+144.40 BSSwayCam 0 350 112 98
+145.70 shot chars_look_DraconidWoman_front
+146.00 BSSwayCam 90 350 112 98
+147.30 shot chars_look_DraconidWoman_side
+147.60 BSSwayCam 0 95 170 170
+148.90 shot chars_look_DraconidWoman_face
+149.20 BSSwayCam 50 95 170 170
+150.50 shot chars_look_DraconidWoman_face_round
+150.80 BSSwayCam 160 100 157 154
+152.10 shot chars_look_DraconidWoman_nape
+152.40 BSSwayCam 0 1600 250 98
+153.70 shot chars_look_DraconidWoman_far
+# ---- WarPigMan
+154.00 BSBody warpig m
+154.10 BSGear unarmed 0
+154.20 BSBagUnequip chest
+154.25 BSBagUnequip hands
+154.30 BSBagUnequip legs
+154.35 BSBagUnequip feet
+154.40 BSBagUnequip back
+154.45 BSWornParts 5 0
+154.50 BSSwayCam 0 350 112 98
+159.00 BSSwayCam 0 350 112 98
+160.30 shot chars_look_WarPigMan_front
+160.60 BSSwayCam 90 350 112 98
+161.90 shot chars_look_WarPigMan_side
+162.20 BSSwayCam 0 95 181 181
+163.50 shot chars_look_WarPigMan_face
+163.80 BSSwayCam 50 95 181 181
+165.10 shot chars_look_WarPigMan_face_round
+165.40 BSSwayCam 160 100 168 164
+166.70 shot chars_look_WarPigMan_nape
+167.00 BSSwayCam 0 1600 250 98
+168.30 shot chars_look_WarPigMan_far
+# ---- WarPigWoman
+168.60 BSBody warpig f
+168.70 BSGear unarmed 0
+168.80 BSBagUnequip chest
+168.85 BSBagUnequip hands
+168.90 BSBagUnequip legs
+168.95 BSBagUnequip feet
+169.00 BSBagUnequip back
+169.05 BSWornParts 5 0
+169.10 BSSwayCam 0 350 112 98
+173.60 BSSwayCam 0 350 112 98
+174.90 shot chars_look_WarPigWoman_front
+175.20 BSSwayCam 90 350 112 98
+176.50 shot chars_look_WarPigWoman_side
+176.80 BSSwayCam 0 95 177 177
+178.10 shot chars_look_WarPigWoman_face
+178.40 BSSwayCam 50 95 177 177
+179.70 shot chars_look_WarPigWoman_face_round
+180.00 BSSwayCam 160 100 164 160
+181.30 shot chars_look_WarPigWoman_nape
+181.60 BSSwayCam 0 1600 250 98
+182.90 shot chars_look_WarPigWoman_far
+183.70 BSSwayCam 0 0 0 0
+184.20 quit

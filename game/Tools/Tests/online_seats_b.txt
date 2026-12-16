@@ -1,0 +1,28 @@
+# Online, the last kinds of quest (task online-a-001, lane light): the seats and the tale. The SECOND client's script
+# (Vaenor, knight); the first is online_seats_a.txt, which says what the test does and sets the scene for both.
+# Vaenor watches Saelis sit and hear the tale. He asks the server for the chair while Saelis sits in it: refused. When
+# Saelis has stood up he sits in it himself, with no quest: a seat like any other, and the server sets him on it.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+22.50 BSLook -140 -10
+# ---- 2. the chair Saelis sits in
+43.00 BSNetStartTogether 2
+43.50 BSNetAsk quest.sit 1 0 n:ob_sixth_chair
+45.00 BSNetRequests s_taken_chair quest.refused_Taken_Vaenor=1 quest.sit_done_Vaenor=0
+45.20 BSQuestExpectSeated none
+45.40 BSNetShot online_seats_02_vaenor_watches
+# ---- 4. the free chair
+115.00 BSNetStartTogether 2
+115.50 BSNetPlace -137990 49560 ground -100
+116.50 BSLook -100 -14
+118.00 BSQuestUse
+124.00 BSQuestExpectSeated ob_sixth_chair
+124.20 BSNetRequests s_free_chair quest.sit_done_Vaenor=1
+124.40 BSNetShot online_seats_05_vaenor_sits
+126.00 BSNetStartTogether 2
+127.50 BSDrive 1 0 0 0.3
+130.50 BSQuestExpectSeated none
+134.00 quit

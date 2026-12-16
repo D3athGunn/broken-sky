@@ -1,0 +1,119 @@
+# Online piece I (lane light, 12 Dec 2026): a hero on a seat, seen by every player. The FIRST client's script (Saelis);
+# the second is online_seats_seen_b.txt (Vaenor), whose window watches him. Played by Tools/Online/run_online.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_seats_seen -Port 7800 -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_seats_seen -Port 7800 -Headless -Lag 200 -Loss 5
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_seats_seen -Port 7800      (two windows, under the GPU lock)
+# Before piece I a hero sitting in the Sixth Chair stood at the chair in every other window: only his own machine posed
+# him. Now the server puts the seat on his hero (Quests/BSNetSeatComponent: ServeSit sets it, ServeStand and WatchSeat
+# take it off), and every other machine plays the seat's clips on its copy of him and raises his body to the seat's top.
+#  1. Saelis sits in the Sixth Chair (F at it, as a player does): Vaenor's window sees him sit down (the clip of sitting
+#     down, then the loop), on the chair's grounded point and at its height: his body raised as much as Saelis's own
+#     machine raises it (BSSeatExpectOwnLift there, the same number in BSSeatExpectSeen here).
+#  2. He stands up (a move key; his client tells the server as he begins to rise): Vaenor's window sees him rise, then on
+#     his feet, no seat clip, his body where it rests.
+#  3. A player who comes to see him seated: Vaenor is put 756 m off, and his machine no longer has Saelis's hero (gone);
+#     Saelis sits again; Vaenor is brought back. His machine makes Saelis's hero anew, with the seat: seen seated at once
+#     (the loop first, no clip of sitting down), at the same height. Then Saelis stands, and Vaenor's window sees him rise.
+#  4. Taken off the seat by a mount: Saelis sits once more and gets on a horse from the chair. Vaenor's window ends the seat
+#     at once (stop, no rise), shows him in the saddle with no seat clip and, when he is off the horse, his body where it was
+#     measured before he sat (the horse had taken his body as the seat had it).
+#  5. The same while he is still sitting down: no seat clip comes over him in the saddle when that clip would have ended.
+#  6. A fight begins while he is still sitting down: he gets up at once in both windows, and stands when the fight is over
+#     (the server lets go of the seat as the fight begins; until the judge's third read his own client looked for a fight
+#     only once he was all the way down).
+# What a pass needs: run_online.ps1's PASS (0 error lines: each BSSeatExpectSeen that is not met writes NO as an error).
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+21.00 BSNetPlace -137990 49560 ground -100
+21.30 BSNetPlaceOther -137760 49330 ground 140
+22.00 BSLook -100 -14
+23.00 BSNetStartTogether 2
+# ---- 1. he sits: the other window sees him sit down
+24.00 BSQuestUse
+30.00 BSQuestExpectSeated ob_sixth_chair
+30.10 BSSeatExpectOwnLift -1.0
+30.20 BSNetSee i_seated
+30.30 BSNetSeeWait i_seated
+31.00 BSNetStartTogether 2
+32.50 BSNetShot online_seats_seen_01_seated
+33.50 BSNetStartTogether 2
+# (Vaenor's window alone goes back to the way before piece I for one picture: Saelis stands at the chair in it)
+34.50 BSNetStartTogether 2
+35.50 BSNetShot online_seats_seen_00_before_piece_i
+36.50 BSNetStartTogether 2
+39.00 BSNetStartTogether 2
+# ---- 2. he stands: the other window sees him rise
+41.00 BSDrive 1 0 0 0.3
+44.00 BSQuestExpectSeated none
+44.20 BSNetSee i_standing
+44.30 BSNetSeeWait i_standing
+45.00 BSNetStartTogether 2
+46.50 BSNetShot online_seats_seen_02_standing
+47.50 BSNetStartTogether 2
+# ---- 3. out of Vaenor's sight he sits; Vaenor comes back and sees him seated at once
+48.00 BSNetPlaceOther -62800 36000 ground 0
+# (Vaenor's machine says when it no longer has Saelis's hero: the server goes on sending a hero for some seconds)
+56.50 BSNetStartTogether 2
+57.00 BSNetPlace -137990 49560 ground -100
+57.50 BSLook -100 -14
+58.50 BSQuestUse
+64.50 BSQuestExpectSeated ob_sixth_chair
+64.60 BSSeatExpectOwnLift -1.0
+66.00 BSNetPlaceOther -137760 49330 ground 140
+67.00 BSNetStartTogether 2
+72.00 BSNetSee i_late
+72.10 BSNetSeeWait i_late
+72.50 BSNetStartTogether 2
+74.00 BSNetShot online_seats_seen_03_late_seated
+75.00 BSNetStartTogether 2
+76.50 BSDrive 1 0 0 0.3
+79.50 BSQuestExpectSeated none
+80.00 BSNetStartTogether 2
+# ---- 4. a mount takes him off the seat
+81.00 BSNetPlace -137990 49560 ground -100
+81.50 BSLook -100 -14
+82.50 BSQuestUse
+88.50 BSQuestExpectSeated ob_sixth_chair
+89.00 BSNetStartTogether 2
+91.00 BSNetStartTogether 2
+91.50 BSMount RidingHorse
+95.00 BSQuestExpectSeated none
+95.50 BSNetSee i_mounted
+95.60 BSNetSeeWait i_mounted
+96.00 BSNetStartTogether 2
+96.50 BSNetShot online_seats_seen_04_mounted_from_the_chair
+97.50 BSNetStartTogether 2
+98.00 BSDismount
+101.00 BSNetStartTogether 2
+105.00 BSNetSee i_off_the_horse
+105.10 BSNetSeeWait i_off_the_horse
+105.50 BSNetStartTogether 2
+# ---- 5. a mount while he is still sitting down
+106.00 BSNetPlace -137990 49560 ground -100
+106.50 BSLook -100 -14
+107.00 BSNetStartTogether 2
+107.50 BSQuestUse
+# (0.7 s after the key: the server seats him 0.2 to 0.3 s after it, and Vaenor's window begins the clip then, which takes
+#  0.8 s; Saelis's own machine is still easing and turning him onto the seat)
+108.20 BSMount RidingHorse
+113.00 BSQuestExpectSeated none
+114.00 BSNetStartTogether 2
+114.50 BSDismount
+118.00 BSNetStartTogether 2
+121.00 BSNetStartTogether 2
+# ---- 6. a fight begins while he is still sitting down (the server hurts him: he is in a fight for 6 s)
+122.00 BSNetPlace -137990 49560 ground -100
+122.50 BSLook -100 -14
+123.00 BSNetStartTogether 2
+123.50 BSQuestUse
+123.60 BSSeatExpectClip Saelis SitSeatDown 12
+123.65 BSNetHurt self 5
+123.70 BSSeatExpectClip Saelis SitSeatUp 5
+128.00 BSQuestExpectSeated none
+# (the fight is over: he did not sit on)
+135.00 BSQuestExpectSeated none
+136.00 BSNetStartTogether 2
+139.00 BSNetStartTogether 2
+142.00 quit

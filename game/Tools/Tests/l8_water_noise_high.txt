@@ -1,0 +1,392 @@
+0.3    BSUIScale 1.0
+0.5    BSUIShow all 0
+0.8    BSCombatClass cl_knight
+0.9    BSBody human m cl_knight
+1.2    BSAIClear
+1.4    BSGraphicsPreset 2
+1.7    BSCombatClear
+1.8    r.MaterialQualityLevel
+1.9    r.SSR.Quality
+2.0    r.AntiAliasingMethod
+2.1    r.TSR.ShadingRejection.Flickering
+2.2    r.Lumen.Reflections.Allow
+2.3    r.ScreenPercentage
+2.4    r.ScreenPercentage.Default
+2.5    r.DynamicRes.OperationMode
+2.6    r.TSR.History.ScreenPercentage
+2.7    ShowFlag.Refraction
+2.8    ShowFlag.Specular
+2.9    BSLightLevel
+3.1    BSAITeleportXY 71000 -46000
+9.1    BSWhere
+9.3    BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+14.3   BSPhotoWhere
+14.4   r.Water.SingleLayer 0
+15.6   shot l8n_high_bridge_dry
+15.7   r.Water.SingleLayer 1
+17.2   BSWhere
+18.8   shot l8n_high_bridge_ref_a
+19.3   shot l8n_high_bridge_ref_b
+19.4   BSPhotoFreeze 1
+20.2   shot l8n_high_bridge_ref_c
+20.7   shot l8n_high_bridge_ref_d
+20.8   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+21.8   shot l8n_high_bridge_ref_t
+21.9   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+22.0   BSPhotoFreeze 0
+22.4   BSWhere
+22.6   r.Lumen.Reflections.Allow 0
+24.2   shot l8n_high_bridge_lumen_refl_off_a
+24.7   shot l8n_high_bridge_lumen_refl_off_b
+24.8   BSPhotoFreeze 1
+25.6   shot l8n_high_bridge_lumen_refl_off_c
+26.1   shot l8n_high_bridge_lumen_refl_off_d
+26.2   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+27.2   shot l8n_high_bridge_lumen_refl_off_t
+27.3   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+27.4   BSPhotoFreeze 0
+27.6   r.Lumen.Reflections.Allow 1
+28.0   BSWhere
+28.2   r.Lumen.Reflections.ScreenTraces 0
+29.8   shot l8n_high_bridge_lumen_screentraces_off_a
+30.3   shot l8n_high_bridge_lumen_screentraces_off_b
+30.4   BSPhotoFreeze 1
+31.2   shot l8n_high_bridge_lumen_screentraces_off_c
+31.7   shot l8n_high_bridge_lumen_screentraces_off_d
+31.8   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+32.8   shot l8n_high_bridge_lumen_screentraces_off_t
+32.9   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+33.0   BSPhotoFreeze 0
+33.2   r.Lumen.Reflections.ScreenTraces 1
+33.6   BSWhere
+33.8   r.Lumen.Reflections.Temporal 0
+35.4   shot l8n_high_bridge_lumen_temporal_off_a
+35.9   shot l8n_high_bridge_lumen_temporal_off_b
+36.0   BSPhotoFreeze 1
+36.8   shot l8n_high_bridge_lumen_temporal_off_c
+37.3   shot l8n_high_bridge_lumen_temporal_off_d
+37.4   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+38.4   shot l8n_high_bridge_lumen_temporal_off_t
+38.5   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+38.6   BSPhotoFreeze 0
+38.8   r.Lumen.Reflections.Temporal 1
+39.2   BSWhere
+39.4   r.Lumen.Reflections.BilateralFilter 0
+41.0   shot l8n_high_bridge_lumen_bilateral_off_a
+41.5   shot l8n_high_bridge_lumen_bilateral_off_b
+41.6   BSPhotoFreeze 1
+42.4   shot l8n_high_bridge_lumen_bilateral_off_c
+42.9   shot l8n_high_bridge_lumen_bilateral_off_d
+43.0   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+44.0   shot l8n_high_bridge_lumen_bilateral_off_t
+44.1   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+44.2   BSPhotoFreeze 0
+44.4   r.Lumen.Reflections.BilateralFilter 1
+44.8   BSWhere
+45.0   r.Lumen.Reflections.SmoothBias 0.5
+46.6   shot l8n_high_bridge_lumen_smoothbias_05_a
+47.1   shot l8n_high_bridge_lumen_smoothbias_05_b
+47.2   BSPhotoFreeze 1
+48.0   shot l8n_high_bridge_lumen_smoothbias_05_c
+48.5   shot l8n_high_bridge_lumen_smoothbias_05_d
+48.6   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+49.6   shot l8n_high_bridge_lumen_smoothbias_05_t
+49.7   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+49.8   BSPhotoFreeze 0
+50.0   r.Lumen.Reflections.SmoothBias 0
+50.4   BSWhere
+50.6   r.Lumen.Reflections.MaxRoughnessToTrace 0.02
+52.2   shot l8n_high_bridge_lumen_maxrough_002_a
+52.7   shot l8n_high_bridge_lumen_maxrough_002_b
+52.8   BSPhotoFreeze 1
+53.6   shot l8n_high_bridge_lumen_maxrough_002_c
+54.1   shot l8n_high_bridge_lumen_maxrough_002_d
+54.2   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+55.2   shot l8n_high_bridge_lumen_maxrough_002_t
+55.3   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+55.4   BSPhotoFreeze 0
+55.6   r.Lumen.Reflections.MaxRoughnessToTrace -1
+56.0   BSWhere
+56.2   r.Lumen.Reflections.MaxRayIntensity 4
+57.8   shot l8n_high_bridge_lumen_maxrayint_4_a
+58.3   shot l8n_high_bridge_lumen_maxrayint_4_b
+58.4   BSPhotoFreeze 1
+59.2   shot l8n_high_bridge_lumen_maxrayint_4_c
+59.7   shot l8n_high_bridge_lumen_maxrayint_4_d
+59.8   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+60.8   shot l8n_high_bridge_lumen_maxrayint_4_t
+60.9   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+61.0   BSPhotoFreeze 0
+61.2   r.Lumen.Reflections.MaxRayIntensity 40
+61.6   BSWhere
+61.8   r.Water.SingleLayer.Reflection.Denoising 1
+63.4   shot l8n_high_bridge_slw_denoise_on_a
+63.9   shot l8n_high_bridge_slw_denoise_on_b
+64.0   BSPhotoFreeze 1
+64.8   shot l8n_high_bridge_slw_denoise_on_c
+65.3   shot l8n_high_bridge_slw_denoise_on_d
+65.4   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+66.4   shot l8n_high_bridge_slw_denoise_on_t
+66.5   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+66.6   BSPhotoFreeze 0
+66.8   r.Water.SingleLayer.Reflection.Denoising 0
+67.2   BSWhere
+67.4   r.SSR.Quality 0
+69.0   shot l8n_high_bridge_ssr_off_a
+69.5   shot l8n_high_bridge_ssr_off_b
+69.6   BSPhotoFreeze 1
+70.4   shot l8n_high_bridge_ssr_off_c
+70.9   shot l8n_high_bridge_ssr_off_d
+71.0   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+72.0   shot l8n_high_bridge_ssr_off_t
+72.1   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+72.2   BSPhotoFreeze 0
+72.4   r.SSR.Quality 2
+72.8   BSWhere
+73.0   r.Water.SingleLayer.Reflection 0
+74.6   shot l8n_high_bridge_slw_reflection_off_a
+75.1   shot l8n_high_bridge_slw_reflection_off_b
+75.2   BSPhotoFreeze 1
+76.0   shot l8n_high_bridge_slw_reflection_off_c
+76.5   shot l8n_high_bridge_slw_reflection_off_d
+76.6   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+77.6   shot l8n_high_bridge_slw_reflection_off_t
+77.7   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+77.8   BSPhotoFreeze 0
+78.0   r.Water.SingleLayer.Reflection 1
+78.4   BSWhere
+78.6   ShowFlag.Bloom 0
+80.2   shot l8n_high_bridge_bloom_off_a
+80.7   shot l8n_high_bridge_bloom_off_b
+80.8   BSPhotoFreeze 1
+81.6   shot l8n_high_bridge_bloom_off_c
+82.1   shot l8n_high_bridge_bloom_off_d
+82.2   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+83.2   shot l8n_high_bridge_bloom_off_t
+83.3   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+83.4   BSPhotoFreeze 0
+83.6   ShowFlag.Bloom 2
+84.0   BSWhere
+84.2   r.AntiAliasingMethod 2
+85.8   shot l8n_high_bridge_aa_taa_a
+86.3   shot l8n_high_bridge_aa_taa_b
+86.4   BSPhotoFreeze 1
+87.2   shot l8n_high_bridge_aa_taa_c
+87.7   shot l8n_high_bridge_aa_taa_d
+87.8   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+88.8   shot l8n_high_bridge_aa_taa_t
+88.9   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+89.0   BSPhotoFreeze 0
+89.2   r.AntiAliasingMethod 4
+89.6   BSWhere
+89.8   r.AntiAliasingMethod 0
+91.4   shot l8n_high_bridge_aa_none_a
+91.9   shot l8n_high_bridge_aa_none_b
+92.0   BSPhotoFreeze 1
+92.8   shot l8n_high_bridge_aa_none_c
+93.3   shot l8n_high_bridge_aa_none_d
+93.4   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+94.4   shot l8n_high_bridge_aa_none_t
+94.5   BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+94.6   BSPhotoFreeze 0
+94.8   r.AntiAliasingMethod 4
+95.2   BSWhere
+95.4   BSLightSet sun SpecularScale 0
+97.0   shot l8n_high_bridge_sun_specular_off_a
+97.5   shot l8n_high_bridge_sun_specular_off_b
+97.6   BSPhotoFreeze 1
+98.4   shot l8n_high_bridge_sun_specular_off_c
+98.9   shot l8n_high_bridge_sun_specular_off_d
+99.0   BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+100.0  shot l8n_high_bridge_sun_specular_off_t
+100.1  BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+100.2  BSPhotoFreeze 0
+100.4  BSLightSet sun SpecularScale 1
+100.8  BSWhere
+101.0  ShowFlag.Specular 0
+102.6  shot l8n_high_bridge_specular_off_a
+103.1  shot l8n_high_bridge_specular_off_b
+103.2  BSPhotoFreeze 1
+104.0  shot l8n_high_bridge_specular_off_c
+104.5  shot l8n_high_bridge_specular_off_d
+104.6  BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+105.6  shot l8n_high_bridge_specular_off_t
+105.7  BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+105.8  BSPhotoFreeze 0
+106.0  ShowFlag.Specular 2
+106.4  BSWhere
+106.6  ShowFlag.LightFunctions 0
+108.2  shot l8n_high_bridge_lightfunctions_off_a
+108.7  shot l8n_high_bridge_lightfunctions_off_b
+108.8  BSPhotoFreeze 1
+109.6  shot l8n_high_bridge_lightfunctions_off_c
+110.1  shot l8n_high_bridge_lightfunctions_off_d
+110.2  BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+111.2  shot l8n_high_bridge_lightfunctions_off_t
+111.3  BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+111.4  BSPhotoFreeze 0
+111.6  ShowFlag.LightFunctions 2
+112.0  BSWhere
+112.2  ShowFlag.Refraction 0
+113.8  shot l8n_high_bridge_refraction_off_a
+114.3  shot l8n_high_bridge_refraction_off_b
+114.4  BSPhotoFreeze 1
+115.2  shot l8n_high_bridge_refraction_off_c
+115.7  shot l8n_high_bridge_refraction_off_d
+115.8  BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+116.8  shot l8n_high_bridge_refraction_off_t
+116.9  BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+117.0  BSPhotoFreeze 0
+117.2  ShowFlag.Refraction 2
+117.6  BSWhere
+117.8  r.TSR.ShadingRejection.Flickering 0
+119.4  shot l8n_high_bridge_tsr_flicker_off_a
+119.9  shot l8n_high_bridge_tsr_flicker_off_b
+120.0  BSPhotoFreeze 1
+120.8  shot l8n_high_bridge_tsr_flicker_off_c
+121.3  shot l8n_high_bridge_tsr_flicker_off_d
+121.4  BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+122.4  shot l8n_high_bridge_tsr_flicker_off_t
+122.5  BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+122.6  BSPhotoFreeze 0
+122.8  r.TSR.ShadingRejection.Flickering 1
+123.2  BSWhere
+123.4  r.MaterialQualityLevel 0
+125.0  shot l8n_high_bridge_mql0_a
+125.5  shot l8n_high_bridge_mql0_b
+125.6  BSPhotoFreeze 1
+126.4  shot l8n_high_bridge_mql0_c
+126.9  shot l8n_high_bridge_mql0_d
+127.0  BSPhotoCam 71521 -41591 17029 95.0 -10.0 0 80
+128.0  shot l8n_high_bridge_mql0_t
+128.1  BSPhotoCam 71521 -41591 17029 92.0 -10.0 0 80
+128.2  BSPhotoFreeze 0
+128.4  r.MaterialQualityLevel 1
+128.8  BSWhere
+129.0  BSPhotoCam 73535 -47605 17207 -60.0 -8.0 0 80
+134.0  BSPhotoWhere
+134.1  r.Water.SingleLayer 0
+135.3  shot l8n_high_swim_dry
+135.4  r.Water.SingleLayer 1
+136.9  BSWhere
+138.5  shot l8n_high_swim_ref_a
+139.0  shot l8n_high_swim_ref_b
+139.1  BSPhotoFreeze 1
+139.9  shot l8n_high_swim_ref_c
+140.4  shot l8n_high_swim_ref_d
+140.5  BSPhotoCam 73535 -47605 17207 -57.0 -8.0 0 80
+141.5  shot l8n_high_swim_ref_t
+141.6  BSPhotoCam 73535 -47605 17207 -60.0 -8.0 0 80
+141.7  BSPhotoFreeze 0
+142.1  BSWhere
+142.3  r.Lumen.Reflections.Allow 0
+143.9  shot l8n_high_swim_lumen_refl_off_a
+144.4  shot l8n_high_swim_lumen_refl_off_b
+144.5  BSPhotoFreeze 1
+145.3  shot l8n_high_swim_lumen_refl_off_c
+145.8  shot l8n_high_swim_lumen_refl_off_d
+145.9  BSPhotoCam 73535 -47605 17207 -57.0 -8.0 0 80
+146.9  shot l8n_high_swim_lumen_refl_off_t
+147.0  BSPhotoCam 73535 -47605 17207 -60.0 -8.0 0 80
+147.1  BSPhotoFreeze 0
+147.3  r.Lumen.Reflections.Allow 1
+147.7  BSWhere
+147.9  r.Lumen.Reflections.ScreenTraces 0
+149.5  shot l8n_high_swim_lumen_screentraces_off_a
+150.0  shot l8n_high_swim_lumen_screentraces_off_b
+150.1  BSPhotoFreeze 1
+150.9  shot l8n_high_swim_lumen_screentraces_off_c
+151.4  shot l8n_high_swim_lumen_screentraces_off_d
+151.5  BSPhotoCam 73535 -47605 17207 -57.0 -8.0 0 80
+152.5  shot l8n_high_swim_lumen_screentraces_off_t
+152.6  BSPhotoCam 73535 -47605 17207 -60.0 -8.0 0 80
+152.7  BSPhotoFreeze 0
+152.9  r.Lumen.Reflections.ScreenTraces 1
+153.3  BSWhere
+153.5  r.SSR.Quality 0
+155.1  shot l8n_high_swim_ssr_off_a
+155.6  shot l8n_high_swim_ssr_off_b
+155.7  BSPhotoFreeze 1
+156.5  shot l8n_high_swim_ssr_off_c
+157.0  shot l8n_high_swim_ssr_off_d
+157.1  BSPhotoCam 73535 -47605 17207 -57.0 -8.0 0 80
+158.1  shot l8n_high_swim_ssr_off_t
+158.2  BSPhotoCam 73535 -47605 17207 -60.0 -8.0 0 80
+158.3  BSPhotoFreeze 0
+158.5  r.SSR.Quality 2
+158.9  BSWhere
+159.1  r.Water.SingleLayer.Reflection 0
+160.7  shot l8n_high_swim_slw_reflection_off_a
+161.2  shot l8n_high_swim_slw_reflection_off_b
+161.3  BSPhotoFreeze 1
+162.1  shot l8n_high_swim_slw_reflection_off_c
+162.6  shot l8n_high_swim_slw_reflection_off_d
+162.7  BSPhotoCam 73535 -47605 17207 -57.0 -8.0 0 80
+163.7  shot l8n_high_swim_slw_reflection_off_t
+163.8  BSPhotoCam 73535 -47605 17207 -60.0 -8.0 0 80
+163.9  BSPhotoFreeze 0
+164.1  r.Water.SingleLayer.Reflection 1
+164.5  BSWhere
+164.7  BSLightSet sun SpecularScale 0
+166.3  shot l8n_high_swim_sun_specular_off_a
+166.8  shot l8n_high_swim_sun_specular_off_b
+166.9  BSPhotoFreeze 1
+167.7  shot l8n_high_swim_sun_specular_off_c
+168.2  shot l8n_high_swim_sun_specular_off_d
+168.3  BSPhotoCam 73535 -47605 17207 -57.0 -8.0 0 80
+169.3  shot l8n_high_swim_sun_specular_off_t
+169.4  BSPhotoCam 73535 -47605 17207 -60.0 -8.0 0 80
+169.5  BSPhotoFreeze 0
+169.7  BSLightSet sun SpecularScale 1
+170.1  BSWhere
+170.3  ShowFlag.Specular 0
+171.9  shot l8n_high_swim_specular_off_a
+172.4  shot l8n_high_swim_specular_off_b
+172.5  BSPhotoFreeze 1
+173.3  shot l8n_high_swim_specular_off_c
+173.8  shot l8n_high_swim_specular_off_d
+173.9  BSPhotoCam 73535 -47605 17207 -57.0 -8.0 0 80
+174.9  shot l8n_high_swim_specular_off_t
+175.0  BSPhotoCam 73535 -47605 17207 -60.0 -8.0 0 80
+175.1  BSPhotoFreeze 0
+175.3  ShowFlag.Specular 2
+175.7  BSWhere
+175.9  ShowFlag.LightFunctions 0
+177.5  shot l8n_high_swim_lightfunctions_off_a
+178.0  shot l8n_high_swim_lightfunctions_off_b
+178.1  BSPhotoFreeze 1
+178.9  shot l8n_high_swim_lightfunctions_off_c
+179.4  shot l8n_high_swim_lightfunctions_off_d
+179.5  BSPhotoCam 73535 -47605 17207 -57.0 -8.0 0 80
+180.5  shot l8n_high_swim_lightfunctions_off_t
+180.6  BSPhotoCam 73535 -47605 17207 -60.0 -8.0 0 80
+180.7  BSPhotoFreeze 0
+180.9  ShowFlag.LightFunctions 2
+181.3  BSWhere
+181.5  ShowFlag.Refraction 0
+183.1  shot l8n_high_swim_refraction_off_a
+183.6  shot l8n_high_swim_refraction_off_b
+183.7  BSPhotoFreeze 1
+184.5  shot l8n_high_swim_refraction_off_c
+185.0  shot l8n_high_swim_refraction_off_d
+185.1  BSPhotoCam 73535 -47605 17207 -57.0 -8.0 0 80
+186.1  shot l8n_high_swim_refraction_off_t
+186.2  BSPhotoCam 73535 -47605 17207 -60.0 -8.0 0 80
+186.3  BSPhotoFreeze 0
+186.5  ShowFlag.Refraction 2
+186.9  BSWhere
+187.1  r.MaterialQualityLevel 0
+188.7  shot l8n_high_swim_mql0_a
+189.2  shot l8n_high_swim_mql0_b
+189.3  BSPhotoFreeze 1
+190.1  shot l8n_high_swim_mql0_c
+190.6  shot l8n_high_swim_mql0_d
+190.7  BSPhotoCam 73535 -47605 17207 -57.0 -8.0 0 80
+191.7  shot l8n_high_swim_mql0_t
+191.8  BSPhotoCam 73535 -47605 17207 -60.0 -8.0 0 80
+191.9  BSPhotoFreeze 0
+192.1  r.MaterialQualityLevel 1
+192.5  BSWhere
+192.8  BSPhotoOff
+193.8  BSLight
+194.3  quit

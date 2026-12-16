@@ -1,0 +1,188 @@
+#     time: a range's top is what the script's own seconds allow, its bottom leaves room for a slow frame.
+# Run: python Tools/run_batch.py --name runes --test runes_blessings --zone --timeout 600 --keep "PASS|FAIL|BSRune|Runes:|BSNpcKey|BSCombatKillTarget|Save: the saved|Save: continued"
+#! -Extra -BSSaveSlot=Test_runes
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSSaveWipe
+1.5 BSRuneGo rune_stag_meadow 2.4
+
+# ---- 1. Vigour: found, the prompt, F, the flare, the number, the tooltip, the rest.
+8.0 BSRuneStatus
+8.2 BSRuneList
+8.4 BSRuneExpect inlevel 10
+8.6 BSRuneExpect unblessed 1
+8.8 BSRuneExpect count 0
+9.0 BSRuneExpect found 1
+9.2 BSRuneExpect marks 1
+9.4 BSRuneExpect prompt 1
+9.6 BSUILookAtHero 25 -8
+10.4 shot runes_01_prompt
+10.7 BSRuneWound 0.5
+10.8 BSNpcKey
+10.95 BSRuneExpect kept up
+# (The blessing is his at the press; the stone flares as his hand is on it, AN: his step and the clip's reach take
+# about 0.9 s, so the flare and its light are looked at from 12.4 on, and the light is out before he leaves the stone.)
+11.0 BSRuneExpect lights 0
+11.45 BSRuneExpect lights 0
+11.5 BSRuneExpect count 1
+11.6 BSRuneExpect has vigour
+11.7 BSRuneExpect effect vigour,10
+11.8 BSRuneExpect left vigour,590,600
+11.9 BSRuneExpect row 1
+12.0 BSRuneExpect given 1
+12.4 BSRuneExpect glow rune_stag_meadow,3
+12.45 shot runes_02_flare
+12.5 BSRuneExpect lights 1
+12.7 shot runes_02b_flare_falls
+12.8 BSUIHover blessings 0.05 0.3
+13.5 shot runes_03_vigour_tooltip
+13.8 BSUIHover off
+14.0 BSNpcKey
+14.3 BSRuneExpect refused resting,1
+14.35 BSRuneExpect count 1
+14.4 BSRuneExpect given 1
+14.65 BSRuneExpect lights 0
+
+# ---- 2. Fervour (the kind "might").
+14.7 BSRuneGo rune_hewnwood_edge 2.4
+21.0 BSRuneExpect prompt 1
+21.2 BSNpcKey
+21.6 BSRuneExpect count 2
+21.7 BSRuneExpect effect might,5
+21.8 BSRuneExpect effect vigour,10
+22.0 BSRuneStatus
+
+# ---- 3. Insight.
+22.5 BSRuneGo rune_lantern_wood 2.4
+29.0 BSRuneExpect prompt 1
+29.2 BSNpcKey
+29.6 BSRuneExpect count 3
+29.7 BSRuneExpect effect insight,10
+29.8 BSRuneExpect effect might,5
+29.9 BSRuneExpect effect vigour,10
+
+# ---- 4. Warding, with real blows of a beast and of a critter; then the row of four and each tooltip.
+30.5 BSRuneGo rune_east_wood 2.4
+37.0 BSRuneExpect prompt 1
+37.2 BSNpcKey
+37.6 BSRuneExpect count 4
+37.7 BSRuneExpect effect warding,-10
+37.8 BSCombatSpawn cr_meadow_horse 900 -300
+38.0 BSCombatSpawn cr_glade_sheep 900 300
+40.0 BSRuneExpect blows warding,-10
+40.1 BSCombatTargetNearest cr_meadow_horse 3000
+40.2 BSCombatKillTarget
+40.3 BSRuneExpect killxp cr_meadow_horse,10,1
+40.4 BSRuneExpect effect insight,10
+40.5 BSRuneExpect effect might,5
+40.6 BSRuneExpect effect vigour,10
+40.8 BSRuneExpect row 4
+41.0 BSUILookAtHero 25 -8
+41.6 shot runes_04_row_of_four
+41.8 BSUIHover blessings 0.05 0.3
+42.5 shot runes_05_tip_vigour
+42.7 BSUIHover blessings 0.18 0.3
+43.4 shot runes_06_tip_might
+43.6 BSUIHover blessings 0.30 0.3
+44.3 shot runes_07_tip_warding
+44.5 BSUIHover blessings 0.43 0.3
+45.2 shot runes_08_tip_insight
+45.4 BSUIHover off
+45.6 BSRuneStatus
+
+# ---- 5. The same blessing refreshes; the stone's rest.
+46.0 BSRuneSkip 200
+46.4 BSRuneExpect left vigour,250,366
+46.5 BSRuneExpect left might,260,376
+46.8 BSRuneGo rune_west_meadow 2.4
+53.0 BSRuneExpect prompt 1
+53.2 BSNpcKey
+53.6 BSRuneExpect count 4
+53.7 BSRuneExpect left vigour,590,600
+53.8 BSRuneExpect left might,250,369
+53.9 BSRuneExpect effect vigour,10
+54.0 BSRuneExpect given 5
+54.2 BSNpcKey
+54.5 BSRuneExpect refused resting,2
+54.6 BSRuneExpect given 5
+54.8 BSRuneSkip 121
+55.2 BSNpcKey
+55.6 BSRuneExpect given 6
+55.7 BSRuneExpect left vigour,590,600
+55.8 BSRuneExpect left might,130,246
+55.9 BSRuneExpect count 4
+
+# ---- 6. Death keeps them.
+56.5 BSCombatStrike 100000
+57.0 BSRuneExpect dead 1
+57.1 BSRuneExpect prompt 0
+57.2 BSRuneExpect count 4
+57.4 BSRuneExpect effect vigour,10
+57.6 shot runes_09_dead_still_blessed
+58.0 BSCombatRelease
+64.0 BSRuneExpect dead 0
+64.2 BSRuneExpect count 4
+64.4 BSRuneExpect effect vigour,10
+64.5 BSRuneExpect effect warding,-10
+64.6 BSRuneStatus
+
+# ---- 7. Saved and read again.
+65.0 BSSaveNow
+66.0 BSSaveLoad
+76.0 BSRuneStatus
+76.2 BSRuneExpect count 4
+76.4 BSRuneExpect left vigour,450,580
+76.5 BSRuneExpect left insight,100,233
+76.6 BSRuneExpect effect vigour,10
+76.7 BSRuneExpect effect might,5
+76.8 BSRuneExpect effect warding,-10
+76.9 BSRuneExpect effect insight,10
+
+# ---- 8. Sped-up time to the end.
+77.5 BSRuneSkip 300
+78.0 BSRuneExpect count 1
+78.1 BSRuneExpect has vigour
+78.2 BSRuneExpect lacks might
+78.3 BSRuneExpect effect vigour,10
+78.4 BSRuneWound 0.5
+78.5 BSRuneSkip 400
+78.75 BSRuneExpect kept down
+79.0 BSRuneExpect count 0
+79.2 BSRuneExpect unblessed 1
+79.4 BSRuneExpect row 0
+79.6 BSRuneStatus
+79.8 shot runes_10_ended
+
+# ---- 9. Every stone found: the map with the ten.
+80.5 BSRuneFindAll 1
+81.0 BSRuneExpect found 10
+81.5 BSRuneExpect marks 10
+82.0 BSUIWindow map 1
+83.5 shot runes_11_map_all_stones
+84.0 BSUIWheel map 0.0283 0.9627 3
+85.0 BSUIHover map 0.1581 0.7993
+85.8 shot runes_12_map_low_wood_note
+86.2 BSUIHover off
+86.5 BSUIWindow map 0
+
+# ---- 10. Stones the level has not got: one never found stays off the map; no prompt, a touch refused. Then a stone
+#      taken away while it flares takes its light with it.
+86.8 BSRuneFindAll 0
+87.0 BSRuneRemove rune_south_wood
+87.2 BSRuneGo rune_south_wood 2.4
+93.4 BSRuneExpect found 0
+93.5 BSRuneExpect inlevel 9
+93.6 BSRuneExpect prompt 0
+93.8 BSRuneTouch rune_south_wood
+94.2 BSRuneExpect refused nostone,3
+94.4 BSRuneExpect given 6
+94.6 BSRuneGo rune_west_meadow 2.4
+100.8 BSRuneExpect prompt 1
+101.0 BSNpcKey
+101.3 BSRuneExpect given 7
+102.3 BSRuneExpect lights 1
+102.4 BSRuneRemove rune_west_meadow
+102.7 BSRuneExpect lights 0
+102.9 BSRuneExpect inlevel 8
+103.1 BSRuneExpect prompt 0
+104.0 quit

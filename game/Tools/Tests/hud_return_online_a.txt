@@ -1,0 +1,42 @@
+# hud-001, point 5, online: "the server makes the move and checks the rules". Two heroes join one server. The server
+# puts this one (Saelis) into the pool at the foot of the Great Falls; he opens the pause menu and clicks "Return to the
+# village" as a player does. His client only asks (the request hero.return); the server runs the wait and moves him.
+# Played by the FIRST client of Tools/Online/run_online.ps1, never by run_game.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test hud_return_online
+# What a pass needs: every BSNetSee line the same on the server and on both clients (Tools/Online/net_see.py) with
+# its expectations yes: in the pool before and during the wait, at Dawnglade after it; then three more requests sent
+# raw at once, as a cheater would, 30 m from the village's spot: the server refuses them (the cooldown) and he stays
+# where he was put. No error line in any of the three logs.
+# Vaenor is put 5 m from him at the pool and, while he waits, 5 m from the village's spot, so that each machine has both
+# heroes near and writes a line for both (a hero far away is not sent to a client). The test was written on 4 Dec and
+# first run with a server on 12 Dec: it had no EnableCheats, so the keys and the click were never played.
+# Without a window the game has no keyboard and paints nothing: Escape opens no menu and a click meets no row. The two
+# BSUIUnseen lines do what they would have done, there alone: in a window the key and the click have to do it.
+2.0 EnableCheats
+3.0 BSNetWatch 0
+21.0 BSNetPlace 70750 -6750 ground 150
+21.2 BSNetPlaceOther 70350 -6450 ground 330
+22.0 BSNetWatchOther 2 620 150 50
+28.0 BSNetSee in_the_pool who=Saelis x_over=69500 x_under=72000 y_over=-8000 y_under=-5500
+28.5 BSNetShot hud_return_online_1_in_the_pool
+29.0 BSUIKey Escape
+29.6 BSUIUnseen BSUIWindow menu 1
+30.0 BSNetShot hud_return_online_2_the_menu
+30.2 BSReturnExpect menu 1
+30.3 BSReturnExpect reason none
+30.5 BSUIClick pause 0.5 0.323
+31.0 BSUIUnseen BSReturn
+32.2 BSReturnExpect waiting 1
+32.5 BSNetSee waiting who=Saelis x_over=69500 x_under=72000
+33.0 BSNetShot hud_return_online_3_the_wait
+34.0 BSNetPlaceOther -137270 52800 ground 220
+41.0 BSNetSee at_the_village who=Saelis x_over=-141000 x_under=-135000 y_over=47000 y_under=56000 riding=0
+41.5 BSNetShot hud_return_online_4_at_the_village
+# ---- the cooldown is the server's: raw requests are refused, and he stays where the server puts him now
+42.5 BSNetPlace -136340 53543 ground 42
+45.5 BSNetAsk hero.return 3 1
+52.5 BSNetSee refused who=Saelis x_over=-136900 x_under=-135800 y_over=53000 y_under=54100
+53.0 BSNetShot hud_return_online_5_refused
+53.5 BSNetRequests end
+54.0 BSNetGuard end who=Saelis
+57.0 quit

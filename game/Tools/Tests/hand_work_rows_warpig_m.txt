@@ -1,0 +1,304 @@
+# Run: python Tools/run_batch.py --name hands --test hand_work_rows_warpig_m --zone --timeout 1500 --keep "BSHandWork|Hands:|BSQuestExpect" --last 200
+#! -Extra -BSSaveSlot=Test_hand_work_rows
+0.40 BSUIScale 1.0
+0.60 BSUIHelpForget 0
+0.80 BSQuestLog 1
+1.00 BSAIOnline 0
+1.20 BSAIClear
+1.40 BSQuestReset
+1.60 BSBody warpig m cl_knight
+1.80 BSCombatClass cl_knight
+2.00 BSCombatLevel 8
+2.20 BSQuestHoldCredits 1
+2.40 BSHandWorkPose 1
+2.60 BSHandWorkList
+# ---- the granny's chores
+# ob_granny_potato
+2.80 BSQuestStart q_tibbets_chores
+3.00 BSQuestGoto ob_granny_potato 1 190 180
+10.00 BSQuestGoto ob_granny_potato 1 190 180
+11.20 BSQuestUse
+13.20 BSHandWorkExpect ob_granny_potato 3.0
+# ob_granny_strawberry
+13.40 BSQuestExpectCount q_tibbets_chores o1 1
+13.60 BSQuestCount q_tibbets_chores o1 4
+13.80 BSQuestCount q_tibbets_chores o2 1
+14.00 BSQuestGoto ob_granny_strawberry 1 170 40
+15.00 BSQuestGoto ob_granny_strawberry 1 170 40
+16.20 BSQuestUse
+18.20 BSHandWorkExpect ob_granny_strawberry 3.0
+# ob_granny_weed
+18.40 BSQuestExpectCount q_tibbets_chores o3 1
+18.60 BSQuestCount q_tibbets_chores o3 4
+18.80 BSQuestCount q_tibbets_chores o4 1
+19.00 BSQuestGoto ob_granny_weed 1 140 180
+20.00 BSQuestGoto ob_granny_weed 1 140 180
+21.20 BSQuestUse
+23.20 BSHandWorkExpect ob_granny_weed 3.0
+# ob_granny_pig_feed
+23.40 BSQuestExpectCount q_tibbets_chores o5 1
+23.60 BSQuestCount q_tibbets_chores o5 9
+23.80 BSQuestCount q_tibbets_chores o6 1
+24.00 BSQuestGoto ob_granny_pig_feed 1 170 0
+25.00 BSQuestGoto ob_granny_pig_feed 1 170 0
+26.20 BSQuestUse
+28.20 BSHandWorkExpect ob_granny_pig_feed 3.0
+# ob_granny_pig
+28.40 BSQuestExpectCount q_tibbets_chores o7 1
+28.60 BSQuestCount q_tibbets_chores o7 4
+28.80 BSQuestGive it_pig_feed 5
+29.00 BSQuestGoto ob_granny_pig 1 170 0
+30.00 BSQuestGoto ob_granny_pig 1 170 0
+31.20 BSQuestUse
+33.20 BSHandWorkExpect ob_granny_pig 6.0
+# ob_granny_tub
+33.40 BSQuestExpectCount q_tibbets_chores o8 1
+33.60 BSQuestCount q_tibbets_chores o8 4
+33.80 BSQuestCount q_tibbets_chores o9 1
+34.00 BSQuestGoto ob_granny_tub 1 190 0
+35.00 BSQuestGoto ob_granny_tub 1 190 0
+36.20 BSQuestUse
+38.20 BSHandWorkExpect ob_granny_tub 3.0
+38.30 BSQuestExpectCount q_tibbets_chores o10 1
+# ---- what is gathered in the zone
+# ob_copse_mushroom
+38.70 BSQuestStart q_mushrooms_for_the_pot
+38.90 BSQuestGoto ob_copse_mushroom 1 190 0
+42.90 BSQuestGoto ob_copse_mushroom 1 190 0
+44.10 BSQuestUse
+46.10 BSHandWorkExpect ob_copse_mushroom 3.0
+46.20 BSQuestExpectCount q_mushrooms_for_the_pot o1 1
+# ob_bluecap
+46.60 BSQuestStart q_blue_for_the_dye
+46.80 BSQuestGoto ob_bluecap 1 210 90
+50.80 BSQuestGoto ob_bluecap 1 210 90
+52.00 BSQuestUse
+54.00 BSHandWorkExpect ob_bluecap 3.0
+54.10 BSQuestExpectCount q_blue_for_the_dye o1 1
+# ob_dreambloom
+54.50 BSQuestStart q_five_will_do
+54.70 BSQuestGoto ob_dreambloom 1 190 180
+58.70 BSQuestGoto ob_dreambloom 1 190 180
+59.90 BSQuestUse
+61.90 BSHandWorkExpect ob_dreambloom 3.0
+62.00 BSQuestExpectCount q_five_will_do o1 1
+# ob_fallen_birch
+62.40 BSQuestStart q_bark_for_the_roofs
+62.60 BSQuestGoto ob_fallen_birch 1 200 0
+66.60 BSQuestGoto ob_fallen_birch 1 200 0
+67.80 BSQuestUse
+69.80 BSHandWorkExpect ob_fallen_birch 3.0
+69.90 BSQuestExpectCount q_bark_for_the_roofs o1 1
+# ob_sky_shard
+70.30 BSQuestStart q_what_the_sky_dropped
+70.50 BSQuestGoto ob_sky_shard 1 170 0
+74.50 BSQuestGoto ob_sky_shard 1 170 0
+75.70 BSQuestUse
+77.70 BSHandWorkExpect ob_sky_shard 3.0
+77.80 BSQuestExpectCount q_what_the_sky_dropped o1 1
+# the board of Highcrown, and its notice for the gather
+78.20 BSQuestDone q_the_dark_beacon
+78.40 BSQuestGoto ob_highcrown_notice_board 1 220 90
+82.40 BSQuestGoto ob_highcrown_notice_board 1 220 90
+83.60 BSQuestUse
+85.60 BSHandWorkExpect ob_highcrown_notice_board 3.0
+85.70 BSBoardTake gather
+86.00 BSUIKey Escape
+# ob_rock_shard
+86.40 BSCombatClear
+86.60 BSQuestGoto ob_rock_shard 1 190 0
+90.60 BSQuestGoto ob_rock_shard 1 190 0
+91.80 BSQuestUse
+93.80 BSHandWorkExpect ob_rock_shard 3.0
+# ob_notice_board
+94.00 BSQuestGoto ob_notice_board 1 220 0
+98.00 BSQuestGoto ob_notice_board 1 220 0
+99.20 BSQuestUse
+101.20 BSHandWorkExpect ob_notice_board 3.0
+101.30 BSUIKey Escape
+# ob_sheafton_notice_board
+101.70 BSQuestGoto ob_sheafton_notice_board 1 220 241
+105.70 BSQuestGoto ob_sheafton_notice_board 1 220 241
+106.90 BSQuestUse
+108.90 BSHandWorkExpect ob_sheafton_notice_board 3.0
+109.00 BSUIKey Escape
+# ob_hewnwood_notice_board
+109.40 BSQuestGoto ob_hewnwood_notice_board 1 220 256
+113.40 BSQuestGoto ob_hewnwood_notice_board 1 220 256
+114.60 BSQuestUse
+116.60 BSHandWorkExpect ob_hewnwood_notice_board 3.0
+116.70 BSUIKey Escape
+# ob_fleecefold_notice_board
+117.10 BSQuestGoto ob_fleecefold_notice_board 1 220 54
+121.10 BSQuestGoto ob_fleecefold_notice_board 1 220 54
+122.30 BSQuestUse
+124.30 BSHandWorkExpect ob_fleecefold_notice_board 3.0
+124.40 BSUIKey Escape
+# ---- a mount of his own
+# ob_sweetgrass
+124.80 BSQuestStart q_a_mount_of_your_own
+125.00 BSQuestGoto ob_sweetgrass 1 180 0
+129.00 BSQuestGoto ob_sweetgrass 1 180 0
+130.20 BSQuestUse
+132.20 BSHandWorkExpect ob_sweetgrass 3.0
+132.30 BSQuestExpectCount q_a_mount_of_your_own o1 1
+# ob_paddock_gate
+132.70 BSQuestCount q_a_mount_of_your_own o1 3
+132.90 BSQuestGive it_sweetgrass_bundle 4
+133.10 BSQuestGoto ob_paddock_gate 1 190 0
+137.10 BSQuestGoto ob_paddock_gate 1 190 0
+138.30 BSQuestUse
+140.30 BSHandWorkExpect ob_paddock_gate 3.0
+140.40 BSUIKey Escape
+# ob_paddock_mount
+140.80 BSStable
+141.00 BSStableGoto paddock_white_stag 230 35
+145.00 BSStableGoto paddock_white_stag 230 35
+146.20 BSQuestUse
+148.20 BSHandWorkExpect ob_paddock_mount 8.0
+148.30 BSQuestExpectMount WhiteStag
+# ---- things that are used
+# ob_guild_ledger
+148.70 BSQuestStart q_a_banner_to_stand_under
+148.90 BSAIGuild "Five Hands"
+149.10 BSQuestGoto ob_guild_ledger 1 150 166
+153.10 BSQuestGoto ob_guild_ledger 1 150 166
+154.30 BSQuestUse
+156.30 BSHandWorkExpect ob_guild_ledger 3.0
+156.40 BSUIKey Escape
+# ob_spyglass (the view opens as his hand is on it)
+156.80 BSQuestStart q_the_long_look
+157.00 BSQuestCount q_the_long_look o1 1
+157.20 BSQuestGoto ob_spyglass 1 170 0
+161.20 BSQuestGoto ob_spyglass 1 170 0
+162.40 BSQuestUse
+163.80 BSHandWorkExpect ob_spyglass 3.0
+163.90 BSUIKey Escape
+# ob_skysteps_lamp
+164.30 BSQuestStart q_lamps_on_the_skysteps
+164.50 BSQuestGive it_lamplighters_taper 1
+164.70 BSQuestGoto ob_skysteps_lamp 1 180 0
+168.70 BSQuestGoto ob_skysteps_lamp 1 180 0
+169.90 BSQuestUse
+171.90 BSHandWorkExpect ob_skysteps_lamp 3.0
+# ob_beacon_brazier
+172.10 BSQuestReset
+172.30 BSQuestStart q_the_dark_beacon
+172.50 BSQuestCount q_the_dark_beacon o1 6
+172.70 BSQuestCount q_the_dark_beacon o2 1
+172.90 BSQuestGive it_beacon_lens 1
+173.10 BSQuestGoto ob_beacon_brazier 1 220 180
+177.10 BSQuestGoto ob_beacon_brazier 1 220 180
+178.30 BSQuestUse
+180.30 BSHandWorkExpect ob_beacon_brazier 3.0
+180.40 BSQuestExpectFire ob_beacon_brazier 1
+# ob_treasure_mound
+180.80 BSQuestDone q_barking_dog
+181.00 BSBagGive it_treasure_map 1
+181.20 BSBagUse it_treasure_map
+181.40 BSUIKey Escape
+181.60 BSQuestExpect q_treasure_hunt active
+181.80 BSQuestGoto ob_treasure_mound 1 200 180
+185.80 BSQuestGoto ob_treasure_mound 1 200 180
+187.00 BSQuestUse
+189.00 BSHandWorkExpect ob_treasure_mound 3.0
+# ob_treasure_chest
+189.20 BSQuestExpectCount q_treasure_hunt o1 1
+189.40 BSQuestGoto ob_treasure_chest 1 170 180
+190.40 BSQuestGoto ob_treasure_chest 1 170 180
+191.60 BSQuestUse
+193.60 BSHandWorkExpect ob_treasure_chest 3.0
+193.70 BSUIKey Escape
+# ---- the animals he is to lead home
+# cr_tame_hind
+194.10 BSQuestStart q_the_tame_hind
+194.30 BSQuestGoto cr_tame_hind 1 180 0
+198.30 BSQuestGoto cr_tame_hind 1 180 0
+199.50 BSQuestUse
+201.50 BSHandWorkExpect cr_tame_hind 8.0
+201.60 BSQuestExpectLed cr_tame_hind 1 1
+201.90 BSQuestAbandon q_the_tame_hind
+# cr_clover
+202.30 BSQuestStart q_clover_wanders
+202.50 BSQuestGoto cr_clover 1 180 0
+206.50 BSQuestGoto cr_clover 1 180 0
+207.70 BSQuestUse
+209.70 BSHandWorkExpect cr_clover 8.0
+209.80 BSQuestExpectLed cr_clover 1 1
+210.10 BSQuestAbandon q_clover_wanders
+# cr_bramble_ewe
+210.50 BSQuestStart q_the_unshorn_ewe
+210.70 BSQuestGoto cr_bramble_ewe 1 180 0
+214.70 BSQuestGoto cr_bramble_ewe 1 180 0
+215.90 BSQuestUse
+217.90 BSHandWorkExpect cr_bramble_ewe 8.0
+218.00 BSQuestExpectLed cr_bramble_ewe 1 1
+218.30 BSQuestAbandon q_the_unshorn_ewe
+# cr_lost_lamb
+218.70 BSQuestStart q_home_before_dark
+218.90 BSQuestGoto cr_lost_lamb 1 180 0
+222.90 BSQuestGoto cr_lost_lamb 1 180 0
+224.10 BSQuestUse
+226.10 BSHandWorkExpect cr_lost_lamb 8.0
+226.20 BSQuestExpectLed cr_lost_lamb 1 1
+226.50 BSQuestAbandon q_home_before_dark
+# ---- from hand to hand
+# person
+226.90 BSQuestStart q_charcoal_for_the_forge
+227.10 BSQuestGive it_charcoal_sack 1
+227.30 BSNpcGoto npc_bolka 220
+231.30 BSNpcGoto npc_bolka 220
+232.50 BSNpcTalk npc_bolka
+234.50 BSHandWorkExpect person 3.0
+234.60 BSNpcBye 0
+# ---- places with rules of their own
+# rune_stone
+235.00 BSRuneGo rune_stag_meadow 2.4
+239.00 BSRuneGo rune_stag_meadow 2.4
+240.20 BSRuneTouch
+242.20 BSHandWorkExpect rune_stone 3.0
+# travel_sign
+242.40 BSTravelGo travel_dawnglade 3.0 -90
+246.40 BSTravelGo travel_dawnglade 3.0 -90
+247.60 BSTravelOpen
+249.60 BSHandWorkExpect travel_sign 3.0
+249.70 BSUIKey Escape
+250.00 BSUIKey Escape
+# the cups: the game takes some seconds to its choice
+250.40 BSBagMoney 70
+250.60 BSNpcGoto npc_tam_quickley 200
+250.80 BSShellWait 90
+254.80 BSNpcGoto npc_tam_quickley 200
+256.30 BSShellPlay
+264.50 BSShellPick 1
+266.50 BSHandWorkExpect shell_cup 6
+266.90 BSUIKey Escape
+# demon_stone
+268.90 BSDemonGo stone4 2.6 -25
+272.90 BSDemonGo stone4 2.6 -25
+274.10 BSDemonUse
+276.10 BSHandWorkExpect demon_stone 3.0
+276.20 BSDemonExpect stones 1
+# demon_pentagram
+276.60 BSDemonGo pentagram 4 200
+280.60 BSDemonGo pentagram 4 200
+281.80 BSDemonUse
+283.80 BSHandWorkExpect demon_pentagram 6.0
+283.90 BSDemonExpect riddle 1
+284.20 BSDemonCloseRiddle
+# the way back out of the arena
+284.60 BSDemonSet 31 0 0
+284.80 BSDemonGo centre
+290.00 BSDemonGo centre
+291.50 BSDemonSummon
+292.50 BSDemonWait 1 0 60
+296.50 BSDemonRise
+299.50 BSDemonHealth 0
+308.00 BSDemonChoose 0
+# demon_portal
+309.00 BSDemonGo portal 0
+310.00 BSDemonGo portal 0
+311.20 BSDemonUse
+312.60 BSHandWorkExpect demon_portal 6.0
+312.70 BSDemonWait 1 1 60
+313.10 quit

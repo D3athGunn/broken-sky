@@ -1,0 +1,20 @@
+# The sea's horizon and the sky low down, from four places. Round 9 of the look.
+# Written by Tools/Look/make_look9_files.py; no checks: the pictures are the result (Saved/Tests/look_horizon_*.png).
+# Run: cp Tools/Look/tests/look_horizon.txt Tools/Tests/ ; python Tools/run_batch.py --name look9 --test look_horizon --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+6.00 BSTeleport -90250 -45500 25237 7.9
+6.50 BSLook 7.9 -8.9
+11.10 BSWhere
+11.50 shot look_horizon_01_ledge_as_the_tour
+12.10 BSTeleport -90250 -45500 25237 60
+12.60 BSLook 60.0 -4.0
+15.20 BSWhere
+15.60 shot look_horizon_02_ledge_along_the_sea
+16.20 BSAITeleportXY -105000 46000
+16.70 BSLook 157.0 4.0
+20.80 BSWhere
+21.20 shot look_horizon_03_riftway_into_the_sun
+21.80 BSTeleport 82064 -42826 20652 164.5
+22.30 BSLook 164.5 -10.0
+26.90 BSWhere
+27.30 shot look_horizon_04_highcrown_wall_over_the_plain
+27.90 quit

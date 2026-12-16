@@ -1,0 +1,261 @@
+#! -Extra -BSSaveSlot=Test_anim1_check
+0.50 BSUIScale 1.0
+0.70 BSAIOnline 0
+0.90 BSCombatLog 1
+1.00 BSCombatLevel 10
+1.10 BSCombatHealth 999
+1.50 BSCombatClass cl_mage
+1.60 BSBody human m cl_mage
+1.80 BSTeleport -3000 -3000 100 180
+1.90 BSGear class 0
+2.00 BSLook 180 -6
+3.10 BSCombatWatch player 420 90 -3
+3.50 BSSlomo 0.25
+3.60 BSGear class 1
+3.85 shot anim1_draw_01_human_m_d1_reach
+4.00 shot anim1_draw_01_human_m_d2_grab
+4.22 shot anim1_draw_01_human_m_d3_carry
+4.60 shot anim1_draw_01_human_m_d4_held
+4.65 BSGear
+5.10 BSGear class 0
+5.55 shot anim1_draw_01_human_m_s1_before_release
+5.68 shot anim1_draw_01_human_m_s2_released
+6.10 shot anim1_draw_01_human_m_s3_stowed
+6.15 BSGear
+6.20 BSSlomo 1
+6.50 BSCombatClass cl_mage
+6.60 BSBody human f cl_mage
+6.80 BSTeleport -3000 -3000 100 180
+6.90 BSGear class 0
+7.00 BSLook 180 -6
+8.10 BSCombatWatch player 420 90 -3
+8.50 BSSlomo 0.25
+8.60 BSGear class 1
+8.85 shot anim1_draw_02_human_f_d1_reach
+9.00 shot anim1_draw_02_human_f_d2_grab
+9.22 shot anim1_draw_02_human_f_d3_carry
+9.60 shot anim1_draw_02_human_f_d4_held
+9.65 BSGear
+10.10 BSGear class 0
+10.55 shot anim1_draw_02_human_f_s1_before_release
+10.68 shot anim1_draw_02_human_f_s2_released
+11.10 shot anim1_draw_02_human_f_s3_stowed
+11.15 BSGear
+11.20 BSSlomo 1
+11.50 BSCombatClass cl_mage
+11.60 BSBody light_elf m cl_mage
+11.80 BSTeleport -3000 -3000 100 180
+11.90 BSGear class 0
+12.00 BSLook 180 -6
+13.10 BSCombatWatch player 420 90 -3
+13.50 BSSlomo 0.25
+13.60 BSGear class 1
+13.85 shot anim1_draw_03_light_elf_m_d1_reach
+14.00 shot anim1_draw_03_light_elf_m_d2_grab
+14.22 shot anim1_draw_03_light_elf_m_d3_carry
+14.60 shot anim1_draw_03_light_elf_m_d4_held
+14.65 BSGear
+15.10 BSGear class 0
+15.55 shot anim1_draw_03_light_elf_m_s1_before_release
+15.68 shot anim1_draw_03_light_elf_m_s2_released
+16.10 shot anim1_draw_03_light_elf_m_s3_stowed
+16.15 BSGear
+16.20 BSSlomo 1
+16.50 BSCombatClass cl_mage
+16.60 BSBody light_elf f cl_mage
+16.80 BSTeleport -3000 -3000 100 180
+16.90 BSGear class 0
+17.00 BSLook 180 -6
+18.10 BSCombatWatch player 420 90 -3
+18.50 BSSlomo 0.25
+18.60 BSGear class 1
+18.85 shot anim1_draw_04_light_elf_f_d1_reach
+19.00 shot anim1_draw_04_light_elf_f_d2_grab
+19.22 shot anim1_draw_04_light_elf_f_d3_carry
+19.60 shot anim1_draw_04_light_elf_f_d4_held
+19.65 BSGear
+20.10 BSGear class 0
+20.55 shot anim1_draw_04_light_elf_f_s1_before_release
+20.68 shot anim1_draw_04_light_elf_f_s2_released
+21.10 shot anim1_draw_04_light_elf_f_s3_stowed
+21.15 BSGear
+21.20 BSSlomo 1
+21.50 BSCombatClass cl_mage
+21.60 BSBody dark_elf m cl_mage
+21.80 BSTeleport -3000 -3000 100 180
+21.90 BSGear class 0
+22.00 BSLook 180 -6
+23.10 BSCombatWatch player 420 90 -3
+23.50 BSSlomo 0.25
+23.60 BSGear class 1
+23.85 shot anim1_draw_05_dark_elf_m_d1_reach
+24.00 shot anim1_draw_05_dark_elf_m_d2_grab
+24.22 shot anim1_draw_05_dark_elf_m_d3_carry
+24.60 shot anim1_draw_05_dark_elf_m_d4_held
+24.65 BSGear
+25.10 BSGear class 0
+25.55 shot anim1_draw_05_dark_elf_m_s1_before_release
+25.68 shot anim1_draw_05_dark_elf_m_s2_released
+26.10 shot anim1_draw_05_dark_elf_m_s3_stowed
+26.15 BSGear
+26.20 BSSlomo 1
+26.50 BSCombatClass cl_mage
+26.60 BSBody dark_elf f cl_mage
+26.80 BSTeleport -3000 -3000 100 180
+26.90 BSGear class 0
+27.00 BSLook 180 -6
+28.10 BSCombatWatch player 420 90 -3
+28.50 BSSlomo 0.25
+28.60 BSGear class 1
+28.85 shot anim1_draw_06_dark_elf_f_d1_reach
+29.00 shot anim1_draw_06_dark_elf_f_d2_grab
+29.22 shot anim1_draw_06_dark_elf_f_d3_carry
+29.60 shot anim1_draw_06_dark_elf_f_d4_held
+29.65 BSGear
+30.10 BSGear class 0
+30.55 shot anim1_draw_06_dark_elf_f_s1_before_release
+30.68 shot anim1_draw_06_dark_elf_f_s2_released
+31.10 shot anim1_draw_06_dark_elf_f_s3_stowed
+31.15 BSGear
+31.20 BSSlomo 1
+31.50 BSCombatClass cl_mage
+31.60 BSBody orc m cl_mage
+31.80 BSTeleport -3000 -3000 100 180
+31.90 BSGear class 0
+32.00 BSLook 180 -6
+33.10 BSCombatWatch player 420 90 -3
+33.50 BSSlomo 0.25
+33.60 BSGear class 1
+33.85 shot anim1_draw_07_orc_m_d1_reach
+34.00 shot anim1_draw_07_orc_m_d2_grab
+34.22 shot anim1_draw_07_orc_m_d3_carry
+34.60 shot anim1_draw_07_orc_m_d4_held
+34.65 BSGear
+35.10 BSGear class 0
+35.55 shot anim1_draw_07_orc_m_s1_before_release
+35.68 shot anim1_draw_07_orc_m_s2_released
+36.10 shot anim1_draw_07_orc_m_s3_stowed
+36.15 BSGear
+36.20 BSSlomo 1
+36.50 BSCombatClass cl_mage
+36.60 BSBody orc f cl_mage
+36.80 BSTeleport -3000 -3000 100 180
+36.90 BSGear class 0
+37.00 BSLook 180 -6
+38.10 BSCombatWatch player 420 90 -3
+38.50 BSSlomo 0.25
+38.60 BSGear class 1
+38.85 shot anim1_draw_08_orc_f_d1_reach
+39.00 shot anim1_draw_08_orc_f_d2_grab
+39.22 shot anim1_draw_08_orc_f_d3_carry
+39.60 shot anim1_draw_08_orc_f_d4_held
+39.65 BSGear
+40.10 BSGear class 0
+40.55 shot anim1_draw_08_orc_f_s1_before_release
+40.68 shot anim1_draw_08_orc_f_s2_released
+41.10 shot anim1_draw_08_orc_f_s3_stowed
+41.15 BSGear
+41.20 BSSlomo 1
+41.50 BSCombatClass cl_mage
+41.60 BSBody draconid m cl_mage
+41.80 BSTeleport -3000 -3000 100 180
+41.90 BSGear class 0
+42.00 BSLook 180 -6
+43.10 BSCombatWatch player 420 90 -3
+43.50 BSSlomo 0.25
+43.60 BSGear class 1
+43.85 shot anim1_draw_09_draconid_m_d1_reach
+44.00 shot anim1_draw_09_draconid_m_d2_grab
+44.22 shot anim1_draw_09_draconid_m_d3_carry
+44.60 shot anim1_draw_09_draconid_m_d4_held
+44.65 BSGear
+45.10 BSGear class 0
+45.55 shot anim1_draw_09_draconid_m_s1_before_release
+45.68 shot anim1_draw_09_draconid_m_s2_released
+46.10 shot anim1_draw_09_draconid_m_s3_stowed
+46.15 BSGear
+46.20 BSSlomo 1
+46.50 BSCombatClass cl_mage
+46.60 BSBody draconid f cl_mage
+46.80 BSTeleport -3000 -3000 100 180
+46.90 BSGear class 0
+47.00 BSLook 180 -6
+48.10 BSCombatWatch player 420 90 -3
+48.50 BSSlomo 0.25
+48.60 BSGear class 1
+48.85 shot anim1_draw_10_draconid_f_d1_reach
+49.00 shot anim1_draw_10_draconid_f_d2_grab
+49.22 shot anim1_draw_10_draconid_f_d3_carry
+49.60 shot anim1_draw_10_draconid_f_d4_held
+49.65 BSGear
+50.10 BSGear class 0
+50.55 shot anim1_draw_10_draconid_f_s1_before_release
+50.68 shot anim1_draw_10_draconid_f_s2_released
+51.10 shot anim1_draw_10_draconid_f_s3_stowed
+51.15 BSGear
+51.20 BSSlomo 1
+51.50 BSCombatWatchOff
+51.60 BSBody human m cl_mage
+51.80 BSTeleport -3000 3000 100 180
+52.00 BSLook 180 -6
+52.20 BSMount
+55.00 BSCombatHealth 999
+55.10 BSCombatWatch player 700 90 -4
+55.30 BSCombatSpawn cr_furrow_boar 500 150
+55.50 BSCombatGather cr_furrow_boar 3000
+55.60 BSAnim
+56.50 shot anim1_mounted_hit_side_00
+56.55 BSAnim
+56.90 shot anim1_mounted_hit_side_01
+56.95 BSAnim
+57.30 shot anim1_mounted_hit_side_02
+57.35 BSAnim
+57.70 shot anim1_mounted_hit_side_03
+57.75 BSAnim
+58.10 shot anim1_mounted_hit_side_04
+58.15 BSAnim
+58.50 shot anim1_mounted_hit_side_05
+58.55 BSAnim
+58.90 shot anim1_mounted_hit_side_06
+58.95 BSAnim
+59.30 shot anim1_mounted_hit_side_07
+59.35 BSAnim
+59.70 shot anim1_mounted_hit_side_08
+59.75 BSAnim
+60.10 shot anim1_mounted_hit_side_09
+60.15 BSAnim
+60.70 BSCombatWatch player 700 0 -4
+61.10 shot anim1_mounted_hit_front_00
+61.50 shot anim1_mounted_hit_front_01
+61.90 shot anim1_mounted_hit_front_02
+62.30 shot anim1_mounted_hit_front_03
+62.70 shot anim1_mounted_hit_front_04
+63.10 shot anim1_mounted_hit_front_05
+63.50 shot anim1_mounted_hit_front_06
+63.90 shot anim1_mounted_hit_front_07
+64.50 BSCombatStatus
+64.70 BSCombatClear
+64.90 BSCombatHealth 999
+65.10 BSDismount
+68.00 BSTeleport -3000 -6000 100 180
+68.20 BSLook 180 -6
+69.40 BSCombatWatch player 320 90 -3
+70.00 BSPhotoPose Gather 0
+70.30 shot anim1_gather_1_step_in
+70.80 shot anim1_gather_2_down
+71.00 shot anim1_gather_3_takes
+71.35 shot anim1_gather_4_rises
+71.75 shot anim1_gather_5_stands
+71.00 BSCombatWatch player 320 45 -3
+72.00 BSPhotoPose Gather 0
+72.50 BSAnim
+72.60 BSDrive 1 0 0 1.2
+72.75 BSAnim
+72.80 shot anim1_gather_6_let_go_on_a_step
+73.00 BSAnim
+74.50 BSMount
+77.00 BSPhotoPose Gather 0
+77.20 BSAnim
+77.40 BSDismount
+80.00 BSCombatWatchOff
+80.50 quit

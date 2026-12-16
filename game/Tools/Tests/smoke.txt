@@ -1,0 +1,15 @@
+# Smoke test: the hero walks, rides and gets off in the test level. About 14 seconds.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/smoke.txt
+1.0 BSWhere
+1.0 BSDrive 1 0 0.3 3
+4.2 BSWhere
+4.3 shot smoke_01_walked
+4.5 BSMount
+5.6 BSDrive 1 0 -0.3 4
+9.0 BSWhere
+9.1 shot smoke_02_riding
+10.0 BSDismount
+11.2 BSJump
+11.6 shot smoke_03_jump
+12.5 BSWhere
+13.0 quit

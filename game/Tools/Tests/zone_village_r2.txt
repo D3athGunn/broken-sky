@@ -1,0 +1,88 @@
+# The village's second round and the quests' props, seen at eye level in the zone by the main chat (20 Nov).
+# The hero is put beside each piece with the camera turned so that he does not hide it: the fountain's sitting
+# ring from two sides, the smithy from the square and at the smith's anvil, the Valley Gate on foot and ridden
+# through (in slow motion), then ten quest things (the hero stands 2.4 to 3.8 m from each, the camera 38 degrees
+# round to his side).
+# What to look for: is each thing its mesh and not a plain box or ball, does it stand on the ground, is its size
+# believable beside the hero, are its colours right in the zone's light; does a rider pass under the gate's beam.
+# Run: python Tools/run_batch.py --name village_look --test zone_village_r2 --zone --timeout 600 --keep "^BSWhere|^BSQuestObjects:|BSMount"
+# About 62 seconds of game time. Pictures: Saved/Tests/zone_village_r2_*.png.
+0.5   BSUIScale 1.0
+# The fountain and its ring (the fountain stands at -138500 51750).
+3.0   BSTeleport -138050 51200 1400 129
+5.2   BSLook 150 -16
+5.6   BSWhere
+5.8   shot zone_village_r2_01_the_fountain_ring_from_the_south_east
+6.2   BSTeleport -138980 52330 1400 -51
+8.4   BSLook -30 -16
+9.0   shot zone_village_r2_02_the_fountain_ring_from_the_north_west
+# The smithy (at -140500 57500, its open shelter towards the square).
+9.4   BSTeleport -140050 56350 1500 111
+11.8  BSLook 95 -5
+12.4  BSWhere
+12.6  shot zone_village_r2_03_the_smithy_from_the_square
+13.0  BSNpcGoto npc_bolka 420
+15.2  BSWhere
+15.4  shot zone_village_r2_04_the_smith_at_her_anvil
+# The Valley Gate (at -153500 57000, the road runs through it west to east): on foot, then ridden through.
+16.0  BSTeleport -154300 57000 1600 0
+18.4  BSLook 0 8
+19.0  BSWhere
+19.2  shot zone_village_r2_05_the_valley_gate_on_foot
+19.6  BSMount RidingHorse
+22.0  BSLook 20 4
+22.2  BSDrive 1 0 0 2.2
+22.7  BSSlomo 0.15
+22.8  shot zone_village_r2_06_riding_to_the_valley_gate
+23.0  shot zone_village_r2_07_riding_to_the_valley_gate
+23.2  shot zone_village_r2_08_riding_under_the_valley_gate
+23.4  shot zone_village_r2_09_riding_under_the_valley_gate
+23.6  BSSlomo 1
+25.4  BSWhere
+25.6  BSDismount
+# The quests' things: every quest that wants one goes into the log, so that each thing has its name over it.
+27.0  BSQuestLog 1
+27.1  BSQuestStart the_sixth_chair
+27.2  BSQuestStart a_banner_to_stand_under
+27.3  BSQuestStart what_the_sky_dropped
+27.4  BSQuestStart a_mount_of_your_own
+27.5  BSQuestStart home_before_dark
+27.6  BSQuestStart lamps_on_the_skysteps
+27.7  BSQuestStart the_dark_beacon
+27.8  BSQuestStart the_long_look
+28.2  BSQuestGoto ob_sixth_chair 1 260 0
+30.4  BSLook 38 -14
+30.8  BSWhere
+31.0  shot zone_village_r2_10_the_sixth_chair
+31.4  BSQuestGoto ob_guild_ledger 1 260 180
+33.6  BSLook -142 -14
+34.0  BSWhere
+34.2  shot zone_village_r2_11_the_guild_ledger
+34.6  BSQuestGoto ob_sky_shard 1 240 0
+36.8  BSLook 38 -14
+37.2  shot zone_village_r2_12_a_sky_shard
+37.6  BSQuestGoto ob_sweetgrass 1 240 0
+39.8  BSLook 38 -14
+40.2  shot zone_village_r2_13_sweetgrass
+40.6  BSQuestGoto ob_paddock_gate 1 380 180
+42.8  BSLook -148 -10
+43.2  BSWhere
+43.4  shot zone_village_r2_14_the_paddock_gate
+43.8  BSQuestGoto ob_ride_post 1 300 0
+46.0  BSLook 38 -10
+46.4  shot zone_village_r2_15_the_lap_post_at_the_riftway_gate
+46.8  BSQuestGoto ob_ride_post 2 300 0
+49.0  BSLook 38 -10
+49.4  shot zone_village_r2_16_the_lap_post_at_the_first_milestone
+49.8  BSQuestGoto ob_spyglass 1 260 0
+52.0  BSLook 38 -14
+52.4  shot zone_village_r2_17_the_spyglass
+52.8  BSQuestGoto ob_beacon_brazier 1 220 180
+55.0  BSLook -142 -16
+55.4  BSWhere
+55.6  shot zone_village_r2_18_the_brazier
+56.0  BSQuestGoto ob_skysteps_lamp 1 300 0
+58.2  BSLook 38 -4
+58.6  shot zone_village_r2_19_a_skysteps_lamp
+59.2  BSQuestObjects 0
+60.0  quit

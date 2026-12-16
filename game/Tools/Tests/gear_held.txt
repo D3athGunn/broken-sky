@@ -1,0 +1,159 @@
+# Read: one line per kind, 'Creatures: <id> holds <mesh> on <socket>', never 'holds nothing' and never 'NO SUCH SOCKET';
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+0.80 BSCombatLevel 12
+# cr_rimcutter_chiseler: SM_RimcutterPick on Gear_HandR. Standing, far from the hero, from four sides
+1.40 BSTeleport 0 -2500 110 0
+1.70 BSCombatSpawn cr_rimcutter_chiseler 4000 0
+4.00 BSCombatStatus
+4.20 BSSlomo 0.1
+4.25 BSCombatWatch cr_rimcutter_chiseler 400 135 -4
+4.30 shot gear_held_1_rimcutter_chiseler_stands_yaw135
+4.35 BSCombatWatch cr_rimcutter_chiseler 400 225 -4
+4.40 shot gear_held_1_rimcutter_chiseler_stands_yaw225
+4.45 BSCombatWatch cr_rimcutter_chiseler 400 315 -4
+4.50 shot gear_held_1_rimcutter_chiseler_stands_yaw315
+4.55 BSCombatWatch cr_rimcutter_chiseler 400 45 -4
+4.60 shot gear_held_1_rimcutter_chiseler_stands_yaw045
+4.65 BSSlomo 1
+4.85 BSCombatWatchOff
+4.95 BSCombatClear
+# cr_rimcutter_chiseler: made 6 m before the hero; its fight in slow motion, 14 pictures over 2.1 s
+5.55 BSCombatSpawn cr_rimcutter_chiseler 600 0
+9.55 BSSlomo 0.2
+9.60 BSCombatWatch cr_rimcutter_chiseler 400 120 -4
+9.67 shot gear_held_1_rimcutter_chiseler_fights_01
+9.75 BSCombatWatch cr_rimcutter_chiseler 400 240 -4
+9.82 shot gear_held_1_rimcutter_chiseler_fights_02
+9.90 BSCombatWatch cr_rimcutter_chiseler 400 120 -4
+9.97 shot gear_held_1_rimcutter_chiseler_fights_03
+10.05 BSCombatWatch cr_rimcutter_chiseler 400 240 -4
+10.12 shot gear_held_1_rimcutter_chiseler_fights_04
+10.20 BSCombatWatch cr_rimcutter_chiseler 400 120 -4
+10.27 shot gear_held_1_rimcutter_chiseler_fights_05
+10.35 BSCombatWatch cr_rimcutter_chiseler 400 240 -4
+10.42 shot gear_held_1_rimcutter_chiseler_fights_06
+10.50 BSCombatWatch cr_rimcutter_chiseler 400 120 -4
+10.57 shot gear_held_1_rimcutter_chiseler_fights_07
+10.65 BSCombatWatch cr_rimcutter_chiseler 400 240 -4
+10.72 shot gear_held_1_rimcutter_chiseler_fights_08
+10.80 BSCombatWatch cr_rimcutter_chiseler 400 120 -4
+10.87 shot gear_held_1_rimcutter_chiseler_fights_09
+10.95 BSCombatWatch cr_rimcutter_chiseler 400 240 -4
+11.02 shot gear_held_1_rimcutter_chiseler_fights_10
+11.10 BSCombatWatch cr_rimcutter_chiseler 400 120 -4
+11.17 shot gear_held_1_rimcutter_chiseler_fights_11
+11.25 BSCombatWatch cr_rimcutter_chiseler 400 240 -4
+11.32 shot gear_held_1_rimcutter_chiseler_fights_12
+11.40 BSCombatWatch cr_rimcutter_chiseler 400 120 -4
+11.47 shot gear_held_1_rimcutter_chiseler_fights_13
+11.55 BSCombatWatch cr_rimcutter_chiseler 400 240 -4
+11.62 shot gear_held_1_rimcutter_chiseler_fights_14
+11.70 BSSlomo 1
+11.90 BSCombatStatus
+12.00 BSCombatWatchOff
+12.10 BSCombatClear
+# cr_rimcutter_lookout: SM_RimcutterCrossbow on Gear_CrossbowL. Standing, far from the hero, from four sides
+12.90 BSTeleport 0 -2500 110 0
+13.20 BSCombatSpawn cr_rimcutter_lookout 4000 0
+15.50 BSCombatStatus
+15.70 BSSlomo 0.1
+15.75 BSCombatWatch cr_rimcutter_lookout 400 135 -4
+15.80 shot gear_held_2_rimcutter_lookout_stands_yaw135
+15.85 BSCombatWatch cr_rimcutter_lookout 400 225 -4
+15.90 shot gear_held_2_rimcutter_lookout_stands_yaw225
+15.95 BSCombatWatch cr_rimcutter_lookout 400 315 -4
+16.00 shot gear_held_2_rimcutter_lookout_stands_yaw315
+16.05 BSCombatWatch cr_rimcutter_lookout 400 45 -4
+16.10 shot gear_held_2_rimcutter_lookout_stands_yaw045
+16.15 BSSlomo 1
+16.35 BSCombatWatchOff
+16.45 BSCombatClear
+# cr_rimcutter_lookout: made 12 m before the hero; its fight in slow motion, 14 pictures over 2.1 s
+17.05 BSCombatSpawn cr_rimcutter_lookout 1200 0
+21.05 BSSlomo 0.2
+21.10 BSCombatWatch cr_rimcutter_lookout 400 120 -4
+21.17 shot gear_held_2_rimcutter_lookout_fights_01
+21.25 BSCombatWatch cr_rimcutter_lookout 400 240 -4
+21.32 shot gear_held_2_rimcutter_lookout_fights_02
+21.40 BSCombatWatch cr_rimcutter_lookout 400 120 -4
+21.47 shot gear_held_2_rimcutter_lookout_fights_03
+21.55 BSCombatWatch cr_rimcutter_lookout 400 240 -4
+21.62 shot gear_held_2_rimcutter_lookout_fights_04
+21.70 BSCombatWatch cr_rimcutter_lookout 400 120 -4
+21.77 shot gear_held_2_rimcutter_lookout_fights_05
+21.85 BSCombatWatch cr_rimcutter_lookout 400 240 -4
+21.92 shot gear_held_2_rimcutter_lookout_fights_06
+22.00 BSCombatWatch cr_rimcutter_lookout 400 120 -4
+22.07 shot gear_held_2_rimcutter_lookout_fights_07
+22.15 BSCombatWatch cr_rimcutter_lookout 400 240 -4
+22.22 shot gear_held_2_rimcutter_lookout_fights_08
+22.30 BSCombatWatch cr_rimcutter_lookout 400 120 -4
+22.37 shot gear_held_2_rimcutter_lookout_fights_09
+22.45 BSCombatWatch cr_rimcutter_lookout 400 240 -4
+22.52 shot gear_held_2_rimcutter_lookout_fights_10
+22.60 BSCombatWatch cr_rimcutter_lookout 400 120 -4
+22.67 shot gear_held_2_rimcutter_lookout_fights_11
+22.75 BSCombatWatch cr_rimcutter_lookout 400 240 -4
+22.82 shot gear_held_2_rimcutter_lookout_fights_12
+22.90 BSCombatWatch cr_rimcutter_lookout 400 120 -4
+22.97 shot gear_held_2_rimcutter_lookout_fights_13
+23.05 BSCombatWatch cr_rimcutter_lookout 400 240 -4
+23.12 shot gear_held_2_rimcutter_lookout_fights_14
+23.20 BSSlomo 1
+23.40 BSCombatStatus
+23.50 BSCombatWatchOff
+23.60 BSCombatClear
+# cr_foreman_brugga: SM_RimcutterSledge on Gear_HandR. Standing, far from the hero, from four sides
+24.40 BSTeleport 0 -2500 110 0
+24.70 BSCombatSpawn cr_foreman_brugga 4000 0
+27.00 BSCombatStatus
+27.20 BSSlomo 0.1
+27.25 BSCombatWatch cr_foreman_brugga 470 135 -4
+27.30 shot gear_held_3_foreman_brugga_stands_yaw135
+27.35 BSCombatWatch cr_foreman_brugga 470 225 -4
+27.40 shot gear_held_3_foreman_brugga_stands_yaw225
+27.45 BSCombatWatch cr_foreman_brugga 470 315 -4
+27.50 shot gear_held_3_foreman_brugga_stands_yaw315
+27.55 BSCombatWatch cr_foreman_brugga 470 45 -4
+27.60 shot gear_held_3_foreman_brugga_stands_yaw045
+27.65 BSSlomo 1
+27.85 BSCombatWatchOff
+27.95 BSCombatClear
+# cr_foreman_brugga: made 6 m before the hero; its fight in slow motion, 14 pictures over 2.1 s
+28.55 BSCombatSpawn cr_foreman_brugga 600 0
+32.55 BSSlomo 0.2
+32.60 BSCombatWatch cr_foreman_brugga 470 120 -4
+32.67 shot gear_held_3_foreman_brugga_fights_01
+32.75 BSCombatWatch cr_foreman_brugga 470 240 -4
+32.82 shot gear_held_3_foreman_brugga_fights_02
+32.90 BSCombatWatch cr_foreman_brugga 470 120 -4
+32.97 shot gear_held_3_foreman_brugga_fights_03
+33.05 BSCombatWatch cr_foreman_brugga 470 240 -4
+33.12 shot gear_held_3_foreman_brugga_fights_04
+33.20 BSCombatWatch cr_foreman_brugga 470 120 -4
+33.27 shot gear_held_3_foreman_brugga_fights_05
+33.35 BSCombatWatch cr_foreman_brugga 470 240 -4
+33.42 shot gear_held_3_foreman_brugga_fights_06
+33.50 BSCombatWatch cr_foreman_brugga 470 120 -4
+33.57 shot gear_held_3_foreman_brugga_fights_07
+33.65 BSCombatWatch cr_foreman_brugga 470 240 -4
+33.72 shot gear_held_3_foreman_brugga_fights_08
+33.80 BSCombatWatch cr_foreman_brugga 470 120 -4
+33.87 shot gear_held_3_foreman_brugga_fights_09
+33.95 BSCombatWatch cr_foreman_brugga 470 240 -4
+34.02 shot gear_held_3_foreman_brugga_fights_10
+34.10 BSCombatWatch cr_foreman_brugga 470 120 -4
+34.17 shot gear_held_3_foreman_brugga_fights_11
+34.25 BSCombatWatch cr_foreman_brugga 470 240 -4
+34.32 shot gear_held_3_foreman_brugga_fights_12
+34.40 BSCombatWatch cr_foreman_brugga 470 120 -4
+34.47 shot gear_held_3_foreman_brugga_fights_13
+34.55 BSCombatWatch cr_foreman_brugga 470 240 -4
+34.62 shot gear_held_3_foreman_brugga_fights_14
+34.70 BSSlomo 1
+34.90 BSCombatStatus
+35.00 BSCombatWatchOff
+35.10 BSCombatClear
+36.40 quit

@@ -1,0 +1,10 @@
+# Run: python Tools/run_batch.py --name circle_before --test combat_circle_before --timeout 600 --last 60 --keep "BSCombatCircle"
+1.0 BSCombatLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 200 -22
+1.4 BSAIZoom -4
+2.0 BSCombatClass cl_knight
+2.1 BSCombatLevel 4
+3.0 BSCombatCircle all 10 combat_circle_before 1 1 0.3
+# The test ends the game three seconds after its last line; this is the longest it may take.
+420 quit

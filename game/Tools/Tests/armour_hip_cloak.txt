@@ -1,0 +1,220 @@
+# Then: python Tools/Heroes/make_hip_cloak_test.py --check, and --sheets
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+1.00 BSTeleport -3000 -3000 100 180
+2.00 bs.SwayHipBlades 0
+# ---- HumanMan, before
+2.05 BSBody human m
+2.65 BSWorn it_fieldhands_shirt 1
+2.70 BSWorn it_fieldhands_gloves 1
+2.75 BSWorn it_fieldhands_trousers 1
+2.80 BSWorn it_fieldhands_boots 1
+2.85 BSWorn it_roadwardens_cloak 1
+2.90 BSGear cl_knight 0
+3.20 BSSwayCam 90 260 95 85
+4.60 BSSwayStatus
+4.65 shot armour_hip_cloak_HumanMan_knight_left_before
+4.80 BSSwayCam 150 260 95 85
+6.20 BSSwayStatus
+6.25 shot armour_hip_cloak_HumanMan_knight_behind_before
+6.40 BSGear cl_skirmisher 0
+6.70 BSSwayCam 90 260 95 85
+8.10 BSSwayStatus
+8.15 shot armour_hip_cloak_HumanMan_skirmisher_left_before
+8.30 BSSwayCam 150 260 95 85
+9.70 BSSwayStatus
+9.75 shot armour_hip_cloak_HumanMan_skirmisher_behind_before
+# ---- OrcWoman, before
+9.90 BSBody orc f
+10.50 BSWorn it_fieldhands_shirt 1
+10.55 BSWorn it_fieldhands_gloves 1
+10.60 BSWorn it_fieldhands_trousers 1
+10.65 BSWorn it_fieldhands_boots 1
+10.70 BSWorn it_roadwardens_cloak 1
+10.75 BSGear cl_knight 0
+11.05 BSSwayCam 90 260 95 85
+12.45 BSSwayStatus
+12.50 shot armour_hip_cloak_OrcWoman_knight_left_before
+12.65 BSSwayCam 150 260 95 85
+14.05 BSSwayStatus
+14.10 shot armour_hip_cloak_OrcWoman_knight_behind_before
+14.25 BSGear cl_skirmisher 0
+14.55 BSSwayCam 90 260 95 85
+15.95 BSSwayStatus
+16.00 shot armour_hip_cloak_OrcWoman_skirmisher_left_before
+16.15 BSSwayCam 150 260 95 85
+17.55 BSSwayStatus
+17.60 shot armour_hip_cloak_OrcWoman_skirmisher_behind_before
+# ---- DraconidMan, before
+17.75 BSBody draconid m
+18.35 BSWorn it_fieldhands_shirt 1
+18.40 BSWorn it_fieldhands_gloves 1
+18.45 BSWorn it_fieldhands_trousers 1
+18.50 BSWorn it_fieldhands_boots 1
+18.55 BSWorn it_roadwardens_cloak 1
+18.60 BSGear cl_knight 0
+18.90 BSSwayCam 90 260 95 85
+20.30 BSSwayStatus
+20.35 shot armour_hip_cloak_DraconidMan_knight_left_before
+20.50 BSSwayCam 150 260 95 85
+21.90 BSSwayStatus
+21.95 shot armour_hip_cloak_DraconidMan_knight_behind_before
+22.10 BSGear cl_skirmisher 0
+22.40 BSSwayCam 90 260 95 85
+23.80 BSSwayStatus
+23.85 shot armour_hip_cloak_DraconidMan_skirmisher_left_before
+24.00 BSSwayCam 150 260 95 85
+25.40 BSSwayStatus
+25.45 shot armour_hip_cloak_DraconidMan_skirmisher_behind_before
+# ---- WarPigMan, before
+25.60 BSBody warpig m
+26.20 BSWorn it_fieldhands_shirt 1
+26.25 BSWorn it_fieldhands_gloves 1
+26.30 BSWorn it_fieldhands_trousers 1
+26.35 BSWorn it_fieldhands_boots 1
+26.40 BSWorn it_roadwardens_cloak 1
+26.45 BSGear cl_knight 0
+26.75 BSSwayCam 90 260 95 85
+28.15 BSSwayStatus
+28.20 shot armour_hip_cloak_WarPigMan_knight_left_before
+28.35 BSSwayCam 150 260 95 85
+29.75 BSSwayStatus
+29.80 shot armour_hip_cloak_WarPigMan_knight_behind_before
+29.95 BSGear cl_skirmisher 0
+30.25 BSSwayCam 90 260 95 85
+31.65 BSSwayStatus
+31.70 shot armour_hip_cloak_WarPigMan_skirmisher_left_before
+31.85 BSSwayCam 150 260 95 85
+33.25 BSSwayStatus
+33.30 shot armour_hip_cloak_WarPigMan_skirmisher_behind_before
+# ---- WarPigWoman, before
+33.45 BSBody warpig f
+34.05 BSWorn it_fieldhands_shirt 1
+34.10 BSWorn it_fieldhands_gloves 1
+34.15 BSWorn it_fieldhands_trousers 1
+34.20 BSWorn it_fieldhands_boots 1
+34.25 BSWorn it_roadwardens_cloak 1
+34.30 BSGear cl_knight 0
+34.60 BSSwayCam 90 260 95 85
+36.00 BSSwayStatus
+36.05 shot armour_hip_cloak_WarPigWoman_knight_left_before
+36.20 BSSwayCam 150 260 95 85
+37.60 BSSwayStatus
+37.65 shot armour_hip_cloak_WarPigWoman_knight_behind_before
+37.80 BSGear cl_skirmisher 0
+38.10 BSSwayCam 90 260 95 85
+39.50 BSSwayStatus
+39.55 shot armour_hip_cloak_WarPigWoman_skirmisher_left_before
+39.70 BSSwayCam 150 260 95 85
+41.10 BSSwayStatus
+41.15 shot armour_hip_cloak_WarPigWoman_skirmisher_behind_before
+41.30 bs.SwayHipBlades 1
+# ---- HumanMan, after
+41.35 BSBody human m
+41.95 BSWorn it_fieldhands_shirt 1
+42.00 BSWorn it_fieldhands_gloves 1
+42.05 BSWorn it_fieldhands_trousers 1
+42.10 BSWorn it_fieldhands_boots 1
+42.15 BSWorn it_roadwardens_cloak 1
+42.20 BSGear cl_knight 0
+42.50 BSSwayCam 90 260 95 85
+43.90 BSSwayStatus
+43.95 shot armour_hip_cloak_HumanMan_knight_left_after
+44.10 BSSwayCam 150 260 95 85
+45.50 BSSwayStatus
+45.55 shot armour_hip_cloak_HumanMan_knight_behind_after
+45.70 BSGear cl_skirmisher 0
+46.00 BSSwayCam 90 260 95 85
+47.40 BSSwayStatus
+47.45 shot armour_hip_cloak_HumanMan_skirmisher_left_after
+47.60 BSSwayCam 150 260 95 85
+49.00 BSSwayStatus
+49.05 shot armour_hip_cloak_HumanMan_skirmisher_behind_after
+# ---- OrcWoman, after
+49.20 BSBody orc f
+49.80 BSWorn it_fieldhands_shirt 1
+49.85 BSWorn it_fieldhands_gloves 1
+49.90 BSWorn it_fieldhands_trousers 1
+49.95 BSWorn it_fieldhands_boots 1
+50.00 BSWorn it_roadwardens_cloak 1
+50.05 BSGear cl_knight 0
+50.35 BSSwayCam 90 260 95 85
+51.75 BSSwayStatus
+51.80 shot armour_hip_cloak_OrcWoman_knight_left_after
+51.95 BSSwayCam 150 260 95 85
+53.35 BSSwayStatus
+53.40 shot armour_hip_cloak_OrcWoman_knight_behind_after
+53.55 BSGear cl_skirmisher 0
+53.85 BSSwayCam 90 260 95 85
+55.25 BSSwayStatus
+55.30 shot armour_hip_cloak_OrcWoman_skirmisher_left_after
+55.45 BSSwayCam 150 260 95 85
+56.85 BSSwayStatus
+56.90 shot armour_hip_cloak_OrcWoman_skirmisher_behind_after
+# ---- DraconidMan, after
+57.05 BSBody draconid m
+57.65 BSWorn it_fieldhands_shirt 1
+57.70 BSWorn it_fieldhands_gloves 1
+57.75 BSWorn it_fieldhands_trousers 1
+57.80 BSWorn it_fieldhands_boots 1
+57.85 BSWorn it_roadwardens_cloak 1
+57.90 BSGear cl_knight 0
+58.20 BSSwayCam 90 260 95 85
+59.60 BSSwayStatus
+59.65 shot armour_hip_cloak_DraconidMan_knight_left_after
+59.80 BSSwayCam 150 260 95 85
+61.20 BSSwayStatus
+61.25 shot armour_hip_cloak_DraconidMan_knight_behind_after
+61.40 BSGear cl_skirmisher 0
+61.70 BSSwayCam 90 260 95 85
+63.10 BSSwayStatus
+63.15 shot armour_hip_cloak_DraconidMan_skirmisher_left_after
+63.30 BSSwayCam 150 260 95 85
+64.70 BSSwayStatus
+64.75 shot armour_hip_cloak_DraconidMan_skirmisher_behind_after
+# ---- WarPigMan, after
+64.90 BSBody warpig m
+65.50 BSWorn it_fieldhands_shirt 1
+65.55 BSWorn it_fieldhands_gloves 1
+65.60 BSWorn it_fieldhands_trousers 1
+65.65 BSWorn it_fieldhands_boots 1
+65.70 BSWorn it_roadwardens_cloak 1
+65.75 BSGear cl_knight 0
+66.05 BSSwayCam 90 260 95 85
+67.45 BSSwayStatus
+67.50 shot armour_hip_cloak_WarPigMan_knight_left_after
+67.65 BSSwayCam 150 260 95 85
+69.05 BSSwayStatus
+69.10 shot armour_hip_cloak_WarPigMan_knight_behind_after
+69.25 BSGear cl_skirmisher 0
+69.55 BSSwayCam 90 260 95 85
+70.95 BSSwayStatus
+71.00 shot armour_hip_cloak_WarPigMan_skirmisher_left_after
+71.15 BSSwayCam 150 260 95 85
+72.55 BSSwayStatus
+72.60 shot armour_hip_cloak_WarPigMan_skirmisher_behind_after
+# ---- WarPigWoman, after
+72.75 BSBody warpig f
+73.35 BSWorn it_fieldhands_shirt 1
+73.40 BSWorn it_fieldhands_gloves 1
+73.45 BSWorn it_fieldhands_trousers 1
+73.50 BSWorn it_fieldhands_boots 1
+73.55 BSWorn it_roadwardens_cloak 1
+73.60 BSGear cl_knight 0
+73.90 BSSwayCam 90 260 95 85
+75.30 BSSwayStatus
+75.35 shot armour_hip_cloak_WarPigWoman_knight_left_after
+75.50 BSSwayCam 150 260 95 85
+76.90 BSSwayStatus
+76.95 shot armour_hip_cloak_WarPigWoman_knight_behind_after
+77.10 BSGear cl_skirmisher 0
+77.40 BSSwayCam 90 260 95 85
+78.80 BSSwayStatus
+78.85 shot armour_hip_cloak_WarPigWoman_skirmisher_left_after
+79.00 BSSwayCam 150 260 95 85
+80.40 BSSwayStatus
+80.45 shot armour_hip_cloak_WarPigWoman_skirmisher_behind_after
+80.60 bs.SwayHipBlades 1
+80.65 BSGear class 0
+81.45 BSSwayCam 0 0 0 0
+81.85 quit

@@ -1,0 +1,16 @@
+# The water in motion, for the film (the water's round 3; Tools/Look/make_water3_files.py). The camera stands still:
+# 6 to 21 s the mill stream's bank (the player's eye, place 08), 27.5 to 42.5 s the fall's foot from the bank, 40 m.
+# Run (filmed): python Tools/Sky/paint_clip.py record --out Saved/Rounds/clip_water3.mkv -- python Tools/run_batch.py --name water3_clip --test water3_clip --zone --timeout 300 --keep "^BSPerf"
+0.5  BSUIShow all 0
+2.0  BSCombatClear
+2.2  BSAITeleportXY -131018 54159
+2.4  BSAIFace -138
+2.6  BSLook -138 -18
+4.0  BSUIShow all 0
+21.2  BSCombatClear
+21.4  BSAITeleportXY 67713 -2846
+21.6  BSAIFace -52
+24.6  BSPhotoCam 68081 -3319 -9020 -52 2 0 90
+24.8  BSPhotoLookAt 70750 -6750 -8800 0.5 0.58
+43.0  BSPhotoOff
+43.5  quit

@@ -1,0 +1,40 @@
+# Read: the BSBody line names the mesh and the stride; BSWhere after the walk and the run (160 and 600 cm/s);
+1.0   BSTeleport 0 -2500 110 0
+1.2   BSBody light_elf f
+1.4   BSLook 150 -6
+3.0   shot hero_body_01_standing_front_left
+3.2   BSLook -90 -4
+4.4   shot hero_body_02_standing_side
+4.6   BSLook 0 -8
+4.8   BSDrive 0.27 0 0 3
+6.2   shot hero_body_03_walking_from_behind
+6.6   BSWhere
+7.9   BSLook -90 -4
+8.1   BSDrive 0.27 0 0 3
+9.6   shot hero_body_04_walking_side
+11.3  BSDrive 1 0 0 3
+12.6  shot hero_body_05_running_side
+13.4  BSWhere
+14.5  BSLook 0 -8
+14.7  BSDrive 1 0 0 3
+16.0  shot hero_body_06_running_from_behind
+16.3  BSJump
+16.65 shot hero_body_07_jumping
+18.2  BSDrive 0 1 0 2
+19.2  shot hero_body_08_strafing
+20.6  BSAnim
+21.0  BSLook 150 -6
+21.2  BSMount
+21.45 shot hero_body_09_getting_on
+22.6  shot hero_body_10_seated
+23.0  BSLook -90 -4
+23.2  BSDrive 1 0 0 3
+24.6  shot hero_body_11_galloping_side
+26.6  BSLook 150 -6
+26.8  BSDismount
+27.05 shot hero_body_12_getting_off
+28.4  shot hero_body_13_on_foot_again
+28.8  BSBody light_elf m
+30.0  shot hero_body_14_the_light_elf_man_for_comparison
+30.4  BSWhere
+30.8  quit

@@ -1,0 +1,87 @@
+# board-002: notices of several boards held at once. A level 6 knight on the zone, on a test's save slot. All three of
+# Dawnglade's board taken (Take all): the tracker shows the three. Then Highcrown's three: none of its free notices names
+# a creature, thing or person of Dawnglade's held ones while it has another task (BSBoardExpectShown); the tracker
+# shows the three notices nearest the hero and folds three ("+3 more in the quest log"); the quest log lists all six.
+# Then every hamlet's board, Take all: each takes what it may (a notice that names what a held one names waits, and its
+# window says so); the tracker still three notices; then two story quests taken: the tracker shows both first, then
+# the notices nearest the hero as far as its room goes (at 1080 lines two: their objectives take two rows each), and
+# folds the other twelve whole into its last line; the quest log lists all 16 quests, none cut (BSUICuts).
+# TEST COMMANDS a player does not have: the hero put somewhere (BSQuestGoto), the window's buttons (BSBoardTakeAll),
+# quests started (BSQuestStart), the checks (BSBoardExpect..., BSUICuts), the slot emptied (BSSaveWipe).
+# Run: python Tools/run_batch.py --name board_several --test board_several --zone --timeout 600 --keep "BSBoard|BSUICuts|BSUIState: tracker|Board bd_|board bd_" --last 60
+#! -Extra -BSSaveSlot=Test_board_several
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSCombatClass cl_knight
+1.6 BSCombatLevel 6
+1.8 BSQuestReset
+2.0 BSUICuts start 0 0
+# ---- Dawnglade: all three
+2.4 BSQuestGoto ob_notice_board 1 220 0
+3.6 BSQuestUse
+4.6 BSBoardTakeAll 3
+5.0 BSUIKey Escape
+5.4 BSBoardExpectShown bd_dawnglade 3
+5.6 BSBoardExpectTracker 3 3 0
+5.8 BSUIState
+6.2 shot board_several_01_tracker_three
+# ---- Highcrown: all three; six held
+6.6 BSQuestGoto ob_highcrown_notice_board 1 220 0
+11.6 BSQuestUse
+12.6 BSBoardExpectShown bd_highcrown 0
+12.8 shot board_several_02_highcrown_window
+13.2 BSBoardTakeAll 3
+13.6 BSUIKey Escape
+14.0 BSBoardExpectShown bd_highcrown 3
+14.2 BSBoardExpectShown bd_dawnglade 3
+14.4 BSBoardExpectTracker 3 3 3
+14.6 BSUIState
+15.0 shot board_several_03_tracker_six
+15.4 BSUIWindow log 1
+16.2 shot board_several_04_log_six
+16.6 BSUIWindow log 0
+# ---- the three hamlets: what each may give
+17.0 BSQuestGoto ob_sheafton_notice_board 1 220 241
+22.0 BSQuestUse
+23.0 BSBoardExpectShown bd_sheafton 0
+23.2 shot board_several_05_sheafton_window
+23.6 BSBoardTakeAll -1
+24.0 BSUIKey Escape
+24.4 BSBoardExpectShown bd_sheafton -1
+24.8 BSQuestGoto ob_hewnwood_notice_board 1 220 256
+29.8 BSQuestUse
+30.8 BSBoardExpectShown bd_hewnwood 0
+31.0 BSBoardTakeAll -1
+31.4 BSUIKey Escape
+31.8 BSBoardExpectShown bd_hewnwood -1
+32.2 BSQuestGoto ob_fleecefold_notice_board 1 220 54
+37.2 BSQuestUse
+38.2 BSBoardExpectShown bd_fleecefold 0
+38.4 shot board_several_06_fleecefold_window
+38.8 BSBoardTakeAll -1
+39.2 BSUIKey Escape
+39.6 BSBoardExpectShown bd_fleecefold -1
+39.8 BSBoardExpectShown bd_dawnglade 3
+40.0 BSBoardExpectShown bd_highcrown 3
+40.2 BSBoardStatus bd_sheafton
+40.4 BSBoardStatus bd_hewnwood
+40.6 BSBoardStatus bd_fleecefold
+40.8 BSBoardExpectTracker 3 3 -1
+41.0 BSUIState
+41.4 shot board_several_07_tracker_every_board
+# ---- two story quests as well
+41.8 BSQuestStart the_reeves_welcome
+42.0 BSQuestStart furrows_and_tusks
+# The story's two first, then the nearest notices: how many of the five fit depends on the lines of the notices this run
+# pinned (4 of 5 on 5 Dec, 11 or 12 folded); the check holds that every quest of the log is drawn or folded, none cut.
+42.6 BSBoardExpectTracker -1 -1 -1
+42.8 BSUIState
+43.2 shot board_several_08_tracker_with_story
+43.6 BSUIWindow log 1
+44.4 shot board_several_09_log_every_quest
+44.8 BSUIWindow log 0
+45.2 BSUICuts expect 0 0
+45.6 BSSaveWipe
+45.8 BSSaveSlot none
+46.2 quit

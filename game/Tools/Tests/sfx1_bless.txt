@@ -1,0 +1,83 @@
+# sfx-001, first step (6 Dec 2026): a rune stone's blessing has its own look and its own sound. At a stone of each
+# blessing (Vigour green, Fervour amber, Insight teal, Warding deep blue) the hero touches it: the effect rune_blessing
+# plays on him in the stone's colour (pictures at 0.35, 0.8 and 1.3 s after the touch) and the event rune.bless sounds
+# once at him. The first touch is recorded with the music, the air and his steps muted, and no picture taken while it
+# records (a shot stops the game for about a second): Saved/Audio/sfx1_bless.wav.
+#   python Tools/Audio/measure_wav.py Saved/Audio/sfx1_bless.wav --expect-sound --expect-window 0.0 0.6 -200 -80 --expect-window 0.6 0.9 -80 -20 --expect-window 0.6 2.4 -60 -20
+# (silence until the touch about 0.7 s into the recording, then the blessing within 0.2 s of it, not later; it swells in
+# softly, so the onset counter,
+# made for steps, finds none: on sfx1-2 it was over -70 dBFS 0.67 s in, the touch logged 0.71 s after the recording began,
+# within the frame; peak -30.2 dBFS)
+# With BSAudioLog on, "BSAudioEvent <seconds> player.rune.bless" gives the sound's time and "Runes: ... flares" the
+# touch's: the sound starts in the frame of the touch.
+# Run: python Tools/run_batch.py --name sfx1_bless --test sfx1_bless --zone --sound --timeout 420 --keep "PASS|FAIL|BSRune|Runes:|BSAudioEvent|BSAudioExpect|BSVfx"
+#! -Extra -BSSaveSlot=Test_sfx1
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSSaveWipe
+1.2 BSVfxLog 1
+1.3 BSAudioLog 1
+1.5 BSRuneGo rune_stag_meadow 2.4
+
+# ---- 1. Vigour (green): recorded, no pictures while it records.
+8.0 BSAudioMute music 1
+8.0 BSAudioMute ambience 1
+8.1 BSAudioVolume master 1
+8.2 BSUILookAtHero 30 -10
+8.6 BSAudioReset
+8.8 BSAudioRecord 6
+9.5 BSNpcKey
+9.7 BSRuneExpect count 1
+13.5 BSAudioRecordStop sfx1_bless
+13.8 BSAudioExpect player.rune.bless 1 1
+13.9 BSAudioExpect player.ui.quest_objective 0 0
+14.0 BSAudioMute music 0
+14.0 BSAudioMute ambience 0
+
+# ---- 2. Fervour (amber): pictures of the effect.
+14.5 BSRuneGo rune_hewnwood_edge 2.4
+21.0 BSUILookAtHero 30 -10
+21.6 BSAudioReset
+21.8 BSNpcKey
+22.15 shot sfx1_bless_fervour_a
+22.6 shot sfx1_bless_fervour_b
+23.1 shot sfx1_bless_fervour_c
+23.5 BSAudioExpect player.rune.bless 1 1
+
+# ---- 3. Insight (teal).
+24.0 BSRuneGo rune_lantern_wood 2.4
+30.5 BSUILookAtHero 30 -10
+31.1 BSAudioReset
+31.3 BSNpcKey
+31.65 shot sfx1_bless_insight_a
+32.1 shot sfx1_bless_insight_b
+32.6 shot sfx1_bless_insight_c
+33.0 BSAudioExpect player.rune.bless 1 1
+
+# ---- 4. Warding (deep blue).
+33.5 BSRuneGo rune_east_wood 2.4
+40.0 BSUILookAtHero 30 -10
+40.6 BSAudioReset
+40.8 BSNpcKey
+41.15 shot sfx1_bless_warding_a
+41.6 shot sfx1_bless_warding_b
+42.1 shot sfx1_bless_warding_c
+42.5 BSAudioExpect player.rune.bless 1 1
+
+# ---- 5. Vigour again at another stone, pictures (the first touch was recorded without them). Its own sound is checked
+#      here too (the judge, 6 Dec: count 4 alone could pass without a fresh touch): five given, Vigour's time just begun
+#      again, no interface sound; its pictures show the ring in green.
+43.0 BSRuneGo rune_west_meadow 2.4
+49.5 BSUILookAtHero 30 -10
+49.9 BSAudioReset
+50.1 BSNpcKey
+50.45 shot sfx1_bless_vigour_a
+50.9 shot sfx1_bless_vigour_b
+51.4 shot sfx1_bless_vigour_c
+51.8 BSAudioExpect player.rune.bless 1 1
+51.85 BSAudioExpect player.ui.quest_objective 0 0
+52.0 BSRuneExpect count 4
+52.1 BSRuneExpect given 5
+52.2 BSRuneExpect left vigour,590,600
+53.0 BSVfxStats 0
+54.0 quit

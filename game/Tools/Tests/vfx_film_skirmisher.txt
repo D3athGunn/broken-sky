@@ -1,0 +1,226 @@
+# The Niagara effects of the skirmisher's four skills, as film strips: a picture every thirtieth of a second (written by Tools/VFX/make_look_test.py).
+# Each skill as in the capture list's shot: the Riftway road, the same boars, the camera behind the hero.
+# What to keep: BSVfxNiagara lines, Effects: Niagara lines, every Error. Pictures: Saved/Tests/vfx_film_skirmisher_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name vfxlook --test vfx_film_skirmisher --zone --timeout 900 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSDev goto -60000 34500 180
+3.90 BSVfxNiagara
+# twin_cut
+4.00 BSSlomo 1
+4.10 BSCombatWatchOff
+4.20 BSCombatEscape
+4.30 BSCombatClear
+4.40 BSCombatClass cl_skirmisher
+4.50 BSBody human m cl_skirmisher
+4.60 BSCombatLevel 10
+4.70 BSCombatHealth 999
+4.90 BSDev goto -60000 34500 180
+6.90 BSStop
+7.00 BSCombatSpawn cr_furrow_boar 250 0
+8.00 BSCombatTargetNearest cr_furrow_boar 3000
+8.10 BSCombatFaceTarget
+8.40 BSLook 165 -14
+8.80 BSSlomo 0.04
+8.82 BSCombatUse 1
+8.920 shot vfx_film_skirmisher_1_twin_cut_01_010
+8.953 shot vfx_film_skirmisher_1_twin_cut_02_013
+8.987 shot vfx_film_skirmisher_1_twin_cut_03_017
+9.020 shot vfx_film_skirmisher_1_twin_cut_04_020
+9.053 shot vfx_film_skirmisher_1_twin_cut_05_023
+9.087 shot vfx_film_skirmisher_1_twin_cut_06_027
+9.120 shot vfx_film_skirmisher_1_twin_cut_07_030
+9.153 shot vfx_film_skirmisher_1_twin_cut_08_033
+9.187 shot vfx_film_skirmisher_1_twin_cut_09_037
+9.220 shot vfx_film_skirmisher_1_twin_cut_10_040
+9.253 shot vfx_film_skirmisher_1_twin_cut_11_043
+9.287 shot vfx_film_skirmisher_1_twin_cut_12_047
+9.320 shot vfx_film_skirmisher_1_twin_cut_13_050
+9.353 shot vfx_film_skirmisher_1_twin_cut_14_053
+9.387 shot vfx_film_skirmisher_1_twin_cut_15_057
+9.420 shot vfx_film_skirmisher_1_twin_cut_16_060
+9.453 shot vfx_film_skirmisher_1_twin_cut_17_063
+9.487 shot vfx_film_skirmisher_1_twin_cut_18_067
+9.520 shot vfx_film_skirmisher_1_twin_cut_19_070
+9.553 shot vfx_film_skirmisher_1_twin_cut_20_073
+9.587 shot vfx_film_skirmisher_1_twin_cut_21_077
+9.620 shot vfx_film_skirmisher_1_twin_cut_22_080
+9.653 shot vfx_film_skirmisher_1_twin_cut_23_083
+9.687 shot vfx_film_skirmisher_1_twin_cut_24_087
+9.720 shot vfx_film_skirmisher_1_twin_cut_25_090
+9.80 BSSlomo 1
+10.10 BSVfxNiagara
+# slip_step
+10.20 BSSlomo 1
+10.30 BSCombatWatchOff
+10.40 BSCombatEscape
+10.50 BSCombatClear
+10.60 BSCombatClass cl_skirmisher
+10.70 BSBody human m cl_skirmisher
+10.80 BSCombatLevel 10
+10.90 BSCombatHealth 999
+11.10 BSDev goto -60000 34500 180
+13.10 BSStop
+13.20 BSCombatSpawn cr_furrow_boar 600 0
+14.20 BSCombatTargetNearest cr_furrow_boar 3000
+14.30 BSCombatFaceTarget
+14.60 BSLook 165 -14
+15.00 BSSlomo 0.04
+15.02 BSCombatUse 2
+15.020 shot vfx_film_skirmisher_2_slip_step_01_000
+15.053 shot vfx_film_skirmisher_2_slip_step_02_003
+15.087 shot vfx_film_skirmisher_2_slip_step_03_007
+15.120 shot vfx_film_skirmisher_2_slip_step_04_010
+15.153 shot vfx_film_skirmisher_2_slip_step_05_013
+15.187 shot vfx_film_skirmisher_2_slip_step_06_017
+15.220 shot vfx_film_skirmisher_2_slip_step_07_020
+15.253 shot vfx_film_skirmisher_2_slip_step_08_023
+15.287 shot vfx_film_skirmisher_2_slip_step_09_027
+15.320 shot vfx_film_skirmisher_2_slip_step_10_030
+15.353 shot vfx_film_skirmisher_2_slip_step_11_033
+15.387 shot vfx_film_skirmisher_2_slip_step_12_037
+15.420 shot vfx_film_skirmisher_2_slip_step_13_040
+15.453 shot vfx_film_skirmisher_2_slip_step_14_043
+15.487 shot vfx_film_skirmisher_2_slip_step_15_047
+15.520 shot vfx_film_skirmisher_2_slip_step_16_050
+15.553 shot vfx_film_skirmisher_2_slip_step_17_053
+15.587 shot vfx_film_skirmisher_2_slip_step_18_057
+15.620 shot vfx_film_skirmisher_2_slip_step_19_060
+15.653 shot vfx_film_skirmisher_2_slip_step_20_063
+15.687 shot vfx_film_skirmisher_2_slip_step_21_067
+15.720 shot vfx_film_skirmisher_2_slip_step_22_070
+15.753 shot vfx_film_skirmisher_2_slip_step_23_073
+15.787 shot vfx_film_skirmisher_2_slip_step_24_077
+15.820 shot vfx_film_skirmisher_2_slip_step_25_080
+15.853 shot vfx_film_skirmisher_2_slip_step_26_083
+15.887 shot vfx_film_skirmisher_2_slip_step_27_087
+15.920 shot vfx_film_skirmisher_2_slip_step_28_090
+16.00 BSSlomo 1
+16.30 BSVfxNiagara
+# low_cut
+16.40 BSSlomo 1
+16.50 BSCombatWatchOff
+16.60 BSCombatEscape
+16.70 BSCombatClear
+16.80 BSCombatClass cl_skirmisher
+16.90 BSBody human m cl_skirmisher
+17.00 BSCombatLevel 10
+17.10 BSCombatHealth 999
+17.30 BSDev goto -60000 34500 180
+19.30 BSStop
+19.40 BSCombatSpawn cr_furrow_boar 250 0
+20.40 BSCombatTargetNearest cr_furrow_boar 3000
+20.50 BSCombatFaceTarget
+20.80 BSLook 165 -14
+21.20 BSSlomo 0.04
+21.22 BSCombatUse 3
+21.320 shot vfx_film_skirmisher_3_low_cut_01_010
+21.353 shot vfx_film_skirmisher_3_low_cut_02_013
+21.387 shot vfx_film_skirmisher_3_low_cut_03_017
+21.420 shot vfx_film_skirmisher_3_low_cut_04_020
+21.453 shot vfx_film_skirmisher_3_low_cut_05_023
+21.487 shot vfx_film_skirmisher_3_low_cut_06_027
+21.520 shot vfx_film_skirmisher_3_low_cut_07_030
+21.553 shot vfx_film_skirmisher_3_low_cut_08_033
+21.587 shot vfx_film_skirmisher_3_low_cut_09_037
+21.620 shot vfx_film_skirmisher_3_low_cut_10_040
+21.653 shot vfx_film_skirmisher_3_low_cut_11_043
+21.687 shot vfx_film_skirmisher_3_low_cut_12_047
+21.720 shot vfx_film_skirmisher_3_low_cut_13_050
+21.753 shot vfx_film_skirmisher_3_low_cut_14_053
+21.787 shot vfx_film_skirmisher_3_low_cut_15_057
+21.820 shot vfx_film_skirmisher_3_low_cut_16_060
+21.853 shot vfx_film_skirmisher_3_low_cut_17_063
+21.887 shot vfx_film_skirmisher_3_low_cut_18_067
+21.920 shot vfx_film_skirmisher_3_low_cut_19_070
+21.953 shot vfx_film_skirmisher_3_low_cut_20_073
+21.987 shot vfx_film_skirmisher_3_low_cut_21_077
+22.020 shot vfx_film_skirmisher_3_low_cut_22_080
+22.053 shot vfx_film_skirmisher_3_low_cut_23_083
+22.087 shot vfx_film_skirmisher_3_low_cut_24_087
+22.120 shot vfx_film_skirmisher_3_low_cut_25_090
+22.20 BSSlomo 1
+22.50 BSVfxNiagara
+# six_cuts
+22.60 BSSlomo 1
+22.70 BSCombatWatchOff
+22.80 BSCombatEscape
+22.90 BSCombatClear
+23.00 BSCombatClass cl_skirmisher
+23.10 BSBody human m cl_skirmisher
+23.20 BSCombatLevel 10
+23.30 BSCombatHealth 999
+23.50 BSDev goto -60000 34500 180
+25.50 BSStop
+25.60 BSCombatSpawn cr_furrow_boar 250 0
+26.60 BSCombatTargetNearest cr_furrow_boar 3000
+26.70 BSCombatFaceTarget
+27.00 BSLook 165 -14
+27.40 BSSlomo 0.04
+27.42 BSCombatUse 4
+27.520 shot vfx_film_skirmisher_4_six_cuts_01_010
+27.553 shot vfx_film_skirmisher_4_six_cuts_02_013
+27.587 shot vfx_film_skirmisher_4_six_cuts_03_017
+27.620 shot vfx_film_skirmisher_4_six_cuts_04_020
+27.653 shot vfx_film_skirmisher_4_six_cuts_05_023
+27.687 shot vfx_film_skirmisher_4_six_cuts_06_027
+27.720 shot vfx_film_skirmisher_4_six_cuts_07_030
+27.753 shot vfx_film_skirmisher_4_six_cuts_08_033
+27.787 shot vfx_film_skirmisher_4_six_cuts_09_037
+27.820 shot vfx_film_skirmisher_4_six_cuts_10_040
+27.853 shot vfx_film_skirmisher_4_six_cuts_11_043
+27.887 shot vfx_film_skirmisher_4_six_cuts_12_047
+27.920 shot vfx_film_skirmisher_4_six_cuts_13_050
+27.953 shot vfx_film_skirmisher_4_six_cuts_14_053
+27.987 shot vfx_film_skirmisher_4_six_cuts_15_057
+28.020 shot vfx_film_skirmisher_4_six_cuts_16_060
+28.053 shot vfx_film_skirmisher_4_six_cuts_17_063
+28.087 shot vfx_film_skirmisher_4_six_cuts_18_067
+28.120 shot vfx_film_skirmisher_4_six_cuts_19_070
+28.153 shot vfx_film_skirmisher_4_six_cuts_20_073
+28.187 shot vfx_film_skirmisher_4_six_cuts_21_077
+28.220 shot vfx_film_skirmisher_4_six_cuts_22_080
+28.253 shot vfx_film_skirmisher_4_six_cuts_23_083
+28.287 shot vfx_film_skirmisher_4_six_cuts_24_087
+28.320 shot vfx_film_skirmisher_4_six_cuts_25_090
+28.353 shot vfx_film_skirmisher_4_six_cuts_26_093
+28.387 shot vfx_film_skirmisher_4_six_cuts_27_097
+28.420 shot vfx_film_skirmisher_4_six_cuts_28_100
+28.453 shot vfx_film_skirmisher_4_six_cuts_29_103
+28.487 shot vfx_film_skirmisher_4_six_cuts_30_107
+28.520 shot vfx_film_skirmisher_4_six_cuts_31_110
+28.553 shot vfx_film_skirmisher_4_six_cuts_32_113
+28.587 shot vfx_film_skirmisher_4_six_cuts_33_117
+28.620 shot vfx_film_skirmisher_4_six_cuts_34_120
+28.653 shot vfx_film_skirmisher_4_six_cuts_35_123
+28.687 shot vfx_film_skirmisher_4_six_cuts_36_127
+28.720 shot vfx_film_skirmisher_4_six_cuts_37_130
+28.753 shot vfx_film_skirmisher_4_six_cuts_38_133
+28.787 shot vfx_film_skirmisher_4_six_cuts_39_137
+28.820 shot vfx_film_skirmisher_4_six_cuts_40_140
+28.853 shot vfx_film_skirmisher_4_six_cuts_41_143
+28.887 shot vfx_film_skirmisher_4_six_cuts_42_147
+28.920 shot vfx_film_skirmisher_4_six_cuts_43_150
+28.953 shot vfx_film_skirmisher_4_six_cuts_44_153
+28.987 shot vfx_film_skirmisher_4_six_cuts_45_157
+29.020 shot vfx_film_skirmisher_4_six_cuts_46_160
+29.053 shot vfx_film_skirmisher_4_six_cuts_47_163
+29.087 shot vfx_film_skirmisher_4_six_cuts_48_167
+29.120 shot vfx_film_skirmisher_4_six_cuts_49_170
+29.153 shot vfx_film_skirmisher_4_six_cuts_50_173
+29.187 shot vfx_film_skirmisher_4_six_cuts_51_177
+29.220 shot vfx_film_skirmisher_4_six_cuts_52_180
+29.253 shot vfx_film_skirmisher_4_six_cuts_53_183
+29.287 shot vfx_film_skirmisher_4_six_cuts_54_187
+29.320 shot vfx_film_skirmisher_4_six_cuts_55_190
+29.353 shot vfx_film_skirmisher_4_six_cuts_56_193
+29.387 shot vfx_film_skirmisher_4_six_cuts_57_197
+29.420 shot vfx_film_skirmisher_4_six_cuts_58_200
+29.453 shot vfx_film_skirmisher_4_six_cuts_59_203
+29.487 shot vfx_film_skirmisher_4_six_cuts_60_207
+29.520 shot vfx_film_skirmisher_4_six_cuts_61_210
+29.60 BSSlomo 1
+29.90 BSVfxNiagara
+30.40 quit

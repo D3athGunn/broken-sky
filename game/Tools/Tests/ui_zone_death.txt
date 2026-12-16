@@ -1,0 +1,56 @@
+# Read: "Saelis dies", "Interface: the death toast says ...", the BSUIState lines "toast ..." after it,
+6.0   BSCombatLog 1
+6.2   BSAITeleportXY -115000 30500
+6.4   BSLook 200 -18
+8.7   BSCombatClass cl_knight
+# The boars' bodies appear a moment after the hero arrives, and the click wants one on the screen: three tries.
+10.0  BSCombatClickNearest
+10.1  BSCombatFaceTarget
+10.2  BSDrive 1 0 0 1.0
+11.4  BSCombatClickNearest
+11.5  BSCombatFaceTarget
+11.6  BSDrive 1 0 0 1.0
+12.8  BSCombatClickNearest
+12.9  BSCombatFaceTarget
+13.0  BSDrive 1 0 0 1.0
+14.1  BSCombatFaceTarget
+14.2  BSDrive 1 0 0 1.0
+15.3  BSCombatFaceTarget
+15.4  BSDrive 1 0 0 0.4
+15.9  BSCombatFaceTarget
+16.0  BSCombatUse 1
+16.2  BSCombatAuto 0
+17.5  BSCombatHealth 5
+18.0  shot ui_zone_death_01
+19.0  BSCombatHealth 5
+19.1  BSUIState
+19.3  shot ui_zone_death_02
+20.3  BSCombatHealth 5
+20.4  BSUIState
+20.6  shot ui_zone_death_03
+21.6  BSCombatHealth 5
+21.7  BSUIState
+21.9  shot ui_zone_death_04
+22.9  BSCombatHealth 5
+23.0  BSUIState
+23.2  shot ui_zone_death_05
+24.2  BSCombatHealth 5
+24.3  BSUIState
+24.5  shot ui_zone_death_06
+25.5  BSCombatHealth 5
+25.6  BSUIState
+25.8  shot ui_zone_death_07
+26.8  BSUIState
+27.0  shot ui_zone_death_08
+28.0  BSUIState
+28.2  shot ui_zone_death_09
+29.2  BSUIState
+29.4  shot ui_zone_death_10
+30.4  BSUIState
+30.6  shot ui_zone_death_11
+31.6  BSUIState
+31.8  shot ui_zone_death_12
+33.0  BSWhere
+33.2  BSCombatStatus
+33.4  shot ui_zone_death_13_standing_again
+34.5  quit

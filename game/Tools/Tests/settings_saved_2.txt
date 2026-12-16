@@ -1,0 +1,31 @@
+# The graphics settings are saved and loaded, part 2 of 3: a new start of the game with -BSUserSettings has what
+# part 1 set, in the settings and in the engine (the console variables), before anything here touches them. Then
+# everything is put back to the defaults, which is saved too (part 3 expects that).
+# Run: see settings_saved_1.txt.
+#! -Extra -BSUserSettings
+0.5  BSUIScale 1.0
+3.0  BSGraphics
+3.2  BSGraphicsExpect preset -1
+3.3  BSGraphicsExpect view 1
+3.4  BSGraphicsExpect shadows 2
+3.5  BSGraphicsExpect gi 1
+3.6  BSGraphicsExpect reflections 1
+3.7  BSGraphicsExpect foliage 1
+3.8  BSGraphicsExpect effects 0
+3.9  BSGraphicsExpect post 1
+4.0  BSGraphicsExpect textures 1
+4.1  BSGraphicsExpect antialiasing 1
+4.2  BSGraphicsExpect scale 80
+4.3  BSGraphicsExpect cap 90
+4.4  BSGraphicsExpect vsync 1
+4.5  BSCVarExpect r.ViewDistanceScale 0.7
+4.6  BSCVarExpect fx.Niagara.QualityLevel 0
+4.7  BSCVarExpect r.ScreenPercentage 80
+4.8  BSCVarExpect t.MaxFPS 90
+4.9  BSCVarExpect r.VSync 1
+5.0  BSCVarExpect r.Shadow.Virtual.ResolutionLodBiasDirectional 0.5
+# --- back to the defaults, and saved
+5.5  BSGraphicsReset
+6.0  BSGraphicsExpect preset 3
+6.2  BSGraphics
+7.0  quit

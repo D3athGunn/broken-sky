@@ -1,0 +1,33 @@
+# -BSContinue: no title, the saved hero (the one who replaced the first) stands in the world. Then the file is
+# Run: pwsh -Command "& Tools/run_game.ps1 -Test Tools/Tests/ui_save_3.txt -Width 1920 -Height 1080 -Extra '-BSContinue','-BSSaveSlot=Test_ui_save'"
+#! -Extra -BSContinue
+#! -Extra -BSSaveSlot=Test_ui_save
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+2.0 BSWhere
+2.1 BSUIState
+2.2 BSSaveExpect name Oswin
+2.3 BSSaveExpect race orc
+2.4 BSSaveExpect sex m
+2.5 BSSaveExpect class cl_mender
+2.6 BSSaveExpect level 1
+2.8 shot ui_save_3_01_started_with_continue
+# The title up (a leaving: saved), then the file damaged under it.
+3.6 BSUITitle 1
+4.0 BSSaveDamage
+4.4 BSSaveDump
+4.6 BSUIState
+4.8 BSSaveExpect continue grey
+4.9 BSUIExpect titlebody new
+5.0 shot ui_save_3_02_title_with_a_damaged_file
+# New hero all the same: the page, a name, Enter (nothing readable to replace, so it does not ask).
+5.8 BSUIKey Enter
+6.4 BSUIType Maera
+7.0 BSUIKey Enter
+8.0 BSUIState
+8.2 BSSaveExpect name Maera
+8.4 BSSaveDump
+8.6 shot ui_save_3_03_new_hero_after_the_damage
+9.4 BSSaveWipe
+9.6 BSSaveSlot none
+10.2 quit

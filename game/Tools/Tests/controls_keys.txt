@@ -1,0 +1,543 @@
+# The player's keys (task controls-001, 5 Dec 2026): every action of the Controls tab works on its key as the game
+# ships it, and again on a new key put in through the tab, as a player does it; the old key then does nothing.
+#  1. Each of the 34 actions' first key is pressed and let go through Slate, as the keyboard sends it. BSKeysExpectFired
+#     reads how often the action started since BSKeysWatch (an Enhanced Input action of the key map); the windows' keys
+#     open and close their window, F at Ossenka opens her wares, Enter and / open the chat's line (Escape shuts it).
+#  2. In the settings' Controls tab each action's first button is clicked and the new key pressed (BSKeysClick clicks the
+#     button through Slate, as a player does; BSKeysExpect reads the key it holds).
+#  3. The old keys pressed again: nothing starts and no window opens. The new keys: each action starts, each window
+#     opens and shuts, the wares open.
+#  4. The game itself on the new keys: the hero walks on the new back key and not on S; Hew begins on F6, not on 1.
+# TEST'S HANDS, a player has none of these: BSUIWindow, BSCombatSpawn, BSCombatTargetNearest, BSCombatFaceTarget, BSNpcGoto (the hero stood by Ossenka), BSDismount (after the mount's key
+# twice, in case the second press only stopped the call), BSKeysDefaults, BSKeysWatch.
+# A test starts at the shipped keys and saves nothing. Every BSKeysExpect* line writes an Error when it is not so.
+# About 130 seconds; pictures Saved/Tests/controls_keys_*.png.
+# Run: python Tools/run_batch.py --name keys --test controls_keys --timeout 400 --keep "^BSKeys|rror" --last 40
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+0.8 BSKeysDefaults
+1.0 BSNpcStart dawnglade
+1.3 BSCombatClass cl_knight
+2.0 BSNpcGoto ossenka 250
+3.4 BSKeysList
+3.6 BSKeysWatch
+# --- 1. The keys as the game ships them.
+4.0 shot controls_keys_01_start
+4.4 BSUIKey W
+4.8 BSUIKey S
+5.2 BSUIKey A
+5.6 BSUIKey D
+6.0 BSUIKey Q
+6.4 BSUIKey E
+6.8 BSUIKey SpaceBar
+7.3 BSUIKey NumLock
+8.3 BSUIKey NumLock
+8.7 BSUIKey One
+9.1 BSUIKey Two
+9.5 BSUIKey Three
+9.9 BSUIKey Four
+10.3 BSUIKey Five
+10.7 BSUIKey Six
+11.1 BSUIKey Seven
+11.5 BSUIKey Eight
+11.9 BSUIKey Nine
+12.3 BSUIKey Zero
+12.7 BSUIKey Hyphen
+13.1 BSUIKey Equals
+13.5 BSUIKey Tab
+13.9 BSNpcGoto ossenka 250
+15.3 BSUIKey F
+16.1 BSKeysExpectWindow vendor open
+16.3 BSUIKey Escape
+16.8 BSKeysExpectWindow vendor closed
+17.2 BSUIKey Y
+17.6 BSUIKey N
+18.1 BSUIKey H
+20.6 BSUIKey H
+21.6 BSDismount
+22.0 BSUIKey LeftShift
+22.5 BSUIKey B
+23.0 BSKeysExpectWindow bag open
+23.2 BSUIKey B
+23.7 BSKeysExpectWindow bag closed
+24.2 BSUIKey M
+24.7 BSKeysExpectWindow map open
+24.9 BSUIKey M
+25.4 BSKeysExpectWindow map closed
+25.9 BSUIKey C
+26.4 BSKeysExpectWindow character open
+26.6 BSUIKey C
+27.1 BSKeysExpectWindow character closed
+27.6 BSUIKey L
+28.1 BSKeysExpectWindow log open
+28.3 BSUIKey L
+28.8 BSKeysExpectWindow log closed
+29.3 BSUIKey P
+29.8 BSKeysExpectWindow skills open
+30.0 BSUIKey P
+30.5 BSKeysExpectWindow skills closed
+30.9 BSUIKey X
+31.4 BSUIKey Enter
+31.9 BSKeysExpectWindow chat open
+32.1 BSUIKey Escape
+32.6 BSKeysExpectWindow chat closed
+33.1 BSUIKey Slash
+33.6 BSKeysExpectWindow chat open
+33.8 BSUIKey Escape
+34.3 BSKeysExpectWindow chat closed
+34.9 BSUIState
+35.0 BSKeysExpectFired MoveForward 1
+35.0 BSKeysExpectFired MoveBack 1
+35.0 BSKeysExpectFired TurnLeft 1
+35.1 BSKeysExpectFired TurnRight 1
+35.1 BSKeysExpectFired StrafeLeft 1
+35.2 BSKeysExpectFired StrafeRight 1
+35.2 BSKeysExpectFired Jump 1
+35.3 BSKeysExpectFired AutoRun 2
+35.3 BSKeysExpectFired Slot1 1
+35.4 BSKeysExpectFired Slot2 1
+35.4 BSKeysExpectFired Slot3 1
+35.5 BSKeysExpectFired Slot4 1
+35.5 BSKeysExpectFired Slot5 1
+35.6 BSKeysExpectFired Slot6 1
+35.6 BSKeysExpectFired Slot7 1
+35.7 BSKeysExpectFired Slot8 1
+35.7 BSKeysExpectFired Slot9 1
+35.8 BSKeysExpectFired Slot10 1
+35.8 BSKeysExpectFired Slot11 1
+35.9 BSKeysExpectFired Slot12 1
+35.9 BSKeysExpectFired TargetNext 1
+36.0 BSKeysExpectFired Interact 1
+36.0 BSKeysExpectFired QuestAccept 1
+36.1 BSKeysExpectFired QuestDecline 1
+36.1 BSKeysExpectFired Mount 2
+36.2 BSKeysExpectFired Gallop 1
+36.2 BSKeysExpectFired Bag 2
+36.3 BSKeysExpectFired Map 2
+36.3 BSKeysExpectFired Character 2
+36.4 BSKeysExpectFired QuestLog 2
+36.4 BSKeysExpectFired Skills 2
+36.5 BSKeysExpectFired EmoteWheel 1
+36.5 BSKeysExpectFired Chat 1
+36.6 BSKeysExpectFired ChatCommand 1
+37.2 shot controls_keys_02_defaults_pressed
+# --- 2. Every first key changed in the Controls tab. (Escape would clear Ossenka as the target first: the window is
+#        opened by the test's hand, the tab by a click.)
+37.8 BSNpcGoto ossenka 250
+39.2 BSUIWindow settings 1
+40.0 BSKeysExpectWindow settings open
+40.8 BSUIClick settings 0.3644 0.0556
+41.4 BSSettingsTabExpect controls
+41.7 BSKeysClick MoveForward 1
+41.9 BSKeysExpectWaiting MoveForward
+42.0 BSUIKey NumPadEight
+42.2 BSKeysExpect MoveForward NumPadEight 1
+42.2 BSKeysExpectWaiting none
+42.3 BSKeysExpectRefused none
+42.6 BSKeysClick MoveBack 1
+42.8 BSKeysExpectWaiting MoveBack
+42.9 BSUIKey NumPadTwo
+43.1 BSKeysExpect MoveBack NumPadTwo 1
+43.1 BSKeysExpectWaiting none
+43.2 BSKeysExpectRefused none
+43.5 BSKeysClick TurnLeft 1
+43.7 BSKeysExpectWaiting TurnLeft
+43.8 BSUIKey NumPadFour
+44.0 BSKeysExpect TurnLeft NumPadFour 1
+44.0 BSKeysExpectWaiting none
+44.1 BSKeysExpectRefused none
+44.4 BSKeysClick TurnRight 1
+44.6 BSKeysExpectWaiting TurnRight
+44.7 BSUIKey NumPadSix
+44.9 BSKeysExpect TurnRight NumPadSix 1
+44.9 BSKeysExpectWaiting none
+45.0 BSKeysExpectRefused none
+45.3 BSKeysClick StrafeLeft 1
+45.5 BSKeysExpectWaiting StrafeLeft
+45.6 BSUIKey NumPadSeven
+45.8 BSKeysExpect StrafeLeft NumPadSeven 1
+45.8 BSKeysExpectWaiting none
+45.9 BSKeysExpectRefused none
+46.2 BSKeysClick StrafeRight 1
+46.4 BSKeysExpectWaiting StrafeRight
+46.5 BSUIKey NumPadNine
+46.7 BSKeysExpect StrafeRight NumPadNine 1
+46.7 BSKeysExpectWaiting none
+46.8 BSKeysExpectRefused none
+47.1 BSKeysClick Jump 1
+47.3 BSKeysExpectWaiting Jump
+47.4 BSUIKey NumPadZero
+47.6 BSKeysExpect Jump NumPadZero 1
+47.6 BSKeysExpectWaiting none
+47.7 BSKeysExpectRefused none
+48.0 BSKeysClick AutoRun 1
+48.2 BSKeysExpectWaiting AutoRun
+48.3 BSUIKey NumPadOne
+48.5 BSKeysExpect AutoRun NumPadOne 1
+48.5 BSKeysExpectWaiting none
+48.6 BSKeysExpectRefused none
+48.9 BSKeysClick Slot1 1
+49.1 BSKeysExpectWaiting Slot1
+49.2 BSUIKey F6
+49.4 BSKeysExpect Slot1 F6 1
+49.4 BSKeysExpectWaiting none
+49.5 BSKeysExpectRefused none
+49.8 BSKeysClick Slot2 1
+50.0 BSKeysExpectWaiting Slot2
+50.1 BSUIKey F7
+50.3 BSKeysExpect Slot2 F7 1
+50.3 BSKeysExpectWaiting none
+50.4 BSKeysExpectRefused none
+50.7 BSKeysClick Slot3 1
+50.9 BSKeysExpectWaiting Slot3
+51.0 BSUIKey F8
+51.2 BSKeysExpect Slot3 F8 1
+51.2 BSKeysExpectWaiting none
+51.3 BSKeysExpectRefused none
+51.6 BSKeysClick Slot4 1
+51.8 BSKeysExpectWaiting Slot4
+51.9 BSUIKey Insert
+52.1 BSKeysExpect Slot4 Insert 1
+52.1 BSKeysExpectWaiting none
+52.2 BSKeysExpectRefused none
+52.5 BSKeysClick Slot5 1
+52.7 BSKeysExpectWaiting Slot5
+52.8 BSUIKey Home
+53.0 BSKeysExpect Slot5 Home 1
+53.0 BSKeysExpectWaiting none
+53.1 BSKeysExpectRefused none
+53.4 BSKeysClick Slot6 1
+53.6 BSKeysExpectWaiting Slot6
+53.7 BSUIKey NumPadThree
+53.9 BSKeysExpect Slot6 NumPadThree 1
+53.9 BSKeysExpectWaiting none
+54.0 BSKeysExpectRefused none
+54.3 BSKeysClick Slot7 1
+54.5 BSKeysExpectWaiting Slot7
+54.6 BSUIKey NumPadFive
+54.8 BSKeysExpect Slot7 NumPadFive 1
+54.8 BSKeysExpectWaiting none
+54.9 BSKeysExpectRefused none
+55.2 BSKeysClick Slot8 1
+55.4 BSKeysExpectWaiting Slot8
+55.5 BSUIKey Multiply
+55.7 BSKeysExpect Slot8 Multiply 1
+55.7 BSKeysExpectWaiting none
+55.8 BSKeysExpectRefused none
+56.1 BSKeysClick Slot9 1
+56.3 BSKeysExpectWaiting Slot9
+56.4 BSUIKey Add
+56.6 BSKeysExpect Slot9 Add 1
+56.6 BSKeysExpectWaiting none
+56.7 BSKeysExpectRefused none
+57.0 BSKeysClick Slot10 1
+57.2 BSKeysExpectWaiting Slot10
+57.3 BSUIKey Subtract
+57.5 BSKeysExpect Slot10 Subtract 1
+57.5 BSKeysExpectWaiting none
+57.6 BSKeysExpectRefused none
+57.9 BSKeysClick Slot11 1
+58.1 BSKeysExpectWaiting Slot11
+58.2 BSUIKey Decimal
+58.4 BSKeysExpect Slot11 Decimal 1
+58.4 BSKeysExpectWaiting none
+58.5 BSKeysExpectRefused none
+58.8 BSKeysClick Slot12 1
+59.0 BSKeysExpectWaiting Slot12
+59.1 BSUIKey Divide
+59.3 BSKeysExpect Slot12 Divide 1
+59.3 BSKeysExpectWaiting none
+59.4 BSKeysExpectRefused none
+59.7 BSKeysClick TargetNext 1
+59.9 BSKeysExpectWaiting TargetNext
+60.0 BSUIKey G
+60.2 BSKeysExpect TargetNext G 1
+60.2 BSKeysExpectWaiting none
+60.3 BSKeysExpectRefused none
+60.6 BSKeysClick Interact 1
+60.8 BSKeysExpectWaiting Interact
+60.9 BSUIKey R
+61.1 BSKeysExpect Interact R 1
+61.1 BSKeysExpectWaiting none
+61.2 BSKeysExpectRefused none
+61.5 BSKeysClick QuestAccept 1
+61.7 BSKeysExpectWaiting QuestAccept
+61.8 BSUIKey T
+62.0 BSKeysExpect QuestAccept T 1
+62.0 BSKeysExpectWaiting none
+62.1 BSKeysExpectRefused none
+62.4 BSKeysClick QuestDecline 1
+62.6 BSKeysExpectWaiting QuestDecline
+62.7 BSUIKey U
+62.9 BSKeysExpect QuestDecline U 1
+62.9 BSKeysExpectWaiting none
+63.0 BSKeysExpectRefused none
+63.3 BSKeysClick Mount 1
+63.5 BSKeysExpectWaiting Mount
+63.6 BSUIKey J
+63.8 BSKeysExpect Mount J 1
+63.8 BSKeysExpectWaiting none
+63.9 BSKeysExpectRefused none
+64.2 BSKeysClick Gallop 1
+64.4 BSKeysExpectWaiting Gallop
+64.5 BSUIKey K
+64.7 BSKeysExpect Gallop K 1
+64.7 BSKeysExpectWaiting none
+64.8 BSKeysExpectRefused none
+65.1 BSKeysClick Bag 1
+65.3 BSKeysExpectWaiting Bag
+65.4 BSUIKey I
+65.6 BSKeysExpect Bag I 1
+65.6 BSKeysExpectWaiting none
+65.7 BSKeysExpectRefused none
+66.0 BSKeysClick Map 1
+66.2 BSKeysExpectWaiting Map
+66.3 BSUIKey O
+66.5 BSKeysExpect Map O 1
+66.5 BSKeysExpectWaiting none
+66.6 BSKeysExpectRefused none
+66.9 BSKeysClick Character 1
+67.1 BSKeysExpectWaiting Character
+67.2 BSUIKey Delete
+67.4 BSKeysExpect Character Delete 1
+67.4 BSKeysExpectWaiting none
+67.5 BSKeysExpectRefused none
+67.8 BSKeysClick QuestLog 1
+68.0 BSKeysExpectWaiting QuestLog
+68.1 BSUIKey End
+68.3 BSKeysExpect QuestLog End 1
+68.3 BSKeysExpectWaiting none
+68.4 BSKeysExpectRefused none
+68.7 BSKeysClick Skills 1
+68.9 BSKeysExpectWaiting Skills
+69.0 BSUIKey Apostrophe
+69.2 BSKeysExpect Skills Apostrophe 1
+69.2 BSKeysExpectWaiting none
+69.3 BSKeysExpectRefused none
+69.6 BSKeysClick EmoteWheel 1
+69.8 BSKeysExpectWaiting EmoteWheel
+69.9 BSUIKey Comma
+70.1 BSKeysExpect EmoteWheel Comma 1
+70.1 BSKeysExpectWaiting none
+70.2 BSKeysExpectRefused none
+70.5 BSKeysClick Chat 1
+70.7 BSKeysExpectWaiting Chat
+70.8 BSUIKey Backslash
+71.0 BSKeysExpect Chat Backslash 1
+71.0 BSKeysExpectWaiting none
+71.1 BSKeysExpectRefused none
+71.4 BSKeysClick ChatCommand 1
+71.6 BSKeysExpectWaiting ChatCommand
+71.7 BSUIKey Period
+71.9 BSKeysExpect ChatCommand Period 1
+71.9 BSKeysExpectWaiting none
+72.0 BSKeysExpectRefused none
+72.4 BSKeysExpectDefaults 0
+72.6 shot controls_keys_03_every_key_changed
+73.0 BSUIKey Escape
+73.4 BSUIKey Escape
+73.6 BSKeysExpectWindow settings closed
+73.7 BSKeysExpectWindow menu closed
+73.9 BSKeysList
+# --- 3. The old first keys start nothing (the second keys, the arrows and right Shift, are left as they were).
+74.3 BSKeysWatch
+74.5 BSUIKey W
+74.8 BSUIKey S
+75.0 BSUIKey A
+75.3 BSUIKey D
+75.5 BSUIKey Q
+75.8 BSUIKey E
+76.0 BSUIKey SpaceBar
+76.3 BSUIKey NumLock
+76.5 BSUIKey One
+76.8 BSUIKey Two
+77.0 BSUIKey Three
+77.3 BSUIKey Four
+77.5 BSUIKey Five
+77.8 BSUIKey Six
+78.0 BSUIKey Seven
+78.3 BSUIKey Eight
+78.5 BSUIKey Nine
+78.8 BSUIKey Zero
+79.0 BSUIKey Hyphen
+79.3 BSUIKey Equals
+79.5 BSUIKey Tab
+79.8 BSUIKey F
+80.0 BSUIKey Y
+80.3 BSUIKey N
+80.5 BSUIKey H
+80.8 BSUIKey LeftShift
+81.0 BSUIKey B
+81.3 BSUIKey M
+81.5 BSUIKey C
+81.8 BSUIKey L
+82.0 BSUIKey P
+82.3 BSUIKey X
+82.5 BSUIKey Enter
+82.8 BSUIKey Slash
+83.4 BSUIState
+83.4 BSKeysExpectFired MoveForward 0
+83.5 BSKeysExpectFired MoveBack 0
+83.5 BSKeysExpectFired TurnLeft 0
+83.6 BSKeysExpectFired TurnRight 0
+83.6 BSKeysExpectFired StrafeLeft 0
+83.7 BSKeysExpectFired StrafeRight 0
+83.7 BSKeysExpectFired Jump 0
+83.8 BSKeysExpectFired AutoRun 0
+83.8 BSKeysExpectFired Slot1 0
+83.9 BSKeysExpectFired Slot2 0
+83.9 BSKeysExpectFired Slot3 0
+84.0 BSKeysExpectFired Slot4 0
+84.0 BSKeysExpectFired Slot5 0
+84.1 BSKeysExpectFired Slot6 0
+84.1 BSKeysExpectFired Slot7 0
+84.2 BSKeysExpectFired Slot8 0
+84.2 BSKeysExpectFired Slot9 0
+84.3 BSKeysExpectFired Slot10 0
+84.3 BSKeysExpectFired Slot11 0
+84.4 BSKeysExpectFired Slot12 0
+84.4 BSKeysExpectFired TargetNext 0
+84.5 BSKeysExpectFired Interact 0
+84.5 BSKeysExpectFired QuestAccept 0
+84.6 BSKeysExpectFired QuestDecline 0
+84.6 BSKeysExpectFired Mount 0
+84.7 BSKeysExpectFired Gallop 0
+84.7 BSKeysExpectFired Bag 0
+84.8 BSKeysExpectFired Map 0
+84.8 BSKeysExpectFired Character 0
+84.9 BSKeysExpectFired QuestLog 0
+84.9 BSKeysExpectFired Skills 0
+85.0 BSKeysExpectFired EmoteWheel 0
+85.0 BSKeysExpectFired Chat 0
+85.1 BSKeysExpectFired ChatCommand 0
+85.1 BSKeysExpectWindow bag closed
+85.2 BSKeysExpectWindow map closed
+85.2 BSKeysExpectWindow character closed
+85.3 BSKeysExpectWindow log closed
+85.3 BSKeysExpectWindow skills closed
+85.4 BSKeysExpectWindow vendor closed
+85.4 BSKeysExpectWindow chat closed
+# The new keys: every action starts, and each window opens and shuts on its new key.
+85.8 BSNpcGoto ossenka 250
+87.2 BSKeysWatch
+87.6 BSUIKey NumPadEight
+88.0 BSUIKey NumPadTwo
+88.4 BSUIKey NumPadFour
+88.8 BSUIKey NumPadSix
+89.2 BSUIKey NumPadSeven
+89.6 BSUIKey NumPadNine
+90.0 BSUIKey NumPadZero
+90.5 BSUIKey NumPadOne
+91.5 BSUIKey NumPadOne
+91.9 BSUIKey F6
+92.3 BSUIKey F7
+92.7 BSUIKey F8
+93.1 BSUIKey Insert
+93.5 BSUIKey Home
+93.9 BSUIKey NumPadThree
+94.3 BSUIKey NumPadFive
+94.7 BSUIKey Multiply
+95.1 BSUIKey Add
+95.5 BSUIKey Subtract
+95.9 BSUIKey Decimal
+96.3 BSUIKey Divide
+96.7 BSUIKey G
+97.1 BSNpcGoto ossenka 250
+98.5 BSUIKey R
+99.3 BSKeysExpectWindow vendor open
+99.5 BSUIKey Escape
+100.0 BSKeysExpectWindow vendor closed
+100.4 BSUIKey T
+100.8 BSUIKey U
+101.3 BSUIKey J
+103.8 BSUIKey J
+104.8 BSDismount
+105.2 BSUIKey K
+105.7 BSUIKey I
+106.2 BSKeysExpectWindow bag open
+106.4 BSUIKey I
+106.9 BSKeysExpectWindow bag closed
+107.4 BSUIKey O
+107.9 BSKeysExpectWindow map open
+108.1 BSUIKey O
+108.6 BSKeysExpectWindow map closed
+109.1 BSUIKey Delete
+109.6 BSKeysExpectWindow character open
+109.8 BSUIKey Delete
+110.3 BSKeysExpectWindow character closed
+110.8 BSUIKey End
+111.3 BSKeysExpectWindow log open
+111.5 BSUIKey End
+112.0 BSKeysExpectWindow log closed
+112.5 BSUIKey Apostrophe
+113.0 BSKeysExpectWindow skills open
+113.2 BSUIKey Apostrophe
+113.7 BSKeysExpectWindow skills closed
+114.1 BSUIKey Comma
+114.6 BSUIKey Backslash
+115.1 BSKeysExpectWindow chat open
+115.3 BSUIKey Escape
+115.8 BSKeysExpectWindow chat closed
+116.3 BSUIKey Period
+116.8 BSKeysExpectWindow chat open
+117.0 BSUIKey Escape
+117.5 BSKeysExpectWindow chat closed
+118.1 BSUIState
+118.2 BSKeysExpectFired MoveForward 1
+118.2 BSKeysExpectFired MoveBack 1
+118.3 BSKeysExpectFired TurnLeft 1
+118.3 BSKeysExpectFired TurnRight 1
+118.4 BSKeysExpectFired StrafeLeft 1
+118.4 BSKeysExpectFired StrafeRight 1
+118.5 BSKeysExpectFired Jump 1
+118.5 BSKeysExpectFired AutoRun 2
+118.6 BSKeysExpectFired Slot1 1
+118.6 BSKeysExpectFired Slot2 1
+118.7 BSKeysExpectFired Slot3 1
+118.7 BSKeysExpectFired Slot4 1
+118.8 BSKeysExpectFired Slot5 1
+118.8 BSKeysExpectFired Slot6 1
+118.9 BSKeysExpectFired Slot7 1
+118.9 BSKeysExpectFired Slot8 1
+119.0 BSKeysExpectFired Slot9 1
+119.0 BSKeysExpectFired Slot10 1
+119.1 BSKeysExpectFired Slot11 1
+119.1 BSKeysExpectFired Slot12 1
+119.2 BSKeysExpectFired TargetNext 1
+119.2 BSKeysExpectFired Interact 1
+119.3 BSKeysExpectFired QuestAccept 1
+119.3 BSKeysExpectFired QuestDecline 1
+119.4 BSKeysExpectFired Mount 2
+119.4 BSKeysExpectFired Gallop 1
+119.5 BSKeysExpectFired Bag 2
+119.5 BSKeysExpectFired Map 2
+119.6 BSKeysExpectFired Character 2
+119.6 BSKeysExpectFired QuestLog 2
+119.7 BSKeysExpectFired Skills 2
+119.7 BSKeysExpectFired EmoteWheel 1
+119.8 BSKeysExpectFired Chat 1
+119.8 BSKeysExpectFired ChatCommand 1
+120.4 shot controls_keys_04_new_keys_pressed
+# --- 4. What the game itself does on the new keys, not a count of the test's own listener: the hero walks back on
+#     Num 2 and not on S; with a boar in reach, the first bar place's skill (Hew) begins on F6 and not on 1.
+120.6 BSUIWindow bag 0
+120.7 BSKeysMark
+120.8 BSUIKeyDown S
+121.6 BSUIKeyUp S
+121.8 BSKeysExpectMoved 0 30
+121.9 BSKeysMark
+122.0 BSUIKeyDown NumPadTwo
+122.8 BSUIKeyUp NumPadTwo
+123.0 BSKeysExpectMoved 80
+123.2 BSCombatSpawn cr_furrow_boar 200 0
+124.0 BSCombatTargetNearest cr_furrow_boar 3000
+124.1 BSCombatFaceTarget
+124.3 BSUIBarUseMark
+124.4 BSUIKey One
+125.2 BSUIBarExpect used.sk_hew 0
+125.4 BSUIKey F6
+126.4 BSUIBarExpect used.sk_hew 1
+126.6 BSCombatClear
+126.8 BSKeysDefaults
+127.0 BSKeysExpectDefaults 1
+127.5 quit

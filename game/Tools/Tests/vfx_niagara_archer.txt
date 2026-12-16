@@ -1,0 +1,173 @@
+# The Niagara effects of the archer's skills, seen at their moments (written by Tools/VFX/make_look_test.py).
+# Each skill as in the capture list's shot: the Riftway road, the same boars, the camera behind the hero.
+# What to keep: BSVfxNiagara lines, Effects: Niagara lines, every Error. Pictures: Saved/Tests/vfx_niagara_archer_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name vfxlook --test vfx_niagara_archer --zone --timeout 900 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSDev goto -60000 34500 180
+3.90 BSVfxNiagara -1
+# quick_shot
+4.00 BSSlomo 1
+4.10 BSCombatWatchOff
+4.20 BSCombatEscape
+4.30 BSCombatClear
+4.40 BSCombatClass cl_archer
+4.50 BSBody human m cl_archer
+4.60 BSCombatLevel 10
+4.70 BSCombatBranch a
+4.80 BSCombatHealth 999
+5.00 BSDev goto -60000 34500 180
+7.00 BSStop
+7.10 BSCombatSpawn cr_furrow_boar 2000 0
+8.10 BSCombatTargetNearest cr_furrow_boar 3000
+8.20 BSCombatFaceTarget
+8.50 BSLook 165 -14
+8.90 BSSlomo 0.1
+8.92 BSCombatUse 1
+8.970 shot vfx_niagara_archer_1_quick_shot_01_005
+9.070 shot vfx_niagara_archer_1_quick_shot_02_015
+9.170 shot vfx_niagara_archer_1_quick_shot_03_025
+9.270 shot vfx_niagara_archer_1_quick_shot_04_035
+9.370 shot vfx_niagara_archer_1_quick_shot_05_045
+9.520 shot vfx_niagara_archer_1_quick_shot_06_060
+9.720 shot vfx_niagara_archer_1_quick_shot_07_080
+9.80 BSSlomo 1
+10.10 BSVfxNiagara -1
+# drawn_shot
+10.20 BSSlomo 1
+10.30 BSCombatWatchOff
+10.40 BSCombatEscape
+10.50 BSCombatClear
+10.60 BSCombatClass cl_archer
+10.70 BSBody human m cl_archer
+10.80 BSCombatLevel 10
+10.90 BSCombatBranch a
+11.00 BSCombatHealth 999
+11.20 BSDev goto -60000 34500 180
+13.20 BSStop
+13.30 BSCombatSpawn cr_furrow_boar 2000 0
+14.30 BSCombatTargetNearest cr_furrow_boar 3000
+14.40 BSCombatFaceTarget
+14.70 BSLook 165 -14
+15.10 BSSlomo 0.1
+15.12 BSCombatUse 2
+15.620 shot vfx_niagara_archer_2_drawn_shot_01_050
+16.320 shot vfx_niagara_archer_2_drawn_shot_02_120
+16.640 shot vfx_niagara_archer_2_drawn_shot_03_152
+16.740 shot vfx_niagara_archer_2_drawn_shot_04_162
+16.870 shot vfx_niagara_archer_2_drawn_shot_05_175
+16.970 shot vfx_niagara_archer_2_drawn_shot_06_185
+17.120 shot vfx_niagara_archer_2_drawn_shot_07_200
+17.420 shot vfx_niagara_archer_2_drawn_shot_08_230
+17.50 BSSlomo 1
+17.80 BSVfxNiagara -1
+# splitting_volley
+17.90 BSSlomo 1
+18.00 BSCombatWatchOff
+18.10 BSCombatEscape
+18.20 BSCombatClear
+18.30 BSCombatClass cl_archer
+18.40 BSBody human m cl_archer
+18.50 BSCombatLevel 10
+18.60 BSCombatBranch a
+18.70 BSCombatHealth 999
+18.90 BSDev goto -60000 34500 180
+20.90 BSStop
+21.00 BSCombatSpawn cr_furrow_boar 1200 -300
+21.10 BSCombatSpawn cr_furrow_boar 1200 0
+21.20 BSCombatSpawn cr_furrow_boar 1200 300
+22.20 BSCombatTargetNearest cr_furrow_boar 3000
+22.30 BSCombatFaceTarget
+22.60 BSLook 165 -14
+23.00 BSSlomo 0.1
+23.02 BSCombatUse 3
+23.070 shot vfx_niagara_archer_3_splitting_volley_01_005
+23.170 shot vfx_niagara_archer_3_splitting_volley_02_015
+23.270 shot vfx_niagara_archer_3_splitting_volley_03_025
+23.370 shot vfx_niagara_archer_3_splitting_volley_04_035
+23.520 shot vfx_niagara_archer_3_splitting_volley_05_050
+23.720 shot vfx_niagara_archer_3_splitting_volley_06_070
+23.80 BSSlomo 1
+24.10 BSVfxNiagara -1
+# leap_back
+24.20 BSSlomo 1
+24.30 BSCombatWatchOff
+24.40 BSCombatEscape
+24.50 BSCombatClear
+24.60 BSCombatClass cl_archer
+24.70 BSBody human m cl_archer
+24.80 BSCombatLevel 10
+24.90 BSCombatBranch a
+25.00 BSCombatHealth 999
+25.20 BSDev goto -60000 34500 180
+27.20 BSStop
+27.30 BSCombatSpawn cr_furrow_boar 250 0
+28.30 BSCombatTargetNearest cr_furrow_boar 3000
+28.40 BSCombatFaceTarget
+28.70 BSLook 165 -14
+29.10 BSSlomo 0.1
+29.12 BSCombatUse 4
+29.170 shot vfx_niagara_archer_4_leap_back_01_005
+29.270 shot vfx_niagara_archer_4_leap_back_02_015
+29.420 shot vfx_niagara_archer_4_leap_back_03_030
+29.620 shot vfx_niagara_archer_4_leap_back_04_050
+29.920 shot vfx_niagara_archer_4_leap_back_05_080
+30.00 BSSlomo 1
+30.30 BSVfxNiagara -1
+# anchor_shot
+30.40 BSSlomo 1
+30.50 BSCombatWatchOff
+30.60 BSCombatEscape
+30.70 BSCombatClear
+30.80 BSCombatClass cl_archer
+30.90 BSBody human m cl_archer
+31.00 BSCombatLevel 10
+31.10 BSCombatBranch a
+31.20 BSCombatHealth 999
+31.40 BSDev goto -60000 34500 180
+33.40 BSStop
+33.50 BSCombatSpawn cr_furrow_boar 2000 0
+34.50 BSCombatTargetNearest cr_furrow_boar 3000
+34.60 BSCombatFaceTarget
+34.90 BSLook 165 -14
+35.30 BSSlomo 0.1
+35.32 BSCombatUse 5
+35.420 shot vfx_niagara_archer_5_anchor_shot_01_010
+35.620 shot vfx_niagara_archer_5_anchor_shot_02_030
+35.920 shot vfx_niagara_archer_5_anchor_shot_03_060
+36.220 shot vfx_niagara_archer_5_anchor_shot_04_090
+36.520 shot vfx_niagara_archer_5_anchor_shot_05_120
+36.60 BSSlomo 1
+36.90 BSVfxNiagara -1
+# high_volley
+37.00 BSSlomo 1
+37.10 BSCombatWatchOff
+37.20 BSCombatEscape
+37.30 BSCombatClear
+37.40 BSCombatClass cl_archer
+37.50 BSBody human m cl_archer
+37.60 BSCombatLevel 10
+37.70 BSCombatBranch a
+37.80 BSCombatHealth 999
+38.00 BSDev goto -60000 34500 180
+40.00 BSStop
+40.10 BSCombatSpawn cr_furrow_boar 1500 -200
+40.20 BSCombatSpawn cr_furrow_boar 1500 0
+40.30 BSCombatSpawn cr_furrow_boar 1500 200
+41.30 BSCombatTargetNearest cr_furrow_boar 3000
+41.40 BSCombatFaceTarget
+41.70 BSLook 165 -14
+42.10 BSSlomo 0.1
+42.12 BSCombatUse 6
+42.420 shot vfx_niagara_archer_6_high_volley_01_030
+42.720 shot vfx_niagara_archer_6_high_volley_02_060
+43.020 shot vfx_niagara_archer_6_high_volley_03_090
+43.320 shot vfx_niagara_archer_6_high_volley_04_120
+43.720 shot vfx_niagara_archer_6_high_volley_05_160
+44.320 shot vfx_niagara_archer_6_high_volley_06_220
+45.120 shot vfx_niagara_archer_6_high_volley_07_300
+45.20 BSSlomo 1
+45.50 BSVfxNiagara -1
+46.00 quit

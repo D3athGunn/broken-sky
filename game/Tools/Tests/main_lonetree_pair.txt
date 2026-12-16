@@ -1,0 +1,58 @@
+# Run: python Tools/run_batch.py --name lonetree --test main_lonetree_pair --zone --timeout 300 --keep "^BSWhere|^BSPerf"
+0.5 BSUIShow all 0
+2.50 BSCombatClear
+2.70 BSDismount
+3.10 BSAITeleportXY -59813 35380
+3.60 BSMount RidingHorse
+4.20 BSLook 78.0 -6.0
+9.70 BSWhere
+10.00 shot main_lonetree_ride_still
+10.50 BSLook 78.0 -24
+11.30 shot main_lonetree_ride_feet
+11.80 BSLook 78.0 -6.0
+12.20 BSDrive 1 0 0 9
+13.70 BSPerf 6
+21.20 BSStop
+21.70 BSWhere
+22.20 BSAITeleportXY -59813 35380
+22.60 BSMount RidingHorse
+23.20 BSLook 78.0 -6.0
+26.70 BSDrive 1 0 0 40
+27.90 BSSlomo 0.1
+27.95 shot main_lonetree_ride_f01
+28.02 shot main_lonetree_ride_f02
+28.09 shot main_lonetree_ride_f03
+28.16 shot main_lonetree_ride_f04
+28.23 shot main_lonetree_ride_f05
+28.30 shot main_lonetree_ride_f06
+28.37 shot main_lonetree_ride_f07
+28.44 shot main_lonetree_ride_f08
+28.51 shot main_lonetree_ride_f09
+28.58 shot main_lonetree_ride_f10
+28.65 shot main_lonetree_ride_f11
+28.72 shot main_lonetree_ride_f12
+28.79 shot main_lonetree_ride_f13
+28.86 shot main_lonetree_ride_f14
+28.93 shot main_lonetree_ride_f15
+29.00 shot main_lonetree_ride_f16
+29.07 shot main_lonetree_ride_f17
+29.14 shot main_lonetree_ride_f18
+29.21 shot main_lonetree_ride_f19
+29.28 shot main_lonetree_ride_f20
+29.35 shot main_lonetree_ride_f21
+29.42 shot main_lonetree_ride_f22
+29.49 shot main_lonetree_ride_f23
+29.56 shot main_lonetree_ride_f24
+29.63 shot main_lonetree_ride_f25
+29.70 shot main_lonetree_ride_f26
+29.77 shot main_lonetree_ride_f27
+29.84 shot main_lonetree_ride_f28
+29.91 shot main_lonetree_ride_f29
+29.98 shot main_lonetree_ride_f30
+30.05 shot main_lonetree_ride_f31
+30.12 shot main_lonetree_ride_f32
+30.19 shot main_lonetree_ride_f33
+30.26 shot main_lonetree_ride_f34
+30.36 BSSlomo 1
+30.56 BSStop
+31.56 quit

@@ -1,0 +1,23 @@
+# The line of sight (22 Nov 2026, the main chat's decision on the comb's question): the player's own ranged skills
+# and spells are refused at their start, with the red line "Not in line of sight", while solid world stands between
+# his eyes and the target (the ground, rock, walls, houses); trees, bushes, grass, fences, creatures and people hide
+# no one; a shot already in flight is not stopped; AI players, the party and creatures are left as they were.
+# BSCombatSight (Source/BrokenSky/Combat/BSCombatSight.h) plays it for the five classes at level 4 on L_Dev: two Cliff
+# Wyrmlings stunned where it puts them; between the hero and the first in turn nothing, a house (SM_Dawnglade_HouseA),
+# a rock (SM_Rock_Boulder_01, 3 m high), a wall of stone, the ground itself (the target under the floor), a tree
+# (SM_Tree_Broadleaf_01), a bush, a fence, the other wyrmling, and the house with the hero not the player's; each of
+# the class's ranged skills asked in each case; then the uses: refused behind the house, struck past a tree, a shot
+# not stopped by a wall put up while it flies, a cast begun in sight that ends and strikes, the plain attack that
+# waits behind the house and goes on once it is gone. About 2 minutes of game time.
+# Run: python Tools/run_batch.py --name sight --test combat_sight --timeout 600 --keep "BSCombatSight"
+# Read: "BSCombatSight <class> <case> <skill>: yes, ..." for every check; the last line "BSCombatSight: done, N yes
+# and 0 NO over 5 classes"; the pictures: the red line in *_refused_behind_the_house.png, the shot past the tree.
+1.0 BSCombatLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 200 -18
+1.4 BSAIZoom -3
+2.0 BSCombatClass cl_knight
+2.1 BSCombatLevel 4
+3.0 BSCombatSight all combat_sight 1
+# The test ends the game three seconds after its last line; this is the longest it may take.
+400 quit

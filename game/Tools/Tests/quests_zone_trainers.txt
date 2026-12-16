@@ -1,0 +1,104 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.6 BSAIZoom -2
+1.7 BSUIDebug 1
+1.8 BSQuestDone the_reeves_welcome
+1.9 BSQuestDone know_your_neighbours
+# 1. The knight at Haathek: level 2, sk_ringing_blow waits for him.
+3.0 BSCombatClass cl_knight
+3.3 BSCombatLevel 1
+3.6 BSCombatXp 100
+4.0 BSBagExpect level 2
+4.1 BSBagExpect teachable 1
+4.3 BSNpcGoto haathek 800
+6.3 BSNpcWalkTo haathek 250
+9.9 BSNpcClick haathek right
+10.9 BSUIExpect trainer open
+11.0 BSUIState
+11.1 BSUIExpect known.sk_ringing_blow 0
+11.3 BSUIClick trainer 0.5 0.532
+11.8 BSUIExpect known.sk_ringing_blow 1
+11.9 BSBagExpect teachable 0
+12.0 BSUIState
+12.2 shot quests_zone_trainers_01_knight_learned
+12.8 BSUIClick trainer 0.736 0.926
+13.2 BSUIExpect trainer closed
+# 2. The archer at Tirenne: level 2, sk_splitting_volley waits for him.
+14.4 BSCombatClass cl_archer
+14.7 BSCombatLevel 1
+15.0 BSCombatXp 100
+15.4 BSBagExpect level 2
+15.5 BSBagExpect teachable 1
+15.7 BSNpcGoto tirenne 800
+17.7 BSNpcWalkTo tirenne 250
+21.3 BSNpcClick tirenne right
+22.3 BSUIExpect trainer open
+22.4 BSUIState
+22.5 BSUIExpect known.sk_splitting_volley 0
+22.7 BSUIClick trainer 0.5 0.532
+23.2 BSUIExpect known.sk_splitting_volley 1
+23.3 BSBagExpect teachable 0
+23.4 BSUIState
+23.6 shot quests_zone_trainers_02_archer_learned
+24.2 BSUIClick trainer 0.736 0.926
+24.6 BSUIExpect trainer closed
+# 3. The mage at Vorzen: level 2, sk_rune_ring waits for him.
+25.8 BSCombatClass cl_mage
+26.1 BSCombatLevel 1
+26.4 BSCombatXp 100
+26.8 BSBagExpect level 2
+26.9 BSBagExpect teachable 1
+27.1 BSNpcGoto vorzen 800
+29.1 BSNpcWalkTo vorzen 250
+32.7 BSNpcClick vorzen right
+33.7 BSUIExpect trainer open
+33.8 BSUIState
+33.9 BSUIExpect known.sk_rune_ring 0
+34.1 BSUIClick trainer 0.5 0.532
+34.6 BSUIExpect known.sk_rune_ring 1
+34.7 BSBagExpect teachable 0
+34.8 BSUIState
+35.0 shot quests_zone_trainers_03_mage_learned
+35.6 BSUIClick trainer 0.736 0.926
+36.0 BSUIExpect trainer closed
+# 4. The mender at Edda Quince: level 2, sk_quiet_ground waits for him.
+37.2 BSCombatClass cl_mender
+37.5 BSCombatLevel 1
+37.8 BSCombatXp 100
+38.2 BSBagExpect level 2
+38.3 BSBagExpect teachable 1
+38.5 BSNpcGoto edda 800
+40.5 BSNpcWalkTo edda 250
+44.1 BSNpcClick edda right
+45.1 BSUIExpect trainer open
+45.2 BSUIState
+45.3 BSUIExpect known.sk_quiet_ground 0
+45.5 BSUIClick trainer 0.5 0.532
+46.0 BSUIExpect known.sk_quiet_ground 1
+46.1 BSBagExpect teachable 0
+46.2 BSUIState
+46.4 shot quests_zone_trainers_04_mender_learned
+47.0 BSUIClick trainer 0.736 0.926
+47.4 BSUIExpect trainer closed
+# 5. The skirmisher at Zorna Fencejumper: level 2, sk_low_cut waits for him.
+48.6 BSCombatClass cl_skirmisher
+48.9 BSCombatLevel 1
+49.2 BSCombatXp 100
+49.6 BSBagExpect level 2
+49.7 BSBagExpect teachable 1
+49.9 BSNpcGoto zorna 800
+51.9 BSNpcWalkTo zorna 250
+55.5 BSNpcClick zorna right
+56.5 BSUIExpect trainer open
+56.6 BSUIState
+56.7 BSUIExpect known.sk_low_cut 0
+56.9 BSUIClick trainer 0.5 0.532
+57.4 BSUIExpect known.sk_low_cut 1
+57.5 BSBagExpect teachable 0
+57.6 BSUIState
+57.8 shot quests_zone_trainers_05_skirmisher_learned
+58.4 BSUIClick trainer 0.736 0.926
+58.8 BSUIExpect trainer closed
+60.0 BSQuestStatus 1
+60.4 quit

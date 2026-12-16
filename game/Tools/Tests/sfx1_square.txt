@@ -1,0 +1,54 @@
+# sfx-001 (6 Dec 2026, lane fx): a crowded square with ten AI players fighting at once, heard from the player in its
+# middle. Two of each class join his party in Dawnglade's square, each gets a creature of his own beside him, and for
+# twenty seconds they all fight with every skill they have. The music and the air are muted, so the recording holds the
+# fights alone: no part of it may clip, and the limits by kind keep the skills from piling up (BSAudioStatus: the
+# counts out.limit.kind.* say how many were held back). The picture is taken after the recording (a shot stops the game
+# for about a second).
+#   python Tools/Audio/measure_wav.py Saved/Audio/sfx1_square.wav --expect-sound --expect-no-clip
+# Run: python Tools/run_batch.py --name sfx1_square --test sfx1_square --zone --sound --timeout 600 --keep "BSAIPartyOf|BSAIPartyFoeOn|BSAIPartyFight|BSAudioStatus|BSAudioCount|out\.|BSAudioRecord|rror"
+#! -Extra -BSSaveSlot=Test_sfx1sq
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSSaveWipe
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 10
+1.4 BSAudioLog 1
+2.0 BSTeleport -138050 51200 1400 129
+2.4 BSLook 129 -14
+2.4 BSAIZoom -2
+# ---- ten AI players, two of each class, at the player's level
+5.0 BSAIPartyOf cl_knight 10
+5.2 BSAIPartyOf cl_knight 10
+5.4 BSAIPartyOf cl_archer 10
+5.6 BSAIPartyOf cl_archer 10
+5.8 BSAIPartyOf cl_mage 10
+6.0 BSAIPartyOf cl_mage 10
+6.2 BSAIPartyOf cl_mender 10
+6.4 BSAIPartyOf cl_mender 10
+6.6 BSAIPartyOf cl_skirmisher 10
+6.8 BSAIPartyOf cl_skirmisher 10
+8.0 BSAIPartyHere
+# ---- a creature for each, of several kinds, so that the creatures' own abilities sound too; three of them Cragbacks (1800
+# health each), so the fight lasts the recording (with boars and wolves alone it was over in eight seconds)
+10.0 BSAIPartyFoeOn 1 cr_cragback 300 1
+10.3 BSAIPartyFoeOn 2 cr_grey_wolf 300 1
+10.6 BSAIPartyFoeOn 3 cr_shade_lizard 300 1
+10.9 BSAIPartyFoeOn 4 cr_cragback 300 1
+11.2 BSAIPartyFoeOn 5 cr_cliff_wyrmling 300 1
+11.5 BSAIPartyFoeOn 6 cr_rimcutter_chiseler 300 1
+11.8 BSAIPartyFoeOn 7 cr_cragback 300 1
+12.1 BSAIPartyFoeOn 8 cr_furrow_boar 300 1
+12.4 BSAIPartyFoeOn 9 cr_greater_driftstone 300 1
+12.7 BSAIPartyFoeOn 10 cr_grey_wolf 300 1
+13.0 BSAIPartyFight 1
+# ---- twenty seconds of the fights, recorded with the music and the air muted
+13.5 BSAudioMute music 1
+13.5 BSAudioMute ambience 1
+13.6 BSAudioVolume master 1
+13.8 BSAudioReset
+14.0 BSAudioRecord 20
+34.5 BSAudioRecordStop sfx1_square
+34.6 BSAudioStatus
+34.8 BSAIPartyFight
+35.2 shot sfx1_square_a
+36.5 quit

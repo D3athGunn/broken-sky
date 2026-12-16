@@ -1,0 +1,5 @@
+# hud-001, point 5, online: the second client of Tools/Online/run_online.ps1 -Test hud_return_online. Vaenor only
+# watches: his window's camera is set on Saelis by the first client's script, and his machine writes its own line for
+# every BSNetSee of that script.
+3.0 BSNetWatch 0
+61.0 quit

@@ -1,0 +1,15 @@
+# fx-next-10dec (lane fx, 10 Dec 2026): the AI players' thinking spread over frames, measured on a dedicated server with
+# the crowd on (bOnServer). The FIRST client of Tools/Online/run_online.ps1; its hero and the second client's stand where
+# the game begins, near the crowd, and the server measures its own ticks for 90 s (BSNetPerf: median, p99, the worst).
+# The server's lines every 10 s say the crowd's own tick and, since the start, its thinking steps over 50 ms and the
+# searches for ways that went on over frames ("AI players (server) thinking"). online_aiplayers_perf_off is the same with
+# the spread off (every search for a way at once, as before 10 Dec). This IS that run: the line "# server:" turns it off.
+# A world tick of the server over 33.3 ms is said by its parts on the server ("a long world tick of": before the actors,
+# the actors and subsystems, after them, the crowd's own and the garbage) and counted in "AI players (server) world ticks".
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_perf_off -Port 7822 -Headless   (no window)
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80 -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bSpreadWays=False
+3.0 BSNetWatch 0
+20.0 BSNetPerf crowd 90
+# (One snapshot after the measured 90 s, asked for here and written on every machine: the runner's pass needs a BSNetSee line.)
+112.0 BSNetSee end
+115.0 quit

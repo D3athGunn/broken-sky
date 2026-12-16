@@ -1,0 +1,56 @@
+# light-008, part 4: who is behind Highcrown's stair gate at the crowd's first fill, and on which way. l8_gate_find
+# showed, at the spawn, a point inside SM_Highcrown_Spire moved to pl_the_spire's centre (112500, -43750) and a road
+# stretch "between x=109944 y=-43169 and x=97646 y=-40348 ... walked as it is" (out through the shut gate). Here the hero
+# stands beyond the gate on that line from the first second, so whoever is there gets a body and a name plate.
+# Read: "BSAINear n: <name> ..." lines; "BSAIPlaces ... pushing against a thing: <name> at x y"; the pictures.
+# Run (packaged build): python Tools/Light/fire_sweep.py run <build> l8_gate_spawn:300 --out Saved/Light/l8/gate/<build>
+# (before: build-3-4 and villages-5; after: l8-1)
+# The clouds' shadows off, as in every light test (gotcha 234): build 3.4's deep ones put the gate in shade at golden hour.
+0.15  ShowFlag.LightFunctions 0
+0.5   BSUIScale 1.0
+1.8   BSAIWayLog 1
+1.9   BSAITeleportXY 109000 -42950
+2.0   BSAISpawn 0
+2.4   BSAITeleportXY 109000 -42950
+2.6   BSAIFace 167
+2.8   BSLook 167 -10
+3.0   BSAIDebug 1
+3.2   BSDev time noon
+3.5   BSAINear 8000
+3.7   BSAIPopulation
+5.0   BSAINear 8000
+5.2   BSAIPlacesLook beyond_a
+6.0   shot l8_gate_spawn_01_beyond_the_gate_looking_out
+8.0   BSAINear 8000
+10.0  BSAINear 8000
+10.2  BSAIPlacesLook beyond_b
+11.0  shot l8_gate_spawn_02_beyond_the_gate_later
+11.5  BSAILookFromAbs 104500 -40200 25500 101000 -41300 20600 60 0.5 0.5
+15.0  shot l8_gate_spawn_03_the_stair_inside_the_gate_from_above
+15.5  BSAIWatchOff
+16.0  BSAINear 8000
+20.0  BSAINear 8000
+20.2  BSAIPlacesLook beyond_c
+21.0  shot l8_gate_spawn_04_beyond_the_gate_20s
+30.0  BSAINear 8000
+30.2  BSAIPopulation
+31.0  BSAITeleportXY 99225 -40721
+31.3  BSAIFace -13
+31.5  BSLook -13 -8
+40.0  BSAINear 8000
+40.2  BSAIPlacesLook gate_a
+41.0  shot l8_gate_spawn_05_at_the_gate
+55.0  BSAINear 8000
+55.2  BSAIPlacesLook gate_b
+56.0  shot l8_gate_spawn_06_at_the_gate_later
+57.0  BSDev time golden
+60.0  BSAINear 8000
+61.0  shot l8_gate_spawn_07_at_the_gate_golden
+62.0  BSDev time dusk
+65.0  BSAINear 8000
+66.0  shot l8_gate_spawn_08_at_the_gate_dusk
+67.0  BSDev time last_light
+70.0  BSAINear 8000
+70.2  BSAIPlacesLook gate_c
+71.0  shot l8_gate_spawn_09_at_the_gate_last_light
+72.0  quit

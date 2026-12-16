@@ -1,0 +1,88 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_make_before
+0.00 BSUIDebug 0
+0.10 BSUIScale 1.0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+# ---- LightElfMan, cl_knight
+9.40 BSUIClick create.panel 0.5 0.4072
+10.40 BSUIClick create.panel 0.15 0.147
+10.90 BSUIClick create.panel 0.5 0.3831
+11.40 BSUIType Moda
+12.70 shot hero_make_before_LightElfMan
+# ---- LightElfWoman, cl_knight
+13.10 BSUITitle 1
+13.90 BSSaveWipe
+14.40 BSUIClick create.panel 0.5 0.4072
+15.40 BSUIClick create.panel 0.15 0.2337
+15.90 BSUIClick create.panel 0.5 0.3831
+16.40 BSUIType Bimba
+17.70 shot hero_make_before_LightElfWoman
+# ---- DarkElfMan, cl_knight
+18.10 BSUITitle 1
+18.90 BSSaveWipe
+19.40 BSUIClick create.panel 0.5 0.4072
+20.40 BSUIClick create.panel 0.3227 0.147
+20.90 BSUIClick create.panel 0.5 0.3831
+21.40 BSUIType Doola
+22.70 shot hero_make_before_DarkElfMan
+# ---- DarkElfWoman, cl_knight
+23.10 BSUITitle 1
+23.90 BSSaveWipe
+24.40 BSUIClick create.panel 0.5 0.4072
+25.40 BSUIClick create.panel 0.3227 0.2337
+25.90 BSUIClick create.panel 0.5 0.3831
+26.40 BSUIType Merrel
+27.70 shot hero_make_before_DarkElfWoman
+# ---- HumanMan, cl_knight
+28.10 BSUITitle 1
+28.90 BSSaveWipe
+29.40 BSUIClick create.panel 0.5 0.4072
+30.40 BSUIClick create.panel 0.4955 0.147
+30.90 BSUIClick create.panel 0.5 0.3831
+31.40 BSUIType Tobba
+32.70 shot hero_make_before_HumanMan
+# ---- HumanWoman, cl_knight
+33.10 BSUITitle 1
+33.90 BSSaveWipe
+34.40 BSUIClick create.panel 0.5 0.4072
+35.40 BSUIClick create.panel 0.4955 0.2337
+35.90 BSUIClick create.panel 0.5 0.3831
+36.40 BSUIType Hazely
+37.70 shot hero_make_before_HumanWoman
+# ---- OrcMan, cl_knight
+38.10 BSUITitle 1
+38.90 BSSaveWipe
+39.40 BSUIClick create.panel 0.5 0.4072
+40.40 BSUIClick create.panel 0.668 0.147
+40.90 BSUIClick create.panel 0.5 0.3831
+41.40 BSUIType Bombel
+42.70 shot hero_make_before_OrcMan
+# ---- OrcWoman, cl_knight
+43.10 BSUITitle 1
+43.90 BSSaveWipe
+44.40 BSUIClick create.panel 0.5 0.4072
+45.40 BSUIClick create.panel 0.668 0.2337
+45.90 BSUIClick create.panel 0.5 0.3831
+46.40 BSUIType Duro
+47.70 shot hero_make_before_OrcWoman
+# ---- DraconidMan, cl_knight
+48.10 BSUITitle 1
+48.90 BSSaveWipe
+49.40 BSUIClick create.panel 0.5 0.4072
+50.40 BSUIClick create.panel 0.841 0.147
+50.90 BSUIClick create.panel 0.5 0.3831
+51.40 BSUIType Hamby
+52.70 shot hero_make_before_DraconidMan
+# ---- DraconidWoman, cl_knight
+53.10 BSUITitle 1
+53.90 BSSaveWipe
+54.40 BSUIClick create.panel 0.5 0.4072
+55.40 BSUIClick create.panel 0.841 0.2337
+55.90 BSUIClick create.panel 0.5 0.3831
+56.40 BSUIType Mobro
+57.70 shot hero_make_before_DraconidWoman
+58.10 BSSaveWipe
+58.40 BSSaveSlot none
+58.80 quit

@@ -1,0 +1,57 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.2 BSUIDebug 1
+1.4 BSUIHelpForget 0
+1.8 BSQuestDone the_reeves_welcome
+# ---------------------------------------------------------------- 1. a click on the ground
+2.2 BSAITeleportXY -143400 54300
+2.8 BSLook 194 -8
+5.0 BSNpcClick yrvane left
+6.0 BSUIExpect target Yrvane
+6.2 shot fx2_target_01_yrvane_is_the_target
+6.8 BSUIClick screen 0.15 0.70
+8.0 BSUIExpect target none
+8.2 shot fx2_target_02_a_click_on_the_ground_clears_her
+# ---------------------------------------------------------------- 2. Escape; far away
+8.8 BSNpcClick yrvane left
+9.8 BSUIExpect target Yrvane
+10.0 BSUIKey Escape
+10.8 BSUIExpect target none
+11.2 BSNpcClick yrvane left
+12.2 BSUIExpect target Yrvane
+12.6 BSAITeleportXY -137960 54300
+13.0 BSLook 180 -6
+15.0 BSUIExpect target none
+15.2 shot fx2_target_03_sixty_metres_away_she_is_let_go
+# ---------------------------------------------------------------- 3. behind the hall: the rules of before
+16.0 BSAITeleportXY -143400 54300
+16.4 BSLook 194 -8
+18.0 BSNpcClick yrvane left
+19.0 BSUIExpect target Yrvane
+19.2 BSUIOldPlates 1
+19.6 BSAITeleportXY -146900 54000
+20.0 BSLook 0 -4
+21.0 BSUIWatch Yrvane
+26.0 shot fx2_walls_01_before_her_name_through_the_hall
+31.0 BSUIWatchReport 1000000 1000000 1000000 1000000
+31.2 BSUIExpect target Yrvane
+# ---------------------------------------------------------------- the game's own rules, the same view
+31.6 BSUIOldPlates 0
+31.8 BSUIKey Escape
+32.2 BSAITeleportXY -143400 54300
+32.6 BSLook 194 -8
+34.2 BSNpcClick yrvane left
+35.2 BSUIExpect target Yrvane
+35.6 BSAITeleportXY -146900 54000
+36.0 BSLook 0 -4
+37.0 BSUIWatch Yrvane
+42.0 shot fx2_walls_02_after_no_name_through_the_hall
+47.0 BSUIWatchReport 0 1000000 1000000 1000000
+47.2 BSUIExpect target none
+# ---------------------------------------------------------------- 4. in plain view: there in every frame
+48.0 BSAITeleportXY -143400 54300
+48.4 BSLook 194 -8
+50.0 BSUIWatch Yrvane
+59.6 shot fx2_walls_03_in_plain_view
+60.0 BSUIWatchReport 1000000 0 0 2
+61.0 quit

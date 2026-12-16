@@ -1,0 +1,35 @@
+# Run: python Tools/run_batch.py --name fireball_mage --test demon_fireball_mage --zone --timeout 420 --size 1600x900 --keep "Demon:|Combat .*The Demon|BSCombatBot|BSDemonExpect"
+#! -Extra -BSSaveSlot=Test_demon_fireball_mage
+0.5 BSUIScale 1.0
+0.7 BSUIHelpForget 0
+1 BSSaveWipe
+1.2 BSCombatClass cl_mage
+1.3 BSCombatLevel 10
+1.4 BSCombatLog 1
+2.1 BSBagGive it_thorned_eclipse_staff 1
+2.2 BSBagUse it_thorned_eclipse_staff
+2.3 BSBagGive it_spireglass_pendant 1
+2.4 BSBagUse it_spireglass_pendant
+2.5 BSBagGive it_highcrown_signet 1
+2.6 BSBagUse it_highcrown_signet
+2.7 BSBagGive it_silkweave_girdle 1
+2.8 BSBagUse it_silkweave_girdle
+2.9 BSBagGive it_humming_lodestone 1
+3 BSBagUse it_humming_lodestone
+3.3 BSBagGive it_roadwardens_cloak 1
+3.4 BSBagUse it_roadwardens_cloak
+3.8 BSCombatStatus
+5 BSDemonSet 31 0 0
+5.5 BSDemonGo centre
+11.5 BSDemonGo centre
+12.5 BSDemonUse
+13 BSDemonWait 1 0 60
+13.2 BSDemonWaitPhase rising 20
+14 BSDemonGo demon 9 0
+# The film's mark, while he rises.
+17 BSUIShow all 0
+17.3 BSUIShow all 1
+23 BSDemonExpect phase fighting
+23.2 BSCombatBot cr_demon 1 1 0 0
+45 BSDemonExpect phase fighting
+45.5 quit

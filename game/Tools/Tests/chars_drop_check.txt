@@ -1,0 +1,1090 @@
+#! -Extra -nullrhi
+# pig-fall-003: every body felled with each class's pieces; what leaves the hand checked lying, on its way back and held.
+# Written by Tools/Heroes/make_chars_tests.py --drop: change that, not this file.
+# Run (no window, no graphics card, on the zone; Git Bash needs MSYS_NO_PATHCONV=1 for the map's path):
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/chars_drop_check.txt -Map /Game/BrokenSky/Maps/L_Zone -TimeoutSeconds 900
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+# ---- HumanMan, cl_knight
+1.00 BSCombatClass cl_knight
+1.10 BSCombatLevel 5
+1.20 BSDev goto -63250 31750 180
+1.80 BSBody human m cl_knight
+1.90 BSGear class 1
+3.90 BSCombatClear
+4.00 BSCombatHealth 999
+4.10 BSDev goto -63250 31750 180
+4.70 bs.OldWay.DeathDrop 0
+4.80 BSGear class 1
+4.90 BSGearExpect drop held
+5.40 BSCombatDieNow
+7.60 BSCombatExpectDead 1
+7.65 BSGearExpect drop lying 1
+7.70 BSCombatRelease
+7.82 BSGearExpect drop picking 1
+9.30 BSGearExpect drop held
+# ---- HumanMan, cl_mage
+9.35 BSCombatClass cl_mage
+9.45 BSCombatLevel 5
+9.55 BSDev goto -63250 31750 180
+10.15 BSBody human m cl_mage
+10.25 BSGear class 1
+12.25 BSCombatClear
+12.35 BSCombatHealth 999
+12.45 BSDev goto -63250 31750 180
+13.05 bs.OldWay.DeathDrop 0
+13.15 BSGear class 1
+13.25 BSGearExpect drop held
+13.75 BSCombatDieNow
+15.95 BSCombatExpectDead 1
+16.00 BSGearExpect drop lying 1
+16.05 BSCombatRelease
+16.17 BSGearExpect drop picking 1
+17.65 BSGearExpect drop held
+# ---- HumanMan, cl_archer
+17.70 BSCombatClass cl_archer
+17.80 BSCombatLevel 5
+17.90 BSDev goto -63250 31750 180
+18.50 BSBody human m cl_archer
+18.60 BSGear class 1
+20.60 BSCombatClear
+20.70 BSCombatHealth 999
+20.80 BSDev goto -63250 31750 180
+21.40 bs.OldWay.DeathDrop 0
+21.50 BSGear class 1
+21.60 BSGearExpect drop held
+22.10 BSCombatDieNow
+24.30 BSCombatExpectDead 1
+24.35 BSGearExpect drop lying 1
+24.40 BSCombatRelease
+24.52 BSGearExpect drop picking 1
+26.00 BSGearExpect drop held
+# ---- HumanMan, cl_skirmisher
+26.05 BSCombatClass cl_skirmisher
+26.15 BSCombatLevel 5
+26.25 BSDev goto -63250 31750 180
+26.85 BSBody human m cl_skirmisher
+26.95 BSGear class 1
+28.95 BSCombatClear
+29.05 BSCombatHealth 999
+29.15 BSDev goto -63250 31750 180
+29.75 bs.OldWay.DeathDrop 0
+29.85 BSGear class 1
+29.95 BSGearExpect drop held
+30.45 BSCombatDieNow
+32.65 BSCombatExpectDead 1
+32.70 BSGearExpect drop lying 1
+32.75 BSCombatRelease
+32.87 BSGearExpect drop picking 1
+34.35 BSGearExpect drop held
+# ---- HumanMan, cl_mender
+34.40 BSCombatClass cl_mender
+34.50 BSCombatLevel 5
+34.60 BSDev goto -63250 31750 180
+35.20 BSBody human m cl_mender
+35.30 BSGear class 1
+37.30 BSCombatClear
+37.40 BSCombatHealth 999
+37.50 BSDev goto -63250 31750 180
+38.10 bs.OldWay.DeathDrop 0
+38.20 BSGear class 1
+38.30 BSGearExpect drop held
+38.80 BSCombatDieNow
+41.00 BSCombatExpectDead 1
+41.05 BSGearExpect drop lying 1
+41.10 BSCombatRelease
+41.22 BSGearExpect drop picking 1
+42.70 BSGearExpect drop held
+# ---- HumanWoman, cl_knight
+42.75 BSCombatClass cl_knight
+42.85 BSCombatLevel 5
+42.95 BSDev goto -63250 31750 180
+43.55 BSBody human f cl_knight
+43.65 BSGear class 1
+45.65 BSCombatClear
+45.75 BSCombatHealth 999
+45.85 BSDev goto -63250 31750 180
+46.45 bs.OldWay.DeathDrop 0
+46.55 BSGear class 1
+46.65 BSGearExpect drop held
+47.15 BSCombatDieNow
+49.35 BSCombatExpectDead 1
+49.40 BSGearExpect drop lying 1
+49.45 BSCombatRelease
+49.57 BSGearExpect drop picking 1
+51.05 BSGearExpect drop held
+# ---- HumanWoman, cl_mage
+51.10 BSCombatClass cl_mage
+51.20 BSCombatLevel 5
+51.30 BSDev goto -63250 31750 180
+51.90 BSBody human f cl_mage
+52.00 BSGear class 1
+54.00 BSCombatClear
+54.10 BSCombatHealth 999
+54.20 BSDev goto -63250 31750 180
+54.80 bs.OldWay.DeathDrop 0
+54.90 BSGear class 1
+55.00 BSGearExpect drop held
+55.50 BSCombatDieNow
+57.70 BSCombatExpectDead 1
+57.75 BSGearExpect drop lying 1
+57.80 BSCombatRelease
+57.92 BSGearExpect drop picking 1
+59.40 BSGearExpect drop held
+# ---- HumanWoman, cl_archer
+59.45 BSCombatClass cl_archer
+59.55 BSCombatLevel 5
+59.65 BSDev goto -63250 31750 180
+60.25 BSBody human f cl_archer
+60.35 BSGear class 1
+62.35 BSCombatClear
+62.45 BSCombatHealth 999
+62.55 BSDev goto -63250 31750 180
+63.15 bs.OldWay.DeathDrop 0
+63.25 BSGear class 1
+63.35 BSGearExpect drop held
+63.85 BSCombatDieNow
+66.05 BSCombatExpectDead 1
+66.10 BSGearExpect drop lying 1
+66.15 BSCombatRelease
+66.27 BSGearExpect drop picking 1
+67.75 BSGearExpect drop held
+# ---- HumanWoman, cl_skirmisher
+67.80 BSCombatClass cl_skirmisher
+67.90 BSCombatLevel 5
+68.00 BSDev goto -63250 31750 180
+68.60 BSBody human f cl_skirmisher
+68.70 BSGear class 1
+70.70 BSCombatClear
+70.80 BSCombatHealth 999
+70.90 BSDev goto -63250 31750 180
+71.50 bs.OldWay.DeathDrop 0
+71.60 BSGear class 1
+71.70 BSGearExpect drop held
+72.20 BSCombatDieNow
+74.40 BSCombatExpectDead 1
+74.45 BSGearExpect drop lying 1
+74.50 BSCombatRelease
+74.62 BSGearExpect drop picking 1
+76.10 BSGearExpect drop held
+# ---- HumanWoman, cl_mender
+76.15 BSCombatClass cl_mender
+76.25 BSCombatLevel 5
+76.35 BSDev goto -63250 31750 180
+76.95 BSBody human f cl_mender
+77.05 BSGear class 1
+79.05 BSCombatClear
+79.15 BSCombatHealth 999
+79.25 BSDev goto -63250 31750 180
+79.85 bs.OldWay.DeathDrop 0
+79.95 BSGear class 1
+80.05 BSGearExpect drop held
+80.55 BSCombatDieNow
+82.75 BSCombatExpectDead 1
+82.80 BSGearExpect drop lying 1
+82.85 BSCombatRelease
+82.97 BSGearExpect drop picking 1
+84.45 BSGearExpect drop held
+# ---- LightElfMan, cl_knight
+84.50 BSCombatClass cl_knight
+84.60 BSCombatLevel 5
+84.70 BSDev goto -63250 31750 180
+85.30 BSBody light_elf m cl_knight
+85.40 BSGear class 1
+87.40 BSCombatClear
+87.50 BSCombatHealth 999
+87.60 BSDev goto -63250 31750 180
+88.20 bs.OldWay.DeathDrop 0
+88.30 BSGear class 1
+88.40 BSGearExpect drop held
+88.90 BSCombatDieNow
+91.10 BSCombatExpectDead 1
+91.15 BSGearExpect drop lying 1
+91.20 BSCombatRelease
+91.32 BSGearExpect drop picking 1
+92.80 BSGearExpect drop held
+# ---- LightElfMan, cl_mage
+92.85 BSCombatClass cl_mage
+92.95 BSCombatLevel 5
+93.05 BSDev goto -63250 31750 180
+93.65 BSBody light_elf m cl_mage
+93.75 BSGear class 1
+95.75 BSCombatClear
+95.85 BSCombatHealth 999
+95.95 BSDev goto -63250 31750 180
+96.55 bs.OldWay.DeathDrop 0
+96.65 BSGear class 1
+96.75 BSGearExpect drop held
+97.25 BSCombatDieNow
+99.45 BSCombatExpectDead 1
+99.50 BSGearExpect drop lying 1
+99.55 BSCombatRelease
+99.67 BSGearExpect drop picking 1
+101.15 BSGearExpect drop held
+# ---- LightElfMan, cl_archer
+101.20 BSCombatClass cl_archer
+101.30 BSCombatLevel 5
+101.40 BSDev goto -63250 31750 180
+102.00 BSBody light_elf m cl_archer
+102.10 BSGear class 1
+104.10 BSCombatClear
+104.20 BSCombatHealth 999
+104.30 BSDev goto -63250 31750 180
+104.90 bs.OldWay.DeathDrop 0
+105.00 BSGear class 1
+105.10 BSGearExpect drop held
+105.60 BSCombatDieNow
+107.80 BSCombatExpectDead 1
+107.85 BSGearExpect drop lying 1
+107.90 BSCombatRelease
+108.02 BSGearExpect drop picking 1
+109.50 BSGearExpect drop held
+# ---- LightElfMan, cl_skirmisher
+109.55 BSCombatClass cl_skirmisher
+109.65 BSCombatLevel 5
+109.75 BSDev goto -63250 31750 180
+110.35 BSBody light_elf m cl_skirmisher
+110.45 BSGear class 1
+112.45 BSCombatClear
+112.55 BSCombatHealth 999
+112.65 BSDev goto -63250 31750 180
+113.25 bs.OldWay.DeathDrop 0
+113.35 BSGear class 1
+113.45 BSGearExpect drop held
+113.95 BSCombatDieNow
+116.15 BSCombatExpectDead 1
+116.20 BSGearExpect drop lying 1
+116.25 BSCombatRelease
+116.37 BSGearExpect drop picking 1
+117.85 BSGearExpect drop held
+# ---- LightElfMan, cl_mender
+117.90 BSCombatClass cl_mender
+118.00 BSCombatLevel 5
+118.10 BSDev goto -63250 31750 180
+118.70 BSBody light_elf m cl_mender
+118.80 BSGear class 1
+120.80 BSCombatClear
+120.90 BSCombatHealth 999
+121.00 BSDev goto -63250 31750 180
+121.60 bs.OldWay.DeathDrop 0
+121.70 BSGear class 1
+121.80 BSGearExpect drop held
+122.30 BSCombatDieNow
+124.50 BSCombatExpectDead 1
+124.55 BSGearExpect drop lying 1
+124.60 BSCombatRelease
+124.72 BSGearExpect drop picking 1
+126.20 BSGearExpect drop held
+# ---- LightElfWoman, cl_knight
+126.25 BSCombatClass cl_knight
+126.35 BSCombatLevel 5
+126.45 BSDev goto -63250 31750 180
+127.05 BSBody light_elf f cl_knight
+127.15 BSGear class 1
+129.15 BSCombatClear
+129.25 BSCombatHealth 999
+129.35 BSDev goto -63250 31750 180
+129.95 bs.OldWay.DeathDrop 0
+130.05 BSGear class 1
+130.15 BSGearExpect drop held
+130.65 BSCombatDieNow
+132.85 BSCombatExpectDead 1
+132.90 BSGearExpect drop lying 1
+132.95 BSCombatRelease
+133.07 BSGearExpect drop picking 1
+134.55 BSGearExpect drop held
+# ---- LightElfWoman, cl_mage
+134.60 BSCombatClass cl_mage
+134.70 BSCombatLevel 5
+134.80 BSDev goto -63250 31750 180
+135.40 BSBody light_elf f cl_mage
+135.50 BSGear class 1
+137.50 BSCombatClear
+137.60 BSCombatHealth 999
+137.70 BSDev goto -63250 31750 180
+138.30 bs.OldWay.DeathDrop 0
+138.40 BSGear class 1
+138.50 BSGearExpect drop held
+139.00 BSCombatDieNow
+141.20 BSCombatExpectDead 1
+141.25 BSGearExpect drop lying 1
+141.30 BSCombatRelease
+141.42 BSGearExpect drop picking 1
+142.90 BSGearExpect drop held
+# ---- LightElfWoman, cl_archer
+142.95 BSCombatClass cl_archer
+143.05 BSCombatLevel 5
+143.15 BSDev goto -63250 31750 180
+143.75 BSBody light_elf f cl_archer
+143.85 BSGear class 1
+145.85 BSCombatClear
+145.95 BSCombatHealth 999
+146.05 BSDev goto -63250 31750 180
+146.65 bs.OldWay.DeathDrop 0
+146.75 BSGear class 1
+146.85 BSGearExpect drop held
+147.35 BSCombatDieNow
+149.55 BSCombatExpectDead 1
+149.60 BSGearExpect drop lying 1
+149.65 BSCombatRelease
+149.77 BSGearExpect drop picking 1
+151.25 BSGearExpect drop held
+# ---- LightElfWoman, cl_skirmisher
+151.30 BSCombatClass cl_skirmisher
+151.40 BSCombatLevel 5
+151.50 BSDev goto -63250 31750 180
+152.10 BSBody light_elf f cl_skirmisher
+152.20 BSGear class 1
+154.20 BSCombatClear
+154.30 BSCombatHealth 999
+154.40 BSDev goto -63250 31750 180
+155.00 bs.OldWay.DeathDrop 0
+155.10 BSGear class 1
+155.20 BSGearExpect drop held
+155.70 BSCombatDieNow
+157.90 BSCombatExpectDead 1
+157.95 BSGearExpect drop lying 1
+158.00 BSCombatRelease
+158.12 BSGearExpect drop picking 1
+159.60 BSGearExpect drop held
+# ---- LightElfWoman, cl_mender
+159.65 BSCombatClass cl_mender
+159.75 BSCombatLevel 5
+159.85 BSDev goto -63250 31750 180
+160.45 BSBody light_elf f cl_mender
+160.55 BSGear class 1
+162.55 BSCombatClear
+162.65 BSCombatHealth 999
+162.75 BSDev goto -63250 31750 180
+163.35 bs.OldWay.DeathDrop 0
+163.45 BSGear class 1
+163.55 BSGearExpect drop held
+164.05 BSCombatDieNow
+166.25 BSCombatExpectDead 1
+166.30 BSGearExpect drop lying 1
+166.35 BSCombatRelease
+166.47 BSGearExpect drop picking 1
+167.95 BSGearExpect drop held
+# ---- DarkElfMan, cl_knight
+168.00 BSCombatClass cl_knight
+168.10 BSCombatLevel 5
+168.20 BSDev goto -63250 31750 180
+168.80 BSBody dark_elf m cl_knight
+168.90 BSGear class 1
+170.90 BSCombatClear
+171.00 BSCombatHealth 999
+171.10 BSDev goto -63250 31750 180
+171.70 bs.OldWay.DeathDrop 0
+171.80 BSGear class 1
+171.90 BSGearExpect drop held
+172.40 BSCombatDieNow
+174.60 BSCombatExpectDead 1
+174.65 BSGearExpect drop lying 1
+174.70 BSCombatRelease
+174.82 BSGearExpect drop picking 1
+176.30 BSGearExpect drop held
+# ---- DarkElfMan, cl_mage
+176.35 BSCombatClass cl_mage
+176.45 BSCombatLevel 5
+176.55 BSDev goto -63250 31750 180
+177.15 BSBody dark_elf m cl_mage
+177.25 BSGear class 1
+179.25 BSCombatClear
+179.35 BSCombatHealth 999
+179.45 BSDev goto -63250 31750 180
+180.05 bs.OldWay.DeathDrop 0
+180.15 BSGear class 1
+180.25 BSGearExpect drop held
+180.75 BSCombatDieNow
+182.95 BSCombatExpectDead 1
+183.00 BSGearExpect drop lying 1
+183.05 BSCombatRelease
+183.17 BSGearExpect drop picking 1
+184.65 BSGearExpect drop held
+# ---- DarkElfMan, cl_archer
+184.70 BSCombatClass cl_archer
+184.80 BSCombatLevel 5
+184.90 BSDev goto -63250 31750 180
+185.50 BSBody dark_elf m cl_archer
+185.60 BSGear class 1
+187.60 BSCombatClear
+187.70 BSCombatHealth 999
+187.80 BSDev goto -63250 31750 180
+188.40 bs.OldWay.DeathDrop 0
+188.50 BSGear class 1
+188.60 BSGearExpect drop held
+189.10 BSCombatDieNow
+191.30 BSCombatExpectDead 1
+191.35 BSGearExpect drop lying 1
+191.40 BSCombatRelease
+191.52 BSGearExpect drop picking 1
+193.00 BSGearExpect drop held
+# ---- DarkElfMan, cl_skirmisher
+193.05 BSCombatClass cl_skirmisher
+193.15 BSCombatLevel 5
+193.25 BSDev goto -63250 31750 180
+193.85 BSBody dark_elf m cl_skirmisher
+193.95 BSGear class 1
+195.95 BSCombatClear
+196.05 BSCombatHealth 999
+196.15 BSDev goto -63250 31750 180
+196.75 bs.OldWay.DeathDrop 0
+196.85 BSGear class 1
+196.95 BSGearExpect drop held
+197.45 BSCombatDieNow
+199.65 BSCombatExpectDead 1
+199.70 BSGearExpect drop lying 1
+199.75 BSCombatRelease
+199.87 BSGearExpect drop picking 1
+201.35 BSGearExpect drop held
+# ---- DarkElfMan, cl_mender
+201.40 BSCombatClass cl_mender
+201.50 BSCombatLevel 5
+201.60 BSDev goto -63250 31750 180
+202.20 BSBody dark_elf m cl_mender
+202.30 BSGear class 1
+204.30 BSCombatClear
+204.40 BSCombatHealth 999
+204.50 BSDev goto -63250 31750 180
+205.10 bs.OldWay.DeathDrop 0
+205.20 BSGear class 1
+205.30 BSGearExpect drop held
+205.80 BSCombatDieNow
+208.00 BSCombatExpectDead 1
+208.05 BSGearExpect drop lying 1
+208.10 BSCombatRelease
+208.22 BSGearExpect drop picking 1
+209.70 BSGearExpect drop held
+# ---- DarkElfWoman, cl_knight
+209.75 BSCombatClass cl_knight
+209.85 BSCombatLevel 5
+209.95 BSDev goto -63250 31750 180
+210.55 BSBody dark_elf f cl_knight
+210.65 BSGear class 1
+212.65 BSCombatClear
+212.75 BSCombatHealth 999
+212.85 BSDev goto -63250 31750 180
+213.45 bs.OldWay.DeathDrop 0
+213.55 BSGear class 1
+213.65 BSGearExpect drop held
+214.15 BSCombatDieNow
+216.35 BSCombatExpectDead 1
+216.40 BSGearExpect drop lying 1
+216.45 BSCombatRelease
+216.57 BSGearExpect drop picking 1
+218.05 BSGearExpect drop held
+# ---- DarkElfWoman, cl_mage
+218.10 BSCombatClass cl_mage
+218.20 BSCombatLevel 5
+218.30 BSDev goto -63250 31750 180
+218.90 BSBody dark_elf f cl_mage
+219.00 BSGear class 1
+221.00 BSCombatClear
+221.10 BSCombatHealth 999
+221.20 BSDev goto -63250 31750 180
+221.80 bs.OldWay.DeathDrop 0
+221.90 BSGear class 1
+222.00 BSGearExpect drop held
+222.50 BSCombatDieNow
+224.70 BSCombatExpectDead 1
+224.75 BSGearExpect drop lying 1
+224.80 BSCombatRelease
+224.92 BSGearExpect drop picking 1
+226.40 BSGearExpect drop held
+# ---- DarkElfWoman, cl_archer
+226.45 BSCombatClass cl_archer
+226.55 BSCombatLevel 5
+226.65 BSDev goto -63250 31750 180
+227.25 BSBody dark_elf f cl_archer
+227.35 BSGear class 1
+229.35 BSCombatClear
+229.45 BSCombatHealth 999
+229.55 BSDev goto -63250 31750 180
+230.15 bs.OldWay.DeathDrop 0
+230.25 BSGear class 1
+230.35 BSGearExpect drop held
+230.85 BSCombatDieNow
+233.05 BSCombatExpectDead 1
+233.10 BSGearExpect drop lying 1
+233.15 BSCombatRelease
+233.27 BSGearExpect drop picking 1
+234.75 BSGearExpect drop held
+# ---- DarkElfWoman, cl_skirmisher
+234.80 BSCombatClass cl_skirmisher
+234.90 BSCombatLevel 5
+235.00 BSDev goto -63250 31750 180
+235.60 BSBody dark_elf f cl_skirmisher
+235.70 BSGear class 1
+237.70 BSCombatClear
+237.80 BSCombatHealth 999
+237.90 BSDev goto -63250 31750 180
+238.50 bs.OldWay.DeathDrop 0
+238.60 BSGear class 1
+238.70 BSGearExpect drop held
+239.20 BSCombatDieNow
+241.40 BSCombatExpectDead 1
+241.45 BSGearExpect drop lying 1
+241.50 BSCombatRelease
+241.62 BSGearExpect drop picking 1
+243.10 BSGearExpect drop held
+# ---- DarkElfWoman, cl_mender
+243.15 BSCombatClass cl_mender
+243.25 BSCombatLevel 5
+243.35 BSDev goto -63250 31750 180
+243.95 BSBody dark_elf f cl_mender
+244.05 BSGear class 1
+246.05 BSCombatClear
+246.15 BSCombatHealth 999
+246.25 BSDev goto -63250 31750 180
+246.85 bs.OldWay.DeathDrop 0
+246.95 BSGear class 1
+247.05 BSGearExpect drop held
+247.55 BSCombatDieNow
+249.75 BSCombatExpectDead 1
+249.80 BSGearExpect drop lying 1
+249.85 BSCombatRelease
+249.97 BSGearExpect drop picking 1
+251.45 BSGearExpect drop held
+# ---- OrcMan, cl_knight
+251.50 BSCombatClass cl_knight
+251.60 BSCombatLevel 5
+251.70 BSDev goto -63250 31750 180
+252.30 BSBody orc m cl_knight
+252.40 BSGear class 1
+254.40 BSCombatClear
+254.50 BSCombatHealth 999
+254.60 BSDev goto -63250 31750 180
+255.20 bs.OldWay.DeathDrop 0
+255.30 BSGear class 1
+255.40 BSGearExpect drop held
+255.90 BSCombatDieNow
+258.10 BSCombatExpectDead 1
+258.15 BSGearExpect drop lying 1
+258.20 BSCombatRelease
+258.32 BSGearExpect drop picking 1
+259.80 BSGearExpect drop held
+# ---- OrcMan, cl_mage
+259.85 BSCombatClass cl_mage
+259.95 BSCombatLevel 5
+260.05 BSDev goto -63250 31750 180
+260.65 BSBody orc m cl_mage
+260.75 BSGear class 1
+262.75 BSCombatClear
+262.85 BSCombatHealth 999
+262.95 BSDev goto -63250 31750 180
+263.55 bs.OldWay.DeathDrop 0
+263.65 BSGear class 1
+263.75 BSGearExpect drop held
+264.25 BSCombatDieNow
+266.45 BSCombatExpectDead 1
+266.50 BSGearExpect drop lying 1
+266.55 BSCombatRelease
+266.67 BSGearExpect drop picking 1
+268.15 BSGearExpect drop held
+# ---- OrcMan, cl_archer
+268.20 BSCombatClass cl_archer
+268.30 BSCombatLevel 5
+268.40 BSDev goto -63250 31750 180
+269.00 BSBody orc m cl_archer
+269.10 BSGear class 1
+271.10 BSCombatClear
+271.20 BSCombatHealth 999
+271.30 BSDev goto -63250 31750 180
+271.90 bs.OldWay.DeathDrop 0
+272.00 BSGear class 1
+272.10 BSGearExpect drop held
+272.60 BSCombatDieNow
+274.80 BSCombatExpectDead 1
+274.85 BSGearExpect drop lying 1
+274.90 BSCombatRelease
+275.02 BSGearExpect drop picking 1
+276.50 BSGearExpect drop held
+# ---- OrcMan, cl_skirmisher
+276.55 BSCombatClass cl_skirmisher
+276.65 BSCombatLevel 5
+276.75 BSDev goto -63250 31750 180
+277.35 BSBody orc m cl_skirmisher
+277.45 BSGear class 1
+279.45 BSCombatClear
+279.55 BSCombatHealth 999
+279.65 BSDev goto -63250 31750 180
+280.25 bs.OldWay.DeathDrop 0
+280.35 BSGear class 1
+280.45 BSGearExpect drop held
+280.95 BSCombatDieNow
+283.15 BSCombatExpectDead 1
+283.20 BSGearExpect drop lying 1
+283.25 BSCombatRelease
+283.37 BSGearExpect drop picking 1
+284.85 BSGearExpect drop held
+# ---- OrcMan, cl_mender
+284.90 BSCombatClass cl_mender
+285.00 BSCombatLevel 5
+285.10 BSDev goto -63250 31750 180
+285.70 BSBody orc m cl_mender
+285.80 BSGear class 1
+287.80 BSCombatClear
+287.90 BSCombatHealth 999
+288.00 BSDev goto -63250 31750 180
+288.60 bs.OldWay.DeathDrop 0
+288.70 BSGear class 1
+288.80 BSGearExpect drop held
+289.30 BSCombatDieNow
+291.50 BSCombatExpectDead 1
+291.55 BSGearExpect drop lying 1
+291.60 BSCombatRelease
+291.72 BSGearExpect drop picking 1
+293.20 BSGearExpect drop held
+# ---- OrcWoman, cl_knight
+293.25 BSCombatClass cl_knight
+293.35 BSCombatLevel 5
+293.45 BSDev goto -63250 31750 180
+294.05 BSBody orc f cl_knight
+294.15 BSGear class 1
+296.15 BSCombatClear
+296.25 BSCombatHealth 999
+296.35 BSDev goto -63250 31750 180
+296.95 bs.OldWay.DeathDrop 0
+297.05 BSGear class 1
+297.15 BSGearExpect drop held
+297.65 BSCombatDieNow
+299.85 BSCombatExpectDead 1
+299.90 BSGearExpect drop lying 1
+299.95 BSCombatRelease
+300.07 BSGearExpect drop picking 1
+301.55 BSGearExpect drop held
+# ---- OrcWoman, cl_mage
+301.60 BSCombatClass cl_mage
+301.70 BSCombatLevel 5
+301.80 BSDev goto -63250 31750 180
+302.40 BSBody orc f cl_mage
+302.50 BSGear class 1
+304.50 BSCombatClear
+304.60 BSCombatHealth 999
+304.70 BSDev goto -63250 31750 180
+305.30 bs.OldWay.DeathDrop 0
+305.40 BSGear class 1
+305.50 BSGearExpect drop held
+306.00 BSCombatDieNow
+308.20 BSCombatExpectDead 1
+308.25 BSGearExpect drop lying 1
+308.30 BSCombatRelease
+308.42 BSGearExpect drop picking 1
+309.90 BSGearExpect drop held
+# ---- OrcWoman, cl_archer
+309.95 BSCombatClass cl_archer
+310.05 BSCombatLevel 5
+310.15 BSDev goto -63250 31750 180
+310.75 BSBody orc f cl_archer
+310.85 BSGear class 1
+312.85 BSCombatClear
+312.95 BSCombatHealth 999
+313.05 BSDev goto -63250 31750 180
+313.65 bs.OldWay.DeathDrop 0
+313.75 BSGear class 1
+313.85 BSGearExpect drop held
+314.35 BSCombatDieNow
+316.55 BSCombatExpectDead 1
+316.60 BSGearExpect drop lying 1
+316.65 BSCombatRelease
+316.77 BSGearExpect drop picking 1
+318.25 BSGearExpect drop held
+# ---- OrcWoman, cl_skirmisher
+318.30 BSCombatClass cl_skirmisher
+318.40 BSCombatLevel 5
+318.50 BSDev goto -63250 31750 180
+319.10 BSBody orc f cl_skirmisher
+319.20 BSGear class 1
+321.20 BSCombatClear
+321.30 BSCombatHealth 999
+321.40 BSDev goto -63250 31750 180
+322.00 bs.OldWay.DeathDrop 0
+322.10 BSGear class 1
+322.20 BSGearExpect drop held
+322.70 BSCombatDieNow
+324.90 BSCombatExpectDead 1
+324.95 BSGearExpect drop lying 1
+325.00 BSCombatRelease
+325.12 BSGearExpect drop picking 1
+326.60 BSGearExpect drop held
+# ---- OrcWoman, cl_mender
+326.65 BSCombatClass cl_mender
+326.75 BSCombatLevel 5
+326.85 BSDev goto -63250 31750 180
+327.45 BSBody orc f cl_mender
+327.55 BSGear class 1
+329.55 BSCombatClear
+329.65 BSCombatHealth 999
+329.75 BSDev goto -63250 31750 180
+330.35 bs.OldWay.DeathDrop 0
+330.45 BSGear class 1
+330.55 BSGearExpect drop held
+331.05 BSCombatDieNow
+333.25 BSCombatExpectDead 1
+333.30 BSGearExpect drop lying 1
+333.35 BSCombatRelease
+333.47 BSGearExpect drop picking 1
+334.95 BSGearExpect drop held
+# ---- DraconidMan, cl_knight
+335.00 BSCombatClass cl_knight
+335.10 BSCombatLevel 5
+335.20 BSDev goto -63250 31750 180
+335.80 BSBody draconid m cl_knight
+335.90 BSGear class 1
+337.90 BSCombatClear
+338.00 BSCombatHealth 999
+338.10 BSDev goto -63250 31750 180
+338.70 bs.OldWay.DeathDrop 0
+338.80 BSGear class 1
+338.90 BSGearExpect drop held
+339.40 BSCombatDieNow
+341.60 BSCombatExpectDead 1
+341.65 BSGearExpect drop lying 1
+341.70 BSCombatRelease
+341.82 BSGearExpect drop picking 1
+343.30 BSGearExpect drop held
+# ---- DraconidMan, cl_mage
+343.35 BSCombatClass cl_mage
+343.45 BSCombatLevel 5
+343.55 BSDev goto -63250 31750 180
+344.15 BSBody draconid m cl_mage
+344.25 BSGear class 1
+346.25 BSCombatClear
+346.35 BSCombatHealth 999
+346.45 BSDev goto -63250 31750 180
+347.05 bs.OldWay.DeathDrop 0
+347.15 BSGear class 1
+347.25 BSGearExpect drop held
+347.75 BSCombatDieNow
+349.95 BSCombatExpectDead 1
+350.00 BSGearExpect drop lying 1
+350.05 BSCombatRelease
+350.17 BSGearExpect drop picking 1
+351.65 BSGearExpect drop held
+# ---- DraconidMan, cl_archer
+351.70 BSCombatClass cl_archer
+351.80 BSCombatLevel 5
+351.90 BSDev goto -63250 31750 180
+352.50 BSBody draconid m cl_archer
+352.60 BSGear class 1
+354.60 BSCombatClear
+354.70 BSCombatHealth 999
+354.80 BSDev goto -63250 31750 180
+355.40 bs.OldWay.DeathDrop 0
+355.50 BSGear class 1
+355.60 BSGearExpect drop held
+356.10 BSCombatDieNow
+358.30 BSCombatExpectDead 1
+358.35 BSGearExpect drop lying 1
+358.40 BSCombatRelease
+358.52 BSGearExpect drop picking 1
+360.00 BSGearExpect drop held
+# ---- DraconidMan, cl_skirmisher
+360.05 BSCombatClass cl_skirmisher
+360.15 BSCombatLevel 5
+360.25 BSDev goto -63250 31750 180
+360.85 BSBody draconid m cl_skirmisher
+360.95 BSGear class 1
+362.95 BSCombatClear
+363.05 BSCombatHealth 999
+363.15 BSDev goto -63250 31750 180
+363.75 bs.OldWay.DeathDrop 0
+363.85 BSGear class 1
+363.95 BSGearExpect drop held
+364.45 BSCombatDieNow
+366.65 BSCombatExpectDead 1
+366.70 BSGearExpect drop lying 1
+366.75 BSCombatRelease
+366.87 BSGearExpect drop picking 1
+368.35 BSGearExpect drop held
+# ---- DraconidMan, cl_mender
+368.40 BSCombatClass cl_mender
+368.50 BSCombatLevel 5
+368.60 BSDev goto -63250 31750 180
+369.20 BSBody draconid m cl_mender
+369.30 BSGear class 1
+371.30 BSCombatClear
+371.40 BSCombatHealth 999
+371.50 BSDev goto -63250 31750 180
+372.10 bs.OldWay.DeathDrop 0
+372.20 BSGear class 1
+372.30 BSGearExpect drop held
+372.80 BSCombatDieNow
+375.00 BSCombatExpectDead 1
+375.05 BSGearExpect drop lying 1
+375.10 BSCombatRelease
+375.22 BSGearExpect drop picking 1
+376.70 BSGearExpect drop held
+# ---- DraconidWoman, cl_knight
+376.75 BSCombatClass cl_knight
+376.85 BSCombatLevel 5
+376.95 BSDev goto -63250 31750 180
+377.55 BSBody draconid f cl_knight
+377.65 BSGear class 1
+379.65 BSCombatClear
+379.75 BSCombatHealth 999
+379.85 BSDev goto -63250 31750 180
+380.45 bs.OldWay.DeathDrop 0
+380.55 BSGear class 1
+380.65 BSGearExpect drop held
+381.15 BSCombatDieNow
+383.35 BSCombatExpectDead 1
+383.40 BSGearExpect drop lying 1
+383.45 BSCombatRelease
+383.57 BSGearExpect drop picking 1
+385.05 BSGearExpect drop held
+# ---- DraconidWoman, cl_mage
+385.10 BSCombatClass cl_mage
+385.20 BSCombatLevel 5
+385.30 BSDev goto -63250 31750 180
+385.90 BSBody draconid f cl_mage
+386.00 BSGear class 1
+388.00 BSCombatClear
+388.10 BSCombatHealth 999
+388.20 BSDev goto -63250 31750 180
+388.80 bs.OldWay.DeathDrop 0
+388.90 BSGear class 1
+389.00 BSGearExpect drop held
+389.50 BSCombatDieNow
+391.70 BSCombatExpectDead 1
+391.75 BSGearExpect drop lying 1
+391.80 BSCombatRelease
+391.92 BSGearExpect drop picking 1
+393.40 BSGearExpect drop held
+# ---- DraconidWoman, cl_archer
+393.45 BSCombatClass cl_archer
+393.55 BSCombatLevel 5
+393.65 BSDev goto -63250 31750 180
+394.25 BSBody draconid f cl_archer
+394.35 BSGear class 1
+396.35 BSCombatClear
+396.45 BSCombatHealth 999
+396.55 BSDev goto -63250 31750 180
+397.15 bs.OldWay.DeathDrop 0
+397.25 BSGear class 1
+397.35 BSGearExpect drop held
+397.85 BSCombatDieNow
+400.05 BSCombatExpectDead 1
+400.10 BSGearExpect drop lying 1
+400.15 BSCombatRelease
+400.27 BSGearExpect drop picking 1
+401.75 BSGearExpect drop held
+# ---- DraconidWoman, cl_skirmisher
+401.80 BSCombatClass cl_skirmisher
+401.90 BSCombatLevel 5
+402.00 BSDev goto -63250 31750 180
+402.60 BSBody draconid f cl_skirmisher
+402.70 BSGear class 1
+404.70 BSCombatClear
+404.80 BSCombatHealth 999
+404.90 BSDev goto -63250 31750 180
+405.50 bs.OldWay.DeathDrop 0
+405.60 BSGear class 1
+405.70 BSGearExpect drop held
+406.20 BSCombatDieNow
+408.40 BSCombatExpectDead 1
+408.45 BSGearExpect drop lying 1
+408.50 BSCombatRelease
+408.62 BSGearExpect drop picking 1
+410.10 BSGearExpect drop held
+# ---- DraconidWoman, cl_mender
+410.15 BSCombatClass cl_mender
+410.25 BSCombatLevel 5
+410.35 BSDev goto -63250 31750 180
+410.95 BSBody draconid f cl_mender
+411.05 BSGear class 1
+413.05 BSCombatClear
+413.15 BSCombatHealth 999
+413.25 BSDev goto -63250 31750 180
+413.85 bs.OldWay.DeathDrop 0
+413.95 BSGear class 1
+414.05 BSGearExpect drop held
+414.55 BSCombatDieNow
+416.75 BSCombatExpectDead 1
+416.80 BSGearExpect drop lying 1
+416.85 BSCombatRelease
+416.97 BSGearExpect drop picking 1
+418.45 BSGearExpect drop held
+# ---- WarPigMan, cl_knight
+418.50 BSCombatClass cl_knight
+418.60 BSCombatLevel 5
+418.70 BSDev goto -63250 31750 180
+419.30 BSBody warpig m cl_knight
+419.40 BSGear class 1
+421.40 BSCombatClear
+421.50 BSCombatHealth 999
+421.60 BSDev goto -63250 31750 180
+422.20 bs.OldWay.DeathDrop 0
+422.30 BSGear class 1
+422.40 BSGearExpect drop held
+422.90 BSCombatDieNow
+425.10 BSCombatExpectDead 1
+425.15 BSGearExpect drop lying 1
+425.20 BSCombatRelease
+425.32 BSGearExpect drop picking 1
+426.80 BSGearExpect drop held
+# ---- WarPigMan, cl_mage
+426.85 BSCombatClass cl_mage
+426.95 BSCombatLevel 5
+427.05 BSDev goto -63250 31750 180
+427.65 BSBody warpig m cl_mage
+427.75 BSGear class 1
+429.75 BSCombatClear
+429.85 BSCombatHealth 999
+429.95 BSDev goto -63250 31750 180
+430.55 bs.OldWay.DeathDrop 0
+430.65 BSGear class 1
+430.75 BSGearExpect drop held
+431.25 BSCombatDieNow
+433.45 BSCombatExpectDead 1
+433.50 BSGearExpect drop lying 1
+433.55 BSCombatRelease
+433.67 BSGearExpect drop picking 1
+435.15 BSGearExpect drop held
+# ---- WarPigMan, cl_archer
+435.20 BSCombatClass cl_archer
+435.30 BSCombatLevel 5
+435.40 BSDev goto -63250 31750 180
+436.00 BSBody warpig m cl_archer
+436.10 BSGear class 1
+438.10 BSCombatClear
+438.20 BSCombatHealth 999
+438.30 BSDev goto -63250 31750 180
+438.90 bs.OldWay.DeathDrop 0
+439.00 BSGear class 1
+439.10 BSGearExpect drop held
+439.60 BSCombatDieNow
+441.80 BSCombatExpectDead 1
+441.85 BSGearExpect drop lying 1
+441.90 BSCombatRelease
+442.02 BSGearExpect drop picking 1
+443.50 BSGearExpect drop held
+# ---- WarPigMan, cl_skirmisher
+443.55 BSCombatClass cl_skirmisher
+443.65 BSCombatLevel 5
+443.75 BSDev goto -63250 31750 180
+444.35 BSBody warpig m cl_skirmisher
+444.45 BSGear class 1
+446.45 BSCombatClear
+446.55 BSCombatHealth 999
+446.65 BSDev goto -63250 31750 180
+447.25 bs.OldWay.DeathDrop 0
+447.35 BSGear class 1
+447.45 BSGearExpect drop held
+447.95 BSCombatDieNow
+450.15 BSCombatExpectDead 1
+450.20 BSGearExpect drop lying 1
+450.25 BSCombatRelease
+450.37 BSGearExpect drop picking 1
+451.85 BSGearExpect drop held
+# ---- WarPigMan, cl_mender
+451.90 BSCombatClass cl_mender
+452.00 BSCombatLevel 5
+452.10 BSDev goto -63250 31750 180
+452.70 BSBody warpig m cl_mender
+452.80 BSGear class 1
+454.80 BSCombatClear
+454.90 BSCombatHealth 999
+455.00 BSDev goto -63250 31750 180
+455.60 bs.OldWay.DeathDrop 0
+455.70 BSGear class 1
+455.80 BSGearExpect drop held
+456.30 BSCombatDieNow
+458.50 BSCombatExpectDead 1
+458.55 BSGearExpect drop lying 1
+458.60 BSCombatRelease
+458.72 BSGearExpect drop picking 1
+460.20 BSGearExpect drop held
+# ---- WarPigWoman, cl_knight
+460.25 BSCombatClass cl_knight
+460.35 BSCombatLevel 5
+460.45 BSDev goto -63250 31750 180
+461.05 BSBody warpig f cl_knight
+461.15 BSGear class 1
+463.15 BSCombatClear
+463.25 BSCombatHealth 999
+463.35 BSDev goto -63250 31750 180
+463.95 bs.OldWay.DeathDrop 0
+464.05 BSGear class 1
+464.15 BSGearExpect drop held
+464.65 BSCombatDieNow
+466.85 BSCombatExpectDead 1
+466.90 BSGearExpect drop lying 1
+466.95 BSCombatRelease
+467.07 BSGearExpect drop picking 1
+468.55 BSGearExpect drop held
+# ---- WarPigWoman, cl_mage
+468.60 BSCombatClass cl_mage
+468.70 BSCombatLevel 5
+468.80 BSDev goto -63250 31750 180
+469.40 BSBody warpig f cl_mage
+469.50 BSGear class 1
+471.50 BSCombatClear
+471.60 BSCombatHealth 999
+471.70 BSDev goto -63250 31750 180
+472.30 bs.OldWay.DeathDrop 0
+472.40 BSGear class 1
+472.50 BSGearExpect drop held
+473.00 BSCombatDieNow
+475.20 BSCombatExpectDead 1
+475.25 BSGearExpect drop lying 1
+475.30 BSCombatRelease
+475.42 BSGearExpect drop picking 1
+476.90 BSGearExpect drop held
+# ---- WarPigWoman, cl_archer
+476.95 BSCombatClass cl_archer
+477.05 BSCombatLevel 5
+477.15 BSDev goto -63250 31750 180
+477.75 BSBody warpig f cl_archer
+477.85 BSGear class 1
+479.85 BSCombatClear
+479.95 BSCombatHealth 999
+480.05 BSDev goto -63250 31750 180
+480.65 bs.OldWay.DeathDrop 0
+480.75 BSGear class 1
+480.85 BSGearExpect drop held
+481.35 BSCombatDieNow
+483.55 BSCombatExpectDead 1
+483.60 BSGearExpect drop lying 1
+483.65 BSCombatRelease
+483.77 BSGearExpect drop picking 1
+485.25 BSGearExpect drop held
+# ---- WarPigWoman, cl_skirmisher
+485.30 BSCombatClass cl_skirmisher
+485.40 BSCombatLevel 5
+485.50 BSDev goto -63250 31750 180
+486.10 BSBody warpig f cl_skirmisher
+486.20 BSGear class 1
+488.20 BSCombatClear
+488.30 BSCombatHealth 999
+488.40 BSDev goto -63250 31750 180
+489.00 bs.OldWay.DeathDrop 0
+489.10 BSGear class 1
+489.20 BSGearExpect drop held
+489.70 BSCombatDieNow
+491.90 BSCombatExpectDead 1
+491.95 BSGearExpect drop lying 1
+492.00 BSCombatRelease
+492.12 BSGearExpect drop picking 1
+493.60 BSGearExpect drop held
+# ---- WarPigWoman, cl_mender
+493.65 BSCombatClass cl_mender
+493.75 BSCombatLevel 5
+493.85 BSDev goto -63250 31750 180
+494.45 BSBody warpig f cl_mender
+494.55 BSGear class 1
+496.55 BSCombatClear
+496.65 BSCombatHealth 999
+496.75 BSDev goto -63250 31750 180
+497.35 bs.OldWay.DeathDrop 0
+497.45 BSGear class 1
+497.55 BSGearExpect drop held
+498.05 BSCombatDieNow
+500.25 BSCombatExpectDead 1
+500.30 BSGearExpect drop lying 1
+500.35 BSCombatRelease
+500.47 BSGearExpect drop picking 1
+501.95 BSGearExpect drop held
+502.00 bs.OldWay.DeathDrop 0
+502.10 quit

@@ -1,0 +1,11 @@
+# Piece N (lane fx, 12 Dec 2026): online_aiplayers_perf with the AI players' riding shut on the server (bRideOnServer off:
+# they go on foot, as before piece N), for the measure of what the riding costs. The FIRST client of
+# Tools/Online/run_online.ps1. Run it right before or after online_aiplayers_perf, with the same load on the machine, and
+# hold the two lines "BSNetPerf crowd server" against each other.
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_perf_walk -Port 7862 -Headless   (no window)
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80 -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bRideOnServer=False
+3.0 BSNetWatch 0
+20.0 BSNetPerf crowd 90
+# (One snapshot after the measured 90 s, asked for here and written on every machine: the runner's pass needs a BSNetSee line.)
+112.0 BSNetSee end
+115.0 quit

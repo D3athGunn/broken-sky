@@ -1,0 +1,57 @@
+# The painted clouds' round 2c (SKYPAINT): AFTER, the lane's seven sky views. Written by Tools/Sky/make_skypaint2c_files.py.
+# The pictures are the result (Saved/Tests/skypaint2c_1_*.png), laid beside round 2's by Tools/Sky/paint_sheets2c.py.
+# Run: python Tools/run_batch.py --name skypaint2c_1 --test skypaint2c_1 --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+0.5  BSUIShow all 0
+# 21_the_plain_to_the_horizon: south over the plain to the flat horizon, the sun from the right: cumulus at every height, their shadows on the plain
+3.00  BSPhotoOff
+3.20  BSTeleport -60000 34500 3222 80
+6.50  BSPhotoCam -60200 34300 3240 80 7 0 75
+10.50  BSWhere
+10.90  shot skypaint2c_1_21_the_plain_to_the_horizon
+12.00  BSPerf 3
+# 22_highcrown_against_the_sky: Highcrown from the Long Look, low in the frame, the sky over it: the deep blue up high, the warm pale horizon behind the spires
+16.00  BSPhotoOff
+16.20  BSTeleport -89300 -45300 25100 1
+19.50  BSPhotoCam -89900 -45350 25276 1 4 0 60
+19.70  BSPhotoLookAt 100000 -41000 22359 0.5 0.68
+23.50  BSWhere
+23.90  shot skypaint2c_1_22_highcrown_against_the_sky
+25.00  BSPerf 3
+# 23_the_pass: the Riftway past the watchtower towards the Skysteps, the sky over the spur
+29.00  BSPhotoOff
+29.20  BSTeleport -2150 17858 4811 -23
+32.50  BSPhotoCam -2900 18500 4888 -23 8 0 70
+36.50  BSWhere
+36.90  shot skypaint2c_1_23_the_pass
+38.00  BSPerf 3
+# 24_straight_up: straight up from the plain: the zenith, the wisps, every layer's top edge (round 2b)
+42.00  BSPhotoOff
+42.20  BSTeleport -60000 34500 3222 80
+45.50  BSPhotoCam -60200 34300 3240 20 88 0 90
+49.50  BSWhere
+49.90  shot skypaint2c_1_24_straight_up
+51.00  BSPerf 3
+# 25_highcrown_looking_higher: the Long Look 20 deg higher than view 22: the clouds above its slivers (round 2b)
+55.00  BSPhotoOff
+55.20  BSTeleport -89300 -45300 25100 1
+58.50  BSPhotoCam -89900 -45350 25276 1 24 0 60
+62.50  BSWhere
+62.90  shot skypaint2c_1_25_highcrown_looking_higher
+64.00  BSPerf 3
+# 26_the_pass_looking_higher: the pass 18 deg higher than view 23: the clouds above its slivers (round 2b)
+68.00  BSPhotoOff
+68.20  BSTeleport -2150 17858 4811 -23
+71.50  BSPhotoCam -2900 18500 4888 -23 26 0 70
+75.50  BSWhere
+75.90  shot skypaint2c_1_26_the_pass_looking_higher
+77.00  BSPerf 3
+# the player's own camera, standing still (round 2's g_still_0: yaw 20, 9 deg up)
+81.00  BSPhotoOff
+81.20  BSTeleport -60000 34500 3222 20
+82.00  BSLook 20 9
+86.00  BSWhere
+86.10  shot skypaint2c_1_g_still_0
+87.00  BSWhere
+87.10  shot skypaint2c_1_g_still_1
+88.00  BSPerf 3
+92.50  quit

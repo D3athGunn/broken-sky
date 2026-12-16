@@ -1,0 +1,22 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_build_check
+# ships: the title, the New Hero window with a War Pig man Knight made in it (as build 3.5's check,
+# Read: "script ran to its end: True", three pictures, no error lines; BSUIExpect body warpig_man_cl_knight says yes.
+0.50  BSUIScale 1.0
+1.00  BSSaveWipe
+5.40  shot build36_1_title
+5.80  BSUIType Lantern
+6.40  BSUIKey Enter
+# ---- New Hero: the War Pig man, a Knight, in his class's start set (the rows as the window offers them)
+9.80  BSUIClick create.panel 0.5 0.4072
+11.20 BSUIClick create.panel 0.875 0.147
+12.00 BSUIClick create.panel 0.5 0.3831
+13.00 BSUIState
+13.40 BSUIType Tobba
+14.80 shot build36_2_new_hero
+15.40 BSUIClick select.enter 0.5 0.5
+# ---- the zone: Dawnglade
+22.50 BSUIExpect body warpig_man_cl_knight
+22.70 BSUIState
+23.60 shot build36_3_in_the_world
+24.00 quit

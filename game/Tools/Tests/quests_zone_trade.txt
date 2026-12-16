@@ -1,0 +1,165 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+# The stage, by test commands: the first two quests count as handed in (so that nobody on the way has quest business
+# with him), and he has what they and a few boars would have given him: 100 experience (level 2), 10 silver, six tusks.
+1.7 BSUIDebug 1
+1.8 BSQuestDone the_reeves_welcome
+1.9 BSQuestDone know_your_neighbours
+2.1 BSCombatXp 100
+2.3 BSBagMoney 10
+2.4 BSBagGive it_boar_tusk 6
+2.8 BSBagExpect level 2
+2.9 BSBagExpect teachable 1
+# From the Five Hands Fountain to Ossenka on Market Row on foot, in a straight line (a script's legs know no way
+# round a stall): the People line 'is there' says whether he arrived. Then, in any case, the last metres as the other
+# scripts walk them.
+3.3 BSNpcGoto maera 300
+4.9 BSNpcWalkTo ossenka 250
+26.9 BSWhere
+27.1 BSNpcGoto ossenka 800
+29.3 BSNpcWalkTo ossenka 250
+# A right click on her where she stands on the screen: her wares, and the bag with them.
+32.9 BSNpcClick ossenka right
+33.9 BSUIExpect vendor open
+33.9 BSUIExpect bag open
+34.0 BSUIState
+34.3 shot quests_zone_trade_01_ossenkas_wares
+# The first ware chosen, + twice, Buy: three biscuits for 3 silver. A right click on the third ware: a draught for 4.
+35.1 BSUIClick vendor 0.5 0.187
+35.3 BSUIClick vendor 0.277 0.845
+35.5 BSUIClick vendor 0.277 0.845
+35.7 BSUIExpect chosen it_road_biscuit
+35.7 BSUIExpect count 3
+36.3 BSUIClick vendor 0.718 0.845
+36.6 BSUIExpect has.it_road_biscuit 3
+36.6 BSUIExpect silver 7
+36.8 BSUIRightClick vendor 0.5 0.355
+37.1 BSUIExpect has.it_minor_mending_draught 1
+37.1 BSUIExpect silver 3
+37.4 BSUIRightClick bag 0.150 0.272
+37.7 BSUIExpect has.it_boar_tusk 5
+37.7 BSUIExpect silver 5
+37.9 BSUIRightPress bag 0.150 0.272
+38.1 BSUIBarExpect hold ring
+38.6 BSUIRightRelease
+38.7 BSUIExpect has.it_boar_tusk 0
+38.7 BSUIExpect silver 15
+38.8 BSUIState
+39.1 shot quests_zone_trade_02_bought_and_sold
+39.9 BSUIKey Escape
+40.3 BSUIExpect vendor closed
+# To the Yard and the knights' trainer: a right click on Haathek, his four skills, a click on the third row.
+40.7 BSNpcGoto haathek 800
+42.9 BSNpcWalkTo haathek 250
+46.5 BSNpcClick haathek right
+47.5 BSUIExpect trainer open
+47.6 BSUIState
+47.9 shot quests_zone_trade_03_haathek_teaches
+48.5 BSUIExpect known.sk_ringing_blow 0
+48.6 BSUIClick trainer 0.5 0.532
+49.1 BSUIExpect known.sk_ringing_blow 1
+49.2 BSBagExpect teachable 0
+49.3 BSUIState
+49.6 shot quests_zone_trade_04_ringing_blow_learned
+50.4 BSUIClick trainer 0.736 0.926
+50.8 BSUIExpect trainer closed
+# The tour. Every other vendor of the design: where he stands (BSWhere), what a talk opens, what the window would
+# hold (BSVendor lists his stock with what is not offered). Tamsin and Vosha are at the road's camps, Zhaari and
+# Lissane in Highcrown.
+51.4 BSNpcGoto hobrek 280
+52.8 BSWhere
+53.2 BSNpcTalk hobrek
+54.2 BSUIState
+54.3 BSVendor npc_hobrek
+54.5 shot quests_zone_trade_05_hobrek_asked
+54.8 BSUIShop none
+55.0 BSQuestNo
+55.6 BSNpcGoto alder 280
+57.0 BSWhere
+57.4 BSNpcTalk alder
+58.4 BSUIState
+58.5 BSVendor npc_alder
+58.8 BSUIShop none
+59.0 BSQuestNo
+59.6 BSNpcGoto orelle 280
+61.0 BSWhere
+61.4 BSNpcTalk orelle
+62.4 BSUIState
+62.5 BSVendor npc_orelle
+62.8 BSUIShop none
+63.0 BSQuestNo
+63.6 BSNpcGoto kazrith 280
+65.0 BSWhere
+65.4 BSNpcTalk kazrith
+66.4 BSUIState
+66.5 BSVendor npc_kazrith
+66.7 shot quests_zone_trade_06_kazrith_asked
+67.0 BSUIShop none
+67.2 BSQuestNo
+67.8 BSNpcGoto bolka 280
+69.2 BSWhere
+69.6 BSNpcTalk bolka
+70.6 BSUIState
+70.7 BSVendor npc_bolka
+70.9 shot quests_zone_trade_07_bolka_asked
+71.2 BSUIShop none
+71.4 BSQuestNo
+72.0 BSNpcGoto tamsin 280
+73.4 BSWhere
+73.8 BSNpcTalk tamsin
+74.8 BSUIState
+74.9 BSVendor npc_tamsin
+75.1 shot quests_zone_trade_08_tamsin_asked
+75.4 BSUIShop none
+75.6 BSQuestNo
+76.2 BSNpcGoto vosha 280
+77.6 BSWhere
+78.0 BSNpcTalk vosha
+79.0 BSUIState
+79.1 BSVendor npc_vosha
+79.4 BSUIShop none
+79.6 BSQuestNo
+80.2 BSNpcGoto zhaari 280
+81.6 BSWhere
+82.0 BSNpcTalk zhaari
+83.0 BSUIState
+83.1 BSVendor npc_zhaari
+83.3 shot quests_zone_trade_09_zhaari_asked
+83.6 BSUIShop none
+83.8 BSQuestNo
+84.4 BSNpcGoto lissane 280
+85.8 BSWhere
+86.2 BSNpcTalk lissane
+87.2 BSUIState
+87.3 BSVendor npc_lissane
+87.5 shot quests_zone_trade_10_lissane_asked
+87.8 BSUIShop none
+88.0 BSQuestNo
+# The four trainers of the other classes: no window for a knight, their own line and the red one.
+88.6 BSNpcGoto tirenne 280
+90.0 BSWhere
+90.4 BSNpcTalk tirenne
+91.2 BSUIExpect trainer closed
+91.3 BSTrainer npc_tirenne
+91.9 BSNpcGoto vorzen 280
+93.3 BSWhere
+93.7 BSNpcTalk vorzen
+94.5 BSUIExpect trainer closed
+94.6 BSTrainer npc_vorzen
+95.2 BSNpcGoto edda 280
+96.6 BSWhere
+97.0 BSNpcTalk edda
+97.8 BSUIExpect trainer closed
+97.9 BSTrainer npc_edda
+98.5 BSNpcGoto zorna 280
+99.9 BSWhere
+100.3 BSNpcTalk zorna
+101.1 BSUIExpect trainer closed
+101.2 BSTrainer npc_zorna
+101.4 shot quests_zone_trade_11_another_class
+101.8 BSBag
+102.4 BSQuestStatus 1
+102.8 quit

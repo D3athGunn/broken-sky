@@ -1,0 +1,54 @@
+# Run: python Tools/run_batch.py --name dog_passed --test quests_dog_lead_passed --zone --timeout 600 --keep "BSStable|Stable:|BSQuestWalk" --last 80
+#! -Extra -BSSaveSlot=Test_dog_passed
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSQuestReset
+1.6 BSCombatClass cl_knight
+1.8 BSCombatLevel 3
+2.0 BSQuestHoldCredits 1
+2.6 BSTeleport -58600 34550 3000 180
+5.0 BSStable
+5.4 BSStableGoto wood_dog 600 0
+5.8 BSUILookAtHero 20 -14
+# It takes the lead at a walk.
+6.2 BSDev test run 240
+6.4 BSQuestWalkXY -59475 32775 150 10
+10.8 BSStable
+11.0 BSStableExpectAhead wood_dog 150
+# 1. He goes by it at 1500 cm/s, three seconds down the straight, and stands.
+11.4 BSDev test run 1500
+11.6 BSQuestWalkXY -59475 28375 150 8
+14.0 BSStable
+14.2 BSStableExpectAhead wood_dog -1200
+14.4 shot dogp_01_the_hero_far_before_it
+15.0 BSDev test run 240
+# (he stands; the dog comes on, passes him and stands before him)
+20.6 BSStable
+20.8 BSStableExpectAhead wood_dog 150 0 0 450 20
+21.0 BSUILookAtHero 20 -14
+21.4 shot dogp_02_it_is_before_him_again
+# It leads on at a walk from there.
+21.8 BSQuestWalkXY -59475 27500 150 8
+25.6 BSStable
+25.8 BSStableExpectAhead wood_dog 150 0 0 450
+# 2. The quest is taken while it is under way: it runs to its trail's end, it is not put there.
+26.0 BSStable
+26.2 BSQuestStart q_barking_dog
+27.2 BSStable
+27.3 BSStableExpectAhead wood_dog 150 6300 7700
+27.6 shot dogp_03_it_runs_on_by_itself
+28.2 BSStable
+28.3 BSStableExpectAhead wood_dog 150 7300 8400
+# (the hero walks after it to Colm)
+29.6 BSDev test run 600
+29.8 BSQuestWalkXY -59725 26500 150 8
+33.0 BSQuestWalkXY -60075 25900 100 8
+38.0 BSStable
+# (From before him: behind him a fir's trunk hid the dog.)
+38.2 BSUILookAtHero 160 -20
+38.6 BSStableExpectTrail wood_dog sit 18
+39.0 shot dogp_04_it_sits_by_colm
+39.4 BSDev test run 600
+39.8 quit

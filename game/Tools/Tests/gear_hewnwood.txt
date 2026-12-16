@@ -1,0 +1,201 @@
+# polish-001 (quests-002 part 5): Hewnwood's five small quests, on the zone, as a level 4 knight. Each is taken from
+# its giver (the offer's picture), done the way a player does it, and handed in (the hand-in's picture; the reward read).
+#   Gone for a Log (Mirren Ashby): Jory Ashby asleep in Sawpit Wood. Charcoal for the Forge (Kyvash): a sack to Bolka
+#   Softhammer in Dawnglade. Bark for the Roofs (Brakka Twosaws): six fallen birches. The Tame Hind (Orvenne): Moss led home
+#   from Stag Rise. Pelts for the Fellers (Edwy Fellmore): ten wolves and stags, a Thick Pelt from each.
+# Every BSBagExpect, BSQuestExpect* and BSUIExpect line writes an Error when it is not so.
+# TEST COMMANDS a player does not have: the hero put somewhere (BSNpcGoto, BSQuestGoto, BSAITeleportXY), creatures called
+# and killed (BSCombatSpawn, BSCombatKillTarget), a led animal put ahead of him (BSQuestLedHere), the purse set (before each
+# hand-in, so that the reward can be read).
+# Run: python Tools/run_batch.py --name gear_hewnwood --test gear_hewnwood --zone --timeout 900 --keep "BSBagExpect|BSQuestExpect|BSUIExpect|BSQuestUse|quest drop|BSNpcKey|BSQuestLedHere|rror"
+#! -Extra -BSSaveSlot=Test_hewnwood
+0.5 BSUIScale 1.0
+0.6 BSUIHelpForget 0
+0.7 BSSaveWipe
+0.8 BSAIClear
+0.9 BSAIOnline 0
+1.0 BSQuestLog 1
+1.1 BSNpcLog 1
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 4
+1.4 BSQuestReset
+1.5 BSBagMoneySet 100
+# gone_for_a_log: someone lost is found asleep in the grass, and the answer is "Fine, let him lie there and rest."
+1.6 BSNpcGoto mirren 260
+3.6 BSNpcKey
+4.8 BSUIExpect quest open
+5.2 shot gear_hewnwood_01_log_offer
+5.6 BSQuestAccept
+6.8 BSQuestExpect gone_for_a_log active
+7.0 BSQuestLog 1
+7.2 BSNpcGoto jory 450
+9.2 BSUIShow all 0
+9.4 BSCamBehind -40 -25
+10.2 shot gear_hewnwood_02_log_asleep
+10.6 BSCamBehind -35 30
+11.6 shot gear_hewnwood_03_log_asleep_side
+12.0 BSUIShow all 1
+12.4 BSNpcGoto jory 200
+14.4 BSNpcKey
+15.6 BSUIState
+16.0 shot gear_hewnwood_04_log_found
+16.4 BSQuestExpect gone_for_a_log ready
+16.8 BSUIKey Escape
+17.2 BSBagMoneySet 100
+17.4 BSNpcGoto mirren 260
+19.4 BSQuestExpectPersonMark npc_mirren turnin
+19.6 BSNpcKey
+20.8 BSUIExpect quest open
+21.2 shot gear_hewnwood_05_log_handin
+21.6 BSQuestComplete 0
+23.0 BSQuestExpect gone_for_a_log done
+23.2 BSBagExpect silver 106
+23.4 BSNpcGoto kyvash 260
+25.4 BSNpcKey
+26.6 BSUIExpect quest open
+27.0 shot gear_hewnwood_06_charcoal_offer
+27.4 BSQuestAccept
+28.6 BSQuestExpect charcoal_for_the_forge active
+28.8 BSBagExpect count.it_charcoal_sack 1
+# Bolka at her forge in Dawnglade: the sack handed over, and she rewards
+29.0 BSBagMoneySet 100
+29.2 BSNpcGoto bolka 260
+31.2 BSNpcKey
+32.4 BSUIState
+32.8 shot gear_hewnwood_07_charcoal_bolka
+33.2 BSQuestExpect charcoal_for_the_forge ready
+33.4 BSQuestComplete 0
+34.8 BSQuestExpect charcoal_for_the_forge done
+35.0 BSBagExpect silver 107
+35.2 BSBagExpect count.it_charcoal_sack 0
+35.4 BSUIKey Escape
+35.8 BSNpcGoto brakka 260
+37.8 BSNpcKey
+39.0 BSUIExpect quest open
+39.4 shot gear_hewnwood_08_bark_offer
+39.8 BSQuestAccept
+41.0 BSQuestExpect bark_for_the_roofs active
+41.2 BSQuestGoto ob_fallen_birch 1 450 0
+43.4 BSQuestExpectThingMark ob_fallen_birch
+43.6 BSUIShow all 0
+43.8 BSCamBehind -40 25
+44.6 shot gear_hewnwood_09_bark_thing
+45.0 BSCamBehind -10 0
+45.2 BSUIShow all 1
+45.6 BSQuestGoto ob_fallen_birch 1 130 0
+47.0 shot gear_hewnwood_10_bark_prompt
+47.4 BSQuestUse
+48.8 BSQuestExpectCount q_bark_for_the_roofs o1 1
+49.0 BSQuestGoto ob_fallen_birch 2 130 0
+50.4 BSQuestUse
+51.8 BSQuestExpectCount q_bark_for_the_roofs o1 2
+52.0 BSQuestGoto ob_fallen_birch 3 130 0
+53.4 BSQuestUse
+54.8 BSQuestExpectCount q_bark_for_the_roofs o1 3
+55.0 BSQuestGoto ob_fallen_birch 4 130 0
+56.4 BSQuestUse
+57.8 BSQuestExpectCount q_bark_for_the_roofs o1 4
+58.0 BSQuestGoto ob_fallen_birch 5 130 0
+59.4 BSQuestUse
+60.8 BSQuestExpectCount q_bark_for_the_roofs o1 5
+61.0 BSQuestGoto ob_fallen_birch 6 130 0
+62.4 BSQuestUse
+63.8 BSQuestExpectCount q_bark_for_the_roofs o1 6
+64.0 BSQuestExpect bark_for_the_roofs ready
+64.2 BSBagMoneySet 100
+64.4 BSNpcGoto brakka 260
+66.4 BSQuestExpectPersonMark npc_brakka turnin
+66.6 BSNpcKey
+67.8 BSUIExpect quest open
+68.2 shot gear_hewnwood_11_bark_handin
+68.6 BSQuestComplete 0
+70.0 BSQuestExpect bark_for_the_roofs done
+70.2 BSBagExpect silver 107
+70.4 BSBagExpect count.it_millwheel_loaf 2
+70.6 BSBagExpect count.it_birch_bark 0
+70.8 BSNpcGoto orvenne 260
+72.8 BSNpcKey
+74.0 BSUIExpect quest open
+74.4 shot gear_hewnwood_12_hind_offer
+74.8 BSQuestAccept
+76.0 BSQuestExpect the_tame_hind active
+76.2 BSQuestGoto cr_tame_hind 1 600 0
+78.6 BSUIShow all 0
+79.0 shot gear_hewnwood_13_hind_found
+79.4 BSUIShow all 1
+79.8 BSQuestGoto cr_tame_hind 1 150 0
+81.8 shot gear_hewnwood_14_hind_prompt
+82.2 BSQuestUse
+83.4 BSQuestExpectCount q_the_tame_hind o1 1
+83.6 BSQuestExpectLed cr_tame_hind 1 1
+84.0 BSUIKeyDown W
+87.0 BSUIKeyUp W
+87.6 BSCamBehind -25 160
+88.6 shot gear_hewnwood_15_hind_follows
+89.0 BSCamBehind -10 0
+# a test's hand: the hero and the animal are put at the hamlet's edge, as if he had led her there
+89.4 BSAITeleportXY -56500 -8500
+92.4 BSQuestLedHere cr_tame_hind 300
+94.4 BSQuestExpect the_tame_hind ready
+94.8 BSBagMoneySet 100
+95.0 BSNpcGoto orvenne 260
+97.0 BSQuestExpectPersonMark npc_orvenne turnin
+97.2 BSNpcKey
+98.4 BSUIExpect quest open
+98.8 shot gear_hewnwood_16_hind_handin
+99.2 BSQuestComplete 0
+100.6 BSQuestExpect the_tame_hind done
+100.8 BSBagExpect silver 107
+101.0 BSNpcGoto edwy 260
+103.0 BSNpcKey
+104.2 BSUIExpect quest open
+104.6 shot gear_hewnwood_17_pelts_offer
+105.0 BSQuestAccept
+106.2 BSQuestExpect winter_pelts active
+106.4 BSCombatSpawn cr_grey_wolf 700 0
+107.2 BSCombatTargetNearest cr_grey_wolf 3000
+107.4 BSCombatKillTarget
+108.4 BSQuestExpectCount q_winter_pelts o1 1
+108.6 shot gear_hewnwood_18_pelts_first
+109.0 BSCombatSpawn cr_grey_wolf 700 -150
+109.8 BSCombatTargetNearest cr_grey_wolf 3000
+110.0 BSCombatKillTarget
+111.0 BSCombatSpawn cr_grey_wolf 700 300
+111.8 BSCombatTargetNearest cr_grey_wolf 3000
+112.0 BSCombatKillTarget
+113.0 BSCombatSpawn cr_grey_wolf 700 0
+113.8 BSCombatTargetNearest cr_grey_wolf 3000
+114.0 BSCombatKillTarget
+115.0 BSCombatSpawn cr_grey_wolf 700 150
+115.8 BSCombatTargetNearest cr_grey_wolf 3000
+116.0 BSCombatKillTarget
+117.0 BSCombatSpawn cr_grey_wolf 700 -300
+117.8 BSCombatTargetNearest cr_grey_wolf 3000
+118.0 BSCombatKillTarget
+119.0 BSCombatSpawn cr_dapple_stag 700 0
+119.8 BSCombatTargetNearest cr_dapple_stag 3000
+120.0 BSCombatKillTarget
+121.0 BSCombatSpawn cr_dapple_stag 700 -150
+121.8 BSCombatTargetNearest cr_dapple_stag 3000
+122.0 BSCombatKillTarget
+123.0 BSCombatSpawn cr_dapple_stag 700 300
+123.8 BSCombatTargetNearest cr_dapple_stag 3000
+124.0 BSCombatKillTarget
+125.0 BSCombatSpawn cr_dapple_stag 700 0
+125.8 BSCombatTargetNearest cr_dapple_stag 3000
+126.0 BSCombatKillTarget
+127.0 BSQuestExpectCount q_winter_pelts o1 10
+127.2 BSBagExpect count.it_thick_pelt 10
+127.4 BSQuestExpect winter_pelts ready
+127.6 BSBagMoneySet 100
+127.8 BSNpcGoto edwy 260
+129.8 BSQuestExpectPersonMark npc_edwy turnin
+130.0 BSNpcKey
+131.2 BSUIExpect quest open
+131.6 shot gear_hewnwood_19_pelts_handin
+132.0 BSQuestComplete 0
+133.4 BSQuestExpect winter_pelts done
+133.6 BSBagExpect silver 115
+133.8 BSBagExpect count.it_road_biscuit 3
+134.0 BSBagExpect count.it_thick_pelt 0
+134.2 quit

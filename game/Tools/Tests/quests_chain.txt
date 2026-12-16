@@ -1,0 +1,95 @@
+# Quests, the first chain end to end on the test level, with Dawnglade's people fitted onto its floor:
+#   The Reeve's Welcome    offered by Hegga at the gate, declined once, accepted, handed in to Maera at the fountain
+#   Know Your Neighbours   offered by Maera at once; four greetings (the wrong trainer first), handed in: level 2
+#   Furrows and Tusks      offered by Hesta at the field; six boars of a camp fought by the test's hands as a player
+#                          would (the hero is made level 6 so that six fights fit two minutes), handed in for three draughts
+# What to read: the Quests, People and Chat lines; BSQuestStatus (states, experience, silver, items) after each
+# step; BSQuestMarkers. Written by Tools/Quests/make_chain_test.py. About 104 seconds of game time.
+# Pictures: Saved/Tests/quests_chain_*.png.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/quests_chain.txt -Width 1920 -Height 1080 -TimeoutSeconds 420
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.2 BSNpcStart dawnglade
+1.4 BSNpcClass cl_knight
+1.6 BSNpcGoto hegga 700
+1.8 BSAIZoom -2
+3.6 BSQuestStatus 1
+3.8 BSQuestMarkers
+4.0 shot quests_chain_01_hegga_has_a_quest
+5.0 BSNpcWalkTo hegga 250
+7.6 BSNpcKey
+8.8 shot quests_chain_02_offer
+9.8 BSQuestNo
+10.6 BSNpcKey
+11.6 BSQuestYes
+12.0 BSQuestExpect the_reeves_welcome active
+12.2 BSQuestStatus 0
+12.4 BSQuestMarkers
+12.6 shot quests_chain_03_accepted
+13.6 BSNpcKey
+14.8 shot quests_chain_04_reminder
+15.8 BSNpcGoto maera 900
+17.4 shot quests_chain_05_maera_marker
+18.4 BSNpcWalkTo maera 260
+21.4 BSNpcClick maera right
+22.6 shot quests_chain_06_turn_in
+23.6 BSQuestYes
+24.2 BSQuestExpect the_reeves_welcome done
+24.4 BSQuestStatus 0
+24.8 shot quests_chain_07_done_and_next_offer
+25.8 BSQuestYes
+26.4 BSQuestLogDump
+26.6 BSQuestMarkers
+27.2 BSNpcGoto hobrek 280
+28.2 BSNpcTalk hobrek
+29.4 shot quests_chain_08_hobrek
+30.4 BSNpcGoto ossenka 280
+31.4 BSNpcTalk ossenka
+32.4 BSNpcGoto tirenne 280
+33.4 BSNpcTalk tirenne
+34.2 BSQuestExpectCount know_your_neighbours o3 0
+34.4 BSQuestStatus 0
+34.8 BSNpcGoto haathek 280
+35.8 BSNpcTalk haathek
+37.0 shot quests_chain_09_own_trainer
+38.0 BSNpcGoto yrvane 280
+39.0 BSNpcTalk yrvane
+39.6 BSQuestExpect know_your_neighbours ready
+39.8 BSQuestStatus 0
+40.0 BSQuestMarkers
+40.4 BSNpcGoto maera 280
+41.4 BSNpcTalk maera
+42.6 shot quests_chain_10_second_turn_in
+43.6 BSQuestYes
+44.2 BSQuestExpect know_your_neighbours done
+44.4 BSQuestStatus 0
+44.8 shot quests_chain_11_level_2
+45.8 BSNpcGoto hesta 280
+46.8 BSNpcTalk hesta
+48.0 shot quests_chain_12_furrows_offer
+49.0 BSQuestYes
+49.4 BSQuestExpect furrows_and_tusks active
+49.6 BSCombatLevel 6
+49.8 BSNpcGoto hesta 900
+50.4 BSCombatCamp cr_furrow_boar 6 1200 2500
+52.0 BSQuestFight cr_furrow_boar 6 120 0 0
+64.4 shot quests_chain_13_third_boar
+90.4 BSQuestStatus 0
+94.5 BSQuestExpect furrows_and_tusks ready
+94.6 BSCombatClear
+94.6 BSQuestMarkers
+95.0 shot quests_chain_14_six_boars
+96.0 BSNpcGoto hesta 280
+97.0 BSNpcTalk hesta
+98.2 shot quests_chain_15_hesta_hand_in
+99.2 BSQuestYes
+99.8 BSQuestExpect furrows_and_tusks done
+99.9 BSQuestExpectItem it_minor_mending_draught 3
+100.0 BSQuestExpectSilver 18
+101.6 BSQuestStatus 1
+101.8 BSQuestMarkers
+102.2 shot quests_chain_16_chain_done
+103.2 BSAIChatDump 0
+103.8 quit

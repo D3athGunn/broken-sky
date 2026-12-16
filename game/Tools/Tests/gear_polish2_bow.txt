@@ -1,0 +1,240 @@
+# Run: python Tools/run_batch.py --name bow --test gear_polish2_bow --timeout 400 --keep "takes|BSGearExpect|BSGear gear|NO SUCH|rror"
+0.5 BSUIShow all 0
+0.6 BSUIOwnPlate 0
+1.0 BSCombatLevel 4
+# ---- light_elf m
+1.50 BSBody light_elf m
+1.60 BSCombatClass cl_archer
+1.70 BSTeleport -3000 -3000 100 180
+1.75 BSGear class 0
+1.80 BSCombatWatch player 300 45 -5
+3.10 BSSlomo 0.25
+3.20 BSGear class 1
+3.57 shot gear_polish2_bow_01_light_elf_m_draw_1_a_taken
+3.65 shot gear_polish2_bow_01_light_elf_m_draw_2_b
+3.75 shot gear_polish2_bow_01_light_elf_m_draw_3_c
+3.90 shot gear_polish2_bow_01_light_elf_m_draw_4_d
+4.10 shot gear_polish2_bow_01_light_elf_m_draw_5_e_hold
+4.20 BSSlomo 1
+4.25 BSGearExpect take keyed DrawBackLeft
+4.30 BSGear
+4.70 BSSlomo 0.25
+4.80 BSGear class 0
+5.70 BSSlomo 1
+5.75 BSGearExpect take keyed StowBackLeft
+5.80 BSGear
+5.90 BSCombatWatchOff
+# ---- light_elf f
+6.30 BSBody light_elf f
+6.40 BSCombatClass cl_archer
+6.50 BSTeleport -3000 -3000 100 180
+6.55 BSGear class 0
+6.60 BSCombatWatch player 300 45 -5
+7.90 BSSlomo 0.25
+8.00 BSGear class 1
+8.37 shot gear_polish2_bow_02_light_elf_f_draw_1_a_taken
+8.45 shot gear_polish2_bow_02_light_elf_f_draw_2_b
+8.55 shot gear_polish2_bow_02_light_elf_f_draw_3_c
+8.70 shot gear_polish2_bow_02_light_elf_f_draw_4_d
+8.90 shot gear_polish2_bow_02_light_elf_f_draw_5_e_hold
+9.00 BSSlomo 1
+9.05 BSGearExpect take keyed DrawBackLeft
+9.10 BSGear
+9.50 BSSlomo 0.25
+9.60 BSGear class 0
+10.50 BSSlomo 1
+10.55 BSGearExpect take keyed StowBackLeft
+10.60 BSGear
+10.70 BSCombatWatchOff
+# ---- dark_elf m
+11.10 BSBody dark_elf m
+11.20 BSCombatClass cl_archer
+11.30 BSTeleport -3000 -3000 100 180
+11.35 BSGear class 0
+11.40 BSCombatWatch player 300 45 -5
+12.70 BSSlomo 0.25
+12.80 BSGear class 1
+13.17 shot gear_polish2_bow_03_dark_elf_m_draw_1_a_taken
+13.25 shot gear_polish2_bow_03_dark_elf_m_draw_2_b
+13.35 shot gear_polish2_bow_03_dark_elf_m_draw_3_c
+13.50 shot gear_polish2_bow_03_dark_elf_m_draw_4_d
+13.70 shot gear_polish2_bow_03_dark_elf_m_draw_5_e_hold
+13.80 BSSlomo 1
+13.85 BSGearExpect take keyed DrawBackLeft
+13.90 BSGear
+14.30 BSSlomo 0.25
+14.40 BSGear class 0
+15.30 BSSlomo 1
+15.35 BSGearExpect take keyed StowBackLeft
+15.40 BSGear
+15.50 BSCombatWatchOff
+# ---- dark_elf f
+15.90 BSBody dark_elf f
+16.00 BSCombatClass cl_archer
+16.10 BSTeleport -3000 -3000 100 180
+16.15 BSGear class 0
+16.20 BSCombatWatch player 300 45 -5
+17.50 BSSlomo 0.25
+17.60 BSGear class 1
+17.97 shot gear_polish2_bow_04_dark_elf_f_draw_1_a_taken
+18.05 shot gear_polish2_bow_04_dark_elf_f_draw_2_b
+18.15 shot gear_polish2_bow_04_dark_elf_f_draw_3_c
+18.30 shot gear_polish2_bow_04_dark_elf_f_draw_4_d
+18.50 shot gear_polish2_bow_04_dark_elf_f_draw_5_e_hold
+18.60 BSSlomo 1
+18.65 BSGearExpect take keyed DrawBackLeft
+18.70 BSGear
+19.10 BSSlomo 0.25
+19.20 BSGear class 0
+20.10 BSSlomo 1
+20.15 BSGearExpect take keyed StowBackLeft
+20.20 BSGear
+20.30 BSCombatWatchOff
+# ---- human m
+20.70 BSBody human m
+20.80 BSCombatClass cl_archer
+20.90 BSTeleport -3000 -3000 100 180
+20.95 BSGear class 0
+21.00 BSCombatWatch player 300 45 -5
+22.30 BSSlomo 0.25
+22.40 BSGear class 1
+22.77 shot gear_polish2_bow_05_human_m_draw_1_a_taken
+22.85 shot gear_polish2_bow_05_human_m_draw_2_b
+22.95 shot gear_polish2_bow_05_human_m_draw_3_c
+23.10 shot gear_polish2_bow_05_human_m_draw_4_d
+23.30 shot gear_polish2_bow_05_human_m_draw_5_e_hold
+23.40 BSSlomo 1
+23.45 BSGearExpect take keyed DrawBackLeft
+23.50 BSGear
+23.90 BSSlomo 0.25
+24.00 BSGear class 0
+24.10 shot gear_polish2_bow_05_human_m_stow_1_a
+24.25 shot gear_polish2_bow_05_human_m_stow_2_b
+24.50 shot gear_polish2_bow_05_human_m_stow_3_c_letgo
+24.60 shot gear_polish2_bow_05_human_m_stow_4_d
+24.75 shot gear_polish2_bow_05_human_m_stow_5_e_back
+24.90 BSSlomo 1
+24.95 BSGearExpect take keyed StowBackLeft
+25.00 BSGear
+25.10 BSCombatWatchOff
+# ---- human f
+25.50 BSBody human f
+25.60 BSCombatClass cl_archer
+25.70 BSTeleport -3000 -3000 100 180
+25.75 BSGear class 0
+25.80 BSCombatWatch player 300 45 -5
+27.10 BSSlomo 0.25
+27.20 BSGear class 1
+27.57 shot gear_polish2_bow_06_human_f_draw_1_a_taken
+27.65 shot gear_polish2_bow_06_human_f_draw_2_b
+27.75 shot gear_polish2_bow_06_human_f_draw_3_c
+27.90 shot gear_polish2_bow_06_human_f_draw_4_d
+28.10 shot gear_polish2_bow_06_human_f_draw_5_e_hold
+28.20 BSSlomo 1
+28.25 BSGearExpect take keyed DrawBackLeft
+28.30 BSGear
+28.70 BSSlomo 0.25
+28.80 BSGear class 0
+29.70 BSSlomo 1
+29.75 BSGearExpect take keyed StowBackLeft
+29.80 BSGear
+29.90 BSCombatWatchOff
+# ---- orc m
+30.30 BSBody orc m
+30.40 BSCombatClass cl_archer
+30.50 BSTeleport -3000 -3000 100 180
+30.55 BSGear class 0
+30.60 BSCombatWatch player 300 45 -5
+31.90 BSSlomo 0.25
+32.00 BSGear class 1
+32.37 shot gear_polish2_bow_07_orc_m_draw_1_a_taken
+32.45 shot gear_polish2_bow_07_orc_m_draw_2_b
+32.55 shot gear_polish2_bow_07_orc_m_draw_3_c
+32.70 shot gear_polish2_bow_07_orc_m_draw_4_d
+32.90 shot gear_polish2_bow_07_orc_m_draw_5_e_hold
+33.00 BSSlomo 1
+33.05 BSGearExpect take keyed DrawBackLeft
+33.10 BSGear
+33.50 BSSlomo 0.25
+33.60 BSGear class 0
+34.50 BSSlomo 1
+34.55 BSGearExpect take keyed StowBackLeft
+34.60 BSGear
+34.70 BSCombatWatchOff
+# ---- orc f
+35.10 BSBody orc f
+35.20 BSCombatClass cl_archer
+35.30 BSTeleport -3000 -3000 100 180
+35.35 BSGear class 0
+35.40 BSCombatWatch player 300 45 -5
+36.70 BSSlomo 0.25
+36.80 BSGear class 1
+37.17 shot gear_polish2_bow_08_orc_f_draw_1_a_taken
+37.25 shot gear_polish2_bow_08_orc_f_draw_2_b
+37.35 shot gear_polish2_bow_08_orc_f_draw_3_c
+37.50 shot gear_polish2_bow_08_orc_f_draw_4_d
+37.70 shot gear_polish2_bow_08_orc_f_draw_5_e_hold
+37.80 BSSlomo 1
+37.85 BSGearExpect take keyed DrawBackLeft
+37.90 BSGear
+38.30 BSSlomo 0.25
+38.40 BSGear class 0
+38.50 shot gear_polish2_bow_08_orc_f_stow_1_a
+38.65 shot gear_polish2_bow_08_orc_f_stow_2_b
+38.90 shot gear_polish2_bow_08_orc_f_stow_3_c_letgo
+39.00 shot gear_polish2_bow_08_orc_f_stow_4_d
+39.15 shot gear_polish2_bow_08_orc_f_stow_5_e_back
+39.30 BSSlomo 1
+39.35 BSGearExpect take keyed StowBackLeft
+39.40 BSGear
+39.50 BSCombatWatchOff
+# ---- draconid m
+39.90 BSBody draconid m
+40.00 BSCombatClass cl_archer
+40.10 BSTeleport -3000 -3000 100 180
+40.15 BSGear class 0
+40.20 BSCombatWatch player 300 45 -5
+41.50 BSSlomo 0.25
+41.60 BSGear class 1
+41.97 shot gear_polish2_bow_09_draconid_m_draw_1_a_taken
+42.05 shot gear_polish2_bow_09_draconid_m_draw_2_b
+42.15 shot gear_polish2_bow_09_draconid_m_draw_3_c
+42.30 shot gear_polish2_bow_09_draconid_m_draw_4_d
+42.50 shot gear_polish2_bow_09_draconid_m_draw_5_e_hold
+42.60 BSSlomo 1
+42.65 BSGearExpect take keyed DrawBackLeft
+42.70 BSGear
+43.10 BSSlomo 0.25
+43.20 BSGear class 0
+43.30 shot gear_polish2_bow_09_draconid_m_stow_1_a
+43.45 shot gear_polish2_bow_09_draconid_m_stow_2_b
+43.70 shot gear_polish2_bow_09_draconid_m_stow_3_c_letgo
+43.80 shot gear_polish2_bow_09_draconid_m_stow_4_d
+43.95 shot gear_polish2_bow_09_draconid_m_stow_5_e_back
+44.10 BSSlomo 1
+44.15 BSGearExpect take keyed StowBackLeft
+44.20 BSGear
+44.30 BSCombatWatchOff
+# ---- draconid f
+44.70 BSBody draconid f
+44.80 BSCombatClass cl_archer
+44.90 BSTeleport -3000 -3000 100 180
+44.95 BSGear class 0
+45.00 BSCombatWatch player 300 45 -5
+46.30 BSSlomo 0.25
+46.40 BSGear class 1
+46.77 shot gear_polish2_bow_10_draconid_f_draw_1_a_taken
+46.85 shot gear_polish2_bow_10_draconid_f_draw_2_b
+46.95 shot gear_polish2_bow_10_draconid_f_draw_3_c
+47.10 shot gear_polish2_bow_10_draconid_f_draw_4_d
+47.30 shot gear_polish2_bow_10_draconid_f_draw_5_e_hold
+47.40 BSSlomo 1
+47.45 BSGearExpect take keyed DrawBackLeft
+47.50 BSGear
+47.90 BSSlomo 0.25
+48.00 BSGear class 0
+48.90 BSSlomo 1
+48.95 BSGearExpect take keyed StowBackLeft
+49.00 BSGear
+49.10 BSCombatWatchOff
+49.80 quit

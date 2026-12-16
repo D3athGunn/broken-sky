@@ -1,0 +1,78 @@
+# Read: BSWhere after the gate (x beyond the gatehouse), after the stair (z on the wall walk: 20622 mounted), after the ledge (z far below 20500).
+6.00 BSWhere
+6.20 BSAnim
+6.50 BSAIPopulation
+7.00 BSLook -21 -8
+8.00 shot zone_tour_01_dawnglade_square
+8.50 BSPerf 8
+17.00 BSDrive 0.27 0 0 3
+19.00 shot zone_tour_02_walking
+20.50 BSDrive 1 0 0 4
+22.50 shot zone_tour_03_running
+23.50 BSJump
+23.85 shot zone_tour_04_jumping
+25.50 BSWhere
+26.00 BSMount
+26.30 shot zone_tour_05_getting_on
+28.00 BSTeleport -60000 34500 3239 -11.7
+28.50 BSLook -11.7 -6
+30.00 shot zone_tour_06_on_the_riftway
+30.50 BSDrive 1 0 0 16
+31.00 BSPerf 12
+35.00 shot zone_tour_07_galloping_to_highcrown
+38.00 BSJump
+38.35 shot zone_tour_08_the_horse_jumps
+48.00 BSWhere
+48.50 BSDismount
+50.00 shot zone_tour_09_on_foot_on_the_riftway
+50.50 BSTeleport -90250 -45500 25237 7.9
+50.90 BSLook 7.9 -8.9
+53.90 shot zone_tour_10_the_ledge
+54.20 BSPerf 5
+59.70 BSWhere
+60.20 BSTeleport 50 23150 6747 -26.7
+60.60 BSLook -26.7 -1.9
+63.60 shot zone_tour_11_beside_the_watchtower
+64.10 BSTeleport 36000 -7000 5200 -41.0
+64.50 BSLook -41.0 13.2
+67.50 shot zone_tour_12_foot_of_the_skysteps
+68.00 BSTeleport 78984 -64264 18185 -26.6
+68.40 BSLook -26.6 -12.0
+71.40 shot zone_tour_13_the_plateau_river
+71.90 BSTeleport 66632 -1721 -6451 309.3
+72.30 BSLook 309.3 14.0
+75.80 shot zone_tour_14_the_great_fall_from_the_rift
+76.10 BSWhere
+76.60 BSTeleport 80000 -37250 17536 0
+77.00 BSLook 0 -4
+78.00 BSMount
+79.60 shot zone_tour_15_highcrowns_gate
+79.80 BSWhere
+80.00 BSDrive 1 0 0 7.2
+83.00 shot zone_tour_16_through_the_gate
+87.60 BSWhere
+87.80 shot zone_tour_17_inside_highcrown
+88.30 BSTeleport 83799 -41155 17689 -105.5
+88.70 BSLook -105.5 -12
+89.30 BSDrive 1 0 0 6.8
+92.30 shot zone_tour_18_the_wall_stair
+96.70 BSWhere
+97.00 BSDrive 0 -1 0 2.5
+100.00 BSDrive 0 0 1 1.36
+101.80 BSDrive 1 0 0 3.2
+103.80 shot zone_tour_19_the_wall_walk
+105.40 BSWhere
+105.70 BSDismount
+107.10 BSTeleport 82064 -42826 20652 164.5
+107.50 BSLook 164.5 -16
+108.70 shot zone_tour_20_the_jump_ledge
+108.90 BSDrive 1 0 0 3.2
+110.50 shot zone_tour_21_stepping_off
+115.50 BSWhere
+115.70 shot zone_tour_22_landed_under_the_wall
+116.20 BSTeleport -139250 53500 1453 160.0
+116.60 BSLook 160.0 -10.0
+120.10 shot zone_tour_23_people_in_dawnglade
+120.30 BSAIPopulation
+120.80 BSWhere
+121.30 quit

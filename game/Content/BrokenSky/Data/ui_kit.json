@@ -1,0 +1,8175 @@
+{
+ "about": "The interface kit as the game and Tools/UI/ue_import_ui.py read it. Written by Tools/UI/sync_kit.py from the project repository's assets/ui/kit/index.json; do not edit by hand. 'file' is relative to the kit folder, a font's 'file' to the game repository. 'size' is the size a piece is drawn at in design pixels (1920 x 1080); 'slice' the nine-slice margins left, top, right, bottom in design pixels and 'slice_uv' the same as fractions (a brush's Margin with Draw As Box).",
+ "content_root": "/Game/BrokenSky/UI",
+ "kit": "assets/ui/kit (project repository)",
+ "counts": {
+  "pieces": 389,
+  "fonts": 9
+ },
+ "fonts": [
+  {
+   "id": "text.400",
+   "family": "text",
+   "weight": 400,
+   "italic": false,
+   "file": "SourceArt/UI/Fonts/AlegreyaSans-Regular.ttf",
+   "asset": "/Game/BrokenSky/UI/Fonts/F_UI_AlegreyaSans_Regular"
+  },
+  {
+   "id": "text.500",
+   "family": "text",
+   "weight": 500,
+   "italic": false,
+   "file": "SourceArt/UI/Fonts/AlegreyaSans-Medium.ttf",
+   "asset": "/Game/BrokenSky/UI/Fonts/F_UI_AlegreyaSans_Medium"
+  },
+  {
+   "id": "text.700",
+   "family": "text",
+   "weight": 700,
+   "italic": false,
+   "file": "SourceArt/UI/Fonts/AlegreyaSans-Bold.ttf",
+   "asset": "/Game/BrokenSky/UI/Fonts/F_UI_AlegreyaSans_Bold"
+  },
+  {
+   "id": "text.800",
+   "family": "text",
+   "weight": 800,
+   "italic": false,
+   "file": "SourceArt/UI/Fonts/AlegreyaSans-ExtraBold.ttf",
+   "asset": "/Game/BrokenSky/UI/Fonts/F_UI_AlegreyaSans_ExtraBold"
+  },
+  {
+   "id": "text.400i",
+   "family": "text",
+   "weight": 400,
+   "italic": true,
+   "file": "SourceArt/UI/Fonts/AlegreyaSans-Italic.ttf",
+   "asset": "/Game/BrokenSky/UI/Fonts/F_UI_AlegreyaSans_Italic"
+  },
+  {
+   "id": "display.600",
+   "family": "display",
+   "weight": 600,
+   "italic": false,
+   "file": "SourceArt/UI/Fonts/Cinzel-SemiBold.ttf",
+   "asset": "/Game/BrokenSky/UI/Fonts/F_UI_Cinzel_SemiBold"
+  },
+  {
+   "id": "display.700",
+   "family": "display",
+   "weight": 700,
+   "italic": false,
+   "file": "SourceArt/UI/Fonts/Cinzel-Bold.ttf",
+   "asset": "/Game/BrokenSky/UI/Fonts/F_UI_Cinzel_Bold"
+  },
+  {
+   "id": "display.800",
+   "family": "display",
+   "weight": 800,
+   "italic": false,
+   "file": "SourceArt/UI/Fonts/Cinzel-ExtraBold.ttf",
+   "asset": "/Game/BrokenSky/UI/Fonts/F_UI_Cinzel_ExtraBold"
+  },
+  {
+   "id": "display.900",
+   "family": "display",
+   "weight": 900,
+   "italic": false,
+   "file": "SourceArt/UI/Fonts/Cinzel-Black.ttf",
+   "asset": "/Game/BrokenSky/UI/Fonts/F_UI_Cinzel_Black"
+  }
+ ],
+ "pieces": [
+  {
+   "id": "plate_hud",
+   "group": "plate",
+   "file": "png/plate_hud.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PlateHud",
+   "size": [
+    64,
+    64
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "slice_uv": [
+    0.2188,
+    0.2188,
+    0.2188,
+    0.2188
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "84ca8f218e938cfa3e5fc05b725e99763b33bf8a"
+  },
+  {
+   "id": "plate_window",
+   "group": "plate",
+   "file": "png/plate_window.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PlateWindow",
+   "size": [
+    96,
+    96
+   ],
+   "png_size": [
+    192,
+    192
+   ],
+   "slice": [
+    26,
+    26,
+    26,
+    26
+   ],
+   "slice_uv": [
+    0.2708,
+    0.2708,
+    0.2708,
+    0.2708
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "ca7ff102f8eae406cd6b1bcf37989c85132a2f66"
+  },
+  {
+   "id": "plate_tooltip",
+   "group": "plate",
+   "file": "png/plate_tooltip.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PlateTooltip",
+   "size": [
+    64,
+    64
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "slice_uv": [
+    0.2188,
+    0.2188,
+    0.2188,
+    0.2188
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "50e7d120bf54275beea84124ea00ae902a68d547"
+  },
+  {
+   "id": "plate_inset",
+   "group": "plate",
+   "file": "png/plate_inset.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PlateInset",
+   "size": [
+    48,
+    48
+   ],
+   "png_size": [
+    96,
+    96
+   ],
+   "slice": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "slice_uv": [
+    0.2083,
+    0.2083,
+    0.2083,
+    0.2083
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "410ec2fc965137a8a85948b169126f04e0662c06"
+  },
+  {
+   "id": "plate_stone",
+   "group": "plate",
+   "file": "png/plate_stone.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PlateStone",
+   "size": [
+    64,
+    64
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "slice_uv": [
+    0.2188,
+    0.2188,
+    0.2188,
+    0.2188
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "ad033cce9249f1ce2936a1cdd90a3ad3b28a54db"
+  },
+  {
+   "id": "plate_row_hover",
+   "group": "list",
+   "file": "png/plate_row_hover.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PlateRowHover",
+   "size": [
+    48,
+    32
+   ],
+   "png_size": [
+    96,
+    64
+   ],
+   "slice": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "slice_uv": [
+    0.1667,
+    0.25,
+    0.1667,
+    0.25
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "b2831d636d61ceaeb75ad85c2aad6eb0cdd9640f"
+  },
+  {
+   "id": "plate_row_selected",
+   "group": "list",
+   "file": "png/plate_row_selected.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PlateRowSelected",
+   "size": [
+    48,
+    32
+   ],
+   "png_size": [
+    96,
+    64
+   ],
+   "slice": [
+    8,
+    8,
+    8,
+    8
+   ],
+   "slice_uv": [
+    0.1667,
+    0.25,
+    0.1667,
+    0.25
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "41c5faf38d1f590dff253172eec19d49f96acf35"
+  },
+  {
+   "id": "button_normal",
+   "group": "button",
+   "file": "png/button_normal.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_ButtonNormal",
+   "size": [
+    64,
+    40
+   ],
+   "png_size": [
+    128,
+    80
+   ],
+   "slice": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "slice_uv": [
+    0.1875,
+    0.3,
+    0.1875,
+    0.3
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "81818fbdfe6a3a82dc86657b4e3267733b677f35"
+  },
+  {
+   "id": "button_hover",
+   "group": "button",
+   "file": "png/button_hover.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_ButtonHover",
+   "size": [
+    64,
+    40
+   ],
+   "png_size": [
+    128,
+    80
+   ],
+   "slice": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "slice_uv": [
+    0.1875,
+    0.3,
+    0.1875,
+    0.3
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "11e2d211d72d3e2836122a06fd3178531a8dd9b1"
+  },
+  {
+   "id": "button_pressed",
+   "group": "button",
+   "file": "png/button_pressed.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_ButtonPressed",
+   "size": [
+    64,
+    40
+   ],
+   "png_size": [
+    128,
+    80
+   ],
+   "slice": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "slice_uv": [
+    0.1875,
+    0.3,
+    0.1875,
+    0.3
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "1bc3aafc02b0429ecd99c1306bee57af21dd579c"
+  },
+  {
+   "id": "button_disabled",
+   "group": "button",
+   "file": "png/button_disabled.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_ButtonDisabled",
+   "size": [
+    64,
+    40
+   ],
+   "png_size": [
+    128,
+    80
+   ],
+   "slice": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "slice_uv": [
+    0.1875,
+    0.3,
+    0.1875,
+    0.3
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "9871ce929ec0da8cfc61a8454790841da8ffc58e"
+  },
+  {
+   "id": "button_primary_normal",
+   "group": "button",
+   "file": "png/button_primary_normal.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_ButtonPrimaryNormal",
+   "size": [
+    64,
+    40
+   ],
+   "png_size": [
+    128,
+    80
+   ],
+   "slice": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "slice_uv": [
+    0.1875,
+    0.3,
+    0.1875,
+    0.3
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "891fe9cd9adfc36ccdd3f061c20de43e3fc02ab3"
+  },
+  {
+   "id": "button_primary_hover",
+   "group": "button",
+   "file": "png/button_primary_hover.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_ButtonPrimaryHover",
+   "size": [
+    64,
+    40
+   ],
+   "png_size": [
+    128,
+    80
+   ],
+   "slice": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "slice_uv": [
+    0.1875,
+    0.3,
+    0.1875,
+    0.3
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "4603a28326f2c79dc830c246fa09cb411c7bdb3c"
+  },
+  {
+   "id": "button_primary_pressed",
+   "group": "button",
+   "file": "png/button_primary_pressed.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_ButtonPrimaryPressed",
+   "size": [
+    64,
+    40
+   ],
+   "png_size": [
+    128,
+    80
+   ],
+   "slice": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "slice_uv": [
+    0.1875,
+    0.3,
+    0.1875,
+    0.3
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "8acca3554d59f83a41a750a23225176c63cbb375"
+  },
+  {
+   "id": "button_primary_disabled",
+   "group": "button",
+   "file": "png/button_primary_disabled.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_ButtonPrimaryDisabled",
+   "size": [
+    64,
+    40
+   ],
+   "png_size": [
+    128,
+    80
+   ],
+   "slice": [
+    12,
+    12,
+    12,
+    12
+   ],
+   "slice_uv": [
+    0.1875,
+    0.3,
+    0.1875,
+    0.3
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "77a69d9ea86629e09fc9fb051f66ead2fab9641e"
+  },
+  {
+   "id": "button_focus",
+   "group": "button",
+   "file": "png/button_focus.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_ButtonFocus",
+   "size": [
+    72,
+    48
+   ],
+   "png_size": [
+    144,
+    96
+   ],
+   "slice": [
+    14,
+    14,
+    14,
+    14
+   ],
+   "slice_uv": [
+    0.1944,
+    0.2917,
+    0.1944,
+    0.2917
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "a479b58946f2c1bd908b832f668fc2c49aaa8cc9"
+  },
+  {
+   "id": "tab_normal",
+   "group": "button",
+   "file": "png/tab_normal.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_TabNormal",
+   "size": [
+    64,
+    36
+   ],
+   "png_size": [
+    128,
+    72
+   ],
+   "slice": [
+    12,
+    10,
+    12,
+    4
+   ],
+   "slice_uv": [
+    0.1875,
+    0.2778,
+    0.1875,
+    0.1111
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "afce4fe2b8d48733c56f898489a9b6c3a32dc77e"
+  },
+  {
+   "id": "tab_hover",
+   "group": "button",
+   "file": "png/tab_hover.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_TabHover",
+   "size": [
+    64,
+    36
+   ],
+   "png_size": [
+    128,
+    72
+   ],
+   "slice": [
+    12,
+    10,
+    12,
+    4
+   ],
+   "slice_uv": [
+    0.1875,
+    0.2778,
+    0.1875,
+    0.1111
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "3dc6132e17efd08591f54dc0daad3de72103785b"
+  },
+  {
+   "id": "tab_selected",
+   "group": "button",
+   "file": "png/tab_selected.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_TabSelected",
+   "size": [
+    64,
+    36
+   ],
+   "png_size": [
+    128,
+    72
+   ],
+   "slice": [
+    12,
+    10,
+    12,
+    4
+   ],
+   "slice_uv": [
+    0.1875,
+    0.2778,
+    0.1875,
+    0.1111
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "23d7d8d88400fe1f3b7c068ffb1023600dce0b30"
+  },
+  {
+   "id": "input_normal",
+   "group": "control",
+   "file": "png/input_normal.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_InputNormal",
+   "size": [
+    48,
+    36
+   ],
+   "png_size": [
+    96,
+    72
+   ],
+   "slice": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "slice_uv": [
+    0.2083,
+    0.2778,
+    0.2083,
+    0.2778
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "9b1d0343eee1c4f21fa0147f76519fb11a7c18fc"
+  },
+  {
+   "id": "input_focus",
+   "group": "control",
+   "file": "png/input_focus.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_InputFocus",
+   "size": [
+    48,
+    36
+   ],
+   "png_size": [
+    96,
+    72
+   ],
+   "slice": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "slice_uv": [
+    0.2083,
+    0.2778,
+    0.2083,
+    0.2778
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "02d1dc14c68c93971f6a301da58493badddf362a"
+  },
+  {
+   "id": "input_disabled",
+   "group": "control",
+   "file": "png/input_disabled.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_InputDisabled",
+   "size": [
+    48,
+    36
+   ],
+   "png_size": [
+    96,
+    72
+   ],
+   "slice": [
+    10,
+    10,
+    10,
+    10
+   ],
+   "slice_uv": [
+    0.2083,
+    0.2778,
+    0.2083,
+    0.2778
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "e0e294ca41f90a225ccd390d86f9e1063c3e53c0"
+  },
+  {
+   "id": "checkbox_off",
+   "group": "control",
+   "file": "png/checkbox_off.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_CheckboxOff",
+   "size": [
+    20,
+    20
+   ],
+   "png_size": [
+    40,
+    40
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "3919d81c1bbc399a82ce824950dc3f5c518d72fd"
+  },
+  {
+   "id": "checkbox_on",
+   "group": "control",
+   "file": "png/checkbox_on.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_CheckboxOn",
+   "size": [
+    20,
+    20
+   ],
+   "png_size": [
+    40,
+    40
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "78d85861dbc1e3487ac44ce79fc0af66e432b0ba"
+  },
+  {
+   "id": "radio_off",
+   "group": "control",
+   "file": "png/radio_off.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_RadioOff",
+   "size": [
+    20,
+    20
+   ],
+   "png_size": [
+    40,
+    40
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "39cc4ca28bb111673f2ee0a5a10f094c1f970e44"
+  },
+  {
+   "id": "radio_on",
+   "group": "control",
+   "file": "png/radio_on.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_RadioOn",
+   "size": [
+    20,
+    20
+   ],
+   "png_size": [
+    40,
+    40
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "13b83497296ba65b3f2c3a1bc7face7cd256a1d2"
+  },
+  {
+   "id": "slider_track",
+   "group": "control",
+   "file": "png/slider_track.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_SliderTrack",
+   "size": [
+    32,
+    6
+   ],
+   "png_size": [
+    64,
+    12
+   ],
+   "slice": [
+    4,
+    0,
+    4,
+    0
+   ],
+   "slice_uv": [
+    0.125,
+    0.0,
+    0.125,
+    0.0
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "4e728e80d36e8d9a009e9448de79942c7c4eadd1"
+  },
+  {
+   "id": "slider_fill_tint",
+   "group": "control",
+   "file": "png/slider_fill_tint.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_SliderFillTint",
+   "size": [
+    32,
+    4
+   ],
+   "png_size": [
+    64,
+    8
+   ],
+   "slice": [
+    3,
+    0,
+    3,
+    0
+   ],
+   "slice_uv": [
+    0.0938,
+    0.0,
+    0.0938,
+    0.0
+   ],
+   "tint": true,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "ad0179b1eb44de9caa0890319dede1fadc8fca6a"
+  },
+  {
+   "id": "slider_thumb",
+   "group": "control",
+   "file": "png/slider_thumb.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_SliderThumb",
+   "size": [
+    18,
+    24
+   ],
+   "png_size": [
+    36,
+    48
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "6757b8c3bff28239879d358ddb15be8c4293fc1e"
+  },
+  {
+   "id": "scroll_thumb",
+   "group": "control",
+   "file": "png/scroll_thumb.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_ScrollThumb",
+   "size": [
+    8,
+    24
+   ],
+   "png_size": [
+    16,
+    48
+   ],
+   "slice": [
+    0,
+    6,
+    0,
+    6
+   ],
+   "slice_uv": [
+    0.0,
+    0.25,
+    0.0,
+    0.25
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "bfed5e08e93f487bc0ddf9e240c0ed874e74cb7e"
+  },
+  {
+   "id": "arrow_down",
+   "group": "control",
+   "file": "png/arrow_down.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_ArrowDown",
+   "size": [
+    12,
+    8
+   ],
+   "png_size": [
+    24,
+    16
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "e009d19a1bd8a83a4493c1598b07b382f4c74126"
+  },
+  {
+   "id": "close_normal",
+   "group": "control",
+   "file": "png/close_normal.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_CloseNormal",
+   "size": [
+    24,
+    24
+   ],
+   "png_size": [
+    48,
+    48
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "5b6a23644852a1dff97874ca968064202ec785f4"
+  },
+  {
+   "id": "close_hover",
+   "group": "control",
+   "file": "png/close_hover.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_CloseHover",
+   "size": [
+    24,
+    24
+   ],
+   "png_size": [
+    48,
+    48
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "1df2ce361448598d3b3d3567199cdd646e4c786c"
+  },
+  {
+   "id": "slot_normal",
+   "group": "slot",
+   "file": "png/slot_normal.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_SlotNormal",
+   "size": [
+    52,
+    52
+   ],
+   "png_size": [
+    104,
+    104
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "be96aeebd0e822466b0817062b52bb40875f34ee"
+  },
+  {
+   "id": "slot_empty",
+   "group": "slot",
+   "file": "png/slot_empty.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_SlotEmpty",
+   "size": [
+    52,
+    52
+   ],
+   "png_size": [
+    104,
+    104
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "fea113cd65206d2180d5f2725c33317ba427344a"
+  },
+  {
+   "id": "slot_line",
+   "group": "slot",
+   "file": "png/slot_line.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_SlotLine",
+   "size": [
+    52,
+    52
+   ],
+   "png_size": [
+    104,
+    104
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "a88816e630dea466ff2c55cb2c71b752b161b6e8"
+  },
+  {
+   "id": "slot_line_hover",
+   "group": "slot",
+   "file": "png/slot_line_hover.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_SlotLineHover",
+   "size": [
+    52,
+    52
+   ],
+   "png_size": [
+    104,
+    104
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "76fe5dbdcda47aae294bb9400b9b405dfa463f3d"
+  },
+  {
+   "id": "slot_line_pressed",
+   "group": "slot",
+   "file": "png/slot_line_pressed.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_SlotLinePressed",
+   "size": [
+    52,
+    52
+   ],
+   "png_size": [
+    104,
+    104
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "ccef031ac34d7eb6a0f803c4d3a0241598204020"
+  },
+  {
+   "id": "slot_active",
+   "group": "slot",
+   "file": "png/slot_active.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_SlotActive",
+   "size": [
+    72,
+    72
+   ],
+   "png_size": [
+    144,
+    144
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "e39fe2aeca05f3fc4644bf139b02287ec280dc7d"
+  },
+  {
+   "id": "slot_mask",
+   "group": "slot",
+   "file": "png/slot_mask.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_SlotMask",
+   "size": [
+    52,
+    52
+   ],
+   "png_size": [
+    104,
+    104
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "ca7d2d1317eb251db7886b2fa25f9b65446500fb"
+  },
+  {
+   "id": "bar_track_16",
+   "group": "bar",
+   "file": "png/bar_track_16.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_BarTrack16",
+   "size": [
+    32,
+    16
+   ],
+   "png_size": [
+    64,
+    32
+   ],
+   "slice": [
+    8,
+    0,
+    8,
+    0
+   ],
+   "slice_uv": [
+    0.25,
+    0.0,
+    0.25,
+    0.0
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "2211e9a63a47945805c885594d21851cc17700c9"
+  },
+  {
+   "id": "bar_fill_12_tint",
+   "group": "bar",
+   "file": "png/bar_fill_12_tint.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_BarFill12Tint",
+   "size": [
+    32,
+    12
+   ],
+   "png_size": [
+    64,
+    24
+   ],
+   "slice": [
+    6,
+    0,
+    6,
+    0
+   ],
+   "slice_uv": [
+    0.1875,
+    0.0,
+    0.1875,
+    0.0
+   ],
+   "tint": true,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "42319418824fab1a0460122880e92880d31d8043"
+  },
+  {
+   "id": "bar_track_10",
+   "group": "bar",
+   "file": "png/bar_track_10.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_BarTrack10",
+   "size": [
+    32,
+    10
+   ],
+   "png_size": [
+    64,
+    20
+   ],
+   "slice": [
+    5,
+    0,
+    5,
+    0
+   ],
+   "slice_uv": [
+    0.1562,
+    0.0,
+    0.1562,
+    0.0
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "e7479096e320a02a5b4f1d91e35887da9475b845"
+  },
+  {
+   "id": "bar_fill_6_tint",
+   "group": "bar",
+   "file": "png/bar_fill_6_tint.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_BarFill6Tint",
+   "size": [
+    32,
+    6
+   ],
+   "png_size": [
+    64,
+    12
+   ],
+   "slice": [
+    3,
+    0,
+    3,
+    0
+   ],
+   "slice_uv": [
+    0.0938,
+    0.0,
+    0.0938,
+    0.0
+   ],
+   "tint": true,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "3594adf61d678e1c896f5ef4d41f0d00a68a056b"
+  },
+  {
+   "id": "bar_track_6",
+   "group": "bar",
+   "file": "png/bar_track_6.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_BarTrack6",
+   "size": [
+    32,
+    6
+   ],
+   "png_size": [
+    64,
+    12
+   ],
+   "slice": [
+    3,
+    0,
+    3,
+    0
+   ],
+   "slice_uv": [
+    0.0938,
+    0.0,
+    0.0938,
+    0.0
+   ],
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "9a56c8909d9564c1a963402cc6b260e102ab15b3"
+  },
+  {
+   "id": "bar_fill_2_tint",
+   "group": "bar",
+   "file": "png/bar_fill_2_tint.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_BarFill2Tint",
+   "size": [
+    32,
+    2
+   ],
+   "png_size": [
+    64,
+    4
+   ],
+   "slice": [
+    1,
+    0,
+    1,
+    0
+   ],
+   "slice_uv": [
+    0.0312,
+    0.0,
+    0.0312,
+    0.0
+   ],
+   "tint": true,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "45441ef9769da457d342c6864a354122e66b391c"
+  },
+  {
+   "id": "bar_head",
+   "group": "bar",
+   "file": "png/bar_head.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_BarHead",
+   "size": [
+    12,
+    20
+   ],
+   "png_size": [
+    24,
+    40
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "c2a2079cb830573fdc9b69049daabad44e3ffc34"
+  },
+  {
+   "id": "ring_portrait_76",
+   "group": "ring",
+   "file": "png/ring_portrait_76.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_RingPortrait76",
+   "size": [
+    76,
+    76
+   ],
+   "png_size": [
+    152,
+    152
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "c49b7afec6caa4b259c0b460375152147fa31449"
+  },
+  {
+   "id": "ring_portrait_60",
+   "group": "ring",
+   "file": "png/ring_portrait_60.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_RingPortrait60",
+   "size": [
+    60,
+    60
+   ],
+   "png_size": [
+    120,
+    120
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "3b1568d3362d686bda9ee8f9adceffa678eadf83"
+  },
+  {
+   "id": "ring_portrait_40",
+   "group": "ring",
+   "file": "png/ring_portrait_40.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_RingPortrait40",
+   "size": [
+    40,
+    40
+   ],
+   "png_size": [
+    80,
+    80
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "b9697bd74d3cc4a8e3818f3086885f60776e3b34"
+  },
+  {
+   "id": "ring_minimap_196",
+   "group": "ring",
+   "file": "png/ring_minimap_196.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_RingMinimap196",
+   "size": [
+    196,
+    196
+   ],
+   "png_size": [
+    392,
+    392
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "face6b753a748777e3662b48471dcd2d70b30473"
+  },
+  {
+   "id": "ring_button_44",
+   "group": "ring",
+   "file": "png/ring_button_44.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_RingButton44",
+   "size": [
+    44,
+    44
+   ],
+   "png_size": [
+    88,
+    88
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "efe0e617d63a04238c6751ac08590082c4a284c9"
+  },
+  {
+   "id": "mask_disc",
+   "group": "ring",
+   "file": "png/mask_disc.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_MaskDisc",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "bcdbc8ccb5f4b04fa1cb3347887b6c225669e4c6"
+  },
+  {
+   "id": "ring_select_tint",
+   "group": "world",
+   "file": "png/ring_select_tint.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_RingSelectTint",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": true,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "57f110c2e5336b4d171e4d1630f611857d5fe3ae"
+  },
+  {
+   "id": "orn_finial",
+   "group": "ornament",
+   "file": "png/orn_finial.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_OrnFinial",
+   "size": [
+    18,
+    24
+   ],
+   "png_size": [
+    36,
+    48
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "72b090718a679392b360fcf8e9c18a38caa74f18"
+  },
+  {
+   "id": "orn_star",
+   "group": "ornament",
+   "file": "png/orn_star.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_OrnStar",
+   "size": [
+    16,
+    24
+   ],
+   "png_size": [
+    32,
+    48
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "19bf3fc33b65c5cef58bfcaa9691858ce12fd7fc"
+  },
+  {
+   "id": "orn_rule",
+   "group": "ornament",
+   "file": "png/orn_rule.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_OrnRule",
+   "size": [
+    320,
+    24
+   ],
+   "png_size": [
+    640,
+    48
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "41c8f3b4941de935016db2e1612e6d7bd6b82b6f"
+  },
+  {
+   "id": "orn_bullet",
+   "group": "ornament",
+   "file": "png/orn_bullet.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_OrnBullet",
+   "size": [
+    10,
+    10
+   ],
+   "png_size": [
+    20,
+    20
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "6d234562a8c9428938199608542b03130a3f9613"
+  },
+  {
+   "id": "badge_level",
+   "group": "ornament",
+   "file": "png/badge_level.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_BadgeLevel",
+   "size": [
+    30,
+    30
+   ],
+   "png_size": [
+    60,
+    60
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "720cd45ffbe1dbc1aa336a493473e6bb67a98c40"
+  },
+  {
+   "id": "bubble_tail",
+   "group": "plate",
+   "file": "png/bubble_tail.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_BubbleTail",
+   "size": [
+    16,
+    10
+   ],
+   "png_size": [
+    32,
+    20
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "9e06fd98e22efc24fe698e66d49e7382b38935a8"
+  },
+  {
+   "id": "pip_player",
+   "group": "pip",
+   "file": "png/pip_player.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PipPlayer",
+   "size": [
+    20,
+    24
+   ],
+   "png_size": [
+    40,
+    48
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "2135fc91f75d584d78d2b380ea525278b0c5ba84"
+  },
+  {
+   "id": "pip_party",
+   "group": "pip",
+   "file": "png/pip_party.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PipParty",
+   "size": [
+    12,
+    12
+   ],
+   "png_size": [
+    24,
+    24
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "27bf4bc42772f382d6b9e7e844549e7702ae475e"
+  },
+  {
+   "id": "pip_npc",
+   "group": "pip",
+   "file": "png/pip_npc.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PipNpc",
+   "size": [
+    12,
+    12
+   ],
+   "png_size": [
+    24,
+    24
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "9692c4bd9c8e5422a2d2c0a8ccf244b400a6079f"
+  },
+  {
+   "id": "pip_hostile",
+   "group": "pip",
+   "file": "png/pip_hostile.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PipHostile",
+   "size": [
+    12,
+    12
+   ],
+   "png_size": [
+    24,
+    24
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "2aa8a1e4fd508587aaa8a831f4f9e03d3d5fe8f0"
+  },
+  {
+   "id": "pip_service",
+   "group": "pip",
+   "file": "png/pip_service.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PipService",
+   "size": [
+    12,
+    12
+   ],
+   "png_size": [
+    24,
+    24
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "b9a6b119a59f7cb5b5b1a40be25fce1b2bcffb29"
+  },
+  {
+   "id": "pip_quest",
+   "group": "pip",
+   "file": "png/pip_quest.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PipQuest",
+   "size": [
+    14,
+    18
+   ],
+   "png_size": [
+    28,
+    36
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "febd67d4656ab68b28c4467c40d2685d26715cf6"
+  },
+  {
+   "id": "pip_viewpoint",
+   "group": "pip",
+   "file": "png/pip_viewpoint.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_PipViewpoint",
+   "size": [
+    16,
+    20
+   ],
+   "png_size": [
+    32,
+    40
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "ba70d236c3877a09c07fc358eeeb171d84d36ce1"
+  },
+  {
+   "id": "cursor_default",
+   "group": "pointer",
+   "file": "png/cursor_default.png",
+   "asset": "/Game/BrokenSky/UI/Kit/T_UI_CursorDefault",
+   "size": [
+    28,
+    32
+   ],
+   "png_size": [
+    56,
+    64
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": false,
+   "compression": "ui",
+   "sha1": "bd6a01ba7cb2ecdf0ef7bb57d1db0fc78f6f18e4"
+  },
+  {
+   "id": "icon_skill_strike",
+   "group": "icon",
+   "file": "png/icon_skill_strike.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillStrike",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "fdf0cb1a25cb07712de1650f3845313b17d6a78f"
+  },
+  {
+   "id": "icon_skill_cleave",
+   "group": "icon",
+   "file": "png/icon_skill_cleave.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillCleave",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0564d4449c4f04b88f07e7248fbdc9ea2946ba38"
+  },
+  {
+   "id": "icon_skill_guard",
+   "group": "icon",
+   "file": "png/icon_skill_guard.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillGuard",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "4a2eef9297db393275922d7b9d2323674e4e2410"
+  },
+  {
+   "id": "icon_skill_shield_bash",
+   "group": "icon",
+   "file": "png/icon_skill_shield_bash.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillShieldBash",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e2f3368caba58e453fe9c87ace8840ae873db012"
+  },
+  {
+   "id": "icon_skill_war_cry",
+   "group": "icon",
+   "file": "png/icon_skill_war_cry.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillWarCry",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "8b4e6dd3a10501d6619a35d00cba85f42e810874"
+  },
+  {
+   "id": "icon_skill_charge",
+   "group": "icon",
+   "file": "png/icon_skill_charge.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillCharge",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "6c4c12d33e06242bda9750c9fb3d74e20e4a7c93"
+  },
+  {
+   "id": "icon_skill_aimed_shot",
+   "group": "icon",
+   "file": "png/icon_skill_aimed_shot.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillAimedShot",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1967afcbd45dc8a6f26f8f78feaffb102e4bbd63"
+  },
+  {
+   "id": "icon_skill_volley",
+   "group": "icon",
+   "file": "png/icon_skill_volley.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillVolley",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "541019f0bd47801c2355e2ed68738a371f75ca9d"
+  },
+  {
+   "id": "icon_skill_keen_eye",
+   "group": "icon",
+   "file": "png/icon_skill_keen_eye.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillKeenEye",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "c565461d7ea4172258a2245b1099870669db5eaf"
+  },
+  {
+   "id": "icon_skill_fire_bolt",
+   "group": "icon",
+   "file": "png/icon_skill_fire_bolt.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillFireBolt",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3e128ba8c472c03bc0f0ffd5b099e3ba021edaf6"
+  },
+  {
+   "id": "icon_skill_frost_shard",
+   "group": "icon",
+   "file": "png/icon_skill_frost_shard.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillFrostShard",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5c978b9794c706b4272645584da096da998a7b2a"
+  },
+  {
+   "id": "icon_skill_lightning",
+   "group": "icon",
+   "file": "png/icon_skill_lightning.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillLightning",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b5ddf0eced33591fa40c6cedf11059b634a907c4"
+  },
+  {
+   "id": "icon_skill_rune_burst",
+   "group": "icon",
+   "file": "png/icon_skill_rune_burst.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillRuneBurst",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f88804038e8126c3bd69b54972ea89d72d696273"
+  },
+  {
+   "id": "icon_skill_blink",
+   "group": "icon",
+   "file": "png/icon_skill_blink.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillBlink",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "9c44cb764e43528ec1167157f82714484c3e59aa"
+  },
+  {
+   "id": "icon_skill_ward",
+   "group": "icon",
+   "file": "png/icon_skill_ward.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillWard",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "24d2a67a8bc81671bc334c2e5547ad1c8fb734b5"
+  },
+  {
+   "id": "icon_skill_mend",
+   "group": "icon",
+   "file": "png/icon_skill_mend.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillMend",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b800e0f5245da3185d749a6320bf3a429cad2938"
+  },
+  {
+   "id": "icon_skill_renewal",
+   "group": "icon",
+   "file": "png/icon_skill_renewal.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillRenewal",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "21a8110e8eb68b3c9bec8e52da80e45ad87a1a1b"
+  },
+  {
+   "id": "icon_skill_light_touch",
+   "group": "icon",
+   "file": "png/icon_skill_light_touch.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillLightTouch",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1251bcfa9b20fc80819f8017ab8d2f765dd865ba"
+  },
+  {
+   "id": "icon_skill_entangle",
+   "group": "icon",
+   "file": "png/icon_skill_entangle.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillEntangle",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a20b77fb7522dab5b73b96cba180d5a700b67aaf"
+  },
+  {
+   "id": "icon_skill_swift_step",
+   "group": "icon",
+   "file": "png/icon_skill_swift_step.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillSwiftStep",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "23730c5a9d34d281eb2a1aa96be4cccbea0cbc4c"
+  },
+  {
+   "id": "icon_skill_rest",
+   "group": "icon",
+   "file": "png/icon_skill_rest.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillRest",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5bfe3f3d9fbdd7cfdeb6b8b6501bc1a65f0236be"
+  },
+  {
+   "id": "icon_skill_bandage",
+   "group": "icon",
+   "file": "png/icon_skill_bandage.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillBandage",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f4e4f4ebbf066889bfc5f6941084a2620fded6ce"
+  },
+  {
+   "id": "icon_skill_return_home",
+   "group": "icon",
+   "file": "png/icon_skill_return_home.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillReturnHome",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "be5a2799db07cf25422df75bcadcdb04cfe376cb"
+  },
+  {
+   "id": "icon_item_potion_red",
+   "group": "icon",
+   "file": "png/icon_item_potion_red.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemPotionRed",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e2108c972c27c2553d6b2dbc9345a1a3a06a6257"
+  },
+  {
+   "id": "icon_item_potion_blue",
+   "group": "icon",
+   "file": "png/icon_item_potion_blue.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemPotionBlue",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2f10556d13bdf9a673b626f2caafd5b17b63585e"
+  },
+  {
+   "id": "icon_item_bread",
+   "group": "icon",
+   "file": "png/icon_item_bread.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBread",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "06c44367265efe1c1fd2c2af44361474317ca0f7"
+  },
+  {
+   "id": "icon_item_cheese",
+   "group": "icon",
+   "file": "png/icon_item_cheese.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCheese",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "c7fdb051ec7f21014bf5e1d5a4035f23832e4d6e"
+  },
+  {
+   "id": "icon_item_sword",
+   "group": "icon",
+   "file": "png/icon_item_sword.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemSword",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f13e6013bb9e398a1f4f220ff7e170be7de66fec"
+  },
+  {
+   "id": "icon_item_bow",
+   "group": "icon",
+   "file": "png/icon_item_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "299dd5cd4e00e55c6f17302ca89d6c5f8dee6cef"
+  },
+  {
+   "id": "icon_item_staff",
+   "group": "icon",
+   "file": "png/icon_item_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "127bc533a88c9cef6fae4455a46d8c81d817fc6f"
+  },
+  {
+   "id": "icon_item_breastplate",
+   "group": "icon",
+   "file": "png/icon_item_breastplate.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBreastplate",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "eb0d656451706a59e2c9c73ceabef68b85aecdf6"
+  },
+  {
+   "id": "icon_ui_bag",
+   "group": "icon",
+   "file": "png/icon_ui_bag.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiBag",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "7e2bd4270caf019b693ab831178b10b66b8a6c9d"
+  },
+  {
+   "id": "icon_ui_character",
+   "group": "icon",
+   "file": "png/icon_ui_character.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiCharacter",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "8dac0fabd3313f595908d2108da48308b3dabf43"
+  },
+  {
+   "id": "icon_ui_quests",
+   "group": "icon",
+   "file": "png/icon_ui_quests.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiQuests",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3ce848c2642eed616397d26a7832940f7192115b"
+  },
+  {
+   "id": "icon_ui_map",
+   "group": "icon",
+   "file": "png/icon_ui_map.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiMap",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "78661818ed165c27dbc3cbd04cda45950f1e9d53"
+  },
+  {
+   "id": "icon_ui_settings",
+   "group": "icon",
+   "file": "png/icon_ui_settings.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiSettings",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "97ba09a18ba1924b362c822695d43d310417f65d"
+  },
+  {
+   "id": "icon_ui_mount",
+   "group": "icon",
+   "file": "png/icon_ui_mount.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiMount",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "944b49c3186f578c15d1363d3b256d9efda36aa4"
+  },
+  {
+   "id": "icon_ui_glider",
+   "group": "icon",
+   "file": "png/icon_ui_glider.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiGlider",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "004b19721230eb6107c1bdb3aa9d0b4aa4805edb"
+  },
+  {
+   "id": "icon_ui_coins",
+   "group": "icon",
+   "file": "png/icon_ui_coins.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiCoins",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "82f95f8533c66a4ff5e81e9fd1e3feabeb4eafe9"
+  },
+  {
+   "id": "icon_ui_trainer",
+   "group": "icon",
+   "file": "png/icon_ui_trainer.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiTrainer",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "541602b9d6fff40f9f97112041e4ede5f36aae87"
+  },
+  {
+   "id": "icon_ui_guild",
+   "group": "icon",
+   "file": "png/icon_ui_guild.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiGuild",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5e0ca704375c956d850e5a75703a90417557bd00"
+  },
+  {
+   "id": "icon_ui_book",
+   "group": "icon",
+   "file": "png/icon_ui_book.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiBook",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "85f8e6ed6769b4c3470721ca88341774066086ad"
+  },
+  {
+   "id": "icon_skill_attack",
+   "group": "icon",
+   "file": "png/icon_skill_attack.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillAttack",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e81501735e0490d77700bd1158ecbe5e7755ae02"
+  },
+  {
+   "id": "icon_ui_mail",
+   "group": "icon",
+   "file": "png/icon_ui_mail.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiMail",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "6aafec76e1f6cbbbff65c6d14780b545b84f000c"
+  },
+  {
+   "id": "icon_ui_viewpoint",
+   "group": "icon",
+   "file": "png/icon_ui_viewpoint.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiViewpoint",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5be07340eb396d58a36737f392fe0ca32c88d581"
+  },
+  {
+   "id": "icon_ui_inn",
+   "group": "icon",
+   "file": "png/icon_ui_inn.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconUiInn",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1c56abf506c73d8383378638b9426124787db148"
+  },
+  {
+   "id": "marker_quest_available",
+   "group": "object",
+   "file": "png/marker_quest_available.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerQuestAvailable",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "50545853c3e2f958ff4da282d3374a1f34227b07"
+  },
+  {
+   "id": "marker_quest_turnin",
+   "group": "object",
+   "file": "png/marker_quest_turnin.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerQuestTurnin",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b0df72e55cf3dc5dfaae7672b6d556e1b0fcd991"
+  },
+  {
+   "id": "marker_quest_available_map",
+   "group": "object",
+   "file": "png/marker_quest_available_map.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerQuestAvailableMap",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "c2e5dfb1a16a790c95e7beec1854757ba2337fbb"
+  },
+  {
+   "id": "marker_quest_turnin_map",
+   "group": "object",
+   "file": "png/marker_quest_turnin_map.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerQuestTurninMap",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5ce56dbfbc53b06fb9f7895dc15f68027bc82721"
+  },
+  {
+   "id": "marker_quest_inactive",
+   "group": "object",
+   "file": "png/marker_quest_inactive.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerQuestInactive",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "34b4a17f18be8457b55c9ec66ad468fecf1f644d"
+  },
+  {
+   "id": "marker_quest_step",
+   "group": "object",
+   "file": "png/marker_quest_step.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerQuestStep",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b44afd05b52e5203ca0d60bd236c96609e386439"
+  },
+  {
+   "id": "marker_quest_later",
+   "group": "object",
+   "file": "png/marker_quest_later.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerQuestLater",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f9a77b1aa0fc4c234f1de8b42337dd22c8745947"
+  },
+  {
+   "id": "marker_runestone_blue",
+   "group": "object",
+   "file": "png/marker_runestone_blue.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerRunestoneBlue",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0e94a08f5a4d92946c25cf180f09059d01a42dd7"
+  },
+  {
+   "id": "marker_service_travel",
+   "group": "object",
+   "file": "png/marker_service_travel.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerServiceTravel",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "58106d3ca7fd2029e431a2c6b09a377ef4231179"
+  },
+  {
+   "id": "marker_service_runestone",
+   "group": "object",
+   "file": "png/marker_service_runestone.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerServiceRunestone",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "83d036f8c13a1c3ff976aca61414d37533ec9a51"
+  },
+  {
+   "id": "marker_glint",
+   "group": "object",
+   "file": "png/marker_glint.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerGlint",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "05e66907465f1b7fd33335730e7c191cd6d9f5a0"
+  },
+  {
+   "id": "pip_quest_gem",
+   "group": "object",
+   "file": "png/pip_quest_gem.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_PipQuestGem",
+   "size": [
+    22,
+    22
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "dbf074bd98f9c535cf1b42687ebc1e2a1779f8e3"
+  },
+  {
+   "id": "marker_service_trader",
+   "group": "object",
+   "file": "png/marker_service_trader.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerServiceTrader",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "c861e5914fcf6bb17fb08d2fc91a6ff71783553a"
+  },
+  {
+   "id": "marker_service_trainer",
+   "group": "object",
+   "file": "png/marker_service_trainer.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerServiceTrainer",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0309114b6a28e47393d0647aeb3ef62ea55683a4"
+  },
+  {
+   "id": "marker_service_guild",
+   "group": "object",
+   "file": "png/marker_service_guild.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_MarkerServiceGuild",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e6d5d92486cd362e0f1b0462e72182967e434095"
+  },
+  {
+   "id": "coin_gold",
+   "group": "object",
+   "file": "png/coin_gold.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_CoinGold",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "27e7867943939a921e2eb07cfcadd66ce014f66b"
+  },
+  {
+   "id": "coin_silver",
+   "group": "object",
+   "file": "png/coin_silver.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_CoinSilver",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3cc7e0995ca8c90203421ca9fa0c74b4d3fa4ee0"
+  },
+  {
+   "id": "coin_copper",
+   "group": "object",
+   "file": "png/coin_copper.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_CoinCopper",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "102b8f03ccd17c80f06368ef2dc9104e94f879ed"
+  },
+  {
+   "id": "coin_heap",
+   "group": "object",
+   "file": "png/coin_heap.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_CoinHeap",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f3efb924f06e7b81fceac1961a38b140a7469c8b"
+  },
+  {
+   "id": "crest_blade",
+   "group": "object",
+   "file": "png/crest_blade.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_CrestBlade",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0061ec79bf14050013ffde8be591a298149501c2"
+  },
+  {
+   "id": "crest_bow",
+   "group": "object",
+   "file": "png/crest_bow.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_CrestBow",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "39e1d05fbb0eadae4af78d74743bf5853bf7ade0"
+  },
+  {
+   "id": "crest_staff",
+   "group": "object",
+   "file": "png/crest_staff.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_CrestStaff",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1850ce3f85eaac7da121808202bb19ab0d96c757"
+  },
+  {
+   "id": "crest_leaf",
+   "group": "object",
+   "file": "png/crest_leaf.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_CrestLeaf",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "080c44ba87c19a52cb52157984f0014e2ef0d0cd"
+  },
+  {
+   "id": "orn_laurel",
+   "group": "object",
+   "file": "png/orn_laurel.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_OrnLaurel",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f10ef7dba6461a6f1a6c47e7733c54d53c753cfc"
+  },
+  {
+   "id": "icon_lock",
+   "group": "object",
+   "file": "png/icon_lock.png",
+   "asset": "/Game/BrokenSky/UI/Objects/T_UI_IconLock",
+   "size": [
+    256,
+    256
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "6a874c0c248b89332ea4c92770d1c25ad585ff41"
+  },
+  {
+   "id": "logo_title",
+   "group": "logo",
+   "file": "png/logo_title.png",
+   "asset": "/Game/BrokenSky/UI/Title/T_UI_LogoTitle",
+   "size": [
+    2064,
+    517
+   ],
+   "png_size": [
+    2064,
+    517
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "41ee0ee52a45725b481cf19c77f44a8f02d90688"
+  },
+  {
+   "id": "portrait_light_elf_m",
+   "group": "portrait",
+   "file": "png/portrait_light_elf_m.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitLightElfM",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "42d9a20bffbe15524666f7c3a98e3278462ed5f7"
+  },
+  {
+   "id": "portrait_light_elf_f",
+   "group": "portrait",
+   "file": "png/portrait_light_elf_f.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitLightElfF",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "294ebc44dad35419f5332307740fc7dc0198f36b"
+  },
+  {
+   "id": "portrait_dark_elf_m",
+   "group": "portrait",
+   "file": "png/portrait_dark_elf_m.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitDarkElfM",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2f1bcb4a2761c910c59e20a3172d31e63c92ac24"
+  },
+  {
+   "id": "portrait_dark_elf_f",
+   "group": "portrait",
+   "file": "png/portrait_dark_elf_f.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitDarkElfF",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "078b2fa50e625c6656436cb0ea3247068709df06"
+  },
+  {
+   "id": "portrait_human_m",
+   "group": "portrait",
+   "file": "png/portrait_human_m.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitHumanM",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "9cfade7b7927d6e0a7e0109c1c7cb3b718bb59b5"
+  },
+  {
+   "id": "portrait_human_f",
+   "group": "portrait",
+   "file": "png/portrait_human_f.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitHumanF",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2c798404e0c0586e10b84d8fb7592c96656da491"
+  },
+  {
+   "id": "portrait_orc_m",
+   "group": "portrait",
+   "file": "png/portrait_orc_m.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitOrcM",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b0642e875b4926d9201533b4b58042b0b3355045"
+  },
+  {
+   "id": "portrait_orc_f",
+   "group": "portrait",
+   "file": "png/portrait_orc_f.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitOrcF",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "c2e4953b16732af01473d581f9d718fdfe10da02"
+  },
+  {
+   "id": "portrait_draconid_m",
+   "group": "portrait",
+   "file": "png/portrait_draconid_m.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitDraconidM",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f41f962c45a4c0a893c09131ce2a7dce13c66dca"
+  },
+  {
+   "id": "portrait_draconid_f",
+   "group": "portrait",
+   "file": "png/portrait_draconid_f.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitDraconidF",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "172176ab97c9ef701fa1cb81b4a899379f701902"
+  },
+  {
+   "id": "portrait_warpig_m",
+   "group": "portrait",
+   "file": "png/portrait_warpig_m.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitWarpigM",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0b6ef2c0980e3e58a821988bb58319442959fa58"
+  },
+  {
+   "id": "portrait_warpig_f",
+   "group": "portrait",
+   "file": "png/portrait_warpig_f.png",
+   "asset": "/Game/BrokenSky/UI/Portraits/T_UI_PortraitWarpigF",
+   "size": [
+    512,
+    512
+   ],
+   "png_size": [
+    512,
+    512
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "333b0cf0a9f63a05caf43a39ec0bbd8e9558b8cd"
+  },
+  {
+   "id": "zone_map",
+   "group": "map",
+   "file": "png/zone_map.png",
+   "asset": "/Game/BrokenSky/UI/Map/T_UI_ZoneMap",
+   "size": [
+    8192,
+    4096
+   ],
+   "png_size": [
+    8192,
+    4096
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2339d7c9375cd09843f4a28376e1842e9aebd0d9"
+  },
+  {
+   "id": "icon_mount_riding_horse",
+   "group": "icon",
+   "file": "png/icon_mount_riding_horse.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconMountRidingHorse",
+   "size": [
+    46,
+    46
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "146b8508111f78d7f6b79682fe1ecf71fc155171"
+  },
+  {
+   "id": "icon_mount_white_stag",
+   "group": "icon",
+   "file": "png/icon_mount_white_stag.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconMountWhiteStag",
+   "size": [
+    46,
+    46
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "8cee629d9669e074edbef56972d45649145962f9"
+  },
+  {
+   "id": "icon_mount_war_boar",
+   "group": "icon",
+   "file": "png/icon_mount_war_boar.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconMountWarBoar",
+   "size": [
+    46,
+    46
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "de162af35573482730d84cf69111b0df504f53d3"
+  },
+  {
+   "id": "icon_mount_wyrmling",
+   "group": "icon",
+   "file": "png/icon_mount_wyrmling.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconMountWyrmling",
+   "size": [
+    46,
+    46
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "10864f3604a9ec6db61305607c88a57590fd1fd8"
+  },
+  {
+   "id": "icon_mount_dusk_lizard",
+   "group": "icon",
+   "file": "png/icon_mount_dusk_lizard.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconMountDuskLizard",
+   "size": [
+    46,
+    46
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "d0b30aa6062b730afdefee16e014cfb0aade0b25"
+  },
+  {
+   "id": "icon_mount_rift_strider",
+   "group": "icon",
+   "file": "png/icon_mount_rift_strider.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconMountRiftStrider",
+   "size": [
+    46,
+    46
+   ],
+   "png_size": [
+    256,
+    256
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "fec772512e3dc40a664cabd0fc1bbbb7d8e9f1f4"
+  },
+  {
+   "id": "icon_item_antler",
+   "group": "icon",
+   "file": "png/icon_item_antler.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemAntler",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5bb74a7bc51d2868ed2a470d302810d5914e4419"
+  },
+  {
+   "id": "icon_item_basket",
+   "group": "icon",
+   "file": "png/icon_item_basket.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBasket",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3479cbb906dabe9df48e59002309ec48ac3195d5"
+  },
+  {
+   "id": "icon_item_biscuit",
+   "group": "icon",
+   "file": "png/icon_item_biscuit.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBiscuit",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "38b3455f788567fb6519f5eb6ff6ab9d08b2e5f8"
+  },
+  {
+   "id": "icon_item_bowstring",
+   "group": "icon",
+   "file": "png/icon_item_bowstring.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBowstring",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "bfb3aa70b65f61c71e1dfdbf8017b4124035df66"
+  },
+  {
+   "id": "icon_item_bracers",
+   "group": "icon",
+   "file": "png/icon_item_bracers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBracers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "67181ba0809f041d0099d0083978c492aead1e1c"
+  },
+  {
+   "id": "icon_item_bundle",
+   "group": "icon",
+   "file": "png/icon_item_bundle.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBundle",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2496041f4c6075e860b3fb0308c202bb441b7176"
+  },
+  {
+   "id": "icon_item_charm",
+   "group": "icon",
+   "file": "png/icon_item_charm.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCharm",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "54e418d4ad8e11ff707c75038fe5422e46ddbbe6"
+  },
+  {
+   "id": "icon_item_cider",
+   "group": "icon",
+   "file": "png/icon_item_cider.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCider",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a68148ac0e0354fd253e6740f32a6fe2732b300d"
+  },
+  {
+   "id": "icon_item_cloak",
+   "group": "icon",
+   "file": "png/icon_item_cloak.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCloak",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b1433c2f2eb3dcdf38f2a79f0ef250ea93bf76fb"
+  },
+  {
+   "id": "icon_item_coin",
+   "group": "icon",
+   "file": "png/icon_item_coin.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCoin",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "bf12cc4397d3addcce24c49e630386250e0cd741"
+  },
+  {
+   "id": "icon_item_crate",
+   "group": "icon",
+   "file": "png/icon_item_crate.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCrate",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "29b183e774adeb98be3619fa933bab0d32b4b56c"
+  },
+  {
+   "id": "icon_item_gloves",
+   "group": "icon",
+   "file": "png/icon_item_gloves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemGloves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "401a5425a3183015fd3c9b4fdfaaa1a1ef51eb49"
+  },
+  {
+   "id": "icon_item_hide",
+   "group": "icon",
+   "file": "png/icon_item_hide.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemHide",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "35572dbda143d343a32de236647f85280c38677d"
+  },
+  {
+   "id": "icon_item_honeycake",
+   "group": "icon",
+   "file": "png/icon_item_honeycake.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemHoneycake",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3bf1cbc815fcb01a8508a818d867a2ee5f713d58"
+  },
+  {
+   "id": "icon_item_knives",
+   "group": "icon",
+   "file": "png/icon_item_knives.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemKnives",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "134566b20737cf6d19d2b3603286bc52c7020f28"
+  },
+  {
+   "id": "icon_item_lamp_oil",
+   "group": "icon",
+   "file": "png/icon_item_lamp_oil.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemLampOil",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "594a1dfaad231240a485e55b7dd371dd1ca59bc1"
+  },
+  {
+   "id": "icon_item_lantern",
+   "group": "icon",
+   "file": "png/icon_item_lantern.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemLantern",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "8838c1aeac0c55f96afa022a7c7c2cbba32b16f7"
+  },
+  {
+   "id": "icon_item_lens",
+   "group": "icon",
+   "file": "png/icon_item_lens.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemLens",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "d033693b814c6d65d74cea275f01709c5ddb9108"
+  },
+  {
+   "id": "icon_item_pear",
+   "group": "icon",
+   "file": "png/icon_item_pear.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemPear",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "858e39e555969e65b4152aa825e1783ee9808765"
+  },
+  {
+   "id": "icon_item_pendant",
+   "group": "icon",
+   "file": "png/icon_item_pendant.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemPendant",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "78e95b51cdd0f9e4ee7b4387715eb5c7f9195b62"
+  },
+  {
+   "id": "icon_item_scale",
+   "group": "icon",
+   "file": "png/icon_item_scale.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemScale",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "d8886a560527c338a16f6e44f910affc4489387e"
+  },
+  {
+   "id": "icon_item_shield",
+   "group": "icon",
+   "file": "png/icon_item_shield.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemShield",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3e9d9de96c93a2d427ccae2d47eb3d0d6939422f"
+  },
+  {
+   "id": "icon_item_sky_shard",
+   "group": "icon",
+   "file": "png/icon_item_sky_shard.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemSkyShard",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "56ff90473c158e50a2aaa0049390261720a6430c"
+  },
+  {
+   "id": "icon_item_stew",
+   "group": "icon",
+   "file": "png/icon_item_stew.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemStew",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "06a7aaf88cb277f2ae62b636480d039fe780540b"
+  },
+  {
+   "id": "icon_item_tabard",
+   "group": "icon",
+   "file": "png/icon_item_tabard.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTabard",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f0509d8ab1faade52924661e3f268230e17a9868"
+  },
+  {
+   "id": "icon_item_taper",
+   "group": "icon",
+   "file": "png/icon_item_taper.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTaper",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "baa2f40418da79ea605e00ff0ba62b5dba11686d"
+  },
+  {
+   "id": "icon_item_tea",
+   "group": "icon",
+   "file": "png/icon_item_tea.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTea",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "d081f47b0ff574af7ea495ae48e0632862313181"
+  },
+  {
+   "id": "icon_item_tusk",
+   "group": "icon",
+   "file": "png/icon_item_tusk.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTusk",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "178d1a88dbab3b9debc9eab8aaf9e1b84b6f4792"
+  },
+  {
+   "id": "icon_item_whetstone",
+   "group": "icon",
+   "file": "png/icon_item_whetstone.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWhetstone",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "7d5d83a5bcccdf73b0e753a47f8f64a7c943511d"
+  },
+  {
+   "id": "icon_skill_drawn_shot",
+   "group": "icon",
+   "file": "png/icon_skill_drawn_shot.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillDrawnShot",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e07e48a2b7bb3c63813d0f95f4a9c36034cec215"
+  },
+  {
+   "id": "icon_skill_ringing_blow",
+   "group": "icon",
+   "file": "png/icon_skill_ringing_blow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillRingingBlow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "309ced5f2b6de86905eaea3ac16dfd6c16722f56"
+  },
+  {
+   "id": "icon_skill_six_cuts",
+   "group": "icon",
+   "file": "png/icon_skill_six_cuts.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconSkillSixCuts",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "7d4ddaae3f13edbff505cb673f22732d67e1ea97"
+  },
+  {
+   "id": "logo_woo_g",
+   "group": "logo",
+   "file": "png/logo_woo_g.png",
+   "asset": "/Game/BrokenSky/UI/Title/T_UI_LogoWooG",
+   "size": [
+    2048,
+    1444
+   ],
+   "png_size": [
+    2048,
+    1444
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "08dcc3c9d51259aea2212337ffb180f9bf6611ba"
+  },
+  {
+   "id": "logo_woo_a",
+   "group": "logo",
+   "file": "png/logo_woo_a.png",
+   "asset": "/Game/BrokenSky/UI/Title/T_UI_LogoWooA",
+   "size": [
+    2048,
+    1285
+   ],
+   "png_size": [
+    2048,
+    1285
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "91889c868b98978a3828035c94ab3a7ca7ec343e"
+  },
+  {
+   "id": "mark_woo_g",
+   "group": "logo",
+   "file": "png/mark_woo_g.png",
+   "asset": "/Game/BrokenSky/UI/Title/T_UI_MarkWooG",
+   "size": [
+    512,
+    185
+   ],
+   "png_size": [
+    512,
+    185
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": true,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2015774432389f24f2ddef2e24222210adb4de7d"
+  },
+  {
+   "id": "mark_woo_a",
+   "group": "logo",
+   "file": "png/mark_woo_a.png",
+   "asset": "/Game/BrokenSky/UI/Title/T_UI_MarkWooA",
+   "size": [
+    512,
+    189
+   ],
+   "png_size": [
+    512,
+    189
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": true,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e5d260afe4b4f82dea1638134a2f1a7442e66aca"
+  },
+  {
+   "id": "icon_item_chisel",
+   "group": "icon",
+   "file": "png/icon_item_chisel.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemChisel",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1cc50356b3caa4293b1b15531d508e6cbf2a2c23"
+  },
+  {
+   "id": "icon_item_core",
+   "group": "icon",
+   "file": "png/icon_item_core.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCore",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "409b69f50bcb142d3cf8d34c07351398cfe7aa51"
+  },
+  {
+   "id": "icon_item_runestone",
+   "group": "icon",
+   "file": "png/icon_item_runestone.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRunestone",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "6b2d1a6a4536e084c68c1c5ef0aedb12b341789e"
+  },
+  {
+   "id": "icon_item_tail",
+   "group": "icon",
+   "file": "png/icon_item_tail.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTail",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e1d0c3ff6b92a8473da72f9c5d9ffc44ef9aef0b"
+  },
+  {
+   "id": "icon_creature_lamb",
+   "group": "icon",
+   "file": "png/icon_creature_lamb.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconCreatureLamb",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "632c7ed27faf9ca0ac077b171b3542a6f5091935"
+  },
+  {
+   "id": "icon_item_watchmans_sword",
+   "group": "icon",
+   "file": "png/icon_item_watchmans_sword.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWatchmansSword",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "afd297bf71f44b43cdb4b61a6f996c336c1e0eed"
+  },
+  {
+   "id": "icon_item_drovers_sword",
+   "group": "icon",
+   "file": "png/icon_item_drovers_sword.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDroversSword",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "adb0efd0999baca16b9f365fefde52d947d3ca9a"
+  },
+  {
+   "id": "icon_item_woodsmans_cleaver",
+   "group": "icon",
+   "file": "png/icon_item_woodsmans_cleaver.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWoodsmansCleaver",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1dfbb7c0d583d347eeacb1cbc9fce78723760096"
+  },
+  {
+   "id": "icon_item_roadwardens_sword",
+   "group": "icon",
+   "file": "png/icon_item_roadwardens_sword.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRoadwardensSword",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f8bd88e3eb74cc57c5694d0c86390ae86c97e7aa"
+  },
+  {
+   "id": "icon_item_rimside_sabre",
+   "group": "icon",
+   "file": "png/icon_item_rimside_sabre.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRimsideSabre",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "6be2ad13611fe5b9737706a4734306cdbe39a31e"
+  },
+  {
+   "id": "icon_item_leafblade_sword",
+   "group": "icon",
+   "file": "png/icon_item_leafblade_sword.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemLeafbladeSword",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "40dc1b4b629e41a467c01af4de15c01a0703bd04"
+  },
+  {
+   "id": "icon_item_smiths_sword",
+   "group": "icon",
+   "file": "png/icon_item_smiths_sword.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemSmithsSword",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "6ddd4cf94b0af1ede75a4f6b98a506ca64719927"
+  },
+  {
+   "id": "icon_item_pale_crescent_sword",
+   "group": "icon",
+   "file": "png/icon_item_pale_crescent_sword.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemPaleCrescentSword",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "63aa8a0226898031fe50308e9a0848ae04b4043b"
+  },
+  {
+   "id": "icon_item_sunburst_blade",
+   "group": "icon",
+   "file": "png/icon_item_sunburst_blade.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemSunburstBlade",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "bd0c298534224278daae9ab0eb4f583cfff82cdd"
+  },
+  {
+   "id": "icon_item_cloudguard_blade",
+   "group": "icon",
+   "file": "png/icon_item_cloudguard_blade.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCloudguardBlade",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b725a7bf46bf737d3204726de038831a860e23ce"
+  },
+  {
+   "id": "icon_item_vinewrought_sabre",
+   "group": "icon",
+   "file": "png/icon_item_vinewrought_sabre.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemVinewroughtSabre",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "c1e169219e84188aee8ac6165c428213c11ae0e2"
+  },
+  {
+   "id": "icon_item_runering_sword",
+   "group": "icon",
+   "file": "png/icon_item_runering_sword.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRuneringSword",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "08d7b0ddd3cda5b39be2284d5940f13110d1df81"
+  },
+  {
+   "id": "icon_item_wyrmblood_blade",
+   "group": "icon",
+   "file": "png/icon_item_wyrmblood_blade.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWyrmbloodBlade",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0a7f89ba891a117932dac8bb057dfa86b8d33d8b"
+  },
+  {
+   "id": "icon_item_gilded_lion_blade",
+   "group": "icon",
+   "file": "png/icon_item_gilded_lion_blade.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemGildedLionBlade",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "ba6e4037cbb26952c264b0aebc63c73e8178342a"
+  },
+  {
+   "id": "icon_item_duskpinion_sword",
+   "group": "icon",
+   "file": "png/icon_item_duskpinion_sword.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDuskpinionSword",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0b77bad387a9940232aa61d4c39ac60e7c289ea8"
+  },
+  {
+   "id": "icon_item_bonecoral_blade",
+   "group": "icon",
+   "file": "png/icon_item_bonecoral_blade.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBonecoralBlade",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1957023cd254a017746b7539ea1fabd8ec0bb00c"
+  },
+  {
+   "id": "icon_item_emberwing_blade",
+   "group": "icon",
+   "file": "png/icon_item_emberwing_blade.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemEmberwingBlade",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "7fab7b51a4055e024e6e1518feff03817bdc60b7"
+  },
+  {
+   "id": "icon_item_ashhorn_sword",
+   "group": "icon",
+   "file": "png/icon_item_ashhorn_sword.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemAshhornSword",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0f4c97825eaece1a5b0cce643da7e363f82e8c46"
+  },
+  {
+   "id": "icon_item_ashwood_bow",
+   "group": "icon",
+   "file": "png/icon_item_ashwood_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemAshwoodBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5f57453db135d8bcec1b2f25497a4161542fab7d"
+  },
+  {
+   "id": "icon_item_painted_bow",
+   "group": "icon",
+   "file": "png/icon_item_painted_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemPaintedBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "fa815011e1574730f1b64bba2f2ea0bfa71b5792"
+  },
+  {
+   "id": "icon_item_hunters_bow",
+   "group": "icon",
+   "file": "png/icon_item_hunters_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemHuntersBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "8409ffd60174b336dddd8b572d0c97e830cf5801"
+  },
+  {
+   "id": "icon_item_hornback_bow",
+   "group": "icon",
+   "file": "png/icon_item_hornback_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemHornbackBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "8b8e9e7dde88630d77e304fa08c2dcbb64658871"
+  },
+  {
+   "id": "icon_item_willow_bow",
+   "group": "icon",
+   "file": "png/icon_item_willow_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWillowBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "51c04cfd1bf1af31acf0ee664d185d751c56f4b4"
+  },
+  {
+   "id": "icon_item_coilsnake_bow",
+   "group": "icon",
+   "file": "png/icon_item_coilsnake_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCoilsnakeBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "9a08cd7a75c0252d7d786004d523f3f002f70063"
+  },
+  {
+   "id": "icon_item_shardglass_bow",
+   "group": "icon",
+   "file": "png/icon_item_shardglass_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemShardglassBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5c06d282606c8f3d907b297ee650f598a1253934"
+  },
+  {
+   "id": "icon_item_livebough_bow",
+   "group": "icon",
+   "file": "png/icon_item_livebough_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemLiveboughBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "8907f2cbd6f8914021473eaf69147122b4f3c2b9"
+  },
+  {
+   "id": "icon_item_blackgold_bow",
+   "group": "icon",
+   "file": "png/icon_item_blackgold_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBlackgoldBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "6036e306f32c3a7a78573e875b02b1d349fb6216"
+  },
+  {
+   "id": "icon_item_whitestag_bow",
+   "group": "icon",
+   "file": "png/icon_item_whitestag_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWhitestagBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "68808eff7d434972c157746bc8e8dbd598915189"
+  },
+  {
+   "id": "icon_item_ashhorn_bow",
+   "group": "icon",
+   "file": "png/icon_item_ashhorn_bow.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemAshhornBow",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "4164a50dab8bf534453f9653908763c87d66a29c"
+  },
+  {
+   "id": "icon_item_needle_daggers",
+   "group": "icon",
+   "file": "png/icon_item_needle_daggers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemNeedleDaggers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "ffad398e3840500173796b378f466649d96fedd7"
+  },
+  {
+   "id": "icon_item_ringhook_knives",
+   "group": "icon",
+   "file": "png/icon_item_ringhook_knives.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRinghookKnives",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a3f540de7cd74920676d48b4a5a0fdba8c7616ab"
+  },
+  {
+   "id": "icon_item_shellguard_daggers",
+   "group": "icon",
+   "file": "png/icon_item_shellguard_daggers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemShellguardDaggers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "455af469ffc7d60c6eca9ba5cf948ddc86c6cadd"
+  },
+  {
+   "id": "icon_item_rippled_daggers",
+   "group": "icon",
+   "file": "png/icon_item_rippled_daggers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRippledDaggers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b9028292f1b667d625a07c9c28e121b8f0e0ad64"
+  },
+  {
+   "id": "icon_item_duskleaf_daggers",
+   "group": "icon",
+   "file": "png/icon_item_duskleaf_daggers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDuskleafDaggers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "97928ebc37a589c161e2fb44359de1978dfb338e"
+  },
+  {
+   "id": "icon_item_starsickle_knives",
+   "group": "icon",
+   "file": "png/icon_item_starsickle_knives.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemStarsickleKnives",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "970fb40eb158cef4f2e02d61d28ba47c84406888"
+  },
+  {
+   "id": "icon_item_scorpion_tail_daggers",
+   "group": "icon",
+   "file": "png/icon_item_scorpion_tail_daggers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemScorpionTailDaggers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1f2bfdef834aaa5471459d21e94bed2916511d82"
+  },
+  {
+   "id": "icon_item_hummingbird_daggers",
+   "group": "icon",
+   "file": "png/icon_item_hummingbird_daggers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemHummingbirdDaggers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1aef53fcc878f4ac345983518098d5d852c039bc"
+  },
+  {
+   "id": "icon_item_nightrose_daggers",
+   "group": "icon",
+   "file": "png/icon_item_nightrose_daggers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemNightroseDaggers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "808583e4c2ae3663de05b8a227da4b23b83ad6da"
+  },
+  {
+   "id": "icon_item_tigerstripe_daggers",
+   "group": "icon",
+   "file": "png/icon_item_tigerstripe_daggers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTigerstripeDaggers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "db9cde7035de7e58908a7ad6e38db1e687289127"
+  },
+  {
+   "id": "icon_item_emberwing_knives",
+   "group": "icon",
+   "file": "png/icon_item_emberwing_knives.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemEmberwingKnives",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e5b750db34434514403669a0666f30233685c54e"
+  },
+  {
+   "id": "icon_item_ashhorn_knives",
+   "group": "icon",
+   "file": "png/icon_item_ashhorn_knives.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemAshhornKnives",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1bad7eb13cc999434d667dcb0f510e7b92bbe332"
+  },
+  {
+   "id": "icon_item_shardtip_staff",
+   "group": "icon",
+   "file": "png/icon_item_shardtip_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemShardtipStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "ee7d827402c906dbfafbd055d56afd4d9b6d0565"
+  },
+  {
+   "id": "icon_item_curlwood_crook",
+   "group": "icon",
+   "file": "png/icon_item_curlwood_crook.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCurlwoodCrook",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b8090c252af78752bf295d61c517f0b004396e3f"
+  },
+  {
+   "id": "icon_item_amethyst_root_staff",
+   "group": "icon",
+   "file": "png/icon_item_amethyst_root_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemAmethystRootStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "06f2d705b221db1d0d62f55e1f0f91a4a04058d3"
+  },
+  {
+   "id": "icon_item_ringed_ember_staff",
+   "group": "icon",
+   "file": "png/icon_item_ringed_ember_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRingedEmberStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a5709f832833eafe889af6a3d4ea7a2acd39bc17"
+  },
+  {
+   "id": "icon_item_birch_crescent_staff",
+   "group": "icon",
+   "file": "png/icon_item_birch_crescent_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBirchCrescentStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "c138b9f60ae2f34d19669287c63ae65cbf4e494b"
+  },
+  {
+   "id": "icon_item_cradled_orb_staff",
+   "group": "icon",
+   "file": "png/icon_item_cradled_orb_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCradledOrbStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e04f183194ad6944b9b1d5083efb78eb13558db0"
+  },
+  {
+   "id": "icon_item_tideorb_staff",
+   "group": "icon",
+   "file": "png/icon_item_tideorb_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTideorbStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1b6028cf03b3b004de5f7b78062d65351e08e053"
+  },
+  {
+   "id": "icon_item_dawnsun_staff",
+   "group": "icon",
+   "file": "png/icon_item_dawnsun_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDawnsunStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3011f58fe971766c50e2482eb76f61db81ca7d31"
+  },
+  {
+   "id": "icon_item_lilybud_staff",
+   "group": "icon",
+   "file": "png/icon_item_lilybud_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemLilybudStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "44b3c34280beebd626ec49b945dc872e764b05d7"
+  },
+  {
+   "id": "icon_item_green_serpent_staff",
+   "group": "icon",
+   "file": "png/icon_item_green_serpent_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemGreenSerpentStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "eb606325053124c2844dc7c9757865e289e85e52"
+  },
+  {
+   "id": "icon_item_frostbloom_staff",
+   "group": "icon",
+   "file": "png/icon_item_frostbloom_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemFrostbloomStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e40da98d7ac67a329570bdfc1d0c087afb239bef"
+  },
+  {
+   "id": "icon_item_thorned_eclipse_staff",
+   "group": "icon",
+   "file": "png/icon_item_thorned_eclipse_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemThornedEclipseStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "de096e4c5d2192109d050a91314dc2fa155921c7"
+  },
+  {
+   "id": "icon_item_spiralwind_staff",
+   "group": "icon",
+   "file": "png/icon_item_spiralwind_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemSpiralwindStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f631838d2fa0bd4680c506af9818d450fd08cffd"
+  },
+  {
+   "id": "icon_item_hourglass_lyre_staff",
+   "group": "icon",
+   "file": "png/icon_item_hourglass_lyre_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemHourglassLyreStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1385d836798936367299199755a88d61e9544eaa"
+  },
+  {
+   "id": "icon_item_ashhorn_staff",
+   "group": "icon",
+   "file": "png/icon_item_ashhorn_staff.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemAshhornStaff",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b23273b167318aadbd03b24caf694a456bcbf2d1"
+  },
+  {
+   "id": "icon_item_bannerhouse_sash",
+   "group": "icon",
+   "file": "png/icon_item_bannerhouse_sash.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBannerhouseSash",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "bee7527bf6a60a47dfeca944b5a7c2f0c32c8b63"
+  },
+  {
+   "id": "icon_item_copper_band",
+   "group": "icon",
+   "file": "png/icon_item_copper_band.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCopperBand",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "89b97dc2fbed3220e2f70336e234cd681f3a8a0b"
+  },
+  {
+   "id": "icon_item_crownwater_ring",
+   "group": "icon",
+   "file": "png/icon_item_crownwater_ring.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCrownwaterRing",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a9a28a88c66ff39858a4981d4e30ea6356e4b264"
+  },
+  {
+   "id": "icon_item_good_leather_belt",
+   "group": "icon",
+   "file": "png/icon_item_good_leather_belt.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemGoodLeatherBelt",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "836c4f9c88cc7cce8913a63abf5598cac607b408"
+  },
+  {
+   "id": "icon_item_lampbearers_girdle",
+   "group": "icon",
+   "file": "png/icon_item_lampbearers_girdle.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemLampbearersGirdle",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3b89b29bd07ba9a8e3c784ff9ea13cf85c938c57"
+  },
+  {
+   "id": "icon_item_lamplighters_torc",
+   "group": "icon",
+   "file": "png/icon_item_lamplighters_torc.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemLamplightersTorc",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b366206f37baa0f861d80edf7cc04d13415ab532"
+  },
+  {
+   "id": "icon_item_liftstone_pendant",
+   "group": "icon",
+   "file": "png/icon_item_liftstone_pendant.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemLiftstonePendant",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e80ef6e649c04fc9d9349cbd901cb96c6cb50051"
+  },
+  {
+   "id": "icon_item_milestone_ring",
+   "group": "icon",
+   "file": "png/icon_item_milestone_ring.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemMilestoneRing",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "9321268395e27ad46a43277ca002b7197ede172d"
+  },
+  {
+   "id": "icon_item_peddlers_lucky_knot",
+   "group": "icon",
+   "file": "png/icon_item_peddlers_lucky_knot.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemPeddlersLuckyKnot",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "05715afe9d77d25643835a8812381c36c34f2530"
+  },
+  {
+   "id": "icon_item_riftglass_ring",
+   "group": "icon",
+   "file": "png/icon_item_riftglass_ring.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRiftglassRing",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "26a184d7cc81c9fc99e745d7d8b7fd6b9cee8406"
+  },
+  {
+   "id": "icon_item_rimside_locket",
+   "group": "icon",
+   "file": "png/icon_item_rimside_locket.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRimsideLocket",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a10e66351a4b631cb8121777c670216ca1104c7a"
+  },
+  {
+   "id": "icon_item_setters_loupe",
+   "group": "icon",
+   "file": "png/icon_item_setters_loupe.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemSettersLoupe",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "109b6e21066755e20ffd6a166a430569bf4992dc"
+  },
+  {
+   "id": "icon_item_shardset_ring",
+   "group": "icon",
+   "file": "png/icon_item_shardset_ring.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemShardsetRing",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "81ec0ed67f2e631a4c37e8b1d3193ef2cd77b61f"
+  },
+  {
+   "id": "icon_item_silkweave_girdle",
+   "group": "icon",
+   "file": "png/icon_item_silkweave_girdle.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemSilkweaveGirdle",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "ad5350a3170c5a8cd212fa8fb0ae6d8ad761eae8"
+  },
+  {
+   "id": "icon_item_whitehorn_pendant",
+   "group": "icon",
+   "file": "png/icon_item_whitehorn_pendant.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWhitehornPendant",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b92fe86370c0f3d75ceb0287cac8ac47dc1221d9"
+  },
+  {
+   "id": "icon_item_wire_bound_shard",
+   "group": "icon",
+   "file": "png/icon_item_wire_bound_shard.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWireBoundShard",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0f17795d723ab5fb836bb53d24e215ac599f9bf0"
+  },
+  {
+   "id": "icon_item_blue_roof_bell",
+   "group": "icon",
+   "file": "png/icon_item_blue_roof_bell.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBlueRoofBell",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "eaf5b5b243ab3ea2cabb2512bc4c538ea46a966e"
+  },
+  {
+   "id": "icon_item_drift_pebble",
+   "group": "icon",
+   "file": "png/icon_item_drift_pebble.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDriftPebble",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "45f4b6dcdc9f36c009b36dbaa6b1c755f779e555"
+  },
+  {
+   "id": "icon_item_highcrown_signet",
+   "group": "icon",
+   "file": "png/icon_item_highcrown_signet.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemHighcrownSignet",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "15c1aaddd8adbf2e98eb615953f0607d7c1c911c"
+  },
+  {
+   "id": "icon_item_humming_lodestone",
+   "group": "icon",
+   "file": "png/icon_item_humming_lodestone.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemHummingLodestone",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "074e5e0dadf062b7c8e8f64f2ff1f22355f2f236"
+  },
+  {
+   "id": "icon_item_kitchen_cord",
+   "group": "icon",
+   "file": "png/icon_item_kitchen_cord.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemKitchenCord",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5a0cfabcf2ad99582821c06dcf6b1927d1906c15"
+  },
+  {
+   "id": "icon_item_lookouts_whistle",
+   "group": "icon",
+   "file": "png/icon_item_lookouts_whistle.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemLookoutsWhistle",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3d7c872af8e78055164319a4c7c32fac27d52133"
+  },
+  {
+   "id": "icon_item_neighbours_ring",
+   "group": "icon",
+   "file": "png/icon_item_neighbours_ring.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemNeighboursRing",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "d702ed87d9a0885a589f62f643fb03979ff5958b"
+  },
+  {
+   "id": "icon_item_reeves_badge",
+   "group": "icon",
+   "file": "png/icon_item_reeves_badge.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemReevesBadge",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "417a38554e3395e6be6bcdc71b0549feb9fdea0d"
+  },
+  {
+   "id": "icon_item_rimcutters_ring",
+   "group": "icon",
+   "file": "png/icon_item_rimcutters_ring.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRimcuttersRing",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "588f636e0da318e8246422a3eafaecf81a49ac58"
+  },
+  {
+   "id": "icon_item_shadefang_charm",
+   "group": "icon",
+   "file": "png/icon_item_shadefang_charm.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemShadefangCharm",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1aee39c4ad4e35a5a05df71ea715800e9e454376"
+  },
+  {
+   "id": "icon_item_sixth_chair_ring",
+   "group": "icon",
+   "file": "png/icon_item_sixth_chair_ring.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemSixthChairRing",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "54c5d81e0864a48f8c79defb027495d32393d4df"
+  },
+  {
+   "id": "icon_item_spireglass_pendant",
+   "group": "icon",
+   "file": "png/icon_item_spireglass_pendant.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemSpireglassPendant",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "257cda7b3512c72d4f5f89c72ba7a8dd1197c786"
+  },
+  {
+   "id": "icon_item_stirrup_charm",
+   "group": "icon",
+   "file": "png/icon_item_stirrup_charm.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemStirrupCharm",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "ea408b8f0db7377d14781356fd0442357987a8dc"
+  },
+  {
+   "id": "icon_item_tine_pendant",
+   "group": "icon",
+   "file": "png/icon_item_tine_pendant.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTinePendant",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "897c9750f9fcca7a4b2b4879475b9ec2305f01f9"
+  },
+  {
+   "id": "icon_item_tusk_toggle",
+   "group": "icon",
+   "file": "png/icon_item_tusk_toggle.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTuskToggle",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e583932f908c11e55facecfed5bc5e92e782db7e"
+  },
+  {
+   "id": "icon_item_wyrmling_scale_ring",
+   "group": "icon",
+   "file": "png/icon_item_wyrmling_scale_ring.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWyrmlingScaleRing",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f4287eea869bd5d81f74c163b32cbe4a867dd14b"
+  },
+  {
+   "id": "icon_item_brasscrest_ring",
+   "group": "icon",
+   "file": "png/icon_item_brasscrest_ring.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBrasscrestRing",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5b0dde0c507176c2e746a7c6d1bd7c83c13234bf"
+  },
+  {
+   "id": "icon_item_bruggas_ironbound_belt",
+   "group": "icon",
+   "file": "png/icon_item_bruggas_ironbound_belt.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBruggasIronboundBelt",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "cfd8da236b99aff10e185168f3499c871612811b"
+  },
+  {
+   "id": "icon_item_cragbacks_ring",
+   "group": "icon",
+   "file": "png/icon_item_cragbacks_ring.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCragbacksRing",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e33edefcff5d79019853048984cc49430830da5a"
+  },
+  {
+   "id": "icon_item_cragheart_shard",
+   "group": "icon",
+   "file": "png/icon_item_cragheart_shard.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCragheartShard",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "465663d0f66c2ae4a0c195568c6af79568b325d8"
+  },
+  {
+   "id": "icon_item_crag_collar",
+   "group": "icon",
+   "file": "png/icon_item_crag_collar.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCragCollar",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "84e064591fb4eb419ee2e7f5dd4ecea210242fa6"
+  },
+  {
+   "id": "icon_item_foremans_chain",
+   "group": "icon",
+   "file": "png/icon_item_foremans_chain.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemForemansChain",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "07b0dcec2aa63e6e35af9a7bbb1921534aba6c5f"
+  },
+  {
+   "id": "icon_item_strider_hide_belt",
+   "group": "icon",
+   "file": "png/icon_item_strider_hide_belt.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemStriderHideBelt",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e814d302375adbf1277c533668d1cda36b9ebb36"
+  },
+  {
+   "id": "icon_item_tuskmother_girdle",
+   "group": "icon",
+   "file": "png/icon_item_tuskmother_girdle.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTuskmotherGirdle",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2c066756f49d1fff2a846e20eb75616e48551e69"
+  },
+  {
+   "id": "icon_item_watchmans_shield",
+   "group": "icon",
+   "file": "png/icon_item_watchmans_shield.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWatchmansShield",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "dc34a9988c14eeb50a6cc6ce20b36c631a670f4d"
+  },
+  {
+   "id": "icon_item_greenband_shield",
+   "group": "icon",
+   "file": "png/icon_item_greenband_shield.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemGreenbandShield",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "02374b6274d1e8c461b9237a61b9cdab7396ca7d"
+  },
+  {
+   "id": "icon_item_crossbound_kite",
+   "group": "icon",
+   "file": "png/icon_item_crossbound_kite.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCrossboundKite",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "9e455f1f76300fcb2b321a8496a2e8ab58b71a22"
+  },
+  {
+   "id": "icon_item_paleleaf_ward",
+   "group": "icon",
+   "file": "png/icon_item_paleleaf_ward.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemPaleleafWard",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e1a916c2e4de08ffc61887cf3ecf36d858ff1c5a"
+  },
+  {
+   "id": "icon_item_tuskring_shield",
+   "group": "icon",
+   "file": "png/icon_item_tuskring_shield.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTuskringShield",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "90d32d90ad376254d4def47587b7a03a9f1887a1"
+  },
+  {
+   "id": "icon_item_nightvane_shield",
+   "group": "icon",
+   "file": "png/icon_item_nightvane_shield.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemNightvaneShield",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e0cf61ae0ce48ce58579e4f4518a3e98d6b44b38"
+  },
+  {
+   "id": "icon_item_eaglewall_shield",
+   "group": "icon",
+   "file": "png/icon_item_eaglewall_shield.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemEaglewallShield",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3c49e4ab0e496a17ae46e5613d3659c70c9ff693"
+  },
+  {
+   "id": "icon_item_shattered_sky_shield",
+   "group": "icon",
+   "file": "png/icon_item_shattered_sky_shield.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemShatteredSkyShield",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "403adfef1001651b316fd274f1ce96f18f685339"
+  },
+  {
+   "id": "icon_item_tidegrasp_shield",
+   "group": "icon",
+   "file": "png/icon_item_tidegrasp_shield.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemTidegraspShield",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "7add238000e90ce6fde548bbbde53c6d2cfaa6a0"
+  },
+  {
+   "id": "icon_blessing_insight",
+   "group": "icon",
+   "file": "png/icon_blessing_insight.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconBlessingInsight",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5b881c9d6d59b986f6a4ecb383e551977faa1b8e"
+  },
+  {
+   "id": "icon_blessing_might",
+   "group": "icon",
+   "file": "png/icon_blessing_might.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconBlessingMight",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a6277524dfa8715f24ab51c3452a20e42de1ce49"
+  },
+  {
+   "id": "icon_blessing_vigour",
+   "group": "icon",
+   "file": "png/icon_blessing_vigour.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconBlessingVigour",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "11f1a4e5753b99d1f22f4b1c3321b562efdbb2e3"
+  },
+  {
+   "id": "icon_blessing_warding",
+   "group": "icon",
+   "file": "png/icon_blessing_warding.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconBlessingWarding",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1d41925de5fbe262d32a58802f4e9e2640e3c083"
+  },
+  {
+   "id": "icon_item_ashhorn_heart",
+   "group": "icon",
+   "file": "png/icon_item_ashhorn_heart.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemAshhornHeart",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "91900ae93b99505bf867d82d361abb0fe5e3316b"
+  },
+  {
+   "id": "icon_blessing_dreamer_haze",
+   "group": "icon",
+   "file": "png/icon_blessing_dreamer_haze.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconBlessingDreamerHaze",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2b094753d82142d459182669f5bce4c64787677e"
+  },
+  {
+   "id": "icon_blessing_dreamer_power",
+   "group": "icon",
+   "file": "png/icon_blessing_dreamer_power.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconBlessingDreamerPower",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "7e8a161d8f930b7745bddd16391c16d3341d27b4"
+  },
+  {
+   "id": "icon_item_dreambloom",
+   "group": "icon",
+   "file": "png/icon_item_dreambloom.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDreambloom",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2e32c5dc5de5f4edc4793b0cb412a3990e668556"
+  },
+  {
+   "id": "icon_item_dreamers_draught",
+   "group": "icon",
+   "file": "png/icon_item_dreamers_draught.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDreamersDraught",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "8254dea30293e627d9f35480a7a8f2c5aeb0672e"
+  },
+  {
+   "id": "icon_item_guild_emblem",
+   "group": "icon",
+   "file": "png/icon_item_guild_emblem.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemGuildEmblem",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "aae0907e2cc708286a2b41d6b063eefce5205f6b"
+  },
+  {
+   "id": "icon_item_bonesetters_coat",
+   "group": "icon",
+   "file": "png/icon_item_bonesetters_coat.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBonesettersCoat",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "da6e864cf4244f491c51da354820b0e8d30112de"
+  },
+  {
+   "id": "icon_item_bonesetters_gloves",
+   "group": "icon",
+   "file": "png/icon_item_bonesetters_gloves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBonesettersGloves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "77edff0d4b81a29c54b170b131242c12059962b7"
+  },
+  {
+   "id": "icon_item_bonesetters_trousers",
+   "group": "icon",
+   "file": "png/icon_item_bonesetters_trousers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBonesettersTrousers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "c75946206417fea3ad89cf06991a0acd594c6b62"
+  },
+  {
+   "id": "icon_item_bonesetters_boots",
+   "group": "icon",
+   "file": "png/icon_item_bonesetters_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBonesettersBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "7c0e5d4afee6664dde4fe25d8607aef8f4b74047"
+  },
+  {
+   "id": "icon_item_fieldhands_shirt",
+   "group": "icon",
+   "file": "png/icon_item_fieldhands_shirt.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemFieldhandsShirt",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f2719f12806b789f3cbd64863d3a1f5d3f72cb7c"
+  },
+  {
+   "id": "icon_item_fieldhands_gloves",
+   "group": "icon",
+   "file": "png/icon_item_fieldhands_gloves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemFieldhandsGloves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "504eef6810b84a46489bcb06b7370a58a6f906df"
+  },
+  {
+   "id": "icon_item_fieldhands_trousers",
+   "group": "icon",
+   "file": "png/icon_item_fieldhands_trousers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemFieldhandsTrousers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "ec7df319b587f56a04c648748d965f3f68490774"
+  },
+  {
+   "id": "icon_item_fieldhands_boots",
+   "group": "icon",
+   "file": "png/icon_item_fieldhands_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemFieldhandsBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2e94a36ce446683ecdb95d969d76c9d2a1c013fa"
+  },
+  {
+   "id": "icon_item_scribes_vest",
+   "group": "icon",
+   "file": "png/icon_item_scribes_vest.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemScribesVest",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0c695164330148ad2d7499683a05aca68c56c60c"
+  },
+  {
+   "id": "icon_item_scribes_gloves",
+   "group": "icon",
+   "file": "png/icon_item_scribes_gloves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemScribesGloves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "bd07876918cb669844d916c9919b0de56adbc376"
+  },
+  {
+   "id": "icon_item_scribes_trousers",
+   "group": "icon",
+   "file": "png/icon_item_scribes_trousers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemScribesTrousers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "d9ef902d1e7078d7bb24c2feac7e9faf872d4b0c"
+  },
+  {
+   "id": "icon_item_scribes_boots",
+   "group": "icon",
+   "file": "png/icon_item_scribes_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemScribesBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "c100da82b693cefcd597ca0471f5a6c736fa2ca5"
+  },
+  {
+   "id": "icon_item_foresters_tunic",
+   "group": "icon",
+   "file": "png/icon_item_foresters_tunic.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemForestersTunic",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b3986e7831aeb6649e12d8a58f04aff0ca99848c"
+  },
+  {
+   "id": "icon_item_foresters_gloves",
+   "group": "icon",
+   "file": "png/icon_item_foresters_gloves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemForestersGloves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a487b39d658c2d5233ff0de96cf776f4e577a539"
+  },
+  {
+   "id": "icon_item_foresters_trousers",
+   "group": "icon",
+   "file": "png/icon_item_foresters_trousers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemForestersTrousers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3c3aec2946dc2939df6b50255ccfed3a9d6820c5"
+  },
+  {
+   "id": "icon_item_foresters_boots",
+   "group": "icon",
+   "file": "png/icon_item_foresters_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemForestersBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5a21fce63d40e2b8f0fb2ff3026f9e4053f9784d"
+  },
+  {
+   "id": "icon_item_couriers_vest",
+   "group": "icon",
+   "file": "png/icon_item_couriers_vest.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCouriersVest",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a60c06c06c8ee0ff685de3fb7666d39cb93a4942"
+  },
+  {
+   "id": "icon_item_couriers_gloves",
+   "group": "icon",
+   "file": "png/icon_item_couriers_gloves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCouriersGloves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "fc4bded2636122da213e873a9fa6bf5ee310e3bf"
+  },
+  {
+   "id": "icon_item_couriers_trousers",
+   "group": "icon",
+   "file": "png/icon_item_couriers_trousers.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCouriersTrousers",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "fc95436310e48bddad606700029e8c9e46828a6d"
+  },
+  {
+   "id": "icon_item_couriers_boots",
+   "group": "icon",
+   "file": "png/icon_item_couriers_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCouriersBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "41abb4665d68bf7f37b766473f356a38593a533d"
+  },
+  {
+   "id": "icon_item_watchmans_jerkin",
+   "group": "icon",
+   "file": "png/icon_item_watchmans_jerkin.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWatchmansJerkin",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "9ac718276623129617d826e34e2dd244f9a8c68d"
+  },
+  {
+   "id": "icon_item_watchmans_gloves",
+   "group": "icon",
+   "file": "png/icon_item_watchmans_gloves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWatchmansGloves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "59003856fbcc43ac569cc4524ec3e18ffe289b46"
+  },
+  {
+   "id": "icon_item_watchmans_breeches",
+   "group": "icon",
+   "file": "png/icon_item_watchmans_breeches.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWatchmansBreeches",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b7405131efb37241e2ea40194b65adb3c63e3ea1"
+  },
+  {
+   "id": "icon_item_watchmans_boots",
+   "group": "icon",
+   "file": "png/icon_item_watchmans_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWatchmansBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a47239ffb3eae77dc6d5548b7a3587f791b7b472"
+  },
+  {
+   "id": "icon_item_wallwalk_breastplate",
+   "group": "icon",
+   "file": "png/icon_item_wallwalk_breastplate.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWallwalkBreastplate",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "477e289606ed39d0a58cf48ad0c19e0ab96879c8"
+  },
+  {
+   "id": "icon_item_wallwalk_gauntlets",
+   "group": "icon",
+   "file": "png/icon_item_wallwalk_gauntlets.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWallwalkGauntlets",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "e3046ff85c6f98b09663a854fecfdf6763a11d9c"
+  },
+  {
+   "id": "icon_item_wallwalk_legguards",
+   "group": "icon",
+   "file": "png/icon_item_wallwalk_legguards.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWallwalkLegguards",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "fce23bd53e8b5609726ca4202ac1b28c138e072b"
+  },
+  {
+   "id": "icon_item_wallwalk_boots",
+   "group": "icon",
+   "file": "png/icon_item_wallwalk_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWallwalkBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "df0403049d7c35dc07640fc77247a25758c204fe"
+  },
+  {
+   "id": "icon_item_kestrel_plate",
+   "group": "icon",
+   "file": "png/icon_item_kestrel_plate.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemKestrelPlate",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "4e9e80788bb69aa2acfbcf9218dcfbbbe3895e61"
+  },
+  {
+   "id": "icon_item_kestrel_gauntlets",
+   "group": "icon",
+   "file": "png/icon_item_kestrel_gauntlets.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemKestrelGauntlets",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "4865b79bab99a9b8a026ab699a5628481c150e58"
+  },
+  {
+   "id": "icon_item_kestrel_greaves",
+   "group": "icon",
+   "file": "png/icon_item_kestrel_greaves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemKestrelGreaves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "9151d983cd7d29568156eadfb32bfd9d59f754dc"
+  },
+  {
+   "id": "icon_item_kestrel_sabatons",
+   "group": "icon",
+   "file": "png/icon_item_kestrel_sabatons.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemKestrelSabatons",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "255ca27e7494bef6b620dd42ab568700dc8bb3b6"
+  },
+  {
+   "id": "icon_item_roadwardens_brigandine",
+   "group": "icon",
+   "file": "png/icon_item_roadwardens_brigandine.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRoadwardensBrigandine",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "aac66a43e285863c2ea16a5be09ceb15df0f19f9"
+  },
+  {
+   "id": "icon_item_roadwardens_gauntlets",
+   "group": "icon",
+   "file": "png/icon_item_roadwardens_gauntlets.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRoadwardensGauntlets",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "318f71933cae519d5499bf2d4bd42252646c5eee"
+  },
+  {
+   "id": "icon_item_roadwardens_leggings",
+   "group": "icon",
+   "file": "png/icon_item_roadwardens_leggings.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRoadwardensLeggings",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "671496c4c553078c418158262fa1f465442629d9"
+  },
+  {
+   "id": "icon_item_roadwardens_boots",
+   "group": "icon",
+   "file": "png/icon_item_roadwardens_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRoadwardensBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "b5ffdac3dfe1938a1fbd4b44ae1e13cc68eb1817"
+  },
+  {
+   "id": "icon_item_rimcutters_mail",
+   "group": "icon",
+   "file": "png/icon_item_rimcutters_mail.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRimcuttersMail",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "1da0e1af4489fb924de4f0108c25343227f747b5"
+  },
+  {
+   "id": "icon_item_rimcutters_gauntlets",
+   "group": "icon",
+   "file": "png/icon_item_rimcutters_gauntlets.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRimcuttersGauntlets",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "15e300cdb3360ae7685cea639ffe1c0862bf45d1"
+  },
+  {
+   "id": "icon_item_rimcutters_leggings",
+   "group": "icon",
+   "file": "png/icon_item_rimcutters_leggings.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRimcuttersLeggings",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "21cd0e8c6111b3326fc35e5b189fb4001ed27c7f"
+  },
+  {
+   "id": "icon_item_rimcutters_boots",
+   "group": "icon",
+   "file": "png/icon_item_rimcutters_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRimcuttersBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5899a08754fb3f110eeaa2963be3a6cae744911b"
+  },
+  {
+   "id": "icon_item_wyrmscale_vest",
+   "group": "icon",
+   "file": "png/icon_item_wyrmscale_vest.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWyrmscaleVest",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "ff94084b504408004c28c6665c388384a2bc51c7"
+  },
+  {
+   "id": "icon_item_wyrmscale_gloves",
+   "group": "icon",
+   "file": "png/icon_item_wyrmscale_gloves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWyrmscaleGloves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "304a9990283076f06c22c252dfc727210fdecff5"
+  },
+  {
+   "id": "icon_item_wyrmscale_leggings",
+   "group": "icon",
+   "file": "png/icon_item_wyrmscale_leggings.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWyrmscaleLeggings",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "8d5e618581856991ee84db53a78647e95923992d"
+  },
+  {
+   "id": "icon_item_wyrmscale_boots",
+   "group": "icon",
+   "file": "png/icon_item_wyrmscale_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWyrmscaleBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2eceb8b8ac339b973ba147c2dea0ace4dbbf845a"
+  },
+  {
+   "id": "icon_item_nightvane_cuirass",
+   "group": "icon",
+   "file": "png/icon_item_nightvane_cuirass.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemNightvaneCuirass",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a6e12533ae329ee312c2a51372fa989bce81b316"
+  },
+  {
+   "id": "icon_item_nightvane_gauntlets",
+   "group": "icon",
+   "file": "png/icon_item_nightvane_gauntlets.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemNightvaneGauntlets",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "097f0efa0af7a88a803cac6e5b57f15d87606ad8"
+  },
+  {
+   "id": "icon_item_nightvane_legguards",
+   "group": "icon",
+   "file": "png/icon_item_nightvane_legguards.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemNightvaneLegguards",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "ea325d9bb42d583fe32986872b2d07593eaf9ff4"
+  },
+  {
+   "id": "icon_item_nightvane_boots",
+   "group": "icon",
+   "file": "png/icon_item_nightvane_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemNightvaneBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f49e15f2ff3fb47f96bed7ca03eb3baefd9a2bc2"
+  },
+  {
+   "id": "icon_item_brasscrest_hauberk",
+   "group": "icon",
+   "file": "png/icon_item_brasscrest_hauberk.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBrasscrestHauberk",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "6504a2418d934b402ad629bc12980b5aed7288e7"
+  },
+  {
+   "id": "icon_item_brasscrest_gauntlets",
+   "group": "icon",
+   "file": "png/icon_item_brasscrest_gauntlets.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBrasscrestGauntlets",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0a6c184025434778cc0fb0afdeb7b27e1e9df16c"
+  },
+  {
+   "id": "icon_item_brasscrest_legguards",
+   "group": "icon",
+   "file": "png/icon_item_brasscrest_legguards.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBrasscrestLegguards",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "199a2be1732a53880817cf3f24280f204fa2ecc9"
+  },
+  {
+   "id": "icon_item_brasscrest_boots",
+   "group": "icon",
+   "file": "png/icon_item_brasscrest_boots.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemBrasscrestBoots",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "3331778d9a38d49c28bc413c34784e2c8f2afe51"
+  },
+  {
+   "id": "icon_item_frostbloom_breastplate",
+   "group": "icon",
+   "file": "png/icon_item_frostbloom_breastplate.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemFrostbloomBreastplate",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "32adfce1a3e91ee9548977b6892f83836288b3f9"
+  },
+  {
+   "id": "icon_item_frostbloom_gauntlets",
+   "group": "icon",
+   "file": "png/icon_item_frostbloom_gauntlets.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemFrostbloomGauntlets",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "f44e180a3fc66e23e8c2c661e065ba4c7e745bf0"
+  },
+  {
+   "id": "icon_item_frostbloom_greaves",
+   "group": "icon",
+   "file": "png/icon_item_frostbloom_greaves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemFrostbloomGreaves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "74b20e43a3dead495a4d04a91330ed467b717dd9"
+  },
+  {
+   "id": "icon_item_frostbloom_sabatons",
+   "group": "icon",
+   "file": "png/icon_item_frostbloom_sabatons.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemFrostbloomSabatons",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "5cfa3903110b30803b423649b80e738a055f7f81"
+  },
+  {
+   "id": "icon_item_dawnsun_breastplate",
+   "group": "icon",
+   "file": "png/icon_item_dawnsun_breastplate.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDawnsunBreastplate",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "fd2dee1e46a80a066d5a0085a80352f3b1863fd7"
+  },
+  {
+   "id": "icon_item_dawnsun_gauntlets",
+   "group": "icon",
+   "file": "png/icon_item_dawnsun_gauntlets.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDawnsunGauntlets",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "84583cea0989bb039c6187c7ea43cdb5c3c13a98"
+  },
+  {
+   "id": "icon_item_dawnsun_greaves",
+   "group": "icon",
+   "file": "png/icon_item_dawnsun_greaves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDawnsunGreaves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "54e46378f41f46e917961b2995770ebb91440981"
+  },
+  {
+   "id": "icon_item_dawnsun_sabatons",
+   "group": "icon",
+   "file": "png/icon_item_dawnsun_sabatons.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDawnsunSabatons",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "4d7eb6abc1f30a91c7ce8d276b9c51bb5b88d457"
+  },
+  {
+   "id": "icon_item_cragback_plate",
+   "group": "icon",
+   "file": "png/icon_item_cragback_plate.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCragbackPlate",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "6059ae09a68875b6c49c352426e2d4790956ec56"
+  },
+  {
+   "id": "icon_item_cragback_gauntlets",
+   "group": "icon",
+   "file": "png/icon_item_cragback_gauntlets.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCragbackGauntlets",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "c891e9fc2c0fa34e278bd7e2412ac59409c65ee5"
+  },
+  {
+   "id": "icon_item_cragback_greaves",
+   "group": "icon",
+   "file": "png/icon_item_cragback_greaves.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCragbackGreaves",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2a3dce60a39bab33dd911bc28485c681aecb2880"
+  },
+  {
+   "id": "icon_item_cragback_sabatons",
+   "group": "icon",
+   "file": "png/icon_item_cragback_sabatons.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCragbackSabatons",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "d7eb921f5fed9df7838801e98577bd6fa8d1f26e"
+  },
+  {
+   "id": "icon_item_roadwardens_cloak",
+   "group": "icon",
+   "file": "png/icon_item_roadwardens_cloak.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRoadwardensCloak",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "ade2224cc26828489dd1ac8a70c3381f26f1b07b"
+  },
+  {
+   "id": "icon_item_dawnglade_cloak",
+   "group": "icon",
+   "file": "png/icon_item_dawnglade_cloak.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemDawngladeCloak",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "795e68f20048709f1b4e1a2361755e861b8a4a4f"
+  },
+  {
+   "id": "icon_item_madder_cloak",
+   "group": "icon",
+   "file": "png/icon_item_madder_cloak.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemMadderCloak",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "0fc9a7888c5e83ee79a7ff8a55bdc543081e207c"
+  },
+  {
+   "id": "icon_item_ochre_cloak",
+   "group": "icon",
+   "file": "png/icon_item_ochre_cloak.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemOchreCloak",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "d413b5a0db8595a549199e73b219d3583b47b74a"
+  },
+  {
+   "id": "icon_item_ashgrey_cloak",
+   "group": "icon",
+   "file": "png/icon_item_ashgrey_cloak.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemAshgreyCloak",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "8ff946be1b6f56ebb71ca39d9b60d081cd22d775"
+  },
+  {
+   "id": "icon_item_walnut_cloak",
+   "group": "icon",
+   "file": "png/icon_item_walnut_cloak.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemWalnutCloak",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "2eeceee64d2ed48b711a08d285841f7e5c3f1fcc"
+  },
+  {
+   "id": "icon_item_heather_cloak",
+   "group": "icon",
+   "file": "png/icon_item_heather_cloak.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemHeatherCloak",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "7dbd47930163ff9e398a76f5d0a841ac3fad6fba"
+  },
+  {
+   "id": "icon_item_charcoal_cloak",
+   "group": "icon",
+   "file": "png/icon_item_charcoal_cloak.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCharcoalCloak",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "a7b47d3cb10ef4599bbda8e7eb855fa13440f681"
+  },
+  {
+   "id": "icon_item_crownwater_cloak",
+   "group": "icon",
+   "file": "png/icon_item_crownwater_cloak.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemCrownwaterCloak",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "7f33622a1535fd874920b452e1537c7ade9be4fa"
+  },
+  {
+   "id": "icon_item_rimside_cloak",
+   "group": "icon",
+   "file": "png/icon_item_rimside_cloak.png",
+   "asset": "/Game/BrokenSky/UI/Icons/T_UI_IconItemRimsideCloak",
+   "size": [
+    128,
+    128
+   ],
+   "png_size": [
+    128,
+    128
+   ],
+   "slice": null,
+   "slice_uv": null,
+   "tint": false,
+   "mips": true,
+   "compression": "bc7",
+   "sha1": "080b14cd4dbb60eeba3b2ac4bc4c9921f99837e8"
+  }
+ ]
+}

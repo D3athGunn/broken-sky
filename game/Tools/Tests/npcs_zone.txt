@@ -1,0 +1,71 @@
+# People on the zone: everyone stands at their own place when play begins (no command brings them in). The hero
+# is put in front of people in every part of the zone: the gate's call, the Reeve at the fountain, the inn's door,
+# the market, the Yard, the stable, the bridge, the watch post, the lamplighters' camp, Highcrown's gate and wall, and the city's people on their spots.
+# What to look for: do they stand on the ground (not on a roof, in a wall, under a bridge), do they face somewhere
+# that makes sense, are their plates and bubbles readable against the village.
+# NOT RUN BY THE LANE: the zone level is not in Git. About 76 seconds. Pictures: Saved/Tests/npcs_zone_*.png.
+# Run (PowerShell): pwsh -File Tools/run_game.ps1 -Test Tools/Tests/npcs_zone.txt -Map /Game/BrokenSky/Maps/L_Zone -Width 1920 -Height 1080
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSAIChatLog 1
+2.0 BSNpcStatus 1
+2.4 BSNpcGoto hegga 1200
+2.6 BSAIZoom -2
+6.0 BSWhere
+6.2 shot npcs_zone_01_gate_call
+6.6 BSNpcWalkTo hegga 250
+10.6 BSNpcKey
+11.6 shot npcs_zone_02_hegga_greeting
+12.6 BSNpcGoto maera 900
+15.0 BSNpcStatus 0
+15.2 BSWhere
+15.4 shot npcs_zone_03_fountain
+16.0 BSNpcWalkTo maera 260
+19.6 BSNpcClick maera right
+20.6 shot npcs_zone_04_maera_greeting
+21.6 BSNpcGoto hobrek 700
+24.0 shot npcs_zone_05_inn_door
+24.6 BSNpcGoto ossenka 700
+27.0 shot npcs_zone_06_market
+27.6 BSNpcGoto haathek 900
+30.0 shot npcs_zone_07_yard
+30.6 BSNpcGoto oswin 700
+33.0 shot npcs_zone_08_stable
+33.6 BSNpcGoto kessith 600
+36.0 BSWhere
+36.2 shot npcs_zone_09_bridge
+36.8 BSNpcGoto hesta 700
+39.2 shot npcs_zone_10_barley_field
+39.8 BSNpcGoto corin 700
+42.2 BSWhere
+42.4 shot npcs_zone_11_watch_post
+43.0 BSNpcGoto wystan 700
+45.4 shot npcs_zone_12_lamplighters
+46.0 BSNpcGoto vaenor 700
+48.4 BSWhere
+48.6 shot npcs_zone_13_west_gate
+49.2 BSNpcGoto saelis 500
+51.6 BSWhere
+51.8 shot npcs_zone_14_the_leap
+# Highcrown's people on the city lane's spots: the gate's guards, the court, the workshop, the tea house, the mooring.
+52.4 BSNpcGoto gate_guard 700
+54.6 BSWhere
+54.8 shot npcs_zone_15_gate_guards
+55.4 BSNpcGoto zhaari 600
+57.6 BSWhere
+57.8 shot npcs_zone_16_zhaari
+58.4 BSNpcGoto vessaly 600
+60.6 BSWhere
+60.8 shot npcs_zone_17_vessaly
+61.4 BSNpcGoto orimel 600
+63.6 BSWhere
+63.8 shot npcs_zone_18_orimel
+64.4 BSNpcGoto lissane 700
+66.6 BSWhere
+66.8 shot npcs_zone_19_lissane_and_zhuren
+67.4 BSNpcGoto burrok 700
+69.6 BSWhere
+69.8 shot npcs_zone_20_burrok_and_maelith
+70.4 BSNpcStatus 1
+71.0 BSPerf 4
+75.6 quit

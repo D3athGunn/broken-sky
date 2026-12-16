@@ -1,0 +1,52 @@
+# own: the game camera has the hero between itself and a banner overhead), then at the same banner from 10 m (the rod
+0.5 BSUIScale 1.0
+1.0 BSUIShow all 0
+1.2 BSAIOnline 0
+# ---- banner pole 1 (the Blue banner) from 5 m and a quarter to its side, with a camera of its own
+2.0 BSAITeleportXY -138200 53300
+2.6 BSPhotoCamOver -138200 54250 150 0 0 0 45
+2.7 BSPhotoLookAtOver -137830 54560 340 0.5 0.5
+7.0 shot fx2_cloth_banner_1
+7.6 shot fx2_cloth_banner_2
+8.2 shot fx2_cloth_banner_3
+8.8 shot fx2_cloth_banner_4
+9.4 shot fx2_cloth_banner_5
+10.0 shot fx2_cloth_banner_6
+# ---- the same banner from 10 m and 4 m up, over the stall's roof: the rod it hangs from and its whole hem in one picture
+11.0 BSPhotoCamOver -138556 53984 420 0 0 0 45
+11.1 BSPhotoLookAtOver -137830 54560 330 0.5 0.5
+15.0 shot fx2_cloth_far_1
+15.6 shot fx2_cloth_far_2
+16.2 shot fx2_cloth_far_3
+16.8 shot fx2_cloth_far_4
+# ---- by banner pole 3: the Red banner at 3 m, the washing line at 16 m, the trees beyond
+17.5 BSPhotoCamOver -139250 51950 230 0 0 0 55
+17.6 BSPhotoLookAtOver -140450 50850 200 0.5 0.5
+22.0 shot fx2_cloth_square_1
+22.6 shot fx2_cloth_square_2
+23.2 shot fx2_cloth_square_3
+23.8 shot fx2_cloth_square_4
+24.4 shot fx2_cloth_square_5
+25.0 shot fx2_cloth_square_6
+25.6 shot fx2_cloth_square_7
+26.2 shot fx2_cloth_square_8
+# ---- a market stall from 5 m in front: its valance sways, the goods on its counter (the same canvas slot) stay still
+27.0 BSPhotoCamOver -136231 52962 170 0 0 0 70
+27.1 BSPhotoLookAtOver -135762 53133 130 0.5 0.5
+31.0 shot fx2_cloth_stall_1
+31.6 shot fx2_cloth_stall_2
+32.2 shot fx2_cloth_stall_3
+# ---- the first post of the riding lap from 4.5 m, a quarter to its side: its pennant sways, its bands stay still
+32.4 BSQuestStart a_mount_of_your_own
+32.6 BSQuestCount a_mount_of_your_own o1 4
+32.8 BSQuestCount a_mount_of_your_own o2 1
+33.0 BSQuestGoto ob_ride_post 1 800 45
+33.8 BSQuestObjects 1
+34.0 BSPhotoCamOver -123555 50406 200 0 0 0 45
+34.1 BSPhotoLookAtOver -123175 50790 140 0.5 0.5
+37.5 shot fx2_cloth_lap_post_1
+38.1 shot fx2_cloth_lap_post_2
+38.7 shot fx2_cloth_lap_post_3
+39.4 BSPhotoOff
+39.6 BSUIShow all 1
+40.1 quit

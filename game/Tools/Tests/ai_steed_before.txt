@@ -1,0 +1,41 @@
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.0 BSNpcLog 1
+2.0 BSNpcGoto oswin 500
+4.0 BSQuestDone the_reeves_welcome
+4.1 BSQuestDone know_your_neighbours
+4.2 BSQuestDone supper_round
+4.4 BSCombatLevel 3
+5.0 BSNpcGoto oswin 250
+7.5 BSNpcTalk oswin
+8.7 BSQuestYes
+9.2 BSNpcBye 0
+9.6 BSQuestCount a_mount_of_your_own o1 4
+10.2 BSQuestThings
+10.6 shot ai_steed_before_01_at_oswin_with_the_sweetgrass
+# The paddock from its road side, the hero outside the fence.
+11.0 BSTeleport -122450 48900 1500 -100
+13.5 BSLook -100 -8
+14.5 shot ai_steed_before_02_the_paddock_from_the_road
+# In the paddock, looking at the stable's stalls.
+15.0 BSTeleport -122450 48345 1620 -115
+17.5 BSLook -115 -2
+18.5 shot ai_steed_before_03_the_stable_from_the_paddock
+# The quest's "paddock gate", from 6 m and from within reach.
+19.0 BSQuestGoto ob_paddock_gate 1 600 0
+21.5 shot ai_steed_before_04_the_gate_from_6_m
+22.0 BSQuestGoto ob_paddock_gate 1 150 0
+24.5 BSWhere
+24.7 BSUIState
+25.0 shot ai_steed_before_05_at_the_gate
+25.5 BSQuestUse
+27.5 shot ai_steed_before_06_f_at_the_gate
+29.0 BSUIKey Escape
+# A stall's horse from 3 m: what F offers there.
+30.0 BSTeleport -123538 47330 1700 -90
+32.5 BSLook -90 -6
+33.5 BSUIState
+34.0 shot ai_steed_before_07_a_stall_horse_from_3_m
+35.0 BSUIKey F
+36.5 shot ai_steed_before_08_f_at_the_horse
+38.0 quit

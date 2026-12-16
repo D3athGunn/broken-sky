@@ -1,0 +1,122 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+# The stage: the quests before these count as handed in; the hero is level 3, as the mount quest asks.
+1.7 BSQuestDone the_reeves_welcome
+1.8 BSQuestDone know_your_neighbours
+1.9 BSQuestDone supper_round
+2.1 BSCombatLevel 3
+# A Mount of Your Own: four tufts of sweetgrass, the choice at the paddock gate, the lap ridden post to post.
+2.9 BSNpcGoto oswin 800
+5.1 BSNpcWalkTo oswin 250
+8.4 BSNpcTalk oswin
+9.4 BSQuestYes
+9.8 BSQuestExpect a_mount_of_your_own active
+10.6 BSQuestGoto ob_sweetgrass 1 120 0
+12.4 BSLook 35 -22
+12.8 shot quests_zone_mount_01_sweetgrass
+13.2 BSQuestUse
+14.0 BSQuestGoto ob_sweetgrass 2 120 0
+16.0 BSQuestUse
+16.8 BSQuestGoto ob_sweetgrass 3 120 0
+18.8 BSQuestUse
+19.6 BSQuestGoto ob_sweetgrass 4 120 0
+21.6 BSQuestUse
+22.2 BSQuestExpectItem it_sweetgrass_bundle 4
+# The gate is the paddock's own, at the fence's south-west corner (paddock-fence-001, 11 Dec 2026): BSQuestGoto finds a side to stand on.
+23.0 BSQuestGoto ob_paddock_gate 1 150 90
+24.8 BSLook 125 -22
+25.2 shot quests_zone_mount_02_the_paddock_gate
+25.6 BSQuestUse
+26.4 BSQuestChoose 2
+26.8 BSQuestExpectMount WhiteStag
+27.4 BSGroundGo -123375 49500 -7
+29.6 BSUIKey H
+33.2 BSWhere
+33.6 BSQuestWalkXY -116624 48664 100 40
+41.6 BSWhere
+41.8 BSQuestExpectCount a_mount_of_your_own o3 1
+42.2 BSQuestWalkXY -97453 43847 100 40
+48.2 shot quests_zone_mount_03_riding_the_lap
+61.2 BSWhere
+61.4 BSQuestExpectCount a_mount_of_your_own o3 2
+61.8 BSQuestWalkXY -97739 25877 100 40
+78.8 BSWhere
+79.0 BSQuestExpectCount a_mount_of_your_own o3 3
+79.4 BSQuestWalkXY -116910 19868 100 40
+98.4 BSWhere
+98.6 BSQuestExpectCount a_mount_of_your_own o3 4
+99.0 BSQuestWalkXY -131789 36464 100 40
+120.0 BSWhere
+120.2 BSQuestExpectCount a_mount_of_your_own o3 5
+120.6 BSQuestWalkXY -116624 48664 100 40
+139.6 BSWhere
+139.8 BSQuestExpectCount a_mount_of_your_own o4 1
+140.2 BSQuestExpect a_mount_of_your_own ready
+140.4 shot quests_zone_mount_04_the_lap_done
+141.0 BSDismount
+143.4 BSQuestStatus 0
+144.2 BSNpcGoto oswin 800
+146.4 BSNpcWalkTo oswin 250
+149.7 BSNpcTalk oswin
+150.7 shot quests_zone_mount_05_oswin_hand_in
+151.7 BSQuestYes
+152.1 BSQuestExpect a_mount_of_your_own done
+152.3 BSQuestDone a_mount_of_your_own
+# Word for Highcrown: the Reeve's letter shown to Sergeant Corin at the watch post and delivered to Captain Vaenor at
+# the West Gate. The ride between them is the game's, not the test's: the hero is put near each.
+153.1 BSNpcGoto maera 800
+155.3 BSNpcWalkTo maera 250
+158.5 BSNpcTalk maera
+159.5 BSQuestYes
+159.9 BSQuestExpect word_for_highcrown active
+160.1 BSQuestExpectItem it_reeves_letter 1
+160.9 BSNpcGoto corin 800
+163.1 BSNpcWalkTo corin 250
+166.4 BSNpcTalk corin
+167.4 shot quests_zone_mount_06_corin_reads_the_letter
+167.8 BSQuestExpectCount word_for_highcrown o1 1
+168.6 BSNpcGoto vaenor 800
+170.8 BSNpcWalkTo vaenor 250
+174.1 BSNpcTalk vaenor
+175.1 shot quests_zone_mount_07_vaenor_at_the_gate
+176.1 BSQuestYes
+176.5 BSQuestExpect word_for_highcrown done
+176.7 BSQuestDone word_for_highcrown
+176.9 BSQuestExpectItem it_reeves_letter 0
+# The Long Look: the crate of lenses from Ysren to Ilyra, three looks through her spyglass, and her thanks.
+177.7 BSNpcGoto ysren 800
+179.9 BSNpcWalkTo ysren 250
+183.2 BSNpcTalk ysren
+184.2 BSQuestYes
+184.6 BSQuestExpect the_long_look active
+185.4 BSNpcGoto ilyra 800
+187.6 BSNpcWalkTo ilyra 250
+190.9 BSNpcTalk ilyra
+191.5 BSQuestExpectCount the_long_look o1 1
+191.7 BSNpcBye 0
+192.5 BSQuestGoto ob_spyglass 1 110 0
+194.3 BSLook 35 -22
+194.7 shot quests_zone_mount_08_the_spyglass
+195.1 BSQuestUse
+196.1 BSSpyglassExpect open 1
+196.5 BSSpyglassAim beacon 0 0
+198.3 BSSpyglassExpect found.beacon 1
+198.7 BSSpyglassAim fall 0 0
+200.5 BSSpyglassExpect found.fall 1
+200.9 BSSpyglassAim spire 0 0
+202.7 BSSpyglassExpect found.spire 1
+203.0 BSUIKey Escape
+203.6 BSSpyglassExpect open 0
+203.8 BSQuestExpect the_long_look ready
+204.6 BSNpcGoto ilyra 800
+206.8 BSNpcWalkTo ilyra 250
+210.0 BSNpcTalk ilyra
+211.0 shot quests_zone_mount_09_ilyra_hand_in
+212.0 BSQuestYes
+212.4 BSQuestExpect the_long_look done
+212.6 BSQuestDone the_long_look
+213.2 BSQuestStatus 1
+213.6 quit

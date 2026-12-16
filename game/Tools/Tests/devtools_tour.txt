@@ -1,0 +1,121 @@
+#! -Extra -BSSaveSlot=Test_AstraTour
+# Read: 'BSDev: Stop <n>, ...' and every line it sends ('BSDev > ...'), the checks (the last: BSDevExpect total),
+6.00 BSUIKey F1
+6.40 BSDevClick Story
+6.80 BSDevClick 01
+16.00 BSDevExpect idle
+16.10 BSDevExpect panel 0
+16.20 BSDevExpect level 3
+16.30 BSDevExpect sun 18
+16.40 BSQuestExpect q_tibbets_chores available
+16.50 BSWhere
+16.80 shot devtools_tour_01
+20.00 shot devtools_tour_01_later
+21.00 BSUIKey F1
+21.40 BSDevClick Story
+21.80 BSDevClick 02
+31.00 BSDevExpect idle
+31.10 BSDevExpect panel 0
+31.20 BSDevExpect level 3
+31.30 BSDevExpect sun 52
+31.40 BSQuestExpect q_barking_dog available
+31.50 BSDevExpect at burr_trail 4
+31.60 BSWhere
+31.90 shot devtools_tour_02
+35.10 shot devtools_tour_02_later
+36.10 BSUIKey F1
+36.50 BSDevClick Story
+36.90 BSDevClick 03
+46.10 BSDevExpect idle
+46.20 BSDevExpect panel 0
+46.30 BSDevExpect level 6
+46.40 BSDevExpect sun 52
+46.50 BSQuestExpect q_five_will_do available
+46.60 BSWhere
+46.90 shot devtools_tour_03
+50.10 shot devtools_tour_03_later
+51.10 BSUIKey F1
+51.50 BSDevClick Story
+51.90 BSDevClick 04
+61.10 BSDevExpect idle
+61.20 BSDevExpect panel 0
+61.30 BSDevExpect level 7
+61.40 BSDevExpect sun 52
+61.50 BSSwindleExpect table
+61.60 BSWhere
+61.90 shot devtools_tour_04
+65.10 shot devtools_tour_04_later
+66.10 BSUIKey F1
+66.50 BSDevClick Story
+66.90 BSDevClick 05
+76.10 BSDevExpect idle
+76.20 BSDevExpect panel 0
+76.30 BSDevExpect level 3
+76.40 BSDevExpect sun 52
+76.50 BSQuestExpect a_mount_of_your_own active
+76.60 BSQuestExpectRiding 0
+76.70 BSWhere
+77.00 shot devtools_tour_05
+80.20 shot devtools_tour_05_later
+81.20 BSUIKey F1
+81.60 BSDevClick Story
+82.00 BSDevClick 06
+91.20 BSDevExpect idle
+91.30 BSDevExpect panel 0
+91.40 BSDevExpect level 8
+91.50 BSDevExpect sun 18
+91.60 BSDevExpect at the_leap 4
+91.70 BSQuestExpect the_glide_home active
+91.80 BSWhere
+92.10 shot devtools_tour_06
+95.30 shot devtools_tour_06_later
+96.30 BSUIKey F1
+96.70 BSDevClick Story
+97.10 BSDevClick 07
+106.30 BSDevExpect idle
+106.40 BSDevExpect panel 0
+106.50 BSDevExpect level 5
+106.60 BSDevExpect sun 12
+106.70 BSQuestExpectRiding 1
+106.80 BSWhere
+107.10 shot devtools_tour_07
+110.30 shot devtools_tour_07_later
+111.30 BSUIKey F1
+111.70 BSDevClick Story
+112.10 BSDevClick 08
+121.30 BSDevExpect idle
+121.40 BSDevExpect panel 0
+121.50 BSDevExpect level 8
+121.60 BSDevExpect sun 52
+121.70 BSDevExpect at brugga 5
+121.80 BSDevExpect party 2
+121.90 BSDevExpect creature cr_foreman_brugga 40 or_beaten
+122.00 BSWhere
+122.30 shot devtools_tour_08
+125.50 shot devtools_tour_08_later
+126.50 BSUIKey F1
+126.90 BSDevClick Story
+127.30 BSDevClick 09
+136.50 BSDevExpect idle
+136.60 BSDevExpect panel 0
+136.70 BSDevExpect level 10
+136.80 BSDevExpect sun 18
+136.90 BSDevExpect at long_look 4
+137.00 BSWhere
+137.30 shot devtools_tour_09
+140.50 shot devtools_tour_09_later
+141.50 BSUIKey F1
+141.90 BSDevClick Story
+142.30 BSDevClick 10
+151.50 BSDevExpect idle
+151.60 BSDevExpect panel 0
+151.70 BSDevExpect level 10
+151.80 BSDevExpect sun 6
+151.90 BSDemonExpect stones 5
+152.00 BSWhere
+152.30 shot devtools_tour_10
+155.50 shot devtools_tour_10_later
+156.50 BSDev reset
+157.00 BSDevStatus
+157.50 BSDevExpect total 46
+158.00 quit

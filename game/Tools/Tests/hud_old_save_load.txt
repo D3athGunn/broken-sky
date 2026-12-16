@@ -1,0 +1,22 @@
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.95 BSSaveSlot Test_hud001_old
+2.0 BSSaveLoad
+6.0 BSWhere
+6.2 BSQuestExpect q_board_dawnglade active
+6.4 BSQuestExpectCount q_board_dawnglade o1 2
+6.6 BSBoardExpectNotice bd_dawnglade 1
+6.7 BSBoardExpectShown bd_dawnglade 1
+6.8 BSBoardExpectNotice bd_highcrown 1
+7.0 BSBoardStatus bd_dawnglade
+7.4 BSUIWindow log 1
+8.2 shot hud_old_save_load_01_the_log_after_loading
+8.6 BSUIWindow log 0
+# The hunt is still handed in as before: the board's one place is on the square now.
+9.0 BSQuestGoto ob_notice_board 1 700 180
+13.0 BSBoardMarkers
+13.4 shot hud_old_save_load_02_the_square_s_board
+14.0 BSSaveWipe
+14.2 BSSaveSlot none
+14.6 quit

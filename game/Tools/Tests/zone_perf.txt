@@ -1,0 +1,17 @@
+# Frame times in the zone: standing at the Dawnglade square, then riding the Riftway. About 50 seconds.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/zone_perf.txt -Map /Game/BrokenSky/Maps/L_Zone -Width 1920 -Height 1080
+8.0 BSLook -21 -6
+9.0 BSPerf 8
+17.5 shot zone_perf_01_square
+18.0 BSTeleport -60000 34500 3200 -12
+19.0 BSLook -12 -5
+19.5 BSMount
+21.0 BSDrive 1 0 0 14
+22.0 BSPerf 12
+28.0 shot zone_perf_02_riding
+35.0 BSWhere
+36.0 BSTeleport -90250 -45500 25300 8
+37.0 BSLook 8 -5
+38.0 BSPerf 8
+46.5 shot zone_perf_03_ledge
+47.0 quit

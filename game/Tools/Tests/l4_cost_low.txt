@@ -1,0 +1,63 @@
+# Read: the seven BSPerf lines in this order (median frames a second; the card's milliseconds are in
+0.2   BSGraphicsPreset 0
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+0.6   BSUIShow all 0
+0.7   BSAIClear
+3.0   BSDev goto -137900 52950 200
+7.0   BSLook 200 -42
+7.3   BSCombatWatch player 450 200 -42
+10.3  BSWhere
+10.5  BSPerf 8
+19.0  BSPerfCount
+19.3  shot l4_cost_low_1
+19.6  BSCombatWatchOff
+# --- 2. A long view over the square's bare earth.
+20.3  BSDev goto -139400 52350 0
+24.3  BSPhotoCamOver -139400 52350 170 0 0 0 50
+24.4  BSPhotoLookAtOver -136300 53300 0 0.5 0.5
+27.4  BSWhere
+27.6  BSPerf 8
+36.1  BSPerfCount
+36.4  shot l4_cost_low_2
+36.7  BSPhotoOff
+# --- 3. The bare earth from straight above, 12 m up.
+37.4  BSDev goto -137600 52900 0
+41.4  BSPhotoCamOver -137600 52900 1200 0 0 0 50
+41.5  BSPhotoLookAtOver -137590 52900 0 0.5 0.5
+44.5  BSWhere
+44.7  BSPerf 8
+53.2  BSPerfCount
+53.5  shot l4_cost_low_3
+53.8  BSPhotoOff
+54.5  BSDev goto -135145 49107 -136
+58.5  BSLook -136 -38
+58.8  BSCombatWatch player 430 -136 -38
+61.8  BSWhere
+62.0  BSPerf 8
+70.5  BSPerfCount
+70.8  shot l4_cost_low_4
+71.1  BSCombatWatchOff
+# --- 5. The mill stream's slow water at the Old Wheel, from the bank, 15 degrees down.
+71.8  BSDev goto -138500 45000 -130
+75.8  BSLook -130 -15
+78.8  BSWhere
+79.0  BSPerf 8
+87.5  BSPerfCount
+87.8  shot l4_cost_low_5
+# --- 6. The plateau's river close, from the bank at the Falls Bridge's piers, 25 degrees down.
+88.5  BSTeleport 74389 -34599 16878 -131
+88.7  BSLook -131 -25
+98.7  BSWhere
+98.9  BSPerf 8
+107.4 BSPerfCount
+107.7 shot l4_cost_low_6
+# --- 7. The plateau's river far, from the Falls Bridge's deck downstream.
+108.4 BSTeleport 72727 -36709 17573 86
+108.6 BSLook 86.2 -10.0
+118.6 BSWhere
+118.8 BSPerf 8
+127.3 BSPerfCount
+127.6 shot l4_cost_low_7
+128.3 BSGraphicsReset
+129.3 quit

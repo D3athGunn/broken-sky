@@ -1,0 +1,15 @@
+# Read: each BSPerf line (median near 16 ms; worst_ms is the hitch: under 50 is good, over 100 is felt), BSAIStats
+6.0   BSWhere
+6.5   BSPerf 8
+15.0  BSTeleport -134860 51487 1400 -21
+15.5  BSLook -11.7 -6
+17.0  BSMount
+19.5  BSDrive 1 0 0 46
+20.0  BSPerf 14
+34.5  BSPerf 14
+49.0  BSPerf 14
+64.0  BSWhere
+64.2  BSAIStats
+64.4  BSCreatures
+64.6  BSNpcStatus
+65.0  quit

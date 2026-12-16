@@ -1,0 +1,159 @@
+# chars-update-001: the War Pigs' new model moving: the neck, where the head meets the torso, and the start armour
+# with sword and shield. Written by Tools/Heroes/make_chars_tests.py --moves: change that, not this file.
+# Run (one window, about two minutes): python Tools/run_batch.py --name chars_pig_moves --test chars_pig_moves --zone
+#      --size 1920x1080 --timeout 600 --keep "rror|BSWhere|BSCombatExpectDead|BSBody"
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+# ---- WarPigMan
+1.00 BSCombatClear
+1.10 BSCombatClass cl_knight
+1.20 BSCombatLevel 5
+1.30 BSDev goto -60000 34500 180
+1.90 BSBody warpig m cl_knight
+2.00 BSGear class 0
+2.10 BSCombatHealth 999
+2.20 BSSwayCam 30 170 185 160
+5.20 shot chars_pig_moves_WarPigMan_standing_front
+5.80 BSSwayCam 150 170 185 160
+6.60 shot chars_pig_moves_WarPigMan_standing_back
+6.70 BSSwayCam 120 240 185 160
+7.00 BSDrive 1 0 0 2.6
+8.40 BSSlomo 0.1
+8.42 shot chars_pig_moves_WarPigMan_run_1
+8.82 shot chars_pig_moves_WarPigMan_run_2
+9.22 shot chars_pig_moves_WarPigMan_run_3
+9.62 shot chars_pig_moves_WarPigMan_run_4
+10.02 BSSlomo 1
+10.12 BSWhere
+11.52 BSDev goto -60000 34500 180
+12.12 BSSwayCam 60 260 185 160
+12.42 BSCombatSpawn cr_grandmother_tusk 900 0
+13.02 BSCombatTargetNearest cr_grandmother_tusk 2000
+13.12 BSCombatFaceTarget
+13.42 BSCombatUse 2
+13.57 BSSlomo 0.1
+13.59 shot chars_pig_moves_WarPigMan_skill2_1
+13.99 shot chars_pig_moves_WarPigMan_skill2_2
+14.39 shot chars_pig_moves_WarPigMan_skill2_3
+14.79 BSSlomo 1
+14.89 BSWhere
+16.19 BSCombatFaceTarget
+16.39 BSCombatUse 1
+16.54 BSSlomo 0.1
+16.56 shot chars_pig_moves_WarPigMan_strike_1
+16.96 shot chars_pig_moves_WarPigMan_strike_2
+17.36 shot chars_pig_moves_WarPigMan_strike_3
+17.76 shot chars_pig_moves_WarPigMan_strike_4
+18.16 BSSlomo 1
+18.26 BSWhere
+19.56 BSCombatUse 3
+19.71 BSSlomo 0.1
+19.73 shot chars_pig_moves_WarPigMan_skill3_1
+20.13 shot chars_pig_moves_WarPigMan_skill3_2
+20.53 shot chars_pig_moves_WarPigMan_skill3_3
+20.93 BSSlomo 1
+21.03 BSSwayCam 100 330 136 60
+21.53 BSCombatHealth 1
+21.83 shot chars_pig_moves_WarPigMan_fall_1
+22.33 shot chars_pig_moves_WarPigMan_fall_2
+22.83 shot chars_pig_moves_WarPigMan_fall_3
+23.33 shot chars_pig_moves_WarPigMan_fall_4
+23.83 shot chars_pig_moves_WarPigMan_fall_5
+24.33 shot chars_pig_moves_WarPigMan_fall_6
+24.83 BSWhere
+27.83 BSCombatExpectDead 1
+27.93 shot chars_pig_moves_WarPigMan_lying
+28.03 BSCombatRelease
+30.43 shot chars_pig_moves_WarPigMan_stands_again
+30.73 BSCombatClear
+31.03 BSCombatHealth 999
+31.13 BSDev goto -60000 34500 180
+31.73 BSMount
+33.93 BSSwayCam 90 380 205 175
+34.23 BSDrive 1 0 0 3.0
+36.03 BSSlomo 0.1
+36.05 shot chars_pig_moves_WarPigMan_gallop_1
+36.45 shot chars_pig_moves_WarPigMan_gallop_2
+36.85 shot chars_pig_moves_WarPigMan_gallop_3
+37.25 shot chars_pig_moves_WarPigMan_gallop_4
+37.65 BSSlomo 1
+37.75 BSWhere
+39.25 BSDismount
+# ---- WarPigWoman
+40.25 BSCombatClear
+40.35 BSCombatClass cl_knight
+40.45 BSCombatLevel 5
+40.55 BSDev goto -60000 34500 180
+41.15 BSBody warpig f cl_knight
+41.25 BSGear class 0
+41.35 BSCombatHealth 999
+41.45 BSSwayCam 30 170 181 156
+44.45 shot chars_pig_moves_WarPigWoman_standing_front
+45.05 BSSwayCam 150 170 181 156
+45.85 shot chars_pig_moves_WarPigWoman_standing_back
+45.95 BSSwayCam 120 240 181 156
+46.25 BSDrive 1 0 0 2.6
+47.65 BSSlomo 0.1
+47.67 shot chars_pig_moves_WarPigWoman_run_1
+48.07 shot chars_pig_moves_WarPigWoman_run_2
+48.47 shot chars_pig_moves_WarPigWoman_run_3
+48.87 shot chars_pig_moves_WarPigWoman_run_4
+49.27 BSSlomo 1
+49.37 BSWhere
+50.77 BSDev goto -60000 34500 180
+51.37 BSSwayCam 60 260 181 156
+51.67 BSCombatSpawn cr_grandmother_tusk 900 0
+52.27 BSCombatTargetNearest cr_grandmother_tusk 2000
+52.37 BSCombatFaceTarget
+52.67 BSCombatUse 2
+52.82 BSSlomo 0.1
+52.84 shot chars_pig_moves_WarPigWoman_skill2_1
+53.24 shot chars_pig_moves_WarPigWoman_skill2_2
+53.64 shot chars_pig_moves_WarPigWoman_skill2_3
+54.04 BSSlomo 1
+54.14 BSWhere
+55.44 BSCombatFaceTarget
+55.64 BSCombatUse 1
+55.79 BSSlomo 0.1
+55.81 shot chars_pig_moves_WarPigWoman_strike_1
+56.21 shot chars_pig_moves_WarPigWoman_strike_2
+56.61 shot chars_pig_moves_WarPigWoman_strike_3
+57.01 shot chars_pig_moves_WarPigWoman_strike_4
+57.41 BSSlomo 1
+57.51 BSWhere
+58.81 BSCombatUse 3
+58.96 BSSlomo 0.1
+58.98 shot chars_pig_moves_WarPigWoman_skill3_1
+59.38 shot chars_pig_moves_WarPigWoman_skill3_2
+59.78 shot chars_pig_moves_WarPigWoman_skill3_3
+60.18 BSSlomo 1
+60.28 BSSwayCam 100 330 133 60
+60.78 BSCombatHealth 1
+61.08 shot chars_pig_moves_WarPigWoman_fall_1
+61.58 shot chars_pig_moves_WarPigWoman_fall_2
+62.08 shot chars_pig_moves_WarPigWoman_fall_3
+62.58 shot chars_pig_moves_WarPigWoman_fall_4
+63.08 shot chars_pig_moves_WarPigWoman_fall_5
+63.58 shot chars_pig_moves_WarPigWoman_fall_6
+64.08 BSWhere
+67.08 BSCombatExpectDead 1
+67.18 shot chars_pig_moves_WarPigWoman_lying
+67.28 BSCombatRelease
+69.68 shot chars_pig_moves_WarPigWoman_stands_again
+69.98 BSCombatClear
+70.28 BSCombatHealth 999
+70.38 BSDev goto -60000 34500 180
+70.98 BSMount
+73.18 BSSwayCam 90 380 200 172
+73.48 BSDrive 1 0 0 3.0
+75.28 BSSlomo 0.1
+75.30 shot chars_pig_moves_WarPigWoman_gallop_1
+75.70 shot chars_pig_moves_WarPigWoman_gallop_2
+76.10 shot chars_pig_moves_WarPigWoman_gallop_3
+76.50 shot chars_pig_moves_WarPigWoman_gallop_4
+76.90 BSSlomo 1
+77.00 BSWhere
+78.50 BSDismount
+79.50 BSSwayCam 0 0 0 0
+80.00 quit

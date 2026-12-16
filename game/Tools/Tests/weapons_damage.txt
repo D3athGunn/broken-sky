@@ -1,0 +1,1545 @@
+# Written by Tools/Gear/make_weapon_tests.py (weapons-002): every weapon's damage in a fight is what its tooltip and the rule say.
+# Read: 61 lines "BSTipCheckWeapon ...: yes" (56 weapons by the rule, then each class's best with the tree) and 61
+# "BSTipCheckSkills expect 3: yes"; every hit "yes, the tooltip says"; no Error line.
+# Run: python Tools/run_batch.py --name weapons_damage --test weapons_damage --timeout 900 --keep 'BSBagExpect|BSVendor|BSQuestExpect|BSQuestComplete|BSGear gear|BSTipCheck|swapped|empty|rror'
+1.00 BSCombatLog 1
+1.20 BSTeleport 3000 -3000 100 180
+1.40 BSLook 215 -24
+# ---- knight: 18 weapons, three uses of Hew each on Grandmother Tusk 1.8 m ahead.
+1.90 BSCombatClass cl_knight
+2.00 BSCombatLevel 1
+2.10 BSCombatHealth 999
+2.20 BSTeleport 3000 -3000 100 180
+2.50 BSCombatSpawn cr_grandmother_tusk 180 0
+3.30 BSCombatTargetNearest cr_grandmother_tusk 3000
+3.40 BSCombatFaceTarget
+# Watchman's Sword: level 1, power 1.0000, the rule's blow 9 - 12
+3.60 BSCombatLevelUp 1
+3.70 BSCombatHealth 999
+3.80 BSTipCheckWeapon it_watchmans_sword 9 12
+3.90 BSCombatTargetHealth 999
+3.90 BSCombatHealth 999
+3.90 BSCombatFaceTarget
+4.00 BSCombatUse 1
+5.00 BSCombatTargetHealth 999
+6.10 BSCombatStatus
+6.20 BSCombatTargetHealth 999
+6.20 BSCombatHealth 999
+6.20 BSCombatFaceTarget
+6.30 BSCombatUse 1
+7.30 BSCombatTargetHealth 999
+8.40 BSCombatStatus
+8.50 BSCombatTargetHealth 999
+8.50 BSCombatHealth 999
+8.50 BSCombatFaceTarget
+8.60 BSCombatUse 1
+9.60 BSCombatTargetHealth 999
+10.70 BSCombatStatus
+11.50 BSTipCheckSkills expect 3
+11.60 BSBagUnequip main_hand
+11.70 BSBagTake it_watchmans_sword 9
+# Drover's Sword: level 2, power 1.0600, the rule's blow 10 - 14
+11.90 BSCombatLevelUp 2
+12.00 BSCombatHealth 999
+12.10 BSTipCheckWeapon it_drovers_sword 10 14
+12.20 BSCombatTargetHealth 999
+12.20 BSCombatHealth 999
+12.20 BSCombatFaceTarget
+12.30 BSCombatUse 1
+13.30 BSCombatTargetHealth 999
+14.40 BSCombatStatus
+14.50 BSCombatTargetHealth 999
+14.50 BSCombatHealth 999
+14.50 BSCombatFaceTarget
+14.60 BSCombatUse 1
+15.60 BSCombatTargetHealth 999
+16.70 BSCombatStatus
+16.80 BSCombatTargetHealth 999
+16.80 BSCombatHealth 999
+16.80 BSCombatFaceTarget
+16.90 BSCombatUse 1
+17.90 BSCombatTargetHealth 999
+19.00 BSCombatStatus
+19.80 BSTipCheckSkills expect 3
+19.90 BSBagUnequip main_hand
+20.00 BSBagTake it_drovers_sword 9
+# Woodsman's Cleaver: level 3, power 1.1200, the rule's blow 12 - 16
+20.20 BSCombatLevelUp 3
+20.30 BSCombatHealth 999
+20.40 BSTipCheckWeapon it_woodsmans_cleaver 12 16
+20.50 BSCombatTargetHealth 999
+20.50 BSCombatHealth 999
+20.50 BSCombatFaceTarget
+20.60 BSCombatUse 1
+21.60 BSCombatTargetHealth 999
+22.70 BSCombatStatus
+22.80 BSCombatTargetHealth 999
+22.80 BSCombatHealth 999
+22.80 BSCombatFaceTarget
+22.90 BSCombatUse 1
+23.90 BSCombatTargetHealth 999
+25.00 BSCombatStatus
+25.10 BSCombatTargetHealth 999
+25.10 BSCombatHealth 999
+25.10 BSCombatFaceTarget
+25.20 BSCombatUse 1
+26.20 BSCombatTargetHealth 999
+27.30 BSCombatStatus
+28.10 BSTipCheckSkills expect 3
+28.20 BSBagUnequip main_hand
+28.30 BSBagTake it_woodsmans_cleaver 9
+# Roadwarden's Sword: level 4, power 1.1400, the rule's blow 13 - 17
+28.50 BSCombatLevelUp 4
+28.60 BSCombatHealth 999
+28.70 BSTipCheckWeapon it_roadwardens_sword 13 17
+28.80 BSCombatTargetHealth 999
+28.80 BSCombatHealth 999
+28.80 BSCombatFaceTarget
+28.90 BSCombatUse 1
+29.90 BSCombatTargetHealth 999
+31.00 BSCombatStatus
+31.10 BSCombatTargetHealth 999
+31.10 BSCombatHealth 999
+31.10 BSCombatFaceTarget
+31.20 BSCombatUse 1
+32.20 BSCombatTargetHealth 999
+33.30 BSCombatStatus
+33.40 BSCombatTargetHealth 999
+33.40 BSCombatHealth 999
+33.40 BSCombatFaceTarget
+33.50 BSCombatUse 1
+34.50 BSCombatTargetHealth 999
+35.60 BSCombatStatus
+36.40 BSTipCheckSkills expect 3
+36.50 BSBagUnequip main_hand
+36.60 BSBagTake it_roadwardens_sword 9
+# Rimside Sabre: level 4, power 1.1800, the rule's blow 13 - 18
+36.80 BSCombatLevelUp 4
+36.90 BSCombatHealth 999
+37.00 BSTipCheckWeapon it_rimside_sabre 13 18
+37.10 BSCombatTargetHealth 999
+37.10 BSCombatHealth 999
+37.10 BSCombatFaceTarget
+37.20 BSCombatUse 1
+38.20 BSCombatTargetHealth 999
+39.30 BSCombatStatus
+39.40 BSCombatTargetHealth 999
+39.40 BSCombatHealth 999
+39.40 BSCombatFaceTarget
+39.50 BSCombatUse 1
+40.50 BSCombatTargetHealth 999
+41.60 BSCombatStatus
+41.70 BSCombatTargetHealth 999
+41.70 BSCombatHealth 999
+41.70 BSCombatFaceTarget
+41.80 BSCombatUse 1
+42.80 BSCombatTargetHealth 999
+43.90 BSCombatStatus
+44.70 BSTipCheckSkills expect 3
+44.80 BSBagUnequip main_hand
+44.90 BSBagTake it_rimside_sabre 9
+# Leafblade Sword: level 5, power 1.1200, the rule's blow 13 - 18
+45.10 BSCombatLevelUp 5
+45.20 BSCombatHealth 999
+45.30 BSTipCheckWeapon it_leafblade_sword 13 18
+45.40 BSCombatTargetHealth 999
+45.40 BSCombatHealth 999
+45.40 BSCombatFaceTarget
+45.50 BSCombatUse 1
+46.50 BSCombatTargetHealth 999
+47.60 BSCombatStatus
+47.70 BSCombatTargetHealth 999
+47.70 BSCombatHealth 999
+47.70 BSCombatFaceTarget
+47.80 BSCombatUse 1
+48.80 BSCombatTargetHealth 999
+49.90 BSCombatStatus
+50.00 BSCombatTargetHealth 999
+50.00 BSCombatHealth 999
+50.00 BSCombatFaceTarget
+50.10 BSCombatUse 1
+51.10 BSCombatTargetHealth 999
+52.20 BSCombatStatus
+53.00 BSTipCheckSkills expect 3
+53.10 BSBagUnequip main_hand
+53.20 BSBagTake it_leafblade_sword 9
+# Smith's Sword: level 5, power 1.2000, the rule's blow 14 - 19
+53.40 BSCombatLevelUp 5
+53.50 BSCombatHealth 999
+53.60 BSTipCheckWeapon it_smiths_sword 14 19
+53.70 BSCombatTargetHealth 999
+53.70 BSCombatHealth 999
+53.70 BSCombatFaceTarget
+53.80 BSCombatUse 1
+54.80 BSCombatTargetHealth 999
+55.90 BSCombatStatus
+56.00 BSCombatTargetHealth 999
+56.00 BSCombatHealth 999
+56.00 BSCombatFaceTarget
+56.10 BSCombatUse 1
+57.10 BSCombatTargetHealth 999
+58.20 BSCombatStatus
+58.30 BSCombatTargetHealth 999
+58.30 BSCombatHealth 999
+58.30 BSCombatFaceTarget
+58.40 BSCombatUse 1
+59.40 BSCombatTargetHealth 999
+60.50 BSCombatStatus
+61.30 BSTipCheckSkills expect 3
+61.40 BSBagUnequip main_hand
+61.50 BSBagTake it_smiths_sword 9
+# Pale Crescent Sword: level 5, power 1.2420, the rule's blow 15 - 20
+61.70 BSCombatLevelUp 5
+61.80 BSCombatHealth 999
+61.90 BSTipCheckWeapon it_pale_crescent_sword 15 20
+62.00 BSCombatTargetHealth 999
+62.00 BSCombatHealth 999
+62.00 BSCombatFaceTarget
+62.10 BSCombatUse 1
+63.10 BSCombatTargetHealth 999
+64.20 BSCombatStatus
+64.30 BSCombatTargetHealth 999
+64.30 BSCombatHealth 999
+64.30 BSCombatFaceTarget
+64.40 BSCombatUse 1
+65.40 BSCombatTargetHealth 999
+66.50 BSCombatStatus
+66.60 BSCombatTargetHealth 999
+66.60 BSCombatHealth 999
+66.60 BSCombatFaceTarget
+66.70 BSCombatUse 1
+67.70 BSCombatTargetHealth 999
+68.80 BSCombatStatus
+69.60 BSTipCheckSkills expect 3
+69.70 BSBagUnequip main_hand
+69.80 BSBagTake it_pale_crescent_sword 9
+# Sunburst Blade: level 5, power 1.3340, the rule's blow 16 - 22
+70.00 BSCombatLevelUp 5
+70.10 BSCombatHealth 999
+70.20 BSTipCheckWeapon it_sunburst_blade 16 22
+70.30 BSCombatTargetHealth 999
+70.30 BSCombatHealth 999
+70.30 BSCombatFaceTarget
+70.40 BSCombatUse 1
+71.40 BSCombatTargetHealth 999
+72.50 BSCombatStatus
+72.60 BSCombatTargetHealth 999
+72.60 BSCombatHealth 999
+72.60 BSCombatFaceTarget
+72.70 BSCombatUse 1
+73.70 BSCombatTargetHealth 999
+74.80 BSCombatStatus
+74.90 BSCombatTargetHealth 999
+74.90 BSCombatHealth 999
+74.90 BSCombatFaceTarget
+75.00 BSCombatUse 1
+76.00 BSCombatTargetHealth 999
+77.10 BSCombatStatus
+77.90 BSTipCheckSkills expect 3
+78.00 BSBagUnequip main_hand
+78.10 BSBagTake it_sunburst_blade 9
+# Cloudguard Blade: level 6, power 1.3110, the rule's blow 17 - 22
+78.30 BSCombatLevelUp 6
+78.40 BSCombatHealth 999
+78.50 BSTipCheckWeapon it_cloudguard_blade 17 22
+78.60 BSCombatTargetHealth 999
+78.60 BSCombatHealth 999
+78.60 BSCombatFaceTarget
+78.70 BSCombatUse 1
+79.70 BSCombatTargetHealth 999
+80.80 BSCombatStatus
+80.90 BSCombatTargetHealth 999
+80.90 BSCombatHealth 999
+80.90 BSCombatFaceTarget
+81.00 BSCombatUse 1
+82.00 BSCombatTargetHealth 999
+83.10 BSCombatStatus
+83.20 BSCombatTargetHealth 999
+83.20 BSCombatHealth 999
+83.20 BSCombatFaceTarget
+83.30 BSCombatUse 1
+84.30 BSCombatTargetHealth 999
+85.40 BSCombatStatus
+86.20 BSTipCheckSkills expect 3
+86.30 BSBagUnequip main_hand
+86.40 BSBagTake it_cloudguard_blade 9
+# Vinewrought Sabre: level 4, power 1.2190, the rule's blow 14 - 18
+86.60 BSCombatLevelUp 4
+86.70 BSCombatHealth 999
+86.80 BSTipCheckWeapon it_vinewrought_sabre 14 18
+86.90 BSCombatTargetHealth 999
+86.90 BSCombatHealth 999
+86.90 BSCombatFaceTarget
+87.00 BSCombatUse 1
+88.00 BSCombatTargetHealth 999
+89.10 BSCombatStatus
+89.20 BSCombatTargetHealth 999
+89.20 BSCombatHealth 999
+89.20 BSCombatFaceTarget
+89.30 BSCombatUse 1
+90.30 BSCombatTargetHealth 999
+91.40 BSCombatStatus
+91.50 BSCombatTargetHealth 999
+91.50 BSCombatHealth 999
+91.50 BSCombatFaceTarget
+91.60 BSCombatUse 1
+92.60 BSCombatTargetHealth 999
+93.70 BSCombatStatus
+94.50 BSTipCheckSkills expect 3
+94.60 BSBagUnequip main_hand
+94.70 BSBagTake it_vinewrought_sabre 9
+# Runering Sword: level 6, power 1.3570, the rule's blow 17 - 23
+94.90 BSCombatLevelUp 6
+95.00 BSCombatHealth 999
+95.10 BSTipCheckWeapon it_runering_sword 17 23
+95.20 BSCombatTargetHealth 999
+95.20 BSCombatHealth 999
+95.20 BSCombatFaceTarget
+95.30 BSCombatUse 1
+96.30 BSCombatTargetHealth 999
+97.40 BSCombatStatus
+97.50 BSCombatTargetHealth 999
+97.50 BSCombatHealth 999
+97.50 BSCombatFaceTarget
+97.60 BSCombatUse 1
+98.60 BSCombatTargetHealth 999
+99.70 BSCombatStatus
+99.80 BSCombatTargetHealth 999
+99.80 BSCombatHealth 999
+99.80 BSCombatFaceTarget
+99.90 BSCombatUse 1
+100.90 BSCombatTargetHealth 999
+102.00 BSCombatStatus
+102.80 BSTipCheckSkills expect 3
+102.90 BSBagUnequip main_hand
+103.00 BSBagTake it_runering_sword 9
+# Wyrmblood Blade: level 7, power 1.5080, the rule's blow 20 - 27
+103.20 BSCombatLevelUp 7
+103.30 BSCombatHealth 999
+103.40 BSTipCheckWeapon it_wyrmblood_blade 20 27
+103.50 BSCombatTargetHealth 999
+103.50 BSCombatHealth 999
+103.50 BSCombatFaceTarget
+103.60 BSCombatUse 1
+104.60 BSCombatTargetHealth 999
+105.70 BSCombatStatus
+105.80 BSCombatTargetHealth 999
+105.80 BSCombatHealth 999
+105.80 BSCombatFaceTarget
+105.90 BSCombatUse 1
+106.90 BSCombatTargetHealth 999
+108.00 BSCombatStatus
+108.10 BSCombatTargetHealth 999
+108.10 BSCombatHealth 999
+108.10 BSCombatFaceTarget
+108.20 BSCombatUse 1
+109.20 BSCombatTargetHealth 999
+110.30 BSCombatStatus
+111.10 BSTipCheckSkills expect 3
+111.20 BSBagUnequip main_hand
+111.30 BSBagTake it_wyrmblood_blade 9
+# Gilded Lion Blade: level 8, power 1.4820, the rule's blow 21 - 28
+111.50 BSCombatLevelUp 8
+111.60 BSCombatHealth 999
+111.70 BSTipCheckWeapon it_gilded_lion_blade 21 28
+111.80 BSCombatTargetHealth 999
+111.80 BSCombatHealth 999
+111.80 BSCombatFaceTarget
+111.90 BSCombatUse 1
+112.90 BSCombatTargetHealth 999
+114.00 BSCombatStatus
+114.10 BSCombatTargetHealth 999
+114.10 BSCombatHealth 999
+114.10 BSCombatFaceTarget
+114.20 BSCombatUse 1
+115.20 BSCombatTargetHealth 999
+116.30 BSCombatStatus
+116.40 BSCombatTargetHealth 999
+116.40 BSCombatHealth 999
+116.40 BSCombatFaceTarget
+116.50 BSCombatUse 1
+117.50 BSCombatTargetHealth 999
+118.60 BSCombatStatus
+119.40 BSTipCheckSkills expect 3
+119.50 BSBagUnequip main_hand
+119.60 BSBagTake it_gilded_lion_blade 9
+# Duskpinion Sword: level 7, power 1.5600, the rule's blow 22 - 29
+119.80 BSCombatLevelUp 7
+119.90 BSCombatHealth 999
+120.00 BSTipCheckWeapon it_duskpinion_sword 22 29
+120.10 BSCombatTargetHealth 999
+120.10 BSCombatHealth 999
+120.10 BSCombatFaceTarget
+120.20 BSCombatUse 1
+121.20 BSCombatTargetHealth 999
+122.30 BSCombatStatus
+122.40 BSCombatTargetHealth 999
+122.40 BSCombatHealth 999
+122.40 BSCombatFaceTarget
+122.50 BSCombatUse 1
+123.50 BSCombatTargetHealth 999
+124.60 BSCombatStatus
+124.70 BSCombatTargetHealth 999
+124.70 BSCombatHealth 999
+124.70 BSCombatFaceTarget
+124.80 BSCombatUse 1
+125.80 BSCombatTargetHealth 999
+126.90 BSCombatStatus
+127.70 BSTipCheckSkills expect 3
+127.80 BSBagUnequip main_hand
+127.90 BSBagTake it_duskpinion_sword 9
+# Bonecoral Blade: level 7, power 1.4560, the rule's blow 19 - 26
+128.10 BSCombatLevelUp 7
+128.20 BSCombatHealth 999
+128.30 BSTipCheckWeapon it_bonecoral_blade 19 26
+128.40 BSCombatTargetHealth 999
+128.40 BSCombatHealth 999
+128.40 BSCombatFaceTarget
+128.50 BSCombatUse 1
+129.50 BSCombatTargetHealth 999
+130.60 BSCombatStatus
+130.70 BSCombatTargetHealth 999
+130.70 BSCombatHealth 999
+130.70 BSCombatFaceTarget
+130.80 BSCombatUse 1
+131.80 BSCombatTargetHealth 999
+132.90 BSCombatStatus
+133.00 BSCombatTargetHealth 999
+133.00 BSCombatHealth 999
+133.00 BSCombatFaceTarget
+133.10 BSCombatUse 1
+134.10 BSCombatTargetHealth 999
+135.20 BSCombatStatus
+136.00 BSTipCheckSkills expect 3
+136.10 BSBagUnequip main_hand
+136.20 BSBagTake it_bonecoral_blade 9
+# Emberwing Blade: level 6, power 1.4300, the rule's blow 18 - 25
+136.40 BSCombatLevelUp 6
+136.50 BSCombatHealth 999
+136.60 BSTipCheckWeapon it_emberwing_blade 18 25
+136.70 BSCombatTargetHealth 999
+136.70 BSCombatHealth 999
+136.70 BSCombatFaceTarget
+136.80 BSCombatUse 1
+137.80 BSCombatTargetHealth 999
+138.90 BSCombatStatus
+139.00 BSCombatTargetHealth 999
+139.00 BSCombatHealth 999
+139.00 BSCombatFaceTarget
+139.10 BSCombatUse 1
+140.10 BSCombatTargetHealth 999
+141.20 BSCombatStatus
+141.30 BSCombatTargetHealth 999
+141.30 BSCombatHealth 999
+141.30 BSCombatFaceTarget
+141.40 BSCombatUse 1
+142.40 BSCombatTargetHealth 999
+143.50 BSCombatStatus
+144.30 BSTipCheckSkills expect 3
+144.40 BSBagUnequip main_hand
+144.50 BSBagTake it_emberwing_blade 9
+# Ashhorn Sword: level 10, power 1.8880, the rule's blow 31 - 41
+144.70 BSCombatLevelUp 10
+144.80 BSCombatHealth 999
+144.90 BSTipCheckWeapon it_ashhorn_sword 31 41
+145.00 BSCombatTargetHealth 999
+145.00 BSCombatHealth 999
+145.00 BSCombatFaceTarget
+145.10 BSCombatUse 1
+146.10 BSCombatTargetHealth 999
+147.20 BSCombatStatus
+147.30 BSCombatTargetHealth 999
+147.30 BSCombatHealth 999
+147.30 BSCombatFaceTarget
+147.40 BSCombatUse 1
+148.40 BSCombatTargetHealth 999
+149.50 BSCombatStatus
+149.60 BSCombatTargetHealth 999
+149.60 BSCombatHealth 999
+149.60 BSCombatFaceTarget
+149.70 BSCombatUse 1
+150.70 BSCombatTargetHealth 999
+151.80 BSCombatStatus
+152.60 BSTipCheckSkills expect 3
+152.70 BSBagUnequip main_hand
+152.80 BSBagTake it_ashhorn_sword 9
+# Ashhorn Sword at level 10 with the whole tree taught: the tooltip follows his own Hew.
+153.00 BSCombatLevel 10
+153.10 BSCombatHealth 999
+153.20 BSTipCheckWeapon it_ashhorn_sword
+153.30 BSCombatTargetHealth 999
+153.30 BSCombatHealth 999
+153.30 BSCombatFaceTarget
+153.40 BSCombatUse 1
+154.40 BSCombatTargetHealth 999
+155.50 BSCombatStatus
+155.60 BSCombatTargetHealth 999
+155.60 BSCombatHealth 999
+155.60 BSCombatFaceTarget
+155.70 BSCombatUse 1
+156.70 BSCombatTargetHealth 999
+157.80 BSCombatStatus
+157.90 BSCombatTargetHealth 999
+157.90 BSCombatHealth 999
+157.90 BSCombatFaceTarget
+158.00 BSCombatUse 1
+159.00 BSCombatTargetHealth 999
+160.10 BSCombatStatus
+160.90 BSTipCheckSkills expect 3
+161.00 BSBagUnequip main_hand
+161.10 BSBagTake it_ashhorn_sword 9
+161.30 BSCombatClear
+161.40 BSCombatEscape
+# ---- archer: 11 weapons, three uses of Quick Shot each on Grandmother Tusk 9 m ahead.
+161.90 BSCombatClass cl_archer
+162.00 BSCombatLevel 1
+162.10 BSCombatHealth 999
+162.20 BSTeleport 3000 -3000 100 180
+162.50 BSCombatSpawn cr_grandmother_tusk 900 0
+163.30 BSCombatTargetNearest cr_grandmother_tusk 3000
+163.40 BSCombatFaceTarget
+# Ashwood Bow: level 1, power 1.0000, the rule's blow 8 - 11
+163.60 BSCombatLevelUp 1
+163.70 BSCombatHealth 999
+163.80 BSTipCheckWeapon it_ashwood_bow 8 11
+163.90 BSCombatTargetHealth 999
+163.90 BSCombatHealth 999
+163.90 BSCombatFaceTarget
+164.00 BSCombatUse 1
+165.00 BSCombatTargetHealth 999
+166.10 BSCombatStatus
+166.20 BSCombatTargetHealth 999
+166.20 BSCombatHealth 999
+166.20 BSCombatFaceTarget
+166.30 BSCombatUse 1
+167.30 BSCombatTargetHealth 999
+168.40 BSCombatStatus
+168.50 BSCombatTargetHealth 999
+168.50 BSCombatHealth 999
+168.50 BSCombatFaceTarget
+168.60 BSCombatUse 1
+169.60 BSCombatTargetHealth 999
+170.70 BSCombatStatus
+171.50 BSTipCheckSkills expect 3
+171.60 BSBagUnequip main_hand
+171.70 BSBagTake it_ashwood_bow 9
+# Painted Bow: level 2, power 1.0600, the rule's blow 9 - 13
+171.90 BSCombatLevelUp 2
+172.00 BSCombatHealth 999
+172.10 BSTipCheckWeapon it_painted_bow 9 13
+172.20 BSCombatTargetHealth 999
+172.20 BSCombatHealth 999
+172.20 BSCombatFaceTarget
+172.30 BSCombatUse 1
+173.30 BSCombatTargetHealth 999
+174.40 BSCombatStatus
+174.50 BSCombatTargetHealth 999
+174.50 BSCombatHealth 999
+174.50 BSCombatFaceTarget
+174.60 BSCombatUse 1
+175.60 BSCombatTargetHealth 999
+176.70 BSCombatStatus
+176.80 BSCombatTargetHealth 999
+176.80 BSCombatHealth 999
+176.80 BSCombatFaceTarget
+176.90 BSCombatUse 1
+177.90 BSCombatTargetHealth 999
+179.00 BSCombatStatus
+179.80 BSTipCheckSkills expect 3
+179.90 BSBagUnequip main_hand
+180.00 BSBagTake it_painted_bow 9
+# Hunter's Bow: level 3, power 1.0800, the rule's blow 10 - 14
+180.20 BSCombatLevelUp 3
+180.30 BSCombatHealth 999
+180.40 BSTipCheckWeapon it_hunters_bow 10 14
+180.50 BSCombatTargetHealth 999
+180.50 BSCombatHealth 999
+180.50 BSCombatFaceTarget
+180.60 BSCombatUse 1
+181.60 BSCombatTargetHealth 999
+182.70 BSCombatStatus
+182.80 BSCombatTargetHealth 999
+182.80 BSCombatHealth 999
+182.80 BSCombatFaceTarget
+182.90 BSCombatUse 1
+183.90 BSCombatTargetHealth 999
+185.00 BSCombatStatus
+185.10 BSCombatTargetHealth 999
+185.10 BSCombatHealth 999
+185.10 BSCombatFaceTarget
+185.20 BSCombatUse 1
+186.20 BSCombatTargetHealth 999
+187.30 BSCombatStatus
+188.10 BSTipCheckSkills expect 3
+188.20 BSBagUnequip main_hand
+188.30 BSBagTake it_hunters_bow 9
+# Hornback Bow: level 5, power 1.1600, the rule's blow 12 - 17
+188.50 BSCombatLevelUp 5
+188.60 BSCombatHealth 999
+188.70 BSTipCheckWeapon it_hornback_bow 12 17
+188.80 BSCombatTargetHealth 999
+188.80 BSCombatHealth 999
+188.80 BSCombatFaceTarget
+188.90 BSCombatUse 1
+189.90 BSCombatTargetHealth 999
+191.00 BSCombatStatus
+191.10 BSCombatTargetHealth 999
+191.10 BSCombatHealth 999
+191.10 BSCombatFaceTarget
+191.20 BSCombatUse 1
+192.20 BSCombatTargetHealth 999
+193.30 BSCombatStatus
+193.40 BSCombatTargetHealth 999
+193.40 BSCombatHealth 999
+193.40 BSCombatFaceTarget
+193.50 BSCombatUse 1
+194.50 BSCombatTargetHealth 999
+195.60 BSCombatStatus
+196.40 BSTipCheckSkills expect 3
+196.50 BSBagUnequip main_hand
+196.60 BSBagTake it_hornback_bow 9
+# Willow Bow: level 4, power 1.1000, the rule's blow 11 - 15
+196.80 BSCombatLevelUp 4
+196.90 BSCombatHealth 999
+197.00 BSTipCheckWeapon it_willow_bow 11 15
+197.10 BSCombatTargetHealth 999
+197.10 BSCombatHealth 999
+197.10 BSCombatFaceTarget
+197.20 BSCombatUse 1
+198.20 BSCombatTargetHealth 999
+199.30 BSCombatStatus
+199.40 BSCombatTargetHealth 999
+199.40 BSCombatHealth 999
+199.40 BSCombatFaceTarget
+199.50 BSCombatUse 1
+200.50 BSCombatTargetHealth 999
+201.60 BSCombatStatus
+201.70 BSCombatTargetHealth 999
+201.70 BSCombatHealth 999
+201.70 BSCombatFaceTarget
+201.80 BSCombatUse 1
+202.80 BSCombatTargetHealth 999
+203.90 BSCombatStatus
+204.70 BSTipCheckSkills expect 3
+204.80 BSBagUnequip main_hand
+204.90 BSBagTake it_willow_bow 9
+# Coilsnake Bow: level 7, power 1.4560, the rule's blow 18 - 24
+205.10 BSCombatLevelUp 7
+205.20 BSCombatHealth 999
+205.30 BSTipCheckWeapon it_coilsnake_bow 18 24
+205.40 BSCombatTargetHealth 999
+205.40 BSCombatHealth 999
+205.40 BSCombatFaceTarget
+205.50 BSCombatUse 1
+206.50 BSCombatTargetHealth 999
+207.60 BSCombatStatus
+207.70 BSCombatTargetHealth 999
+207.70 BSCombatHealth 999
+207.70 BSCombatFaceTarget
+207.80 BSCombatUse 1
+208.80 BSCombatTargetHealth 999
+209.90 BSCombatStatus
+210.00 BSCombatTargetHealth 999
+210.00 BSCombatHealth 999
+210.00 BSCombatFaceTarget
+210.10 BSCombatUse 1
+211.10 BSCombatTargetHealth 999
+212.20 BSCombatStatus
+213.00 BSTipCheckSkills expect 3
+213.10 BSBagUnequip main_hand
+213.20 BSBagTake it_coilsnake_bow 9
+# Shardglass Bow: level 6, power 1.4300, the rule's blow 16 - 22
+213.40 BSCombatLevelUp 6
+213.50 BSCombatHealth 999
+213.60 BSTipCheckWeapon it_shardglass_bow 16 22
+213.70 BSCombatTargetHealth 999
+213.70 BSCombatHealth 999
+213.70 BSCombatFaceTarget
+213.80 BSCombatUse 1
+214.80 BSCombatTargetHealth 999
+215.90 BSCombatStatus
+216.00 BSCombatTargetHealth 999
+216.00 BSCombatHealth 999
+216.00 BSCombatFaceTarget
+216.10 BSCombatUse 1
+217.10 BSCombatTargetHealth 999
+218.20 BSCombatStatus
+218.30 BSCombatTargetHealth 999
+218.30 BSCombatHealth 999
+218.30 BSCombatFaceTarget
+218.40 BSCombatUse 1
+219.40 BSCombatTargetHealth 999
+220.50 BSCombatStatus
+221.30 BSTipCheckSkills expect 3
+221.40 BSBagUnequip main_hand
+221.50 BSBagTake it_shardglass_bow 9
+# Livebough Bow: level 7, power 1.5080, the rule's blow 18 - 25
+221.70 BSCombatLevelUp 7
+221.80 BSCombatHealth 999
+221.90 BSTipCheckWeapon it_livebough_bow 18 25
+222.00 BSCombatTargetHealth 999
+222.00 BSCombatHealth 999
+222.00 BSCombatFaceTarget
+222.10 BSCombatUse 1
+223.10 BSCombatTargetHealth 999
+224.20 BSCombatStatus
+224.30 BSCombatTargetHealth 999
+224.30 BSCombatHealth 999
+224.30 BSCombatFaceTarget
+224.40 BSCombatUse 1
+225.40 BSCombatTargetHealth 999
+226.50 BSCombatStatus
+226.60 BSCombatTargetHealth 999
+226.60 BSCombatHealth 999
+226.60 BSCombatFaceTarget
+226.70 BSCombatUse 1
+227.70 BSCombatTargetHealth 999
+228.80 BSCombatStatus
+229.60 BSTipCheckSkills expect 3
+229.70 BSBagUnequip main_hand
+229.80 BSBagTake it_livebough_bow 9
+# Blackgold Bow: level 7, power 1.6120, the rule's blow 20 - 27
+230.00 BSCombatLevelUp 7
+230.10 BSCombatHealth 999
+230.20 BSTipCheckWeapon it_blackgold_bow 20 27
+230.30 BSCombatTargetHealth 999
+230.30 BSCombatHealth 999
+230.30 BSCombatFaceTarget
+230.40 BSCombatUse 1
+231.40 BSCombatTargetHealth 999
+232.50 BSCombatStatus
+232.60 BSCombatTargetHealth 999
+232.60 BSCombatHealth 999
+232.60 BSCombatFaceTarget
+232.70 BSCombatUse 1
+233.70 BSCombatTargetHealth 999
+234.80 BSCombatStatus
+234.90 BSCombatTargetHealth 999
+234.90 BSCombatHealth 999
+234.90 BSCombatFaceTarget
+235.00 BSCombatUse 1
+236.00 BSCombatTargetHealth 999
+237.10 BSCombatStatus
+237.90 BSTipCheckSkills expect 3
+238.00 BSBagUnequip main_hand
+238.10 BSBagTake it_blackgold_bow 9
+# Whitestag Bow: level 8, power 1.4820, the rule's blow 18 - 25
+238.30 BSCombatLevelUp 8
+238.40 BSCombatHealth 999
+238.50 BSTipCheckWeapon it_whitestag_bow 18 25
+238.60 BSCombatTargetHealth 999
+238.60 BSCombatHealth 999
+238.60 BSCombatFaceTarget
+238.70 BSCombatUse 1
+239.70 BSCombatTargetHealth 999
+240.80 BSCombatStatus
+240.90 BSCombatTargetHealth 999
+240.90 BSCombatHealth 999
+240.90 BSCombatFaceTarget
+241.00 BSCombatUse 1
+242.00 BSCombatTargetHealth 999
+243.10 BSCombatStatus
+243.20 BSCombatTargetHealth 999
+243.20 BSCombatHealth 999
+243.20 BSCombatFaceTarget
+243.30 BSCombatUse 1
+244.30 BSCombatTargetHealth 999
+245.40 BSCombatStatus
+246.20 BSTipCheckSkills expect 3
+246.30 BSBagUnequip main_hand
+246.40 BSBagTake it_whitestag_bow 9
+# Ashhorn Bow: level 10, power 1.8880, the rule's blow 27 - 38
+246.60 BSCombatLevelUp 10
+246.70 BSCombatHealth 999
+246.80 BSTipCheckWeapon it_ashhorn_bow 27 38
+246.90 BSCombatTargetHealth 999
+246.90 BSCombatHealth 999
+246.90 BSCombatFaceTarget
+247.00 BSCombatUse 1
+248.00 BSCombatTargetHealth 999
+249.10 BSCombatStatus
+249.20 BSCombatTargetHealth 999
+249.20 BSCombatHealth 999
+249.20 BSCombatFaceTarget
+249.30 BSCombatUse 1
+250.30 BSCombatTargetHealth 999
+251.40 BSCombatStatus
+251.50 BSCombatTargetHealth 999
+251.50 BSCombatHealth 999
+251.50 BSCombatFaceTarget
+251.60 BSCombatUse 1
+252.60 BSCombatTargetHealth 999
+253.70 BSCombatStatus
+254.50 BSTipCheckSkills expect 3
+254.60 BSBagUnequip main_hand
+254.70 BSBagTake it_ashhorn_bow 9
+# Ashhorn Bow at level 10 with the whole tree taught: the tooltip follows his own Quick Shot.
+254.90 BSCombatLevel 10
+255.00 BSCombatHealth 999
+255.10 BSTipCheckWeapon it_ashhorn_bow
+255.20 BSCombatTargetHealth 999
+255.20 BSCombatHealth 999
+255.20 BSCombatFaceTarget
+255.30 BSCombatUse 1
+256.30 BSCombatTargetHealth 999
+257.40 BSCombatStatus
+257.50 BSCombatTargetHealth 999
+257.50 BSCombatHealth 999
+257.50 BSCombatFaceTarget
+257.60 BSCombatUse 1
+258.60 BSCombatTargetHealth 999
+259.70 BSCombatStatus
+259.80 BSCombatTargetHealth 999
+259.80 BSCombatHealth 999
+259.80 BSCombatFaceTarget
+259.90 BSCombatUse 1
+260.90 BSCombatTargetHealth 999
+262.00 BSCombatStatus
+262.80 BSTipCheckSkills expect 3
+262.90 BSBagUnequip main_hand
+263.00 BSBagTake it_ashhorn_bow 9
+263.20 BSCombatClear
+263.30 BSCombatEscape
+# ---- skirmisher: 12 weapons, three uses of Twin Cut each on Grandmother Tusk 1.8 m ahead.
+263.80 BSCombatClass cl_skirmisher
+263.90 BSCombatLevel 1
+264.00 BSCombatHealth 999
+264.10 BSTeleport 3000 -3000 100 180
+264.40 BSCombatSpawn cr_grandmother_tusk 180 0
+265.20 BSCombatTargetNearest cr_grandmother_tusk 3000
+265.30 BSCombatFaceTarget
+# Needle Daggers: level 1, power 1.0000, the rule's blow 5 - 7
+265.50 BSCombatLevelUp 1
+265.60 BSCombatHealth 999
+265.70 BSTipCheckWeapon it_needle_daggers 5 7
+265.80 BSCombatTargetHealth 999
+265.80 BSCombatHealth 999
+265.80 BSCombatFaceTarget
+265.90 BSCombatUse 1
+266.90 BSCombatTargetHealth 999
+268.00 BSCombatStatus
+268.10 BSCombatTargetHealth 999
+268.10 BSCombatHealth 999
+268.10 BSCombatFaceTarget
+268.20 BSCombatUse 1
+269.20 BSCombatTargetHealth 999
+270.30 BSCombatStatus
+270.40 BSCombatTargetHealth 999
+270.40 BSCombatHealth 999
+270.40 BSCombatFaceTarget
+270.50 BSCombatUse 1
+271.50 BSCombatTargetHealth 999
+272.60 BSCombatStatus
+273.40 BSTipCheckSkills expect 3
+273.50 BSBagUnequip main_hand
+273.60 BSBagTake it_needle_daggers 9
+# Ringhook Knives: level 2, power 1.0200, the rule's blow 6 - 8
+273.80 BSCombatLevelUp 2
+273.90 BSCombatHealth 999
+274.00 BSTipCheckWeapon it_ringhook_knives 6 8
+274.10 BSCombatTargetHealth 999
+274.10 BSCombatHealth 999
+274.10 BSCombatFaceTarget
+274.20 BSCombatUse 1
+275.20 BSCombatTargetHealth 999
+276.30 BSCombatStatus
+276.40 BSCombatTargetHealth 999
+276.40 BSCombatHealth 999
+276.40 BSCombatFaceTarget
+276.50 BSCombatUse 1
+277.50 BSCombatTargetHealth 999
+278.60 BSCombatStatus
+278.70 BSCombatTargetHealth 999
+278.70 BSCombatHealth 999
+278.70 BSCombatFaceTarget
+278.80 BSCombatUse 1
+279.80 BSCombatTargetHealth 999
+280.90 BSCombatStatus
+281.70 BSTipCheckSkills expect 3
+281.80 BSBagUnequip main_hand
+281.90 BSBagTake it_ringhook_knives 9
+# Shellguard Daggers: level 3, power 1.0800, the rule's blow 6 - 9
+282.10 BSCombatLevelUp 3
+282.20 BSCombatHealth 999
+282.30 BSTipCheckWeapon it_shellguard_daggers 6 9
+282.40 BSCombatTargetHealth 999
+282.40 BSCombatHealth 999
+282.40 BSCombatFaceTarget
+282.50 BSCombatUse 1
+283.50 BSCombatTargetHealth 999
+284.60 BSCombatStatus
+284.70 BSCombatTargetHealth 999
+284.70 BSCombatHealth 999
+284.70 BSCombatFaceTarget
+284.80 BSCombatUse 1
+285.80 BSCombatTargetHealth 999
+286.90 BSCombatStatus
+287.00 BSCombatTargetHealth 999
+287.00 BSCombatHealth 999
+287.00 BSCombatFaceTarget
+287.10 BSCombatUse 1
+288.10 BSCombatTargetHealth 999
+289.20 BSCombatStatus
+290.00 BSTipCheckSkills expect 3
+290.10 BSBagUnequip main_hand
+290.20 BSBagTake it_shellguard_daggers 9
+# Rippled Daggers: level 4, power 1.1000, the rule's blow 7 - 10
+290.40 BSCombatLevelUp 4
+290.50 BSCombatHealth 999
+290.60 BSTipCheckWeapon it_rippled_daggers 7 10
+290.70 BSCombatTargetHealth 999
+290.70 BSCombatHealth 999
+290.70 BSCombatFaceTarget
+290.80 BSCombatUse 1
+291.80 BSCombatTargetHealth 999
+292.90 BSCombatStatus
+293.00 BSCombatTargetHealth 999
+293.00 BSCombatHealth 999
+293.00 BSCombatFaceTarget
+293.10 BSCombatUse 1
+294.10 BSCombatTargetHealth 999
+295.20 BSCombatStatus
+295.30 BSCombatTargetHealth 999
+295.30 BSCombatHealth 999
+295.30 BSCombatFaceTarget
+295.40 BSCombatUse 1
+296.40 BSCombatTargetHealth 999
+297.50 BSCombatStatus
+298.30 BSTipCheckSkills expect 3
+298.40 BSBagUnequip main_hand
+298.50 BSBagTake it_rippled_daggers 9
+# Duskleaf Daggers: level 5, power 1.1600, the rule's blow 8 - 11
+298.70 BSCombatLevelUp 5
+298.80 BSCombatHealth 999
+298.90 BSTipCheckWeapon it_duskleaf_daggers 8 11
+299.00 BSCombatTargetHealth 999
+299.00 BSCombatHealth 999
+299.00 BSCombatFaceTarget
+299.10 BSCombatUse 1
+300.10 BSCombatTargetHealth 999
+301.20 BSCombatStatus
+301.30 BSCombatTargetHealth 999
+301.30 BSCombatHealth 999
+301.30 BSCombatFaceTarget
+301.40 BSCombatUse 1
+302.40 BSCombatTargetHealth 999
+303.50 BSCombatStatus
+303.60 BSCombatTargetHealth 999
+303.60 BSCombatHealth 999
+303.60 BSCombatFaceTarget
+303.70 BSCombatUse 1
+304.70 BSCombatTargetHealth 999
+305.80 BSCombatStatus
+306.60 BSTipCheckSkills expect 3
+306.70 BSBagUnequip main_hand
+306.80 BSBagTake it_duskleaf_daggers 9
+# Starsickle Knives: level 7, power 1.5080, the rule's blow 11 - 16
+307.00 BSCombatLevelUp 7
+307.10 BSCombatHealth 999
+307.20 BSTipCheckWeapon it_starsickle_knives 11 16
+307.30 BSCombatTargetHealth 999
+307.30 BSCombatHealth 999
+307.30 BSCombatFaceTarget
+307.40 BSCombatUse 1
+308.40 BSCombatTargetHealth 999
+309.50 BSCombatStatus
+309.60 BSCombatTargetHealth 999
+309.60 BSCombatHealth 999
+309.60 BSCombatFaceTarget
+309.70 BSCombatUse 1
+310.70 BSCombatTargetHealth 999
+311.80 BSCombatStatus
+311.90 BSCombatTargetHealth 999
+311.90 BSCombatHealth 999
+311.90 BSCombatFaceTarget
+312.00 BSCombatUse 1
+313.00 BSCombatTargetHealth 999
+314.10 BSCombatStatus
+314.90 BSTipCheckSkills expect 3
+315.00 BSBagUnequip main_hand
+315.10 BSBagTake it_starsickle_knives 9
+# Scorpion Tail Daggers: level 7, power 1.6120, the rule's blow 12 - 17
+315.30 BSCombatLevelUp 7
+315.40 BSCombatHealth 999
+315.50 BSTipCheckWeapon it_scorpion_tail_daggers 12 17
+315.60 BSCombatTargetHealth 999
+315.60 BSCombatHealth 999
+315.60 BSCombatFaceTarget
+315.70 BSCombatUse 1
+316.70 BSCombatTargetHealth 999
+317.80 BSCombatStatus
+317.90 BSCombatTargetHealth 999
+317.90 BSCombatHealth 999
+317.90 BSCombatFaceTarget
+318.00 BSCombatUse 1
+319.00 BSCombatTargetHealth 999
+320.10 BSCombatStatus
+320.20 BSCombatTargetHealth 999
+320.20 BSCombatHealth 999
+320.20 BSCombatFaceTarget
+320.30 BSCombatUse 1
+321.30 BSCombatTargetHealth 999
+322.40 BSCombatStatus
+323.20 BSTipCheckSkills expect 3
+323.30 BSBagUnequip main_hand
+323.40 BSBagTake it_scorpion_tail_daggers 9
+# Hummingbird Daggers: level 8, power 1.4820, the rule's blow 12 - 16
+323.60 BSCombatLevelUp 8
+323.70 BSCombatHealth 999
+323.80 BSTipCheckWeapon it_hummingbird_daggers 12 16
+323.90 BSCombatTargetHealth 999
+323.90 BSCombatHealth 999
+323.90 BSCombatFaceTarget
+324.00 BSCombatUse 1
+325.00 BSCombatTargetHealth 999
+326.10 BSCombatStatus
+326.20 BSCombatTargetHealth 999
+326.20 BSCombatHealth 999
+326.20 BSCombatFaceTarget
+326.30 BSCombatUse 1
+327.30 BSCombatTargetHealth 999
+328.40 BSCombatStatus
+328.50 BSCombatTargetHealth 999
+328.50 BSCombatHealth 999
+328.50 BSCombatFaceTarget
+328.60 BSCombatUse 1
+329.60 BSCombatTargetHealth 999
+330.70 BSCombatStatus
+331.50 BSTipCheckSkills expect 3
+331.60 BSBagUnequip main_hand
+331.70 BSBagTake it_hummingbird_daggers 9
+# Nightrose Daggers: level 7, power 1.4560, the rule's blow 11 - 15
+331.90 BSCombatLevelUp 7
+332.00 BSCombatHealth 999
+332.10 BSTipCheckWeapon it_nightrose_daggers 11 15
+332.20 BSCombatTargetHealth 999
+332.20 BSCombatHealth 999
+332.20 BSCombatFaceTarget
+332.30 BSCombatUse 1
+333.30 BSCombatTargetHealth 999
+334.40 BSCombatStatus
+334.50 BSCombatTargetHealth 999
+334.50 BSCombatHealth 999
+334.50 BSCombatFaceTarget
+334.60 BSCombatUse 1
+335.60 BSCombatTargetHealth 999
+336.70 BSCombatStatus
+336.80 BSCombatTargetHealth 999
+336.80 BSCombatHealth 999
+336.80 BSCombatFaceTarget
+336.90 BSCombatUse 1
+337.90 BSCombatTargetHealth 999
+339.00 BSCombatStatus
+339.80 BSTipCheckSkills expect 3
+339.90 BSBagUnequip main_hand
+340.00 BSBagTake it_nightrose_daggers 9
+# Tigerstripe Daggers: level 7, power 1.5600, the rule's blow 12 - 16
+340.20 BSCombatLevelUp 7
+340.30 BSCombatHealth 999
+340.40 BSTipCheckWeapon it_tigerstripe_daggers 12 16
+340.50 BSCombatTargetHealth 999
+340.50 BSCombatHealth 999
+340.50 BSCombatFaceTarget
+340.60 BSCombatUse 1
+341.60 BSCombatTargetHealth 999
+342.70 BSCombatStatus
+342.80 BSCombatTargetHealth 999
+342.80 BSCombatHealth 999
+342.80 BSCombatFaceTarget
+342.90 BSCombatUse 1
+343.90 BSCombatTargetHealth 999
+345.00 BSCombatStatus
+345.10 BSCombatTargetHealth 999
+345.10 BSCombatHealth 999
+345.10 BSCombatFaceTarget
+345.20 BSCombatUse 1
+346.20 BSCombatTargetHealth 999
+347.30 BSCombatStatus
+348.10 BSTipCheckSkills expect 3
+348.20 BSBagUnequip main_hand
+348.30 BSBagTake it_tigerstripe_daggers 9
+# Emberwing Knives: level 6, power 1.4300, the rule's blow 10 - 14
+348.50 BSCombatLevelUp 6
+348.60 BSCombatHealth 999
+348.70 BSTipCheckWeapon it_emberwing_knives 10 14
+348.80 BSCombatTargetHealth 999
+348.80 BSCombatHealth 999
+348.80 BSCombatFaceTarget
+348.90 BSCombatUse 1
+349.90 BSCombatTargetHealth 999
+351.00 BSCombatStatus
+351.10 BSCombatTargetHealth 999
+351.10 BSCombatHealth 999
+351.10 BSCombatFaceTarget
+351.20 BSCombatUse 1
+352.20 BSCombatTargetHealth 999
+353.30 BSCombatStatus
+353.40 BSCombatTargetHealth 999
+353.40 BSCombatHealth 999
+353.40 BSCombatFaceTarget
+353.50 BSCombatUse 1
+354.50 BSCombatTargetHealth 999
+355.60 BSCombatStatus
+356.40 BSTipCheckSkills expect 3
+356.50 BSBagUnequip main_hand
+356.60 BSBagTake it_emberwing_knives 9
+# Ashhorn Knives: level 10, power 1.8880, the rule's blow 17 - 24
+356.80 BSCombatLevelUp 10
+356.90 BSCombatHealth 999
+357.00 BSTipCheckWeapon it_ashhorn_knives 17 24
+357.10 BSCombatTargetHealth 999
+357.10 BSCombatHealth 999
+357.10 BSCombatFaceTarget
+357.20 BSCombatUse 1
+358.20 BSCombatTargetHealth 999
+359.30 BSCombatStatus
+359.40 BSCombatTargetHealth 999
+359.40 BSCombatHealth 999
+359.40 BSCombatFaceTarget
+359.50 BSCombatUse 1
+360.50 BSCombatTargetHealth 999
+361.60 BSCombatStatus
+361.70 BSCombatTargetHealth 999
+361.70 BSCombatHealth 999
+361.70 BSCombatFaceTarget
+361.80 BSCombatUse 1
+362.80 BSCombatTargetHealth 999
+363.90 BSCombatStatus
+364.70 BSTipCheckSkills expect 3
+364.80 BSBagUnequip main_hand
+364.90 BSBagTake it_ashhorn_knives 9
+# Ashhorn Knives at level 10 with the whole tree taught: the tooltip follows his own Twin Cut.
+365.10 BSCombatLevel 10
+365.20 BSCombatHealth 999
+365.30 BSTipCheckWeapon it_ashhorn_knives
+365.40 BSCombatTargetHealth 999
+365.40 BSCombatHealth 999
+365.40 BSCombatFaceTarget
+365.50 BSCombatUse 1
+366.50 BSCombatTargetHealth 999
+367.60 BSCombatStatus
+367.70 BSCombatTargetHealth 999
+367.70 BSCombatHealth 999
+367.70 BSCombatFaceTarget
+367.80 BSCombatUse 1
+368.80 BSCombatTargetHealth 999
+369.90 BSCombatStatus
+370.00 BSCombatTargetHealth 999
+370.00 BSCombatHealth 999
+370.00 BSCombatFaceTarget
+370.10 BSCombatUse 1
+371.10 BSCombatTargetHealth 999
+372.20 BSCombatStatus
+373.00 BSTipCheckSkills expect 3
+373.10 BSBagUnequip main_hand
+373.20 BSBagTake it_ashhorn_knives 9
+373.40 BSCombatClear
+373.50 BSCombatEscape
+# ---- mage: 8 weapons, three uses of Rune Bolt each on Grandmother Tusk 9 m ahead.
+374.00 BSCombatClass cl_mage
+374.10 BSCombatLevel 1
+374.20 BSCombatHealth 999
+374.30 BSTeleport 3000 -3000 100 180
+374.60 BSCombatSpawn cr_grandmother_tusk 900 0
+375.40 BSCombatTargetNearest cr_grandmother_tusk 3000
+375.50 BSCombatFaceTarget
+# Shardtip Staff: level 1, power 1.0000, the rule's blow 16 - 20
+375.70 BSCombatLevelUp 1
+375.80 BSCombatHealth 999
+375.90 BSTipCheckWeapon it_shardtip_staff 16 20
+376.00 BSCombatTargetHealth 999
+376.00 BSCombatHealth 999
+376.00 BSCombatFaceTarget
+376.10 BSCombatUse 1
+377.10 BSCombatTargetHealth 999
+378.10 BSCombatTargetHealth 999
+379.10 BSCombatTargetHealth 999
+380.10 BSCombatTargetHealth 999
+381.10 BSCombatTargetHealth 999
+381.85 BSCombatAuto 0
+382.45 BSCombatStatus
+383.25 BSTipCheckSkills expect 3
+383.35 BSBagUnequip main_hand
+383.45 BSBagTake it_shardtip_staff 9
+# Amethyst Root Staff: level 2, power 1.0200, the rule's blow 18 - 22
+383.65 BSCombatLevelUp 2
+383.75 BSCombatHealth 999
+383.85 BSTipCheckWeapon it_amethyst_root_staff 18 22
+383.95 BSCombatTargetHealth 999
+383.95 BSCombatHealth 999
+383.95 BSCombatFaceTarget
+384.05 BSCombatUse 1
+385.05 BSCombatTargetHealth 999
+386.05 BSCombatTargetHealth 999
+387.05 BSCombatTargetHealth 999
+388.05 BSCombatTargetHealth 999
+389.05 BSCombatTargetHealth 999
+389.80 BSCombatAuto 0
+390.40 BSCombatStatus
+391.20 BSTipCheckSkills expect 3
+391.30 BSBagUnequip main_hand
+391.40 BSBagTake it_amethyst_root_staff 9
+# Ringed Ember Staff: level 5, power 1.1200, the rule's blow 24 - 30
+391.60 BSCombatLevelUp 5
+391.70 BSCombatHealth 999
+391.80 BSTipCheckWeapon it_ringed_ember_staff 24 30
+391.90 BSCombatTargetHealth 999
+391.90 BSCombatHealth 999
+391.90 BSCombatFaceTarget
+392.00 BSCombatUse 1
+393.00 BSCombatTargetHealth 999
+394.00 BSCombatTargetHealth 999
+395.00 BSCombatTargetHealth 999
+396.00 BSCombatTargetHealth 999
+397.00 BSCombatTargetHealth 999
+397.75 BSCombatAuto 0
+398.35 BSCombatStatus
+399.15 BSTipCheckSkills expect 3
+399.25 BSBagUnequip main_hand
+399.35 BSBagTake it_ringed_ember_staff 9
+# Cradled Orb Staff: level 6, power 1.4300, the rule's blow 33 - 42
+399.55 BSCombatLevelUp 6
+399.65 BSCombatHealth 999
+399.75 BSTipCheckWeapon it_cradled_orb_staff 33 42
+399.85 BSCombatTargetHealth 999
+399.85 BSCombatHealth 999
+399.85 BSCombatFaceTarget
+399.95 BSCombatUse 1
+400.95 BSCombatTargetHealth 999
+401.95 BSCombatTargetHealth 999
+402.95 BSCombatTargetHealth 999
+403.95 BSCombatTargetHealth 999
+404.95 BSCombatTargetHealth 999
+405.70 BSCombatAuto 0
+406.30 BSCombatStatus
+407.10 BSTipCheckSkills expect 3
+407.20 BSBagUnequip main_hand
+407.30 BSBagTake it_cradled_orb_staff 9
+# Tideorb Staff: level 7, power 1.4560, the rule's blow 36 - 44
+407.50 BSCombatLevelUp 7
+407.60 BSCombatHealth 999
+407.70 BSTipCheckWeapon it_tideorb_staff 36 44
+407.80 BSCombatTargetHealth 999
+407.80 BSCombatHealth 999
+407.80 BSCombatFaceTarget
+407.90 BSCombatUse 1
+408.90 BSCombatTargetHealth 999
+409.90 BSCombatTargetHealth 999
+410.90 BSCombatTargetHealth 999
+411.90 BSCombatTargetHealth 999
+412.90 BSCombatTargetHealth 999
+413.65 BSCombatAuto 0
+414.25 BSCombatStatus
+415.05 BSTipCheckSkills expect 3
+415.15 BSBagUnequip main_hand
+415.25 BSBagTake it_tideorb_staff 9
+# Frostbloom Staff: level 7, power 1.6240, the rule's blow 40 - 50
+415.45 BSCombatLevelUp 7
+415.55 BSCombatHealth 999
+415.65 BSTipCheckWeapon it_frostbloom_staff 40 50
+415.75 BSCombatTargetHealth 999
+415.75 BSCombatHealth 999
+415.75 BSCombatFaceTarget
+415.85 BSCombatUse 1
+416.85 BSCombatTargetHealth 999
+417.85 BSCombatTargetHealth 999
+418.85 BSCombatTargetHealth 999
+419.85 BSCombatTargetHealth 999
+420.85 BSCombatTargetHealth 999
+421.60 BSCombatAuto 0
+422.20 BSCombatStatus
+423.00 BSTipCheckSkills expect 3
+423.10 BSBagUnequip main_hand
+423.20 BSBagTake it_frostbloom_staff 9
+# Thorned Eclipse Staff: level 8, power 1.6530, the rule's blow 44 - 55
+423.40 BSCombatLevelUp 8
+423.50 BSCombatHealth 999
+423.60 BSTipCheckWeapon it_thorned_eclipse_staff 44 55
+423.70 BSCombatTargetHealth 999
+423.70 BSCombatHealth 999
+423.70 BSCombatFaceTarget
+423.80 BSCombatUse 1
+424.80 BSCombatTargetHealth 999
+425.80 BSCombatTargetHealth 999
+426.80 BSCombatTargetHealth 999
+427.80 BSCombatTargetHealth 999
+428.80 BSCombatTargetHealth 999
+429.55 BSCombatAuto 0
+430.15 BSCombatStatus
+430.95 BSTipCheckSkills expect 3
+431.05 BSBagUnequip main_hand
+431.15 BSBagTake it_thorned_eclipse_staff 9
+# Ashhorn Staff: level 10, power 1.8880, the rule's blow 56 - 69
+431.35 BSCombatLevelUp 10
+431.45 BSCombatHealth 999
+431.55 BSTipCheckWeapon it_ashhorn_staff 56 69
+431.65 BSCombatTargetHealth 999
+431.65 BSCombatHealth 999
+431.65 BSCombatFaceTarget
+431.75 BSCombatUse 1
+432.75 BSCombatTargetHealth 999
+433.75 BSCombatTargetHealth 999
+434.75 BSCombatTargetHealth 999
+435.75 BSCombatTargetHealth 999
+436.75 BSCombatTargetHealth 999
+437.50 BSCombatAuto 0
+438.10 BSCombatStatus
+438.90 BSTipCheckSkills expect 3
+439.00 BSBagUnequip main_hand
+439.10 BSBagTake it_ashhorn_staff 9
+# Ashhorn Staff at level 10 with the whole tree taught: the tooltip follows his own Rune Bolt.
+439.30 BSCombatLevel 10
+439.40 BSCombatHealth 999
+439.50 BSTipCheckWeapon it_ashhorn_staff
+439.60 BSCombatTargetHealth 999
+439.60 BSCombatHealth 999
+439.60 BSCombatFaceTarget
+439.70 BSCombatUse 1
+440.70 BSCombatTargetHealth 999
+441.70 BSCombatTargetHealth 999
+442.70 BSCombatTargetHealth 999
+443.70 BSCombatTargetHealth 999
+444.70 BSCombatTargetHealth 999
+445.45 BSCombatAuto 0
+446.05 BSCombatStatus
+446.85 BSTipCheckSkills expect 3
+446.95 BSBagUnequip main_hand
+447.05 BSBagTake it_ashhorn_staff 9
+447.25 BSCombatClear
+447.35 BSCombatEscape
+# ---- mender: 8 weapons, three uses of Dawn Spark each on Grandmother Tusk 9 m ahead.
+447.85 BSCombatClass cl_mender
+447.95 BSCombatLevel 1
+448.05 BSCombatHealth 999
+448.15 BSTeleport 3000 -3000 100 180
+448.45 BSCombatSpawn cr_grandmother_tusk 900 0
+449.25 BSCombatTargetNearest cr_grandmother_tusk 3000
+449.35 BSCombatFaceTarget
+# Curlwood Crook: level 1, power 1.0000, the rule's blow 8 - 10
+449.55 BSCombatLevelUp 1
+449.65 BSCombatHealth 999
+449.75 BSTipCheckWeapon it_curlwood_crook 8 10
+449.85 BSCombatTargetHealth 999
+449.85 BSCombatHealth 999
+449.85 BSCombatFaceTarget
+449.95 BSCombatUse 1
+450.95 BSCombatTargetHealth 999
+452.05 BSCombatStatus
+452.15 BSCombatTargetHealth 999
+452.15 BSCombatHealth 999
+452.15 BSCombatFaceTarget
+452.25 BSCombatUse 1
+453.25 BSCombatTargetHealth 999
+454.35 BSCombatStatus
+454.45 BSCombatTargetHealth 999
+454.45 BSCombatHealth 999
+454.45 BSCombatFaceTarget
+454.55 BSCombatUse 1
+455.55 BSCombatTargetHealth 999
+456.65 BSCombatStatus
+457.45 BSTipCheckSkills expect 3
+457.55 BSBagUnequip main_hand
+457.65 BSBagTake it_curlwood_crook 9
+# Birch Crescent Staff: level 3, power 1.0800, the rule's blow 10 - 13
+457.85 BSCombatLevelUp 3
+457.95 BSCombatHealth 999
+458.05 BSTipCheckWeapon it_birch_crescent_staff 10 13
+458.15 BSCombatTargetHealth 999
+458.15 BSCombatHealth 999
+458.15 BSCombatFaceTarget
+458.25 BSCombatUse 1
+459.25 BSCombatTargetHealth 999
+460.35 BSCombatStatus
+460.45 BSCombatTargetHealth 999
+460.45 BSCombatHealth 999
+460.45 BSCombatFaceTarget
+460.55 BSCombatUse 1
+461.55 BSCombatTargetHealth 999
+462.65 BSCombatStatus
+462.75 BSCombatTargetHealth 999
+462.75 BSCombatHealth 999
+462.75 BSCombatFaceTarget
+462.85 BSCombatUse 1
+463.85 BSCombatTargetHealth 999
+464.95 BSCombatStatus
+465.75 BSTipCheckSkills expect 3
+465.85 BSBagUnequip main_hand
+465.95 BSBagTake it_birch_crescent_staff 9
+# Dawnsun Staff: level 6, power 1.4300, the rule's blow 16 - 20
+466.15 BSCombatLevelUp 6
+466.25 BSCombatHealth 999
+466.35 BSTipCheckWeapon it_dawnsun_staff 16 20
+466.45 BSCombatTargetHealth 999
+466.45 BSCombatHealth 999
+466.45 BSCombatFaceTarget
+466.55 BSCombatUse 1
+467.55 BSCombatTargetHealth 999
+468.65 BSCombatStatus
+468.75 BSCombatTargetHealth 999
+468.75 BSCombatHealth 999
+468.75 BSCombatFaceTarget
+468.85 BSCombatUse 1
+469.85 BSCombatTargetHealth 999
+470.95 BSCombatStatus
+471.05 BSCombatTargetHealth 999
+471.05 BSCombatHealth 999
+471.05 BSCombatFaceTarget
+471.15 BSCombatUse 1
+472.15 BSCombatTargetHealth 999
+473.25 BSCombatStatus
+474.05 BSTipCheckSkills expect 3
+474.15 BSBagUnequip main_hand
+474.25 BSBagTake it_dawnsun_staff 9
+# Lilybud Staff: level 7, power 1.4560, the rule's blow 17 - 22
+474.45 BSCombatLevelUp 7
+474.55 BSCombatHealth 999
+474.65 BSTipCheckWeapon it_lilybud_staff 17 22
+474.75 BSCombatTargetHealth 999
+474.75 BSCombatHealth 999
+474.75 BSCombatFaceTarget
+474.85 BSCombatUse 1
+475.85 BSCombatTargetHealth 999
+476.95 BSCombatStatus
+477.05 BSCombatTargetHealth 999
+477.05 BSCombatHealth 999
+477.05 BSCombatFaceTarget
+477.15 BSCombatUse 1
+478.15 BSCombatTargetHealth 999
+479.25 BSCombatStatus
+479.35 BSCombatTargetHealth 999
+479.35 BSCombatHealth 999
+479.35 BSCombatFaceTarget
+479.45 BSCombatUse 1
+480.45 BSCombatTargetHealth 999
+481.55 BSCombatStatus
+482.35 BSTipCheckSkills expect 3
+482.45 BSBagUnequip main_hand
+482.55 BSBagTake it_lilybud_staff 9
+# Green Serpent Staff: level 7, power 1.5080, the rule's blow 18 - 22
+482.75 BSCombatLevelUp 7
+482.85 BSCombatHealth 999
+482.95 BSTipCheckWeapon it_green_serpent_staff 18 22
+483.05 BSCombatTargetHealth 999
+483.05 BSCombatHealth 999
+483.05 BSCombatFaceTarget
+483.15 BSCombatUse 1
+484.15 BSCombatTargetHealth 999
+485.25 BSCombatStatus
+485.35 BSCombatTargetHealth 999
+485.35 BSCombatHealth 999
+485.35 BSCombatFaceTarget
+485.45 BSCombatUse 1
+486.45 BSCombatTargetHealth 999
+487.55 BSCombatStatus
+487.65 BSCombatTargetHealth 999
+487.65 BSCombatHealth 999
+487.65 BSCombatFaceTarget
+487.75 BSCombatUse 1
+488.75 BSCombatTargetHealth 999
+489.85 BSCombatStatus
+490.65 BSTipCheckSkills expect 3
+490.75 BSBagUnequip main_hand
+490.85 BSBagTake it_green_serpent_staff 9
+# Spiralwind Staff: level 7, power 1.6240, the rule's blow 19 - 24
+491.05 BSCombatLevelUp 7
+491.15 BSCombatHealth 999
+491.25 BSTipCheckWeapon it_spiralwind_staff 19 24
+491.35 BSCombatTargetHealth 999
+491.35 BSCombatHealth 999
+491.35 BSCombatFaceTarget
+491.45 BSCombatUse 1
+492.45 BSCombatTargetHealth 999
+493.55 BSCombatStatus
+493.65 BSCombatTargetHealth 999
+493.65 BSCombatHealth 999
+493.65 BSCombatFaceTarget
+493.75 BSCombatUse 1
+494.75 BSCombatTargetHealth 999
+495.85 BSCombatStatus
+495.95 BSCombatTargetHealth 999
+495.95 BSCombatHealth 999
+495.95 BSCombatFaceTarget
+496.05 BSCombatUse 1
+497.05 BSCombatTargetHealth 999
+498.15 BSCombatStatus
+498.95 BSTipCheckSkills expect 3
+499.05 BSBagUnequip main_hand
+499.15 BSBagTake it_spiralwind_staff 9
+# Hourglass Lyre Staff: level 8, power 1.6530, the rule's blow 21 - 26
+499.35 BSCombatLevelUp 8
+499.45 BSCombatHealth 999
+499.55 BSTipCheckWeapon it_hourglass_lyre_staff 21 26
+499.65 BSCombatTargetHealth 999
+499.65 BSCombatHealth 999
+499.65 BSCombatFaceTarget
+499.75 BSCombatUse 1
+500.75 BSCombatTargetHealth 999
+501.85 BSCombatStatus
+501.95 BSCombatTargetHealth 999
+501.95 BSCombatHealth 999
+501.95 BSCombatFaceTarget
+502.05 BSCombatUse 1
+503.05 BSCombatTargetHealth 999
+504.15 BSCombatStatus
+504.25 BSCombatTargetHealth 999
+504.25 BSCombatHealth 999
+504.25 BSCombatFaceTarget
+504.35 BSCombatUse 1
+505.35 BSCombatTargetHealth 999
+506.45 BSCombatStatus
+507.25 BSTipCheckSkills expect 3
+507.35 BSBagUnequip main_hand
+507.45 BSBagTake it_hourglass_lyre_staff 9
+# Ashhorn Rod: level 10, power 1.8880, the rule's blow 26 - 32
+507.65 BSCombatLevelUp 10
+507.75 BSCombatHealth 999
+507.85 BSTipCheckWeapon it_ashhorn_rod 26 32
+507.95 BSCombatTargetHealth 999
+507.95 BSCombatHealth 999
+507.95 BSCombatFaceTarget
+508.05 BSCombatUse 1
+509.05 BSCombatTargetHealth 999
+510.15 BSCombatStatus
+510.25 BSCombatTargetHealth 999
+510.25 BSCombatHealth 999
+510.25 BSCombatFaceTarget
+510.35 BSCombatUse 1
+511.35 BSCombatTargetHealth 999
+512.45 BSCombatStatus
+512.55 BSCombatTargetHealth 999
+512.55 BSCombatHealth 999
+512.55 BSCombatFaceTarget
+512.65 BSCombatUse 1
+513.65 BSCombatTargetHealth 999
+514.75 BSCombatStatus
+515.55 BSTipCheckSkills expect 3
+515.65 BSBagUnequip main_hand
+515.75 BSBagTake it_ashhorn_rod 9
+# Ashhorn Rod at level 10 with the whole tree taught: the tooltip follows his own Dawn Spark.
+515.95 BSCombatLevel 10
+516.05 BSCombatHealth 999
+516.15 BSTipCheckWeapon it_ashhorn_rod
+516.25 BSCombatTargetHealth 999
+516.25 BSCombatHealth 999
+516.25 BSCombatFaceTarget
+516.35 BSCombatUse 1
+517.35 BSCombatTargetHealth 999
+518.45 BSCombatStatus
+518.55 BSCombatTargetHealth 999
+518.55 BSCombatHealth 999
+518.55 BSCombatFaceTarget
+518.65 BSCombatUse 1
+519.65 BSCombatTargetHealth 999
+520.75 BSCombatStatus
+520.85 BSCombatTargetHealth 999
+520.85 BSCombatHealth 999
+520.85 BSCombatFaceTarget
+520.95 BSCombatUse 1
+521.95 BSCombatTargetHealth 999
+523.05 BSCombatStatus
+523.85 BSTipCheckSkills expect 3
+523.95 BSBagUnequip main_hand
+524.05 BSBagTake it_ashhorn_rod 9
+524.25 BSCombatClear
+524.35 BSCombatEscape
+524.85 quit

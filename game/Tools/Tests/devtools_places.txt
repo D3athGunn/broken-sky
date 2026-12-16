@@ -1,0 +1,90 @@
+#! -Extra -BSSaveSlot=Test_AstraPlaces
+# Read: every 'BSDevExpect at ...: yes'; 'BSDev: <place>: there, ...' says how far from the place's point and how
+6.00 BSDev time own
+7.00 BSUIKey F1
+7.50 BSDevClick Places
+8.00 BSDevClick Dawnglade square
+13.00 BSDevExpect panel 0
+13.10 BSDevExpect at dawnglade 5
+13.20 BSWhere
+13.40 shot devtools_place_dawnglade
+14.50 BSUIKey F1
+15.00 BSDevClick Places
+15.50 BSDevClick Highcrown court
+20.50 BSDevExpect panel 0
+20.60 BSDevExpect at gate_court 5
+20.70 BSWhere
+20.90 shot devtools_place_gate_court
+22.00 BSUIKey F1
+22.50 BSDevClick Places
+23.00 BSDevClick Top of the Great Fall
+28.00 BSDevExpect panel 0
+28.10 BSDevExpect at fall_lip 5
+28.20 BSWhere
+28.40 shot devtools_place_fall_lip
+29.50 BSUIKey F1
+30.00 BSDevClick Places
+30.50 BSDevClick Foot of the Great Fall
+35.50 BSDevExpect panel 0
+35.60 BSDevExpect at great_fall 5
+35.70 BSWhere
+35.90 shot devtools_place_great_fall
+37.00 BSUIKey F1
+37.50 BSDevClick Places
+38.00 BSDevClick The Leap
+43.00 BSDevExpect panel 0
+43.10 BSDevExpect at the_leap 5
+43.20 BSWhere
+43.40 shot devtools_place_the_leap
+44.50 BSUIKey F1
+45.00 BSDevClick Places
+45.50 BSDevClick Rope Bridge
+50.50 BSDevExpect panel 0
+50.60 BSDevExpect at rope_bridge 5
+50.70 BSWhere
+50.90 shot devtools_place_rope_bridge
+52.00 BSUIKey F1
+52.50 BSDevClick Places
+53.00 BSDevClick The Long Look
+58.00 BSDevExpect panel 0
+58.10 BSDevExpect at long_look 5
+58.20 BSWhere
+58.40 shot devtools_place_long_look
+59.50 BSUIKey F1
+60.00 BSDevClick Places
+60.50 BSDevClick Kestrel Pass
+65.50 BSDevExpect panel 0
+65.60 BSDevExpect at fall_view 5
+65.70 BSWhere
+65.90 shot devtools_place_fall_view
+67.00 BSUIKey F1
+67.50 BSDevClick Places
+68.00 BSDevClick Sheafton
+73.00 BSDevExpect panel 0
+73.10 BSDevExpect at sheafton 5
+73.20 BSWhere
+73.40 shot devtools_place_sheafton
+74.50 BSUIKey F1
+75.00 BSDevClick Places
+75.50 BSDevClick The Crownwater
+80.50 BSDevExpect panel 0
+80.60 BSDevExpect at crownwater 5
+80.70 BSWhere
+80.90 shot devtools_place_crownwater
+82.00 BSUIKey F1
+82.50 BSDevClick Places
+83.00 BSDevClick Falls Bridge
+88.00 BSDevExpect panel 0
+88.10 BSDevExpect at falls_bridge 5
+88.20 BSWhere
+88.40 shot devtools_place_falls_bridge
+89.50 BSUIKey F1
+90.00 BSDevClick Places
+90.50 BSDevClick The pentagram
+95.50 BSDevExpect panel 0
+95.60 BSDevExpect at demon_pentagram 5
+95.70 BSWhere
+95.90 shot devtools_place_demon_pentagram
+97.00 BSDevStatus
+97.30 BSDevExpect total 24
+97.80 quit

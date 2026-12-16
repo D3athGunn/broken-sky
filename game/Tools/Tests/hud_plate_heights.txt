@@ -1,0 +1,47 @@
+# Run: python Tools/run_batch.py --name plateheights --test hud_plate_heights --zone --timeout 600 --keep "BSUIPlateHeights"
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+0.9 BSCombatLevel 10
+1.0 BSAISpawn 0
+
+# ---- 1. The knights' yard.
+2.0 BSNpcGoto zorna 500
+8.0 BSUIPlateHeights 5
+8.2 shot hud_plate_heights_01_the_yard_from_5_m
+9.0 BSNpcGoto zorna 1500
+15.0 BSUIPlateHeights 5
+15.2 shot hud_plate_heights_02_the_yard_from_15_m
+16.0 BSNpcGoto zorna 4000
+22.0 BSUIPlateHeights 5
+22.2 shot hud_plate_heights_03_the_yard_from_40_m
+22.4 BSDev goto -147490 57970 67
+22.6 BSLook 67 -6
+27.6 BSUIPlateHeights 5
+27.8 shot hud_plate_heights_09_max_s_place_at_the_yard
+
+# ---- 2. The square: every race on foot, then riders among them.
+28.0 BSAITeleport pl_dawnglade_square -350 -150
+28.2 BSLook 210 -14
+28.4 BSAIFastForward 600
+37.0 BSUIPlateHeights 5
+37.2 shot hud_plate_heights_04_the_square_on_foot
+38.0 BSAISaddle 40
+47.0 BSAIMounts 0
+47.2 BSUIPlateHeights 5
+47.4 shot hud_plate_heights_05_the_square_with_riders
+48.0 BSAIWatchRider RidingHorse 520 60
+50.0 BSUIPlateHeights 5
+50.2 shot hud_plate_heights_06_a_rider_near
+50.6 BSAIWatchOff
+
+# ---- 3. A camp of the Crag: creatures and people.
+51.0 BSCombatDesignCamps
+51.4 BSAITeleportXY 3000 23300
+52.0 BSLook 225 -8
+59.0 BSUIPlateHeights 5
+59.2 shot hud_plate_heights_07_a_camp_of_the_crag
+60.0 BSQuestGoto ob_beacon_brazier 1 160 0
+60.6 BSLook 35 -20
+67.0 BSUIPlateHeights 5
+67.2 shot hud_plate_heights_08_inside_the_tower
+69.0 quit

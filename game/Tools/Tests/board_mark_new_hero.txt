@@ -1,0 +1,28 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_board_mark
+# build-002: a new hero made at the title sees the "!" and the name over Dawnglade's notice board from its front
+# (the notices' side, towards the square). Build 3.4's first start saw the square's board from behind, where the board
+# itself covers them (light-005 moved the board 118 cm onto the quest's point; the thing stands before its face).
+# Since hud-001 the village has one board, on the square (the Bannerhouse's is gone), and the name and the "!" stand
+# over the middle of its roof, so they show from behind as well.
+# TEST COMMANDS a player does not have: the save slot wiped, the hero put somewhere (BSQuestGoto), the quests reset.
+# What to keep: BSQuestExpectThingMark, BSBoard, ob_notice_board.
+# Run: python Tools/run_batch.py --name board_mark --test board_mark_new_hero --zone --timeout 400 --keep "BSQuestExpectThingMark|BSBoard|ob_notice_board|notices pinned|things of"
+0.50  BSUIScale 1.0
+1.00  BSSaveWipe
+5.80  BSUIType Lantern
+6.40  BSUIKey Enter
+9.80  BSUIClick create.panel 0.5 0.4072
+11.30 BSUIClick create.panel 0.425 0.147
+12.30 BSUIClick create.panel 0.5 0.3831
+13.30 BSUIType Auven
+16.70 BSUIClick select.enter 0.5 0.5
+24.00 BSQuestGoto ob_notice_board 1 700 180
+27.50 BSBoardStatus bd_dawnglade
+27.60 BSQuestExpectThingMark ob_notice_board
+27.80 shot board_mark_01_square_board_from_its_front
+28.20 BSQuestGoto ob_notice_board 1 700 0
+31.50 shot board_mark_02_square_board_from_behind
+36.20 BSSaveWipe
+36.40 BSSaveSlot none
+37.00 quit

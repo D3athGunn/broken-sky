@@ -1,0 +1,29 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui_small_big
+0.5 BSUIScale 1.3
+1.0 BSSaveWipe
+2.0 BSUIExpect titlepage title
+2.1 BSUIExpect drawn.title_logo logo_woo_g
+2.2 shot ui_small_big_01_the_title
+3.0 BSUIClick title.login 0.5 0.171
+3.6 BSUIExpect titlename none
+3.8 shot ui_small_big_02_the_new_hero_page_as_it_opens
+4.0 BSUIClick create.panel 0.275 0.147
+4.4 BSUIClick create.panel 0.5 0.448
+4.8 BSUIType Corin
+5.3 BSUIExpect titlename Corin
+5.4 shot ui_small_big_03_chosen_and_named
+5.8 BSUIClick select.enter 0.5 0.5
+9.0 BSUIExpect titlebody down
+9.2 shot ui_small_big_04_in_the_world
+9.6 BSUIKey Escape
+10.4 BSUIState
+10.5 shot ui_small_big_05_the_escape_menu
+10.8 BSUIWindow settings 1
+11.6 BSUIExpect settings open
+11.7 shot ui_small_big_06_the_settings
+12.2 BSUIWindow settings 0
+12.6 BSUIKey Escape
+13.2 BSSaveWipe
+13.6 BSUIScale 1.0
+14.0 quit

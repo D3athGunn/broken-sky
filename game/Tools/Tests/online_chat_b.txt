@@ -1,0 +1,7 @@
+# Online, stage 3, part 3: Say and Zone chat through the server (task online-003). The SECOND client's script (Vaenor,
+# a knight). The first client's script (online_chat_a.txt) places him and tells him what to say (BSNetOther), by its
+# own clock: this one only looks on.
+2.00 EnableCheats
+3.00 BSNetWatch 0
+22.50 BSLook 320 -12
+86.00 quit

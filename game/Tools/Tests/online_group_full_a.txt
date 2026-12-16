@@ -1,0 +1,54 @@
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80
+# clients: -RenderOffscreen
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+3.10 BSDev time noon
+20.00 BSNetPlace -138010 51480 ground 30
+22.00 BSLook 30 -12
+25.00 BSNetStartTogether 3
+# ---- 1.
+26.00 BSAINetParty invite 1
+28.00 BSAINetParty in 1
+28.20 BSUIGroupExpect frames 1
+28.40 BSUIGroupExpect dots 1
+30.00 BSNetStartTogether 3
+# ---- 2. (Linneth asks three seconds after Vaenor: with delay and loss the scripts start again up to two seconds apart.)
+37.00 BSUIGroupExpect asks 2
+37.20 BSUIGroupExpect ask join:Vaenor
+37.40 BSNetShot g_full_01_two_ask
+38.50 BSUIGroupAnswer accept 2
+38.80 BSUIGroupExpect ask join:Linneth
+39.50 BSUIGroupExpect asks 1
+40.50 BSUIGroupExpect frames 2
+40.70 BSUIGroupExpect ask join:Linneth
+41.00 BSUIGroupAnswer accept
+42.50 BSUIGroupExpect frames 3
+42.70 BSUIGroupExpect ask none
+43.00 BSNetStartTogether 3
+# ---- 3.
+44.00 BSAINetParty invite 2
+46.00 BSAINetParty in 2
+46.50 BSAINetParty invite 3
+48.50 BSAINetParty in 3
+49.00 BSUIGroupExpect frames 5
+49.20 BSUIGroupExpect dots 5
+49.50 BSNetShot g_full_02_five_frames
+50.50 BSUIWindow map 1
+52.00 BSNetShot g_full_03_on_the_map
+53.00 BSUIWindow map 0
+# ---- 4.
+54.00 BSUIGroupFrame Vaenor
+54.50 BSUIGroupExpect menu Vaenor:remove
+55.00 BSUIGroupFrame Linneth
+55.50 BSUIGroupExpect menu Linneth:remove
+56.00 BSUIKey Escape
+56.30 BSUIGroupExpect menu closed
+56.60 BSUIGroupFrame 5
+57.00 BSUIGroupExpect menu 5:remove
+57.20 BSNetShot g_full_04_the_fifth_frame
+58.00 BSUIKey Escape
+58.30 BSUIGroupExpect menu closed
+59.00 BSNetStartTogether 3
+61.50 quit

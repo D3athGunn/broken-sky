@@ -1,0 +1,61 @@
+# The frame time of each quality preset (task server-007, the graphics settings; first measured in server-006), as lane perf measures (perf_busy's places 1 and 2):
+# Dawnglade's square with the 80 AI players, and the ride along the Riftway. Epic first (the game as it was), then
+# High, Medium, Low. Medians of eight and ten seconds; one run differs from the next by about half a millisecond.
+# Run alone on the card, the editor closed:
+#   python Tools/run_batch.py --name perf_presets --test perf_presets --zone --alone --timeout 600 --last 300 --keep "^BSPerf|^Graphics: preset|rror|recognized"
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+# --- epic
+3.0  BSGraphicsPreset 3
+3.5  BSTeleport -138050 51200 1400 129
+6.0  BSLook 129 -10
+12.0  BSPerf 8
+20.5  shot perf_presets_epic_square
+21.5  BSTeleport -60000 34500 3200 -12
+22.5  BSLook -12 -5
+23.0  BSMount
+24.5  BSDrive 1 0 0 15
+26.5  BSPerf 10
+37.0  shot perf_presets_epic_ride
+40.0  BSDismount
+# --- high
+43.0  BSGraphicsPreset 2
+43.5  BSTeleport -138050 51200 1400 129
+46.0  BSLook 129 -10
+52.0  BSPerf 8
+60.5  shot perf_presets_high_square
+61.5  BSTeleport -60000 34500 3200 -12
+62.5  BSLook -12 -5
+63.0  BSMount
+64.5  BSDrive 1 0 0 15
+66.5  BSPerf 10
+77.0  shot perf_presets_high_ride
+80.0  BSDismount
+# --- medium
+83.0  BSGraphicsPreset 1
+83.5  BSTeleport -138050 51200 1400 129
+86.0  BSLook 129 -10
+92.0  BSPerf 8
+100.5  shot perf_presets_medium_square
+101.5  BSTeleport -60000 34500 3200 -12
+102.5  BSLook -12 -5
+103.0  BSMount
+104.5  BSDrive 1 0 0 15
+106.5  BSPerf 10
+117.0  shot perf_presets_medium_ride
+120.0  BSDismount
+# --- low
+123.0  BSGraphicsPreset 0
+123.5  BSTeleport -138050 51200 1400 129
+126.0  BSLook 129 -10
+132.0  BSPerf 8
+140.5  shot perf_presets_low_square
+141.5  BSTeleport -60000 34500 3200 -12
+142.5  BSLook -12 -5
+143.0  BSMount
+144.5  BSDrive 1 0 0 15
+146.5  BSPerf 10
+157.0  shot perf_presets_low_ride
+160.0  BSDismount
+163.0  BSGraphicsPreset 3
+164.5  quit

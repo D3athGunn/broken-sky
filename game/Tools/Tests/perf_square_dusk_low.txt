@@ -1,0 +1,48 @@
+# Frame rates in Dawnglade's square at dusk at the preset Low (lane light, task light-005, 3 Dec 2026). Since light-005
+# every lantern is a small warm point light at dusk and at night (Source/BrokenSky/Light/BSLanterns.h, light.json
+# "lanterns"); this measures what they cost where the most stand together, and inside the thinned wood north of
+# Dawnglade. The preset is set first and given back at the end (a packaged build keeps a player's settings). Build
+# 3.3 has no lanterns' lights: its BSLanterns lines are "not recognized" and its numbers are the "before".
+#   python Tools/Light/perf_builds.py --test perf_square_dusk_low --windows "the square at dusk,the street to the bridge at dusk,inside the wood north of Dawnglade,the square at dusk without point lights" build-3-3 light-5
+# Read: the four BSPerf lines in this order; the BSLanterns line says how many lights stand and shine.
+0.2   BSGraphicsPreset 0
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+0.6   BSDev time dusk
+1.0   BSAIStats 1
+# --- 1. Dawnglade's square, looking at the fountain and the people round it (the camera of perf_five's square).
+3.0   BSTeleport -138050 51200 1400 129
+5.5   BSLook 129 -10
+11.8  BSLanterns 0
+11.9  BSCombatStatus
+12.0  BSPerf 8
+20.5  BSPerfCount
+20.6  BSCombatStatus
+20.7  BSAIStats 1
+21.0  shot perf_square_dusk_low_1_square
+# --- 2. The Riftway east from the square to the stream bridge: the well's lamps, the road's, the bridge's two.
+22.0  BSDev goto -136300 52350 6
+26.0  BSLook 6 -6
+31.9  BSLanterns 0
+32.0  BSPerf 8
+40.5  BSPerfCount
+41.0  shot perf_square_dusk_low_2_street
+# --- 3. Inside the wood north of Dawnglade (a wood that light-005 thinned), looking across it.
+42.0  BSDev goto -136097 30500 -90
+46.0  BSLook -90 -4
+52.0  BSPerf 8
+60.5  BSPerfCount
+61.0  shot perf_square_dusk_low_3_wood
+# --- 4. The square again with every point light hidden (ShowFlag.PointLights 0): window 1 less this one is what the
+#     lanterns' lights cost there (in build 3.3 nothing, at Low nothing: they are hidden there already).
+62.0  BSTeleport -138050 51200 1400 129
+64.5  BSLook 129 -10
+65.0  ShowFlag.PointLights 0
+70.9  BSLanterns 0
+71.0  BSPerf 8
+79.5  BSPerfCount
+80.0  shot perf_square_dusk_low_4_square_no_point_lights
+80.5  ShowFlag.PointLights 1
+81.0  BSGraphicsReset
+81.5  BSDev time own
+82.0  quit

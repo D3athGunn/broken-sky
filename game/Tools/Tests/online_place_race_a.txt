@@ -1,0 +1,33 @@
+# Online: a move his client made before it heard of a placing, that reaches the server after the quiet moment (lane
+# online, 10 Dec 2026). The FIRST client's script. Run it under delay only: on a line with no delay the place comes
+# back before the stall begins, and there is no race.
+# heroes: Saelis,dark_elf,m,cl_skirmisher | Vaenor,orc,m,cl_archer
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_place_race -Headless -Lag 200
+# When the server sets a hero's place (BSNetPlace), it waits for his client's moves to come from there and sets right
+# without a count the moves refused in the next 1.5 s (the quiet moment): they were made before his client heard of
+# the place. In q149 (9 Dec 2026) a long frame held such a move back 2.3 s, past the quiet moment, and it was counted as
+# a refusal. Since 10 Dec a refused move his client made before it could have heard of the place (stamped no more than
+# PlaceStampSlack, 1 s, after the newest move the server had from him then, while the server still waits for him there)
+# is set right without a count however late it comes (before_place).
+# Saelis is set 46 m over the Riftway, so that his client sends a move every frame while he falls. During the fall the
+# server sets him on the road 4 m away (the place the race is about); 0.3 s later, before the place can come back
+# under 200 ms of delay each way, his client stands still for 2.2 s. The move made in that frame goes out after the
+# stall, past the quiet moment: it is set right without a count (before_place rises), nothing of his is counted as
+# refused (refused_since=0), and all three machines have him walking at the place the server gave.
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+3.1 BSNetPeopleWait placerace_bodies_a
+3.2 BSNetStartTogether 2
+4.0 BSNetPlace -55000 33300 ground 180
+4.2 BSNetPlaceOther -55000 33700 ground 180
+5.0 BSLook 180 -12
+5.1 BSNetGuard pr_before who=Saelis
+5.3 BSNetPlace -55000 33300 7800 180
+7.0 BSNetPlace -55400 33300 ground 180
+7.3 BSNetStall 2.2
+11.0 BSNetGuard pr_after who=Saelis since=pr_before before_place_over_since=0 refused_since=0
+11.2 BSNetSee pr_placed who=Saelis mode=walking x_over=-55500 x_under=-55300 y_over=33200 y_under=33400 z_under=3400
+11.4 BSNetSeeWait pr_placed
+12.0 BSNetShot online_place_race_01_placed
+12.2 BSNetStartTogether 2
+13.0 quit

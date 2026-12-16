@@ -1,0 +1,152 @@
+
+1.0 BSSwimLog 1
+
+# 0. The water's data against the ground.
+3.0 BSSwimWater
+3.1 BSSwimWater 73891 -48398
+3.1 BSSwimWater 72760 -36488
+3.1 BSSwimWater 72367 -11332
+3.2 BSSwimWater 73640 -10280
+3.2 BSSwimWater 70750 -6750
+3.3 BSSwimExpect deep_at 73891,-48398
+3.3 BSSwimExpect dry_at 72367,-11332
+3.4 BSSwimDeepBetween 72131 -48777 75650 -48020
+3.4 BSSwimDeepBetween 71062 -36411 74459 -36566
+3.5 BSSwimDeepBetween 52572 1761 54175 4531
+3.5 BSSwimDeepBetween -138496 46679 -137241 45686
+
+# 1. The plateau river above the ford (170 cm, 26 m wide): in from the west bank, across, out on the east bank.
+4.0 BSTeleport 72131 -48777 17273 12.1
+4.1 BSLook 12 -12
+5.5 BSSwimExpect in_water 0
+5.6 shot move_swim_zone_01_plateau_river_from_the_west_bank
+6.0 BSDrive 1 0 0 14
+6.8 BSSlomo 0.25
+6.95 BSLook 60 -10
+6.97 shot move_swim_zone_02_wading_in
+7.25 BSLook 60 -10
+7.27 shot move_swim_zone_03_at_the_swim_line
+7.6 BSSlomo 1
+9.0 BSSwimExpect swimming 1
+9.0 BSSwimExpect entry waded
+9.1 BSSwimStatus
+9.2 shot move_swim_zone_04_swimming_across_from_behind
+10.0 BSLook 80 -8
+10.02 shot move_swim_zone_05_swimming_across_from_the_side
+20.5 BSSwimExpect ended stood
+20.5 BSSwimExpect in_water 0
+20.6 BSWhere
+20.7 shot move_swim_zone_06_out_on_the_east_bank
+
+# 2. The ford (40 cm): on foot, never afloat; then back across on a horse, still mounted on the far side.
+22.0 BSTeleport 71062 -36411 16734 -2.6
+22.1 BSLook -3 -12
+23.5 shot move_swim_zone_07_the_ford_from_the_west
+24.0 BSDrive 1 0 0 2.7
+27.0 BSSwimStatus
+27.0 BSSwimExpect swimming 0
+27.0 BSSwimExpect depth_under 45
+27.1 BSLook 60 -10
+27.2 shot move_swim_zone_08_in_the_ford
+27.5 BSDrive 1 0 0 4
+32.0 BSSwimExpect in_water 0
+32.5 BSTeleport 74459 -36566 16740 177.4
+33.5 BSMount RidingHorse
+36.0 BSDrive 1 0 0 1.9
+38.2 BSSwimStatus
+38.2 BSSwimExpect mounted 1
+38.3 BSLook 240 -10
+38.4 shot move_swim_zone_09_riding_the_ford
+38.6 BSDrive 1 0 0 3
+42.0 BSSwimExpect mounted 1
+42.0 BSSwimExpect swimming 0
+42.1 BSWhere
+42.3 BSDismount
+
+# 3. A rider into the deep: the horse leaves him, he swims to the west bank.
+44.5 BSTeleport 75650 -48020 17275 -167.9
+45.5 BSMount RidingHorse
+48.0 BSDrive 1 0 0 12
+48.55 BSSlomo 0.2
+48.75 BSLook 240 -10
+48.77 shot move_swim_zone_10_the_horse_at_the_water
+48.9 BSLook 240 -10
+48.92 shot move_swim_zone_10b_the_horse_wades
+49.05 BSLook 240 -10
+49.07 shot move_swim_zone_10c_the_horse_at_the_deep
+49.3 BSSlomo 1
+51.5 BSSwimExpect mounted 0
+51.5 BSSwimExpect swimming 1
+51.5 BSSwimExpect entry mount
+51.6 BSLook 240 -10
+51.62 shot move_swim_zone_11_the_mount_left_he_swims
+62.0 BSSwimExpect ended stood
+62.0 BSSwimExpect in_water 0
+62.1 BSWhere
+
+# 4. The lip of the great fall: put in 70 m above it; the current carries him, he is told at 60 m, the current
+#    grows towards the lip (light-005), and at 25 m the boom holds him however he swims. Then sideways to the east bank (Highcrown's
+#    side; the west bank is a strip 8 m wide before the rift's edge), where he stands.
+63.0 BSTeleport 73766 -17113 16445 84.1
+63.1 BSLook 84 -15
+64.5 BSSwimExpect swimming 1
+64.5 BSSwimExpect lip_over 65
+64.6 BSSwimStatus
+76.0 shot move_swim_zone_12a_told_the_fall_is_near
+76.7 shot move_swim_zone_12b_told_the_fall_is_near
+80.0 BSSwimStatus
+80.0 BSSwimExpect lip_under 62
+80.2 shot move_swim_zone_12_carried_towards_the_fall
+80.5 BSDrive 1 0 0 15
+96.0 BSSwimStatus
+96.0 BSSwimExpect held 1
+96.0 BSSwimExpect lip_over 24
+96.0 BSSwimExpect lip_under 26.5
+96.0 BSSwimExpect speed_under 40
+96.1 BSLook 88 -8
+96.2 shot move_swim_zone_13_held_25_m_above_the_lip
+96.3 BSLook 88 -40
+96.4 shot move_swim_zone_14_held_from_above
+96.5 BSLook 88 -12
+97.0 BSDrive 0 -1 0 6.5
+106.5 BSSwimExpect ended stood
+106.5 BSSwimExpect swimming 0
+106.6 BSWhere
+106.7 BSLook 0 -15
+106.8 shot move_swim_zone_15_standing_on_the_east_bank_by_the_lip
+
+# 5. The rift river (140 cm, 18 m wide): across.
+108.0 BSTeleport 52572 1761 -9433 59.9
+108.1 BSLook 60 -12
+109.5 shot move_swim_zone_16_the_rift_river
+110.0 BSDrive 1 0 0 12
+114.0 BSSwimExpect swimming 1
+114.0 BSSwimStatus
+114.1 BSLook 120 -10
+114.12 shot move_swim_zone_17_swimming_the_rift_river
+123.0 BSSwimExpect ended stood
+123.0 BSSwimExpect in_water 0
+123.1 BSWhere
+
+# 6. The mill stream (55 cm): waded everywhere.
+124.0 BSTeleport -138496 46679 1290 -38.3
+124.1 BSLook -38 -12
+125.5 BSDrive 1 0 0 1.25
+127.2 BSSwimStatus
+127.2 BSSwimExpect swimming 0
+127.2 BSSwimExpect depth_over 30
+127.3 BSLook 20 -10
+127.4 shot move_swim_zone_18_wading_the_mill_stream
+127.6 BSDrive 1 0 0 3
+131.0 BSSwimExpect in_water 0
+
+# 7. Out of the air into the pool at the foot of the great fall.
+132.0 BSTeleport 70750 -6750 -7200 150
+132.1 BSLook 150 -5
+135.5 BSSwimExpect swimming 1
+135.5 BSSwimExpect entry fell
+135.6 BSSwimStatus
+135.7 shot move_swim_zone_19_afloat_in_the_pool_under_the_fall
+136.0 BSLook 330 10
+136.5 shot move_swim_zone_20_the_pool_looking_back
+137.5 quit

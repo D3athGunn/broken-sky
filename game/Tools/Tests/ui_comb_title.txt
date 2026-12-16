@@ -1,0 +1,235 @@
+# Run: python Tools/UI/comb_batch.py --name title ui_comb_title
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui_comb
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSSaveWipe
+2.0 BSUIState
+2.1 BSUIExpect titlepage title
+2.15 BSUIExpect drawn.title_logo logo_woo_g
+2.2 shot ui_comb_title_00_the_title
+# 1. light elf man, knight: Sorvel
+# Build 3.1: the title opens on the login; Enter logs in (any name will do), then the hero list's buttons.
+2.4 BSUIKey Enter
+3.0 BSUIClick create.panel 0.5 0.4072
+# The new hero's page about one frame and 0.3 s after it opened: every portrait there on its first frame (packaged, 22 Nov).
+3.02 shot ui_comb_title_00b_new_hero_first_frame
+3.3 shot ui_comb_title_00c_new_hero_after_0_3_s
+# The name field opens empty, with its hint (22 Nov: it opened with "Saelis", the glider trainer's name).
+3.4 BSUIExpect titlename none
+3.6 BSUIClick create.panel 0.125 0.147
+4.0 BSUIClick create.panel 0.5 0.3831
+4.4 BSUIType Sorvel
+4.9 BSUIState
+4.95 BSUIExpect titlename Sorvel
+5.0 BSUIExpect titlepage new
+5.05 BSUIExpect body light_elf_man_cl_knight
+5.1 shot ui_comb_title_01a_light_elf_man_knight_chosen
+5.8 BSUIClick select.enter 0.5 0.5
+7.3 BSUIState
+7.4 BSUIExpect titlepage none
+7.45 BSUIExpect body light_elf_man_cl_knight
+7.5 shot ui_comb_title_01b_light_elf_man_knight_in_the_world
+8.2 BSUITitle 1
+# 2. light elf woman, archer: Aelisse
+9.5 BSUIClick create.panel 0.5 0.4072
+10.1 BSUIClick create.panel 0.125 0.2337
+10.5 BSUIClick create.panel 0.5 0.448
+10.9 BSUIType Aelisse
+11.4 BSUIState
+11.45 BSUIExpect titlename Aelisse
+11.5 BSUIExpect titlepage new
+11.55 BSUIExpect body light_elf_woman_cl_archer
+11.6 shot ui_comb_title_02a_light_elf_woman_archer_chosen
+12.3 BSUIClick select.enter 0.5 0.5
+12.8 BSUIClick select.enter 0.5 0.5
+13.8 BSUIState
+13.9 BSUIExpect titlepage none
+13.95 BSUIExpect body light_elf_woman_cl_archer
+14.0 shot ui_comb_title_02b_light_elf_woman_archer_in_the_world
+14.7 BSUITitle 1
+# 3. dark elf man, mage: Ozrith
+16.0 BSUIClick create.panel 0.5 0.4072
+16.6 BSUIClick create.panel 0.275 0.147
+17.0 BSUIClick create.panel 0.5 0.5133
+17.4 BSUIType Ozrith
+17.9 BSUIState
+17.95 BSUIExpect titlename Ozrith
+18.0 BSUIExpect titlepage new
+18.05 BSUIExpect body dark_elf_man_cl_mage
+18.1 shot ui_comb_title_03a_dark_elf_man_mage_chosen
+18.8 BSUIClick select.enter 0.5 0.5
+19.3 BSUIClick select.enter 0.5 0.5
+20.3 BSUIState
+20.4 BSUIExpect titlepage none
+20.45 BSUIExpect body dark_elf_man_cl_mage
+20.5 shot ui_comb_title_03b_dark_elf_man_mage_in_the_world
+21.2 BSUITitle 1
+# 4. dark elf woman, mender: Thyssa
+22.5 BSUIClick create.panel 0.5 0.4072
+23.1 BSUIClick create.panel 0.275 0.2337
+23.5 BSUIClick create.panel 0.5 0.5783
+23.9 BSUIType Thyssa
+24.4 BSUIState
+24.45 BSUIExpect titlename Thyssa
+24.5 BSUIExpect titlepage new
+24.55 BSUIExpect body dark_elf_woman_cl_mender
+24.6 shot ui_comb_title_04a_dark_elf_woman_mender_chosen
+25.3 BSUIClick select.enter 0.5 0.5
+25.8 BSUIClick select.enter 0.5 0.5
+26.8 BSUIState
+26.9 BSUIExpect titlepage none
+26.95 BSUIExpect body dark_elf_woman_cl_mender
+27.0 shot ui_comb_title_04b_dark_elf_woman_mender_in_the_world
+27.7 BSUITitle 1
+# 5. human man, skirmisher: Auven
+29.0 BSUIClick create.panel 0.5 0.4072
+29.6 BSUIClick create.panel 0.425 0.147
+30.0 BSUIClick create.panel 0.5 0.6434
+30.4 BSUIType Auven
+30.9 BSUIState
+30.95 BSUIExpect titlename Auven
+31.0 BSUIExpect titlepage new
+31.05 BSUIExpect body human_man_cl_skirmisher
+31.1 shot ui_comb_title_05a_human_man_skirmisher_chosen
+31.8 BSUIClick select.enter 0.5 0.5
+32.3 BSUIClick select.enter 0.5 0.5
+33.3 BSUIState
+33.4 BSUIExpect titlepage none
+33.45 BSUIExpect body human_man_cl_skirmisher
+33.5 shot ui_comb_title_05b_human_man_skirmisher_in_the_world
+34.2 BSUITitle 1
+# 6. human woman, knight: Maevra
+35.5 BSUIClick create.panel 0.5 0.4072
+36.1 BSUIClick create.panel 0.425 0.2337
+36.5 BSUIClick create.panel 0.5 0.3831
+36.9 BSUIType Maevra
+37.4 BSUIState
+37.45 BSUIExpect titlename Maevra
+37.5 BSUIExpect titlepage new
+37.55 BSUIExpect body human_woman_cl_knight
+37.6 shot ui_comb_title_06a_human_woman_knight_chosen
+38.3 BSUIClick select.enter 0.5 0.5
+38.8 BSUIClick select.enter 0.5 0.5
+39.8 BSUIState
+39.9 BSUIExpect titlepage none
+39.95 BSUIExpect body human_woman_cl_knight
+40.0 shot ui_comb_title_06b_human_woman_knight_in_the_world
+40.7 BSUITitle 1
+# 7. orc man, archer: Tazzik
+42.0 BSUIClick create.panel 0.5 0.4072
+42.6 BSUIClick create.panel 0.575 0.147
+43.0 BSUIClick create.panel 0.5 0.448
+43.4 BSUIType Tazzik
+43.9 BSUIState
+43.95 BSUIExpect titlename Tazzik
+44.0 BSUIExpect titlepage new
+44.05 BSUIExpect body orc_man_cl_archer
+44.1 shot ui_comb_title_07a_orc_man_archer_chosen
+44.8 BSUIClick select.enter 0.5 0.5
+45.3 BSUIClick select.enter 0.5 0.5
+46.3 BSUIState
+46.4 BSUIExpect titlepage none
+46.45 BSUIExpect body orc_man_cl_archer
+46.5 shot ui_comb_title_07b_orc_man_archer_in_the_world
+47.2 BSUITitle 1
+# 8. orc woman, mage: Zheris
+48.5 BSUIClick create.panel 0.5 0.4072
+49.1 BSUIClick create.panel 0.575 0.2337
+49.5 BSUIClick create.panel 0.5 0.5133
+49.9 BSUIType Zheris
+50.4 BSUIState
+50.45 BSUIExpect titlename Zheris
+50.5 BSUIExpect titlepage new
+50.55 BSUIExpect body orc_woman_cl_mage
+50.6 shot ui_comb_title_08a_orc_woman_mage_chosen
+51.3 BSUIClick select.enter 0.5 0.5
+51.8 BSUIClick select.enter 0.5 0.5
+52.8 BSUIState
+52.9 BSUIExpect titlepage none
+52.95 BSUIExpect body orc_woman_cl_mage
+53.0 shot ui_comb_title_08b_orc_woman_mage_in_the_world
+53.7 BSUITitle 1
+# 9. draconid man, mender: Nerrik
+55.0 BSUIClick create.panel 0.5 0.4072
+55.6 BSUIClick create.panel 0.725 0.147
+56.0 BSUIClick create.panel 0.5 0.5783
+56.4 BSUIType Nerrik
+56.9 BSUIState
+56.95 BSUIExpect titlename Nerrik
+57.0 BSUIExpect titlepage new
+57.05 BSUIExpect body draconid_man_cl_mender
+57.1 shot ui_comb_title_09a_draconid_man_mender_chosen
+57.8 BSUIClick select.enter 0.5 0.5
+58.3 BSUIClick select.enter 0.5 0.5
+59.3 BSUIState
+59.4 BSUIExpect titlepage none
+59.45 BSUIExpect body draconid_man_cl_mender
+59.5 shot ui_comb_title_09b_draconid_man_mender_in_the_world
+60.2 BSUITitle 1
+# 10. draconid woman, skirmisher: Xeshra
+61.5 BSUIClick create.panel 0.5 0.4072
+62.1 BSUIClick create.panel 0.725 0.2337
+62.5 BSUIClick create.panel 0.5 0.6434
+62.9 BSUIType Xeshra
+63.4 BSUIState
+63.45 BSUIExpect titlename Xeshra
+63.5 BSUIExpect titlepage new
+63.55 BSUIExpect body draconid_woman_cl_skirmisher
+63.6 shot ui_comb_title_10a_draconid_woman_skirmisher_chosen
+64.3 BSUIClick select.enter 0.5 0.5
+64.8 BSUIClick select.enter 0.5 0.5
+65.8 BSUIState
+65.9 BSUIExpect titlepage none
+65.95 BSUIExpect body draconid_woman_cl_skirmisher
+66.0 shot ui_comb_title_10b_draconid_woman_skirmisher_in_the_world
+66.7 BSUITitle 1
+# The name's rules, on the new hero's page.
+68.0 BSUIClick create.panel 0.5 0.4072
+68.6 BSUIType X
+68.9 BSUIKey Enter
+69.2 BSUIState
+69.3 BSUIExpect titlepage new
+69.35 BSUIExpect titlename X
+69.4 shot ui_comb_title_11_one_letter_is_refused
+70.0 BSUIKey BackSpace
+70.2 BSUIType abcdefghijklmnopqrst
+70.6 BSUIState
+70.65 BSUIExpect titlename abcdefghijklmn
+70.7 shot ui_comb_title_12_twenty_letters_cut_at_fourteen
+71.20 BSUIKey BackSpace
+71.25 BSUIKey BackSpace
+71.30 BSUIKey BackSpace
+71.35 BSUIKey BackSpace
+71.40 BSUIKey BackSpace
+71.45 BSUIKey BackSpace
+71.50 BSUIKey BackSpace
+71.55 BSUIKey BackSpace
+71.60 BSUIKey BackSpace
+71.65 BSUIKey BackSpace
+71.70 BSUIKey BackSpace
+71.75 BSUIKey BackSpace
+71.80 BSUIKey BackSpace
+71.85 BSUIKey BackSpace
+71.90 BSUIKey BackSpace
+72.2 BSUIType ka7el
+72.6 BSUIState
+72.65 BSUIExpect titlename kael
+72.7 shot ui_comb_title_13_a_digit_is_not_taken
+73.2 BSUIKey Escape
+73.6 BSUIExpect titlepage title
+# The title's settings, then Continue: the last hero made steps in again.
+74.2 BSUIClick select.back 1.5706 0.5
+74.8 BSUIState
+74.9 BSUIExpect settings open
+75.0 shot ui_comb_title_14_the_titles_settings
+75.6 BSUIKey Escape
+76.0 BSUIExpect settings closed
+76.2 shot ui_comb_title_15_the_title_with_the_saved_hero
+76.8 BSUIClick select.enter 0.5 0.5
+78.0 BSUIState
+78.1 BSUIExpect titlepage none
+78.2 BSUIExpect body draconid_woman_cl_skirmisher
+78.3 shot ui_comb_title_16_continue
+79.0 BSSaveWipe
+79.4 quit

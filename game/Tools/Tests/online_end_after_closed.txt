@@ -1,0 +1,32 @@
+# After the connection ended (closed): the message, the title, the save untouched, then Continue.
+# Written by make_online_end.py: change it there.
+1.00 EnableCheats
+1.20 BSOnlineEndWait window
+1.50 BSOnlineEndExpect online no
+1.70 BSOnlineEndSlot same
+4.00 BSOnlineEndExpect reason closed
+4.10 BSOnlineEndExpect window up
+4.20 BSOnlineEndExpect title up
+4.30 BSOnlineEndExpect save still
+4.50 shot online_end_closed
+79.00 BSOnlineEndExpect window up
+79.10 BSOnlineEndSlot same
+79.20 BSUIKeyDown Enter
+79.25 BSOnlineEndExpect window up
+79.30 BSUIKeyUp Enter
+79.80 BSOnlineEndExpect window down
+79.90 BSOnlineEndExpect title up
+80.00 shot online_end_closed_closed
+81.00 BSUIKey Enter
+82.50 BSOnlineEndSlot same
+82.70 shot online_end_closed_heroes
+83.50 BSUIKey Enter
+103.00 BSOnlineEndExpect title down
+103.10 BSSaveExpect note.online_end closed
+103.15 BSSaveExpect level 7
+103.20 BSOnlineEndExpect save runs
+103.50 BSSaveNow
+104.00 BSSaveExpect note.online_end closed
+104.05 BSSaveExpect level 7
+104.20 shot online_end_closed_continued
+106.00 quit

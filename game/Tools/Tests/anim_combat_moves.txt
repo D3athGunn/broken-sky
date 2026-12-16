@@ -1,0 +1,260 @@
+# The two skills' own clips, the knight's swing with the shield kept in front and the skirmisher's with the second blade
+# kept up in front, in play (lane anim, 22 Nov 2026).
+# Each picture: the hero plays the clip by its name (BSPhotoPose: no skill's mapping is needed) and time stands still
+# at one of its key poses; the camera goes with him (BSSwayCam) from his left, from the front or from behind, or is
+# the game's own. The knight and the skirmisher strike a Meadow Horse (passive, its health set high) once before each pose
+# so that their weapons are in their hands.
+# The last four pictures use the skills themselves (slot 4 of the knight and of the archer): they show the new clips
+# only once the combat data maps them ("brace behind shield" to StandFast, "backward leap" to LeapBack).
+# Written by assets/characters/hero-anim/source/scripts/make_test_combat_moves.py <this file> (project repository).
+# Run: python Tools/run_batch.py --name anim1 --test anim_combat_moves --timeout 420 --keep "BSPhotoPose|BSBody|BSCombatClass|no clip"
+# Read: one line "BSPhotoPose: <Clip> plays (<seconds> s); time stands still ..." per picture: StandFast and
+# StandFastUpper 1.60 s, LeapBack 0.97 s, Attack1HShield and Attack1HTwin 0.90 s. "the hero has no clip" is an error line: the import
+# did not happen. Then the pictures (Saved/Tests/anim_combat_moves_*.png).
+1.0 BSCombatLog 1
+1.2 BSTeleport -3000 -3000 100 180
+2.0 BSCombatClass cl_knight
+2.1 BSCombatLevel 4
+2.2 BSCombatHealth 99999
+2.6 BSCombatSpawn cr_meadow_horse 220 0
+3.4 BSCombatTargetNearest cr_meadow_horse 3000
+3.5 BSCombatTargetHealth 99999
+3.6 BSCombatFaceTarget
+4.10 BSCombatUse 1
+5.30 BSSwayCam 270 400 105 95
+5.50 BSPhotoPose StandFast 0.10
+7.60 shot anim_combat_moves_01_stand_fast_010_rising_left
+7.90 BSPhotoFreeze 0
+10.00 BSCombatUse 1
+11.20 BSSwayCam 270 400 105 95
+11.40 BSPhotoPose StandFast 0.17
+13.50 shot anim_combat_moves_02_stand_fast_017_up_left
+13.80 BSPhotoFreeze 0
+15.90 BSCombatUse 1
+17.10 BSSwayCam 270 400 105 95
+17.30 BSPhotoPose StandFast 0.80
+19.40 shot anim_combat_moves_03_stand_fast_080_held_left
+19.70 BSPhotoFreeze 0
+21.80 BSCombatUse 1
+23.00 BSSwayCam 320 400 120 95
+23.20 BSPhotoPose StandFast 0.80
+25.30 shot anim_combat_moves_04_stand_fast_080_held_front
+25.60 BSPhotoFreeze 0
+27.70 BSCombatUse 1
+28.90 BSSwayCam 90 0 110 100
+29.10 BSPhotoPose StandFast 0.80
+31.20 shot anim_combat_moves_05_stand_fast_080_held_play_camera
+31.50 BSPhotoFreeze 0
+33.60 BSCombatUse 1
+34.80 BSSwayCam 270 400 105 95
+35.00 BSPhotoPose StandFast 1.45
+37.10 shot anim_combat_moves_06_stand_fast_145_release_left
+37.40 BSPhotoFreeze 0
+39.50 BSCombatUse 1
+40.70 BSSwayCam 215 400 130 95
+40.90 BSPhotoPose Attack1HShield 0.30
+43.00 shot anim_combat_moves_07_swing_shield_030_rear_left
+43.30 BSPhotoFreeze 0
+45.40 BSCombatUse 1
+46.60 BSSwayCam 215 400 130 95
+46.80 BSPhotoPose Attack1HShield 0.43
+48.90 shot anim_combat_moves_08_swing_shield_043_hit_rear_left
+49.20 BSPhotoFreeze 0
+51.30 BSCombatUse 1
+52.50 BSSwayCam 90 0 110 100
+52.70 BSPhotoPose Attack1HShield 0.43
+54.80 shot anim_combat_moves_09_swing_shield_043_hit_play_camera
+55.10 BSPhotoFreeze 0
+57.20 BSCombatUse 1
+58.40 BSSwayCam 215 400 130 95
+58.60 BSPhotoPose Attack1HShield 0.62
+60.70 shot anim_combat_moves_10_swing_shield_062_rear_left
+61.00 BSPhotoFreeze 0
+63.10 BSCombatUse 1
+64.30 BSSwayCam 215 400 130 95
+64.50 BSPhotoPose Attack1H 0.62
+66.60 shot anim_combat_moves_11_swing_as_it_is_062_rear_left
+66.90 BSPhotoFreeze 0
+69.00 BSCombatUse 1
+70.20 BSDrive 1 0 0 2.6
+70.70 BSSwayCam 90 0 110 100
+70.90 BSPhotoPose StandFast 0.80
+73.00 shot anim_combat_moves_12_stand_fast_080_running_spine_up
+73.30 BSPhotoFreeze 0
+75.30 BSStop
+75.50 BSTeleport -3000 -3000 100 180
+76.20 BSCombatFaceTarget
+76.70 BSBody orc m cl_knight
+77.80 BSCombatUse 1
+79.00 BSSwayCam 270 400 105 95
+79.20 BSPhotoPose StandFast 0.80
+81.30 shot anim_combat_moves_13_stand_fast_080_orc_m_left
+81.60 BSPhotoFreeze 0
+83.70 BSCombatUse 1
+84.90 BSSwayCam 320 400 120 95
+85.10 BSPhotoPose StandFast 0.80
+87.20 shot anim_combat_moves_14_stand_fast_080_orc_m_front
+87.50 BSPhotoFreeze 0
+89.60 BSCombatUse 1
+90.80 BSSwayCam 215 400 130 95
+91.00 BSPhotoPose Attack1HShield 0.43
+93.10 shot anim_combat_moves_15_swing_shield_043_orc_m_rear_left
+93.40 BSPhotoFreeze 0
+95.40 BSBody human f cl_knight
+96.50 BSCombatUse 1
+97.70 BSSwayCam 270 400 105 95
+97.90 BSPhotoPose StandFast 0.80
+100.00 shot anim_combat_moves_16_stand_fast_080_human_f_left
+100.30 BSPhotoFreeze 0
+102.40 BSCombatUse 1
+103.60 BSSwayCam 320 400 120 95
+103.80 BSPhotoPose StandFast 0.80
+105.90 shot anim_combat_moves_17_stand_fast_080_human_f_front
+106.20 BSPhotoFreeze 0
+108.30 BSCombatUse 1
+109.50 BSSwayCam 215 400 130 95
+109.70 BSPhotoPose Attack1HShield 0.43
+111.80 shot anim_combat_moves_18_swing_shield_043_human_f_rear_left
+112.10 BSPhotoFreeze 0
+114.10 BSSwayCam 320 400 120 95
+114.30 BSCombatUse 4
+114.35 BSPhotoFreezeIn 0.80
+116.50 shot anim_combat_moves_90_stand_fast_the_skill_080
+116.80 BSPhotoFreeze 0
+118.70 BSCombatClear
+118.80 BSCombatEscape
+119.20 BSCombatClass cl_skirmisher
+119.30 BSBody light_elf m cl_skirmisher
+119.90 BSCombatLevel 4
+120.00 BSCombatHealth 99999
+120.10 BSTeleport -3000 -3000 100 180
+120.70 BSCombatSpawn cr_meadow_horse 220 0
+121.50 BSCombatTargetNearest cr_meadow_horse 3000
+121.60 BSCombatTargetHealth 99999
+121.70 BSCombatFaceTarget
+122.20 BSCombatUse 1
+123.40 BSSwayCam 215 400 130 95
+123.60 BSPhotoPose Attack1HTwin 0.30
+125.70 shot anim_combat_moves_19_twin_030_rear_left
+126.00 BSPhotoFreeze 0
+128.10 BSCombatUse 1
+129.30 BSSwayCam 215 400 130 95
+129.50 BSPhotoPose Attack1HTwin 0.43
+131.60 shot anim_combat_moves_20_twin_043_hit_rear_left
+131.90 BSPhotoFreeze 0
+134.00 BSCombatUse 1
+135.20 BSSwayCam 90 0 110 100
+135.40 BSPhotoPose Attack1HTwin 0.43
+137.50 shot anim_combat_moves_21_twin_043_hit_play_camera
+137.80 BSPhotoFreeze 0
+139.90 BSCombatUse 1
+141.10 BSSwayCam 215 400 130 95
+141.30 BSPhotoPose Attack1HTwin 0.62
+143.40 shot anim_combat_moves_22_twin_062_rear_left
+143.70 BSPhotoFreeze 0
+145.80 BSCombatUse 1
+147.00 BSSwayCam 215 400 130 95
+147.20 BSPhotoPose Attack1H 0.43
+149.30 shot anim_combat_moves_23_twin_as_it_is_043_rear_left
+149.60 BSPhotoFreeze 0
+151.70 BSCombatUse 1
+152.90 BSSwayCam 90 0 110 100
+153.10 BSPhotoPose Attack1H 0.43
+155.20 shot anim_combat_moves_24_twin_as_it_is_043_play_camera
+155.50 BSPhotoFreeze 0
+157.50 BSBody orc m cl_skirmisher
+158.60 BSCombatUse 1
+159.80 BSSwayCam 215 400 130 95
+160.00 BSPhotoPose Attack1HTwin 0.43
+162.10 shot anim_combat_moves_25_twin_043_orc_m_rear_left
+162.40 BSPhotoFreeze 0
+164.50 BSCombatUse 1
+165.70 BSSwayCam 90 0 110 100
+165.90 BSPhotoPose Attack1HTwin 0.43
+168.00 shot anim_combat_moves_26_twin_043_orc_m_play_camera
+168.30 BSPhotoFreeze 0
+170.30 BSCombatClear
+170.40 BSCombatEscape
+170.80 BSCombatClass cl_archer
+170.90 BSBody light_elf m cl_archer
+171.50 BSCombatLevel 4
+171.60 BSTeleport -3000 -3000 100 180
+172.90 BSSwayCam 270 400 105 95
+173.10 BSPhotoPose LeapBack 0.07
+175.20 shot anim_combat_moves_27_leap_back_007_coil_left
+175.50 BSPhotoFreeze 0
+177.50 BSSwayCam 270 400 105 95
+177.70 BSPhotoPose LeapBack 0.10
+179.80 shot anim_combat_moves_28_leap_back_010_liftoff_left
+180.10 BSPhotoFreeze 0
+182.10 BSSwayCam 270 400 105 95
+182.30 BSPhotoPose LeapBack 0.27
+184.40 shot anim_combat_moves_29_leap_back_027_air_left
+184.70 BSPhotoFreeze 0
+186.70 BSSwayCam 270 400 105 95
+186.90 BSPhotoPose LeapBack 0.43
+189.00 shot anim_combat_moves_30_leap_back_043_touch_left
+189.30 BSPhotoFreeze 0
+191.30 BSSwayCam 270 400 105 95
+191.50 BSPhotoPose LeapBack 0.53
+193.60 shot anim_combat_moves_31_leap_back_053_low_left
+193.90 BSPhotoFreeze 0
+195.90 BSSwayCam 270 400 105 95
+196.10 BSPhotoPose LeapBack 0.75
+198.20 shot anim_combat_moves_32_leap_back_075_recover_left
+198.50 BSPhotoFreeze 0
+200.50 BSSwayCam 90 0 110 100
+200.70 BSPhotoPose LeapBack 0.27
+202.80 shot anim_combat_moves_33_leap_back_027_air_play_camera
+203.10 BSPhotoFreeze 0
+205.10 BSSwayCam 90 0 110 100
+205.30 BSPhotoPose LeapBack 0.53
+207.40 shot anim_combat_moves_34_leap_back_053_low_play_camera
+207.70 BSPhotoFreeze 0
+209.70 BSBody orc m cl_archer
+210.70 BSSwayCam 270 400 105 95
+210.90 BSPhotoPose LeapBack 0.27
+213.00 shot anim_combat_moves_35_leap_back_027_orc_m_left
+213.30 BSPhotoFreeze 0
+215.30 BSSwayCam 270 400 105 95
+215.50 BSPhotoPose LeapBack 0.53
+217.60 shot anim_combat_moves_36_leap_back_053_orc_m_left
+217.90 BSPhotoFreeze 0
+219.90 BSBody human f cl_archer
+220.90 BSSwayCam 270 400 105 95
+221.10 BSPhotoPose LeapBack 0.27
+223.20 shot anim_combat_moves_37_leap_back_027_human_f_left
+223.50 BSPhotoFreeze 0
+225.50 BSSwayCam 270 400 105 95
+225.70 BSPhotoPose LeapBack 0.53
+227.80 shot anim_combat_moves_38_leap_back_053_human_f_left
+228.10 BSPhotoFreeze 0
+230.10 BSBody draconid m cl_archer
+231.10 BSSwayCam 270 400 105 95
+231.30 BSPhotoPose LeapBack 0.27
+233.40 shot anim_combat_moves_39_leap_back_027_draconid_m_left
+233.70 BSPhotoFreeze 0
+235.70 BSSwayCam 270 400 105 95
+235.90 BSPhotoPose LeapBack 0.53
+238.00 shot anim_combat_moves_40_leap_back_053_draconid_m_left
+238.30 BSPhotoFreeze 0
+240.30 BSTeleport -3000 -3000 100 180
+240.90 BSSwayCam 270 400 105 95
+241.10 BSCombatUse 4
+241.15 BSPhotoFreezeIn 0.27
+243.30 shot anim_combat_moves_92_leap_back_the_skill_027
+243.60 BSPhotoFreeze 0
+256.80 BSTeleport -3000 -3000 100 180
+257.40 BSSwayCam 270 400 105 95
+257.60 BSCombatUse 4
+257.65 BSPhotoFreezeIn 0.55
+259.80 shot anim_combat_moves_95_leap_back_the_skill_055
+260.10 BSPhotoFreeze 0
+273.30 BSTeleport -3000 -3000 100 180
+273.90 BSSwayCam 270 400 105 95
+274.10 BSCombatUse 4
+274.15 BSPhotoFreezeIn 0.80
+276.30 shot anim_combat_moves_98_leap_back_the_skill_080
+276.60 BSPhotoFreeze 0
+289.80 BSSwayCam 90 0 110 100
+290.80 quit

@@ -1,0 +1,294 @@
+# icons-001: each quest of the game taken in turn and gone through step by step: BSUIGoalCheck says for every step whether the minimap shows where to go.
+0.40 BSAIClear
+0.50 BSUIScale 1.0
+0.60 BSUIOwnPlate 0
+0.65 BSUIHelpForget 0
+0.70 BSDev time own
+0.90 BSCombatLevel 20
+1.50 BSNpcGoto hegga 700
+6.00 BSQuestStart the_reeves_welcome
+6.60 BSUIGoalCheck 0
+6.70 BSQuestCount the_reeves_welcome o1 1
+7.30 BSUIGoalCheck 0
+7.40 BSQuestAbandon the_reeves_welcome
+7.80 BSQuestStart know_your_neighbours
+8.40 BSUIGoalCheck 0
+8.50 BSQuestCount know_your_neighbours o1 1
+9.10 BSUIGoalCheck 0
+9.20 BSQuestCount know_your_neighbours o2 1
+9.80 BSUIGoalCheck 0
+9.90 BSQuestCount know_your_neighbours o3 1
+10.50 BSUIGoalCheck 0
+10.60 BSQuestCount know_your_neighbours o4 1
+11.20 BSUIGoalCheck 0
+11.30 BSQuestAbandon know_your_neighbours
+11.70 BSQuestStart furrows_and_tusks
+12.30 BSUIGoalCheck 0
+12.40 BSQuestCount furrows_and_tusks o1 6
+13.00 BSUIGoalCheck 0
+13.10 BSQuestAbandon furrows_and_tusks
+13.50 BSQuestStart what_the_sky_dropped
+14.10 BSUIGoalCheck 0
+14.20 BSQuestCount what_the_sky_dropped o1 5
+14.80 BSUIGoalCheck 0
+14.90 BSQuestAbandon what_the_sky_dropped
+15.30 BSQuestStart supper_round
+15.90 BSUIGoalCheck 0
+16.00 BSQuestCount supper_round o1 1
+16.60 BSUIGoalCheck 0
+16.70 BSQuestCount supper_round o2 1
+17.30 BSUIGoalCheck 0
+17.40 BSUIGoalCheck 0
+17.50 BSQuestCount supper_round o3 1
+18.10 BSUIGoalCheck 0
+18.20 BSQuestAbandon supper_round
+18.60 BSQuestStart the_sixth_chair
+19.20 BSUIGoalCheck 0
+19.30 BSQuestCount the_sixth_chair o1 1
+19.90 BSUIGoalCheck 0
+20.00 BSUIGoalCheck 0
+20.10 BSQuestCount the_sixth_chair o2 1
+20.70 BSUIGoalCheck 0
+20.80 BSQuestAbandon the_sixth_chair
+21.20 BSQuestStart home_before_dark
+21.80 BSUIGoalCheck 0
+21.90 BSQuestCount home_before_dark o1 1
+22.50 BSUIGoalCheck 0
+22.60 BSUIGoalCheck 0
+22.70 BSQuestCount home_before_dark o2 1
+23.30 BSUIGoalCheck 0
+23.40 BSQuestAbandon home_before_dark
+23.80 BSQuestStart a_banner_to_stand_under
+24.40 BSUIGoalCheck 0
+24.50 BSQuestCount a_banner_to_stand_under o1 1
+25.10 BSUIGoalCheck 0
+25.20 BSQuestAbandon a_banner_to_stand_under
+25.60 BSQuestStart a_mount_of_your_own
+26.20 BSUIGoalCheck 0
+26.30 BSQuestCount a_mount_of_your_own o1 4
+26.90 BSUIGoalCheck 0
+27.00 BSUIGoalCheck 0
+27.10 BSQuestCount a_mount_of_your_own o2 1
+27.70 BSUIGoalCheck 0
+27.80 BSUIGoalCheck 0
+27.90 BSQuestCount a_mount_of_your_own o3 5
+28.50 BSUIGoalCheck 0
+28.60 BSQuestCount a_mount_of_your_own o4 1
+29.20 BSUIGoalCheck 0
+29.30 BSQuestAbandon a_mount_of_your_own
+29.70 BSQuestStart word_for_highcrown
+30.30 BSUIGoalCheck 0
+30.40 BSQuestCount word_for_highcrown o1 1
+31.00 BSUIGoalCheck 0
+31.10 BSUIGoalCheck 0
+31.20 BSQuestCount word_for_highcrown o2 1
+31.80 BSUIGoalCheck 0
+31.90 BSQuestAbandon word_for_highcrown
+32.30 BSQuestStart thin_the_rim
+32.90 BSUIGoalCheck 0
+33.00 BSQuestCount thin_the_rim o1 6
+33.60 BSUIGoalCheck 0
+33.70 BSQuestAbandon thin_the_rim
+34.10 BSQuestStart the_long_look
+34.70 BSUIGoalCheck 0
+34.80 BSQuestCount the_long_look o1 1
+35.40 BSUIGoalCheck 0
+35.50 BSUIGoalCheck 0
+35.60 BSQuestCount the_long_look o2 3
+36.20 BSUIGoalCheck 0
+36.30 BSQuestAbandon the_long_look
+36.70 BSQuestStart the_dark_beacon
+37.30 BSUIGoalCheck 0
+37.40 BSQuestCount the_dark_beacon o1 6
+38.00 BSUIGoalCheck 0
+38.10 BSQuestCount the_dark_beacon o2 1
+38.70 BSUIGoalCheck 0
+38.80 BSUIGoalCheck 0
+38.90 BSQuestCount the_dark_beacon o3 1
+39.50 BSUIGoalCheck 0
+39.60 BSQuestAbandon the_dark_beacon
+40.00 BSQuestStart lamps_on_the_skysteps
+40.60 BSUIGoalCheck 0
+40.70 BSQuestCount lamps_on_the_skysteps o1 6
+41.30 BSUIGoalCheck 0
+41.40 BSUIGoalCheck 0
+41.50 BSQuestCount lamps_on_the_skysteps o2 1
+42.10 BSUIGoalCheck 0
+42.20 BSQuestAbandon lamps_on_the_skysteps
+42.60 BSQuestStart first_wind
+43.20 BSUIGoalCheck 0
+43.30 BSQuestCount first_wind o1 1
+43.90 BSUIGoalCheck 0
+44.00 BSUIGoalCheck 0
+44.10 BSQuestCount first_wind o2 1
+44.70 BSUIGoalCheck 0
+44.80 BSUIGoalCheck 0
+44.90 BSQuestCount first_wind o3 1
+45.50 BSUIGoalCheck 0
+45.60 BSQuestAbandon first_wind
+46.00 BSQuestStart the_glide_home
+46.60 BSUIGoalCheck 0
+46.70 BSQuestCount the_glide_home o1 1
+47.30 BSUIGoalCheck 0
+47.40 BSUIGoalCheck 0
+47.50 BSQuestCount the_glide_home o2 1
+48.10 BSUIGoalCheck 0
+48.20 BSUIGoalCheck 0
+48.30 BSQuestCount the_glide_home o3 1
+48.90 BSUIGoalCheck 0
+49.00 BSQuestAbandon the_glide_home
+49.40 BSQuestStart a_hunters_share
+50.00 BSUIGoalCheck 0
+50.10 BSQuestCount a_hunters_share o1 5
+50.70 BSUIGoalCheck 0
+50.80 BSQuestCount a_hunters_share o2 5
+51.40 BSUIGoalCheck 0
+51.50 BSQuestCount a_hunters_share o3 5
+52.10 BSUIGoalCheck 0
+52.20 BSQuestCount a_hunters_share o4 5
+52.80 BSUIGoalCheck 0
+52.90 BSQuestAbandon a_hunters_share
+53.30 BSQuestStart winter_pelts
+53.90 BSUIGoalCheck 0
+54.00 BSQuestCount winter_pelts o1 10
+54.60 BSUIGoalCheck 0
+54.70 BSQuestAbandon winter_pelts
+55.10 BSQuestStart gone_for_a_log
+55.70 BSUIGoalCheck 0
+55.80 BSQuestCount gone_for_a_log o1 1
+56.40 BSUIGoalCheck 0
+56.50 BSQuestAbandon gone_for_a_log
+56.90 BSQuestStart charcoal_for_the_forge
+57.50 BSUIGoalCheck 0
+57.60 BSQuestCount charcoal_for_the_forge o1 1
+58.20 BSUIGoalCheck 0
+58.30 BSQuestAbandon charcoal_for_the_forge
+58.70 BSQuestStart bark_for_the_roofs
+59.30 BSUIGoalCheck 0
+59.40 BSQuestCount bark_for_the_roofs o1 6
+60.00 BSUIGoalCheck 0
+60.10 BSQuestAbandon bark_for_the_roofs
+60.50 BSQuestStart the_tame_hind
+61.10 BSUIGoalCheck 0
+61.20 BSQuestCount the_tame_hind o1 1
+61.80 BSUIGoalCheck 0
+61.90 BSUIGoalCheck 0
+62.00 BSQuestCount the_tame_hind o2 1
+62.60 BSUIGoalCheck 0
+62.70 BSQuestAbandon the_tame_hind
+63.10 BSQuestStart hides_for_the_harness
+63.70 BSUIGoalCheck 0
+63.80 BSQuestCount hides_for_the_harness o1 10
+64.40 BSUIGoalCheck 0
+64.50 BSQuestAbandon hides_for_the_harness
+64.90 BSQuestStart an_early_riser
+65.50 BSUIGoalCheck 0
+65.60 BSQuestCount an_early_riser o1 1
+66.20 BSUIGoalCheck 0
+66.30 BSQuestAbandon an_early_riser
+66.70 BSQuestStart flour_for_the_gate
+67.30 BSUIGoalCheck 0
+67.40 BSQuestCount flour_for_the_gate o1 1
+68.00 BSUIGoalCheck 0
+68.10 BSQuestAbandon flour_for_the_gate
+68.50 BSQuestStart mushrooms_for_the_pot
+69.10 BSUIGoalCheck 0
+69.20 BSQuestCount mushrooms_for_the_pot o1 8
+69.80 BSUIGoalCheck 0
+69.90 BSQuestAbandon mushrooms_for_the_pot
+70.30 BSQuestStart clover_wanders
+70.90 BSUIGoalCheck 0
+71.00 BSQuestCount clover_wanders o1 1
+71.60 BSUIGoalCheck 0
+71.70 BSUIGoalCheck 0
+71.80 BSQuestCount clover_wanders o2 1
+72.40 BSUIGoalCheck 0
+72.50 BSQuestAbandon clover_wanders
+72.90 BSQuestStart the_drove_road
+73.50 BSUIGoalCheck 0
+73.60 BSQuestCount the_drove_road o1 10
+74.20 BSUIGoalCheck 0
+74.30 BSQuestAbandon the_drove_road
+74.70 BSQuestStart where_is_vaarik
+75.30 BSUIGoalCheck 0
+75.40 BSQuestCount where_is_vaarik o1 1
+76.00 BSUIGoalCheck 0
+76.10 BSQuestAbandon where_is_vaarik
+76.50 BSQuestStart cheese_for_the_dreamer
+77.10 BSUIGoalCheck 0
+77.20 BSQuestCount cheese_for_the_dreamer o1 1
+77.80 BSUIGoalCheck 0
+77.90 BSQuestAbandon cheese_for_the_dreamer
+78.30 BSQuestStart blue_for_the_dye
+78.90 BSUIGoalCheck 0
+79.00 BSQuestCount blue_for_the_dye o1 6
+79.60 BSUIGoalCheck 0
+79.70 BSQuestAbandon blue_for_the_dye
+80.10 BSQuestStart the_unshorn_ewe
+80.70 BSUIGoalCheck 0
+80.80 BSQuestCount the_unshorn_ewe o1 1
+81.40 BSUIGoalCheck 0
+81.50 BSUIGoalCheck 0
+81.60 BSQuestCount the_unshorn_ewe o2 1
+82.20 BSUIGoalCheck 0
+82.30 BSQuestAbandon the_unshorn_ewe
+82.70 BSQuestStart five_will_do
+83.30 BSUIGoalCheck 0
+83.40 BSQuestCount five_will_do o1 5
+84.00 BSUIGoalCheck 0
+84.10 BSQuestAbandon five_will_do
+84.50 BSQuestStart tibbets_chores
+85.10 BSUIGoalCheck 0
+85.20 BSQuestCount tibbets_chores o1 5
+85.80 BSUIGoalCheck 0
+85.90 BSQuestCount tibbets_chores o2 1
+86.50 BSUIGoalCheck 0
+86.60 BSUIGoalCheck 0
+86.70 BSQuestCount tibbets_chores o3 5
+87.30 BSUIGoalCheck 0
+87.40 BSQuestCount tibbets_chores o4 1
+88.00 BSUIGoalCheck 0
+88.10 BSUIGoalCheck 0
+88.20 BSQuestCount tibbets_chores o5 10
+88.80 BSUIGoalCheck 0
+88.90 BSQuestCount tibbets_chores o6 1
+89.50 BSUIGoalCheck 0
+89.60 BSUIGoalCheck 0
+89.70 BSQuestCount tibbets_chores o7 5
+90.30 BSUIGoalCheck 0
+90.40 BSQuestCount tibbets_chores o8 5
+91.00 BSUIGoalCheck 0
+91.10 BSQuestCount tibbets_chores o9 1
+91.70 BSUIGoalCheck 0
+91.80 BSUIGoalCheck 0
+91.90 BSQuestCount tibbets_chores o10 5
+92.50 BSUIGoalCheck 0
+92.60 BSQuestAbandon tibbets_chores
+93.00 BSQuestStart barking_dog
+93.60 BSUIGoalCheck 0
+93.70 BSQuestCount barking_dog o1 1
+94.30 BSUIGoalCheck 0
+94.40 BSQuestAbandon barking_dog
+94.80 BSQuestStart treasure_hunt
+95.40 BSUIGoalCheck 0
+95.50 BSQuestCount treasure_hunt o1 1
+96.10 BSUIGoalCheck 0
+96.20 BSUIGoalCheck 0
+96.30 BSQuestCount treasure_hunt o2 1
+96.90 BSUIGoalCheck 0
+97.00 BSQuestAbandon treasure_hunt
+97.40 BSQuestStart ten_silver_a_go
+98.00 BSUIGoalCheck 0
+98.10 BSQuestCount ten_silver_a_go o1 1
+98.70 BSUIGoalCheck 0
+98.80 BSUIGoalCheck 0
+98.90 BSQuestCount ten_silver_a_go o2 1
+99.50 BSUIGoalCheck 0
+99.60 BSUIGoalCheck 0
+99.70 BSQuestCount ten_silver_a_go o3 1
+100.30 BSUIGoalCheck 0
+100.40 BSUIGoalCheck 0
+100.50 BSQuestCount ten_silver_a_go o4 1
+101.10 BSUIGoalCheck 0
+101.20 BSQuestAbandon ten_silver_a_go
+102.60 quit

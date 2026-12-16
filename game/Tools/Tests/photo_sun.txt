@@ -1,0 +1,22 @@
+# Run on L_Dev with python Tools/run_batch.py --name photo_sun --test photo_sun --keep "BSPhotoSun|BSPhotoExpect|BSPhotoShot"
+# Both "back" readings must match "before" within 0.1 degrees and 0.1 lux, with identical sRGB bytes.
+# Look at Saved/Photo/photo_sun_dawn.png for the warm low sun and its shadows.
+0.5 BSPhotoCamHero 420 35 10 45
+0.7 BSPhotoExpect camera on
+0.8 BSPhotoExpect sun before
+1.0 BSPhotoSun 6 140 255 188 160 8 0.6
+1.2 BSPhotoExpect sun 6
+3.0 BSPhotoShot photo_sun_dawn 2.5 1920
+12.0 BSPhotoExpect stills 1
+12.2 BSPhotoSun
+12.4 BSPhotoExpect sun back
+12.5 BSPhotoExpect camera on
+# A second adjustment in the same session must still restore the level's original light.
+13.0 BSPhotoSun 8 -22.5 255 204 150 9 0.5
+13.2 BSPhotoExpect sun 8
+13.4 BSPhotoSun -4 140 0 0 0 0 2.6
+13.6 BSPhotoExpect sun -4
+14.0 BSPhotoOff
+14.2 BSPhotoExpect sun back
+14.4 BSPhotoExpect clean yes
+14.6 quit

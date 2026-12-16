@@ -1,0 +1,944 @@
+{
+  "about": "The admin panel's data (D043; Source/BrokenSky/DevTools, UBSDevSubsystem). Places: 'place' names a place of places.json (its name and point); 'at' is where he stands (x, y in cm), 'look' a point he faces (else 'yaw'), 'pitch' the camera's; 'ground' land (the game's open-ground rule, the default), top (the first walkable top under 'z': a deck, a wall) or exact ('z' is the hero's height, as BSTeleport takes it); 'line' sends a command of the game's own instead; 'demon' takes the point from demon.json (demon-001's stones by id, 'pentagram'): he stands DemonStoneStandCm out on the side a stone's runes face, or at the circle's own way back, facing it. Only featured places appear on F1. Tour lines run on foot through the panel queue. The time presets alter the live sky in single player.",
+  "night": "Choose a fixed light for this shot. Original light restores the world as you found it.",
+  "places": [
+    {
+      "id": "dawnglade",
+      "place": "pl_dawnglade_square",
+      "group": "Dawnglade",
+      "at": [
+        -137600,
+        52900
+      ],
+      "look": [
+        -138500,
+        51750,
+        1300
+      ],
+      "pitch": -8,
+      "name": "Dawnglade square"
+    },
+    {
+      "id": "inn",
+      "place": "pl_sixth_chair",
+      "group": "Dawnglade",
+      "line": "BSQuestGoto ob_sixth_chair 1 300 0"
+    },
+    {
+      "id": "market",
+      "place": "pl_market_row",
+      "group": "Dawnglade"
+    },
+    {
+      "id": "yard",
+      "place": "pl_the_yard",
+      "group": "Dawnglade"
+    },
+    {
+      "id": "stream_bridge",
+      "place": "pl_stream_bridge",
+      "group": "Dawnglade",
+      "at": [
+        -132750,
+        52570
+      ],
+      "yaw": -8
+    },
+    {
+      "id": "stable",
+      "place": "pl_oswins_stable",
+      "group": "Dawnglade"
+    },
+    {
+      "id": "mill",
+      "place": "pl_old_wheel",
+      "group": "Dawnglade"
+    },
+    {
+      "id": "windmill",
+      "place": "pl_tall_sails",
+      "group": "Dawnglade"
+    },
+    {
+      "id": "barley",
+      "place": "pl_barley_field",
+      "group": "Dawnglade",
+      "at": [
+        -115000,
+        30500
+      ],
+      "yaw": 97
+    },
+    {
+      "id": "landing",
+      "place": "pl_landing_green",
+      "group": "Dawnglade"
+    },
+    {
+      "id": "riftway",
+      "name": "The Riftway",
+      "group": "The Riftway",
+      "at": [
+        -60000,
+        34500
+      ],
+      "yaw": -11.7,
+      "pitch": -6
+    },
+    {
+      "id": "rimside",
+      "place": "pl_rimside_camp",
+      "group": "The Riftway"
+    },
+    {
+      "id": "long_look",
+      "place": "pl_long_look",
+      "group": "The Riftway",
+      "at": [
+        -89300,
+        -45300
+      ],
+      "look": [
+        100000,
+        -41000,
+        22000
+      ],
+      "pitch": -6,
+      "name": "The Long Look"
+    },
+    {
+      "id": "watch_post",
+      "place": "pl_watch_post",
+      "group": "The Riftway"
+    },
+    {
+      "id": "pass",
+      "place": "pl_kestrel_pass",
+      "group": "The Riftway",
+      "look": [
+        88000,
+        -38000,
+        20000
+      ],
+      "pitch": -4
+    },
+    {
+      "id": "watchtower",
+      "place": "pl_kestrel_watch",
+      "group": "The Riftway",
+      "at": [
+        50,
+        23150
+      ],
+      "yaw": -26.7
+    },
+    {
+      "id": "beacon",
+      "name": "The beacon brazier",
+      "group": "The Riftway",
+      "line": "BSQuestGoto ob_beacon_brazier 1 250 0"
+    },
+    {
+      "id": "crag",
+      "place": "pl_kestrel_crag",
+      "group": "The Riftway",
+      "at": [
+        -300,
+        21300
+      ],
+      "look": [
+        1000,
+        22000,
+        7000
+      ]
+    },
+    {
+      "id": "lamplighters",
+      "place": "pl_lamplighters_camp",
+      "group": "The Skysteps",
+      "at": [
+        36000,
+        -7000
+      ],
+      "yaw": -41
+    },
+    {
+      "id": "lantern_wood",
+      "place": "pl_lantern_wood",
+      "group": "The Skysteps",
+      "at": [
+        37600,
+        -8300
+      ],
+      "yaw": -27,
+      "name": "Lantern Wood"
+    },
+    {
+      "id": "oak_landing",
+      "place": "pl_oak_landing",
+      "group": "The Skysteps"
+    },
+    {
+      "id": "fall_view",
+      "name": "Kestrel Pass",
+      "group": "The Riftway",
+      "at": [
+        -2500.0,
+        18000.0
+      ],
+      "pitch": -1.3,
+      "yaw": -19.1
+    },
+    {
+      "id": "great_fall",
+      "place": "pl_great_fall",
+      "group": "The Skysteps",
+      "at": [
+        66090.0,
+        -2785.0
+      ],
+      "pitch": 9,
+      "name": "Foot of the Great Fall",
+      "yaw": -27.0
+    },
+    {
+      "id": "falls_bridge",
+      "place": "pl_falls_bridge",
+      "group": "The Skysteps",
+      "at": [
+        70300,
+        -36460
+      ],
+      "ground": "top",
+      "z": 17300,
+      "yaw": -6,
+      "name": "Falls Bridge"
+    },
+    {
+      "id": "west_gate",
+      "place": "pl_west_gate",
+      "group": "Highcrown",
+      "at": [
+        80000,
+        -37250
+      ],
+      "ground": "top",
+      "z": 17500,
+      "yaw": 0,
+      "pitch": -4
+    },
+    {
+      "id": "gate_court",
+      "place": "pl_gate_court",
+      "group": "Highcrown",
+      "at": [
+        88264,
+        -36992
+      ],
+      "ground": "top",
+      "z": 17600,
+      "look": [
+        88300,
+        -38225,
+        17800
+      ],
+      "name": "Highcrown court"
+    },
+    {
+      "id": "great_stair",
+      "name": "The great stair",
+      "group": "Highcrown",
+      "at": [
+        93500,
+        -39420
+      ],
+      "ground": "top",
+      "z": 17650,
+      "yaw": -12.85,
+      "pitch": -2
+    },
+    {
+      "id": "wallwalk",
+      "place": "pl_wallwalk",
+      "group": "Highcrown",
+      "at": [
+        83799,
+        -41155
+      ],
+      "ground": "top",
+      "z": 17689,
+      "yaw": -105.5
+    },
+    {
+      "id": "the_leap",
+      "place": "pl_the_leap",
+      "group": "Highcrown",
+      "at": [
+        82064,
+        -42826
+      ],
+      "ground": "top",
+      "z": 20500.0,
+      "yaw": 164.5,
+      "pitch": -16,
+      "name": "The Leap"
+    },
+    {
+      "id": "open_wing",
+      "place": "pl_open_wing",
+      "group": "Highcrown"
+    },
+    {
+      "id": "blue_roof",
+      "place": "pl_blue_roof",
+      "group": "Highcrown"
+    },
+    {
+      "id": "high_mooring",
+      "place": "pl_high_mooring",
+      "group": "Highcrown"
+    },
+    {
+      "id": "brugga",
+      "name": "Foreman Brugga",
+      "group": "Where the bosses live",
+      "at": [
+        2050,
+        22450
+      ],
+      "ground": "top",
+      "z": 7500,
+      "look": [
+        2800,
+        22800,
+        7000
+      ],
+      "pitch": -13
+    },
+    {
+      "id": "tusk",
+      "name": "Grandmother Tusk",
+      "group": "Where the bosses live",
+      "at": [
+        -107300,
+        27800
+      ],
+      "look": [
+        -108500,
+        27000,
+        2000
+      ]
+    },
+    {
+      "id": "brasscrest",
+      "name": "Old Brasscrest",
+      "group": "Where the bosses live",
+      "at": [
+        -20500,
+        31300
+      ],
+      "look": [
+        -19500,
+        30500,
+        0
+      ]
+    },
+    {
+      "id": "cragback",
+      "name": "Cragback",
+      "group": "Where the bosses live",
+      "at": [
+        -32500,
+        15600
+      ],
+      "look": [
+        -33750,
+        15000,
+        0
+      ]
+    },
+    {
+      "id": "white_stag",
+      "name": "Wild White Stag",
+      "group": "Where the bosses live",
+      "line": "BSQuestGoto ob_skysteps_lamp 3 300 0"
+    },
+    {
+      "id": "demon_stone_longlook",
+      "name": "Stone: The Long Look",
+      "group": "The demon's pentagram (demon-001, secret)",
+      "demon": "demon_stone_longlook"
+    },
+    {
+      "id": "demon_stone_meadow",
+      "name": "Stone: The Split Rock",
+      "group": "The demon's pentagram (demon-001, secret)",
+      "demon": "demon_stone_meadow"
+    },
+    {
+      "id": "demon_stone_barley",
+      "name": "Stone: The Barley Field",
+      "group": "The demon's pentagram (demon-001, secret)",
+      "demon": "demon_stone_barley"
+    },
+    {
+      "id": "demon_stone_hewnwood",
+      "name": "Stone: Strider Ground",
+      "group": "The demon's pentagram (demon-001, secret)",
+      "demon": "demon_stone_hewnwood"
+    },
+    {
+      "id": "demon_stone_rimside",
+      "name": "Stone: Rimside Camp",
+      "group": "The demon's pentagram (demon-001, secret)",
+      "demon": "demon_stone_rimside"
+    },
+    {
+      "id": "demon_pentagram",
+      "name": "The pentagram",
+      "group": "The demon's pentagram (demon-001, secret)",
+      "demon": "pentagram"
+    },
+    {
+      "id": "rope_bridge",
+      "place": "pl_rope_bridge",
+      "group": "The Skysteps",
+      "at": [
+        48701,
+        2207
+      ],
+      "ground": "top",
+      "z": 4500,
+      "yaw": 66.25,
+      "pitch": -12,
+      "name": "Rope Bridge"
+    },
+    {
+      "id": "crownwater",
+      "name": "The Crownwater",
+      "place": "pl_crownwater",
+      "group": "The valley",
+      "at": [
+        72131.0,
+        -48777.0
+      ],
+      "yaw": 51.0,
+      "pitch": -5
+    },
+    {
+      "id": "sheafton",
+      "name": "Sheafton",
+      "place": "pl_sheafton",
+      "group": "The valley",
+      "at": [
+        11885,
+        -53765
+      ],
+      "yaw": -119.1,
+      "pitch": -3.8
+    },
+    {
+      "id": "fall_lip",
+      "name": "Top of the Great Fall",
+      "group": "The Skysteps",
+      "at": [
+        76195.0,
+        -10734.0
+      ],
+      "yaw": 142.1,
+      "pitch": -8
+    },
+    {
+      "id": "burr_trail",
+      "name": "Burr's trail",
+      "group": "The Riftway",
+      "at": [
+        -59140,
+        34435
+      ],
+      "yaw": -134,
+      "pitch": -32
+    }
+  ],
+  "times": [
+    {
+      "id": "dawn",
+      "name": "Morning",
+      "elevation": 18,
+      "travel_yaw": 148,
+      "bias": 0,
+      "lux": 4.5,
+      "colour": [
+        1,
+        0.91,
+        0.8
+      ]
+    },
+    {
+      "id": "noon",
+      "name": "Noon",
+      "elevation": 52,
+      "travel_yaw": -43,
+      "bias": 0,
+      "lux": 4.7
+    },
+    {
+      "id": "golden",
+      "name": "Golden hour",
+      "elevation": 12,
+      "travel_yaw": -22.5,
+      "bias": 0,
+      "lux": 4.6,
+      "colour": [
+        1,
+        0.75,
+        0.48
+      ]
+    },
+    {
+      "id": "dusk",
+      "name": "Dusk",
+      "elevation": 6,
+      "travel_yaw": -22.5,
+      "bias": 0,
+      "lux": 4.1,
+      "colour": [
+        1,
+        0.58,
+        0.39
+      ]
+    },
+    {
+      "id": "last_light",
+      "name": "Night",
+      "elevation": 26,
+      "travel_yaw": -58,
+      "bias": -0.55,
+      "lux": 1.6,
+      "colour": [
+        0.26,
+        0.48,
+        1
+      ]
+    }
+  ],
+  "gear": {
+    "cl_knight": [
+      "it_emberwing_blade",
+      "it_eaglewall_shield",
+      "it_roadwardens_cloak",
+      "it_wyrmscale_gloves",
+      "it_glowstone_pendant",
+      "it_shard_charm",
+      "it_lamplighters_lantern"
+    ],
+    "cl_archer": [
+      "it_shardglass_bow",
+      "it_roadwardens_cloak",
+      "it_wyrmscale_gloves",
+      "it_glowstone_pendant",
+      "it_shard_charm",
+      "it_lamplighters_lantern"
+    ],
+    "cl_mage": [
+      "it_cradled_orb_staff",
+      "it_roadwardens_cloak",
+      "it_wyrmscale_gloves",
+      "it_glowstone_pendant",
+      "it_shard_charm",
+      "it_lamplighters_lantern"
+    ],
+    "cl_mender": [
+      "it_dawnsun_staff",
+      "it_roadwardens_cloak",
+      "it_wyrmscale_gloves",
+      "it_glowstone_pendant",
+      "it_shard_charm",
+      "it_lamplighters_lantern"
+    ],
+    "cl_skirmisher": [
+      "it_emberwing_knives",
+      "it_roadwardens_cloak",
+      "it_wyrmscale_gloves",
+      "it_glowstone_pendant",
+      "it_shard_charm",
+      "it_lamplighters_lantern"
+    ]
+  },
+  "bag": [
+    {
+      "item": "it_travellers_pack",
+      "count": 1,
+      "use": true
+    },
+    {
+      "item": "it_millwheel_loaf",
+      "count": 10
+    },
+    {
+      "item": "it_sixth_chair_stew",
+      "count": 5
+    },
+    {
+      "item": "it_glade_cider",
+      "count": 5
+    },
+    {
+      "item": "it_rimside_tea",
+      "count": 5
+    },
+    {
+      "item": "it_road_biscuit",
+      "count": 10
+    },
+    {
+      "item": "it_skystep_honeycake",
+      "count": 5
+    },
+    {
+      "item": "it_terrace_pear",
+      "count": 5
+    },
+    {
+      "item": "it_blue_roof_tea",
+      "count": 5
+    },
+    {
+      "item": "it_minor_mending_draught",
+      "count": 10
+    },
+    {
+      "item": "it_lamp_oil",
+      "count": 5
+    },
+    {
+      "item": "it_whetstone",
+      "count": 5
+    },
+    {
+      "item": "it_spare_bowstring",
+      "count": 5
+    },
+    {
+      "item": "it_wishing_coin",
+      "count": 5
+    },
+    {
+      "item": "it_guild_banner",
+      "count": 1
+    },
+    {
+      "item": "it_oswins_whistle",
+      "count": 1
+    },
+    {
+      "item": "it_ilyras_spare_lens",
+      "count": 1
+    },
+    {
+      "item": "it_boar_tusk",
+      "count": 5
+    },
+    {
+      "item": "it_bristle_hide",
+      "count": 5
+    },
+    {
+      "item": "it_wyrmling_scale",
+      "count": 5
+    },
+    {
+      "item": "it_lizard_tail",
+      "count": 3
+    },
+    {
+      "item": "it_shed_antler",
+      "count": 3
+    },
+    {
+      "item": "it_strider_moss",
+      "count": 3
+    },
+    {
+      "item": "it_driftstone_core",
+      "count": 3
+    },
+    {
+      "item": "it_grandmothers_tusk",
+      "count": 1
+    },
+    {
+      "item": "it_brass_crest_scale",
+      "count": 1
+    },
+    {
+      "item": "it_cragbacks_runestone",
+      "count": 1
+    }
+  ],
+  "silver": 500,
+  "bosses": [
+    {
+      "creature": "cr_foreman_brugga",
+      "place": "brugga"
+    },
+    {
+      "creature": "cr_grandmother_tusk",
+      "place": "tusk"
+    },
+    {
+      "creature": "cr_old_brasscrest",
+      "place": "brasscrest"
+    },
+    {
+      "creature": "cr_cragback",
+      "place": "cragback"
+    },
+    {
+      "creature": "cr_greater_driftstone",
+      "place": "cragback"
+    },
+    {
+      "creature": "cr_wild_white_stag",
+      "place": "white_stag"
+    }
+  ],
+  "tour_intro": "Choose a scene, then play. F1 brings you back here. Saving pauses until you continue your original hero.",
+  "tour": [
+    {
+      "title": "Granny Tibbet",
+      "look": "Granny adds a new chore each time you come back. Five rounds earn a loaf.",
+      "key": "Press **F** at the bench and accept. Dig behind her cottage and go back after each job.",
+      "lines": [
+        "BSDev reset",
+        "BSDev record dismiss",
+        "BSDev record prepare 3",
+        "BSDemonReset",
+        "BSRuneSkip 1000",
+        "wait 0.35",
+        "BSDev time dawn",
+        "BSNpcGoto npc_granny_tibbet 250",
+        "BSLook -143 -20"
+      ],
+      "checks": [
+        "BSDevExpect level 3",
+        "BSDevExpect sun 18",
+        "BSQuestExpect q_tibbets_chores available"
+      ]
+    },
+    {
+      "title": "Burr's trail",
+      "look": "A barking dog leads you off the road to Colm in the wood.",
+      "key": "Cross the road to Burr and follow him into the trees. Stop and watch him wait. Press **F** by Colm and offer a Terrace Pear.",
+      "lines": [
+        "BSDev reset",
+        "BSDev record dismiss",
+        "BSDev record prepare 3",
+        "BSDemonReset",
+        "BSRuneSkip 1000",
+        "wait 0.35",
+        "BSDev time noon",
+        "BSBagGive it_terrace_pear 2",
+        "BSBagGive it_minor_mending_draught 1",
+        "BSDev place burr_trail"
+      ],
+      "checks": [
+        "BSDevExpect level 3",
+        "BSDevExpect sun 52",
+        "BSQuestExpect q_barking_dog available",
+        "BSDevExpect at burr_trail 4"
+      ]
+    },
+    {
+      "title": "Under the bridge",
+      "look": "Dabney asks for ten flowers under Falls Bridge. Five will do.",
+      "key": "Press **F**, pick the glowing flowers on the bank and return. Open **B** and use a Dreamer's Draught to see the river sway.",
+      "lines": [
+        "BSDev reset",
+        "BSDev record dismiss",
+        "BSDev record prepare 6",
+        "BSDemonReset",
+        "BSRuneSkip 1000",
+        "wait 0.35",
+        "BSDev time noon",
+        "BSNpcGoto npc_dabney 240",
+        "BSLook -61 -19"
+      ],
+      "checks": [
+        "BSDevExpect level 6",
+        "BSDevExpect sun 52",
+        "BSQuestExpect q_five_will_do available"
+      ]
+    },
+    {
+      "title": "Three cups",
+      "look": "Tam hides the ball under a cup in Highcrown. A round costs ten silver.",
+      "key": "Press **F** at the table, play and click a cup after the shuffle. Speak to Hobb just west of the table to investigate.",
+      "lines": [
+        "BSDev reset",
+        "BSDev record dismiss",
+        "BSDev record prepare 7",
+        "BSDemonReset",
+        "BSRuneSkip 1000",
+        "wait 0.35",
+        "BSDev time noon",
+        "BSNpcGoto npc_tam_quickley 200",
+        "BSLook 54 -25"
+      ],
+      "checks": [
+        "BSDevExpect level 7",
+        "BSDevExpect sun 52",
+        "BSSwindleExpect table"
+      ]
+    },
+    {
+      "title": "Choose a mount",
+      "look": "The sweetgrass is cut. Oswin is ready to let you choose your own mount.",
+      "key": "Press **F** at the gate and choose a mount. Press **H** on the path and ride the gates around the barley.",
+      "lines": [
+        "BSDev reset",
+        "BSDev record dismiss",
+        "BSDev record prepare paddock",
+        "BSDemonReset",
+        "BSRuneSkip 1000",
+        "wait 0.35",
+        "BSDev time noon",
+        "BSQuestStart a_mount_of_your_own",
+        "BSQuestCount a_mount_of_your_own o1 4",
+        "wait 0.35",
+        "BSQuestGoto ob_paddock_gate 1 150 0",
+        "BSLook 14 -17"
+      ],
+      "checks": [
+        "BSDevExpect level 3",
+        "BSDevExpect sun 52",
+        "BSQuestExpect a_mount_of_your_own active",
+        "BSQuestExpectRiding 0"
+      ]
+    },
+    {
+      "title": "The glide home",
+      "look": "The flight from Highcrown to Dawnglade starts on the Leap.",
+      "key": "Hold **W** through the gap. Press **Space** over the drop, clear of the arch, to open the wing. Steer with **A/D** towards the Landing Green.",
+      "lines": [
+        "BSDev reset",
+        "BSDev record dismiss",
+        "BSDev record prepare 8",
+        "BSDemonReset",
+        "BSRuneSkip 1000",
+        "wait 0.35",
+        "BSDev time dawn",
+        "BSQuestStart the_glide_home",
+        "BSDev place the_leap"
+      ],
+      "checks": [
+        "BSDevExpect level 8",
+        "BSDevExpect sun 18",
+        "BSDevExpect at the_leap 4",
+        "BSQuestExpect the_glide_home active"
+      ]
+    },
+    {
+      "title": "The meadow rune",
+      "look": "A rune in the meadow grants Vigour and raises maximum health.",
+      "key": "Show the health number, press **F** at the carving and hover over the blessing by your portrait.",
+      "lines": [
+        "BSDev reset",
+        "BSDev record dismiss",
+        "BSDev record prepare 5",
+        "BSDemonReset",
+        "wait 0.35",
+        "BSDev time golden",
+        "BSRuneSkip 1000",
+        "BSRuneGo rune_stag_meadow 2.4 0",
+        "BSLook -138 -21"
+      ],
+      "checks": [
+        "BSDevExpect level 5",
+        "BSDevExpect sun 12",
+        "BSQuestExpectRiding 1"
+      ]
+    },
+    {
+      "title": "Brugga's crew",
+      "look": "A party of four joins the fight on the Crag. Brugga calls for help at half health.",
+      "key": "Target Brugga with **Tab** as soon as you arrive. The party attacks at once. Step out of her swing while attacking and keep the party frames in shot.",
+      "lines": [
+        "BSDev reset",
+        "BSDev record dismiss",
+        "BSDev record prepare 8",
+        "BSDemonReset",
+        "BSRuneSkip 1000",
+        "wait 0.35",
+        "BSDev time noon",
+        "BSDev record foreman",
+        "BSDev place brugga",
+        "BSDev record party"
+      ],
+      "checks": [
+        "BSDevExpect level 8",
+        "BSDevExpect sun 52",
+        "BSDevExpect at brugga 5",
+        "BSDevExpect party 2",
+        "BSDevExpect creature cr_foreman_brugga 40 or_beaten"
+      ]
+    },
+    {
+      "title": "Weapons on show",
+      "look": "Your class's weapons are in your bags, with the valley behind you.",
+      "key": "Turn to a three-quarter view. Open **B** and right-click two weapons in turn. On a Knight, change shields too.",
+      "lines": [
+        "BSDev reset",
+        "BSDev record dismiss",
+        "BSDev record prepare rack",
+        "BSDemonReset",
+        "BSRuneSkip 1000",
+        "wait 0.35",
+        "BSDev time dawn",
+        "BSDev place long_look"
+      ],
+      "checks": [
+        "BSDevExpect level 10",
+        "BSDevExpect sun 18",
+        "BSDevExpect at long_look 4"
+      ]
+    },
+    {
+      "title": "The five stones",
+      "look": "Five fires burn in a clearing with no quest marker. The pentagram leads to the demon.",
+      "key": "Press **F** in the centre and let him rise. Target him with **Tab**, sidestep the fire and back away when he lifts his foot.",
+      "lines": [
+        "BSDev reset",
+        "BSDev record dismiss",
+        "BSDev record prepare 10",
+        "BSDemonReset",
+        "BSRuneSkip 1000",
+        "wait 0.35",
+        "BSDev time dusk",
+        "BSDemonSet 31 0 0",
+        "BSDev place demon_pentagram",
+        "BSDemonGo centre 0 0",
+        "BSLook -15 -36"
+      ],
+      "checks": [
+        "BSDevExpect level 10",
+        "BSDevExpect sun 6",
+        "BSDemonExpect stones 5"
+      ]
+    }
+  ],
+  "featured": [
+    "dawnglade",
+    "gate_court",
+    "fall_lip",
+    "great_fall",
+    "the_leap",
+    "rope_bridge",
+    "long_look",
+    "fall_view",
+    "sheafton",
+    "crownwater",
+    "falls_bridge",
+    "demon_pentagram"
+  ]
+}

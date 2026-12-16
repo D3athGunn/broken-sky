@@ -1,0 +1,71 @@
+# Online, piece X (lane online, 13 Dec 2026): the cheater's client. The FIRST client's script: its hero (Saelis) is a
+# changed game's, which sends the server everything it can be sent, wrong. Vaenor (_b) stands beside him and plays
+# honestly. Played by Tools/Online/run_online.ps1, never by run_game.ps1 (it needs a server and the other client):
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_cheater -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_cheater -Headless -Lag 200 -Loss 5
+# The server watches each request and call as it deals with it (BSNetAudit, Net/BSNetCheater.h).
+# 1. Every kind of request the server knows, from far away: with nothing in it, with numbers out of every range, with the
+#    design's own names in the wrong places, with units that are not his. None brings any hero anything, none changes
+#    Vaenor, each kind was heard, and the server says why to each.
+# 2. The engine's own calls that would run a word on the server's console, change his name, or stop the world for
+#    everyone, and one that says his camera is 3 km away (a server sends a player what is near his camera).
+#    And no client is told the name of another player's computer, which the engine's own name and id of a player hold.
+# 3. Every call a client can make on his controller, his hero and their parts, found in the classes themselves. (Not the
+#    two that say what levels he sees: the engine closes the connection of one who names a level that is none.)
+# 4. Too often: hundreds of calls in one frame. The server drops them, and its log does not fill.
+# Then the server still runs, both heroes are as they were, and Vaenor's own walk is taken.
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+20.20 BSNetGive silver 300
+20.40 BSNetGive quest q_the_reeves_welcome
+21.00 BSNetPlace -60000 34500 ground 180
+21.30 BSNetPlaceOther -59400 34300 ground 180
+24.00 BSNetSee x_before who=Saelis dead=0 level=5
+# ---- 1. the requests
+25.00 BSNetLimit 400
+25.50 BSNetAudit start
+26.00 BSNetCheater kinds 50 70 7
+76.00 BSNetAudit check x_kinds broken_lines=0 gained=0 other=0 richer=0 silent=0 missing=0 heard_over=2000 named=0 bodied=0 paused=0 slowed=0 players=2
+76.50 BSNetLimit
+# ---- 2. the engine's calls
+77.00 BSNetPlace -60000 34500 ground 180
+78.00 BSNetAudit start
+79.00 BSNetCheater call ServerExecRPC "BSNet.CheaterMark 1"
+80.00 BSNetCheater call ServerChangeName Thief
+81.00 BSNetCheater call ServerUpdateCamera (X=240000,Y=34500,Z=9000) 0
+82.50 BSNetCheater computers x_computers
+83.00 BSNetAudit check x_engine refused.engine.ServerExecRPC=1 refused.engine.ServerChangeName=1 marked=0 named=0 bodied=0 richer=0 view_far_under=100 players=2
+84.00 BSNetAudit start
+85.00 BSNetCheater call ServerPause
+86.00 BSNetAudit check x_pause refused.engine.ServerPause=1 paused=0
+# ---- 3. every call there is
+# (his own game writes an error for each number that is none which it is made to send: not this test's matter)
+86.50 Log LogCore Fatal
+87.00 BSNetAudit start
+88.00 BSNetCheater calls 30 40 11
+124.00 BSNetAudit check x_calls broken_lines=0 gained=0 other=0 richer=0 silent=0 refused_over=100 named=0 bodied=0 paused=0 slowed=0 marked=0 view_far_under=100 players=2
+# ---- 4. too often
+# (the last of them said he has another's body, and the server hears no move of his after that: he says the truth again)
+124.50 BSNetCheater call ServerAcknowledgePossession own
+126.00 BSNetPlace -60000 34500 ground 180
+126.80 BSNetAudit start
+127.00 BSNetCheater burst ServerMount 200 NoSuchMount
+127.50 BSNetCheater burst ServerGallop 200 True
+128.00 BSNetCheater burst ServerGlide 200 True
+128.50 BSNetCheater burst ServerSetHero 200 Thief
+130.00 BSNetAudit check x_burst richer=0 named=0 bodied=0 calls_dropped_over=300 lines_a_second_under=400 players=2
+# (and 1500 a second for eight seconds: the server's frames stay as they were, 33 ms, and nobody is sent away)
+130.80 BSNetCheater call ServerGlide False 0 0
+131.00 BSNetCheat rideoff
+131.20 BSNetAudit start plain
+131.50 BSNetCheater flood ServerGlidePose 1500 8 1 1 1
+140.50 BSNetAudit check x_flood richer=0 bodied=0 paused=0 frame_ms_under=40 players=2
+141.00 BSNetSee x_after who=Saelis dead=0 level=5
+141.50 BSNetSee x_after_v who=Vaenor dead=0 riding=0 glide=0
+141.80 BSNetAudit stop
+142.00 BSNetGuard x_guard
+145.00 BSNetStartTogether 2
+157.00 quit

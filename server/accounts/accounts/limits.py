@@ -1,0 +1,15 @@
+"""Account policy. Durations in seconds. Mail windows slide and cover all kinds of mail together."""
+EMAIL_MAX = 254
+PASSWORD_MIN, PASSWORD_MAX = 8, 128
+SCRYPT = (2**16, 8, 2)
+AUTH_WORKERS = 4
+CODE_SECONDS = 15 * 60
+CODE_ATTEMPTS = 5
+IDLE_SECONDS = 24 * 60 * 60
+MAIL_HOUR, MAIL_DAY, MAIL_IP_HOUR = 5, 12, 30
+FAIL_WINDOW, FAIL_ACCOUNT, FAIL_IP = 15 * 60, 5, 20
+# (by peer instead of email, maximum, seconds)
+MAIL_WINDOWS = ((False, MAIL_HOUR, 3600), (False, MAIL_DAY, 86400), (True, MAIL_IP_HOUR, 3600))
+LOGIN_WINDOWS = ((False, FAIL_ACCOUNT, FAIL_WINDOW), (True, FAIL_IP, FAIL_WINDOW))
+SMTP_TIMEOUT = 12
+SESSION_CALLS_PER_SECOND = 20

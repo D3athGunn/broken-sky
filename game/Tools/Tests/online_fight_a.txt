@@ -1,0 +1,211 @@
+# Online, stage 3, the shared fight (task online-003): the FIRST client's script (Saelis, mage). It drives the second
+# client too (BSNetOther: the other client runs the word on its own console when the server passes it on), so the two
+# keep in step under delay and loss.
+# Played by Tools/Online/run_online.ps1, never by run_game.ps1 (it needs a server and the other client):
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_fight
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_fight -Lag 200 -Loss 5
+# The server makes a Furrow Boar in front of the two heroes. Both take it as their target, and Saelis casts Rune Bolt
+# at it until it dies: the server plays every rule, both clients show the same boar (health, fight, death) and the
+# same heroes (target, cast). Then each hero dies by a test's blow: Saelis stands up again by himself after the wait,
+# Vaenor is released by his player. A second boar comes, and one Rune Bolt at it is stopped by Escape pressed in the
+# same frame, before his screen shows the cast: the server stops the cast his request began (its own count says so),
+# and his target stays (as Escape during a cast in single player). While Vaenor lies dead his client moves him 40 cm
+# by a cheat: the server keeps him where he fell and puts him back. Saelis's plain attack is ended by an order of its
+# own (before its next Rune Bolt is due, 2 s after the press) and switched on again (BSCombatAuto: the click in a
+# fight sends the same orders), then off and on again within 0.3 s, inside one swing's interval: the server times his
+# swings, and none comes sooner than its interval after the one before (combat.swing_early=0), also the one after
+# the two orders (combat.swing_after_order). A step that changes what a check expects comes 2 s after it: under loss
+# a check's word sent again can reach the server in the same frame as the next step. The release comes 2 s after
+# the check of the body's place (a client may take that long to write it). Then cheats: a slot he has not got, a
+# kind nobody knows, a flood with an order about the attack right after it (the limit drops it, keeps it and gives
+# it when it allows one more: requests.kept_order_given); the server counts each end and each start of the attack it
+# takes (combat.attack_off_taken, combat.attack_on_taken). Last, left clicks in a fight, taken and judged by the game's
+# own click code (BSNetClick: UBSCombatSubsystem::BeginFightClickForTest, then JudgeFightClick two frames on, which
+# sends the judgement; the server judges it by its own count), after the second boar is put down (BSNetHurt: it would
+# go on striking Saelis), at a Meadow Horse and a Lost Lamb (kinds that never strike back, and that the dead boars are
+# never taken for). The horse stands 38 m away, out of Rune Bolt's reach: his attack on it is on, but casts nothing
+# (the mage's plain attack is a Rune Bolt, whose global pause would refuse a skill pressed with a click). A click on the lamb
+# ends the attack on the horse; a click on the lamb with Rune Bolt pressed at it in the same moment keeps the attack,
+# at the lamb; a click on a thing of a quest ends it and lets the horse go; a judgement with no hold before it is not
+# taken. Then a second horse within reach: his attack on it casts a Rune Bolt, and a click on the lamb with Rune Bolt
+# pressed at it 0.8 s later is refused by the server, so the click ends the attack: the attack's own Rune Bolt gives
+# way to the pressed one, which the global pause that cast began refuses (combat.skill_refused_OnCooldown, as in
+# single player; combat.skill_refused_OnCooldown_Saelis, his own). Then a whole
+# click at the request limit (BSNetLimit 0.5 a second, a flood, a Rune Bolt the limit drops): the limit keeps the
+# click's three orders and gives them in order, one every two seconds, so its judgement comes after the swings' hold
+# has timed out (combat.hold_timed_out) and is still judged by the hold; the dropped Rune Bolt is answered all the same
+# (combat.skill_over_limit), so a later Escape with no cast is not sent at all (combat.escape_without_cast=0 on the
+# server, and this client's own count: BSNetSent combat.cancel=0). A click on the lamb at the limit (1 a second, after two
+# floods, so even its hold is kept), with six more orders in the same frame: the limit keeps his choice of target with
+# the click's orders, and of the ten two are lost, neither the click's hold, its target nor its judgement (the last
+# of each holds), so the attack ends and the lamb is his target. Then nine orders at the limit, sent in one frame
+# after a second flood: an end of the attack and eight hold's ends; only eight are kept, and the one lost is not the
+# end (what he asked last for his attack holds: the attack off); the hold's ends carry no click's number, so none is
+# taken as a click's end (combat.click_not_its_hold, which counts the cheats' hold's end with no number too). Then a stop and a choice of target queued behind
+# two earlier orders at a quarter request a second: seven seconds on the server still has his attack on, at the horse
+# (BSNetSeeServer), and his own window shows what he asked, the attack off and the lamb (BSNetSeeHere), until the
+# server has dealt with both; then all three show it. Last, a hold of click 900, a judgement of click 901 and click
+# 900's own end: the hold is taken, the judgement is not judged by another click's hold (combat.click_not_its_hold_since=1,
+# none unheld, nothing ended), and the hold's own end lets it go (combat.hold_ended_since=1, none timed out). A step that changes what a snapshot shows, 2 s or more after
+# it, waits until this client has written that snapshot (a lost packet sent again can make it seconds late). The
+# swing the server
+# times after the quick toggle says how many orders came before it (combat.swing_after_order_noted_Saelis=4: the
+# toggle's start is the fourth).
+# Before the click at the limit the lamb that has taken Rune Bolts since the click that kept the attack is put down, and
+# a second one comes 38 m away, out of Rune Bolt's reach as the horse is: the attack the kept orders switch on at it
+# casts nothing. (15 Dec 2026: a bolt still in flight killed the first lamb 70 ms after the server's snapshot, and the
+# server gave him the next foe, a boar, as his target; both clients' lines then had the boar.)
+# What a pass needs: run_online.ps1's PASS (every BSNetExpect yes, every BSNetSee and BSNetUnit line the same on the
+# server and both clients, the pictures there). Look at the pictures.
+2.00 EnableCheats
+3.00 BSNetWatch 0
+21.00 BSNetPlace -60000 34500 ground 180
+21.30 BSNetPlaceOther -59700 34900 ground 180
+22.00 BSLook 180 -12
+26.00 BSNetSee f_start who=Saelis dead=0 level=1 target=none casting=none lives=0
+27.00 BSNetSpawn cr_furrow_boar 1500 0
+30.00 BSNetUnit f_boar_made Furrow_Boar dead=0 hp=60 combat=0 kind=cr_furrow_boar
+30.20 BSNetShot online_fight_01_boar
+31.00 BSCombatTargetNearest cr_furrow_boar 4000
+31.00 BSNetOther BSCombatTargetNearest cr_furrow_boar 4000
+32.00 BSNetSee f_targeted who=Saelis target=Furrow_Boar
+32.50 BSCombatUse 1
+33.00 BSNetSee f_casting who=Saelis casting=sk_rune_bolt
+33.10 BSNetShot online_fight_02_casting
+33.50 BSNetSee f_b_targeted who=Vaenor target=Furrow_Boar
+35.50 BSNetUnit f_boar_struck Furrow_Boar hp_under=60 combat=1
+35.60 BSNetShot online_fight_03_struck
+36.50 BSCombatUse 1
+40.50 BSCombatUse 1
+44.50 BSCombatUse 1
+48.50 BSCombatUse 1
+52.50 BSCombatUse 1
+56.00 BSNetUnit f_boar_dead Furrow_Boar dead=1
+56.20 BSNetShot online_fight_04_boar_dead
+57.00 BSNetGuard f_fight who=Saelis refused=0
+57.50 BSNetRequests f_dead_ask_before combat.skill_refused_Dead=0 combat.skill_refused_Dead_Saelis=0
+58.00 BSNetHurt self 100000
+59.00 BSNetSee f_a_dead who=Saelis dead=1 lives=0
+59.20 BSNetShot online_fight_05_saelis_dead
+# (A dead hero's ask for a skill: his client asks as it always does, and the server takes it, plays nothing and counts
+# it, in all and by his name: the judge, 8 Dec 2026. The skills test asks the same count to stay 0 for its mage.)
+59.60 BSCombatUse 1
+60.20 BSNetRequests f_dead_ask combat.skill_refused_Dead=1 combat.skill_refused_Dead_Saelis=1
+67.00 BSNetSee f_a_up who=Saelis dead=0 lives=1
+67.20 BSNetShot online_fight_06_saelis_up
+68.00 BSNetOther BSNetHurt self 100000
+69.50 BSNetSee f_b_dead who=Vaenor dead=1 lives=0
+69.70 BSNetShot online_fight_07_vaenor_dead
+69.80 BSNetGuard f_b_before who=Vaenor refused=0
+69.90 BSNetOther BSNetCheat step 40 f_b_stepped
+71.00 BSNetOther BSNetCheat putback f_b_corpse 10
+71.50 BSNetSee f_b_lies who=Vaenor dead=1 x_over=-59710 x_under=-59690 y_over=34890 y_under=34910
+73.50 BSNetOther BSCombatRelease
+75.50 BSNetSee f_b_released who=Vaenor dead=0 lives=1
+75.70 BSNetShot online_fight_08_vaenor_released
+76.00 BSNetSpawn cr_furrow_boar 1500 0
+78.00 BSCombatTargetNearest cr_furrow_boar 4000
+79.00 BSCombatUse 1
+79.00 BSCombatEscape
+79.80 BSNetSee f_escape who=Saelis casting=none target=Furrow_Boar
+80.00 BSCombatAuto 0
+80.20 BSNetRequests f_escape_server combat.cancel_unseen=1
+81.00 BSNetSee f_attack_off who=Saelis attack=0 casting=none target=Furrow_Boar
+83.00 BSCombatAuto 1
+84.00 BSNetSee f_attack_on who=Saelis attack=1 target=Furrow_Boar
+85.80 BSNetRequests f_swings_before combat.swing_after_order=1 combat.swing_early=0 combat.attack_off_taken=1 combat.attack_on_taken=1 combat.swing_after_order_noted_Saelis=2
+86.00 BSCombatAuto 0
+86.30 BSCombatAuto 1
+88.00 BSNetAsk combat.skill 1 3
+88.50 BSNetAsk combat.nonsense 2
+89.00 BSNetAsk combat.cancel 150
+89.00 BSNetAsk combat.attack 1 3
+90.50 BSNetRequests f_swings combat.swing_after_order=2 combat.swing_early=0 combat.attack_off_taken=2 combat.attack_on_taken=2 combat.swing_after_order_noted_Saelis=4
+91.00 BSNetRequests f_cheats dropped_over=0 unknown=2 requests.kept_order_given=1
+91.50 BSNetHurt Furrow_Boar 1000
+92.00 BSNetSpawn cr_meadow_horse 3800 0
+92.20 BSNetSpawn cr_lost_lamb 1300 600
+94.00 BSCombatTargetNearest cr_meadow_horse 6000
+94.50 BSCombatAuto 1
+95.30 BSNetClick other cr_lost_lamb
+97.30 BSNetSee f_click_other who=Saelis attack=0 target=Lost_Lamb
+97.50 BSNetRequests f_click_other_server combat.click_ended=1 combat.click_kept=0
+99.30 BSCombatTargetNearest cr_meadow_horse 6000
+99.80 BSCombatAuto 1
+100.60 BSNetClick other cr_lost_lamb 1
+102.60 BSNetSee f_click_kept who=Saelis attack=1 target=Lost_Lamb
+102.80 BSNetRequests f_click_kept_server combat.click_kept=1 combat.click_ended=1
+104.60 BSCombatTargetNearest cr_meadow_horse 6000
+105.10 BSCombatAuto 1
+105.90 BSNetClick thing
+107.90 BSNetSee f_click_let_go who=Saelis attack=0 target=none
+108.10 BSNetRequests f_click_let_go_server combat.click_let_go=1
+109.90 BSCombatTargetNearest cr_meadow_horse 6000
+110.40 BSCombatAuto 1
+111.20 BSNetAsk combat.attack 1 4
+113.20 BSNetSee f_click_unheld who=Saelis attack=1 target=Meadow_Horse
+113.40 BSNetRequests f_click_unheld_server combat.click_unheld=1 combat.click_ended=1 combat.click_let_go=1 combat.swing_early=0
+113.60 BSNetSpawn cr_meadow_horse 1500 -400
+115.20 BSCombatAuto 0
+115.70 BSCombatTargetNearest cr_meadow_horse 2000
+116.20 BSCombatAuto 1
+117.00 BSNetClick other cr_lost_lamb 1
+119.00 BSNetSee f_click_refused who=Saelis attack=0 target=Lost_Lamb
+119.20 BSNetRequests f_click_refused_server combat.click_ended=2 combat.click_kept=1 combat.skill_refused_OnCooldown_Saelis_since=1
+120.50 BSNetHurt Meadow_Horse 1000
+121.50 BSCombatTargetNearest cr_meadow_horse 6000
+122.00 BSNetLimit 0.5
+122.50 BSCombatAuto 1
+123.00 BSNetAsk combat.cancel 10
+123.10 BSCombatUse 1
+123.30 BSNetClick thing
+131.00 BSNetLimit
+131.50 BSNetSee f_limit_click who=Saelis attack=0 target=none
+131.70 BSNetRequests f_limit_click_server combat.click_let_go=2 combat.hold_timed_out=1 combat.skill_over_limit=1 requests.kept_order_given=4 combat.swing_early=0
+131.80 BSNetSent f_escape_mark
+133.50 BSCombatEscape
+135.50 BSNetRequests f_escape_after_drop combat.escape_without_cast=0 combat.cancel_unseen=1
+135.60 BSNetSent f_escape_sent combat.cancel=0
+136.50 BSNetHurt Lost_Lamb 1000 living
+136.80 BSNetSpawn cr_lost_lamb 3800 -600
+137.50 BSCombatTargetNearest cr_meadow_horse 6000
+138.00 BSNetLimit 1
+138.50 BSCombatAuto 1
+139.00 BSNetAsk combat.cancel 10
+139.20 BSNetAsk combat.cancel 3
+139.20 BSNetClick other cr_lost_lamb
+139.20 BSNetAsk combat.attack 6 1
+144.20 BSNetLimit
+144.70 BSNetSee f_limit_other who=Saelis attack=0 target=Lost_Lamb
+144.90 BSNetRequests f_limit_other_server combat.click_ended=3 requests.kept_order_given=12 requests.kept_order_lost=2
+146.70 BSCombatTargetNearest cr_meadow_horse 6000
+147.20 BSNetLimit 2
+147.70 BSCombatAuto 1
+148.20 BSNetAsk combat.cancel 10
+148.40 BSNetAsk combat.cancel 3
+148.40 BSCombatAuto 0
+148.40 BSNetAsk combat.attack 8 3
+153.50 BSNetLimit
+154.00 BSNetSee f_ninth_order who=Saelis attack=0 target=Meadow_Horse
+154.20 BSNetRequests f_ninth_order_server requests.kept_order_lost=3 requests.kept_order_given=20 combat.attack_off_taken=4 combat.click_not_its_hold=8
+156.20 BSCombatTargetNearest cr_meadow_horse 6000
+156.70 BSCombatAuto 1
+157.50 BSNetLimit 0.25
+158.00 BSNetAsk combat.cancel 10
+158.30 BSNetAsk combat.cancel 3
+158.30 BSNetAsk combat.attack 2 3
+158.30 BSCombatAuto 0
+158.30 BSCombatTargetNearest cr_lost_lamb 6000
+165.30 BSNetSeeHere f_queued_stop_own who=Saelis attack=0 target=Lost_Lamb
+165.40 BSNetSeeServer f_queued_stop_server who=Saelis attack=1 target=Meadow_Horse
+166.00 BSNetLimit
+167.00 BSNetSee f_queued_stop who=Saelis attack=0 target=Lost_Lamb
+167.20 BSNetRequests f_queued_stop_counts combat.attack_off_taken=5 requests.kept_order_given=24 requests.kept_order_lost=3 combat.click_not_its_hold=10
+167.40 BSNetAsk combat.attack 1 2 900
+167.50 BSNetAsk combat.attack 1 4 901
+167.60 BSNetAsk combat.attack 1 3 900
+168.80 BSNetRequests f_other_click_server combat.click_not_its_hold_since=1 combat.click_unheld_since=0 combat.click_ended_since=0 combat.click_kept_since=0 combat.hold_ended_since=1 combat.hold_timed_out_since=0
+169.00 BSNetSee f_end who=Saelis dead=0
+169.50 BSNetGuard f_after who=Saelis refused=0
+169.60 BSNetGuard f_after_b who=Vaenor speed=0 wall=0 air=0 ground=0 water=0 apart=0 solid=0
+173.00 quit

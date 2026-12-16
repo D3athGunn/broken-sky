@@ -1,0 +1,34 @@
+# L_Dev. At 30 fps the six contacts fall about .65, .90, 1.15, 1.40, 1.65 and 1.90 seconds after use.
+# Read this log with Tools/Combat/check_channel.py. Only a kill on the final beat should complete the channel.
+0.6 BSCombatSaving 0
+0.7 BSCombatLog 1
+0.8 BSVfxCritChance 0
+1 BSCombatClear
+1.2 BSCombatClass cl_skirmisher
+1.3 BSCombatLevel 4
+1.4 BSCombatHealth 999
+1.5 BSCombatSpawn cr_cliff_wyrmling 175 0
+2 BSCombatTargetNearest cr_cliff_wyrmling 1000
+2.2 BSCombatFaceTarget
+2.5 BSCombatUse 4
+2.7 BSCombatAuto 0
+4.25 BSCombatTargetHealth 1
+5 BSCombatExpectKills 1
+5.2 BSCombatEscape
+5.3 BSCombatClear
+19 BSCombatSpawn cr_cliff_wyrmling 175 0
+19.6 BSCombatTargetNearest cr_cliff_wyrmling 1000
+19.8 BSCombatFaceTarget
+20 BSCombatTargetHealth 1
+20.5 BSCombatUse 4
+20.7 BSCombatAuto 0
+23 BSCombatExpectKills 2
+23.2 BSCombatEscape
+23.3 BSCombatClear
+37 BSCombatSpawn cr_cliff_wyrmling 175 0
+37.6 BSCombatTargetNearest cr_cliff_wyrmling 1000
+37.8 BSCombatFaceTarget
+38.5 BSCombatUse 4
+38.7 BSCombatAuto 0
+39.5 BSCombatEscape
+41.2 quit

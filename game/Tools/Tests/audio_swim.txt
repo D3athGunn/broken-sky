@@ -1,0 +1,77 @@
+0.9 BSAudioMute music 1
+0.9 BSAudioMute ambience 1
+1.0 BSAudioLog 1
+1.0 BSSwimPool 6000 -6000 1500 170
+1.1 BSSwimRamp 7700 -6000 180 230 14 600
+1.3 BSSwimLog 1
+
+# ---- 1. Wading in down the ramp: a small splash as his feet go under, steps in water, then a wade, then afloat.
+2.0 BSTeleport 7650 -6000 320 180
+2.1 BSLook 100 -10
+2.8 BSAudioReset
+3.5 BSDrive 1 0 0 0.9
+5.0 BSDrive 1 0 0 0.25
+6.0 BSDrive 1 0 0 2.0
+8.3 BSSwimExpect swimming 1
+8.4 BSAudioExpect player.water.enter 1 1
+8.4 BSAudioExpect player.hero.step.water 1 8
+8.4 BSAudioExpect player.hero.step.waterdeep 1 12
+8.4 BSAudioStatus
+
+# ---- 2. Swimming: a stroke's sound at each pull, and no step.
+8.6 BSAudioReset
+10.5 BSDrive 1 0 0 3.5
+14.2 BSAudioExpect player.swim.stroke 2 6
+14.2 BSAudioExpect player.hero.step 0 0
+
+# ---- 3. Out by the ramp: he stands where the bed comes up, wades, and the last water leaves his feet.
+14.5 BSTeleport 6500 -6000 142 0
+14.9 BSAudioReset
+15.0 BSDrive 1 0 0 6
+21.5 BSSwimExpect in_water 0
+21.5 BSAudioExpect player.water.leave 1 1
+21.5 BSAudioExpect player.hero.step.waterdeep 1 14
+
+# ---- 4. A fall of 6 m into the middle: the big splash, and no thud of a landing.
+22.0 BSAudioReset
+22.1 BSTeleport 6000 -6000 862 0
+24.6 BSSwimExpect swimming 1
+24.6 BSAudioExpect player.water.enter.big 1 1
+24.6 BSAudioExpect player.hero.land 0 0
+
+# ---- 5. A fall into the shallows over the ramp: he lands on the bed in a splash, not with a thud.
+25.0 BSAudioReset
+25.1 BSTeleport 7230 -6000 500 180
+27.2 BSSwimExpect swimming 0
+27.2 BSAudioExpect player.water.enter 1 1
+27.2 BSAudioExpect player.hero.land 0 0
+
+# ---- 6. A rider: the horse's hooves splash; at the deep it leaves him in a big splash.
+27.5 BSTeleport 7650 -6000 320 180
+28.5 BSMount RidingHorse
+31.0 BSAudioReset
+31.1 BSDrive 1 0 0 0.6
+32.5 BSDrive 1 0 0 3
+36.0 BSSwimExpect swimming 1
+36.0 BSAudioStatus
+# hooves in the pool: the shallows are a metre wide on this ramp, so most falls are in the wade (waterdeep plays the same splashes)
+36.1 BSAudioExpect player.mount.step.waterdeep 1 40
+36.1 BSAudioExpect player.water.enter.big 1 2
+36.1 BSAudioExpect out.missing 0 0
+36.1 BSAudioExpect out.unknown 0 0
+
+# ---- 7. To listen to, with the music and the air on: wade in, swim across the pool, then a fall into its middle and a few strokes.
+36.5 BSAudioMute music 0
+36.5 BSAudioMute ambience 0
+36.6 BSAudioLog 0
+36.7 BSTeleport 7650 -6000 320 180
+36.9 BSLook 100 -10
+37.4 BSAudioReset
+37.5 BSAudioRecord 26
+38.5 BSDrive 1 0 0 11
+51.0 BSTeleport 6000 -6000 862 0
+54.0 BSDrive 1 0 0 3.5
+59.0 BSAudioStatus
+59.1 BSAudioExpect player.swim.stroke 4 20
+59.5 BSAudioRecordStop audio_swim_pool
+61.5 quit

@@ -1,0 +1,355 @@
+0.5 BSCamLog 1
+1.0 BSTeleport 6000 6000 110 -115
+1.2 BSLook -115 -10
+# The wheel, three notches in: the boom comes from 600 to 330 cm (and his face is larger in the pictures).
+1.3 BSCamWheel 3
+1.95 BSCamExpect boom_near 330 12
+
+# 1. On foot, standing: a left drag of 180 degrees. He keeps his heading, the camera looks at his face.
+2.0 BSCamMark
+2.1 BSCamPress left
+2.3 BSCamDrag 180 0 1.0
+3.7 BSCamExpect press world
+3.7 BSCamExpect heading_kept 1
+3.7 BSCamExpect offset_near 180 8
+3.8 shot cam_01_foot_face
+# The mouse towards the hand: the camera rises and looks down on him.
+3.9 BSCamDrag 0 -15 0.3
+4.25 BSCamExpect pitch_near -25 3
+4.3 BSCamRelease left
+# Released, and three seconds standing: nothing turns.
+4.5 BSCamMark
+7.6 BSCamExpect heading_kept 1
+7.6 BSCamExpect camera_kept 1
+7.6 BSCamExpect offset_near 180 8
+
+# 2. He starts to run after the left drag (W, here BSDrive): he does not turn to the camera, he runs his own way,
+#    towards it. After a second with no button held the camera comes back behind him, slowly.
+7.8 BSCamMark
+7.9 BSDrive 1 0 0 7
+8.6 BSCamExpect runs_own_way 2
+8.6 BSCamExpect offset_near 180 8
+8.7 shot cam_02_foot_face_running
+12.6 BSCamExpect offset_near 0 4
+12.6 BSCamExpect runs_own_way 2
+12.6 BSCamExpect peak_turn_under 20
+
+# 3. Running, a left drag to his side: he runs on in his own direction; released, the camera stays for its moment.
+12.8 BSCamMark
+12.9 BSCamPress left
+13.1 BSCamDrag 90 0 0.5
+13.9 BSCamExpect offset_near 90 6
+13.9 BSCamExpect runs_own_way 2
+14.0 shot cam_03_foot_side_running
+14.3 BSCamRelease left
+14.8 BSCamExpect offset_near 90 8
+14.8 BSCamExpect runs_own_way 2
+14.85 BSStop
+
+# 4. The right button. A click does not turn him (the camera is at his side).
+15.6 BSCamMark
+15.7 BSCamPress right
+15.8 BSCamRelease right
+16.3 BSCamExpect steered 0
+16.3 BSCamExpect heading_kept 1
+#    Held, with the mouse still: after the click's 0.3 s he turns to the camera's heading at 900 degrees a second.
+16.5 BSCamPress right
+17.7 BSCamExpect steered 1
+17.7 BSCamExpect steer_began 0.25 0.5
+17.7 BSCamExpect steer_seconds 0.3 0.7
+17.7 BSCamExpect heading_at_camera 2
+#    The drag goes on: he follows the camera.
+17.8 BSCamDrag 120 0 0.8
+18.9 BSCamExpect heading_at_camera 3
+18.9 BSCamExpect camera_moved 100
+19.0 BSCamRelease right
+#    Released: nothing turns.
+19.2 BSCamMark
+20.6 BSCamExpect heading_kept 1
+20.6 BSCamExpect camera_kept 1
+#    The camera to his face by the left button, then the right button with the mouse moving at once: steering
+#    begins with the movement, and he comes round the 180 degrees at his rate, not in a frame.
+20.7 BSCamPress left
+20.8 BSCamDrag 180 0 0.6
+21.7 BSCamRelease left
+21.9 BSCamMark
+22.0 BSCamPress right
+22.1 BSCamDragPixels 20 0 0.1
+22.9 BSCamExpect steer_began 0 0.3
+22.9 BSCamExpect steer_seconds 0.15 0.7
+22.9 BSCamExpect peak_turn_under 1000
+22.9 BSCamExpect peak_turn_over 400
+22.9 BSCamExpect heading_at_camera 3
+23.0 BSCamRelease right
+#    Both buttons: he runs forward, where the camera looks.
+23.3 BSCamMark
+23.4 BSCamPress left
+23.45 BSCamPress right
+24.5 BSCamExpect runs_own_way 3
+24.6 BSCamRelease left
+24.65 BSCamRelease right
+
+# 5. A click is not a drag: a boar 15 m ahead and 5 m to the right.
+25.2 BSTeleport 6000 6000 110 -115
+25.3 BSLook -115 -14
+25.5 BSCombatSpawn cr_furrow_boar 1500 500
+26.5 BSCamUntarget
+26.6 BSCamExpect target none
+26.7 BSCamPressCreature left
+26.8 BSCamRelease left
+27.2 BSCamExpect target oar
+27.3 shot cam_04_click_selects
+#    Three counts of wobble are still a click (a click may move twelve), and the click has not moved the camera.
+27.6 BSCamUntarget
+27.7 BSCamMark
+27.8 BSCamPressCreature left
+27.85 BSCamDragPixels 3 0 0.05
+28.0 BSCamRelease left
+28.4 BSCamExpect target oar
+28.4 BSCamExpect camera_kept 0.05
+#    Thirty counts in a tenth of a second are a drag: nothing is selected.
+28.6 BSCamUntarget
+28.8 BSCamPressCreature left
+28.85 BSCamDragPixels 30 0 0.08
+29.05 BSCamRelease left
+29.5 BSCamExpect target none
+#    A long drag from the boar's body: nothing is selected.
+29.7 BSCamPressCreature left
+29.8 BSCamDrag 60 0 0.5
+30.6 BSCamRelease left
+31.0 BSCamExpect target none
+#    The boar's name plate: a click on it selects the boar; a drag that begins on it turns the camera and selects nothing.
+31.2 BSLook -115 -14
+31.3 BSCamUntarget
+31.5 BSCamPressPlate left
+31.6 BSCamRelease left
+32.0 BSCamExpect press world
+32.0 BSCamExpect target oar
+32.2 BSCamUntarget
+32.3 BSCamMark
+32.4 BSCamPressPlate left
+32.5 BSCamDrag 40 0 0.4
+33.2 BSCamExpect camera_moved 35
+33.3 BSCamRelease left
+33.7 BSCamExpect target none
+34.0 BSCombatClear
+
+# 6. A press that begins on a window (the bag) is the window's: the mouse moves, the camera and the hero do not.
+34.3 BSLook -115 -10
+34.4 BSUIWindow bag 1
+35 BSCamMark
+35.1 BSCamPressPart left bag 0.5 0.08
+35.2 BSCamDrag 120 0 0.5
+36 BSCamExpect press widget
+36 BSCamExpect moved_free_over 200
+36 BSCamExpect camera_kept 0.5
+36 BSCamExpect heading_kept 0.5
+36.1 BSCamRelease left
+36.3 BSCamPressPart right bag 0.5 0.08
+36.4 BSCamDrag 120 0 0.5
+37.2 BSCamExpect press widget
+37.2 BSCamExpect camera_kept 0.5
+37.2 BSCamExpect heading_kept 0.5
+37.3 BSCamRelease right
+37.4 BSUIWindow bag 0
+
+# 7. On the horse. Standing: the left drag to his face; released, three seconds.
+38 BSTeleport 6000 6000 110 -115
+38.1 BSLook -115 -8
+38.3 BSMount
+40 BSCamMark
+40.1 BSCamPress left
+40.3 BSCamDrag 180 0 1.0
+41.7 BSCamExpect heading_kept 1
+41.7 BSCamExpect offset_near 180 8
+41.8 shot cam_05_saddle_face
+42.2 BSCamRelease left
+42.4 BSCamMark
+45.5 BSCamExpect heading_kept 1
+45.5 BSCamExpect camera_kept 1
+#    At a trot: the camera to his side and on to his face, he trots on his own way.
+45.7 BSLook -115 -8
+45.8 BSCamMark
+45.9 BSDrive 0.5 0 0 6.5
+46.6 BSCamPress left
+46.8 BSCamDrag 90 0 0.5
+47.6 BSCamExpect offset_near 90 6
+47.6 BSCamExpect runs_own_way 2
+47.7 shot cam_06_saddle_side_trot
+48 BSCamDrag 90 0 0.5
+48.8 BSCamExpect offset_near 180 8
+48.8 BSCamExpect runs_own_way 2
+48.8 BSCamExpect peak_turn_under 20
+48.9 shot cam_07_saddle_face_trot
+49.3 BSCamRelease left
+#    The right button at the trot, the camera at his face: the horse wheels round at its rate (200 degrees a
+#    second: 0.9 s for the half turn, after the click's 0.3 s) and bends into the turn as it does by the keys.
+49.5 BSCamMark
+49.6 BSCamPress right
+50.3 shot cam_08_saddle_wheeling
+51.6 BSCamExpect steered 1
+51.6 BSCamExpect steer_seconds 0.9 1.7
+51.6 BSCamExpect peak_turn_under 240
+51.6 BSCamExpect peak_turn_over 150
+51.6 BSCamExpect peak_bend_over 0.8
+51.6 BSCamExpect heading_at_camera 3
+51.7 BSCamDrag -60 0 0.6
+52.3 BSCamExpect heading_at_camera 6
+52.35 BSCamRelease right
+52.4 BSStop
+#    By the keys, to hold against it: the same bend.
+53 BSCamMark
+53.1 BSDrive 0.5 0 1 1.5
+54.8 BSCamExpect peak_bend_over 0.8
+54.8 BSCamStatus
+55 BSDismount
+
+# 8. In the glide: the left drag to his face; then the right button with the camera at his side: the wing banks and
+#    comes round at its own 55 degrees a second.
+56.2 BSGlideGrant 1
+56.4 BSTeleport -9000 -9000 6092 45
+56.5 BSLook 45 -15
+56.7 BSGlideBegin
+57.6 BSGlideExpect gliding 1
+58 BSCamMark
+58.1 BSCamPress left
+58.3 BSCamDrag 180 0 1.0
+59.7 BSCamExpect heading_kept 2
+59.7 BSCamExpect offset_near 180 8
+59.8 shot cam_09_glide_face
+60.2 BSCamRelease left
+60.8 BSCamExpect offset_near 180 10
+60.8 BSCamExpect heading_kept 2
+#    With no button held the camera comes back behind the wing.
+65 BSCamExpect offset_near 0 5
+65 BSCamExpect heading_kept 2
+65.1 BSCamPress left
+65.2 BSCamDrag 90 0 0.5
+66 BSCamRelease left
+66.1 BSCamMark
+66.2 BSCamPress right
+67.6 shot cam_10_glide_banking
+68.9 BSCamExpect steered 1
+68.9 BSCamExpect steer_seconds 1.5 2.6
+68.9 BSCamExpect peak_turn_under 70
+68.9 BSCamExpect peak_bend_over 0.8
+68.9 BSCamExpect heading_at_camera 3
+69 BSCamRelease right
+69.1 BSGlideExpect gliding 1
+69.2 BSGlideEnd
+
+# 9. Afloat: the same.
+69.3 BSSwimPool 6000 -6000 1500 170
+69.5 BSTeleport 6000 -6000 142 180
+69.6 BSLook 180 -14
+70.4 BSSwimExpect swimming 1
+70.5 BSCamMark
+70.6 BSCamPress left
+70.8 BSCamDrag 180 0 1.0
+72.2 BSCamExpect heading_kept 2
+72.2 BSCamExpect offset_near 180 8
+72.3 shot cam_11_afloat_face
+72.7 BSCamRelease left
+72.9 BSCamMark
+76 BSCamExpect heading_kept 2
+76 BSCamExpect camera_kept 1
+76.1 BSLook 180 -14
+76.2 BSCamMark
+76.3 BSDrive 1 0 0 3.4
+76.6 BSCamPress left
+76.8 BSCamDrag 90 0 0.5
+77.6 BSCamExpect offset_near 90 6
+77.6 BSCamExpect runs_own_way 3
+77.7 shot cam_12_afloat_side
+78.1 BSCamRelease left
+78.2 BSCamMark
+78.3 BSCamPress right
+79.6 BSCamExpect steered 1
+79.6 BSCamExpect steer_seconds 0.5 1.2
+79.6 BSCamExpect peak_turn_under 250
+79.6 BSCamExpect heading_at_camera 3
+79.7 BSCamRelease right
+79.8 BSSwimExpect swimming 1
+
+# 10. The second press of a double click (a quick second stroke: Windows hands it over as a double click, and the
+#     engine's viewport takes no mouse for it): the play camera takes the mouse itself, so the stroke turns the camera.
+#     Here only the decision is proven (took_mouse); that the real mouse then turns the camera is for a hand.
+80 BSCamMark
+80.1 BSCamPress left
+80.2 BSCamRelease left
+80.3 BSCamPressAgain left
+80.5 BSCamDrag 90 0 0.4
+81.2 BSCamExpect took_mouse 1
+81.2 BSCamExpect camera_moved 80
+81.3 BSCamRelease left
+81.6 BSCamExpect took_mouse 0
+81.8 BSCamStatus
+
+# 11. A double click through Slate's OWN entry, the one place where this test goes the real mouse's way (from
+#     FSlateApplication::ProcessMouseButtonDoubleClickEvent on: the watch, Slate's router, the widgets, the engine's
+#     viewport). The watch (FBSMouseWatch) must hand it on as a plain press, so that a quick second stroke goes
+#     exactly the way of the first: the game then has the button as held. Windows itself and the real pointer's
+#     hiding stay a hand's to try. "not tried" (no yes, no NO) when the game's window is the machine's active one
+#     and the real pointer is not over its picture: the press would move the real pointer.
+82.2 BSCamMark
+82.3 BSCamSlateDoubleClick left
+82.6 BSCamExpect slate_double left
+82.7 BSCamSlateRelease left
+83.0 BSCamExpect slate_released left
+83.1 BSCamSlateDoubleClick right
+83.35 BSCamExpect slate_double right
+83.35 BSCamExpect steered 0
+83.4 BSCamSlateRelease right
+83.8 BSCamExpect slate_released right
+83.8 BSCamExpect heading_kept 1
+
+# 12. A release and a fresh press of the same button between two ticks of the game (a quick second stroke in a long
+#     frame): the engine has the button down in both ticks. It is a new hold: its distance begins at nothing, so the
+#     first twelve counts turn nothing again (the click's reach is each hold's own). Before 22 Nov the second press
+#     went on with the first one's distance, and a click after a drag turned the camera by its wobble.
+84.4 BSLook -115 -10
+84.6 BSCamPress left
+84.7 BSCamDragPixels 60 0 0.2
+85.2 BSCamExpect hold_counts 40 65
+85.3 BSCamRePress left
+85.5 BSCamMark
+85.6 BSCamDragPixels 3 0 0.05
+85.9 BSCamExpect hold_counts 1 12
+85.9 BSCamExpect camera_kept 0.05
+86.0 BSCamRelease left
+#     The same with the right button, the left one held through: the hold goes on (one hold, two buttons), with
+#     its distance (of the 60 counts sent 50 to 60 arrive: the engine smooths the mouse).
+86.3 BSCamPress left
+86.4 BSCamDragPixels 60 0 0.2
+86.8 BSCamPress right
+86.9 BSCamRePress right
+87.1 BSCamExpect hold_counts 40 65
+87.2 BSCamRelease right
+87.25 BSCamRelease left
+
+# 13. Giving the pointer back (a hold for which the game itself took the mouse: here the press that comes as a
+#     double click, as in 10; with a real mouse the holds of a remote desktop session). After the hand's release the
+#     pointer is put back where the hold began: once.
+87.6 BSCamMark
+87.7 BSCamPress left
+87.8 BSCamRelease left
+87.9 BSCamPressAgain left
+88.1 BSCamDrag 30 0 0.3
+88.6 BSCamExpect took_mouse 1
+88.7 BSCamRelease left
+89.0 BSCamExpect took_mouse 0
+89.0 BSCamExpect pointer_returns 1
+#     The engine lets the buttons go by itself (no release from the hand), and a moment later the MIDDLE button goes
+#     up somewhere: that is no end of this hold, the pointer stays where it is (before 22 Nov any button's release
+#     within a second put it back, over whatever had opened there).
+89.2 BSCamMark
+89.3 BSCamPress left
+89.4 BSCamRelease left
+89.5 BSCamPressAgain left
+89.7 BSCamDrag 30 0 0.3
+90.2 BSCamExpect took_mouse 1
+90.3 BSCamLetGo
+90.3 BSCamNoteRelease middle
+90.7 BSCamExpect took_mouse 0
+90.7 BSCamExpect pointer_returns 0
+91.2 quit

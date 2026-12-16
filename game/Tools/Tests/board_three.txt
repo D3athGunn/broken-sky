@@ -1,0 +1,78 @@
+# board-001: Dawnglade's notice board, three notices in a row, one of each kind, each handed in to the villager it
+# names; the reward checked each time against what the notice offered (BSBoardExpectPaid), and from the second on that
+# neither the kind nor the person repeats. On the zone, a level 3 knight. The board's "!" from 7 m, its window, the
+# tracker and the log with the notice, the person's grey "?" while it runs and gold "?" when done, the thanks.
+# TEST COMMANDS a player does not have: the hero put somewhere (BSQuestGoto, BSBoardGoto), a hunt or a gather counted
+# by the test's hands (BSBoardWork; the parcel is carried for real), a notice taken by its kind (BSBoardTake, as its
+# button). What to keep: BSBoardExpectPaid, BSBoardTake, BSBoardStatus, BSUICuts. About 75 seconds of game time.
+# Run: python Tools/run_batch.py --name board --test board_three --zone --timeout 600 --keep "BSBoard|BSUICuts|Quests: board"
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSCombatClass cl_knight
+1.6 BSCombatLevel 3
+1.8 BSQuestReset
+2.0 BSUICuts start 0 0
+2.4 BSQuestGoto ob_notice_board 1 700 0
+4.0 BSBoardExpectNotice bd_dawnglade 1
+4.2 BSBoardStatus bd_dawnglade
+5.0 shot board_three_01_board_has_a_notice
+5.4 BSQuestGoto ob_notice_board 1 220 0
+6.4 BSQuestUse
+7.4 BSBoardStatus bd_dawnglade
+7.8 shot board_three_02_window
+# ---- the first notice: the hunt
+8.4 BSBoardTake hunt
+8.8 BSBoardExpectNotice bd_dawnglade 1
+9.4 shot board_three_03_hunt_taken
+9.8 BSUIKey Escape
+10.2 BSUIWindow log 1
+11.0 shot board_three_04_log
+11.4 BSUIWindow log 0
+11.8 BSBoardGoto reporter 500
+13.0 shot board_three_05_reporter_grey
+13.4 BSBoardWork
+14.2 shot board_three_06_tracker_done_reporter_gold
+14.6 BSBoardGoto reporter 240
+15.4 BSNpcKey
+16.6 shot board_three_07_hunt_thanks
+17.0 BSQuestYes
+17.8 BSBoardExpectPaid
+18.0 BSBoardStatus bd_dawnglade
+# ---- the second: the gather, from the same board (until hud-001 a second board stood by the Bannerhouse)
+18.6 BSQuestGoto ob_notice_board 1 220 0
+19.6 BSBoardExpectNotice bd_dawnglade 1
+19.8 BSQuestUse
+20.8 shot board_three_08_window_again
+21.2 BSBoardTake gather
+21.8 BSUIKey Escape
+22.2 BSBoardWork
+23.0 BSBoardGoto reporter 240
+24.0 BSNpcKey
+25.2 shot board_three_09_gather_thanks
+25.6 BSQuestYes
+26.4 BSBoardExpectPaid
+26.6 BSBoardStatus bd_dawnglade
+# ---- the third: a parcel or a note carried to another part of the zone, then the report
+27.2 BSQuestGoto ob_notice_board 1 220 0
+28.2 BSQuestUse
+29.2 shot board_three_10_window_third
+29.6 BSBoardTake deliver
+30.2 BSUIKey Escape
+30.6 BSQuestStatus 0
+31.0 BSBoardGoto target 240
+32.2 shot board_three_11_carried_to
+32.6 BSNpcKey
+34.0 shot board_three_12_handed_over
+34.6 BSUIKey Escape
+35.0 BSBoardGoto reporter 240
+36.0 BSNpcKey
+37.2 shot board_three_13_deliver_thanks
+37.6 BSQuestYes
+38.4 BSBoardExpectPaid
+38.6 BSBoardStatus bd_dawnglade
+39.0 BSQuestGoto ob_notice_board 1 700 0
+40.4 BSBoardExpectNotice bd_dawnglade 1
+40.6 shot board_three_14_new_notices
+41.0 BSUICuts expect 0 0
+41.6 quit

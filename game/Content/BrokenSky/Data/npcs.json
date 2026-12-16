@@ -1,0 +1,2293 @@
+{
+ "status": "designed, not in the game yet",
+ "training": {
+  "trainers": "A trainer teaches only its own class. Slot 3 is taught at level 2 and slot 4 at level 4, free. A trainer of another class answers with a line from lines: npc_trainer_other_class.",
+  "know_your_neighbours": "The quest's trainer objective is met by the trainer of the player's own class."
+ },
+ "npcs": [
+  {
+   "id": "npc_hegga",
+   "name": "Hegga Roadmender",
+   "title": "Road Warden",
+   "race": "orc",
+   "sex": "female",
+   "role": "greeter, road warden",
+   "place": "pl_valley_gate",
+   "px": [
+    187.5,
+    727
+   ],
+   "cm": [
+    -153125,
+    56750
+   ],
+   "look": "A broad orc woman in a sky-blue warden's cloak over bronze scale, a spear grounded beside her, grey in her braids.",
+   "quests_given": [
+    "q_the_reeves_welcome"
+   ],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_maera",
+   "name": "Maera",
+   "title": "Reeve of Dawnglade",
+   "race": "human",
+   "sex": "female",
+   "role": "reeve, main quest giver",
+   "place": "pl_five_hands_fountain",
+   "px": [
+    248.5,
+    709.5
+   ],
+   "cm": [
+    -137875,
+    52375
+   ],
+   "look": "A human woman of about fifty in a green wool coat with a silver chain of office, a ledger under one arm, sleeves pushed up.",
+   "quests_given": [
+    "q_know_your_neighbours",
+    "q_word_for_highcrown"
+   ],
+   "quests_turned_in": [
+    "q_the_reeves_welcome",
+    "q_know_your_neighbours",
+    "q_the_glide_home"
+   ]
+  },
+  {
+   "id": "npc_hobrek",
+   "name": "Hobrek Twice-Fed",
+   "title": "Innkeeper",
+   "race": "orc",
+   "sex": "male",
+   "role": "innkeeper",
+   "place": "pl_sixth_chair",
+   "px": [
+    245.5,
+    688
+   ],
+   "cm": [
+    -138625,
+    47000
+   ],
+   "look": "A very large, cheerful orc in a stained apron, one tusk capped in brass, a towel over his shoulder.",
+   "sells": [
+    "it_sixth_chair_stew",
+    "it_glade_cider",
+    "it_millwheel_loaf"
+   ],
+   "quests_given": [
+    "q_the_sixth_chair"
+   ],
+   "quests_turned_in": [
+    "q_the_sixth_chair"
+   ]
+  },
+  {
+   "id": "npc_wenna",
+   "name": "Wenna Pike",
+   "title": "Cook",
+   "race": "human",
+   "sex": "female",
+   "role": "cook",
+   "place": "pl_sixth_chair",
+   "px": [
+    246.8,
+    686.8
+   ],
+   "cm": [
+    -138300,
+    46700
+   ],
+   "look": "A wiry human woman with flour to the elbows and a wooden spoon she points with.",
+   "quests_given": [
+    "q_supper_round"
+   ],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_jhaveth",
+   "name": "Old Jhaveth",
+   "title": "Teller of Tales",
+   "race": "draconid",
+   "sex": "male",
+   "role": "teller of the tale",
+   "place": "pl_sixth_chair",
+   "px": [
+    246.2,
+    687.6
+   ],
+   "cm": [
+    -138450,
+    46900
+   ],
+   "look": "An old draconid whose teal scales have faded to grey-green, one horn broken short, wrapped in a patchwork blanket by the hearth.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_nell",
+   "name": "Nell Oakes",
+   "title": "",
+   "race": "human",
+   "sex": "female",
+   "role": "inn hand, ambient",
+   "place": "pl_sixth_chair",
+   "px": [
+    246,
+    689.3
+   ],
+   "cm": [
+    -138500,
+    47325
+   ],
+   "look": "A young human woman in a blue kerchief, sweeping the inn's front step with more force than it needs.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_ossenka",
+   "name": "Ossenka",
+   "title": "General Goods",
+   "race": "draconid",
+   "sex": "female",
+   "role": "general goods vendor",
+   "place": "pl_market_row",
+   "px": [
+    256,
+    716
+   ],
+   "cm": [
+    -136000,
+    54000
+   ],
+   "look": "A draconid woman with bright gold throat scales, a canvas apron full of pockets, and a brass balance scale on her stall.",
+   "sells": [
+    "it_road_biscuit",
+    "it_millwheel_loaf",
+    "it_minor_mending_draught",
+    "it_lamp_oil",
+    "it_wishing_coin",
+    "it_travellers_pack",
+    "it_good_leather_belt",
+    "it_copper_band",
+    "it_foresters_tunic",
+    "it_foresters_gloves",
+    "it_foresters_trousers",
+    "it_foresters_boots",
+    "it_couriers_vest",
+    "it_couriers_gloves",
+    "it_couriers_trousers",
+    "it_couriers_boots"
+   ],
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_alder",
+   "name": "Alder Cobb",
+   "title": "Baker and Fruiterer",
+   "race": "human",
+   "sex": "male",
+   "role": "food vendor",
+   "place": "pl_market_row",
+   "px": [
+    258,
+    717.5
+   ],
+   "cm": [
+    -135500,
+    54375
+   ],
+   "look": "A round-faced human man in a straw hat behind baskets of apples and stacked loaves.",
+   "sells": [
+    "it_millwheel_loaf",
+    "it_glade_cider",
+    "it_road_biscuit"
+   ],
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_orelle",
+   "name": "Orelle",
+   "title": "Tailor",
+   "race": "light_elf",
+   "sex": "female",
+   "role": "tailor, banner maker",
+   "place": "pl_bannerhouse",
+   "px": [
+    223.5,
+    714.6
+   ],
+   "cm": [
+    -144125,
+    53650
+   ],
+   "look": "A light elf woman with silver-blonde hair pinned up with needles, bolts of blue and green cloth over her arm.",
+   "sells": [
+    "it_bannerhouse_sash",
+    "it_silkweave_girdle",
+    "it_bonesetters_coat",
+    "it_bonesetters_gloves",
+    "it_bonesetters_trousers",
+    "it_bonesetters_boots",
+    "it_fieldhands_shirt",
+    "it_fieldhands_trousers",
+    "it_fieldhands_boots",
+    "it_scribes_vest",
+    "it_scribes_gloves",
+    "it_scribes_trousers",
+    "it_scribes_boots",
+    "it_madder_cloak",
+    "it_ochre_cloak",
+    "it_ashgrey_cloak",
+    "it_walnut_cloak",
+    "it_heather_cloak",
+    "it_charcoal_cloak",
+    "it_fieldhands_gloves"
+   ],
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_kazrith",
+   "name": "Kazrith",
+   "title": "Shard Setter",
+   "race": "dark_elf",
+   "sex": "male",
+   "role": "shard charm seller, quest giver",
+   "place": "pl_market_row",
+   "px": [
+    248.5,
+    723.5
+   ],
+   "cm": [
+    -137875,
+    55875
+   ],
+   "look": "A dark elf man with a jeweller's loupe pushed up into his white hair, violet eyes, ink-stained fingers, a tray of faintly glowing charms.",
+   "sells": [
+    "it_shardset_ring",
+    "it_wire_bound_shard",
+    "it_liftstone_pendant",
+    "it_setters_loupe",
+    "it_riftglass_ring",
+    "it_glowstone_pendant",
+    "it_shard_charm"
+   ],
+   "quests_given": [
+    "q_what_the_sky_dropped"
+   ],
+   "quests_turned_in": [
+    "q_what_the_sky_dropped"
+   ]
+  },
+  {
+   "id": "npc_bolka",
+   "name": "Bolka Softhammer",
+   "title": "Smith",
+   "race": "orc",
+   "sex": "female",
+   "role": "smith",
+   "place": "pl_softhammers_forge",
+   "px": [
+    238.5,
+    729.5
+   ],
+   "cm": [
+    -140375,
+    57375
+   ],
+   "look": "A muscular orc woman in a leather apron with her braids tied back, soot to the wrists, a small hammer in a huge hand.",
+   "sells": [
+    "it_drovers_sword",
+    "it_woodsmans_cleaver",
+    "it_roadwardens_sword",
+    "it_painted_bow",
+    "it_ringhook_knives",
+    "it_shellguard_daggers",
+    "it_birch_crescent_staff",
+    "it_watchmans_shield",
+    "it_greenband_shield",
+    "it_whetstone",
+    "it_spare_bowstring",
+    "it_watchmans_jerkin",
+    "it_watchmans_gloves",
+    "it_watchmans_breeches",
+    "it_watchmans_boots"
+   ],
+   "services": [
+    "repair"
+   ],
+   "quests_given": [],
+   "quests_turned_in": [
+    "q_charcoal_for_the_forge"
+   ]
+  },
+  {
+   "id": "npc_yrvane",
+   "name": "Yrvane",
+   "title": "Keeper of the Ledger",
+   "race": "dark_elf",
+   "sex": "female",
+   "role": "guild registrar, quest giver",
+   "place": "pl_bannerhouse",
+   "px": [
+    222,
+    716.3
+   ],
+   "cm": [
+    -144500,
+    54075
+   ],
+   "look": "A dark elf woman, straight-backed, white hair in one long braid, a quill behind a pointed ear and a ledger as wide as the desk.",
+   "services": [
+    "found a guild",
+    "join a guild"
+   ],
+   "service": [
+    "guild"
+   ],
+   "quests_given": [
+    "q_a_banner_to_stand_under"
+   ],
+   "quests_turned_in": [
+    "q_a_banner_to_stand_under"
+   ]
+  },
+  {
+   "id": "npc_bram",
+   "name": "Bram Tolliver",
+   "title": "Herald",
+   "race": "human",
+   "sex": "male",
+   "role": "herald, crier",
+   "place": "pl_dawnglade_square",
+   "px": [
+    241.5,
+    711
+   ],
+   "cm": [
+    -139625,
+    52750
+   ],
+   "look": "A lanky human man in a faded heraldic surcoat of sky blue, a hand bell on his belt, a hat with a long feather.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_haathek",
+   "name": "Haathek",
+   "title": "Knight Trainer",
+   "race": "draconid",
+   "sex": "male",
+   "role": "Knight trainer",
+   "place": "pl_the_yard",
+   "px": [
+    213,
+    737.5
+   ],
+   "cm": [
+    -146750,
+    59375
+   ],
+   "look": "A tall draconid in dented bronze plate, a round shield as wide as a door on his arm, a scar across his snout.",
+   "teaches": "cl_knight",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_tirenne",
+   "name": "Tirenne",
+   "title": "Archer Trainer",
+   "race": "light_elf",
+   "sex": "female",
+   "role": "Archer trainer",
+   "place": "pl_the_yard",
+   "px": [
+    219,
+    734.5
+   ],
+   "cm": [
+    -145250,
+    58625
+   ],
+   "look": "A light elf woman in grey-green leathers with a long pale braid, a bow taller than she is and a bracer worn smooth.",
+   "teaches": "cl_archer",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_vorzen",
+   "name": "Vorzen",
+   "title": "Mage Trainer",
+   "race": "dark_elf",
+   "sex": "male",
+   "role": "Mage trainer",
+   "place": "pl_the_yard",
+   "px": [
+    221.5,
+    738
+   ],
+   "cm": [
+    -144625,
+    59500
+   ],
+   "look": "A dark elf man in a dark robe scorched at the cuffs, violet runes faintly lit along the hem, a staff of grey ash.",
+   "teaches": "cl_mage",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_edda",
+   "name": "Edda Quince",
+   "title": "Mender Trainer",
+   "race": "human",
+   "sex": "female",
+   "role": "Mender trainer",
+   "place": "pl_the_yard",
+   "px": [
+    216.5,
+    740.5
+   ],
+   "cm": [
+    -145875,
+    60125
+   ],
+   "look": "A calm human woman in cream linen with a sky-blue sash, grey-streaked hair, a satchel of bandages and a short rod.",
+   "teaches": "cl_mender",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_zorna",
+   "name": "Zorna Fencejumper",
+   "title": "Skirmisher Trainer",
+   "race": "orc",
+   "sex": "female",
+   "role": "Skirmisher trainer",
+   "place": "pl_the_yard",
+   "px": [
+    211,
+    734.5
+   ],
+   "cm": [
+    -147250,
+    58625
+   ],
+   "look": "A lean orc woman, lighter built than most, two short blades crossed on her back, braids tied with red cord, never quite standing still.",
+   "teaches": "cl_skirmisher",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_tobin",
+   "name": "Tobin Weir",
+   "title": "Miller",
+   "race": "human",
+   "sex": "male",
+   "role": "miller",
+   "place": "pl_old_wheel",
+   "px": [
+    236.5,
+    667
+   ],
+   "cm": [
+    -140875,
+    41750
+   ],
+   "look": "A stooped human man white with flour from cap to boots, a sack on one shoulder.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_dursh",
+   "name": "Dursh Hillcarrier",
+   "title": "Windmill Keeper",
+   "race": "orc",
+   "sex": "male",
+   "role": "windmill keeper",
+   "place": "pl_tall_sails",
+   "px": [
+    188.5,
+    691
+   ],
+   "cm": [
+    -152875,
+    47750
+   ],
+   "look": "A weathered orc with a grey-shot beard braided in two, a canvas smock and a brass spyglass on a cord.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_oswin",
+   "name": "Oswin",
+   "title": "Stable Master",
+   "race": "human",
+   "sex": "male",
+   "role": "stable master, quest giver",
+   "place": "pl_oswins_stable",
+   "px": [
+    309.5,
+    691.5
+   ],
+   "cm": [
+    -122625,
+    47875
+   ],
+   "look": "A stocky human man of sixty with a short white beard, a leather waistcoat, a hoof pick in his belt and straw on his sleeves.",
+   "services": [
+    "the first mount",
+    "change mount"
+   ],
+   "quests_given": [
+    "q_a_mount_of_your_own"
+   ],
+   "quests_turned_in": [
+    "q_supper_round",
+    "q_a_mount_of_your_own"
+   ]
+  },
+  {
+   "id": "npc_kiiren",
+   "name": "Kiiren",
+   "title": "Stable Hand",
+   "race": "draconid",
+   "sex": "male",
+   "role": "stable hand",
+   "place": "pl_oswins_stable",
+   "px": [
+    311,
+    689
+   ],
+   "cm": [
+    -122250,
+    47250
+   ],
+   "look": "A young draconid, small horns still smooth, in a patched tunic, carrying two buckets and trying not to spill either.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_hesta",
+   "name": "Hesta Marlow",
+   "title": "Farmer",
+   "race": "human",
+   "sex": "female",
+   "role": "farmer, quest giver",
+   "place": "pl_barley_field",
+   "px": [
+    309,
+    640
+   ],
+   "cm": [
+    -122750,
+    35000
+   ],
+   "look": "A sunburnt human woman in a wide straw hat and a patched skirt, a hoe held like a spear.",
+   "quests_given": [
+    "q_furrows_and_tusks"
+   ],
+   "quests_turned_in": [
+    "q_furrows_and_tusks"
+   ]
+  },
+  {
+   "id": "npc_uumek",
+   "name": "Uumek",
+   "title": "Shepherd",
+   "race": "draconid",
+   "sex": "male",
+   "role": "shepherd, quest giver",
+   "place": "pl_pasture",
+   "px": [
+    289,
+    760
+   ],
+   "cm": [
+    -127750,
+    65000
+   ],
+   "look": "A stout draconid in a sheepskin vest with a shepherd's crook, wool caught on his horns.",
+   "quests_given": [
+    "q_home_before_dark"
+   ],
+   "quests_turned_in": [
+    "q_home_before_dark"
+   ]
+  },
+  {
+   "id": "npc_ithren",
+   "name": "Ithren",
+   "title": "Road Warden",
+   "race": "light_elf",
+   "sex": "male",
+   "role": "road warden at the Riftway Gate",
+   "place": "pl_riftway_gate",
+   "px": [
+    302,
+    700
+   ],
+   "cm": [
+    -124500,
+    50000
+   ],
+   "look": "A light elf man in the Watch's sky-blue cloak over pale mail, helm under his arm, long silver-blond hair.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_kessith",
+   "name": "Kessith",
+   "title": "",
+   "race": "dark_elf",
+   "sex": "female",
+   "role": "fisher, ambient",
+   "place": "pl_stream_bridge",
+   "px": [
+    271.5,
+    708.8
+   ],
+   "cm": [
+    -132125,
+    52200
+   ],
+   "look": "A dark elf woman sitting on the bridge's parapet with a long cane rod, a wide grey hat shading her violet eyes.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_saevan",
+   "name": "Saevan",
+   "title": "",
+   "race": "light_elf",
+   "sex": "male",
+   "role": "gardener, ambient",
+   "place": "pl_five_hands_fountain",
+   "px": [
+    243.5,
+    706
+   ],
+   "cm": [
+    -139125,
+    51500
+   ],
+   "look": "A light elf man in a soil-stained tunic and a canvas hat, kneeling by a bed of white lilies beside the fountain.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_hulma",
+   "name": "Hulma Breadsharer",
+   "title": "",
+   "race": "orc",
+   "sex": "female",
+   "role": "elder, ambient",
+   "place": "pl_dawnglade_square",
+   "px": [
+    252.5,
+    706.5
+   ],
+   "cm": [
+    -136875,
+    51625
+   ],
+   "look": "A very old orc woman on a bench in a quilted shawl, white braids, a stick across her knees.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_thiira",
+   "name": "Thiira",
+   "title": "",
+   "race": "draconid",
+   "sex": "female",
+   "role": "washer, ambient",
+   "place": "pl_stream_bridge",
+   "px": [
+    274.0,
+    714.0
+   ],
+   "cm": [
+    -131500,
+    53500
+   ],
+   "look": "A draconid woman kneeling on the stream's bank with a basket of washing, sleeves rolled, tail keeping her balance.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_rugan",
+   "name": "Rugan Latewalker",
+   "title": "Road Warden",
+   "race": "orc",
+   "sex": "male",
+   "role": "road warden, quest giver",
+   "place": "pl_rimside_camp",
+   "px": [
+    548.5,
+    628
+   ],
+   "cm": [
+    -62875,
+    32000
+   ],
+   "look": "A tall orc in the Watch's sky-blue cloak over bronze and bone, a lantern on a staff, dark rings under watchful eyes.",
+   "quests_given": [
+    "q_thin_the_rim"
+   ],
+   "quests_turned_in": [
+    "q_thin_the_rim"
+   ]
+  },
+  {
+   "id": "npc_ysren",
+   "name": "Ysren",
+   "title": "Lens Grinder's Apprentice",
+   "race": "light_elf",
+   "sex": "male",
+   "role": "apprentice lens grinder, quest giver",
+   "place": "pl_long_look_trailhead",
+   "px": [
+    237.3,
+    671.4
+   ],
+   "cm": [
+    -140675,
+    42850
+   ],
+   "look": "A young light elf in a dusty grey smock with grinding paste on his hands, sitting on a crate by the stile, looking up the trail and not moving.",
+   "quests_given": [
+    "q_the_long_look"
+   ],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_tamsin",
+   "name": "Tamsin Dray",
+   "title": "Peddler",
+   "race": "human",
+   "sex": "female",
+   "role": "peddler",
+   "place": "pl_rimside_camp",
+   "px": [
+    549.5,
+    625
+   ],
+   "cm": [
+    -62625,
+    31250
+   ],
+   "look": "A brisk human woman in a red headscarf beside a two-wheeled cart hung with kettles and bundles.",
+   "sells": [
+    "it_rimside_sabre",
+    "it_hunters_bow",
+    "it_rippled_daggers",
+    "it_amethyst_root_staff",
+    "it_greenband_shield",
+    "it_crossbound_kite",
+    "it_rimside_tea",
+    "it_road_biscuit",
+    "it_spare_bowstring",
+    "it_minor_mending_draught",
+    "it_whetstone",
+    "it_rimside_locket",
+    "it_milestone_ring",
+    "it_peddlers_lucky_knot",
+    "it_rimside_cloak"
+   ],
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_saavi",
+   "name": "Saavi",
+   "title": "Mender",
+   "race": "draconid",
+   "sex": "female",
+   "role": "camp mender",
+   "place": "pl_rimside_camp",
+   "px": [
+    546.5,
+    628.5
+   ],
+   "cm": [
+    -63375,
+    32125
+   ],
+   "look": "A draconid woman in a pale wrap with a mender's blue sash, sitting by the kettle with a mortar in her lap.",
+   "services": [
+    "heals the player for free"
+   ],
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_ilyra",
+   "name": "Ilyra",
+   "title": "Keeper of the Glass",
+   "race": "dark_elf",
+   "sex": "female",
+   "role": "watcher of the floating rocks, quest turn-in",
+   "place": "pl_long_look",
+   "px": [
+    439.5,
+    319
+   ],
+   "cm": [
+    -90125,
+    -45250
+   ],
+   "look": "A dark elf woman in a long dark coat pinned with brass lens rings, white hair loose in the wind, violet eyes narrowed at the horizon.",
+   "quests_given": [],
+   "quests_turned_in": [
+    "q_the_long_look"
+   ]
+  },
+  {
+   "id": "npc_corin",
+   "name": "Corin",
+   "title": "Sergeant of the Watch",
+   "race": "human",
+   "sex": "male",
+   "role": "sergeant of the Watch, quest giver",
+   "place": "pl_watch_post",
+   "px": [
+    768,
+    577
+   ],
+   "cm": [
+    -8000,
+    19250
+   ],
+   "look": "A human man of about forty in steel plate and a sky-blue surcoat with a kestrel on it, a three-day beard, one hand always on his sword.",
+   "quests_given": [
+    "q_the_dark_beacon"
+   ],
+   "quests_turned_in": [
+    "q_the_dark_beacon"
+   ]
+  },
+  {
+   "id": "npc_shevra",
+   "name": "Shevra",
+   "title": "Scout of the Watch",
+   "race": "dark_elf",
+   "sex": "female",
+   "role": "wounded scout, ambient",
+   "place": "pl_watch_post",
+   "px": [
+    766.5,
+    576
+   ],
+   "cm": [
+    -8375,
+    19000
+   ],
+   "look": "A dark elf woman in dark leathers sitting against the lean-to, her left arm in a sling, a cup of tea going cold beside her.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_vethaan",
+   "name": "Vethaan",
+   "title": "Road Warden",
+   "race": "draconid",
+   "sex": "male",
+   "role": "warden at the pass",
+   "place": "pl_watch_post",
+   "px": [
+    769.5,
+    578.5
+   ],
+   "cm": [
+    -7625,
+    19625
+   ],
+   "look": "A draconid in the Watch's sky-blue cloak over bronze plate, a long spear, standing where he can see the crag.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_wystan",
+   "name": "Old Wystan Rudge",
+   "title": "Lamplighter",
+   "race": "human",
+   "sex": "male",
+   "role": "head lamplighter, quest giver",
+   "place": "pl_lamplighters_camp",
+   "px": [
+    939,
+    475.5
+   ],
+   "cm": [
+    34750,
+    -6125
+   ],
+   "look": "A thin, bent human man of eighty in a waxed coat, a brass lantern badge on his cap, both hands on a stick.",
+   "quests_given": [
+    "q_lamps_on_the_skysteps"
+   ],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_vosha",
+   "name": "Vosha Lampbearer",
+   "title": "Tea Seller",
+   "race": "orc",
+   "sex": "female",
+   "role": "tea and honeycake seller",
+   "place": "pl_lamplighters_camp",
+   "px": [
+    937,
+    477
+   ],
+   "cm": [
+    34250,
+    -5750
+   ],
+   "look": "A stout orc woman in a honey-coloured shawl behind a plank counter with a steaming urn.",
+   "sells": [
+    "it_skystep_honeycake",
+    "it_rimside_tea",
+    "it_lamp_oil",
+    "it_lamplighters_torc",
+    "it_lampbearers_girdle",
+    "it_whitehorn_pendant"
+   ],
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_naethis",
+   "name": "Naethis",
+   "title": "Lamplighter",
+   "race": "light_elf",
+   "sex": "female",
+   "role": "lamplighter at the Oak Landing, ambient",
+   "place": "pl_oak_landing",
+   "px": [
+    955.5,
+    423.5
+   ],
+   "cm": [
+    38875,
+    -19125
+   ],
+   "look": "A light elf woman in a moss-green cloak sitting on the bench under the oak, a ladder and an oil can beside her.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_eloren",
+   "name": "Eloren",
+   "title": "Guard of the Bridge",
+   "race": "light_elf",
+   "sex": "male",
+   "role": "bridge guard, quest turn-in",
+   "place": "pl_falls_bridge",
+   "px": [
+    1073.8,
+    356.6
+   ],
+   "cm": [
+    68453,
+    -35839
+   ],
+   "look": "A light elf guard in pale silver armour and a deep-blue cloak, spear upright, mist beading on his helm.",
+   "quests_given": [],
+   "quests_turned_in": [
+    "q_lamps_on_the_skysteps"
+   ]
+  },
+  {
+   "id": "npc_vaenor",
+   "name": "Vaenor",
+   "title": "Captain of the West Gate",
+   "race": "light_elf",
+   "sex": "male",
+   "role": "captain of the west gate, quest turn-in",
+   "place": "pl_west_gate",
+   "px": [
+    1138.5,
+    352
+   ],
+   "cm": [
+    84625,
+    -37000
+   ],
+   "look": "A tall light elf in pale silver plate with gold edging and a deep-blue cloak, silver-blond hair bound back, a captain's circlet.",
+   "quests_given": [],
+   "quests_turned_in": [
+    "q_word_for_highcrown"
+   ]
+  },
+  {
+   "id": "npc_gate_guard",
+   "name": "Highcrown Gate Guard",
+   "title": "",
+   "race": "light_elf",
+   "sex": "either",
+   "role": "gate guard, two of them",
+   "place": "pl_west_gate",
+   "px": [
+    1135.2,
+    348.6
+   ],
+   "cm": [
+    83800,
+    -37850
+   ],
+   "look": "Light elves in pale silver armour and deep-blue cloaks with tall spears, one each side of the gate.",
+   "count": 2,
+   "also_at": [
+    {
+     "px": [
+      1135.2,
+      353.4
+     ],
+     "cm": [
+      83800,
+      -36650
+     ]
+    }
+   ],
+   "generic": true,
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_vessaly",
+   "name": "Vessaly",
+   "title": "Crier of Highcrown",
+   "race": "light_elf",
+   "sex": "female",
+   "role": "crier",
+   "place": "pl_gate_court",
+   "px": [
+    1147,
+    348
+   ],
+   "cm": [
+    86750,
+    -38000
+   ],
+   "look": "A light elf woman in a blue and white tabard with a silver horn at her hip, standing on a mounting block.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_zhaari",
+   "name": "Zhaari",
+   "title": "Provisioner",
+   "race": "draconid",
+   "sex": "female",
+   "role": "provisioner",
+   "place": "pl_gate_court",
+   "px": [
+    1157,
+    351
+   ],
+   "cm": [
+    89250,
+    -37250
+   ],
+   "look": "A draconid woman with dark teal scales and a striped awning over her barrow of pears and cheeses.",
+   "sells": [
+    "it_terrace_pear",
+    "it_road_biscuit",
+    "it_minor_mending_draught",
+    "it_crownwater_cloak"
+   ],
+   "quests_given": [],
+   "quests_turned_in": [
+    "q_flour_for_the_gate"
+   ]
+  },
+  {
+   "id": "npc_quillane",
+   "name": "Quillane",
+   "title": "Armsmith",
+   "race": "light_elf",
+   "sex": "female",
+   "role": "armsmith",
+   "place": "pl_gate_court",
+   "px": [
+    1151.0,
+    355.0
+   ],
+   "cm": [
+    87750,
+    -36250
+   ],
+   "look": "A tall light elf woman in a blue smith's apron over fine linen, a rack of bright blades and staves at her back.",
+   "sells": [
+    "it_leafblade_sword",
+    "it_smiths_sword",
+    "it_pale_crescent_sword",
+    "it_sunburst_blade",
+    "it_cloudguard_blade",
+    "it_runering_sword",
+    "it_wyrmblood_blade",
+    "it_duskpinion_sword",
+    "it_bonecoral_blade",
+    "it_hornback_bow",
+    "it_willow_bow",
+    "it_coilsnake_bow",
+    "it_livebough_bow",
+    "it_blackgold_bow",
+    "it_duskleaf_daggers",
+    "it_starsickle_knives",
+    "it_scorpion_tail_daggers",
+    "it_nightrose_daggers",
+    "it_tigerstripe_daggers",
+    "it_ringed_ember_staff",
+    "it_tideorb_staff",
+    "it_lilybud_staff",
+    "it_green_serpent_staff",
+    "it_crossbound_kite",
+    "it_paleleaf_ward",
+    "it_tidegrasp_shield",
+    "it_wallwalk_breastplate",
+    "it_wallwalk_gauntlets",
+    "it_wallwalk_legguards",
+    "it_wallwalk_boots",
+    "it_kestrel_plate",
+    "it_kestrel_gauntlets",
+    "it_kestrel_greaves",
+    "it_kestrel_sabatons",
+    "it_roadwardens_brigandine",
+    "it_roadwardens_leggings"
+   ],
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_saelis",
+   "name": "Saelis",
+   "title": "Glider Trainer",
+   "race": "light_elf",
+   "sex": "female",
+   "role": "glider trainer, quest giver",
+   "place": "pl_the_leap",
+   "px": [
+    1128.6,
+    328.8
+   ],
+   "cm": [
+    82150,
+    -42800
+   ],
+   "look": "A light elf woman in close-fitting pale leathers with a short deep-blue cape, hair cropped to the jaw, a folded glider on her back and windburn on her cheeks.",
+   "services": [
+    "teaches gliding"
+   ],
+   "quests_given": [
+    "q_first_wind",
+    "q_the_glide_home"
+   ],
+   "quests_turned_in": [
+    "q_first_wind"
+   ]
+  },
+  {
+   "id": "npc_sylric",
+   "name": "Sylric",
+   "title": "",
+   "race": "light_elf",
+   "sex": "male",
+   "role": "wall guard, ambient",
+   "place": "pl_wallwalk",
+   "px": [
+    1131.8,
+    333.5
+   ],
+   "cm": [
+    82950,
+    -41625
+   ],
+   "look": "A light elf guard leaning on the parapet with his helm off, watching gliders more than the road.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_orimel",
+   "name": "Orimel",
+   "title": "Sailmaker",
+   "race": "light_elf",
+   "sex": "male",
+   "role": "sailmaker",
+   "place": "pl_open_wing",
+   "px": [
+    1170,
+    338.8
+   ],
+   "cm": [
+    92500,
+    -40300
+   ],
+   "look": "A light elf man with a leather apron over fine clothes, a curved needle through his collar and a rule in his hand.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_lissane",
+   "name": "Lissane",
+   "title": "Keeper of the Blue Roof",
+   "race": "light_elf",
+   "sex": "female",
+   "role": "tea house keeper",
+   "place": "pl_blue_roof",
+   "px": [
+    1186,
+    345
+   ],
+   "cm": [
+    96500,
+    -38750
+   ],
+   "look": "A light elf woman in a long blue-grey dress with a white apron, carrying a tray with one hand as if it weighed nothing.",
+   "sells": [
+    "it_blue_roof_tea",
+    "it_terrace_pear",
+    "it_skystep_honeycake",
+    "it_crownwater_ring",
+    "it_spireglass_pendant",
+    "it_blue_roof_bell",
+    "it_highcrown_signet"
+   ],
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_burrok",
+   "name": "Burrok Stonesitter",
+   "title": "Dockhand",
+   "race": "orc",
+   "sex": "male",
+   "role": "dockhand at the High Mooring",
+   "place": "pl_high_mooring",
+   "px": [
+    1180.2,
+    373.8
+   ],
+   "cm": [
+    95050,
+    -31550
+   ],
+   "look": "A heavy orc in a sailor's short coat sitting on a bollard at the foot of the mooring stair, arms folded, a rope across the stair behind him.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_zhuren",
+   "name": "Zhuren",
+   "title": "Envoy",
+   "race": "dark_elf",
+   "sex": "male",
+   "role": "envoy, ambient",
+   "place": "pl_blue_roof",
+   "px": [
+    1187,
+    346
+   ],
+   "cm": [
+    96750,
+    -38500
+   ],
+   "look": "A dark elf man in formal blackened-silver armour with a violet sash, sitting very straight at a terrace table with a small cup.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_maelith",
+   "name": "Maelith",
+   "title": "",
+   "race": "light_elf",
+   "sex": "female",
+   "role": "citizen, ambient",
+   "place": "pl_high_mooring",
+   "px": [
+    1178.8,
+    372.8
+   ],
+   "cm": [
+    94700,
+    -31800
+   ],
+   "look": "A light elf woman in a pale gold dress and a blue shawl, a travelling bag at her feet, looking up at the moored skyship.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_road_warden",
+   "name": "Road Warden",
+   "title": "",
+   "race": "any",
+   "sex": "either",
+   "role": "mounted patrol, two pairs",
+   "place": "pl_riftway_gate",
+   "px": [
+    304,
+    701.7
+   ],
+   "cm": [
+    -124000,
+    50425
+   ],
+   "look": "Riders in the Watch's sky-blue cloaks, one pair on riding horses and one on war boars, lanterns on their saddles.",
+   "count": 4,
+   "generic": true,
+   "patrol": "roads.proposals.warden_patrol",
+   "patrol_between": [
+    {
+     "cm": [
+      -123123,
+      50221
+     ]
+    },
+    {
+     "cm": [
+      -60000,
+      34500
+     ]
+    }
+   ],
+   "patrol_from_copy": 2,
+   "patrol_mount": "RidingHorse",
+   "posts": "Two stand at the Riftway Gate, one outside each stone post, facing out along the road and clear of the way through. The other two ride the patrol as a pair: from the gate along the Riftway to Rimside Camp and back (the first stretch of roads.proposals.warden_patrol).",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_orla",
+   "name": "Orla Hayward",
+   "title": "Headwoman of Sheafton",
+   "race": "human",
+   "sex": "female",
+   "role": "villager, head of the hamlet",
+   "place": "pl_sheafton",
+   "px": [
+    841.2,
+    271.8
+   ],
+   "cm": [
+    10309,
+    -57039
+   ],
+   "look": "A human woman of sixty in a straw hat and a patched blue apron, a tally stick hung at her belt.",
+   "quests_given": [
+    "q_clover_wanders"
+   ],
+   "quests_turned_in": [
+    "q_clover_wanders"
+   ]
+  },
+  {
+   "id": "npc_wilda",
+   "name": "Wilda Penhallow",
+   "title": "Tally Keeper",
+   "race": "human",
+   "sex": "female",
+   "role": "villager, keeps the hamlet's tallies",
+   "place": "pl_sheafton",
+   "px": [
+    843.9,
+    272.8
+   ],
+   "cm": [
+    10981,
+    -56792
+   ],
+   "look": "A young human woman with ink on her fingers and a satchel of notched sticks, her hair tied up in a green scarf.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_dobbek",
+   "name": "Dobbek Earlyriser",
+   "title": "Barn Keeper",
+   "race": "orc",
+   "sex": "male",
+   "role": "villager, keeps the barn",
+   "place": "pl_sheafton",
+   "px": [
+    852.1,
+    265.9
+   ],
+   "cm": [
+    13014,
+    -58514
+   ],
+   "look": "A broad orc in a straw-dusted smock, a pitchfork over one shoulder and a sleepy smile.",
+   "quests_given": [
+    "q_an_early_riser"
+   ],
+   "quests_turned_in": [
+    "q_an_early_riser"
+   ]
+  },
+  {
+   "id": "npc_pell",
+   "name": "Pell Furrowby",
+   "title": "Ploughman",
+   "race": "human",
+   "sex": "male",
+   "role": "villager, ploughs the fields",
+   "place": "pl_sheafton",
+   "px": [
+    830.6,
+    249.4
+   ],
+   "cm": [
+    7662,
+    -62648
+   ],
+   "look": "A lean human man in muddy boots and a wide hat, a goad in his hand and earth on his knees.",
+   "quests_given": [
+    "q_hides_for_the_harness"
+   ],
+   "quests_turned_in": [
+    "q_hides_for_the_harness"
+   ]
+  },
+  {
+   "id": "npc_saarith",
+   "name": "Saarith",
+   "title": "Gardener",
+   "race": "draconid",
+   "sex": "female",
+   "role": "villager, keeps the kitchen gardens",
+   "place": "pl_sheafton",
+   "px": [
+    834.8,
+    276.2
+   ],
+   "cm": [
+    8705,
+    -55962
+   ],
+   "look": "A green-scaled draconid woman in a canvas apron full of seed packets, a trowel tucked behind one horn.",
+   "quests_given": [
+    "q_mushrooms_for_the_pot"
+   ],
+   "quests_turned_in": [
+    "q_mushrooms_for_the_pot"
+   ]
+  },
+  {
+   "id": "npc_hollis",
+   "name": "Hollis Grist",
+   "title": "Miller of Sheafton",
+   "race": "human",
+   "sex": "male",
+   "role": "villager, keeps the windmill",
+   "place": "pl_sheafton",
+   "px": [
+    831.1,
+    260.1
+   ],
+   "cm": [
+    7766,
+    -59966
+   ],
+   "look": "A round human man white with flour from his cap to his boots, a sack on his back.",
+   "quests_given": [
+    "q_flour_for_the_gate"
+   ],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_brakka",
+   "name": "Brakka Twosaws",
+   "title": "Woodwarden of Hewnwood",
+   "race": "orc",
+   "sex": "female",
+   "role": "villager, head of the hamlet",
+   "place": "pl_hewnwood",
+   "px": [
+    544.4,
+    469.4
+   ],
+   "cm": [
+    -63903,
+    -7655
+   ],
+   "look": "A tall orc woman in a leather jerkin, a bow saw on each hip and wood shavings in her braids.",
+   "quests_given": [
+    "q_bark_for_the_roofs"
+   ],
+   "quests_turned_in": [
+    "q_bark_for_the_roofs"
+   ]
+  },
+  {
+   "id": "npc_edwy",
+   "name": "Edwy Fellmore",
+   "title": "Feller",
+   "race": "human",
+   "sex": "male",
+   "role": "villager, fells the trees",
+   "place": "pl_hewnwood",
+   "px": [
+    538.2,
+    462.7
+   ],
+   "cm": [
+    -65455,
+    -9328
+   ],
+   "look": "A big human man with a felling axe on his shoulder, a red neckerchief and pine resin on his sleeves.",
+   "quests_given": [
+    "q_winter_pelts"
+   ],
+   "quests_turned_in": [
+    "q_winter_pelts"
+   ]
+  },
+  {
+   "id": "npc_kuuthek",
+   "name": "Kuuthek",
+   "title": "Toolsmith",
+   "race": "draconid",
+   "sex": "male",
+   "role": "villager, makes and mends the tools",
+   "place": "pl_hewnwood",
+   "px": [
+    570.8,
+    463.3
+   ],
+   "cm": [
+    -57298,
+    -9179
+   ],
+   "look": "A grey-scaled draconid in a scorched leather apron, an axe head in his tongs and soot on his snout.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_orvenne",
+   "name": "Orvenne",
+   "title": "Keeper of the Stone",
+   "race": "light_elf",
+   "sex": "female",
+   "role": "villager, keeps the runestone",
+   "place": "pl_hewnwood",
+   "px": [
+    556.3,
+    466.4
+   ],
+   "cm": [
+    -60915,
+    -8403
+   ],
+   "look": "A light elf woman in a moss-green cloak, a wreath of fern on her head and a little brush for the stone's carvings.",
+   "quests_given": [
+    "q_the_tame_hind"
+   ],
+   "quests_turned_in": [
+    "q_the_tame_hind"
+   ]
+  },
+  {
+   "id": "npc_mirren",
+   "name": "Mirren Ashby",
+   "title": "Sawyer",
+   "race": "human",
+   "sex": "female",
+   "role": "villager, saws the planks",
+   "place": "pl_hewnwood",
+   "px": [
+    560.2,
+    467.6
+   ],
+   "cm": [
+    -59952,
+    -8097
+   ],
+   "look": "A wiry human woman in a sawdust-covered smock, a pencil behind her ear and a folding rule in her belt.",
+   "quests_given": [
+    "q_gone_for_a_log"
+   ],
+   "quests_turned_in": [
+    "q_gone_for_a_log"
+   ]
+  },
+  {
+   "id": "npc_kyvash",
+   "name": "Kyvash",
+   "title": "Charcoal Burner",
+   "race": "dark_elf",
+   "sex": "male",
+   "role": "villager, burns charcoal",
+   "place": "pl_hewnwood",
+   "px": [
+    552.7,
+    460.9
+   ],
+   "cm": [
+    -61830,
+    -9767
+   ],
+   "look": "A thin dark elf with soot to the elbows, a leather cap and a long iron rake.",
+   "quests_given": [
+    "q_charcoal_for_the_forge"
+   ],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_bettany",
+   "name": "Bettany Crook",
+   "title": "Head Shepherd",
+   "race": "human",
+   "sex": "female",
+   "role": "villager, head of the hamlet",
+   "place": "pl_fleecefold",
+   "px": [
+    1262.1,
+    882.0
+   ],
+   "cm": [
+    115529,
+    95509
+   ],
+   "look": "A weathered human woman in a fleece-lined coat, a tall crook in her hand and a dog whistle on a cord.",
+   "quests_given": [
+    "q_where_is_vaarik"
+   ],
+   "quests_turned_in": [
+    "q_where_is_vaarik"
+   ]
+  },
+  {
+   "id": "npc_raathun",
+   "name": "Raathun",
+   "title": "Horse Breeder",
+   "race": "draconid",
+   "sex": "male",
+   "role": "villager, breeds the horses",
+   "place": "pl_fleecefold",
+   "px": [
+    1243.1,
+    879.1
+   ],
+   "cm": [
+    110776,
+    94783
+   ],
+   "look": "A bronze-scaled draconid in riding leathers, a halter over one arm and straw in his horn rings.",
+   "quests_given": [],
+   "quests_turned_in": [],
+   "patrol": "hamlet_fleecefold_path: villages-001, he rides a young horse out to the Rope Bridge and back, resting at each end",
+   "patrol_between": [
+    {
+     "cm": [
+      111325,
+      89788
+     ]
+    },
+    {
+     "cm": [
+      51400,
+      8341
+     ]
+    }
+   ],
+   "patrol_from_copy": 0,
+   "patrol_mount": "RidingHorse"
+  },
+  {
+   "id": "npc_gorra",
+   "name": "Gorra Milkwell",
+   "title": "Dairywoman",
+   "race": "orc",
+   "sex": "female",
+   "role": "villager, makes the cheese",
+   "place": "pl_fleecefold",
+   "px": [
+    1253.1,
+    871.3
+   ],
+   "cm": [
+    113285,
+    92827
+   ],
+   "look": "A stout orc woman with her sleeves rolled up, a wooden pail in each hand and a round cheese under her arm.",
+   "quests_given": [
+    "q_cheese_for_the_dreamer"
+   ],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_neddy",
+   "name": "Neddy Shearer",
+   "title": "Shearer",
+   "race": "human",
+   "sex": "male",
+   "role": "villager, shears the sheep",
+   "place": "pl_fleecefold",
+   "px": [
+    1235.9,
+    876.0
+   ],
+   "cm": [
+    108963,
+    94005
+   ],
+   "look": "A short human man in a wool vest, a pair of shears on his belt and tufts of fleece stuck to his trousers.",
+   "quests_given": [
+    "q_the_unshorn_ewe"
+   ],
+   "quests_turned_in": [
+    "q_the_unshorn_ewe"
+   ]
+  },
+  {
+   "id": "npc_ennareth",
+   "name": "Ennareth",
+   "title": "Wool Dyer",
+   "race": "light_elf",
+   "sex": "male",
+   "role": "villager, dyes the wool",
+   "place": "pl_fleecefold",
+   "px": [
+    1261.8,
+    870.3
+   ],
+   "cm": [
+    115453,
+    92576
+   ],
+   "look": "A light elf with blue-stained hands to the wrist, skeins of dyed wool over his shoulders.",
+   "quests_given": [
+    "q_blue_for_the_dye"
+   ],
+   "quests_turned_in": [
+    "q_blue_for_the_dye"
+   ]
+  },
+  {
+   "id": "npc_hesk",
+   "name": "Hesk Longwalk",
+   "title": "Drover",
+   "race": "orc",
+   "sex": "male",
+   "role": "villager, drives the flocks to market",
+   "place": "pl_fleecefold",
+   "px": [
+    1250.3,
+    870.7
+   ],
+   "cm": [
+    112587,
+    92670
+   ],
+   "look": "A lanky orc in a long oilskin coat and broad hat, a staff worn smooth from years on the road.",
+   "quests_given": [
+    "q_the_drove_road"
+   ],
+   "quests_turned_in": [
+    "q_the_drove_road"
+   ]
+  },
+  {
+   "id": "npc_corran",
+   "name": "Corran Brackwell",
+   "title": "Hunter",
+   "race": "human",
+   "sex": "male",
+   "role": "hunter, quest giver",
+   "place": "pl_hunters_hide",
+   "px": [
+    514.0,
+    494.0
+   ],
+   "cm": [
+    -71500,
+    -1500
+   ],
+   "look": "A weathered human man in the archer's hooded leathers, a game bag at his hip, standing with his weight off one knee; his bow leans on a crate beside him.",
+   "quests_given": [
+    "q_a_hunters_share"
+   ],
+   "quests_turned_in": [
+    "q_a_hunters_share"
+   ],
+   "props": [
+    {
+     "mesh": "/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_CrateSmall",
+     "at": [
+      30,
+      85,
+      0
+     ],
+     "turn": [
+      0,
+      20,
+      0
+     ],
+     "scale": 0.9
+    },
+    {
+     "mesh": "/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_SackLying",
+     "at": [
+      -70,
+      70,
+      0
+     ],
+     "turn": [
+      0,
+      -30,
+      0
+     ],
+     "scale": 0.8
+    },
+    {
+     "mesh": "/Game/BrokenSky/Gear/Archer/SM_HedgerowBow",
+     "at": [
+      30,
+      52,
+      62
+     ],
+     "turn": [
+      0,
+      90,
+      14
+     ],
+     "scale": 1.0
+    }
+   ],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 4, the hunter in the woods (2 Dec 2026). He wears the archer's outfit (ArcherHumanM: assets/characters/hero-pipeline/scripts/wardrobe.py, CLASS_WEARERS); his spot: game/Tools/HamletQuests/hamlet_quests_spots.json."
+  },
+  {
+   "id": "npc_jory",
+   "name": "Jory Ashby",
+   "title": "",
+   "race": "human",
+   "sex": "male",
+   "role": "villager of Hewnwood, lies drunk in Sawpit Wood",
+   "place": "pl_sawpit_wood",
+   "px": [
+    506.0,
+    476.0
+   ],
+   "cm": [
+    -73500,
+    -6000
+   ],
+   "look": "A big human man in a plain work shirt, asleep on his back in the grass of Sawpit Wood, an empty jug on its side by his hand.",
+   "quests_given": [],
+   "quests_turned_in": [],
+   "pose": "LieBack",
+   "props": [
+    {
+     "mesh": "/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_JarLarge",
+     "at": [
+      40,
+      58,
+      0
+     ],
+     "turn": [
+      0,
+      70,
+      90
+     ],
+     "scale": 0.34
+    }
+   ],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. Mirren Ashby's husband. He lies for good (pose: the hero's clip A_Hero_LieBack, as the dreamer's); the quest Gone for a Log sends the hero to find him."
+  },
+  {
+   "id": "npc_grubbek",
+   "name": "Grubbek Earlyriser",
+   "title": "",
+   "race": "orc",
+   "sex": "male",
+   "role": "villager of Sheafton, lies drunk in Oatfield Copse",
+   "place": "pl_oatfield_copse",
+   "px": [
+    794.0,
+    285.2
+   ],
+   "cm": [
+    -1500,
+    -53700
+   ],
+   "look": "A broad orc, much like his brother Dobbek, asleep on his back under the trees of Oatfield Copse beside an empty jug and a hazel switch he never cut.",
+   "quests_given": [],
+   "quests_turned_in": [],
+   "pose": "LieBack",
+   "props": [
+    {
+     "mesh": "/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_JarLarge",
+     "at": [
+      40,
+      58,
+      0
+     ],
+     "turn": [
+      0,
+      70,
+      90
+     ],
+     "scale": 0.34
+    }
+   ],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. Dobbek Earlyriser's brother. He lies for good; the quest An Early Riser sends the hero to find him."
+  },
+  {
+   "id": "npc_vaarik",
+   "name": "Vaarik",
+   "title": "Shepherd",
+   "race": "draconid",
+   "sex": "male",
+   "role": "shepherd of Fleecefold, lies drunk at Lambswool Copse",
+   "place": "pl_lambswool_copse",
+   "px": [
+    1184.0,
+    830.0
+   ],
+   "cm": [
+    96000,
+    82500
+   ],
+   "look": "A draconid shepherd on his back in the long grass at the edge of Lambswool Copse, his crook lying beside him and a cider jug on its side, counting the leaves above him.",
+   "quests_given": [],
+   "quests_turned_in": [],
+   "pose": "LieBack",
+   "props": [
+    {
+     "mesh": "/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_JarLarge",
+     "at": [
+      40,
+      58,
+      0
+     ],
+     "turn": [
+      0,
+      70,
+      90
+     ],
+     "scale": 0.34
+    }
+   ],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. A shepherd of Bettany Crook's. He lies for good; the quest Where Is Vaarik? sends the hero to find him."
+  },
+  {
+   "id": "npc_dabney",
+   "name": "Dabney Driftwell",
+   "title": "Dreamer under the Bridge",
+   "race": "human",
+   "sex": "male",
+   "role": "dreamer, quest giver; sells his draught once his quest is done",
+   "place": "pl_falls_bridge",
+   "px": [
+    1100.6,
+    352.4
+   ],
+   "cm": [
+    75150,
+    -36900
+   ],
+   "look": "A lanky, unshaven human in a faded, stained tunic, lying on his back on a heap of rags and an old sack in the dry arch at the bridge's east foot, one arm behind his head, a lazy pink haze curling over him.",
+   "sells": [
+    "it_dreamers_draught"
+   ],
+   "sells_after": "q_five_will_do",
+   "quests_given": [
+    "q_five_will_do"
+   ],
+   "quests_turned_in": [
+    "q_five_will_do",
+    "q_cheese_for_the_dreamer"
+   ],
+   "pose": "LieBack",
+   "now_and_then": {
+    "clip": "LieBackWave",
+    "seconds": [
+     30,
+     60
+    ],
+    "with_line": "ln_dabney_bark_03"
+   },
+   "skin": "/Game/BrokenSky/Gear/Dreamer/MI_DreamerRags",
+   "props": [
+    {
+     "mesh": "/Game/BrokenSky/Gear/Dreamer/SM_DreamerBedding",
+     "at": [
+      0,
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.85,
+      1.4,
+      0.05
+     ]
+    },
+    {
+     "mesh": "/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_SackLying",
+     "at": [
+      -108,
+      0,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "scale": [
+      0.8,
+      0.9,
+      0.5
+     ]
+    },
+    {
+     "mesh": "/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_SackLying",
+     "at": [
+      15,
+      70,
+      0
+     ],
+     "turn": [
+      0,
+      25,
+      0
+     ],
+     "scale": 0.85
+    },
+    {
+     "mesh": "/Game/BrokenSky/Environment/Village/Props/SM_Dawnglade_JarLarge",
+     "at": [
+      55,
+      -62,
+      0
+     ],
+     "turn": [
+      0,
+      0,
+      0
+     ],
+     "scale": 0.5
+    }
+   ],
+   "aura": {
+    "system": "/Game/BrokenSky/Gear/Dreamer/NS_DreamerVapour",
+    "at": [
+     -115,
+     0,
+     35
+    ]
+   },
+   "note": "dreamer-001. He lies for good (pose: the hero's clip A_Hero_LieBack), on his rags and his sack (props, in his body's space from his feet: x ahead, y right, z up; turn: pitch, yaw, roll), under his pink vapour (aura, behind his head so that it never hides his face). Now and then he waves at nothing (now_and_then: the hero's clip A_Hero_LieBackWave over his pose, every 30 to 60 seconds and whenever he says his line \"Hi! Hi there! Oh. Nobody.\"). His spot and height: game/Tools/Dreamer/dreamer_spots.json (a person's spot, not a placement of the zone: not a *layout* file, so the map's check does not count it). He sells his draught only after his quest (sells_after)."
+  },
+  {
+   "id": "npc_granny_tibbet",
+   "name": "Granny Tibbet",
+   "title": "Crofter",
+   "race": "human",
+   "sex": "female",
+   "role": "villager, quest giver",
+   "place": "pl_tibbets_croft",
+   "px": [
+    709.32,
+    584.11
+   ],
+   "cm": [
+    -22669.0,
+    21028.0
+   ],
+   "pose": "sit_seat",
+   "look": "A small human woman of eighty in a brown shawl and a straw hat, a walking stick across her knees. She sits on the bench in front of her cottage and watches the road.",
+   "quests_given": [
+    "q_tibbets_chores"
+   ],
+   "quests_turned_in": [
+    "q_tibbets_chores"
+   ]
+  },
+  {
+   "id": "npc_colm_briarley",
+   "name": "Colm Briarley",
+   "title": "Woodcutter",
+   "race": "human",
+   "sex": "male",
+   "role": "quest giver",
+   "place": "pl_briarley_wood",
+   "px": [
+    559.7,
+    601.9
+   ],
+   "cm": [
+    -60075.0,
+    25475.0
+   ],
+   "pose": "lie",
+   "look": "A broad human man of forty in a green woollen shirt and leather breeches, a bandage of torn shirt round one leg. He lies on his blanket in the wood until he is given something that heals; then he stands.",
+   "quests_given": [
+    "q_barking_dog"
+   ],
+   "quests_turned_in": [
+    "q_barking_dog"
+   ]
+  },
+  {
+   "id": "npc_tam_quickley",
+   "name": "Tam Quickley",
+   "title": "Games of Chance",
+   "race": "human",
+   "sex": "male",
+   "role": "swindler, quest target",
+   "place": "pl_gate_court",
+   "px": [
+    1148.2,
+    351.32
+   ],
+   "cm": [
+    87050.0,
+    -37170.0
+   ],
+   "pose": "sit_seat",
+   "look": "A thin, quick human man of thirty-five in a once-fine plum coat gone shiny at the elbows, a red scarf and fingerless gloves. He sits on a stool behind a rickety table in Gate Court with three wooden cups and a grey ball, and smiles at everyone.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_hobb_coyle",
+   "name": "Hobb Coyle",
+   "title": "Carter",
+   "race": "human",
+   "sex": "male",
+   "role": "quest giver",
+   "place": "pl_gate_court",
+   "px": [
+    1145.2,
+    350.4
+   ],
+   "cm": [
+    86300.0,
+    -37400.0
+   ],
+   "look": "A stocky human carter of fifty in a dusty brown coat and a flat cap, his empty purse tucked in his belt. He stands with Ilvaine and Gorza a few steps from the swindler's table and calls out to anyone who goes near it.",
+   "quests_given": [
+    "q_ten_silver_a_go"
+   ],
+   "quests_turned_in": [
+    "q_ten_silver_a_go"
+   ]
+  },
+  {
+   "id": "npc_ilvaine",
+   "name": "Ilvaine",
+   "title": "",
+   "race": "light_elf",
+   "sex": "female",
+   "role": "townsfolk",
+   "place": "pl_gate_court",
+   "px": [
+    1144.52,
+    350.68
+   ],
+   "cm": [
+    86130.0,
+    -37330.0
+   ],
+   "look": "A tall light elf woman in a pale blue gown and a silver hairpin, arms folded. She lost forty silver at the cups in one afternoon and has not forgiven herself.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_gorza_lightpurse",
+   "name": "Gorza Lightpurse",
+   "title": "Porter",
+   "race": "orc",
+   "sex": "female",
+   "role": "townsfolk",
+   "place": "pl_gate_court",
+   "px": [
+    1145.32,
+    351.08
+   ],
+   "cm": [
+    86330.0,
+    -37230.0
+   ],
+   "look": "A broad orc woman in a leather porter's harness with a coil of rope on her shoulder. She can count, and she counted every silver she lost.",
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_shell_onlooker",
+   "name": "Onlooker",
+   "title": "",
+   "race": "any",
+   "sex": "either",
+   "role": "onlooker, three of them",
+   "place": "pl_gate_court",
+   "px": [
+    1147.82,
+    350.76
+   ],
+   "cm": [
+    86955.0,
+    -37310.0
+   ],
+   "look": "Townsfolk of any people in plain clothes, gathered round the swindler's table as if a game were on.",
+   "count": 3,
+   "also_at": [
+    {
+     "px": [
+      1148.6,
+      350.72
+     ],
+     "cm": [
+      87150.0,
+      -37320.0
+     ]
+    },
+    {
+     "px": [
+      1148.04,
+      350.46
+     ],
+     "cm": [
+      87010.0,
+      -37385.0
+     ]
+    }
+   ],
+   "generic": true,
+   "quests_given": [],
+   "quests_turned_in": []
+  },
+  {
+   "id": "npc_court_watchman",
+   "name": "Highcrown Watchman",
+   "title": "",
+   "race": "light_elf",
+   "sex": "male",
+   "role": "watchman",
+   "place": "pl_gate_court",
+   "px": [
+    1160.2,
+    343.0
+   ],
+   "cm": [
+    90050.0,
+    -39250.0
+   ],
+   "look": "A light elf in pale silver armour and a deep-blue cloak with a tall spear, like the gate's guards. He keeps the court's east side and notices nothing until someone tells him.",
+   "generic": true,
+   "quests_given": [],
+   "quests_turned_in": []
+  }
+ ]
+}

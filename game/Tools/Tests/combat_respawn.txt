@@ -1,0 +1,33 @@
+# Combat, a camp: three boars within 7 m of a point. A level 10 archer shoots one from outside their notice.
+# It dies and lies there; the other two take no notice; after 20 seconds the corpse is taken away; 45 seconds
+# after its death (the boar's respawn_s in the design) a new boar stands in the camp. About 60 seconds.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_respawn.txt
+1.0 BSCombatLog 1
+1.0 BSCombatDebug 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 200 -20
+1.4 BSAIZoom -2
+1.5 BSCombatClass cl_archer
+1.6 BSCombatLevel 10
+2.0 BSCombatCamp cr_furrow_boar 3 700 1800
+3.0 BSCombatStatus
+3.2 BSCombatTab 0
+3.3 BSCombatFaceTarget
+3.4 BSCombatUse 2
+5.3 BSCombatFaceTarget
+5.4 BSCombatUse 1
+6.5 BSCombatFaceTarget
+6.6 BSCombatUse 1
+7.7 BSCombatFaceTarget
+7.8 BSCombatUse 1
+9.5 BSCombatStatus
+9.7 shot combat_respawn_01_one_dead
+# Tab goes round the living ones.
+10.0 BSCombatTab 0
+10.2 BSCombatTab 0
+10.4 BSCombatEscape
+30.0 BSCombatStatus
+30.2 shot combat_respawn_02_corpse_gone
+56.0 BSCombatStatus
+56.2 shot combat_respawn_03_three_again
+57.0 quit

@@ -1,0 +1,71 @@
+# board-001: a kill's experience by the hero's level. A Furrow Boar (level 1, 12 experience of its own) killed by a
+# level 1, a level 5 and a level 10 knight: 12 x 1.00 = 12, 12 x 0.18 = 2, 12 x 0 = 0 (classes.json levels.kill_xp).
+# Each kill's chat line ("You gain 12 experience: Furrow Boar."), the experience bar's tooltip at each level, and a
+# level gained (4 to 5). TEST COMMANDS a player does not have: the level set, the boar put in front of the hero and its
+# health set to 1, so that one blow kills it. What to keep: BSCombatExpectKillXp, BSCombatExpectKilled, BSCombatXp.
+# On the test level, about 40 seconds of game time.
+# Run: python Tools/run_batch.py --name killxp --test board_kill_xp --timeout 300 --keep "BSCombatExpectKill|BSCombatXp|killed by"
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 215 -24
+1.5 BSCombatClass cl_knight
+# ---- level 1
+1.6 BSCombatLevel 1
+1.8 BSCombatHealth 999
+2.0 BSCombatSpawn cr_furrow_boar 260 0
+3.0 BSCombatTargetNearest cr_furrow_boar 3000
+3.1 BSCombatFaceTarget
+3.2 BSCombatTargetHealth 1
+3.3 BSCombatAuto 1
+3.4 BSCombatUse 1
+5.4 BSCombatExpectKilled cr_furrow_boar 1
+5.5 BSCombatExpectKillXp cr_furrow_boar 12
+5.8 shot board_kill_xp_01_level1_chat
+6.0 BSUIHover actionbar 0.5 0.947
+6.8 shot board_kill_xp_02_level1_tooltip
+7.0 BSUIHover off 0 0
+7.2 BSCombatClear
+7.3 BSCombatEscape
+# ---- level 5
+7.6 BSCombatLevel 5
+7.8 BSCombatHealth 999
+8.0 BSCombatSpawn cr_furrow_boar 260 0
+9.0 BSCombatTargetNearest cr_furrow_boar 3000
+9.1 BSCombatFaceTarget
+9.2 BSCombatTargetHealth 1
+9.3 BSCombatAuto 1
+9.4 BSCombatUse 1
+11.4 BSCombatExpectKilled cr_furrow_boar 2
+11.5 BSCombatExpectKillXp cr_furrow_boar 2
+11.8 shot board_kill_xp_03_level5_chat
+12.0 BSUIHover actionbar 0.5 0.947
+12.8 shot board_kill_xp_04_level5_tooltip
+13.0 BSUIHover off 0 0
+13.2 BSCombatClear
+13.3 BSCombatEscape
+# ---- level 10
+13.6 BSCombatLevel 10
+13.8 BSCombatHealth 999
+14.0 BSCombatSpawn cr_furrow_boar 260 0
+15.0 BSCombatTargetNearest cr_furrow_boar 3000
+15.1 BSCombatFaceTarget
+15.2 BSCombatTargetHealth 1
+15.3 BSCombatAuto 1
+15.4 BSCombatUse 1
+17.4 BSCombatExpectKilled cr_furrow_boar 3
+17.5 BSCombatExpectKillXp cr_furrow_boar 0
+17.8 shot board_kill_xp_05_level10_chat
+18.0 BSUIHover actionbar 0.5 0.947
+18.8 shot board_kill_xp_06_level10_tooltip
+19.0 BSUIHover off 0 0
+19.2 BSCombatClear
+19.3 BSCombatEscape
+# ---- a level gained: 260 experience at level 4 (250 to the next)
+19.6 BSCombatLevel 4
+20.0 BSCombatXp 260 none 5
+20.6 shot board_kill_xp_07_level_up
+21.4 BSUIHover actionbar 0.5 0.947
+22.2 shot board_kill_xp_08_level5_tooltip_after
+22.4 BSUIHover off 0 0
+23.0 quit

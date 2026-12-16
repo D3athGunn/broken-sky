@@ -1,0 +1,10 @@
+# Online: a move from before a placing that comes after the quiet moment (lane online). The SECOND client's script
+# (online_place_race_a.txt says what the test is): the archer stands on the road and watches; the first script's
+# BSNetShot takes both windows' pictures.
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+3.1 BSNetPeopleWait placerace_bodies_b
+3.2 BSNetStartTogether 2
+4.0 BSLook 180 -12
+12.2 BSNetStartTogether 2
+13.0 quit

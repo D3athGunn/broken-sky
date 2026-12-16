@@ -1,0 +1,261 @@
+1.00 BSGroundLog 1
+1.10 BSGroundStair 2000 -3000 0 0 20 30 52 500 1
+1.60 BSBody light_elf m None
+2.00 BSSwayCam 90 420 100 90
+2.10 BSGroundTrace 1
+# ---- the hero walks up
+2.20 BSGroundShotOver 6 4 comb_hero_walk_up
+2.30 BSTeleport 2100 -3000 190 0
+3.10 BSGroundMark 1
+3.15 BSDrive 0.4 0 0 4.30
+5.95 BSGroundExpect hero gap_max 0 2
+6.00 BSGroundExpect hero under_max -50 2
+6.05 BSGroundExpect hero short_max 0 3
+6.10 BSGroundExpect hero settle_max 0 0.05
+6.15 BSStop
+# ---- the hero runs up, slower on a climb on
+6.40 BSGroundShotOver 6 4 comb_hero_run_up
+6.50 BSTeleport 2100 -3000 190 0
+7.30 BSGroundMark 1
+7.35 BSDrive 1 0 0 2.80
+8.65 BSGroundExpect hero gap_max 0 2
+8.70 BSGroundExpect hero under_max -50 2
+8.75 BSGroundExpect hero short_max 0 3
+8.80 BSGroundExpect hero settle_max 0 0.05
+8.85 BSStop
+# ---- the hero runs up, slower on a climb off
+9.10 BSGroundClimb 0
+9.20 BSGroundShotOver 6 4 comb_hero_run_up_noclimb
+9.30 BSTeleport 2100 -3000 190 0
+10.10 BSGroundMark 1
+10.15 BSDrive 1 0 0 2.80
+11.45 BSGroundExpect hero gap_max 0 2
+11.50 BSGroundExpect hero under_max -50 2
+11.55 BSStop
+11.80 BSGroundClimb 1
+# ---- the hero walks down
+11.90 BSGroundShotOver 2 4 comb_hero_walk_down
+12.00 BSTeleport 2900 -3000 650 180
+12.80 BSGroundMark 1
+12.85 BSDrive 0.4 0 0 4.30
+15.65 BSGroundExpect hero gap_max 0 2
+15.70 BSGroundExpect hero under_max -50 2
+15.75 BSStop
+# ---- the riding horse: walk up, trot up, walk down
+16.00 BSGroundMark 0
+16.10 BSTeleport 1500 -3000 100 0
+16.60 BSMount RidingHorse
+20.60 BSSwayCam 90 620 130 110
+20.70 BSGroundShotOver 6 4 comb_horse_walk_up
+20.80 BSTeleport 2150 -3000 245 0
+21.60 BSGroundMark 1
+21.65 BSDrive 0.15 0 0 5.30
+25.45 BSGroundExpect mount gap_max 0 2
+25.50 BSGroundExpect mount under_max -50 2
+25.55 BSGroundExpect mount short_max 0 3
+25.60 BSGroundExpect mount settle_max 0 0.05
+25.65 BSStop
+25.90 BSGroundShotOver 6 4 comb_horse_trot_up
+26.00 BSTeleport 2150 -3000 245 0
+26.80 BSGroundMark 1
+26.85 BSDrive 0.36 0 0 3.10
+28.45 BSGroundExpect mount gap_max 0 2
+28.50 BSGroundExpect mount under_max -50 2
+28.55 BSGroundExpect mount short_max 0 3
+28.60 BSGroundExpect mount settle_max 0 0.05
+28.65 BSStop
+28.90 BSGroundShotOver 6 4 comb_horse_walk_down
+29.00 BSTeleport 2900 -3000 680 180
+29.80 BSGroundMark 1
+29.85 BSDrive 0.15 0 0 5.30
+33.65 BSGroundExpect mount gap_max 0 2
+33.70 BSGroundExpect mount under_max -50 2
+33.75 BSGroundExpect mount short_max 0 3
+33.80 BSGroundExpect mount settle_max 0 0.05
+33.85 BSStop
+# ---- variants on the horse (still mounted): held as soon as low going up (place_speed 2000); the tread taken in one frame
+34.10 BSGroundSet place_speed_cm_s 2000
+34.20 BSGroundShotOver 6 3 comb_horse_walk_up_hold
+34.30 BSTeleport 2150 -3000 245 0
+35.10 BSGroundMark 1
+35.15 BSDrive 0.15 0 0 5.30
+38.95 BSGroundExpect mount gap_max 0 2
+39.00 BSGroundExpect mount under_max -50 2
+39.05 BSGroundExpect mount short_max 0 3
+39.10 BSGroundExpect mount settle_max 0 0.05
+39.15 BSStop
+39.50 BSTeleport 2150 -3000 245 0
+40.30 BSGroundMark 1
+40.35 BSDrive 0.36 0 0 3.10
+41.95 BSGroundExpect mount gap_max 0 2
+42.00 BSGroundExpect mount under_max -50 2
+42.05 BSGroundExpect mount short_max 0 3
+42.10 BSStop
+42.30 BSGroundSet place_speed_cm_s 45
+42.40 BSGroundSet foot_up_seconds 0.004
+42.50 BSTeleport 2150 -3000 245 0
+43.30 BSGroundMark 1
+43.35 BSDrive 0.36 0 0 3.10
+44.95 BSGroundExpect mount gap_max 0 2
+45.00 BSGroundExpect mount under_max -50 2
+45.05 BSGroundExpect mount short_max 0 3
+45.10 BSStop
+45.30 BSGroundSet foot_up_seconds 0.02
+# ---- the same two variants for the hero's run up
+45.40 BSDismount
+47.40 BSSwayCam 90 420 100 90
+47.50 BSGroundSet place_speed_cm_s 2000
+47.60 BSGroundShotOver 6 3 comb_hero_run_up_hold
+47.70 BSTeleport 2100 -3000 190 0
+48.50 BSGroundMark 1
+48.55 BSDrive 1 0 0 2.80
+49.85 BSGroundExpect hero gap_max 0 2
+49.90 BSGroundExpect hero under_max -50 2
+49.95 BSGroundExpect hero short_max 0 3
+50.00 BSStop
+50.20 BSGroundSet place_speed_cm_s 45
+50.30 BSGroundSet foot_up_seconds 0.004
+50.40 BSTeleport 2100 -3000 190 0
+51.20 BSGroundMark 1
+51.25 BSDrive 1 0 0 2.80
+52.55 BSGroundExpect hero gap_max 0 2
+52.60 BSGroundExpect hero under_max -50 2
+52.65 BSGroundExpect hero short_max 0 3
+52.70 BSStop
+52.90 BSGroundSet foot_up_seconds 0.02
+# ---- real steps of 15 by 30 (the feet find them by traces): the hero walks up, then the horse
+53.00 BSGroundStair 2000 -4200 0 0 30 15 30 500 0
+53.50 BSGroundShotOver 4 4 comb_hero_real_steps
+53.60 BSTeleport 1800 -4200 100 0
+54.40 BSGroundMark 1
+54.45 BSDrive 0.4 0 0 5.00
+57.95 BSGroundExpect hero gap_max 0 2
+58.00 BSGroundExpect hero under_max -50 2
+58.05 BSGroundExpect hero settle_max 0 0.05
+58.10 BSStop
+# ---- and stands on the real steps: the feet where the clips carry them after the stop
+58.90 BSGroundShotOver 4 2 comb_hero_real_steps_stand
+58.95 BSGroundMark 1
+60.00 BSGroundExpect hero gap_max 0 2
+60.05 BSGroundExpect hero under_max -50 2
+60.40 BSGroundMark 0
+60.50 BSMount RidingHorse
+62.60 BSSwayCam 90 620 130 110
+62.70 BSGroundShotOver 4 4 comb_horse_real_steps
+62.80 BSTeleport 1800 -4200 130 0
+63.60 BSGroundMark 1
+63.65 BSDrive 0.15 0 0 6.00
+68.15 BSGroundExpect mount gap_max 0 2
+68.20 BSGroundExpect mount under_max -50 2
+68.25 BSGroundExpect mount settle_max 0 0.05
+68.30 BSStop
+68.60 BSGroundMark 0
+# ---- GROUND7 (the reviewer's findings, 22 Nov). A turn on the spot on the told flight, the horse then the hero:
+# jump_max is a planted foot's farthest way up or down from one frame to the next (a foot that changes its tread).
+68.70 BSSwayCam 90 620 130 110
+68.75 BSGroundShotOver 6 3 comb_pivot_horse
+68.80 BSTeleport 2150 -3000 245 0
+69.60 BSDrive 0.15 0 0 2.50
+72.20 BSStop
+73.20 BSGroundMark 1
+73.25 BSDrive 0 0 1 2.60
+73.85 shot comb_pivotstrip_horse_1
+74.45 shot comb_pivotstrip_horse_2
+75.05 shot comb_pivotstrip_horse_3
+75.75 BSGroundExpect mount jump_max 0 5
+75.80 BSGroundExpect mount gap_max 0 2
+75.85 BSGroundExpect mount under_max -50 2
+75.90 BSStop
+76.00 BSGroundMark 0
+76.10 BSDismount
+78.30 BSSwayCam 90 420 100 90
+78.40 BSGroundShotOver 6 3 comb_pivot_hero
+78.50 BSTeleport 2100 -3000 190 0
+79.30 BSDrive 0.4 0 0 2.50
+81.90 BSStop
+82.90 BSGroundMark 1
+82.95 BSDrive 0 0 1 2.60
+83.55 shot comb_pivotstrip_hero_1
+84.15 shot comb_pivotstrip_hero_2
+84.75 shot comb_pivotstrip_hero_3
+85.45 BSGroundExpect hero jump_max 0 5
+85.50 BSGroundExpect hero gap_max 0 2
+85.55 BSGroundExpect hero under_max -50 2
+85.60 BSStop
+85.70 BSGroundMark 0
+# ---- a stop on the real steps, measured from a tenth of a second BEFORE the stop (the 0.85 s after it were not
+# measured until now), three stops at other places of the stride; first with GROUND7's mends off (comb7 0), then on
+86.00 BSGroundSet comb7 0
+86.05 BSGroundShotOver 4 3 comb_stop_before
+86.10 BSTeleport 1800 -4200 100 0
+86.90 BSDrive 0.4 0 0 5.00
+89.40 BSGroundMark 1
+89.50 BSStop
+91.60 BSGroundExpect hero gap_max 0 2
+91.65 BSGroundExpect hero under_max -50 2
+91.70 BSGroundExpect hero settle_max 0 0.05
+91.80 BSGroundMark 0
+91.90 BSTeleport 1800 -4200 100 0
+92.70 BSDrive 0.4 0 0 5.00
+95.50 BSGroundMark 1
+95.60 BSStop
+97.70 BSGroundExpect hero gap_max 0 2
+97.75 BSGroundExpect hero under_max -50 2
+97.80 BSGroundExpect hero settle_max 0 0.05
+97.90 BSGroundMark 0
+98.00 BSTeleport 1800 -4200 100 0
+98.80 BSDrive 0.4 0 0 5.00
+101.90 BSGroundMark 1
+102.00 BSStop
+104.10 BSGroundExpect hero gap_max 0 2
+104.15 BSGroundExpect hero under_max -50 2
+104.20 BSGroundExpect hero settle_max 0 0.05
+104.30 BSGroundMark 0
+104.40 BSGroundSet comb7 1
+104.45 BSGroundShotOver 4 3 comb_stop_after
+104.50 BSTeleport 1800 -4200 100 0
+105.30 BSDrive 0.4 0 0 5.00
+107.80 BSGroundMark 1
+107.90 BSStop
+110.00 BSGroundExpect hero gap_max 0 2
+110.05 BSGroundExpect hero under_max -50 2
+110.10 BSGroundExpect hero settle_max 0 0.05
+110.20 BSGroundMark 0
+110.30 BSTeleport 1800 -4200 100 0
+111.10 BSDrive 0.4 0 0 5.00
+113.90 BSGroundMark 1
+114.00 BSStop
+116.10 BSGroundExpect hero gap_max 0 2
+116.15 BSGroundExpect hero under_max -50 2
+116.20 BSGroundExpect hero settle_max 0 0.05
+116.30 BSGroundMark 0
+116.40 BSTeleport 1800 -4200 100 0
+117.20 BSDrive 0.4 0 0 5.00
+120.30 BSGroundMark 1
+120.40 BSStop
+122.50 BSGroundExpect hero gap_max 0 2
+122.55 BSGroundExpect hero under_max -50 2
+122.60 BSGroundExpect hero settle_max 0 0.05
+122.70 BSGroundMark 0
+# ---- the pictures' hold has given the world its time back
+# ---- the horse's turn on the spot on the told flight once more with GROUND7's mends off (the block at 68.70 is
+# "after": a dragged place's tread read under the hoof itself; this one is "before": 30 cm on 5.7 percent)
+122.80 BSGroundSet comb7 0
+122.85 BSGroundShotOver 6 3 comb_pivot_horse_before
+122.90 BSMount RidingHorse
+125.00 BSSwayCam 90 620 130 110
+125.10 BSTeleport 2150 -3000 245 0
+125.90 BSDrive 0.15 0 0 2.50
+128.50 BSStop
+129.50 BSGroundMark 1
+129.55 BSDrive 0 0 1 2.60
+132.05 BSGroundExpect mount jump_max 0 5
+132.10 BSGroundExpect mount gap_max 0 2
+132.15 BSGroundExpect mount under_max -50 2
+132.20 BSStop
+132.30 BSGroundMark 0
+132.40 BSGroundSet comb7 1
+# ---- the pictures' hold has given the world its time back
+132.50 BSGroundShotOver 0 0 off
+132.70 BSGroundTime
+132.90 quit

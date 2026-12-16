@@ -1,0 +1,85 @@
+# Home Before Dark's danger and the titles shown (server-004 part 7, 30 Nov 2026), on the zone.
+#   A. The lamb is found at the Low Wood and follows. Put among the Driftstones of the South Field (a test's hand: the
+#      hero and the lamb are set there, as if he had led her through), the Driftstones go for her. When she dies the
+#      quest is at its first step again, the screen says so, and another lamb is at the wood: found again, she follows.
+#   B. A title earned (The Long Look's "of the Long Look") is shown with the hero's name: on his name plate and at the
+#      head of the character window.
+#   C. After The Glide Home the name is "Saelis the Windborne"; the people of the square greet him by it, and so do the
+#      AI players there.
+# What to keep: every Expect line ("yes"); "died while it was led"; the people's greeting with the title in it.
+# TEST COMMANDS a player does not have: BSQuestStart, BSQuestGoto, BSQuestLedHere, BSCombatSpawn, BSAITeleportXY, BSCombatLevel,
+# BSQuestFinish, BSQuestDone, BSNpcGoto, BSAIGreet.
+# About 150 seconds of game time, 7 pictures (Saved/Tests/quests_lamb_titles_*.png).
+# Run (PowerShell): python Tools/run_batch.py --name lamb --test quests_lamb_titles --zone --timeout 600 --keep "Expect.*: |died|greeted as|Windborne"
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.1 BSNpcLog 1
+1.2 BSCombatLog 1
+# A. The lamb among the Driftstones.
+1.5 BSCombatLevel 10
+2.0 BSQuestStart home_before_dark
+2.5 BSQuestGoto cr_lost_lamb 1 150 0
+5.5 BSQuestUse
+6.5 BSQuestExpectCount home_before_dark o1 1
+6.6 BSQuestExpectLed cr_lost_lamb 1 1
+7.0 BSAITeleportXY -146250 87500
+11.0 BSQuestLedHere cr_lost_lamb 300
+11.5 BSQuestExpectLed cr_lost_lamb 1 1
+# The field's three Driftstones stroll over a round of 90 m: one more is put 7 m ahead (a test's hand), the lamb between.
+11.8 BSCombatSpawn cr_driftstone 700 0
+13.5 shot quests_lamb_titles_01_the_driftstones_go_for_her
+20.0 shot quests_lamb_titles_02_the_lamb_is_lost
+45.0 BSQuestExpectLed cr_lost_lamb 0 0
+45.2 BSQuestExpectCount home_before_dark o1 0
+45.3 BSQuestExpect home_before_dark active
+# Another lamb is at the wood: found again, she follows.
+46.0 BSQuestGoto cr_lost_lamb 1 150 0
+62.0 BSQuestGoto cr_lost_lamb 1 150 0
+64.0 BSQuestExpectAt -141000 97500 12
+64.5 BSQuestUse
+65.5 BSQuestExpectCount home_before_dark o1 1
+65.6 BSQuestExpectLed cr_lost_lamb 1 1
+66.0 shot quests_lamb_titles_03_found_again_at_the_wood
+# B. A title on the name plate and in the character window.
+67.0 BSQuestReset
+67.5 BSUIOwnPlate 1
+68.0 BSUIExpect ownplate Saelis
+68.1 BSUIExpect sheetname Saelis
+68.5 BSQuestStart the_long_look
+68.8 BSQuestFinish the_long_look
+69.0 BSNpcGoto ilyra 250
+72.0 BSNpcTalk ilyra
+73.0 BSQuestComplete 0
+74.0 BSQuestExpectTitles 1
+74.5 BSUIExpect ownplate Saelis_of_the_Long_Look
+74.6 BSUIExpect sheetname Saelis_of_the_Long_Look
+75.0 BSUIWindow character 1
+77.0 shot quests_lamb_titles_04_the_title_with_the_name
+77.5 BSUIWindow character 0
+# C. After The Glide Home: the Windborne, and the square greets him by it.
+78.0 BSQuestDone first_wind
+78.5 BSQuestStart the_glide_home
+78.8 BSQuestFinish the_glide_home
+79.0 BSNpcGoto maera 250
+82.0 BSNpcTalk maera
+83.0 BSQuestComplete 0
+84.0 BSQuestExpectTitles 2
+84.2 BSQuestExpectWorld player_flew_home 1
+85.5 BSUIExpect ownplate Saelis_the_Windborne
+85.6 BSUIExpect sheetname Saelis_the_Windborne
+86.0 BSNpcBye 0
+86.5 shot quests_lamb_titles_05_the_windborne
+87.0 BSNpcGoto ossenka 250
+90.0 BSNpcTalk ossenka
+91.5 shot quests_lamb_titles_06_the_square_greets_him_by_it
+92.0 BSNpcBye 0
+93.0 BSNpcGoto maera 400
+96.0 BSAIGreet Saelis_the_Windborne
+100.0 shot quests_lamb_titles_07_an_ai_player_greets_him
+101.0 BSNpcStatus
+# After a reset no title is left: the plate and the sheet read the bare name, and an AI player greets him by it.
+102.0 BSQuestReset
+104.0 BSUIExpect ownplate Saelis
+104.2 BSUIExpect sheetname Saelis
+104.5 BSAIGreet the_Windborne 1
+106.0 quit

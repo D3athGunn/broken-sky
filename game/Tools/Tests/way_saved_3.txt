@@ -1,0 +1,16 @@
+# A hero's way about, saved by the realm server (piece U): a later visit. He dies and stands again, which shows where; he dies
+# at the same spot and leaves before he stands up: his record has the place where he would have stood.
+2.0 EnableCheats
+8.0 BSNetSee alive who=self
+9.0 BSNetPlace 20000 -20000 ground 0
+16.0 BSNetHurt self 1000000
+18.0 BSNetUnit fallen_first self dead=1
+20.0 BSCombatRelease
+27.0 BSNetSee stands_again who=self
+27.1 BSNetUnit risen self dead=0
+28.0 BSNetPlace 20000 -20000 ground 0
+34.0 BSNetSee where_he_falls who=self
+35.0 BSNetHurt self 1000000
+38.0 BSNetUnit fallen self dead=1
+# He leaves the realm by himself: everything above has been looked at, however slow the machine is.
+40.0 open /Engine/Maps/Entry

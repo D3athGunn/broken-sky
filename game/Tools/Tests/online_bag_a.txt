@@ -1,0 +1,155 @@
+# Online, stage 3, part 2: the bag, traders and trainers on the server (task online-003). The FIRST client's script
+# (Saelis, mage); the second (online_bag_b.txt, Vaenor, knight) does his own trade once this one's part has ended, while
+# this client stays, so that each check is made by the client that acts (each counts its own time from its own start).
+# Played by Tools/Online/run_online.ps1 (it needs a server and the other client):
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_bag -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_bag -Headless -Lag 200 -Loss 5
+# Every hero's bag is the server's: the player's own window shows what the server sends back, and his requests are
+# numbered (bagdone: the last the server dealt with). The snapshots (BSNetSee) say on the server and both clients what
+# shows of each hero's gear (gear_<place>, the same on all three), and on the server and his own client his bag
+# (silver, slots, bag, waiting, worn, taught; another client has na there: it is not told).
+# At Ossenka's stall in Dawnglade's market row: the server gives Saelis 38 silver (a test's gift); he buys three road
+# biscuits (35 left) and a traveller's pack (17), opens the pack (48 slots), moves the biscuits from slot 0 to 5, sells
+# one back (18), buys two mending draughts (10), is hurt by a test's blow and drinks one; the second asked for by a
+# cheat in the same minute is refused (its 60 s wait is the server's). Cheats at the stall, each refused and nothing
+# changed: a count past any purse and five packs (TooPoor: the price is reckoned in a wider number), a person who is no trader
+# (NotAVendor), a sale from an empty slot (Empty), a cloak Ossenka does not sell (NotSold), a sale with no count
+# (NoSuchItem: a request names how many, the whole stack as his window shows it), and a draught drunk from a slot that
+# holds biscuits (Changed: a request says what the window showed in the slot; refused quietly). From the stall he asks
+# Orelle, 80 m off, for a cloak of madder red: TooFar. At Orelle's he buys it (8 silver: 2 left) and puts it on: all
+# three machines show it on his back. Saelis takes it off and throws it away. (The gift was 40 silver while he bought
+# the Dawnglade tabard there, at 10; the armour's swap, in main on 9 Dec 2026, took the tabard out of her wares, and a
+# gift of 40 would leave him 4 after the cloak, enough for a third lesson of Vorzen's, Rune Bolt's rank 2 at 3 silver.)
+# In the yard, the server makes him level 4 and Vorzen teaches him all he can (Rune Ring, Stonehold), and his window
+# says so, once for each (heard.unit.learned, and one count for each lesson's own name);
+# a lesson he knows already is refused; Haathek, the knight's trainer, is too far from where he stands, and when he
+# stands by her she teaches another class. Then cheats with the bag's numbers: a slot that does not exist, more than a
+# stack holds, a place where nothing is worn, a request with no number, one with a number the server dealt with, and one
+# numbered more than 1000 past the last it dealt with (bag.number_far).
+# Afterwards Vaenor buys and puts on a cloak of his own (ochre) by Orelle's stall, and Saelis's window shows it on him
+# (_b.txt).
+# Last, the request limit (BSNetLimit 0.5: one request in two seconds): of three requests numbered 300, 301 and 302 the
+# server takes the first (a slot that does not exist: refused) and its limit drops the other two, whose numbers it
+# deals with all the same (bag.over_limit=2, bagdone=302), so his window does not wait for them for good; with the
+# limit off again a plain request of his own bag (a biscuit thrown away) is numbered 303 and done.
+# A step that changes what a snapshot shows comes 2 s after it, so that it waits until every client has written it.
+# What a pass needs: run_online.ps1's PASS (every BSNetExpect yes, every BSNetSee line the same on the server and both
+# clients, his bag the same on the server and his own client and na on the other).
+2.00 EnableCheats
+3.00 BSNetWatch 0
+21.00 BSNetPlace -136340 53543 ground 42
+21.30 BSNetPlaceOther -136400 53900 ground 0
+22.00 BSLook 42 -12
+22.20 BSNetWatchOther 1 700 160 26
+26.00 BSNetSee g_start who=Saelis silver=0 bagdone=0 slots=20 bag=none waiting=none gear_back=none taught=none
+26.50 BSNetSee g_b_start who=Vaenor silver=0 bagdone=0 slots=20 bag=none gear_back=none
+28.50 BSNetGive silver 38
+30.50 BSNetSee g_silver who=Saelis silver=38 bagdone=0
+32.50 BSVendorBuy npc_ossenka it_road_biscuit 3
+34.50 BSNetSee g_bought who=Saelis silver=35 bagdone=1 bag=0:it_road_biscuit*3
+36.50 BSVendorBuy npc_ossenka it_travellers_pack 1
+38.50 BSNetSee g_pack_bought who=Saelis silver=17 bagdone=2 bag=0:it_road_biscuit*3,1:it_travellers_pack*1
+40.50 BSBagUseSlot 1
+42.50 BSNetSee g_pack_open who=Saelis slots=48 bagdone=3 bag=0:it_road_biscuit*3
+43.00 BSUIWindow bag 1
+43.60 BSNetShot online_bag_01_bag_open
+44.20 BSUIWindow bag 0
+44.50 BSBagMove 0 5
+46.50 BSNetSee g_moved who=Saelis bagdone=4 bag=5:it_road_biscuit*3
+48.50 BSVendorSell npc_ossenka it_road_biscuit 1
+50.50 BSNetSee g_sold who=Saelis silver=18 bagdone=5 bag=5:it_road_biscuit*2
+52.50 BSVendorBuy npc_ossenka it_minor_mending_draught 2
+54.50 BSNetSee g_draughts who=Saelis silver=10 bagdone=6 bag=0:it_minor_mending_draught*2,5:it_road_biscuit*2
+56.50 BSNetHurt self 60
+58.00 BSBagUseSlot 0
+60.00 BSNetSee g_drunk who=Saelis bagdone=7 bag=0:it_minor_mending_draught*1,5:it_road_biscuit*2
+62.00 BSNetAsk bag.use 1 100 0 n:it_minor_mending_draught
+63.50 BSNetRequests g_trade_server trade.buy_done=3 trade.sell_done=1 bag.use_done=2 bag.move_done=1 bag.use_refused=1 bag.refused_OnCooldown=1 bag.unnumbered=0 bag.number_old=0
+64.00 BSNetAsk trade.buy 1 101 2147483647 n:npc_ossenka n:it_travellers_pack
+64.50 BSNetAsk trade.buy 1 102 5 n:npc_ossenka n:it_travellers_pack
+65.00 BSNetAsk trade.buy 1 103 1 n:npc_vorzen n:it_road_biscuit
+65.50 BSNetAsk trade.sell 1 104 9 1 n:npc_ossenka
+66.00 BSNetAsk trade.buy 1 105 1 n:npc_ossenka n:it_madder_cloak
+66.25 BSNetAsk trade.sell 1 106 5 n:npc_ossenka n:it_road_biscuit
+66.50 BSNetAsk bag.use 1 107 5 n:it_minor_mending_draught
+68.00 BSVendorBuy npc_orelle it_madder_cloak 1
+69.20 BSNetShot online_bag_02_too_far
+70.00 BSNetRequests g_cheats_server bag.refused_BagFull=0 bag.refused_TooPoor=2 bag.refused_NotAVendor=1 bag.refused_Empty=1 bag.refused_NotSold=1 bag.refused_TooFar=1 bag.refused_NoSuchItem=1 bag.refused_Changed=1 trade.buy_done=3 trade.buy_refused=5 trade.sell_refused=2 bag.use_refused=2
+70.20 BSNetSent g_cheats_heard heard.bag.refused_OnCooldown=1 heard.bag.refused_TooPoor=2 heard.bag.refused_NotAVendor=1 heard.bag.refused_Empty=1 heard.bag.refused_NotSold=1 heard.bag.refused_TooFar=1 heard.bag.refused_NoSuchItem=1 heard.bag.refused_Changed=1 trade.buy=8 trade.sell=3
+70.50 BSNetSee g_cheats who=Saelis silver=10 bagdone=108 bag=0:it_minor_mending_draught*1,5:it_road_biscuit*2
+72.50 BSNetPlace -143900 53900 ground 225
+72.80 BSNetPlaceOther -143590 54000 ground 225
+74.50 BSVendorBuy npc_orelle it_madder_cloak 1
+76.50 BSNetSee g_cloak_bought who=Saelis silver=2 bagdone=109 bag=0:it_minor_mending_draught*1,1:it_madder_cloak*1,5:it_road_biscuit*2
+78.50 BSBagUseSlot 1
+80.50 BSNetSee g_cloak_worn who=Saelis bagdone=110 gear_back=it_madder_cloak bag=0:it_minor_mending_draught*1,5:it_road_biscuit*2
+81.20 BSNetShot online_bag_03_cloak_worn
+82.50 BSBagUnequip back
+84.50 BSNetSee g_cloak_off who=Saelis bagdone=111 gear_back=none bag=0:it_minor_mending_draught*1,1:it_madder_cloak*1,5:it_road_biscuit*2
+86.50 BSBagDrop 1 1
+88.50 BSNetSee g_dropped who=Saelis bagdone=112 gear_back=none bag=0:it_minor_mending_draught*1,5:it_road_biscuit*2
+90.50 BSNetPlace -144400 59300 ground 90
+90.80 BSNetPlaceOther -144300 59100 ground 90
+92.50 BSNetGive level 4
+94.50 BSNetSee g_level who=Saelis level=4 taught=none
+96.50 BSTrainerLearn npc_vorzen all
+98.50 BSNetSee g_learned who=Saelis level=4 bagdone=113 taught=sk_rune_ring+sk_stonehold
+100.50 BSNetAsk trainer.learn 1 200 n:npc_vorzen n:sk_rune_ring
+101.00 BSNetAsk trainer.learn 1 201 n:npc_haathek
+101.50 BSNetPlace -146500 59200 ground 90
+103.50 BSNetAsk trainer.learn 1 202 n:npc_haathek
+104.00 BSNetAsk bag.move 1 203 999 0
+104.50 BSNetAsk bag.drop 1 204 5 999 n:it_road_biscuit
+105.00 BSNetAsk bag.unequip 1 205 77 -1
+105.50 BSNetAsk bag.use 1 0 5 n:it_road_biscuit
+106.00 BSNetAsk bag.use 1 150 5 n:it_road_biscuit
+106.25 BSNetAsk bag.use 1 9999 5 n:it_road_biscuit
+108.00 BSNetRequests g_lessons_server trainer.learn_done=1 trainer.learn_refused=3 bag.refused_AlreadyKnown=1 bag.refused_TooFar=2 bag.refused_OtherClass=1 bag.refused_Empty=4 bag.unnumbered=1 bag.number_old=1 bag.number_far=1
+108.20 BSNetSent g_lessons_heard heard.unit.learned=2 heard.unit.learned.sk_rune_ring=1 heard.unit.learned.sk_stonehold=1 heard.bag.refused_AlreadyKnown=1 heard.bag.refused_TooFar=1 heard.bag.refused_OtherClass=1 heard.bag.refused_Empty=3 trainer.learn=4
+108.50 BSNetSee g_end who=Saelis level=4 bagdone=205 gear_back=none silver=2 bag=0:it_minor_mending_draught*1,5:it_road_biscuit*2 taught=sk_rune_ring+sk_stonehold
+140.00 BSNetLimit 0.5
+141.00 BSNetAsk bag.move 1 300 999 0
+141.05 BSNetAsk bag.move 1 301 999 0
+141.10 BSNetAsk bag.move 1 302 999 0
+143.00 BSNetLimit
+144.00 BSNetRequests g_limit_server bag.over_limit=2
+144.50 BSNetSee g_limit who=Saelis bagdone=302 bag=0:it_minor_mending_draught*1,5:it_road_biscuit*2
+146.00 BSBagDrop 5 1
+148.00 BSNetSee g_after_limit who=Saelis bagdone=303 bag=0:it_minor_mending_draught*1,5:it_road_biscuit*1
+# From the action bar (piece EE, 14 Dec 2026): the keys of the places 11 and 12. A draught's key pressed twice at once and a
+# biscuit's key held for a second and a half each use one thing, the number on the bar follows the server's answer, and
+# the draught drunk again in the same minute is refused in his own window and never asked. Then a biscuit, which has no
+# waiting time of its own: used twice in one frame, before any answer can have come, it is asked for once and one is eaten.
+149.00 BSNetGive it_minor_mending_draught 1
+149.20 BSNetGive it_road_biscuit 2
+149.40 BSUIBarPutSkill it_road_biscuit 11
+149.50 BSUIBarPutSkill it_minor_mending_draught 12
+151.50 BSNetSee g_bar_before who=Saelis bagdone=303 bag=0:it_minor_mending_draught*2,5:it_road_biscuit*3
+151.60 BSUIBarExpect count.11 3
+151.70 BSUIBarExpect count.12 2
+152.00 BSNetHurt self 70
+153.00 BSUIBarHealthMark
+153.40 BSNetSent g_bar_zero
+153.50 BSUIKey Equals
+153.55 BSUIKey Equals
+156.00 BSNetSee g_bar_drunk who=Saelis bagdone=304 bag=0:it_minor_mending_draught*1,5:it_road_biscuit*3
+156.10 BSUIBarExpect count.12 1
+156.20 BSUIBarExpect cooldown.12 yes
+156.30 BSUIBarExpect healthrose yes
+156.40 BSNetSent g_bar_twice bag.use=1
+157.00 BSUIKey Equals
+157.50 BSNetSent g_bar_rests bag.use=0
+158.00 BSNetHurt self 50
+170.00 BSUIKeyDown Hyphen
+171.50 BSUIKeyUp Hyphen
+174.00 BSNetSee g_bar_eaten who=Saelis bagdone=305 bag=0:it_minor_mending_draught*1,5:it_road_biscuit*2
+174.10 BSUIBarExpect count.11 2
+174.20 BSUIBarExpect count.12 1
+174.30 BSNetSent g_bar_held bag.use=1
+175.00 BSNetHurt self 120
+188.00 BSBagUseSlot 5 Done
+188.00 BSBagUseSlot 5 Busy
+191.00 BSNetSee g_bar_two_bites who=Saelis bagdone=306 bag=0:it_minor_mending_draught*1,5:it_road_biscuit*1
+191.10 BSUIBarExpect count.11 1
+191.20 BSNetSent g_bar_one_ask bag.use=1
+193.00 quit

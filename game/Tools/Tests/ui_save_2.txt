@@ -1,0 +1,62 @@
+# Run: pwsh -Command "& Tools/run_game.ps1 -Test Tools/Tests/ui_save_2.txt -Width 1920 -Height 1080 -Extra '-BSTitle','-BSSaveSlot=Test_ui_save'"
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui_save
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+2.0 BSUIState
+2.2 BSSaveExpect continue lit
+2.3 BSUIExpect titlebody saved
+2.35 BSUIExpect body dark_elf_man_cl_skirmisher
+2.4 shot ui_save_2_01_title_names_the_hero
+# Continue.
+3.2 BSUIClick title.login 0.5 0.349
+4.2 BSWhere
+4.3 BSUIState
+4.4 BSSaveExpect name Vaenor
+4.5 BSSaveExpect race dark_elf
+4.6 BSSaveExpect sex m
+4.7 BSSaveExpect class cl_skirmisher
+4.8 BSSaveExpect level 3
+4.9 BSSaveExpect mounted 0
+5.0 BSSaveExpect item.it_boar_tusk 3
+5.1 BSSaveExpect item.it_emberwing_blade 1
+5.2 BSSaveExpect silver 12
+5.3 BSSaveExpect note.colour blue
+5.4 BSSaveExpect section.ui_help yes
+5.5 BSSaveExpect section.test yes
+# Where ui_save_1.txt left him: two seconds of walking west of 3000, -3000, on the mount.
+5.6 BSSaveExpectAt 1846 -3062 3
+5.7 BSSaveExpect yaw 180
+5.8 shot ui_save_2_02_continued
+6.6 BSUIKey B
+7.4 shot ui_save_2_03_bag_as_saved
+8.2 BSUIKey B
+8.4 BSUIKey C
+9.2 shot ui_save_2_04_character_as_saved
+10.0 BSUIKey C
+# Back to the title by the menu's third button: it saves him where he stands.
+10.4 BSUIKey Escape
+11.2 BSUIClick pause 0.5 0.554
+12.0 BSUIState
+12.2 BSSaveExpect continue lit
+12.3 BSUIExpect titlebody saved
+# A new hero beside him: an orc man (the fourth portrait), a Mender (the fourth class), named Oswin. Enter asks first.
+12.6 BSUIClick title.login 0.5 0.171
+13.0 BSUIExpect titlebody new
+13.2 BSUIClick create.panel 0.575 0.147
+13.6 BSUIClick create.panel 0.5 0.578
+14.0 BSUIType Oswin
+14.8 BSUIClick select.enter 0.5 0.5
+15.4 BSUIState
+15.6 shot ui_save_2_05_asked_before_replacing
+16.4 BSUIClick select.enter 0.5 0.5
+17.4 BSUIState
+17.5 BSSaveExpect name Oswin
+17.6 BSSaveExpect class cl_mender
+17.7 BSSaveExpect level 1
+17.8 BSSaveExpect item.it_boar_tusk 0
+17.9 BSSaveExpect silver 0
+18.0 BSSaveExpect note.colour (no such note)
+18.2 BSSaveDump
+18.4 shot ui_save_2_06_the_new_hero
+19.2 quit

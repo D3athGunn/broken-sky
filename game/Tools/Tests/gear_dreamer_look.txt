@@ -1,0 +1,28 @@
+# dreamer-001: a first look at Dabney Driftwell under the Falls Bridge (his pose, rags, sack and vapour) and the four
+# dreambloom patches, on the zone, with nothing of the interface. No checks: pictures only.
+# Run: python Tools/run_batch.py --name dreamer_look --test gear_dreamer_look --zone --timeout 600 --keep 'People|dabney|Dabney|dreambloom|Quests|rror'
+0.5 BSUIScale 1.0
+0.6 BSAIClear
+0.7 BSAIOnline 0
+0.9 BSCombatClass cl_knight
+1.0 BSCombatLevel 6
+1.2 BSNpcLog 1
+1.5 BSNpcGoto dabney 450
+4.0 BSUIShow all 0
+4.5 shot gear_dreamer_look_01_front
+5.0 BSCamBehind -25 40
+6.0 shot gear_dreamer_look_02_side
+6.5 BSCamBehind -40 -60
+7.5 shot gear_dreamer_look_03_other
+8.0 BSNpcGoto dabney 250
+9.5 BSCamBehind -30 25
+10.5 shot gear_dreamer_look_04_near
+11.0 BSQuestGoto ob_dreambloom 1 500 0
+14.0 shot gear_dreamer_look_05_patch_a
+14.5 BSQuestGoto ob_dreambloom 3 500 0
+17.5 shot gear_dreamer_look_06_patch_b
+18.0 BSQuestGoto ob_dreambloom 4 500 0
+21.0 shot gear_dreamer_look_07_patch_c
+21.5 BSQuestGoto ob_dreambloom 5 500 0
+24.5 shot gear_dreamer_look_08_patch_d
+25.0 quit

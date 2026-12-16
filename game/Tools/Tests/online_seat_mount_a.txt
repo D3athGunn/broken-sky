@@ -1,0 +1,300 @@
+# Online: a mount called from a seat, seen in both windows (light-seat-mount, lane light, 12 Dec 2026). The FIRST client's
+# script (Saelis); the other is online_seat_mount_b.txt. Both written by make_seat_mounts.py. Played by Tools/Online/run_online.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_seat_mount -Port 7800 -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_seat_mount -Port 7800 -Headless -Lag 200 -Loss 5
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_seat_mount -Port 7801      (two windows, under the GPU lock)
+# Until 12 Dec 2026 a hero who called his mount while he sat was sunk into it in his own window: the seat's end, a moment after
+# the mount had his body, wrote the body's place on foot to it in the saddle, stopped the clip of getting on, and left the
+# seat's lift on his body after the ride (Quests/BSQuestSeats.cpp, EndSeat).
+# First Saelis (an elf) sits on a bench and gets on each of the six mounts from it, rides and gets off; then Vaenor (an
+# orc) does. Before his rides Saelis calls the horse while the server's answer to his seat is still on its way, and once
+# calls a horse the server refuses (a fight has begun there, and his own client does not know it yet). Both machines look at the rider in every frame: his body on the mount's own place for a rider with the clip of
+# getting on (BSSeatWatchRide), and afterwards his body and his toes where they were before he sat (BSSeatExpectFeet).
+# What a pass needs: run_online.ps1's PASS (0 error lines).
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+21.00 BSNetStartTogether 2
+# ---- Saelis rides, the other looks on
+21.30 BSNetPlace -138412 51708 ground 0
+21.80 BSDrive 1 0 0 0.3
+# ---- Saelis: called while the server's answer is on its way
+23.80 BSNetPlace -138412 51708 ground 0
+24.40 BSNetPlace -138412 51708 ground 0
+24.80 BSLook 0 -14
+26.00 BSSeatRememberRest Saelis 1
+26.30 BSNetPlace -138060 51708 ground 0
+28.10 BSNetStartTogether 2
+28.40 BSSeatWatchRide Saelis 1.5 RidingHorse
+28.70 BSQuestUse
+28.80 BSSeatExpectPhase asked 8 RidingHorse
+34.30 BSQuestExpectSeated none
+34.40 BSNetSee easing_rides who=Saelis riding=1 mount=RidingHorse
+34.50 BSNetSeeWait easing_rides
+34.80 BSNetStartTogether 2
+35.10 BSDismount
+37.60 BSSeatExpectBody Saelis 8
+38.00 BSNetStartTogether 2
+38.30 BSNetPlace -138412 51708 ground 0
+39.00 BSNetPlace -138412 51708 ground 0
+41.40 BSSeatExpectFeet Saelis 8
+41.80 BSNetStartTogether 2
+# ---- Saelis: a mount the server refuses
+42.10 BSNetPlace -138412 51708 ground 0
+42.70 BSNetPlace -138412 51708 ground 0
+43.10 BSLook 0 -14
+44.30 BSSeatRememberRest Saelis 1
+44.60 BSNetPlace -138060 51708 ground 0
+46.40 BSNetStartTogether 2
+46.70 BSQuestUse
+52.70 BSQuestExpectSeated bench_2
+52.90 BSSeatWatchRide Saelis 0 RidingHorse
+53.00 BSNetHurt self 5
+53.01 BSMount RidingHorse
+55.01 BSQuestExpectSeated none
+55.11 BSNetRequests s_refused mount.refused_fight_Saelis=1
+55.21 BSNetSee refused_stands who=Saelis riding=0 mount=none mode=walking
+55.31 BSNetSeeWait refused_stands
+64.81 BSSeatExpectBody Saelis 8
+65.21 BSNetStartTogether 2
+65.51 BSNetPlace -138412 51708 ground 0
+66.21 BSNetPlace -138412 51708 ground 0
+68.61 BSSeatExpectFeet Saelis 8
+69.01 BSNetStartTogether 2
+# ---- RidingHorse
+69.31 BSNetPlace -138412 51708 ground 0
+69.91 BSNetPlace -138412 51708 ground 0
+70.31 BSLook 0 -14
+71.51 BSSeatRememberRest Saelis
+71.81 BSNetPlace -138060 51708 ground 0
+73.61 BSNetStartTogether 2
+73.91 BSQuestUse
+79.91 BSQuestExpectSeated bench_2
+80.41 BSNetStartTogether 2
+80.71 BSSeatWatchRide Saelis 2.5 RidingHorse
+81.21 BSMount RidingHorse
+83.21 BSNetShot online_seat_mount_s1_RidingHorse
+83.71 BSDrive 1 0 0 0.8
+85.91 BSNetSee s1_rides
+86.01 BSNetSeeWait s1_rides
+86.31 BSNetStartTogether 2
+86.61 BSDismount
+89.11 BSNetShot online_seat_mount_s1_off
+89.61 BSSeatExpectBody Saelis 8
+89.81 BSNetStartTogether 2
+90.11 BSNetPlace -138412 51708 ground 0
+90.81 BSNetPlace -138412 51708 ground 0
+93.21 BSSeatExpectFeet Saelis 8
+93.41 BSNetSee s1_off
+93.51 BSNetSeeWait s1_off
+93.81 BSNetStartTogether 2
+# ---- WhiteStag
+94.11 BSNetPlace -138412 51708 ground 0
+94.71 BSNetPlace -138412 51708 ground 0
+95.11 BSLook 0 -14
+96.31 BSSeatRememberRest Saelis
+96.61 BSNetPlace -138060 51708 ground 0
+98.41 BSNetStartTogether 2
+98.71 BSQuestUse
+104.71 BSQuestExpectSeated bench_2
+105.21 BSNetStartTogether 2
+105.51 BSSeatWatchRide Saelis 2.5 WhiteStag
+106.01 BSMount WhiteStag
+108.01 BSNetShot online_seat_mount_s2_WhiteStag
+108.51 BSDrive 1 0 0 0.8
+110.71 BSNetSee s2_rides
+110.81 BSNetSeeWait s2_rides
+111.11 BSNetStartTogether 2
+111.41 BSDismount
+113.91 BSSeatExpectBody Saelis 8
+114.11 BSNetStartTogether 2
+114.41 BSNetPlace -138412 51708 ground 0
+115.11 BSNetPlace -138412 51708 ground 0
+117.51 BSSeatExpectFeet Saelis 8
+117.71 BSNetSee s2_off
+117.81 BSNetSeeWait s2_off
+118.11 BSNetStartTogether 2
+# ---- WarBoar
+118.41 BSNetPlace -138412 51708 ground 0
+119.01 BSNetPlace -138412 51708 ground 0
+119.41 BSLook 0 -14
+120.61 BSSeatRememberRest Saelis
+120.91 BSNetPlace -138060 51708 ground 0
+122.71 BSNetStartTogether 2
+123.01 BSQuestUse
+129.01 BSQuestExpectSeated bench_2
+129.51 BSNetStartTogether 2
+129.81 BSSeatWatchRide Saelis 2.5 WarBoar
+130.31 BSMount WarBoar
+132.31 BSNetShot online_seat_mount_s3_WarBoar
+132.81 BSDrive 1 0 0 0.8
+135.01 BSNetSee s3_rides
+135.11 BSNetSeeWait s3_rides
+135.41 BSNetStartTogether 2
+135.71 BSDismount
+138.21 BSNetShot online_seat_mount_s3_off
+138.71 BSSeatExpectBody Saelis 8
+138.91 BSNetStartTogether 2
+139.21 BSNetPlace -138412 51708 ground 0
+139.91 BSNetPlace -138412 51708 ground 0
+142.31 BSSeatExpectFeet Saelis 8
+142.51 BSNetSee s3_off
+142.61 BSNetSeeWait s3_off
+142.91 BSNetStartTogether 2
+# ---- Wyrmling
+143.21 BSNetPlace -138412 51708 ground 0
+143.81 BSNetPlace -138412 51708 ground 0
+144.21 BSLook 0 -14
+145.41 BSSeatRememberRest Saelis
+145.71 BSNetPlace -138060 51708 ground 0
+147.51 BSNetStartTogether 2
+147.81 BSQuestUse
+153.81 BSQuestExpectSeated bench_2
+154.31 BSNetStartTogether 2
+154.61 BSSeatWatchRide Saelis 2.5 Wyrmling
+155.11 BSMount Wyrmling
+157.11 BSNetShot online_seat_mount_s4_Wyrmling
+157.61 BSDrive 1 0 0 0.8
+159.81 BSNetSee s4_rides
+159.91 BSNetSeeWait s4_rides
+160.21 BSNetStartTogether 2
+160.51 BSDismount
+163.01 BSSeatExpectBody Saelis 8
+163.21 BSNetStartTogether 2
+163.51 BSNetPlace -138412 51708 ground 0
+164.21 BSNetPlace -138412 51708 ground 0
+166.61 BSSeatExpectFeet Saelis 8
+166.81 BSNetSee s4_off
+166.91 BSNetSeeWait s4_off
+167.21 BSNetStartTogether 2
+# ---- DuskLizard
+167.51 BSNetPlace -138412 51708 ground 0
+168.11 BSNetPlace -138412 51708 ground 0
+168.51 BSLook 0 -14
+169.71 BSSeatRememberRest Saelis
+170.01 BSNetPlace -138060 51708 ground 0
+171.81 BSNetStartTogether 2
+172.11 BSQuestUse
+178.11 BSQuestExpectSeated bench_2
+178.61 BSNetStartTogether 2
+178.91 BSSeatWatchRide Saelis 2.5 DuskLizard
+179.41 BSMount DuskLizard
+181.41 BSNetShot online_seat_mount_s5_DuskLizard
+181.91 BSDrive 1 0 0 0.8
+184.11 BSNetSee s5_rides
+184.21 BSNetSeeWait s5_rides
+184.51 BSNetStartTogether 2
+184.81 BSDismount
+187.31 BSSeatExpectBody Saelis 8
+187.51 BSNetStartTogether 2
+187.81 BSNetPlace -138412 51708 ground 0
+188.51 BSNetPlace -138412 51708 ground 0
+190.91 BSSeatExpectFeet Saelis 8
+191.11 BSNetSee s5_off
+191.21 BSNetSeeWait s5_off
+191.51 BSNetStartTogether 2
+# ---- RiftStrider
+191.81 BSNetPlace -138412 51708 ground 0
+192.41 BSNetPlace -138412 51708 ground 0
+192.81 BSLook 0 -14
+194.01 BSSeatRememberRest Saelis
+194.31 BSNetPlace -138060 51708 ground 0
+196.11 BSNetStartTogether 2
+196.41 BSQuestUse
+202.41 BSQuestExpectSeated bench_2
+202.91 BSNetStartTogether 2
+203.21 BSSeatWatchRide Saelis 2.5 RiftStrider
+203.71 BSMount RiftStrider
+205.71 BSNetShot online_seat_mount_s6_RiftStrider
+206.21 BSDrive 1 0 0 0.8
+208.41 BSNetSee s6_rides
+208.51 BSNetSeeWait s6_rides
+208.81 BSNetStartTogether 2
+209.11 BSDismount
+211.61 BSSeatExpectBody Saelis 8
+211.81 BSNetStartTogether 2
+212.11 BSNetPlace -138412 51708 ground 0
+212.81 BSNetPlace -138412 51708 ground 0
+215.21 BSSeatExpectFeet Saelis 8
+215.41 BSNetSee s6_off
+215.51 BSNetSeeWait s6_off
+215.81 BSNetStartTogether 2
+# ---- Vaenor rides, this window looks on
+216.11 BSNetPlace -138520 51360 ground 48
+216.21 BSLook 48 -12
+# ---- RidingHorse
+220.81 BSSeatRememberRest Vaenor
+222.91 BSNetStartTogether 2
+229.21 BSSeatExpectSeen Vaenor bench_2 down 8
+229.71 BSNetStartTogether 2
+230.01 BSSeatWatchRide Vaenor 2.5 RidingHorse
+233.01 BSNetShot online_seat_mount_v1_RidingHorse
+236.11 BSNetStartTogether 2
+238.91 BSNetShot online_seat_mount_v1_off
+239.41 BSSeatExpectBody Vaenor 8
+239.61 BSNetStartTogether 2
+242.31 BSSeatExpectFeet Vaenor 8
+242.91 BSNetStartTogether 2
+# ---- WhiteStag
+245.41 BSSeatRememberRest Vaenor
+247.51 BSNetStartTogether 2
+253.81 BSSeatExpectSeen Vaenor bench_2 down 8
+254.31 BSNetStartTogether 2
+254.61 BSSeatWatchRide Vaenor 2.5 WhiteStag
+257.61 BSNetShot online_seat_mount_v2_WhiteStag
+260.71 BSNetStartTogether 2
+263.51 BSSeatExpectBody Vaenor 8
+263.71 BSNetStartTogether 2
+266.41 BSSeatExpectFeet Vaenor 8
+267.01 BSNetStartTogether 2
+# ---- WarBoar
+269.51 BSSeatRememberRest Vaenor
+271.61 BSNetStartTogether 2
+277.91 BSSeatExpectSeen Vaenor bench_2 down 8
+278.41 BSNetStartTogether 2
+278.71 BSSeatWatchRide Vaenor 2.5 WarBoar
+281.71 BSNetShot online_seat_mount_v3_WarBoar
+284.81 BSNetStartTogether 2
+287.61 BSNetShot online_seat_mount_v3_off
+288.11 BSSeatExpectBody Vaenor 8
+288.31 BSNetStartTogether 2
+291.01 BSSeatExpectFeet Vaenor 8
+291.61 BSNetStartTogether 2
+# ---- Wyrmling
+294.11 BSSeatRememberRest Vaenor
+296.21 BSNetStartTogether 2
+302.51 BSSeatExpectSeen Vaenor bench_2 down 8
+303.01 BSNetStartTogether 2
+303.31 BSSeatWatchRide Vaenor 2.5 Wyrmling
+306.31 BSNetShot online_seat_mount_v4_Wyrmling
+309.41 BSNetStartTogether 2
+312.21 BSSeatExpectBody Vaenor 8
+312.41 BSNetStartTogether 2
+315.11 BSSeatExpectFeet Vaenor 8
+315.71 BSNetStartTogether 2
+# ---- DuskLizard
+318.21 BSSeatRememberRest Vaenor
+320.31 BSNetStartTogether 2
+326.61 BSSeatExpectSeen Vaenor bench_2 down 8
+327.11 BSNetStartTogether 2
+327.41 BSSeatWatchRide Vaenor 2.5 DuskLizard
+330.41 BSNetShot online_seat_mount_v5_DuskLizard
+333.51 BSNetStartTogether 2
+336.31 BSSeatExpectBody Vaenor 8
+336.51 BSNetStartTogether 2
+339.21 BSSeatExpectFeet Vaenor 8
+339.81 BSNetStartTogether 2
+# ---- RiftStrider
+342.31 BSSeatRememberRest Vaenor
+344.41 BSNetStartTogether 2
+350.71 BSSeatExpectSeen Vaenor bench_2 down 8
+351.21 BSNetStartTogether 2
+351.51 BSSeatWatchRide Vaenor 2.5 RiftStrider
+354.51 BSNetShot online_seat_mount_v6_RiftStrider
+357.61 BSNetStartTogether 2
+360.41 BSSeatExpectBody Vaenor 8
+360.61 BSNetStartTogether 2
+363.31 BSSeatExpectFeet Vaenor 8
+363.91 BSNetStartTogether 2
+365.21 quit

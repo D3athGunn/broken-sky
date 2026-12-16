@@ -1,0 +1,242 @@
+# Read: "Effects: one scan of the placed meshes" (the flora's kinds counted), every "BSVfxLife:" line, the BSPerf lines in pairs (on, then off).
+1.00 BSVfxLog 1
+# ---- A. the_watchtowers_view
+2.00 BSTeleport 50 23150 6752 -26.7
+2.20 BSLook -26.7 -1.9
+2.40 BSVfxWorld 1
+10.00 BSVfxLife
+10.20 BSVfxLifeProbe vfx_zlife_a_the_watchtowers_view 80
+10.20 shot vfx_zlife_a_the_watchtowers_view
+10.60 BSVfxLifeProbe vfx_zlife_a_the_watchtowers_view_path_1 80
+10.60 shot vfx_zlife_a_the_watchtowers_view_path_1
+11.10 BSVfxLifeProbe vfx_zlife_a_the_watchtowers_view_path_2 80
+11.10 shot vfx_zlife_a_the_watchtowers_view_path_2
+11.60 BSVfxLifeProbe vfx_zlife_a_the_watchtowers_view_path_3 80
+11.60 shot vfx_zlife_a_the_watchtowers_view_path_3
+12.10 BSVfxLifeProbe vfx_zlife_a_the_watchtowers_view_path_4 80
+12.10 shot vfx_zlife_a_the_watchtowers_view_path_4
+12.60 BSVfxLifeProbe vfx_zlife_a_the_watchtowers_view_path_5 80
+12.60 shot vfx_zlife_a_the_watchtowers_view_path_5
+13.10 BSVfxLifeProbe vfx_zlife_a_the_watchtowers_view_path_6 80
+13.10 shot vfx_zlife_a_the_watchtowers_view_path_6
+13.70 BSVfxWorld 1
+13.80 BSPerf 6
+20.20 BSVfxWorld
+20.30 BSVfxWorld 1
+20.40 BSVfxLifeOn 0
+20.80 BSPerf 6
+27.10 BSVfxWorld
+27.20 BSVfxLife
+27.40 BSVfxLifeOn 1
+# ---- B. the_riftway_meadow
+28.60 BSTeleport -60000 34500 3222 -11.7
+28.80 BSLook -11.7 -6
+29.00 BSVfxWorld 1
+36.60 BSVfxLife
+36.80 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow 80
+36.80 shot vfx_zlife_b_the_riftway_meadow
+37.20 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_path_1 80
+37.20 shot vfx_zlife_b_the_riftway_meadow_path_1
+37.70 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_path_2 80
+37.70 shot vfx_zlife_b_the_riftway_meadow_path_2
+38.20 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_path_3 80
+38.20 shot vfx_zlife_b_the_riftway_meadow_path_3
+38.70 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_path_4 80
+38.70 shot vfx_zlife_b_the_riftway_meadow_path_4
+39.20 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_path_5 80
+39.20 shot vfx_zlife_b_the_riftway_meadow_path_5
+39.70 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_path_6 80
+39.70 shot vfx_zlife_b_the_riftway_meadow_path_6
+40.30 BSVfxWorld 1
+40.40 BSPerf 6
+46.80 BSVfxWorld
+46.90 BSVfxWorld 1
+47.00 BSVfxLifeOn 0
+47.40 BSPerf 6
+53.70 BSVfxWorld
+53.80 BSVfxLife
+54.00 BSVfxLifeOn 1
+54.60 BSMount
+56.60 BSLook -11.7 -6
+56.80 BSDrive 1 0 0 8
+57.80 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_1 80
+57.80 shot vfx_zlife_b_the_riftway_meadow_ride_1
+58.20 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_2 80
+58.20 shot vfx_zlife_b_the_riftway_meadow_ride_2
+58.60 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_3 80
+58.60 shot vfx_zlife_b_the_riftway_meadow_ride_3
+59.00 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_4 80
+59.00 shot vfx_zlife_b_the_riftway_meadow_ride_4
+59.40 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_5 80
+59.40 shot vfx_zlife_b_the_riftway_meadow_ride_5
+59.80 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_6 80
+59.80 shot vfx_zlife_b_the_riftway_meadow_ride_6
+60.20 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_7 80
+60.20 shot vfx_zlife_b_the_riftway_meadow_ride_7
+60.60 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_8 80
+60.60 shot vfx_zlife_b_the_riftway_meadow_ride_8
+61.00 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_9 80
+61.00 shot vfx_zlife_b_the_riftway_meadow_ride_9
+61.40 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_10 80
+61.40 shot vfx_zlife_b_the_riftway_meadow_ride_10
+61.80 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_11 80
+61.80 shot vfx_zlife_b_the_riftway_meadow_ride_11
+62.20 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_12 80
+62.20 shot vfx_zlife_b_the_riftway_meadow_ride_12
+62.60 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_13 80
+62.60 shot vfx_zlife_b_the_riftway_meadow_ride_13
+63.00 BSVfxLifeProbe vfx_zlife_b_the_riftway_meadow_ride_14 80
+63.00 shot vfx_zlife_b_the_riftway_meadow_ride_14
+63.60 BSVfxLife
+65.10 BSDismount
+# ---- C. gate_court
+67.20 BSAITeleportXY 86300 -37828
+67.40 BSLook 0 -6
+67.60 BSVfxWorld 1
+75.20 BSVfxLife
+75.40 BSVfxLifeProbe vfx_zlife_c_gate_court 80
+75.40 shot vfx_zlife_c_gate_court
+75.80 BSVfxLifeProbe vfx_zlife_c_gate_court_path_1 80
+75.80 shot vfx_zlife_c_gate_court_path_1
+76.30 BSVfxLifeProbe vfx_zlife_c_gate_court_path_2 80
+76.30 shot vfx_zlife_c_gate_court_path_2
+76.80 BSVfxLifeProbe vfx_zlife_c_gate_court_path_3 80
+76.80 shot vfx_zlife_c_gate_court_path_3
+77.30 BSVfxLifeProbe vfx_zlife_c_gate_court_path_4 80
+77.30 shot vfx_zlife_c_gate_court_path_4
+77.80 BSVfxLifeProbe vfx_zlife_c_gate_court_path_5 80
+77.80 shot vfx_zlife_c_gate_court_path_5
+78.30 BSVfxLifeProbe vfx_zlife_c_gate_court_path_6 80
+78.30 shot vfx_zlife_c_gate_court_path_6
+78.90 BSVfxWorld 1
+79.00 BSPerf 6
+85.40 BSVfxWorld
+85.50 BSVfxWorld 1
+85.60 BSVfxLifeOn 0
+86.00 BSPerf 6
+92.30 BSVfxWorld
+92.40 BSVfxLife
+92.60 BSVfxLifeOn 1
+93.20 BSLook 0 -6
+97.20 BSVfxLife
+97.40 BSDrive 0.35 0 0 4
+97.60 BSVfxLifeProbe vfx_zlife_c_gate_court_walk_1 80
+97.60 shot vfx_zlife_c_gate_court_walk_1
+98.00 BSVfxLifeProbe vfx_zlife_c_gate_court_walk_2 80
+98.00 shot vfx_zlife_c_gate_court_walk_2
+98.40 BSVfxLifeProbe vfx_zlife_c_gate_court_walk_3 80
+98.40 shot vfx_zlife_c_gate_court_walk_3
+98.80 BSVfxLifeProbe vfx_zlife_c_gate_court_walk_4 80
+98.80 shot vfx_zlife_c_gate_court_walk_4
+99.20 BSVfxLifeProbe vfx_zlife_c_gate_court_walk_5 80
+99.20 shot vfx_zlife_c_gate_court_walk_5
+99.60 BSVfxLifeProbe vfx_zlife_c_gate_court_walk_6 80
+99.60 shot vfx_zlife_c_gate_court_walk_6
+100.00 BSVfxLifeProbe vfx_zlife_c_gate_court_walk_7 80
+100.00 shot vfx_zlife_c_gate_court_walk_7
+100.40 BSVfxLifeProbe vfx_zlife_c_gate_court_walk_8 80
+100.40 shot vfx_zlife_c_gate_court_walk_8
+100.80 BSVfxLifeProbe vfx_zlife_c_gate_court_walk_9 80
+100.80 shot vfx_zlife_c_gate_court_walk_9
+101.20 BSVfxLifeProbe vfx_zlife_c_gate_court_walk_10 80
+101.20 shot vfx_zlife_c_gate_court_walk_10
+102.00 BSVfxLife
+# ---- D. dawnglades_square
+103.00 BSAITeleportXY -138600 53000
+103.20 BSLook -36 -6
+103.40 BSVfxWorld 1
+111.00 BSVfxLife
+111.20 BSVfxLifeProbe vfx_zlife_d_dawnglades_square 80
+111.20 shot vfx_zlife_d_dawnglades_square
+111.60 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_path_1 80
+111.60 shot vfx_zlife_d_dawnglades_square_path_1
+112.10 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_path_2 80
+112.10 shot vfx_zlife_d_dawnglades_square_path_2
+112.60 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_path_3 80
+112.60 shot vfx_zlife_d_dawnglades_square_path_3
+113.10 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_path_4 80
+113.10 shot vfx_zlife_d_dawnglades_square_path_4
+113.60 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_path_5 80
+113.60 shot vfx_zlife_d_dawnglades_square_path_5
+114.10 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_path_6 80
+114.10 shot vfx_zlife_d_dawnglades_square_path_6
+114.70 BSVfxWorld 1
+114.80 BSPerf 6
+121.20 BSVfxWorld
+121.30 BSVfxWorld 1
+121.40 BSVfxLifeOn 0
+121.80 BSPerf 6
+128.10 BSVfxWorld
+128.20 BSVfxLife
+128.40 BSVfxLifeOn 1
+129.00 BSLook -36 -6
+133.00 BSVfxLife
+133.20 BSDrive 0.35 0 0 4
+133.40 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_walk_1 80
+133.40 shot vfx_zlife_d_dawnglades_square_walk_1
+133.80 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_walk_2 80
+133.80 shot vfx_zlife_d_dawnglades_square_walk_2
+134.20 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_walk_3 80
+134.20 shot vfx_zlife_d_dawnglades_square_walk_3
+134.60 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_walk_4 80
+134.60 shot vfx_zlife_d_dawnglades_square_walk_4
+135.00 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_walk_5 80
+135.00 shot vfx_zlife_d_dawnglades_square_walk_5
+135.40 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_walk_6 80
+135.40 shot vfx_zlife_d_dawnglades_square_walk_6
+135.80 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_walk_7 80
+135.80 shot vfx_zlife_d_dawnglades_square_walk_7
+136.20 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_walk_8 80
+136.20 shot vfx_zlife_d_dawnglades_square_walk_8
+136.60 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_walk_9 80
+136.60 shot vfx_zlife_d_dawnglades_square_walk_9
+137.00 BSVfxLifeProbe vfx_zlife_d_dawnglades_square_walk_10 80
+137.00 shot vfx_zlife_d_dawnglades_square_walk_10
+137.80 BSVfxLife
+# ---- E. lantern_wood
+138.80 BSAITeleportXY 43750 -12500
+139.00 BSLook -41 -4
+139.20 BSVfxWorld 1
+146.80 BSVfxLife
+147.00 BSVfxLifeProbe vfx_zlife_e_lantern_wood 80
+147.00 shot vfx_zlife_e_lantern_wood
+147.40 BSVfxLifeProbe vfx_zlife_e_lantern_wood_path_1 80
+147.40 shot vfx_zlife_e_lantern_wood_path_1
+147.90 BSVfxLifeProbe vfx_zlife_e_lantern_wood_path_2 80
+147.90 shot vfx_zlife_e_lantern_wood_path_2
+148.40 BSVfxLifeProbe vfx_zlife_e_lantern_wood_path_3 80
+148.40 shot vfx_zlife_e_lantern_wood_path_3
+148.90 BSVfxLifeProbe vfx_zlife_e_lantern_wood_path_4 80
+148.90 shot vfx_zlife_e_lantern_wood_path_4
+149.40 BSVfxLifeProbe vfx_zlife_e_lantern_wood_path_5 80
+149.40 shot vfx_zlife_e_lantern_wood_path_5
+149.90 BSVfxLifeProbe vfx_zlife_e_lantern_wood_path_6 80
+149.90 shot vfx_zlife_e_lantern_wood_path_6
+150.50 BSVfxWorld 1
+150.60 BSPerf 6
+157.00 BSVfxWorld
+157.10 BSVfxWorld 1
+157.20 BSVfxLifeOn 0
+157.60 BSPerf 6
+163.90 BSVfxWorld
+164.00 BSVfxLife
+164.20 BSVfxLifeOn 1
+# ---- F. the_high_mooring: from Gate Court, looking up at the tower
+165.40 BSAITeleportXY 86300 -37828
+165.60 BSLook 36 14
+173.40 BSVfxLife
+173.60 BSVfxLifeProbe vfx_zlife_f_the_high_mooring_1 80
+173.60 shot vfx_zlife_f_the_high_mooring_1
+174.10 BSVfxLifeProbe vfx_zlife_f_the_high_mooring_2 80
+174.10 shot vfx_zlife_f_the_high_mooring_2
+174.60 BSVfxLifeProbe vfx_zlife_f_the_high_mooring_3 80
+174.60 shot vfx_zlife_f_the_high_mooring_3
+175.10 BSVfxLifeProbe vfx_zlife_f_the_high_mooring_4 80
+175.10 shot vfx_zlife_f_the_high_mooring_4
+175.60 BSVfxLifeProbe vfx_zlife_f_the_high_mooring_5 80
+175.60 shot vfx_zlife_f_the_high_mooring_5
+176.10 BSVfxLifeProbe vfx_zlife_f_the_high_mooring_6 80
+176.10 shot vfx_zlife_f_the_high_mooring_6
+177.00 BSVfxWorldExpect life_places 3
+177.20 BSVfxWorldExpect life_made 10
+177.60 quit

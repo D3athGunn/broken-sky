@@ -1,0 +1,192 @@
+# Run: python Tools/run_batch.py --name shields --test shields_ride --timeout 900 --keep 'BSGear gear|BSBagExpect|NO SUCH|no mesh|rror|BSMount'
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+# it_crossbound_kite: SM_Shield_Common_3, 100 cm
+0.90 BSBagGive it_crossbound_kite 1
+1.00 BSBagUse it_crossbound_kite Done
+1.10 BSBagExpect worn.off_hand it_crossbound_kite
+1.20 BSTeleport -3000 -3000 100 0
+1.40 BSMount RidingHorse
+3.90 BSGear
+4.00 BSSwayCam 90 520 170 100
+4.40 shot shields_ride_1_crossbound_kite_1_ridinghorse_stand_side
+4.50 BSSwayCam 180 480 220 100
+4.90 shot shields_ride_1_crossbound_kite_1_ridinghorse_stand_behind
+5.00 BSSwayCam 90 560 170 100
+5.10 BSDrive 1 0 0 3.0
+7.50 BSSlomo 0.1
+7.52 shot shields_ride_1_crossbound_kite_1_ridinghorse_gallop_side
+7.57 BSSlomo 1
+8.17 BSDismount
+9.57 BSTeleport -3000 -3000 100 0
+9.67 BSTeleport -3000 -3000 100 0
+9.87 BSMount WarBoar
+12.37 BSGear
+12.47 BSSwayCam 90 520 170 100
+12.87 shot shields_ride_1_crossbound_kite_2_warboar_stand_side
+12.97 BSSwayCam 180 480 220 100
+13.37 shot shields_ride_1_crossbound_kite_2_warboar_stand_behind
+13.47 BSSwayCam 90 560 170 100
+13.57 BSDrive 1 0 0 3.0
+15.97 BSSlomo 0.1
+15.99 shot shields_ride_1_crossbound_kite_2_warboar_gallop_side
+16.04 BSSlomo 1
+16.64 BSDismount
+18.04 BSTeleport -3000 -3000 100 0
+18.14 BSTeleport -3000 -3000 100 0
+18.34 BSMount RiftStrider
+20.84 BSGear
+20.94 BSSwayCam 90 520 170 100
+21.34 shot shields_ride_1_crossbound_kite_3_riftstrider_stand_side
+21.44 BSSwayCam 180 480 220 100
+21.84 shot shields_ride_1_crossbound_kite_3_riftstrider_stand_behind
+21.94 BSSwayCam 90 560 170 100
+22.04 BSDrive 1 0 0 3.0
+24.44 BSSlomo 0.1
+24.46 shot shields_ride_1_crossbound_kite_3_riftstrider_gallop_side
+24.51 BSSlomo 1
+25.11 BSDismount
+26.51 BSTeleport -3000 -3000 100 0
+# it_tuskring_shield: SM_Shield_Medium_2, 85 cm
+26.71 BSBagGive it_tuskring_shield 1
+26.81 BSBagUse it_tuskring_shield Done
+26.91 BSBagExpect worn.off_hand it_tuskring_shield
+27.01 BSBagTake it_crossbound_kite 1
+27.11 BSTeleport -3000 -3000 100 0
+27.31 BSMount RidingHorse
+29.81 BSGear
+29.91 BSSwayCam 90 520 170 100
+30.31 shot shields_ride_2_tuskring_shield_1_ridinghorse_stand_side
+30.41 BSSwayCam 180 480 220 100
+30.81 shot shields_ride_2_tuskring_shield_1_ridinghorse_stand_behind
+30.91 BSSwayCam 90 560 170 100
+31.01 BSDrive 1 0 0 3.0
+33.41 BSSlomo 0.1
+33.43 shot shields_ride_2_tuskring_shield_1_ridinghorse_gallop_side
+33.48 BSSlomo 1
+34.08 BSDismount
+35.48 BSTeleport -3000 -3000 100 0
+35.58 BSTeleport -3000 -3000 100 0
+35.78 BSMount WarBoar
+38.28 BSGear
+38.38 BSSwayCam 90 520 170 100
+38.78 shot shields_ride_2_tuskring_shield_2_warboar_stand_side
+38.88 BSSwayCam 180 480 220 100
+39.28 shot shields_ride_2_tuskring_shield_2_warboar_stand_behind
+39.38 BSSwayCam 90 560 170 100
+39.48 BSDrive 1 0 0 3.0
+41.88 BSSlomo 0.1
+41.90 shot shields_ride_2_tuskring_shield_2_warboar_gallop_side
+41.95 BSSlomo 1
+42.55 BSDismount
+43.95 BSTeleport -3000 -3000 100 0
+44.05 BSTeleport -3000 -3000 100 0
+44.25 BSMount RiftStrider
+46.75 BSGear
+46.85 BSSwayCam 90 520 170 100
+47.25 shot shields_ride_2_tuskring_shield_3_riftstrider_stand_side
+47.35 BSSwayCam 180 480 220 100
+47.75 shot shields_ride_2_tuskring_shield_3_riftstrider_stand_behind
+47.85 BSSwayCam 90 560 170 100
+47.95 BSDrive 1 0 0 3.0
+50.35 BSSlomo 0.1
+50.37 shot shields_ride_2_tuskring_shield_3_riftstrider_gallop_side
+50.42 BSSlomo 1
+51.02 BSDismount
+52.42 BSTeleport -3000 -3000 100 0
+# it_eaglewall_shield: SM_Shield_Unique_1, 120 cm
+52.62 BSBagGive it_eaglewall_shield 1
+52.72 BSBagUse it_eaglewall_shield Done
+52.82 BSBagExpect worn.off_hand it_eaglewall_shield
+52.92 BSBagTake it_tuskring_shield 1
+53.02 BSTeleport -3000 -3000 100 0
+53.22 BSMount RidingHorse
+55.72 BSGear
+55.82 BSSwayCam 90 520 170 100
+56.22 shot shields_ride_3_eaglewall_shield_1_ridinghorse_stand_side
+56.32 BSSwayCam 180 480 220 100
+56.72 shot shields_ride_3_eaglewall_shield_1_ridinghorse_stand_behind
+56.82 BSSwayCam 90 560 170 100
+56.92 BSDrive 1 0 0 3.0
+59.32 BSSlomo 0.1
+59.34 shot shields_ride_3_eaglewall_shield_1_ridinghorse_gallop_side
+59.39 BSSlomo 1
+59.99 BSDismount
+61.39 BSTeleport -3000 -3000 100 0
+61.49 BSTeleport -3000 -3000 100 0
+61.69 BSMount WarBoar
+64.19 BSGear
+64.29 BSSwayCam 90 520 170 100
+64.69 shot shields_ride_3_eaglewall_shield_2_warboar_stand_side
+64.79 BSSwayCam 180 480 220 100
+65.19 shot shields_ride_3_eaglewall_shield_2_warboar_stand_behind
+65.29 BSSwayCam 90 560 170 100
+65.39 BSDrive 1 0 0 3.0
+67.79 BSSlomo 0.1
+67.81 shot shields_ride_3_eaglewall_shield_2_warboar_gallop_side
+67.86 BSSlomo 1
+68.46 BSDismount
+69.86 BSTeleport -3000 -3000 100 0
+69.96 BSTeleport -3000 -3000 100 0
+70.16 BSMount RiftStrider
+72.66 BSGear
+72.76 BSSwayCam 90 520 170 100
+73.16 shot shields_ride_3_eaglewall_shield_3_riftstrider_stand_side
+73.26 BSSwayCam 180 480 220 100
+73.66 shot shields_ride_3_eaglewall_shield_3_riftstrider_stand_behind
+73.76 BSSwayCam 90 560 170 100
+73.86 BSDrive 1 0 0 3.0
+76.26 BSSlomo 0.1
+76.28 shot shields_ride_3_eaglewall_shield_3_riftstrider_gallop_side
+76.33 BSSlomo 1
+76.93 BSDismount
+78.33 BSTeleport -3000 -3000 100 0
+# it_tidegrasp_shield: SM_Shield_Unique_3, 90 cm
+78.53 BSBagGive it_tidegrasp_shield 1
+78.63 BSBagUse it_tidegrasp_shield Done
+78.73 BSBagExpect worn.off_hand it_tidegrasp_shield
+78.83 BSBagTake it_eaglewall_shield 1
+78.93 BSTeleport -3000 -3000 100 0
+79.13 BSMount RidingHorse
+81.63 BSGear
+81.73 BSSwayCam 90 520 170 100
+82.13 shot shields_ride_4_tidegrasp_shield_1_ridinghorse_stand_side
+82.23 BSSwayCam 180 480 220 100
+82.63 shot shields_ride_4_tidegrasp_shield_1_ridinghorse_stand_behind
+82.73 BSSwayCam 90 560 170 100
+82.83 BSDrive 1 0 0 3.0
+85.23 BSSlomo 0.1
+85.25 shot shields_ride_4_tidegrasp_shield_1_ridinghorse_gallop_side
+85.30 BSSlomo 1
+85.90 BSDismount
+87.30 BSTeleport -3000 -3000 100 0
+87.40 BSTeleport -3000 -3000 100 0
+87.60 BSMount WarBoar
+90.10 BSGear
+90.20 BSSwayCam 90 520 170 100
+90.60 shot shields_ride_4_tidegrasp_shield_2_warboar_stand_side
+90.70 BSSwayCam 180 480 220 100
+91.10 shot shields_ride_4_tidegrasp_shield_2_warboar_stand_behind
+91.20 BSSwayCam 90 560 170 100
+91.30 BSDrive 1 0 0 3.0
+93.70 BSSlomo 0.1
+93.72 shot shields_ride_4_tidegrasp_shield_2_warboar_gallop_side
+93.77 BSSlomo 1
+94.37 BSDismount
+95.77 BSTeleport -3000 -3000 100 0
+95.87 BSTeleport -3000 -3000 100 0
+96.07 BSMount RiftStrider
+98.57 BSGear
+98.67 BSSwayCam 90 520 170 100
+99.07 shot shields_ride_4_tidegrasp_shield_3_riftstrider_stand_side
+99.17 BSSwayCam 180 480 220 100
+99.57 shot shields_ride_4_tidegrasp_shield_3_riftstrider_stand_behind
+99.67 BSSwayCam 90 560 170 100
+99.77 BSDrive 1 0 0 3.0
+102.17 BSSlomo 0.1
+102.19 shot shields_ride_4_tidegrasp_shield_3_riftstrider_gallop_side
+102.24 BSSlomo 1
+102.84 BSDismount
+104.24 BSTeleport -3000 -3000 100 0
+104.74 quit

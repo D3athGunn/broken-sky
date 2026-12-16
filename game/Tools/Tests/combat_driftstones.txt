@@ -1,0 +1,74 @@
+# The Driftstones, on the test level: do the Driftstone and the Greater Driftstone wear their body (ten stones circling
+# a teal runestone, nothing touching the floor, a shadow under it), circle calmly at rest, draw in and whirl in a fight,
+# throw their shard with its tell, stagger when struck, and fall and lie dark when killed? Until 21 Nov 2026 they had no
+# look row and no camp. A level 4 knight fights two Driftstones, then at level 8 two Greater Driftstones.
+# What to read: BSCombatStatus says each body's mesh and its animation class ("SK_Driftstone in MI_Driftstone_Stone with
+# ABP_DriftstoneCreature_C (3 clips by name, death held)" and "... in MI_Driftstone_Stone_Greater ..."), never "a plain
+# box"; "cr_driftstone covers the ground 60 cm ahead of its middle, 60 behind and 55 to each side" (the row's numbers;
+# the greater: 96, 96, 88); "begins Shard Toss", "spits (Shard Toss) at where Saelis stands", "(ab_shard_toss)" on a
+# hit; never "has the ability ab_shard_toss, which has no row in CreatureAbilities and is not played" (then the row is
+# missing: see MOUNTANIM.md, round 14); the BSQuestFight lines; no error lines.
+# The pictures: from the side (the camera level with it, 6 to 8 m off) the whole body floats with its lowest stone about
+# 80 cm over the floor (130 cm for the greater one) and its shadow lies on the floor under it; at rest the stones are
+# spread wide (to 55 cm from the runestone) and the marks on the runestone glow teal; in the fight they are drawn in and
+# crystal points stand out of the runestone; in a tell they are tightest and the splinter over the runestone stands
+# behind it with its point at the knight; a throw shows the splinter gone from its place (the thing in the air is the
+# effects': see the report); dead, every stone lies on the floor, the runestone on its side with no light in it, and
+# nothing hangs in the air. The greater one is 1.6 times the size, in darker stone, its runestone at 184 cm.
+# About 215 seconds of game time, 18 pictures (Saved/Tests/combat_driftstones_*.png).
+# Run: python Tools/run_batch.py --name driftstones --test combat_driftstones --timeout 700 --keep "BSCreatures|BSQuestFight|plain box|Shard Toss|ab_shard_toss|no row|covers the ground|rror"
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.4 BSCombatClass cl_knight
+1.5 BSCombatLevel 4
+1.6 BSTeleport -6000 0 100 0
+1.8 BSAIZoom -3
+2.0 BSCombatCamp cr_driftstone 2 500 2200
+3.0 BSCombatStatus
+3.2 BSLook 0 -6
+5.0 shot combat_driftstones_01_two_at_their_camp
+5.4 BSCombatWatch cr_driftstone 600 90 -4
+7.0 shot combat_driftstones_02_calm_from_the_side
+9.0 shot combat_driftstones_03_calm_two_seconds_on
+9.2 BSCombatWatch cr_driftstone 450 20 -30
+10.4 shot combat_driftstones_04_calm_from_above_its_shadow
+10.6 BSCombatWatchOff
+11.0 BSQuestFight cr_driftstone 2 90 0 0
+14.0 shot combat_driftstones_05_the_knight_goes_in
+17.0 shot combat_driftstones_06_the_fight
+19.0 BSCombatWatch cr_driftstone 700 90 -6
+20.0 BSSlomo 0.25
+20.5 shot combat_driftstones_07_fight_from_the_side
+21.0 shot combat_driftstones_08_fight_from_the_side
+21.5 shot combat_driftstones_09_fight_from_the_side
+22.0 shot combat_driftstones_10_fight_from_the_side
+22.4 BSSlomo 1
+22.6 BSCombatWatchOff
+30.0 shot combat_driftstones_11_the_fight_goes_on
+100.0 BSCombatStatus
+100.4 BSCombatWatch cr_driftstone 500 60 -12
+101.6 shot combat_driftstones_12_one_lies_dead
+101.8 BSCombatWatchOff
+102.0 BSCombatClear
+102.4 BSCombatLevel 8
+102.6 BSTeleport -6000 0 100 0
+103.0 BSCombatCamp cr_greater_driftstone 2 600 2400
+104.0 BSCombatStatus
+104.2 BSLook 0 -6
+106.0 shot combat_driftstones_13_two_greater_ones
+106.4 BSCombatWatch cr_greater_driftstone 900 90 -4
+108.0 shot combat_driftstones_14_greater_calm_from_the_side
+108.4 BSCombatWatchOff
+109.0 BSQuestFight cr_greater_driftstone 2 100 0 0
+116.0 shot combat_driftstones_15_the_knight_and_a_greater_one
+120.0 BSCombatWatch cr_greater_driftstone 1000 90 -6
+121.0 BSSlomo 0.25
+121.5 shot combat_driftstones_16_greater_fight_from_the_side
+122.3 shot combat_driftstones_17_greater_fight_from_the_side
+122.8 BSSlomo 1
+123.0 BSCombatWatchOff
+212.0 BSCombatStatus
+212.4 BSCombatWatch cr_greater_driftstone 800 60 -12
+213.6 shot combat_driftstones_18_a_greater_one_lies_dead
+214.0 BSCombatWatchOff
+215.0 quit

@@ -1,0 +1,10 @@
+# The ground of every way of the map, as a far body is given it (task ai-001): BSAIGroundScan alone, from Dawnglade's square
+# and from Highcrown's Gate Court (the land far from the player may not be in the level: the scan says how many points
+# had no land). What to keep: the BSAIGroundScan lines. About 40 seconds.
+# Run (PowerShell): python Tools/run_batch.py --name scan --test world_scan --zone --timeout 300 --last 80 --keep "BSAIGroundScan|AI routes: .*bridge"
+0.5 BSUIScale 1.0
+2.0 BSAITeleportXY -137000 53000
+12.0 BSAIGroundScan 250 0
+16.0 BSAITeleportXY 88300 -38225
+26.0 BSAIGroundScan 250 0
+30.0 quit

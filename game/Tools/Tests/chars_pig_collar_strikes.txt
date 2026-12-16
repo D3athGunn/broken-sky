@@ -1,0 +1,642 @@
+# chars-update-002: the War Pig man's nape and each of the sixteen jackets' collars from behind, standing and in the
+# four strikes, each frozen at the moments its head comes down furthest (BSPhotoPose: the clip by its name, time
+# stands still). Only the jacket is worn: the collar is the jacket's. On the test level, its plain ground and sky.
+# Written by a scratch script of lane online (11 Dec 2026); each shot's name says the set, the clip and the second.
+# Run (one window, about eight minutes): python Tools/run_batch.py --name chars_pig_collar_strikes
+#      --test chars_pig_collar_strikes --size 1920x1080 --timeout 900 --keep "BSPhotoPose|BSWornStatus|rror" --last 12
+# Read: one line "BSPhotoPose: <Clip> plays" before each strike's picture, and BSWornStatus naming each jacket.
+# Also, from behind and from aside: Ord1 in JumpStart at 0.87, 0.90 and 0.93 s; Ord3 in Death at 0.13 s and JumpAir at
+# 0.53 and 0.97 s; Ord4 in Death at 0.23 s; Uni4 in JumpAir at 0.13, 0.27, 0.37, 0.60 and 0.87 s.
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+0.80 BSTeleport -3000 -3000 100 0
+0.90 BSBody warpig m
+1.40 BSGear unarmed 0
+1.90 BSCombatHealth 999
+# ---- Ord1
+2.40 BSWorn it_bonesetters_coat 1
+2.60 BSSwayCam 160 100 168 164
+4.40 BSWornStatus
+4.50 shot chars_pig_collar_strikes_Ord1_standing
+4.70 BSSwayCam 175 140 160 150
+5.30 BSPhotoPose Attack1H 0.40
+6.90 shot chars_pig_collar_strikes_Ord1_Attack1H_040
+7.10 BSPhotoFreeze 0
+7.50 BSPhotoPose Attack1H 0.55
+9.10 shot chars_pig_collar_strikes_Ord1_Attack1H_055
+9.30 BSPhotoFreeze 0
+9.70 BSPhotoPose Attack1HShield 0.40
+11.30 shot chars_pig_collar_strikes_Ord1_Attack1HShield_040
+11.50 BSPhotoFreeze 0
+11.90 BSPhotoPose Attack1HShield 0.55
+13.50 shot chars_pig_collar_strikes_Ord1_Attack1HShield_055
+13.70 BSPhotoFreeze 0
+14.10 BSPhotoPose Attack1HShieldUpper 0.40
+15.70 shot chars_pig_collar_strikes_Ord1_Attack1HShieldUpper_040
+15.90 BSPhotoFreeze 0
+16.30 BSPhotoPose Attack1HShieldUpper 0.50
+17.90 shot chars_pig_collar_strikes_Ord1_Attack1HShieldUpper_050
+18.10 BSPhotoFreeze 0
+18.50 BSPhotoPose Attack2H 0.25
+20.10 shot chars_pig_collar_strikes_Ord1_Attack2H_025
+20.30 BSPhotoFreeze 0
+20.70 BSPhotoPose Attack2H 0.40
+22.30 shot chars_pig_collar_strikes_Ord1_Attack2H_040
+22.50 BSPhotoFreeze 0
+22.90 BSPhotoPose Attack2H 0.80
+24.50 shot chars_pig_collar_strikes_Ord1_Attack2H_080
+24.70 BSPhotoFreeze 0
+25.10 BSSwayCam 175 140 160 150
+25.70 BSPhotoPose JumpStart 0.87
+27.30 shot chars_pig_collar_strikes_Ord1_JumpStart_087_back
+27.50 BSPhotoFreeze 0
+27.90 BSPhotoPose JumpStart 0.90
+29.50 shot chars_pig_collar_strikes_Ord1_JumpStart_090_back
+29.70 BSPhotoFreeze 0
+30.10 BSPhotoPose JumpStart 0.93
+31.70 shot chars_pig_collar_strikes_Ord1_JumpStart_093_back
+31.90 BSPhotoFreeze 0
+32.30 BSSwayCam 130 140 160 150
+32.90 BSPhotoPose JumpStart 0.87
+34.50 shot chars_pig_collar_strikes_Ord1_JumpStart_087_oblique
+34.70 BSPhotoFreeze 0
+35.10 BSPhotoPose JumpStart 0.90
+36.70 shot chars_pig_collar_strikes_Ord1_JumpStart_090_oblique
+36.90 BSPhotoFreeze 0
+37.30 BSPhotoPose JumpStart 0.93
+38.90 shot chars_pig_collar_strikes_Ord1_JumpStart_093_oblique
+39.10 BSPhotoFreeze 0
+# ---- Ord2
+39.50 BSWorn it_bonesetters_coat 0
+39.60 BSWorn it_fieldhands_shirt 1
+39.80 BSSwayCam 160 100 168 164
+41.60 BSWornStatus
+41.70 shot chars_pig_collar_strikes_Ord2_standing
+41.90 BSSwayCam 175 140 160 150
+42.50 BSPhotoPose Attack1H 0.40
+44.10 shot chars_pig_collar_strikes_Ord2_Attack1H_040
+44.30 BSPhotoFreeze 0
+44.70 BSPhotoPose Attack1H 0.55
+46.30 shot chars_pig_collar_strikes_Ord2_Attack1H_055
+46.50 BSPhotoFreeze 0
+46.90 BSPhotoPose Attack1HShield 0.40
+48.50 shot chars_pig_collar_strikes_Ord2_Attack1HShield_040
+48.70 BSPhotoFreeze 0
+49.10 BSPhotoPose Attack1HShield 0.55
+50.70 shot chars_pig_collar_strikes_Ord2_Attack1HShield_055
+50.90 BSPhotoFreeze 0
+51.30 BSPhotoPose Attack1HShieldUpper 0.40
+52.90 shot chars_pig_collar_strikes_Ord2_Attack1HShieldUpper_040
+53.10 BSPhotoFreeze 0
+53.50 BSPhotoPose Attack1HShieldUpper 0.50
+55.10 shot chars_pig_collar_strikes_Ord2_Attack1HShieldUpper_050
+55.30 BSPhotoFreeze 0
+55.70 BSPhotoPose Attack2H 0.25
+57.30 shot chars_pig_collar_strikes_Ord2_Attack2H_025
+57.50 BSPhotoFreeze 0
+57.90 BSPhotoPose Attack2H 0.40
+59.50 shot chars_pig_collar_strikes_Ord2_Attack2H_040
+59.70 BSPhotoFreeze 0
+60.10 BSPhotoPose Attack2H 0.80
+61.70 shot chars_pig_collar_strikes_Ord2_Attack2H_080
+61.90 BSPhotoFreeze 0
+# ---- Ord3
+62.30 BSWorn it_fieldhands_shirt 0
+62.40 BSWorn it_scribes_vest 1
+62.60 BSSwayCam 160 100 168 164
+64.40 BSWornStatus
+64.50 shot chars_pig_collar_strikes_Ord3_standing
+64.70 BSSwayCam 175 140 160 150
+65.30 BSPhotoPose Attack1H 0.40
+66.90 shot chars_pig_collar_strikes_Ord3_Attack1H_040
+67.10 BSPhotoFreeze 0
+67.50 BSPhotoPose Attack1H 0.55
+69.10 shot chars_pig_collar_strikes_Ord3_Attack1H_055
+69.30 BSPhotoFreeze 0
+69.70 BSPhotoPose Attack1HShield 0.40
+71.30 shot chars_pig_collar_strikes_Ord3_Attack1HShield_040
+71.50 BSPhotoFreeze 0
+71.90 BSPhotoPose Attack1HShield 0.55
+73.50 shot chars_pig_collar_strikes_Ord3_Attack1HShield_055
+73.70 BSPhotoFreeze 0
+74.10 BSPhotoPose Attack1HShieldUpper 0.40
+75.70 shot chars_pig_collar_strikes_Ord3_Attack1HShieldUpper_040
+75.90 BSPhotoFreeze 0
+76.30 BSPhotoPose Attack1HShieldUpper 0.50
+77.90 shot chars_pig_collar_strikes_Ord3_Attack1HShieldUpper_050
+78.10 BSPhotoFreeze 0
+78.50 BSPhotoPose Attack2H 0.25
+80.10 shot chars_pig_collar_strikes_Ord3_Attack2H_025
+80.30 BSPhotoFreeze 0
+80.70 BSPhotoPose Attack2H 0.40
+82.30 shot chars_pig_collar_strikes_Ord3_Attack2H_040
+82.50 BSPhotoFreeze 0
+82.90 BSPhotoPose Attack2H 0.80
+84.50 shot chars_pig_collar_strikes_Ord3_Attack2H_080
+84.70 BSPhotoFreeze 0
+85.10 BSSwayCam 175 140 160 150
+85.70 BSPhotoPose Death 0.13
+87.30 shot chars_pig_collar_strikes_Ord3_Death_013_back
+87.50 BSPhotoFreeze 0
+87.90 BSPhotoPose JumpAir 0.53
+89.50 shot chars_pig_collar_strikes_Ord3_JumpAir_053_back
+89.70 BSPhotoFreeze 0
+90.10 BSPhotoPose JumpAir 0.97
+91.70 shot chars_pig_collar_strikes_Ord3_JumpAir_097_back
+91.90 BSPhotoFreeze 0
+92.30 BSSwayCam 130 140 160 150
+92.90 BSPhotoPose Death 0.13
+94.50 shot chars_pig_collar_strikes_Ord3_Death_013_oblique
+94.70 BSPhotoFreeze 0
+95.10 BSPhotoPose JumpAir 0.53
+96.70 shot chars_pig_collar_strikes_Ord3_JumpAir_053_oblique
+96.90 BSPhotoFreeze 0
+97.30 BSPhotoPose JumpAir 0.97
+98.90 shot chars_pig_collar_strikes_Ord3_JumpAir_097_oblique
+99.10 BSPhotoFreeze 0
+# ---- Ord4
+99.50 BSWorn it_scribes_vest 0
+99.60 BSWorn it_foresters_tunic 1
+99.80 BSSwayCam 160 100 168 164
+101.60 BSWornStatus
+101.70 shot chars_pig_collar_strikes_Ord4_standing
+101.90 BSSwayCam 175 140 160 150
+102.50 BSPhotoPose Attack1H 0.40
+104.10 shot chars_pig_collar_strikes_Ord4_Attack1H_040
+104.30 BSPhotoFreeze 0
+104.70 BSPhotoPose Attack1H 0.55
+106.30 shot chars_pig_collar_strikes_Ord4_Attack1H_055
+106.50 BSPhotoFreeze 0
+106.90 BSPhotoPose Attack1HShield 0.40
+108.50 shot chars_pig_collar_strikes_Ord4_Attack1HShield_040
+108.70 BSPhotoFreeze 0
+109.10 BSPhotoPose Attack1HShield 0.55
+110.70 shot chars_pig_collar_strikes_Ord4_Attack1HShield_055
+110.90 BSPhotoFreeze 0
+111.30 BSPhotoPose Attack1HShieldUpper 0.40
+112.90 shot chars_pig_collar_strikes_Ord4_Attack1HShieldUpper_040
+113.10 BSPhotoFreeze 0
+113.50 BSPhotoPose Attack1HShieldUpper 0.50
+115.10 shot chars_pig_collar_strikes_Ord4_Attack1HShieldUpper_050
+115.30 BSPhotoFreeze 0
+115.70 BSPhotoPose Attack2H 0.25
+117.30 shot chars_pig_collar_strikes_Ord4_Attack2H_025
+117.50 BSPhotoFreeze 0
+117.90 BSPhotoPose Attack2H 0.40
+119.50 shot chars_pig_collar_strikes_Ord4_Attack2H_040
+119.70 BSPhotoFreeze 0
+120.10 BSPhotoPose Attack2H 0.80
+121.70 shot chars_pig_collar_strikes_Ord4_Attack2H_080
+121.90 BSPhotoFreeze 0
+122.30 BSSwayCam 175 140 160 150
+122.90 BSPhotoPose Death 0.23
+124.50 shot chars_pig_collar_strikes_Ord4_Death_023_back
+124.70 BSPhotoFreeze 0
+125.10 BSSwayCam 130 140 160 150
+125.70 BSPhotoPose Death 0.23
+127.30 shot chars_pig_collar_strikes_Ord4_Death_023_oblique
+127.50 BSPhotoFreeze 0
+# ---- Ord5
+127.90 BSWorn it_foresters_tunic 0
+128.00 BSWorn it_couriers_vest 1
+128.20 BSSwayCam 160 100 168 164
+130.00 BSWornStatus
+130.10 shot chars_pig_collar_strikes_Ord5_standing
+130.30 BSSwayCam 175 140 160 150
+130.90 BSPhotoPose Attack1H 0.40
+132.50 shot chars_pig_collar_strikes_Ord5_Attack1H_040
+132.70 BSPhotoFreeze 0
+133.10 BSPhotoPose Attack1H 0.55
+134.70 shot chars_pig_collar_strikes_Ord5_Attack1H_055
+134.90 BSPhotoFreeze 0
+135.30 BSPhotoPose Attack1HShield 0.40
+136.90 shot chars_pig_collar_strikes_Ord5_Attack1HShield_040
+137.10 BSPhotoFreeze 0
+137.50 BSPhotoPose Attack1HShield 0.55
+139.10 shot chars_pig_collar_strikes_Ord5_Attack1HShield_055
+139.30 BSPhotoFreeze 0
+139.70 BSPhotoPose Attack1HShieldUpper 0.40
+141.30 shot chars_pig_collar_strikes_Ord5_Attack1HShieldUpper_040
+141.50 BSPhotoFreeze 0
+141.90 BSPhotoPose Attack1HShieldUpper 0.50
+143.50 shot chars_pig_collar_strikes_Ord5_Attack1HShieldUpper_050
+143.70 BSPhotoFreeze 0
+144.10 BSPhotoPose Attack2H 0.25
+145.70 shot chars_pig_collar_strikes_Ord5_Attack2H_025
+145.90 BSPhotoFreeze 0
+146.30 BSPhotoPose Attack2H 0.40
+147.90 shot chars_pig_collar_strikes_Ord5_Attack2H_040
+148.10 BSPhotoFreeze 0
+148.50 BSPhotoPose Attack2H 0.80
+150.10 shot chars_pig_collar_strikes_Ord5_Attack2H_080
+150.30 BSPhotoFreeze 0
+# ---- Ord6
+150.70 BSWorn it_couriers_vest 0
+150.80 BSWorn it_watchmans_jerkin 1
+151.00 BSSwayCam 160 100 168 164
+152.80 BSWornStatus
+152.90 shot chars_pig_collar_strikes_Ord6_standing
+153.10 BSSwayCam 175 140 160 150
+153.70 BSPhotoPose Attack1H 0.40
+155.30 shot chars_pig_collar_strikes_Ord6_Attack1H_040
+155.50 BSPhotoFreeze 0
+155.90 BSPhotoPose Attack1H 0.55
+157.50 shot chars_pig_collar_strikes_Ord6_Attack1H_055
+157.70 BSPhotoFreeze 0
+158.10 BSPhotoPose Attack1HShield 0.40
+159.70 shot chars_pig_collar_strikes_Ord6_Attack1HShield_040
+159.90 BSPhotoFreeze 0
+160.30 BSPhotoPose Attack1HShield 0.55
+161.90 shot chars_pig_collar_strikes_Ord6_Attack1HShield_055
+162.10 BSPhotoFreeze 0
+162.50 BSPhotoPose Attack1HShieldUpper 0.40
+164.10 shot chars_pig_collar_strikes_Ord6_Attack1HShieldUpper_040
+164.30 BSPhotoFreeze 0
+164.70 BSPhotoPose Attack1HShieldUpper 0.50
+166.30 shot chars_pig_collar_strikes_Ord6_Attack1HShieldUpper_050
+166.50 BSPhotoFreeze 0
+166.90 BSPhotoPose Attack2H 0.25
+168.50 shot chars_pig_collar_strikes_Ord6_Attack2H_025
+168.70 BSPhotoFreeze 0
+169.10 BSPhotoPose Attack2H 0.40
+170.70 shot chars_pig_collar_strikes_Ord6_Attack2H_040
+170.90 BSPhotoFreeze 0
+171.30 BSPhotoPose Attack2H 0.80
+172.90 shot chars_pig_collar_strikes_Ord6_Attack2H_080
+173.10 BSPhotoFreeze 0
+# ---- Med1
+173.50 BSWorn it_watchmans_jerkin 0
+173.60 BSWorn it_wallwalk_breastplate 1
+173.80 BSSwayCam 160 100 168 164
+175.60 BSWornStatus
+175.70 shot chars_pig_collar_strikes_Med1_standing
+175.90 BSSwayCam 175 140 160 150
+176.50 BSPhotoPose Attack1H 0.40
+178.10 shot chars_pig_collar_strikes_Med1_Attack1H_040
+178.30 BSPhotoFreeze 0
+178.70 BSPhotoPose Attack1H 0.55
+180.30 shot chars_pig_collar_strikes_Med1_Attack1H_055
+180.50 BSPhotoFreeze 0
+180.90 BSPhotoPose Attack1HShield 0.40
+182.50 shot chars_pig_collar_strikes_Med1_Attack1HShield_040
+182.70 BSPhotoFreeze 0
+183.10 BSPhotoPose Attack1HShield 0.55
+184.70 shot chars_pig_collar_strikes_Med1_Attack1HShield_055
+184.90 BSPhotoFreeze 0
+185.30 BSPhotoPose Attack1HShieldUpper 0.40
+186.90 shot chars_pig_collar_strikes_Med1_Attack1HShieldUpper_040
+187.10 BSPhotoFreeze 0
+187.50 BSPhotoPose Attack1HShieldUpper 0.50
+189.10 shot chars_pig_collar_strikes_Med1_Attack1HShieldUpper_050
+189.30 BSPhotoFreeze 0
+189.70 BSPhotoPose Attack2H 0.25
+191.30 shot chars_pig_collar_strikes_Med1_Attack2H_025
+191.50 BSPhotoFreeze 0
+191.90 BSPhotoPose Attack2H 0.40
+193.50 shot chars_pig_collar_strikes_Med1_Attack2H_040
+193.70 BSPhotoFreeze 0
+194.10 BSPhotoPose Attack2H 0.80
+195.70 shot chars_pig_collar_strikes_Med1_Attack2H_080
+195.90 BSPhotoFreeze 0
+# ---- Med2
+196.30 BSWorn it_wallwalk_breastplate 0
+196.40 BSWorn it_kestrel_plate 1
+196.60 BSSwayCam 160 100 168 164
+198.40 BSWornStatus
+198.50 shot chars_pig_collar_strikes_Med2_standing
+198.70 BSSwayCam 175 140 160 150
+199.30 BSPhotoPose Attack1H 0.40
+200.90 shot chars_pig_collar_strikes_Med2_Attack1H_040
+201.10 BSPhotoFreeze 0
+201.50 BSPhotoPose Attack1H 0.55
+203.10 shot chars_pig_collar_strikes_Med2_Attack1H_055
+203.30 BSPhotoFreeze 0
+203.70 BSPhotoPose Attack1HShield 0.40
+205.30 shot chars_pig_collar_strikes_Med2_Attack1HShield_040
+205.50 BSPhotoFreeze 0
+205.90 BSPhotoPose Attack1HShield 0.55
+207.50 shot chars_pig_collar_strikes_Med2_Attack1HShield_055
+207.70 BSPhotoFreeze 0
+208.10 BSPhotoPose Attack1HShieldUpper 0.40
+209.70 shot chars_pig_collar_strikes_Med2_Attack1HShieldUpper_040
+209.90 BSPhotoFreeze 0
+210.30 BSPhotoPose Attack1HShieldUpper 0.50
+211.90 shot chars_pig_collar_strikes_Med2_Attack1HShieldUpper_050
+212.10 BSPhotoFreeze 0
+212.50 BSPhotoPose Attack2H 0.25
+214.10 shot chars_pig_collar_strikes_Med2_Attack2H_025
+214.30 BSPhotoFreeze 0
+214.70 BSPhotoPose Attack2H 0.40
+216.30 shot chars_pig_collar_strikes_Med2_Attack2H_040
+216.50 BSPhotoFreeze 0
+216.90 BSPhotoPose Attack2H 0.80
+218.50 shot chars_pig_collar_strikes_Med2_Attack2H_080
+218.70 BSPhotoFreeze 0
+# ---- Med3
+219.10 BSWorn it_kestrel_plate 0
+219.20 BSWorn it_roadwardens_brigandine 1
+219.40 BSSwayCam 160 100 168 164
+221.20 BSWornStatus
+221.30 shot chars_pig_collar_strikes_Med3_standing
+221.50 BSSwayCam 175 140 160 150
+222.10 BSPhotoPose Attack1H 0.40
+223.70 shot chars_pig_collar_strikes_Med3_Attack1H_040
+223.90 BSPhotoFreeze 0
+224.30 BSPhotoPose Attack1H 0.55
+225.90 shot chars_pig_collar_strikes_Med3_Attack1H_055
+226.10 BSPhotoFreeze 0
+226.50 BSPhotoPose Attack1HShield 0.40
+228.10 shot chars_pig_collar_strikes_Med3_Attack1HShield_040
+228.30 BSPhotoFreeze 0
+228.70 BSPhotoPose Attack1HShield 0.55
+230.30 shot chars_pig_collar_strikes_Med3_Attack1HShield_055
+230.50 BSPhotoFreeze 0
+230.90 BSPhotoPose Attack1HShieldUpper 0.40
+232.50 shot chars_pig_collar_strikes_Med3_Attack1HShieldUpper_040
+232.70 BSPhotoFreeze 0
+233.10 BSPhotoPose Attack1HShieldUpper 0.50
+234.70 shot chars_pig_collar_strikes_Med3_Attack1HShieldUpper_050
+234.90 BSPhotoFreeze 0
+235.30 BSPhotoPose Attack2H 0.25
+236.90 shot chars_pig_collar_strikes_Med3_Attack2H_025
+237.10 BSPhotoFreeze 0
+237.50 BSPhotoPose Attack2H 0.40
+239.10 shot chars_pig_collar_strikes_Med3_Attack2H_040
+239.30 BSPhotoFreeze 0
+239.70 BSPhotoPose Attack2H 0.80
+241.30 shot chars_pig_collar_strikes_Med3_Attack2H_080
+241.50 BSPhotoFreeze 0
+# ---- Med4
+241.90 BSWorn it_roadwardens_brigandine 0
+242.00 BSWorn it_rimcutters_mail 1
+242.20 BSSwayCam 160 100 168 164
+244.00 BSWornStatus
+244.10 shot chars_pig_collar_strikes_Med4_standing
+244.30 BSSwayCam 175 140 160 150
+244.90 BSPhotoPose Attack1H 0.40
+246.50 shot chars_pig_collar_strikes_Med4_Attack1H_040
+246.70 BSPhotoFreeze 0
+247.10 BSPhotoPose Attack1H 0.55
+248.70 shot chars_pig_collar_strikes_Med4_Attack1H_055
+248.90 BSPhotoFreeze 0
+249.30 BSPhotoPose Attack1HShield 0.40
+250.90 shot chars_pig_collar_strikes_Med4_Attack1HShield_040
+251.10 BSPhotoFreeze 0
+251.50 BSPhotoPose Attack1HShield 0.55
+253.10 shot chars_pig_collar_strikes_Med4_Attack1HShield_055
+253.30 BSPhotoFreeze 0
+253.70 BSPhotoPose Attack1HShieldUpper 0.40
+255.30 shot chars_pig_collar_strikes_Med4_Attack1HShieldUpper_040
+255.50 BSPhotoFreeze 0
+255.90 BSPhotoPose Attack1HShieldUpper 0.50
+257.50 shot chars_pig_collar_strikes_Med4_Attack1HShieldUpper_050
+257.70 BSPhotoFreeze 0
+258.10 BSPhotoPose Attack2H 0.25
+259.70 shot chars_pig_collar_strikes_Med4_Attack2H_025
+259.90 BSPhotoFreeze 0
+260.30 BSPhotoPose Attack2H 0.40
+261.90 shot chars_pig_collar_strikes_Med4_Attack2H_040
+262.10 BSPhotoFreeze 0
+262.50 BSPhotoPose Attack2H 0.80
+264.10 shot chars_pig_collar_strikes_Med4_Attack2H_080
+264.30 BSPhotoFreeze 0
+# ---- Med5
+264.70 BSWorn it_rimcutters_mail 0
+264.80 BSWorn it_wyrmscale_vest 1
+265.00 BSSwayCam 160 100 168 164
+266.80 BSWornStatus
+266.90 shot chars_pig_collar_strikes_Med5_standing
+267.10 BSSwayCam 175 140 160 150
+267.70 BSPhotoPose Attack1H 0.40
+269.30 shot chars_pig_collar_strikes_Med5_Attack1H_040
+269.50 BSPhotoFreeze 0
+269.90 BSPhotoPose Attack1H 0.55
+271.50 shot chars_pig_collar_strikes_Med5_Attack1H_055
+271.70 BSPhotoFreeze 0
+272.10 BSPhotoPose Attack1HShield 0.40
+273.70 shot chars_pig_collar_strikes_Med5_Attack1HShield_040
+273.90 BSPhotoFreeze 0
+274.30 BSPhotoPose Attack1HShield 0.55
+275.90 shot chars_pig_collar_strikes_Med5_Attack1HShield_055
+276.10 BSPhotoFreeze 0
+276.50 BSPhotoPose Attack1HShieldUpper 0.40
+278.10 shot chars_pig_collar_strikes_Med5_Attack1HShieldUpper_040
+278.30 BSPhotoFreeze 0
+278.70 BSPhotoPose Attack1HShieldUpper 0.50
+280.30 shot chars_pig_collar_strikes_Med5_Attack1HShieldUpper_050
+280.50 BSPhotoFreeze 0
+280.90 BSPhotoPose Attack2H 0.25
+282.50 shot chars_pig_collar_strikes_Med5_Attack2H_025
+282.70 BSPhotoFreeze 0
+283.10 BSPhotoPose Attack2H 0.40
+284.70 shot chars_pig_collar_strikes_Med5_Attack2H_040
+284.90 BSPhotoFreeze 0
+285.30 BSPhotoPose Attack2H 0.80
+286.90 shot chars_pig_collar_strikes_Med5_Attack2H_080
+287.10 BSPhotoFreeze 0
+# ---- Uni1
+287.50 BSWorn it_wyrmscale_vest 0
+287.60 BSWorn it_nightvane_cuirass 1
+287.80 BSSwayCam 160 100 168 164
+289.60 BSWornStatus
+289.70 shot chars_pig_collar_strikes_Uni1_standing
+289.90 BSSwayCam 175 140 160 150
+290.50 BSPhotoPose Attack1H 0.40
+292.10 shot chars_pig_collar_strikes_Uni1_Attack1H_040
+292.30 BSPhotoFreeze 0
+292.70 BSPhotoPose Attack1H 0.55
+294.30 shot chars_pig_collar_strikes_Uni1_Attack1H_055
+294.50 BSPhotoFreeze 0
+294.90 BSPhotoPose Attack1HShield 0.40
+296.50 shot chars_pig_collar_strikes_Uni1_Attack1HShield_040
+296.70 BSPhotoFreeze 0
+297.10 BSPhotoPose Attack1HShield 0.55
+298.70 shot chars_pig_collar_strikes_Uni1_Attack1HShield_055
+298.90 BSPhotoFreeze 0
+299.30 BSPhotoPose Attack1HShieldUpper 0.40
+300.90 shot chars_pig_collar_strikes_Uni1_Attack1HShieldUpper_040
+301.10 BSPhotoFreeze 0
+301.50 BSPhotoPose Attack1HShieldUpper 0.50
+303.10 shot chars_pig_collar_strikes_Uni1_Attack1HShieldUpper_050
+303.30 BSPhotoFreeze 0
+303.70 BSPhotoPose Attack2H 0.25
+305.30 shot chars_pig_collar_strikes_Uni1_Attack2H_025
+305.50 BSPhotoFreeze 0
+305.90 BSPhotoPose Attack2H 0.40
+307.50 shot chars_pig_collar_strikes_Uni1_Attack2H_040
+307.70 BSPhotoFreeze 0
+308.10 BSPhotoPose Attack2H 0.80
+309.70 shot chars_pig_collar_strikes_Uni1_Attack2H_080
+309.90 BSPhotoFreeze 0
+# ---- Uni2
+310.30 BSWorn it_nightvane_cuirass 0
+310.40 BSWorn it_brasscrest_hauberk 1
+310.60 BSSwayCam 160 100 168 164
+312.40 BSWornStatus
+312.50 shot chars_pig_collar_strikes_Uni2_standing
+312.70 BSSwayCam 175 140 160 150
+313.30 BSPhotoPose Attack1H 0.40
+314.90 shot chars_pig_collar_strikes_Uni2_Attack1H_040
+315.10 BSPhotoFreeze 0
+315.50 BSPhotoPose Attack1H 0.55
+317.10 shot chars_pig_collar_strikes_Uni2_Attack1H_055
+317.30 BSPhotoFreeze 0
+317.70 BSPhotoPose Attack1HShield 0.40
+319.30 shot chars_pig_collar_strikes_Uni2_Attack1HShield_040
+319.50 BSPhotoFreeze 0
+319.90 BSPhotoPose Attack1HShield 0.55
+321.50 shot chars_pig_collar_strikes_Uni2_Attack1HShield_055
+321.70 BSPhotoFreeze 0
+322.10 BSPhotoPose Attack1HShieldUpper 0.40
+323.70 shot chars_pig_collar_strikes_Uni2_Attack1HShieldUpper_040
+323.90 BSPhotoFreeze 0
+324.30 BSPhotoPose Attack1HShieldUpper 0.50
+325.90 shot chars_pig_collar_strikes_Uni2_Attack1HShieldUpper_050
+326.10 BSPhotoFreeze 0
+326.50 BSPhotoPose Attack2H 0.25
+328.10 shot chars_pig_collar_strikes_Uni2_Attack2H_025
+328.30 BSPhotoFreeze 0
+328.70 BSPhotoPose Attack2H 0.40
+330.30 shot chars_pig_collar_strikes_Uni2_Attack2H_040
+330.50 BSPhotoFreeze 0
+330.90 BSPhotoPose Attack2H 0.80
+332.50 shot chars_pig_collar_strikes_Uni2_Attack2H_080
+332.70 BSPhotoFreeze 0
+# ---- Uni3
+333.10 BSWorn it_brasscrest_hauberk 0
+333.20 BSWorn it_frostbloom_breastplate 1
+333.40 BSSwayCam 160 100 168 164
+335.20 BSWornStatus
+335.30 shot chars_pig_collar_strikes_Uni3_standing
+335.50 BSSwayCam 175 140 160 150
+336.10 BSPhotoPose Attack1H 0.40
+337.70 shot chars_pig_collar_strikes_Uni3_Attack1H_040
+337.90 BSPhotoFreeze 0
+338.30 BSPhotoPose Attack1H 0.55
+339.90 shot chars_pig_collar_strikes_Uni3_Attack1H_055
+340.10 BSPhotoFreeze 0
+340.50 BSPhotoPose Attack1HShield 0.40
+342.10 shot chars_pig_collar_strikes_Uni3_Attack1HShield_040
+342.30 BSPhotoFreeze 0
+342.70 BSPhotoPose Attack1HShield 0.55
+344.30 shot chars_pig_collar_strikes_Uni3_Attack1HShield_055
+344.50 BSPhotoFreeze 0
+344.90 BSPhotoPose Attack1HShieldUpper 0.40
+346.50 shot chars_pig_collar_strikes_Uni3_Attack1HShieldUpper_040
+346.70 BSPhotoFreeze 0
+347.10 BSPhotoPose Attack1HShieldUpper 0.50
+348.70 shot chars_pig_collar_strikes_Uni3_Attack1HShieldUpper_050
+348.90 BSPhotoFreeze 0
+349.30 BSPhotoPose Attack2H 0.25
+350.90 shot chars_pig_collar_strikes_Uni3_Attack2H_025
+351.10 BSPhotoFreeze 0
+351.50 BSPhotoPose Attack2H 0.40
+353.10 shot chars_pig_collar_strikes_Uni3_Attack2H_040
+353.30 BSPhotoFreeze 0
+353.70 BSPhotoPose Attack2H 0.80
+355.30 shot chars_pig_collar_strikes_Uni3_Attack2H_080
+355.50 BSPhotoFreeze 0
+# ---- Uni4
+355.90 BSWorn it_frostbloom_breastplate 0
+356.00 BSWorn it_dawnsun_breastplate 1
+356.20 BSSwayCam 160 100 168 164
+358.00 BSWornStatus
+358.10 shot chars_pig_collar_strikes_Uni4_standing
+358.30 BSSwayCam 175 140 160 150
+358.90 BSPhotoPose Attack1H 0.40
+360.50 shot chars_pig_collar_strikes_Uni4_Attack1H_040
+360.70 BSPhotoFreeze 0
+361.10 BSPhotoPose Attack1H 0.55
+362.70 shot chars_pig_collar_strikes_Uni4_Attack1H_055
+362.90 BSPhotoFreeze 0
+363.30 BSPhotoPose Attack1HShield 0.40
+364.90 shot chars_pig_collar_strikes_Uni4_Attack1HShield_040
+365.10 BSPhotoFreeze 0
+365.50 BSPhotoPose Attack1HShield 0.55
+367.10 shot chars_pig_collar_strikes_Uni4_Attack1HShield_055
+367.30 BSPhotoFreeze 0
+367.70 BSPhotoPose Attack1HShieldUpper 0.40
+369.30 shot chars_pig_collar_strikes_Uni4_Attack1HShieldUpper_040
+369.50 BSPhotoFreeze 0
+369.90 BSPhotoPose Attack1HShieldUpper 0.50
+371.50 shot chars_pig_collar_strikes_Uni4_Attack1HShieldUpper_050
+371.70 BSPhotoFreeze 0
+372.10 BSPhotoPose Attack2H 0.25
+373.70 shot chars_pig_collar_strikes_Uni4_Attack2H_025
+373.90 BSPhotoFreeze 0
+374.30 BSPhotoPose Attack2H 0.40
+375.90 shot chars_pig_collar_strikes_Uni4_Attack2H_040
+376.10 BSPhotoFreeze 0
+376.50 BSPhotoPose Attack2H 0.80
+378.10 shot chars_pig_collar_strikes_Uni4_Attack2H_080
+378.30 BSPhotoFreeze 0
+378.70 BSSwayCam 175 140 160 150
+379.30 BSPhotoPose JumpAir 0.13
+380.90 shot chars_pig_collar_strikes_Uni4_JumpAir_013_back
+381.10 BSPhotoFreeze 0
+381.50 BSPhotoPose JumpAir 0.27
+383.10 shot chars_pig_collar_strikes_Uni4_JumpAir_027_back
+383.30 BSPhotoFreeze 0
+383.70 BSPhotoPose JumpAir 0.37
+385.30 shot chars_pig_collar_strikes_Uni4_JumpAir_037_back
+385.50 BSPhotoFreeze 0
+385.90 BSPhotoPose JumpAir 0.60
+387.50 shot chars_pig_collar_strikes_Uni4_JumpAir_060_back
+387.70 BSPhotoFreeze 0
+388.10 BSPhotoPose JumpAir 0.87
+389.70 shot chars_pig_collar_strikes_Uni4_JumpAir_087_back
+389.90 BSPhotoFreeze 0
+390.30 BSSwayCam 130 140 160 150
+390.90 BSPhotoPose JumpAir 0.13
+392.50 shot chars_pig_collar_strikes_Uni4_JumpAir_013_oblique
+392.70 BSPhotoFreeze 0
+393.10 BSPhotoPose JumpAir 0.27
+394.70 shot chars_pig_collar_strikes_Uni4_JumpAir_027_oblique
+394.90 BSPhotoFreeze 0
+395.30 BSPhotoPose JumpAir 0.37
+396.90 shot chars_pig_collar_strikes_Uni4_JumpAir_037_oblique
+397.10 BSPhotoFreeze 0
+397.50 BSPhotoPose JumpAir 0.60
+399.10 shot chars_pig_collar_strikes_Uni4_JumpAir_060_oblique
+399.30 BSPhotoFreeze 0
+399.70 BSPhotoPose JumpAir 0.87
+401.30 shot chars_pig_collar_strikes_Uni4_JumpAir_087_oblique
+401.50 BSPhotoFreeze 0
+# ---- Uni5
+401.90 BSWorn it_dawnsun_breastplate 0
+402.00 BSWorn it_cragback_plate 1
+402.20 BSSwayCam 160 100 168 164
+404.00 BSWornStatus
+404.10 shot chars_pig_collar_strikes_Uni5_standing
+404.30 BSSwayCam 175 140 160 150
+404.90 BSPhotoPose Attack1H 0.40
+406.50 shot chars_pig_collar_strikes_Uni5_Attack1H_040
+406.70 BSPhotoFreeze 0
+407.10 BSPhotoPose Attack1H 0.55
+408.70 shot chars_pig_collar_strikes_Uni5_Attack1H_055
+408.90 BSPhotoFreeze 0
+409.30 BSPhotoPose Attack1HShield 0.40
+410.90 shot chars_pig_collar_strikes_Uni5_Attack1HShield_040
+411.10 BSPhotoFreeze 0
+411.50 BSPhotoPose Attack1HShield 0.55
+413.10 shot chars_pig_collar_strikes_Uni5_Attack1HShield_055
+413.30 BSPhotoFreeze 0
+413.70 BSPhotoPose Attack1HShieldUpper 0.40
+415.30 shot chars_pig_collar_strikes_Uni5_Attack1HShieldUpper_040
+415.50 BSPhotoFreeze 0
+415.90 BSPhotoPose Attack1HShieldUpper 0.50
+417.50 shot chars_pig_collar_strikes_Uni5_Attack1HShieldUpper_050
+417.70 BSPhotoFreeze 0
+418.10 BSPhotoPose Attack2H 0.25
+419.70 shot chars_pig_collar_strikes_Uni5_Attack2H_025
+419.90 BSPhotoFreeze 0
+420.30 BSPhotoPose Attack2H 0.40
+421.90 shot chars_pig_collar_strikes_Uni5_Attack2H_040
+422.10 BSPhotoFreeze 0
+422.50 BSPhotoPose Attack2H 0.80
+424.10 shot chars_pig_collar_strikes_Uni5_Attack2H_080
+424.30 BSPhotoFreeze 0
+424.70 BSWorn it_cragback_plate 0
+425.00 BSSwayCam 0 0 0 0
+425.50 quit

@@ -1,0 +1,486 @@
+# armour-001: LightElfMan bare and in each of the sixteen sets, front, side and back in the sun and in the shade, and the
+# cloak over each set. Written by Tools/Heroes/make_show_tests.py: change that, not this file.
+# Run (one window, about three minutes): python Tools/run_batch.py --name armour_show_LightElfMan --test armour_show_LightElfMan
+#      --timeout 900 --keep "DOES NOT HOLD|NOT DRAWN|not seen|rror" --last 12
+# Then: python Tools/Heroes/make_show_tests.py --check LightElfMan and --sheets LightElfMan
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+1.00 BSTeleport -3000 -3000 100 0
+1.10 BSBody light_elf m
+1.20 BSGear unarmed 0
+1.40 BSSwayCam 0 350 112 98
+# ---- bare
+4.00 BSSwayCam 0 350 112 98
+6.00 BSWornParts 4 0
+6.05 BSWornStatus
+6.10 shot armour_show_LightElfMan_bare_front_shade
+6.20 BSSwayCam 90 350 112 98
+6.80 shot armour_show_LightElfMan_bare_side_a
+6.90 BSSwayCam 180 350 112 98
+7.50 shot armour_show_LightElfMan_bare_back_sun
+7.60 BSTeleport -3000 -3000 100 180
+7.70 BSSwayCam 0 350 112 98
+8.60 shot armour_show_LightElfMan_bare_front_sun
+8.70 BSSwayCam 270 350 112 98
+9.30 shot armour_show_LightElfMan_bare_side_b
+9.40 BSSwayCam 180 350 112 98
+10.00 shot armour_show_LightElfMan_bare_back_shade
+10.10 BSTeleport -3000 -3000 100 0
+10.20 BSWorn it_roadwardens_cloak 1
+10.30 BSSwayCam 180 350 112 98
+11.90 BSWornStatus
+11.95 shot armour_show_LightElfMan_bare_cloak_back
+12.05 BSSwayCam 90 350 112 98
+12.65 shot armour_show_LightElfMan_bare_cloak_side
+12.75 BSWorn it_roadwardens_cloak 0
+# ---- Ord1
+12.85 BSWorn it_bonesetters_coat 1
+12.90 BSWorn it_bonesetters_gloves 1
+12.95 BSWorn it_bonesetters_trousers 1
+13.00 BSWorn it_bonesetters_boots 1
+13.05 BSSwayCam 0 350 112 98
+15.05 BSWornParts 0 4
+15.10 BSWornStatus
+15.15 shot armour_show_LightElfMan_Ord1_front_shade
+15.25 BSSwayCam 90 350 112 98
+15.85 shot armour_show_LightElfMan_Ord1_side_a
+15.95 BSSwayCam 180 350 112 98
+16.55 shot armour_show_LightElfMan_Ord1_back_sun
+16.65 BSTeleport -3000 -3000 100 180
+16.75 BSSwayCam 0 350 112 98
+17.65 shot armour_show_LightElfMan_Ord1_front_sun
+17.75 BSSwayCam 270 350 112 98
+18.35 shot armour_show_LightElfMan_Ord1_side_b
+18.45 BSSwayCam 180 350 112 98
+19.05 shot armour_show_LightElfMan_Ord1_back_shade
+19.15 BSTeleport -3000 -3000 100 0
+19.25 BSWorn it_roadwardens_cloak 1
+19.35 BSSwayCam 180 350 112 98
+20.95 BSWornStatus
+21.00 shot armour_show_LightElfMan_Ord1_cloak_back
+21.10 BSSwayCam 90 350 112 98
+21.70 shot armour_show_LightElfMan_Ord1_cloak_side
+21.80 BSWorn it_roadwardens_cloak 0
+# ---- Ord2
+21.90 BSWorn it_fieldhands_shirt 1
+21.95 BSWorn it_fieldhands_gloves 1
+22.00 BSWorn it_fieldhands_trousers 1
+22.05 BSWorn it_fieldhands_boots 1
+22.10 BSSwayCam 0 350 112 98
+24.10 BSWornParts 0 4
+24.15 BSWornStatus
+24.20 shot armour_show_LightElfMan_Ord2_front_shade
+24.30 BSSwayCam 90 350 112 98
+24.90 shot armour_show_LightElfMan_Ord2_side_a
+25.00 BSSwayCam 180 350 112 98
+25.60 shot armour_show_LightElfMan_Ord2_back_sun
+25.70 BSTeleport -3000 -3000 100 180
+25.80 BSSwayCam 0 350 112 98
+26.70 shot armour_show_LightElfMan_Ord2_front_sun
+26.80 BSSwayCam 270 350 112 98
+27.40 shot armour_show_LightElfMan_Ord2_side_b
+27.50 BSSwayCam 180 350 112 98
+28.10 shot armour_show_LightElfMan_Ord2_back_shade
+28.20 BSTeleport -3000 -3000 100 0
+28.30 BSWorn it_roadwardens_cloak 1
+28.40 BSSwayCam 180 350 112 98
+30.00 BSWornStatus
+30.05 shot armour_show_LightElfMan_Ord2_cloak_back
+30.15 BSSwayCam 90 350 112 98
+30.75 shot armour_show_LightElfMan_Ord2_cloak_side
+30.85 BSWorn it_roadwardens_cloak 0
+# ---- Ord3
+30.95 BSWorn it_scribes_vest 1
+31.00 BSWorn it_scribes_gloves 1
+31.05 BSWorn it_scribes_trousers 1
+31.10 BSWorn it_scribes_boots 1
+31.15 BSSwayCam 0 350 112 98
+33.15 BSWornParts 0 4
+33.20 BSWornStatus
+33.25 shot armour_show_LightElfMan_Ord3_front_shade
+33.35 BSSwayCam 90 350 112 98
+33.95 shot armour_show_LightElfMan_Ord3_side_a
+34.05 BSSwayCam 180 350 112 98
+34.65 shot armour_show_LightElfMan_Ord3_back_sun
+34.75 BSTeleport -3000 -3000 100 180
+34.85 BSSwayCam 0 350 112 98
+35.75 shot armour_show_LightElfMan_Ord3_front_sun
+35.85 BSSwayCam 270 350 112 98
+36.45 shot armour_show_LightElfMan_Ord3_side_b
+36.55 BSSwayCam 180 350 112 98
+37.15 shot armour_show_LightElfMan_Ord3_back_shade
+37.25 BSTeleport -3000 -3000 100 0
+37.35 BSWorn it_roadwardens_cloak 1
+37.45 BSSwayCam 180 350 112 98
+39.05 BSWornStatus
+39.10 shot armour_show_LightElfMan_Ord3_cloak_back
+39.20 BSSwayCam 90 350 112 98
+39.80 shot armour_show_LightElfMan_Ord3_cloak_side
+39.90 BSWorn it_roadwardens_cloak 0
+# ---- Ord4
+40.00 BSWorn it_foresters_tunic 1
+40.05 BSWorn it_foresters_gloves 1
+40.10 BSWorn it_foresters_trousers 1
+40.15 BSWorn it_foresters_boots 1
+40.20 BSSwayCam 0 350 112 98
+42.20 BSWornParts 0 4
+42.25 BSWornStatus
+42.30 shot armour_show_LightElfMan_Ord4_front_shade
+42.40 BSSwayCam 90 350 112 98
+43.00 shot armour_show_LightElfMan_Ord4_side_a
+43.10 BSSwayCam 180 350 112 98
+43.70 shot armour_show_LightElfMan_Ord4_back_sun
+43.80 BSTeleport -3000 -3000 100 180
+43.90 BSSwayCam 0 350 112 98
+44.80 shot armour_show_LightElfMan_Ord4_front_sun
+44.90 BSSwayCam 270 350 112 98
+45.50 shot armour_show_LightElfMan_Ord4_side_b
+45.60 BSSwayCam 180 350 112 98
+46.20 shot armour_show_LightElfMan_Ord4_back_shade
+46.30 BSTeleport -3000 -3000 100 0
+46.40 BSWorn it_roadwardens_cloak 1
+46.50 BSSwayCam 180 350 112 98
+48.10 BSWornStatus
+48.15 shot armour_show_LightElfMan_Ord4_cloak_back
+48.25 BSSwayCam 90 350 112 98
+48.85 shot armour_show_LightElfMan_Ord4_cloak_side
+48.95 BSWorn it_roadwardens_cloak 0
+# ---- Ord5
+49.05 BSWorn it_couriers_vest 1
+49.10 BSWorn it_couriers_gloves 1
+49.15 BSWorn it_couriers_trousers 1
+49.20 BSWorn it_couriers_boots 1
+49.25 BSSwayCam 0 350 112 98
+51.25 BSWornParts 0 4
+51.30 BSWornStatus
+51.35 shot armour_show_LightElfMan_Ord5_front_shade
+51.45 BSSwayCam 90 350 112 98
+52.05 shot armour_show_LightElfMan_Ord5_side_a
+52.15 BSSwayCam 180 350 112 98
+52.75 shot armour_show_LightElfMan_Ord5_back_sun
+52.85 BSTeleport -3000 -3000 100 180
+52.95 BSSwayCam 0 350 112 98
+53.85 shot armour_show_LightElfMan_Ord5_front_sun
+53.95 BSSwayCam 270 350 112 98
+54.55 shot armour_show_LightElfMan_Ord5_side_b
+54.65 BSSwayCam 180 350 112 98
+55.25 shot armour_show_LightElfMan_Ord5_back_shade
+55.35 BSTeleport -3000 -3000 100 0
+55.45 BSWorn it_roadwardens_cloak 1
+55.55 BSSwayCam 180 350 112 98
+57.15 BSWornStatus
+57.20 shot armour_show_LightElfMan_Ord5_cloak_back
+57.30 BSSwayCam 90 350 112 98
+57.90 shot armour_show_LightElfMan_Ord5_cloak_side
+58.00 BSWorn it_roadwardens_cloak 0
+# ---- Ord6
+58.10 BSWorn it_watchmans_jerkin 1
+58.15 BSWorn it_watchmans_gloves 1
+58.20 BSWorn it_watchmans_breeches 1
+58.25 BSWorn it_watchmans_boots 1
+58.30 BSSwayCam 0 350 112 98
+60.30 BSWornParts 0 4
+60.35 BSWornStatus
+60.40 shot armour_show_LightElfMan_Ord6_front_shade
+60.50 BSSwayCam 90 350 112 98
+61.10 shot armour_show_LightElfMan_Ord6_side_a
+61.20 BSSwayCam 180 350 112 98
+61.80 shot armour_show_LightElfMan_Ord6_back_sun
+61.90 BSTeleport -3000 -3000 100 180
+62.00 BSSwayCam 0 350 112 98
+62.90 shot armour_show_LightElfMan_Ord6_front_sun
+63.00 BSSwayCam 270 350 112 98
+63.60 shot armour_show_LightElfMan_Ord6_side_b
+63.70 BSSwayCam 180 350 112 98
+64.30 shot armour_show_LightElfMan_Ord6_back_shade
+64.40 BSTeleport -3000 -3000 100 0
+64.50 BSWorn it_roadwardens_cloak 1
+64.60 BSSwayCam 180 350 112 98
+66.20 BSWornStatus
+66.25 shot armour_show_LightElfMan_Ord6_cloak_back
+66.35 BSSwayCam 90 350 112 98
+66.95 shot armour_show_LightElfMan_Ord6_cloak_side
+67.05 BSWorn it_roadwardens_cloak 0
+# ---- Med1
+67.15 BSWorn it_wallwalk_breastplate 1
+67.20 BSWorn it_wallwalk_gauntlets 1
+67.25 BSWorn it_wallwalk_legguards 1
+67.30 BSWorn it_wallwalk_boots 1
+67.35 BSSwayCam 0 350 112 98
+69.35 BSWornParts 0 4
+69.40 BSWornStatus
+69.45 shot armour_show_LightElfMan_Med1_front_shade
+69.55 BSSwayCam 90 350 112 98
+70.15 shot armour_show_LightElfMan_Med1_side_a
+70.25 BSSwayCam 180 350 112 98
+70.85 shot armour_show_LightElfMan_Med1_back_sun
+70.95 BSTeleport -3000 -3000 100 180
+71.05 BSSwayCam 0 350 112 98
+71.95 shot armour_show_LightElfMan_Med1_front_sun
+72.05 BSSwayCam 270 350 112 98
+72.65 shot armour_show_LightElfMan_Med1_side_b
+72.75 BSSwayCam 180 350 112 98
+73.35 shot armour_show_LightElfMan_Med1_back_shade
+73.45 BSTeleport -3000 -3000 100 0
+73.55 BSWorn it_roadwardens_cloak 1
+73.65 BSSwayCam 180 350 112 98
+75.25 BSWornStatus
+75.30 shot armour_show_LightElfMan_Med1_cloak_back
+75.40 BSSwayCam 90 350 112 98
+76.00 shot armour_show_LightElfMan_Med1_cloak_side
+76.10 BSWorn it_roadwardens_cloak 0
+# ---- Med2
+76.20 BSWorn it_kestrel_plate 1
+76.25 BSWorn it_kestrel_gauntlets 1
+76.30 BSWorn it_kestrel_greaves 1
+76.35 BSWorn it_kestrel_sabatons 1
+76.40 BSSwayCam 0 350 112 98
+78.40 BSWornParts 0 4
+78.45 BSWornStatus
+78.50 shot armour_show_LightElfMan_Med2_front_shade
+78.60 BSSwayCam 90 350 112 98
+79.20 shot armour_show_LightElfMan_Med2_side_a
+79.30 BSSwayCam 180 350 112 98
+79.90 shot armour_show_LightElfMan_Med2_back_sun
+80.00 BSTeleport -3000 -3000 100 180
+80.10 BSSwayCam 0 350 112 98
+81.00 shot armour_show_LightElfMan_Med2_front_sun
+81.10 BSSwayCam 270 350 112 98
+81.70 shot armour_show_LightElfMan_Med2_side_b
+81.80 BSSwayCam 180 350 112 98
+82.40 shot armour_show_LightElfMan_Med2_back_shade
+82.50 BSTeleport -3000 -3000 100 0
+82.60 BSWorn it_roadwardens_cloak 1
+82.70 BSSwayCam 180 350 112 98
+84.30 BSWornStatus
+84.35 shot armour_show_LightElfMan_Med2_cloak_back
+84.45 BSSwayCam 90 350 112 98
+85.05 shot armour_show_LightElfMan_Med2_cloak_side
+85.15 BSWorn it_roadwardens_cloak 0
+# ---- Med3
+85.25 BSWorn it_roadwardens_brigandine 1
+85.30 BSWorn it_roadwardens_gauntlets 1
+85.35 BSWorn it_roadwardens_leggings 1
+85.40 BSWorn it_roadwardens_boots 1
+85.45 BSSwayCam 0 350 112 98
+87.45 BSWornParts 0 4
+87.50 BSWornStatus
+87.55 shot armour_show_LightElfMan_Med3_front_shade
+87.65 BSSwayCam 90 350 112 98
+88.25 shot armour_show_LightElfMan_Med3_side_a
+88.35 BSSwayCam 180 350 112 98
+88.95 shot armour_show_LightElfMan_Med3_back_sun
+89.05 BSTeleport -3000 -3000 100 180
+89.15 BSSwayCam 0 350 112 98
+90.05 shot armour_show_LightElfMan_Med3_front_sun
+90.15 BSSwayCam 270 350 112 98
+90.75 shot armour_show_LightElfMan_Med3_side_b
+90.85 BSSwayCam 180 350 112 98
+91.45 shot armour_show_LightElfMan_Med3_back_shade
+91.55 BSTeleport -3000 -3000 100 0
+91.65 BSWorn it_roadwardens_cloak 1
+91.75 BSSwayCam 180 350 112 98
+93.35 BSWornStatus
+93.40 shot armour_show_LightElfMan_Med3_cloak_back
+93.50 BSSwayCam 90 350 112 98
+94.10 shot armour_show_LightElfMan_Med3_cloak_side
+94.20 BSWorn it_roadwardens_cloak 0
+# ---- Med4
+94.30 BSWorn it_rimcutters_mail 1
+94.35 BSWorn it_rimcutters_gauntlets 1
+94.40 BSWorn it_rimcutters_leggings 1
+94.45 BSWorn it_rimcutters_boots 1
+94.50 BSSwayCam 0 350 112 98
+96.50 BSWornParts 0 4
+96.55 BSWornStatus
+96.60 shot armour_show_LightElfMan_Med4_front_shade
+96.70 BSSwayCam 90 350 112 98
+97.30 shot armour_show_LightElfMan_Med4_side_a
+97.40 BSSwayCam 180 350 112 98
+98.00 shot armour_show_LightElfMan_Med4_back_sun
+98.10 BSTeleport -3000 -3000 100 180
+98.20 BSSwayCam 0 350 112 98
+99.10 shot armour_show_LightElfMan_Med4_front_sun
+99.20 BSSwayCam 270 350 112 98
+99.80 shot armour_show_LightElfMan_Med4_side_b
+99.90 BSSwayCam 180 350 112 98
+100.50 shot armour_show_LightElfMan_Med4_back_shade
+100.60 BSTeleport -3000 -3000 100 0
+100.70 BSWorn it_roadwardens_cloak 1
+100.80 BSSwayCam 180 350 112 98
+102.40 BSWornStatus
+102.45 shot armour_show_LightElfMan_Med4_cloak_back
+102.55 BSSwayCam 90 350 112 98
+103.15 shot armour_show_LightElfMan_Med4_cloak_side
+103.25 BSWorn it_roadwardens_cloak 0
+# ---- Med5
+103.35 BSWorn it_wyrmscale_vest 1
+103.40 BSWorn it_wyrmscale_gloves 1
+103.45 BSWorn it_wyrmscale_leggings 1
+103.50 BSWorn it_wyrmscale_boots 1
+103.55 BSSwayCam 0 350 112 98
+105.55 BSWornParts 0 4
+105.60 BSWornStatus
+105.65 shot armour_show_LightElfMan_Med5_front_shade
+105.75 BSSwayCam 90 350 112 98
+106.35 shot armour_show_LightElfMan_Med5_side_a
+106.45 BSSwayCam 180 350 112 98
+107.05 shot armour_show_LightElfMan_Med5_back_sun
+107.15 BSTeleport -3000 -3000 100 180
+107.25 BSSwayCam 0 350 112 98
+108.15 shot armour_show_LightElfMan_Med5_front_sun
+108.25 BSSwayCam 270 350 112 98
+108.85 shot armour_show_LightElfMan_Med5_side_b
+108.95 BSSwayCam 180 350 112 98
+109.55 shot armour_show_LightElfMan_Med5_back_shade
+109.65 BSTeleport -3000 -3000 100 0
+109.75 BSWorn it_roadwardens_cloak 1
+109.85 BSSwayCam 180 350 112 98
+111.45 BSWornStatus
+111.50 shot armour_show_LightElfMan_Med5_cloak_back
+111.60 BSSwayCam 90 350 112 98
+112.20 shot armour_show_LightElfMan_Med5_cloak_side
+112.30 BSWorn it_roadwardens_cloak 0
+# ---- Uni1
+112.40 BSWorn it_nightvane_cuirass 1
+112.45 BSWorn it_nightvane_gauntlets 1
+112.50 BSWorn it_nightvane_legguards 1
+112.55 BSWorn it_nightvane_boots 1
+112.60 BSSwayCam 0 350 112 98
+114.60 BSWornParts 0 4
+114.65 BSWornStatus
+114.70 shot armour_show_LightElfMan_Uni1_front_shade
+114.80 BSSwayCam 90 350 112 98
+115.40 shot armour_show_LightElfMan_Uni1_side_a
+115.50 BSSwayCam 180 350 112 98
+116.10 shot armour_show_LightElfMan_Uni1_back_sun
+116.20 BSTeleport -3000 -3000 100 180
+116.30 BSSwayCam 0 350 112 98
+117.20 shot armour_show_LightElfMan_Uni1_front_sun
+117.30 BSSwayCam 270 350 112 98
+117.90 shot armour_show_LightElfMan_Uni1_side_b
+118.00 BSSwayCam 180 350 112 98
+118.60 shot armour_show_LightElfMan_Uni1_back_shade
+118.70 BSTeleport -3000 -3000 100 0
+118.80 BSWorn it_roadwardens_cloak 1
+118.90 BSSwayCam 180 350 112 98
+120.50 BSWornStatus
+120.55 shot armour_show_LightElfMan_Uni1_cloak_back
+120.65 BSSwayCam 90 350 112 98
+121.25 shot armour_show_LightElfMan_Uni1_cloak_side
+121.35 BSWorn it_roadwardens_cloak 0
+# ---- Uni2
+121.45 BSWorn it_brasscrest_hauberk 1
+121.50 BSWorn it_brasscrest_gauntlets 1
+121.55 BSWorn it_brasscrest_legguards 1
+121.60 BSWorn it_brasscrest_boots 1
+121.65 BSSwayCam 0 350 112 98
+123.65 BSWornParts 0 4
+123.70 BSWornStatus
+123.75 shot armour_show_LightElfMan_Uni2_front_shade
+123.85 BSSwayCam 90 350 112 98
+124.45 shot armour_show_LightElfMan_Uni2_side_a
+124.55 BSSwayCam 180 350 112 98
+125.15 shot armour_show_LightElfMan_Uni2_back_sun
+125.25 BSTeleport -3000 -3000 100 180
+125.35 BSSwayCam 0 350 112 98
+126.25 shot armour_show_LightElfMan_Uni2_front_sun
+126.35 BSSwayCam 270 350 112 98
+126.95 shot armour_show_LightElfMan_Uni2_side_b
+127.05 BSSwayCam 180 350 112 98
+127.65 shot armour_show_LightElfMan_Uni2_back_shade
+127.75 BSTeleport -3000 -3000 100 0
+127.85 BSWorn it_roadwardens_cloak 1
+127.95 BSSwayCam 180 350 112 98
+129.55 BSWornStatus
+129.60 shot armour_show_LightElfMan_Uni2_cloak_back
+129.70 BSSwayCam 90 350 112 98
+130.30 shot armour_show_LightElfMan_Uni2_cloak_side
+130.40 BSWorn it_roadwardens_cloak 0
+# ---- Uni3
+130.50 BSWorn it_frostbloom_breastplate 1
+130.55 BSWorn it_frostbloom_gauntlets 1
+130.60 BSWorn it_frostbloom_greaves 1
+130.65 BSWorn it_frostbloom_sabatons 1
+130.70 BSSwayCam 0 350 112 98
+132.70 BSWornParts 0 4
+132.75 BSWornStatus
+132.80 shot armour_show_LightElfMan_Uni3_front_shade
+132.90 BSSwayCam 90 350 112 98
+133.50 shot armour_show_LightElfMan_Uni3_side_a
+133.60 BSSwayCam 180 350 112 98
+134.20 shot armour_show_LightElfMan_Uni3_back_sun
+134.30 BSTeleport -3000 -3000 100 180
+134.40 BSSwayCam 0 350 112 98
+135.30 shot armour_show_LightElfMan_Uni3_front_sun
+135.40 BSSwayCam 270 350 112 98
+136.00 shot armour_show_LightElfMan_Uni3_side_b
+136.10 BSSwayCam 180 350 112 98
+136.70 shot armour_show_LightElfMan_Uni3_back_shade
+136.80 BSTeleport -3000 -3000 100 0
+136.90 BSWorn it_roadwardens_cloak 1
+137.00 BSSwayCam 180 350 112 98
+138.60 BSWornStatus
+138.65 shot armour_show_LightElfMan_Uni3_cloak_back
+138.75 BSSwayCam 90 350 112 98
+139.35 shot armour_show_LightElfMan_Uni3_cloak_side
+139.45 BSWorn it_roadwardens_cloak 0
+# ---- Uni4
+139.55 BSWorn it_dawnsun_breastplate 1
+139.60 BSWorn it_dawnsun_gauntlets 1
+139.65 BSWorn it_dawnsun_greaves 1
+139.70 BSWorn it_dawnsun_sabatons 1
+139.75 BSSwayCam 0 350 112 98
+141.75 BSWornParts 0 4
+141.80 BSWornStatus
+141.85 shot armour_show_LightElfMan_Uni4_front_shade
+141.95 BSSwayCam 90 350 112 98
+142.55 shot armour_show_LightElfMan_Uni4_side_a
+142.65 BSSwayCam 180 350 112 98
+143.25 shot armour_show_LightElfMan_Uni4_back_sun
+143.35 BSTeleport -3000 -3000 100 180
+143.45 BSSwayCam 0 350 112 98
+144.35 shot armour_show_LightElfMan_Uni4_front_sun
+144.45 BSSwayCam 270 350 112 98
+145.05 shot armour_show_LightElfMan_Uni4_side_b
+145.15 BSSwayCam 180 350 112 98
+145.75 shot armour_show_LightElfMan_Uni4_back_shade
+145.85 BSTeleport -3000 -3000 100 0
+145.95 BSWorn it_roadwardens_cloak 1
+146.05 BSSwayCam 180 350 112 98
+147.65 BSWornStatus
+147.70 shot armour_show_LightElfMan_Uni4_cloak_back
+147.80 BSSwayCam 90 350 112 98
+148.40 shot armour_show_LightElfMan_Uni4_cloak_side
+148.50 BSWorn it_roadwardens_cloak 0
+# ---- Uni5
+148.60 BSWorn it_cragback_plate 1
+148.65 BSWorn it_cragback_gauntlets 1
+148.70 BSWorn it_cragback_greaves 1
+148.75 BSWorn it_cragback_sabatons 1
+148.80 BSSwayCam 0 350 112 98
+150.80 BSWornParts 0 4
+150.85 BSWornStatus
+150.90 shot armour_show_LightElfMan_Uni5_front_shade
+151.00 BSSwayCam 90 350 112 98
+151.60 shot armour_show_LightElfMan_Uni5_side_a
+151.70 BSSwayCam 180 350 112 98
+152.30 shot armour_show_LightElfMan_Uni5_back_sun
+152.40 BSTeleport -3000 -3000 100 180
+152.50 BSSwayCam 0 350 112 98
+153.40 shot armour_show_LightElfMan_Uni5_front_sun
+153.50 BSSwayCam 270 350 112 98
+154.10 shot armour_show_LightElfMan_Uni5_side_b
+154.20 BSSwayCam 180 350 112 98
+154.80 shot armour_show_LightElfMan_Uni5_back_shade
+154.90 BSTeleport -3000 -3000 100 0
+155.00 BSWorn it_roadwardens_cloak 1
+155.10 BSSwayCam 180 350 112 98
+156.70 BSWornStatus
+156.75 shot armour_show_LightElfMan_Uni5_cloak_back
+156.85 BSSwayCam 90 350 112 98
+157.45 shot armour_show_LightElfMan_Uni5_cloak_side
+157.55 BSWorn it_roadwardens_cloak 0
+158.25 BSSwayCam 0 0 0 0
+158.65 quit

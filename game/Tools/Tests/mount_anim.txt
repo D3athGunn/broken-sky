@@ -1,0 +1,60 @@
+# The riding horse's clips in the standalone game: get on, stand, walk, trot, gallop, turn, back, jump, get off.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/mount_anim.txt
+# Needs the stable's row in Config/DefaultGame.ini to name the mount's animation Blueprint
+# (AnimClass="/Game/BrokenSky/Mounts/RidingHorse/ABP_RidingHorse.ABP_RidingHorse_C") and HeroAnimClass to be ABP_Hero
+# built with the riding clips. It rides down the Riftway of L_Zone (the game's own map); the hero faces yaw -12 there.
+2 BSTeleport -60000 34500 3200 -12
+3 BSLook -12 -12
+3.2 BSMount
+3.5 shot mount_getting_on
+6 shot mount_seated_behind
+6.2 BSLook 78 -6
+7.5 shot mount_idle_left_side
+10.5 shot mount_idle_left_side_3s_later
+10.7 BSLook 193 -6
+12 shot mount_idle_front_right
+12.2 BSWhere
+# a walk (15 percent of the gallop), a trot (37 percent), then the gallop
+12.3 BSDrive 0.15 0 0 4
+14.5 shot mount_walk_1
+15.0 shot mount_walk_2
+16.4 BSDrive 0.37 0 0 4
+18.5 shot mount_trot_1
+18.8 shot mount_trot_2
+20.5 BSDrive 1 0 0 5
+22.6 shot mount_gallop_1
+22.75 shot mount_gallop_2
+22.9 shot mount_gallop_3
+23.05 shot mount_gallop_4
+23.2 BSLook -12 -14
+24.2 shot mount_gallop_behind_1
+24.4 shot mount_gallop_behind_2
+24.6 BSWhere
+28 shot mount_stopped
+28.2 BSDrive 1 0 0.6 5
+30.7 shot mount_gallop_right_turn
+30.9 BSWhere
+35 shot mount_stopped_after_turn
+35.2 BSDrive -1 0 0 3
+37 shot mount_backing
+# a jump from standing, then one at a gallop
+38.6 BSJump
+38.85 shot mount_jump_rising
+39.1 shot mount_jump_top
+39.4 shot mount_jump_coming_down
+39.8 shot mount_jump_landed
+40.2 BSDrive 1 0 0 4
+42.2 BSJump
+42.45 shot mount_gallop_jump_rising
+42.7 shot mount_gallop_jump_top
+43 shot mount_gallop_jump_coming_down
+43.4 shot mount_gallop_jump_landed
+# a turn each way at a gallop: the horse bends and leans into it
+44.4 BSDrive 1 0 -0.7 3
+46.4 shot mount_left_turn
+47.5 BSDrive 1 0 0.7 3
+49.5 shot mount_right_turn
+53 BSDismount
+55.5 shot mount_on_foot_again
+55.7 BSWhere
+57 quit

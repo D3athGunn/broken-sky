@@ -1,0 +1,208 @@
+# Online, stage 3, part 3, fourth piece: the quests through the server (task online-003). The FIRST client's script
+# (Saelis, mage); the second (online_quests_b.txt, Vaenor, knight) takes his boar quest while this one waits, and fights
+# by this script's word (BSNetOther).
+# Played by Tools/Online/run_online.ps1 (it needs a server and the other client), with windows or without:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_quests -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_quests -Lag 200 -Loss 5
+# Each hero's quest book is the server's (Quests/BSQuestOnline.cpp): what a talk counts, an offer taken, a hand-in and a
+# quest given up go to the server as requests (Net/BSNetQuestComponent.cpp), and his own client is told what changed in
+# his book and what the rules said. BSNetSee's quests and qlog are the same on the server and his own client, and na on
+# the other client.
+#  1. At the gate Saelis asks the server for what he may not have: a quest from a person 150 m away, one from a person
+#     who does not give it, a hand-in of a quest he does not hold, a talk with nobody and one that counts nothing: each
+#     is refused, and nothing changes. He talks to Hegga (the game's own talk): the offer opens in his window, not in
+#     Vaenor's; he declines, talks again and accepts. Accepted twice: refused.
+#  2. At the fountain his talk to Maera counts the quest's objective on the server, and the hand-in opens with its
+#     answer. Vaenor asks to hand in that quest (refused: it is not in his book), and Saelis for a reward it has not (refused). Saelis hands it in (5 silver and the
+#     things in his bag on the server), once (the second is refused), and Maera's next offer opens; he declines it.
+#  3. The Supper Round, after a test's gift of the quest before it: Wenna's three baskets come with it. One thrown away
+#     is put back. He asks Wenna for The Supper Round once more (a cheat: he has it): the server refuses it (NotOffered).
+#     (Until 9 Dec this asked for Hobrek's quest beside her, a chair and a tale, which was not online; lane light's piece A
+#     put it online, and every quest of the design is now: round 170.) Tobin takes
+#     his basket (one fewer, his objective counted). The quest given up, the other two leave the bag.
+#  4. The Hunter's Share from Corran, and the boar quest from Hesta (Vaenor has taken that one, _b.txt). The server makes
+#     a boar: Saelis strikes it first and a blow from nobody ends it. The kill counts in his book only, though Vaenor
+#     stands by with the same quest; its hide and meat are in his bag and counted. A second boar: Vaenor strikes first,
+#     Saelis's bolt lands after: the kill is Vaenor's, and Saelis has nothing of it (the classic tagger).
+#  5. Saelis sells Ossenka the hide the quest still needs: it is put back, and his purse is what it was.
+#  6. He gives the boar quest up; a quest handed in cannot be given up.
+#  7. Dead, he asks for a talk and a quest: both are refused.
+# A step that changes what a snapshot shows waits until every client has written it (BSNetSeeWait).
+# What a pass needs: run_online.ps1's PASS (every BSNetExpect yes, every BSNetSee line the same on the server and both
+# clients where it must be).
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+# ---- 1. at the gate
+21.00 BSNetPlace -153333 56889 ground -34
+21.30 BSNetPlaceOther -153150 57150 ground -34
+22.00 BSLook -34 -12
+26.00 BSNetSee q_start who=Saelis quests=none qlog=none silver=0 bag=none
+26.10 BSNetSee q_b_start who=Vaenor quests=none qlog=none
+26.30 BSNetSeeWait q_b_start
+26.50 BSNetShot online_quests_01_hegga
+27.00 BSNetAsk quest.accept 1 n:q_know_your_neighbours n:npc_maera
+27.20 BSNetAsk quest.accept 1 n:q_the_reeves_welcome n:npc_dobbek
+27.40 BSNetAsk quest.accept 1 n:q_furrows_and_tusks n:npc_hegga
+27.60 BSNetAsk quest.turnin 1 n:q_the_reeves_welcome n:npc_hegga
+27.80 BSNetAsk quest.talk 1 n:npc_nobody_here
+28.00 BSNetAsk quest.talk 1 n:npc_hegga
+28.20 BSNetAsk quest.abandon 1 n:q_the_reeves_welcome
+30.00 BSNetRequests q_cheats_gate quest.refused_Saelis=7 quest.refused_TooFar_Saelis=2 quest.refused_WrongPerson_Saelis=2 quest.refused_NoPerson_Saelis=1 quest.refused_Nothing_Saelis=1 quest.refused_NotInLog_Saelis=1 quest.accept_done_Saelis=0
+30.20 BSNetSee q_after_cheats who=Saelis quests=none qlog=none silver=0 bag=none
+30.40 BSNetSeeWait q_after_cheats
+31.00 BSNpcTalk hegga
+32.50 BSUIExpect quest open
+32.60 BSNetOther BSUIExpect quest closed
+32.80 BSNetShot online_quests_02_offer
+33.50 BSQuestNo
+34.00 BSUIExpect quest closed
+34.20 BSQuestExpect the_reeves_welcome available
+34.50 BSNpcTalk hegga
+36.00 BSUIExpect quest open
+36.50 BSQuestYes
+38.50 BSNetSee q_accepted who=Saelis quests=q_the_reeves_welcome:a:0:- qlog=q_the_reeves_welcome
+38.60 BSNetSeeWait q_accepted
+38.80 BSQuestExpect the_reeves_welcome active
+38.90 BSUIExpect quest closed
+39.00 BSNetShot online_quests_03_accepted
+39.20 BSNetAsk quest.accept 1 n:q_the_reeves_welcome n:npc_hegga
+40.50 BSNetRequests q_twice quest.refused_NotOffered_Saelis=1 quest.accept_done_Saelis=1
+# ---- 2. the hand-in at the fountain
+41.50 BSNetPlace -137638 52454 ground -162
+41.80 BSNetPlaceOther -137560 52700 ground -162
+42.50 BSLook -162 -12
+46.50 BSNpcTalk maera
+49.00 BSNetSee q_turnin who=Saelis quests=q_the_reeves_welcome:r:1:o1.1 qlog=q_the_reeves_welcome
+49.10 BSNetSeeWait q_turnin
+49.15 BSNetAsk quest.turnin 1 n:q_the_reeves_welcome n:npc_maera n:it_road_biscuit
+49.20 BSUIExpect quest open
+49.30 BSNetOther BSUIExpect quest closed
+49.40 BSNetShot online_quests_04_turnin
+50.50 BSQuestYes
+50.60 BSNetAsk quest.turnin 1 n:q_the_reeves_welcome n:npc_maera
+53.00 BSNetSee q_done who=Saelis silver=5 quests=q_the_reeves_welcome:d:1:o1.1 qlog=none bag=0:it_reeves_badge*1,1:it_millwheel_loaf*2
+53.10 BSNetSeeWait q_done
+53.20 BSQuestExpect the_reeves_welcome done
+53.30 BSUIExpect quest open
+53.40 BSNetShot online_quests_05_handed_in
+54.00 BSQuestNo
+54.50 BSUIExpect quest closed
+54.60 BSNetRequests q_answers quest.refused_NoSuchReward_Saelis=1 quest.refused_NotReady_Saelis=1 quest.refused_NotReady_Vaenor=1 quest.turnin_done_Saelis=1 quest.talk_done_Saelis=1
+# ---- 3. the Supper Round: what it hands over, kept, delivered, taken back
+55.50 BSNetGive quest q_know_your_neighbours
+56.00 BSNetPlace -138080 49560 ground -80
+57.00 BSLook -80 -12
+61.00 BSNpcTalk wenna
+62.50 BSUIExpect quest open
+63.00 BSQuestYes
+65.00 BSNetSee q_supper who=Saelis quests=q_know_your_neighbours:d:1:-,q_supper_round:a:0:-,q_the_reeves_welcome:d:1:o1.1 qlog=q_supper_round bag=0:it_reeves_badge*1,1:it_millwheel_loaf*2,2:it_supper_basket*3
+65.10 BSNetSeeWait q_supper
+65.30 BSNetAsk quest.accept 1 n:q_supper_round n:npc_wenna
+65.50 BSBagDrop 2 1
+67.50 BSNetSee q_kept who=Saelis bag=0:it_reeves_badge*1,1:it_millwheel_loaf*2,2:it_supper_basket*3
+67.60 BSNetSeeWait q_kept
+# (Vaenor is placed and given The Reeve's Welcome only after this snapshot, which has his line too, is written
+# everywhere: each wait here puts this script behind the other, and under delay the gift came between the server's
+# line of q_supper and his client's (q158lag, 9 Dec 2026).)
+67.70 BSNetStartTogether 2
+68.00 BSNetPlace -140875 42000 ground -90
+69.00 BSLook -90 -12
+73.00 BSNpcTalk tobin
+75.50 BSNetSee q_tobin who=Saelis quests=q_know_your_neighbours:d:1:-,q_supper_round:a:0:o1.1,q_the_reeves_welcome:d:1:o1.1 bag=0:it_reeves_badge*1,1:it_millwheel_loaf*2,2:it_supper_basket*2
+75.60 BSNetSeeWait q_tobin
+# (Then Vaenor takes his quest: not while this snapshot, which has his line too, is taken.)
+75.65 BSNetStartTogether 2
+75.70 BSUIExpect quest closed
+75.80 BSNetShot online_quests_06_supper
+76.50 BSQuestAbandon supper_round
+# (Both heroes' quest changes are in each one's book before either snapshot after them: Vaenor's accept, and this.)
+77.80 BSQuestExpect supper_round available
+77.90 BSNetStartTogether 2
+78.50 BSNetSee q_supper_up who=Saelis quests=q_know_your_neighbours:d:1:-,q_the_reeves_welcome:d:1:o1.1 qlog=none bag=0:it_reeves_badge*1,1:it_millwheel_loaf*2
+78.60 BSNetSeeWait q_supper_up
+78.80 BSQuestExpect supper_round available
+# ---- 4. Corran's and Hesta's quests, and whose a kill is
+79.50 BSNetPlace -71500 -1250 ground -90
+79.80 BSNetPlaceOther -71200 -1000 ground -90
+80.50 BSLook -90 -12
+84.50 BSNpcTalk corran
+86.00 BSUIExpect quest open
+86.50 BSQuestYes
+88.50 BSNetSee q_share who=Saelis qlog=q_a_hunters_share
+88.60 BSNetSeeWait q_share
+89.00 BSNetPlace -122534 34875 ground 150
+89.30 BSNetPlaceOther -122450 35150 ground 150
+90.00 BSLook 150 -12
+94.00 BSNpcTalk hesta
+95.50 BSUIExpect quest open
+96.00 BSQuestYes
+98.00 BSNetSee q_both_boars who=Saelis qlog=q_a_hunters_share,q_furrows_and_tusks
+98.10 BSNetSee q_b_both_boars who=Vaenor quests=q_furrows_and_tusks:a:0:-,q_the_reeves_welcome:d:1:- qlog=q_furrows_and_tusks
+98.30 BSNetSeeWait q_b_both_boars
+99.00 BSNetPlace -60000 34500 ground 180
+99.30 BSNetPlaceOther -59700 34900 ground 180
+100.00 BSLook 180 -12
+102.00 BSNetSpawn cr_furrow_boar 1500 0
+105.00 BSNetUnit q_boar1 Furrow_Boar dead=0 kind=cr_furrow_boar
+105.50 BSCombatTargetNearest cr_furrow_boar 4000
+106.00 BSCombatUse 1
+109.50 BSNetUnit q_boar1_struck Furrow_Boar hp_under=60 combat=1
+109.60 BSNetSeeWait q_boar1_struck
+110.00 BSNetHurt Furrow_Boar 100000
+112.00 BSNetUnit q_boar1_dead Furrow_Boar dead=1
+112.50 BSNetSee q_kill_saelis who=Saelis quests=q_a_hunters_share:a:0:o3.1+o4.1,q_furrows_and_tusks:a:0:o1.1,q_know_your_neighbours:d:1:-,q_the_reeves_welcome:d:1:o1.1
+112.60 BSNetSee q_b_not_his who=Vaenor quests=q_furrows_and_tusks:a:0:-,q_the_reeves_welcome:d:1:-
+112.80 BSNetSeeWait q_b_not_his
+112.90 BSUIExpect has.it_bristle_hide 1
+113.00 BSNetOther BSUIExpect has.it_bristle_hide 0
+113.10 BSNetShot online_quests_08_his_kill
+114.00 BSNetPlace -63000 34500 ground 180
+114.30 BSNetPlaceOther -63400 34800 ground 180
+115.00 BSLook 180 -12
+117.00 BSNetSpawn cr_furrow_boar 1500 0
+120.00 BSNetUnit q_boar2 Furrow_Boar dead=0 kind=cr_furrow_boar
+120.20 BSNetOther BSCombatTargetNearest cr_furrow_boar 4000
+120.40 BSCombatTargetNearest cr_furrow_boar 4000
+# (His charge needs 4 m of room. A boar that has come closer already gets his sword instead.)
+120.80 BSNetOther BSCombatUse 2
+121.60 BSNetOther BSCombatUse 1
+122.50 BSCombatUse 1
+126.00 BSNetUnit q_boar2_struck Furrow_Boar hp_under=60
+126.10 BSNetSeeWait q_boar2_struck
+126.50 BSNetHurt Furrow_Boar 100000
+128.50 BSNetUnit q_boar2_dead Furrow_Boar dead=1
+129.00 BSNetSee q_kill_his who=Vaenor quests=q_furrows_and_tusks:a:0:o1.1,q_the_reeves_welcome:d:1:-
+129.10 BSNetSee q_a_unchanged who=Saelis quests=q_a_hunters_share:a:0:o3.1+o4.1,q_furrows_and_tusks:a:0:o1.1,q_know_your_neighbours:d:1:-,q_the_reeves_welcome:d:1:o1.1 silver=5
+129.30 BSNetSeeWait q_a_unchanged
+129.40 BSUIExpect has.it_bristle_hide 1
+129.50 BSNetShot online_quests_09_vaenors_kill
+# ---- 5. a thing the quest needs is not sold
+# (Both let go of the dead boar first, Vaenor in his own script: the server keeps a target the clients no longer know.
+# The scripts meet before it: this one waits for its lines on a slow connection, and the other would be seconds ahead.)
+129.70 BSNetStartTogether 2
+130.00 BSCombatEscape
+130.50 BSNetPlace -136340 53543 ground 42
+130.80 BSNetPlaceOther -136600 53300 ground 42
+131.50 BSLook 42 -12
+135.50 BSVendorSell npc_ossenka it_bristle_hide 1
+138.00 BSNetSee q_not_sold who=Saelis silver=5 qlog=q_a_hunters_share,q_furrows_and_tusks
+138.10 BSNetSeeWait q_not_sold
+138.20 BSUIExpect has.it_bristle_hide 1
+138.30 BSNetRequests q_sale trade.sell_done=1
+# ---- 6. given up
+139.00 BSQuestAbandon furrows_and_tusks
+141.00 BSNetSee q_given_up who=Saelis quests=q_a_hunters_share:a:0:o3.1+o4.1,q_know_your_neighbours:d:1:-,q_the_reeves_welcome:d:1:o1.1 qlog=q_a_hunters_share
+141.10 BSNetSeeWait q_given_up
+141.20 BSQuestExpect furrows_and_tusks available
+141.50 BSNetAsk quest.abandon 1 n:q_the_reeves_welcome
+143.50 BSNetRequests q_cheats_end quest.refused_NotInLog_Saelis=2 quest.refused_NotOffered_Saelis=2 quest.abandon_done_Saelis=2 quest.accept_done_Saelis=4 quest.no_book=0
+144.00 BSNetSee q_end who=Saelis quests=q_a_hunters_share:a:0:o3.1+o4.1,q_know_your_neighbours:d:1:-,q_the_reeves_welcome:d:1:o1.1 qlog=q_a_hunters_share
+144.20 BSNetSeeWait q_end
+# ---- 7. a dead hero asks for nothing (beside Ossenka)
+144.50 BSNetHurt self 100000
+147.00 BSNetAsk quest.talk 1 n:npc_ossenka
+147.20 BSNetAsk quest.accept 1 n:q_supper_round n:npc_ossenka
+149.00 BSNetRequests q_dead quest.refused_Dead_Saelis=2
+158.00 quit

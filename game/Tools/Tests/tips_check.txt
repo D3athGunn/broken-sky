@@ -1,0 +1,59 @@
+# Run: python Tools/run_batch.py --name tips_check --test tips_check
+1.0 BSCombatLog 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSCombatLevel 10
+
+# ---- The usable things, as the knight, out of any fight.
+2.0 BSCombatClass cl_knight
+2.2 BSCombatHealth 999
+2.5 BSTipCheckUse it_minor_mending_draught
+3.5 BSTipCheckUse it_millwheel_loaf
+15.0 BSTipCheckUse it_travellers_pack
+15.5 BSTipCheckUse it_wishing_coin
+15.7 BSEmoteState
+16.0 shot tips_check_01_wishing_coin
+
+# ---- Every wearable, as every class.
+17.0 BSCombatClass cl_knight
+17.2 BSCombatHealth 999
+17.5 BSTipCheckWear
+19.0 BSCombatClass cl_archer
+19.2 BSCombatHealth 999
+19.5 BSTipCheckWear
+21.0 BSCombatClass cl_mage
+21.2 BSCombatHealth 999
+21.5 BSTipCheckWear
+23.0 BSCombatClass cl_mender
+23.2 BSCombatHealth 999
+23.5 BSTipCheckWear
+25.0 BSCombatClass cl_skirmisher
+25.2 BSCombatHealth 999
+25.5 BSTipCheckWear
+26.5 BSTipCheckWearAll
+27.0 BSCombatClass cl_knight
+
+# ---- Lines the tooltips must have, in plain words, and none they must not.
+27.5 BSTipExpect it_minor_mending_draught Right-click_to_use 1
+27.5 BSTipExpect it_minor_mending_draught Works_in_a_fight_too 1
+27.5 BSTipExpect it_millwheel_loaf Only_out_of_combat 1
+27.5 BSTipExpect it_millwheel_loaf Right-click_to_use 1
+27.5 BSTipExpect it_travellers_pack Right-click_to_open 1
+27.5 BSTipExpect it_guild_banner Not_in_the_game_yet 1
+27.5 BSTipExpect it_wishing_coin You_play_the_emote_/wish 1
+27.5 BSTipExpect it_wishing_coin Cooldown:_2_sec 1
+27.5 BSTipExpect it_boar_tusk Sell_it_to_a_trader 1
+27.5 BSTipExpect it_emberwing_blade damage_per_second 1
+27.5 BSTipExpect it_emberwing_blade Right-click_to_equip 1
+27.5 BSTipExpect it_emberwing_blade Requires_level 0
+27.5 BSTipExpect it_shardglass_bow Right-click_to_equip 0
+27.5 BSTipExpect sk_hew Instant 1
+27.5 BSTipExpect sk_shield_rush Cooldown_12_sec 1
+27.5 BSTipExpect sk_ringing_blow 0.6_sec_cast 1
+27.5 BSTipShow it_minor_mending_draught
+27.5 BSTipShow sk_shield_rush
+
+# ---- The text of every tooltip of the knight's (and every item's).
+28.0 BSTipExport tips_check
+28.5 BSUIWindow bag 1
+29.0 shot tips_check_02_bag
+30.0 quit

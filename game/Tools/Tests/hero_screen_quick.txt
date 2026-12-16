@@ -1,0 +1,21 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_screen_quick
+# hero-screen-001 (the judge's third read): race changes clicked with no pointer resting on the portrait first, and a
+# race picked while the one before is still coming in. Each body and its backdrop must come in in the same frame (the
+# log's "new look comes in" and "backdrop comes in" lines carry the same frame number), and the picture never goes
+# black. Film it with Tools/Demon/film_test.py record to look at the frames between.
+# Run: python Tools/run_batch.py --name hero_screen_quick --test hero_screen_quick --size 1920x1080 --zone --timeout 300 --keep "comes in|comes up|still waits|backdrop|rror"
+0.10 BSUIScale 1.0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+9.40 BSUIClick create.panel 0.5 0.4072
+12.00 BSUIClick create.panel 0.425 0.2337
+15.00 BSUIClick create.panel 0.575 0.147
+15.15 BSUIClick create.panel 0.725 0.2337
+18.00 BSUIClick create.panel 0.875 0.147
+18.10 BSUIClick create.panel 0.275 0.2337
+18.25 BSUIClick create.panel 0.125 0.147
+21.00 BSUIState
+21.50 shot hs_quick_last
+22.50 quit

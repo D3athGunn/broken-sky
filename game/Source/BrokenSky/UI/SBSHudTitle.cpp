@@ -1,0 +1,1349 @@
+// The login faces a sequence of views from the zone. BSUITitle.cpp keeps the live stage for the hero list
+// and New Hero. A choice changes the body on that stage at once.
+
+#include "SBSHud.h"
+#include "BSHeroCharacter.h"
+#include "BSSaveSubsystem.h"
+#include "BSUISettings.h"
+#include "BSLoadingSubsystem.h"
+#include "BSScenery.h"
+#include "Misc/ConfigCacheIni.h"
+#include "Rendering/DrawElements.h"
+#include "BrokenSky.h"
+#include "BSText.h"
+#include "Framework/Application/SlateApplication.h"
+
+namespace
+{
+	bool TitleInBox(const FBox2f& Rect, const FVector2f& Point)
+	{
+		return Point.X >= Rect.Min.X && Point.X < Rect.Max.X && Point.Y >= Rect.Min.Y && Point.Y < Rect.Max.Y;
+	}
+
+	// Six peoples since the swap (armour-swap-001): the War Pigs are heroes too.
+	constexpr int32 TitleRaceCount = 6;
+	const FName TitleRaces[TitleRaceCount] = { TEXT("light_elf"), TEXT("dark_elf"), TEXT("human"), TEXT("orc"), TEXT("draconid"), TEXT("warpig") };
+	const TCHAR* const TitleRaceWords[TitleRaceCount] = { BSLOC("Light Elf"), BSLOC("Dark Elf"), BSLOC("Human"), BSLOC("Orc"), BSLOC("Draconid"), BSLOC("War Pig") };
+
+	int32 RaceIndex(FName RaceId)
+	{
+		const FString Plain = RaceId.ToString().ToLower().Replace(TEXT(" "), TEXT("_"));
+		for (int32 Index = 0; Index < TitleRaceCount; ++Index)
+		{
+			if (TitleRaces[Index].ToString() == Plain)
+			{
+				return Index;
+			}
+		}
+		return 0;
+	}
+
+	/** A group of the sheet on a picture of this size, in design pixels. */
+	FBox2f GroupRect(const FBSUIStyle& Style, const TCHAR* Name, const FVector2f& Screen)
+	{
+		const FBSUIGroup& Group = Style.Group(Name);
+		const FVector2f Min = Group.Anchor * Screen + Group.Offset - Group.Anchor * Group.Size;
+		return FBox2f(Min, Min + Group.Size);
+	}
+
+	const FString& ProjectVersion()
+	{
+		static const FString Version = []()
+		{
+			FString Value;
+			GConfig->GetString(TEXT("/Script/EngineSettings.GeneralProjectSettings"), TEXT("ProjectVersion"), Value, GGameIni);
+			return Value;
+		}();
+		return Version;
+	}
+
+	void PaintViews(const TArray<FSlateBrush>& Views, const FGeometry& Geometry, FSlateWindowElementList& Elements,
+		int32 Layer, float Elapsed, float Alpha)
+	{
+		if (Views.IsEmpty())
+		{
+			return; // The live view still fills the screen if the photographs are missing.
+		}
+		constexpr float Hold = 15.f;
+		constexpr float Fade = 2.2f;
+		const int32 Index = FMath::FloorToInt(Elapsed / Hold) % Views.Num();
+		const float Age = FMath::Fmod(Elapsed, Hold);
+		const auto Draw = [&](int32 Which, float Seconds, int32 Z, float Opacity)
+		{
+			FSlateBrush Brush = Views[Which];
+			Brush.SetUVRegion(BSScenery::Window(FVector2f(Geometry.GetLocalSize()), FVector2f(Brush.ImageSize), Seconds, 0.105f, Hold));
+			FSlateDrawElement::MakeBox(Elements, Z, Geometry.ToPaintGeometry(), &Brush, ESlateDrawEffect::None,
+				FLinearColor(1.f, 1.f, 1.f, Opacity * Alpha));
+		};
+		Draw(Index, Views.Num() == 1 ? Elapsed : Age, Layer, 1.f);
+		if (Views.Num() > 1 && Age > Hold - Fade)
+		{
+			// The incoming view is already moving during the dissolve. Its clock crosses zero at full opacity.
+			Draw((Index + 1) % Views.Num(), Age - Hold, Layer + 1, FMath::SmoothStep(Hold - Fade, Hold, Age));
+		}
+	}
+
+	// Login and its crest share one centre, leaving the skyline to the right.
+	/** Where the expansion's logo stands: its own shape at the settings' width, its foot never under TitleLogoMaxShare of the picture. */
+	FBox2f TitleLogoBox(FBSUIStyle& Style, const UBSUISettings* Settings, FName LogoPiece, const FVector2f& Screen)
+	{
+		if (LogoPiece.IsNone() || LogoPiece == FName(TEXT("logo_title")))
+		{
+			return GroupRect(Style, TEXT("title.logo"), Screen);
+		}
+		const FVector2f Size = Style.Piece(LogoPiece).Size;
+		float Width = FMath::Min(Settings->TitleLogoWidth, Screen.X - 96.f);
+		float Height = Width * Size.Y / FMath::Max(Size.X, 1.f);
+		const float Room = Screen.Y * Settings->TitleLogoMaxShare - Settings->TitleLogoTop;
+		if (Height > Room && Room > 8.f)
+		{
+			Width *= Room / Height;
+			Height = Room;
+		}
+		const float Centre = FMath::Min(Screen.X * 0.5f, FMath::Max(Screen.X * 0.23f, FMath::Max(Width, 420.f) * 0.5f + 32.f));
+		return FBox2f(FVector2f(Centre - Width * 0.5f, Settings->TitleLogoTop), FVector2f(Centre + Width * 0.5f, Settings->TitleLogoTop + Height));
+	}
+	constexpr float LoginWidth = 420.f;
+	constexpr float LoginHeight = 344.f;
+	FBox2f LoginPanelRect(FBSUIStyle& Style, const UBSUISettings* Settings, const FVector2f& Screen)
+	{
+		const FBox2f Logo = TitleLogoBox(Style, Settings, Style.FirstDrawable(Settings->GetLogoOrder(false)), Screen);
+		const float Top = FMath::Min(Logo.Max.Y + 20.f, Screen.Y - LoginHeight - 72.f);
+		const float Left = Logo.GetCenter().X - LoginWidth * 0.5f;
+		return FBox2f(FVector2f(Left, Top), FVector2f(Left + LoginWidth, Top + LoginHeight));
+	}
+	/** 0 the account name, 1 the password. */
+	FBox2f LoginFieldRect(const FBox2f& Panel, int32 Field)
+	{
+		const float Top = Panel.Min.Y + 88.f + 76.f * static_cast<float>(Field);
+		return FBox2f(FVector2f(Panel.Min.X + 40.f, Top), FVector2f(Panel.Max.X - 40.f, Top + 40.f));
+	}
+	FBox2f LoginButtonRect(const FBox2f& Panel)
+	{
+		return FBox2f(FVector2f(Panel.Min.X + 40.f, Panel.Min.Y + 226.f), FVector2f(Panel.Max.X - 40.f, Panel.Min.Y + 276.f));
+	}
+	/** Under Login, side by side: 0 Settings, 1 Quit. */
+	FBox2f LoginSmallRect(const FBox2f& Panel, int32 Index)
+	{
+		const float Half = (Panel.GetSize().X - 80.f - 12.f) * 0.5f;
+		const float Left = Panel.Min.X + 40.f + (Half + 12.f) * static_cast<float>(Index);
+		return FBox2f(FVector2f(Left, Panel.Min.Y + 290.f), FVector2f(Left + Half, Panel.Min.Y + 324.f));
+	}
+	/** Under the panel (which stays as it was, with every test's click on it): the language. */
+	FBox2f LoginLanguageRect(const FBox2f& Panel)
+	{
+		return FBox2f(FVector2f(Panel.Min.X + 40.f, Panel.Max.Y + 12.f), FVector2f(Panel.Max.X - 40.f, Panel.Max.Y + 46.f));
+	}
+
+	// ---- the hero list: the list at the left, the hero on the stage, his name and the way in under him.
+	/** The list stands at the top of the chooser's column (the sheet's create.panel), so a click by its share lands at any size. */
+	FBox2f ListPanelRect(const FBSUIStyle& Style, const FVector2f& Screen)
+	{
+		const FBox2f Column = GroupRect(Style, TEXT("create.panel"), Screen);
+		return FBox2f(FVector2f(Column.Min.X, Column.Min.Y + 60.f), FVector2f(Column.Max.X, Column.Min.Y + 390.f));
+	}
+	FBox2f ListCardRect(const FBox2f& Panel)
+	{
+		return FBox2f(FVector2f(Panel.Min.X + 20.f, Panel.Min.Y + 66.f), FVector2f(Panel.Max.X - 20.f, Panel.Min.Y + 66.f + 104.f));
+	}
+	FBox2f ListNewHeroRect(const FBox2f& Panel)
+	{
+		return FBox2f(FVector2f(Panel.Min.X + 40.f, Panel.Max.Y - 28.f - 48.f), FVector2f(Panel.Max.X - 40.f, Panel.Max.Y - 28.f));
+	}
+	/** Beside Back at the foot of the picture. */
+	FBox2f SettingsBesideBack(const FBox2f& Back)
+	{
+		return FBox2f(FVector2f(Back.Max.X + 12.f, Back.Min.Y), FVector2f(Back.Max.X + 12.f + Back.GetSize().X, Back.Max.Y));
+	}
+	/** Back on the New Hero page: at the bottom right, the sheet's select.back mirrored. Since the start armour's rows the
+	 *  chooser fills the left column nearly to the foot of the smallest sheet (1600 x 900), and Back at the bottom left
+	 *  stood over the feet row. A test's BSUIClick select.back finds it here on this page (BSUICheats.cpp, PartPointOf). */
+	FBox2f CreateBackRect(const FBox2f& Back, const FVector2f& Screen)
+	{
+		return FBox2f(FVector2f(Screen.X - Back.Max.X, Back.Min.Y), FVector2f(Screen.X - Back.Min.X, Back.Max.Y));
+	}
+
+	// The new hero's panel: twelve portraits, six across (the races) and two down (man, woman); five classes; the start
+	// armour's four rows. The rows of portraits and classes stand where they always stood in the sheet's create.panel;
+	// since the sixth race the portraits stand 66 apart from 55 (they were five, 76 apart from 66): the tests click the
+	// races at the shares 0.125, 0.275, 0.425, 0.575, 0.725 and 0.875 of the panel's width.
+	FVector2f PortraitCentre(const FBox2f& Panel, int32 Race, int32 Row)
+	{
+		return FVector2f(Panel.Min.X + 55.f + 66.f * static_cast<float>(Race), Panel.Min.Y + 122.f + 72.f * static_cast<float>(Row));
+	}
+	FBox2f ClassRowRect(const FBox2f& Panel, int32 Index)
+	{
+		const float Top = Panel.Min.Y + 292.f + 54.f * static_cast<float>(Index);
+		return FBox2f(FVector2f(Panel.Min.X + 20.f, Top), FVector2f(Panel.Max.X - 20.f, Top + 52.f));
+	}
+	/** The row of the armour set on show under the classes (hero-screen-001; it took the place of the start armour's four
+	 *  rows): Index 0, its middle at the share 0.754 of the panel's height. */
+	FBox2f PieceRowRect(const FBox2f& Panel, int32 Index)
+	{
+		const float Top = Panel.Min.Y + 602.f + 52.f * static_cast<float>(Index);
+		return FBox2f(FVector2f(Panel.Min.X + 20.f, Top), FVector2f(Panel.Max.X - 20.f, Top + 48.f));
+	}
+	/** A row's two arrows at its right end: 0 the piece before, 1 the next (a press on the rest of the row is the next). */
+	FBox2f PieceArrowRect(const FBox2f& Row, int32 Which)
+	{
+		const float Right = Row.Max.X - 6.f - 42.f * static_cast<float>(1 - Which);
+		return FBox2f(FVector2f(Right - 36.f, Row.Min.Y + 6.f), FVector2f(Right, Row.Max.Y - 6.f));
+	}
+	/** The chooser's frame: down to under the set on show and its line (the name and the way in are under the hero). */
+	FBox2f ChooserFrame(const FBox2f& Panel)
+	{
+		return FBox2f(Panel.Min, FVector2f(Panel.Max.X, Panel.Min.Y + 712.f));
+	}
+	/** The name, under the hero: over Enter the World. */
+	FBox2f NameFieldRect(const FBox2f& Enter)
+	{
+		const float Centre = Enter.GetCenter().X;
+		return FBox2f(FVector2f(Centre - 210.f, Enter.Min.Y - 76.f), FVector2f(Centre + 210.f, Enter.Min.Y - 34.f));
+	}
+	/** The race and class texts at the right: taller than the sheet's create.info, for the whole texts. */
+	FBox2f InfoRect(const FBSUIStyle& Style, const FVector2f& Screen)
+	{
+		const FBox2f Info = GroupRect(Style, TEXT("create.info"), Screen);
+		return FBox2f(Info.Min, FVector2f(Info.Max.X, FMath::Min(Info.Min.Y + 540.f, Screen.Y - 118.f)));
+	}
+
+	FBox2f StageSkillRect(const FBox2f& Info, int32 Index)
+	{
+		const FVector2f Centre(Info.GetCenter().X + (Index - 1.5f) * 72.f, Info.Max.Y - 62.f);
+		const FVector2f Half(29.f, 29.f);
+		return FBox2f(Centre - Half, Centre + Half);
+	}
+
+	int32 StageSkillAt(const FBox2f& Info, const FVector2f& Pointer)
+	{
+		for (int32 Index = 0; Index < 4; ++Index)
+		{
+			if (TitleInBox(StageSkillRect(Info, Index), Pointer))
+			{
+				return Index;
+			}
+		}
+		return INDEX_NONE;
+	}
+
+	FName ClassCrest(FName ClassId)
+	{
+		const FString Id = ClassId.ToString();
+		return Id.Contains(TEXT("archer")) ? FName(TEXT("crest_bow")) : Id.Contains(TEXT("mage")) ? FName(TEXT("crest_staff")) : Id.Contains(TEXT("mender")) ? FName(TEXT("crest_leaf")) : FName(TEXT("crest_blade"));
+	}
+
+	/** A line under the stage: a soft dark plate behind it and the words plain (an outline read doubled over the rim's stone). */
+	void PaintStageLine(FBSUIPaint& Paint, const FString& Words, const FBSUITypeStyle& Type, const FBox2f& Rect, const FLinearColor& Color)
+	{
+		const float Width = FMath::Min(Paint.Measure(Words, Type.Font) * 1.2f + 24.f, Rect.GetSize().X);
+		const FVector2f Centre = Rect.GetCenter();
+		const float Half = Rect.GetSize().Y * 0.3f;
+		Paint.SoftPlate(FBox2f(FVector2f(Centre.X - Width * 0.5f, Centre.Y - Half), FVector2f(Centre.X + Width * 0.5f, Centre.Y + Half)), FVector2f(40.f, 12.f), Paint.Style.Color(TEXT("cloak.950"), 0.55f));
+		Paint.Text(Words, Type, Rect, Color, EBSUIAlign::Centre);
+	}
+
+	/** The saved hero as the list shows him; false with nobody saved (or nothing readable). */
+	bool SavedHero(const UBSUISubsystem* Subsystem, FBSSaveSummary& Out)
+	{
+		UBSSaveSubsystem* Save = UBSSaveSubsystem::Get(Subsystem);
+		if (!Save || !Save->HasSlot() || !Save->GetSummary().bReadable)
+		{
+			return false;
+		}
+		Out = Save->GetSummary();
+		return true;
+	}
+
+	/** A field of the login or the name: the box, its words (or dots), a caret while it has the keys. */
+	float PaintField(FBSUIPaint& Paint, const FBox2f& Box, const FString& Words, bool bDots, bool bFocus, double Now, const FBSUITypeStyle& Type)
+	{
+		FBSUIStyle& Style = Paint.Style;
+		Paint.Piece(bFocus ? TEXT("input_focus") : TEXT("input_normal"), Box);
+		float Width = 0.f;
+		if (bDots)
+		{
+			const int32 Count = FMath::Min(Words.Len(), 20);
+			for (int32 Index = 0; Index < Count; ++Index)
+			{
+				Paint.DiscFill(FVector2f(Box.Min.X + 19.f + 15.f * static_cast<float>(Index), Box.GetCenter().Y), 4.5f, Style.Color(TEXT("ivory")));
+			}
+			Width = 15.f * static_cast<float>(Count) - (Count > 0 ? 4.f : 0.f);
+		}
+		else if (!Words.IsEmpty())
+		{
+			// What a player typed is drawn as typed, never looked up.
+			Width = Paint.Text(FBSText::Raw(Words), Type, FBox2f(FVector2f(Box.Min.X + 14.f, Box.Min.Y), FVector2f(Box.Max.X - 12.f, Box.Max.Y)), Style.Color(TEXT("ivory")), EBSUIAlign::Left);
+		}
+		if (bFocus && FMath::Fmod(Now, 1.0) < 0.55)
+		{
+			const float X = Box.Min.X + 15.f + Width + (Words.IsEmpty() ? 0.f : 2.f);
+			Paint.Fill(FBox2f(FVector2f(X, Box.Min.Y + 9.f), FVector2f(X + 1.5f, Box.Max.Y - 9.f)), Style.Color(TEXT("thread.300")));
+		}
+		return Width;
+	}
+
+	// The same rectangles drive the painter and the mouse, including the longest lists.
+	struct FAccountPanel
+	{
+		FBox2f Box;
+		FBox2f Submit;
+		FBox2f Other;
+		FBox2f Solo;
+		FBox2f Notice;
+		int32 Fields = 0;
+		float Pitch = 0.f;
+
+		FAccountPanel(const FBSAccountTitle& A, FBSUIStyle& Style, const UBSUISettings* Settings, const FVector2f& Screen)
+		{
+			const bool bRealms = A.Page == EBSAccountPage::Realms;
+			const bool bLogin = A.Page == EBSAccountPage::Login;
+			Fields = bRealms || A.Page == EBSAccountPage::Retry ? 0 : A.TwoFields() ? 2 : 1;
+			Pitch = 35.f;
+			const float Content = bRealms ? Pitch * FMath::Min(10, A.Realms.Num()) + 64.f : Fields * 76.f + 56.f;
+			const float Height = Content + (bLogin ? 246.f : bRealms ? 102.f : 154.f);
+			const FBox2f Base = LoginPanelRect(Style, Settings, Screen);
+			// The login has one more button below the frame. Keep it above the title's footer.
+			const float Footer = GroupRect(Style, TEXT("title.version"), Screen).Min.Y;
+			const float Top = FMath::Min(Base.Min.Y, Footer - Height - (bLogin ? 54.f : 8.f));
+			Box = FBox2f(FVector2f(Base.Min.X, Top), FVector2f(Base.Max.X, Top + Height));
+			const float L = Box.Min.X + 40.f, R = Box.Max.X - 40.f;
+			float Y = Top + Content;
+			Notice = FBox2f(FVector2f(L - 14.f, Y), FVector2f(R + 14.f, Y + 44.f));
+			Y += 46.f;
+			Submit = FBox2f(FVector2f(L, Y), FVector2f(R, Y + 48.f));
+			Y += bRealms ? 0.f : 58.f;
+			Other = FBox2f(FVector2f(L, Y), FVector2f(R, Y + 34.f));
+			Solo = FBox2f(FVector2f(L, Y + 44.f), FVector2f(R, Y + 80.f));
+		}
+
+		FBox2f Realm(int32 I) const
+		{
+			const float Y = Box.Min.Y + 63.f + I * Pitch;
+			return FBox2f(FVector2f(Box.Min.X + 22.f, Y), FVector2f(Box.Max.X - 22.f, Y + Pitch - 2.f));
+		}
+
+		FBox2f Small(int32 I) const
+		{
+			const float Y = Box.Max.Y - 56.f;
+			return FBox2f(FVector2f(Box.Min.X + 40.f + 176.f * I, Y), FVector2f(Box.Min.X + 204.f + 176.f * I, Y + 34.f));
+		}
+
+		static FBox2f Half(const FBox2f& Rect, int32 I)
+		{
+			return I == 0 ? FBox2f(Rect.Min, FVector2f(Rect.GetCenter().X - 5.f, Rect.Max.Y))
+				: FBox2f(FVector2f(Rect.GetCenter().X + 5.f, Rect.Min.Y), Rect.Max);
+		}
+	};
+
+	void PaintAccountNotice(FBSUIPaint& Paint, const FBSUIModel& M, const FBox2f& Rect)
+	{
+		const FBSAccountTitle& A = M.Account;
+		const FBSUITypeStyle& Type = Paint.Style.Type(TEXT("small"));
+		TArray<FString> Lines;
+		FBSUIPaint::WrapText(A.Message(M.Now), Type.Font, Rect.GetSize().X, Paint.GetScale(), 2, Lines);
+		float Y = Rect.GetCenter().Y - 10.f * Lines.Num();
+		for (const FString& Line : Lines)
+		{
+			Paint.Text(FBSText::Raw(Line), Type, FBox2f(FVector2f(Rect.Min.X, Y), FVector2f(Rect.Max.X, Y + 20.f)),
+				Paint.Style.Color(A.bError ? TEXT("danger") : TEXT("thread.300")), EBSUIAlign::Centre);
+			Y += 20.f;
+		}
+	}
+
+	void DrawAccount(FBSUIPaint& Paint, const FBSUIModel& M, const FAccountPanel& P, const FVector2f& Pointer)
+	{
+		using Page = EBSAccountPage;
+		const FBSAccountTitle& A = M.Account;
+		FBSUIStyle& Style = Paint.Style;
+		const bool bReady = !A.bBusy && M.Now >= A.RetryAt;
+		const TCHAR* Heading = BSLOC("Login");
+		const TCHAR* Button = Heading;
+		switch (A.Page)
+		{
+		case Page::Register: Heading = Button = BSLOC("Create account"); break;
+		case Page::Confirm: Heading = Button = BSLOC("Confirm email"); break;
+		case Page::Forgot: Heading = BSLOC("Forgot password?"); Button = BSLOC("Send code"); break;
+		case Page::Reset: Heading = Button = BSLOC("Reset password"); break;
+		case Page::Realms: Heading = BSLOC("Choose a realm"); break;
+		case Page::Retry: Heading = BSLOC("Heroes"); Button = BSLOC("Refresh"); break;
+		default: break;
+		}
+		Paint.WindowPanel(P.Box);
+		Paint.WindowHeader(P.Box, Heading);
+		PaintAccountNotice(Paint, M, P.Notice);
+		if (A.Page == Page::Realms)
+		{
+			for (int32 I = 0; I < A.Realms.Num(); ++I)
+			{
+				const FBSRealmRow& R = A.Realms[I];
+				if (I < A.FirstVisible() || I >= A.FirstVisible() + 10) continue;
+				const FBox2f Row = P.Realm(I - A.FirstVisible());
+				Paint.Piece(TitleInBox(Row, Pointer) || A.Realm == I ? TEXT("plate_row_selected") : TEXT("plate_row_hover"), Row);
+				const FString Status = !R.bUp ? FString(BSLOC("Offline")) : R.Players >= R.Limit ? FString(BSLOC("Full"))
+					: BSFMT("{Players} / {Limit}", { TEXT("Players"), R.Players }, { TEXT("Limit"), R.Limit });
+				Paint.Text(FBSText::Raw(R.Name), Style.Type(TEXT("body.bold")), FBox2f(Row.Min + FVector2f(10.f, 0.f), Row.Max - FVector2f(184.f, 0.f)), Style.Color(TEXT("ivory")), EBSUIAlign::Left);
+				Paint.Text(BSFMT("Heroes: {Count}", { TEXT("Count"), R.Mine }), Style.Type(TEXT("small")), FBox2f(Row.Max - FVector2f(180.f, Row.GetSize().Y), Row.Max - FVector2f(80.f, 0.f)), Style.Color(TEXT("ivory.soft")), EBSUIAlign::Centre);
+				Paint.Text(Status, Style.Type(TEXT("small")), FBox2f(Row.Max - FVector2f(82.f, Row.GetSize().Y), Row.Max), Style.Color(R.bUp ? TEXT("thread.300") : TEXT("ivory.faint")), EBSUIAlign::Centre);
+			}
+			BSUIPaintButton(Paint, P.Half(P.Other, 0), BSLOC("Refresh"), Pointer, bReady, false);
+			BSUIPaintButton(Paint, P.Half(P.Other, 1), BSLOC("Back"), Pointer, !A.bBusy, false);
+			return;
+		}
+		for (int32 I = 0; I < P.Fields; ++I)
+		{
+			const FBox2f Rect = LoginFieldRect(P.Box, I);
+			const TCHAR* Label = I == 0 ? (A.HasCode() ? BSLOC("Six-digit code") : BSLOC("Email address"))
+				: A.Page == Page::Reset ? BSLOC("New password") : BSLOC("Password");
+			Paint.Text(Label, Style.Type(TEXT("label")), FBox2f(Rect.Min - FVector2f(0.f, 22.f), FVector2f(Rect.Max.X, Rect.Min.Y - 4.f)), Style.Color(TEXT("thread.400")), EBSUIAlign::Left);
+			const FBSUITypeStyle& Type = Style.Type(TEXT("body.bold"));
+			FString Visible;
+			if (I == 0 && !A.HasCode())
+			{
+				Visible = M.TitleAccount.Right(48);
+				while (Visible.Len() && Paint.Measure(FBSText::Raw(Visible), Type.Font) > Rect.GetSize().X - 36.f)
+				{
+					Visible.RightChopInline(1);
+				}
+			}
+			PaintField(Paint, Rect, I == 1 ? M.TitlePassword : A.HasCode() ? A.Code : Visible, I == 1 || A.HasCode(),
+				M.TitleField == I && !M.bSettingsOpen && !A.bBusy, M.Now, Type);
+		}
+		BSUIPaintButton(Paint, P.Submit, Button, Pointer, bReady, true);
+		if (A.Page == Page::Login)
+		{
+			const auto Link = [&](int32 I, const TCHAR* Label)
+			{
+				const FBox2f Rect = P.Half(P.Other, I);
+				Paint.Text(Label, Style.Type(TEXT("body.bold")), Rect, Style.Color(TitleInBox(Rect, Pointer) ? TEXT("ivory") : TEXT("thread.300")), EBSUIAlign::Centre);
+			};
+			Link(0, BSLOC("Create account"));
+			Link(1, BSLOC("Forgot password?"));
+			BSUIPaintButton(Paint, P.Solo, BSLOC("Play alone on this PC"), Pointer, !A.bBusy, false);
+			BSUIPaintButton(Paint, P.Small(0), BSLOC("Settings"), Pointer, true, false);
+			BSUIPaintButton(Paint, P.Small(1), BSLOC("Quit"), Pointer, true, false);
+			BSUIPaintButton(Paint, LoginLanguageRect(P.Box), BSFMT("Language: {Language}", FBSArg::Typed(TEXT("Language"), FBSText::LanguageName(FBSText::GetLanguage()))), Pointer, true, false);
+		}
+		else
+		{
+			if (A.HasCode()) BSUIPaintButton(Paint, P.Half(P.Other, 0), BSLOC("Resend code"), Pointer, bReady, false);
+			BSUIPaintButton(Paint, A.HasCode() ? P.Half(P.Other, 1) : P.Other, BSLOC("Back"), Pointer, !A.bBusy, false);
+		}
+	}
+
+	void ClickAccount(UBSUISubsystem& UI, const FAccountPanel& P, const FVector2f& Local)
+	{
+		using Act = EBSAccountAction;
+		const FBSAccountTitle& A = UI.GetModel().Account;
+		if (A.Page == EBSAccountPage::Realms)
+		{
+			for (int32 I = 0; I < A.Realms.Num(); ++I)
+			{
+				if (I < A.FirstVisible() || I >= A.FirstVisible() + 10) continue;
+				if (TitleInBox(P.Realm(I - A.FirstVisible()), Local)) return UI.AccountAction(Act::Choose, I);
+			}
+			if (TitleInBox(P.Half(P.Other, 0), Local)) UI.AccountAction(Act::Refresh);
+			else if (TitleInBox(P.Half(P.Other, 1), Local)) UI.AccountAction(Act::Back);
+			return;
+		}
+		for (int32 I = 0; I < P.Fields; ++I)
+		{
+			if (TitleInBox(LoginFieldRect(P.Box, I), Local)) UI.SetTitleField(I);
+		}
+		if (TitleInBox(P.Submit, Local)) UI.AccountAction(Act::Submit);
+		else if (A.Page == EBSAccountPage::Login)
+		{
+			if (TitleInBox(P.Half(P.Other, 0), Local)) UI.AccountAction(Act::Register);
+			else if (TitleInBox(P.Half(P.Other, 1), Local)) UI.AccountAction(Act::Forgot);
+			else if (TitleInBox(P.Solo, Local)) UI.AccountAction(Act::Solo);
+			else if (TitleInBox(P.Small(0), Local)) UI.SetWindowOpen(TEXT("settings"), true);
+			else if (TitleInBox(P.Small(1), Local)) UI.QuitGame();
+			else if (TitleInBox(LoginLanguageRect(P.Box), Local)) FBSText::NextLanguage();
+		}
+		else if (A.HasCode() && TitleInBox(P.Half(P.Other, 0), Local)) UI.AccountAction(Act::Resend);
+		else if (TitleInBox(P.Other, Local)) UI.AccountAction(Act::Back);
+	}
+
+	struct FHeroRoster
+	{
+		FBox2f Box;
+		FBox2f Notice;
+		FBox2f Buttons;
+		FHeroRoster(const FBSUIStyle& Style, const FVector2f& Screen, int32 Count)
+		{
+			const FBox2f Base = ListPanelRect(Style, Screen);
+			Box = FBox2f(Base.Min, FVector2f(Base.Max.X, Base.Min.Y + 198.f + FMath::Clamp(Count, 1, 8) * 62.f));
+			Buttons = ListNewHeroRect(Box);
+			Notice = FBox2f(FVector2f(Box.Min.X + 20.f, Buttons.Min.Y - 50.f), FVector2f(Box.Max.X - 20.f, Buttons.Min.Y - 6.f));
+		}
+		FBox2f Row(int32 I) const
+		{
+			const float Top = Box.Min.Y + 76.f + I * 62.f;
+			return FBox2f(FVector2f(Box.Min.X + 20.f, Top), FVector2f(Box.Max.X - 20.f, Top + 60.f));
+		}
+	};
+
+	void PaintRoster(FBSUIPaint& Paint, const UBSUISubsystem& UI, const FHeroRoster& P, const FVector2f& Pointer,
+		const FBox2f& Enter, const FBox2f& Back, const FBox2f& NamePlace)
+	{
+		const FBSUIModel& M = UI.GetModel();
+		const FBSAccountTitle& A = M.Account;
+		const bool bReady = !A.bBusy && M.Now >= A.RetryAt;
+		FBSUIStyle& Style = Paint.Style;
+		Paint.WindowPanel(P.Box);
+		Paint.WindowHeader(P.Box, BSLOC("Heroes"));
+		Paint.Text(FBSText::Raw(A.Realms[A.Realm].Name), Style.Type(TEXT("small")),
+			FBox2f(P.Box.Min + FVector2f(24.f, 49.f), FVector2f(P.Box.Max.X - 24.f, P.Box.Min.Y + 72.f)), Style.Color(TEXT("thread.300")), EBSUIAlign::Centre);
+		if (A.Heroes.IsEmpty())
+		{
+			Paint.Piece(TEXT("plate_row_hover"), P.Row(0));
+			Paint.Text(BSLOC("No hero yet."), Style.Type(TEXT("body.bold")), P.Row(0), Style.Color(TEXT("ivory")), EBSUIAlign::Centre);
+		}
+		for (int32 I = 0; I < A.Heroes.Num(); ++I)
+		{
+			const FBSAccountHero& Hero = A.Heroes[I];
+			if (I < A.FirstVisible() || I >= A.FirstVisible() + 8) continue;
+			const FBox2f Row = P.Row(I - A.FirstVisible());
+			Paint.Piece(A.Selected == I || TitleInBox(Row, Pointer) ? TEXT("plate_row_selected") : TEXT("plate_row_hover"), Row);
+			const FVector2f Centre(Row.Min.X + 34.f, Row.GetCenter().Y);
+			const FName Portrait = UI.PortraitFor(Hero.Choice.RaceId, Hero.Choice.bFemale);
+			if (!Portrait.IsNone()) Paint.DiscPiece(Portrait, Centre, 24.f);
+			Paint.Piece(TEXT("ring_portrait_60"), FBox2f(Centre - FVector2f(26.f, 26.f), Centre + FVector2f(26.f, 26.f)), Style.Color(TEXT("rune.amber")));
+			FString ClassName, Role, Description, Weapon;
+			UI.GetClassWords(Hero.Choice.ClassId, ClassName, Role, Description, Weapon);
+			const FString Line = BSFMT("Level {Level} {Race} {Class}", { TEXT("Level"), Hero.Level }, { TEXT("Race"), TitleRaceWords[RaceIndex(Hero.Choice.RaceId)] }, { TEXT("Class"), ClassName });
+			Paint.Text(FBSText::Raw(Hero.Choice.Name), Style.Type(TEXT("body.bold")), FBox2f(Row.Min + FVector2f(70.f, 5.f), Row.Max - FVector2f(96.f, 29.f)), Style.Color(TEXT("ivory")), EBSUIAlign::Left);
+			Paint.Text(Line, Style.Type(TEXT("small")), FBox2f(Row.Min + FVector2f(70.f, 31.f), Row.Max - FVector2f(8.f, 7.f)), Style.Color(TEXT("thread.300")), EBSUIAlign::Left);
+			if (Hero.bOnline) Paint.Text(BSLOC("Online"), Style.Type(TEXT("small")), FBox2f(Row.Max - FVector2f(96.f, 55.f), Row.Max - FVector2f(4.f, 29.f)), Style.Color(TEXT("ivory.soft")), EBSUIAlign::Centre);
+			if (A.Selected == I)
+			{
+				Paint.Text(FBSText::Raw(Hero.Choice.Name), Style.Outlined(Style.Type(TEXT("banner.level")), 2), FBox2f(NamePlace.Min, FVector2f(NamePlace.Max.X, NamePlace.Min.Y + 46.f)), Style.Color(TEXT("ivory")), EBSUIAlign::Centre);
+				PaintStageLine(Paint, Line, Style.Type(TEXT("banner.sub")), FBox2f(FVector2f(NamePlace.Min.X, NamePlace.Min.Y + 48.f), NamePlace.Max), Style.Color(TEXT("thread.300")));
+			}
+		}
+		PaintAccountNotice(Paint, M, P.Notice);
+		BSUIPaintButton(Paint, FAccountPanel::Half(P.Buttons, 0), BSLOC("New Hero"), Pointer, bReady && A.CanCreate(), A.Heroes.IsEmpty());
+		BSUIPaintButton(Paint, FAccountPanel::Half(P.Buttons, 1), BSLOC("Refresh"), Pointer, bReady, false);
+		BSUIPaintButton(Paint, Enter, BSLOC("Enter the World"), Pointer, bReady && A.Heroes.IsValidIndex(A.Selected), true);
+		BSUIPaintButton(Paint, Back, BSLOC("Back"), Pointer, !A.bBusy, false);
+		BSUIPaintButton(Paint, SettingsBesideBack(Back), BSLOC("Settings"), Pointer, true, false);
+	}
+}
+
+FReply SBSTitleLayer::OnKeyChar(const FGeometry& MyGeometry, const FCharacterEvent& InCharacterEvent)
+{
+	UBSUISubsystem* Subsystem = Owner.Get();
+	if (!Subsystem || !Subsystem->GetModel().bTitle || Subsystem->GetModel().bSettingsOpen)
+	{
+		return FReply::Handled();
+	}
+	const FBSUIModel& Model = Subsystem->GetModel();
+	const TCHAR Character = InCharacterEvent.GetCharacter();
+	if (Model.TitlePage == 0 && !Model.bTitleLoggedIn)
+	{
+		// The login takes what is typed into the field that has the keys (Tab, Enter and BackSpace are keys, not letters).
+		if (Character >= 32 && Character != 127)
+		{
+			Subsystem->TypeTitleLogin(Character);
+		}
+	}
+	else if (Model.TitlePage == 1 && FChar::IsAlpha(Character))
+	{
+		// The first letter typed takes the place of the name that stood there.
+		FBSUIHeroChoice Choice = Model.TitleChoice;
+		if (Model.bTitleNameUntouched)
+		{
+			Choice.Name.Reset();
+		}
+		if (Choice.Name.Len() < 14)
+		{
+			Choice.Name.AppendChar(Choice.Name.IsEmpty() ? FChar::ToUpper(Character) : FChar::ToLower(Character));
+		}
+		Subsystem->SetTitleName(Choice.Name);
+	}
+	return FReply::Handled();
+}
+
+FReply SBSTitleLayer::OnKeyDown(const FGeometry& MyGeometry, const FKeyEvent& InKeyEvent)
+{
+	UBSUISubsystem* Subsystem = Owner.Get();
+	if (!Subsystem || !Subsystem->GetModel().bTitle)
+	{
+		return FReply::Unhandled();
+	}
+	const FBSUIModel& Model = Subsystem->GetModel();
+	const FKey Key = InKeyEvent.GetKey();
+	const bool bLogin = Model.TitlePage == 0 && !Model.bTitleLoggedIn;
+	if (Key == EKeys::Escape)
+	{
+		if (Model.bSettingsOpen)
+		{
+			Subsystem->SetWindowOpen(TEXT("settings"), false);
+		}
+		else if (Model.Account.Active() && Model.Account.Page != EBSAccountPage::Login)
+		{
+			Subsystem->AccountAction(EBSAccountAction::Back);
+		}
+		else if (Model.TitlePage == 1)
+		{
+			Subsystem->SetTitlePage(0);
+		}
+	}
+	else if (Model.bSettingsOpen)
+	{
+		// The settings have the screen.
+	}
+	else if (Model.Account.Active() && Key == EKeys::Enter)
+	{
+		if (!InKeyEvent.IsRepeat()) Subsystem->AccountAction(EBSAccountAction::Submit);
+	}
+	else if (Model.TitlePage == 0 && Model.Account.IsList() && (Key == EKeys::Up || Key == EKeys::Down))
+	{
+		Subsystem->AccountAction(EBSAccountAction::Move, Key == EKeys::Up ? -1 : 1);
+	}
+	else if (Model.Account.Page == EBSAccountPage::Realms || Model.Account.Page == EBSAccountPage::Retry)
+	{
+		// The realm list has no text fields.
+	}
+	else if (bLogin)
+	{
+		if (Key == EKeys::Enter)
+		{
+			Subsystem->TitleLogin();
+		}
+		else if (Key == EKeys::Tab || Key == EKeys::Down || Key == EKeys::Up)
+		{
+			if (!Model.Account.Active() || Model.Account.TwoFields())
+			{
+				Subsystem->SetTitleField(1 - Model.TitleField);
+			}
+		}
+		else if (Key == EKeys::BackSpace)
+		{
+			Subsystem->EraseTitleLogin();
+		}
+	}
+	else if (Key == EKeys::Enter)
+	{
+		if (Model.TitlePage == 0)
+		{
+			// The hero list: Enter goes in as the saved hero; with nobody saved, to the new hero.
+			bool bCanContinue = false;
+			FString Button, Line, Second;
+			Subsystem->GetSavedHeroWords(bCanContinue, Button, Line, Second);
+			if (bCanContinue)
+			{
+				Subsystem->PlaySound(TEXT("click"));
+				Subsystem->ContinueHero();
+			}
+			else
+			{
+				Subsystem->SetTitlePage(1);
+			}
+		}
+		else
+		{
+			Subsystem->TryEnterWorld();
+		}
+	}
+	else if (Key == EKeys::BackSpace && Model.TitlePage == 1)
+	{
+		FString Name = Model.bTitleNameUntouched ? FString() : Model.TitleChoice.Name;
+		if (!Name.IsEmpty())
+		{
+			Name.LeftChopInline(1);
+		}
+		Subsystem->SetTitleName(Name);
+	}
+	// Every key is the title's while it is up: nothing reaches the game behind it.
+	return FReply::Handled();
+}
+
+void SBSTitleLayer::Tick(const FGeometry& AllottedGeometry, const double InCurrentTime, const float InDeltaTime)
+{
+	SLeafWidget::Tick(AllottedGeometry, InCurrentTime, InDeltaTime);
+	// The new hero's page: a portrait the pointer has rested on for 0.12 s is told to the owner once, which asks for its
+	// body's textures before the click. A pointer passing over the row tells nothing.
+	UBSUISubsystem* Subsystem = Owner.Get();
+	int32 Under = INDEX_NONE;
+	bool bFemale = false;
+	if (Subsystem && Subsystem->GetStyle().IsLoaded() && Subsystem->GetModel().bTitle && Subsystem->GetModel().TitlePage == 1)
+	{
+		const FVector2f Screen(AllottedGeometry.GetLocalSize());
+		const FVector2f Pointer(AllottedGeometry.AbsoluteToLocal(Subsystem->GetPointerAbsolute()));
+		Subsystem->PointAtStageSkill(Subsystem->GetModel().bSettingsOpen ? INDEX_NONE
+			: StageSkillAt(InfoRect(Subsystem->GetStyle(), Screen), Pointer));
+		const FBox2f Panel = GroupRect(Subsystem->GetStyle(), TEXT("create.panel"), Screen);
+		for (int32 Row = 0; Row < 2 && Under == INDEX_NONE; ++Row)
+		{
+			for (int32 Race = 0; Race < TitleRaceCount; ++Race)
+			{
+				if (FVector2f::DistSquared(Pointer, PortraitCentre(Panel, Race, Row)) <= 32.f * 32.f)
+				{
+					Under = Race * 2 + Row;
+					bFemale = Row == 1;
+					break;
+				}
+			}
+		}
+	}
+	if (Under != RestOn)
+	{
+		RestOn = Under;
+		RestSince = InCurrentTime;
+		bRestTold = false;
+	}
+	if (Under != INDEX_NONE && !bRestTold && InCurrentTime - RestSince >= 0.12)
+	{
+		bRestTold = true;
+		Subsystem->HintStageBody(TitleRaces[Under / 2], bFemale);
+	}
+}
+
+FReply SBSTitleLayer::OnMouseButtonDown(const FGeometry& MyGeometry, const FPointerEvent& MouseEvent)
+{
+	UBSUISubsystem* Subsystem = Owner.Get();
+	if (!Subsystem || MouseEvent.GetEffectingButton() != EKeys::LeftMouseButton)
+	{
+		return FReply::Handled();
+	}
+	const FBSUIModel& Model = Subsystem->GetModel();
+	FBSUIStyle& Style = Subsystem->GetStyle();
+	const UBSUISettings* Settings = Subsystem->GetSettings();
+	const FVector2f Screen(MyGeometry.GetLocalSize());
+	const FVector2f Local(MyGeometry.AbsoluteToLocal(MouseEvent.GetScreenSpacePosition()));
+	FReply Focused = FReply::Handled().SetUserFocus(SharedThis(this), EFocusCause::SetDirectly);
+	if (Model.TitlePage == 0 && !Model.bTitleLoggedIn)
+	{
+		if (Model.Account.Active())
+		{
+			ClickAccount(*Subsystem, FAccountPanel(Model.Account, Style, Settings, Screen), Local);
+			return Focused;
+		}
+		// ---- the login
+		const FBox2f Panel = LoginPanelRect(Style, Settings, Screen);
+		for (int32 Field = 0; Field < 2; ++Field)
+		{
+			if (TitleInBox(LoginFieldRect(Panel, Field), Local))
+			{
+				Subsystem->SetTitleField(Field);
+			}
+		}
+		if (TitleInBox(LoginButtonRect(Panel), Local))
+		{
+			Subsystem->TitleLogin();
+		}
+		else if (TitleInBox(LoginSmallRect(Panel, 0), Local))
+		{
+			Subsystem->PlaySound(TEXT("click"));
+			Subsystem->SetWindowOpen(TEXT("settings"), true);
+		}
+		else if (TitleInBox(LoginSmallRect(Panel, 1), Local))
+		{
+			Subsystem->PlaySound(TEXT("click"));
+			Subsystem->QuitGame();
+		}
+		else if (TitleInBox(LoginLanguageRect(Panel), Local))
+		{
+			Subsystem->PlaySound(TEXT("click"));
+			FBSText::NextLanguage();
+		}
+		return Focused;
+	}
+
+	const FBox2f Back = GroupRect(Style, TEXT("select.back"), Screen);
+	const FBox2f Enter = GroupRect(Style, TEXT("select.enter"), Screen);
+	if (Model.TitlePage == 0)
+	{
+		if (Model.Account.Active())
+		{
+			using Act = EBSAccountAction;
+			const FHeroRoster P(Style, Screen, Model.Account.Heroes.Num());
+			for (int32 I = 0; I < Model.Account.Heroes.Num(); ++I)
+			{
+				if (I < Model.Account.FirstVisible() || I >= Model.Account.FirstVisible() + 8) continue;
+				if (TitleInBox(P.Row(I - Model.Account.FirstVisible()), Local))
+				{
+					Subsystem->AccountAction(Act::Choose, I);
+					return Focused;
+				}
+			}
+			if (TitleInBox(FAccountPanel::Half(P.Buttons, 0), Local)) Subsystem->AccountAction(Act::NewHero);
+			else if (TitleInBox(FAccountPanel::Half(P.Buttons, 1), Local)) Subsystem->AccountAction(Act::Refresh);
+			else if (TitleInBox(Back, Local)) Subsystem->AccountAction(Act::Back);
+			else if (TitleInBox(Enter, Local) && Model.Account.Selected != INDEX_NONE) Subsystem->AccountAction(Act::Submit);
+			else if (TitleInBox(SettingsBesideBack(Back), Local)) Subsystem->SetWindowOpen(TEXT("settings"), true);
+			else if (!TitleInBox(P.Box, Local))
+			{
+				Subsystem->BeginStageDrag(static_cast<float>(MouseEvent.GetScreenSpacePosition().X));
+				return Focused.CaptureMouse(SharedThis(this));
+			}
+			return Focused;
+		}
+		// ---- the hero list
+		const FBox2f Panel = ListPanelRect(Style, Screen);
+		bool bCanContinue = false;
+		FString Button, Line, Second;
+		Subsystem->GetSavedHeroWords(bCanContinue, Button, Line, Second);
+		if (TitleInBox(ListNewHeroRect(Panel), Local))
+		{
+			Subsystem->SetTitlePage(1);
+		}
+		else if (TitleInBox(Enter, Local))
+		{
+			if (bCanContinue)
+			{
+				Subsystem->PlaySound(TEXT("click"));
+				Subsystem->ContinueHero();
+			}
+		}
+		else if (TitleInBox(Back, Local))
+		{
+			Subsystem->TitleLogout();
+		}
+		else if (TitleInBox(SettingsBesideBack(Back), Local))
+		{
+			Subsystem->PlaySound(TEXT("click"));
+			Subsystem->SetWindowOpen(TEXT("settings"), true);
+		}
+		else if (!TitleInBox(Panel, Local))
+		{
+			Subsystem->BeginStageDrag(static_cast<float>(MouseEvent.GetScreenSpacePosition().X));
+			return Focused.CaptureMouse(SharedThis(this));
+		}
+		return Focused;
+	}
+
+	if (Model.Account.bBusy) return Focused;
+	// ---- the new hero
+	const FBox2f Panel = GroupRect(Style, TEXT("create.panel"), Screen);
+	const FBox2f Info = InfoRect(Style, Screen);
+	const int32 Skill = StageSkillAt(Info, Local);
+	if (Skill != INDEX_NONE)
+	{
+		FName Icon;
+		FString Label;
+		if (Subsystem->GetStageSkill(Skill, Icon, Label))
+		{
+			Subsystem->PointAtStageSkill(Skill, true);
+			Subsystem->PlaySound(TEXT("click"));
+		}
+		return Focused;
+	}
+	FBSUIHeroChoice Choice = Model.TitleChoice;
+	bool bTaken = false;
+	for (int32 Row = 0; Row < 2; ++Row)
+	{
+		for (int32 Race = 0; Race < TitleRaceCount; ++Race)
+		{
+			if (FVector2f::DistSquared(Local, PortraitCentre(Panel, Race, Row)) <= 32.f * 32.f)
+			{
+				Subsystem->PlaySound(TEXT("click"));
+				Choice.RaceId = TitleRaces[Race];
+				Choice.bFemale = Row == 1;
+				Subsystem->PreviewHero(Choice);
+				bTaken = true;
+			}
+		}
+	}
+	const TArray<FName>& Classes = Subsystem->GetClassOrder();
+	for (int32 Index = 0; Index < Classes.Num() && Index < 5; ++Index)
+	{
+		if (TitleInBox(ClassRowRect(Panel, Index), Local))
+		{
+			Subsystem->PlaySound(TEXT("click"));
+			Choice.ClassId = Classes[Index];
+			Subsystem->PreviewHero(Choice);
+			bTaken = true;
+		}
+	}
+	{
+		const FBox2f Row = PieceRowRect(Panel, 0);
+		if (TitleInBox(Row, Local))
+		{
+			// The set on show (hero-screen-001): the arrow before steps back; the next arrow, and the rest of the row, step on.
+			Subsystem->PlaySound(TEXT("click"));
+			Subsystem->StepStageShowcase(TitleInBox(PieceArrowRect(Row, 0), Local) ? -1 : 1);
+			bTaken = true;
+		}
+	}
+	if (!bTaken && (TitleInBox(CreateBackRect(Back, Screen), Local) || TitleInBox(BSUIWindowCloseButton(ChooserFrame(Panel)), Local)))
+	{
+		// Back, and the cross in the chooser's corner: to the hero list (never with a press a row has taken).
+		Subsystem->SetTitlePage(0);
+	}
+	else if (!bTaken && TitleInBox(Enter, Local))
+	{
+		// (Never with a press a row has taken either: the judge's read 3.)
+		Subsystem->PlaySound(TEXT("click"));
+		Subsystem->TryEnterWorld();
+	}
+	else if (!bTaken && !TitleInBox(ChooserFrame(Panel), Local) && !TitleInBox(Info, Local) && !TitleInBox(NameFieldRect(Enter), Local))
+	{
+		// The rest of the picture is the stage: a press there turns him by hand.
+		Subsystem->BeginStageDrag(static_cast<float>(MouseEvent.GetScreenSpacePosition().X));
+		return Focused.CaptureMouse(SharedThis(this));
+	}
+	return Focused;
+}
+
+FReply SBSTitleLayer::OnMouseWheel(const FGeometry& MyGeometry, const FPointerEvent& MouseEvent)
+{
+	if (UBSUISubsystem* UI = Owner.Get(); UI && UI->GetModel().TitlePage == 0 && UI->GetModel().Account.IsList())
+	{
+		UI->AccountAction(EBSAccountAction::Move, MouseEvent.GetWheelDelta() > 0.f ? -1 : 1);
+		return FReply::Handled();
+	}
+	return FReply::Handled();
+}
+
+FReply SBSTitleLayer::OnMouseButtonUp(const FGeometry& MyGeometry, const FPointerEvent& MouseEvent)
+{
+	if (UBSUISubsystem* Subsystem = Owner.Get(); Subsystem && MouseEvent.GetEffectingButton() == EKeys::LeftMouseButton)
+	{
+		Subsystem->MoveStageDrag(static_cast<float>(MouseEvent.GetScreenSpacePosition().X), true);
+		if (HasMouseCapture())
+		{
+			return FReply::Handled().ReleaseMouseCapture();
+		}
+	}
+	return FReply::Handled();
+}
+
+FBox2f SBSTitleLayer::LoginTarget(const UBSUISubsystem& UI, const FVector2f& Screen)
+{
+	if (UI.GetModel().Account.Active())
+	{
+		return FAccountPanel(UI.GetModel().Account, UI.GetStyle(), UI.GetSettings(), Screen).Submit;
+	}
+	return LoginButtonRect(LoginPanelRect(UI.GetStyle(), UI.GetSettings(), Screen));
+}
+
+int32 SBSTitleLayer::OnPaint(const FPaintArgs& Args, const FGeometry& AllottedGeometry, const FSlateRect& MyCullingRect, FSlateWindowElementList& OutDrawElements, int32 LayerId, const FWidgetStyle& InWidgetStyle, bool bParentEnabled) const
+{
+	const UBSUISubsystem* Subsystem = Owner.Get();
+	if (!Subsystem || !Subsystem->GetStyle().IsLoaded())
+	{
+		return LayerId;
+	}
+	FBSUIStyle& Style = Subsystem->GetStyle();
+	const FBSUIModel& Model = Subsystem->GetModel();
+	const UBSUISettings* Settings = Subsystem->GetSettings();
+	FBSUIPaint Paint(Style, AllottedGeometry, OutDrawElements, LayerId + 2, InWidgetStyle.GetColorAndOpacityTint().A);
+	const FVector2f Pointer(GetTickSpaceGeometry().AbsoluteToLocal(Subsystem->GetPointerAbsolute()));
+	const FVector2f Screen(AllottedGeometry.GetLocalSize());
+	const FLinearColor Dark = Style.Color(TEXT("cloak.950"), 0.78f);
+	const FLinearColor Soft = Style.Color(TEXT("cloak.950"), 0.5f);
+	const FLinearColor Clear = Style.Color(TEXT("cloak.950"), 0.f);
+	const float Opening = FMath::Clamp(static_cast<float>(Model.Now - Model.TitleChanged) / 0.25f, 0.f, 1.f);
+
+	if (Model.TitlePage == 0 && !Model.bTitleLoggedIn)
+	{
+		if (const UBSLoadingSubsystem* Loading = UBSLoadingSubsystem::Get(Subsystem))
+		{
+			PaintViews(Loading->GetTitleViews(), AllottedGeometry, OutDrawElements, LayerId,
+				FMath::Max(0.f, static_cast<float>(Model.Now - Model.TitleChanged)), Paint.Alpha);
+		}
+		const float ShadeWidth = FMath::Min(Screen.X, FMath::Max(Screen.X * 0.51f, 640.f));
+		Paint.Gradient(FBox2f(FVector2f::ZeroVector, FVector2f(ShadeWidth, Screen.Y)), Dark, Clear, Dark, Clear);
+		Paint.Gradient(FBox2f(FVector2f(0.f, Screen.Y * 0.78f), Screen), Clear, Clear, Dark, Dark);
+		Paint.Alpha *= Opening;
+		// Use the chosen crest, then the wordmark, and finally lettering if the art is unavailable.
+		const FName LogoPiece = Style.FirstDrawable(Settings->GetLogoOrder(false));
+		const FBox2f Logo = TitleLogoBox(Style, Settings, LogoPiece, Screen);
+		Subsystem->NoteDrawn(TEXT("title_logo"), LogoPiece);
+		if (LogoPiece.IsNone())
+		{
+			Paint.Text(BSLOC("The Broken Sky"), Style.Type(TEXT("title.game")), Logo, Style.Color(TEXT("thread.300")), EBSUIAlign::Centre);
+		}
+		else
+		{
+			if (LogoPiece != FName(TEXT("logo_title")))
+			{
+				// The line under the letters has no ground of its own: a soft dark plate under it reads on a bright sky.
+				Paint.SoftPlate(FBox2f(FVector2f(Logo.Min.X + Logo.GetSize().X * 0.2f, Logo.Min.Y + Logo.GetSize().Y * 0.8f), FVector2f(Logo.Max.X - Logo.GetSize().X * 0.2f, Logo.Min.Y + Logo.GetSize().Y * 0.92f)),
+					FVector2f(70.f, 26.f), Style.Color(TEXT("cloak.950"), 0.5f));
+			}
+			Paint.Piece(LogoPiece, Logo);
+		}
+
+		if (Model.Account.Active())
+		{
+			DrawAccount(Paint, Model, FAccountPanel(Model.Account, Style, Settings, Screen), Pointer);
+		}
+		else
+		{
+			// The login: any name and password will do (there is no server: the realm is the player's alone).
+			const FBox2f Panel = LoginPanelRect(Style, Settings, Screen);
+			Paint.WindowPanel(Panel);
+			Paint.WindowHeader(Panel, BSLOC("Login"));
+			const float Left = Panel.Min.X + 40.f;
+			const float Right = Panel.Max.X - 40.f;
+			const TCHAR* const Labels[2] = { BSLOC("Account name"), BSLOC("Password") };
+			for (int32 Field = 0; Field < 2; ++Field)
+			{
+				const FBox2f Box = LoginFieldRect(Panel, Field);
+				Paint.Text(Labels[Field], Style.Type(TEXT("label")), FBox2f(FVector2f(Left, Box.Min.Y - 22.f), FVector2f(Right, Box.Min.Y - 4.f)), Style.Color(TEXT("thread.400")), EBSUIAlign::Left);
+				PaintField(Paint, Box, Field == 0 ? Model.TitleAccount : Model.TitlePassword, Field == 1, Model.TitleField == Field && !Model.bSettingsOpen, Model.Now, Style.Type(TEXT("body.bold")));
+			}
+			BSUIPaintButton(Paint, LoginButtonRect(Panel), BSLOC("Login"), Pointer, true, true);
+			BSUIPaintButton(Paint, LoginSmallRect(Panel, 0), BSLOC("Settings"), Pointer, true, false);
+			BSUIPaintButton(Paint, LoginSmallRect(Panel, 1), BSLOC("Quit"), Pointer, true, false);
+			BSUIPaintButton(Paint, LoginLanguageRect(Panel), BSFMT("Language: {Language}", FBSArg::Typed(TEXT("Language"), FBSText::LanguageName(FBSText::GetLanguage()))), Pointer, true, false);
+		}
+		Paint.Text(Settings->TitleLine, Style.Type(TEXT("small")), GroupRect(Style, TEXT("title.version"), Screen), Style.Color(TEXT("ivory.soft")), EBSUIAlign::Left);
+		const FString& Version = ProjectVersion();
+		if (!Version.IsEmpty())
+		{
+			const FString Line = BSFMT("Version {Version}", FBSArg::Typed(TEXT("Version"), Version));
+			const FBSUITypeStyle& Type = Style.Type(TEXT("body.bold"));
+			const float Width = Paint.Measure(Line, Type.Font) + 36.f;
+			const FBox2f Box(Screen - FVector2f(Width + 40.f, 72.f), Screen - FVector2f(40.f, 32.f));
+			Paint.SoftPlate(Box, FVector2f(24.f, 12.f), Dark);
+			const FLinearColor Gold = Style.Color(TEXT("thread.400"));
+			Paint.Gradient(FBox2f(Box.Min, FVector2f(Box.Max.X, Box.Min.Y + Paint.Hairline())), Clear, Gold, Clear, Gold, true);
+			Paint.Text(Line, Type, Box, Style.Color(TEXT("thread.300")), EBSUIAlign::Centre);
+		}
+		return Paint.GetLayer();
+	}
+
+	const FBox2f Back = GroupRect(Style, TEXT("select.back"), Screen);
+	const FBox2f Enter = GroupRect(Style, TEXT("select.enter"), Screen);
+	const FBox2f NamePlace = GroupRect(Style, TEXT("select.name"), Screen);
+	if (Model.TitlePage == 0)
+	{
+		// ---- the hero list: the saved hero on the stage, the list at the left, his name and the way in under him.
+		Paint.Gradient(FBox2f(FVector2f::ZeroVector, FVector2f(Screen.X * 0.34f, Screen.Y)), Soft, Clear, Soft, Clear);
+		Paint.Gradient(FBox2f(FVector2f(0.f, Screen.Y * 0.72f), Screen), Clear, Clear, Dark, Dark);
+		Paint.Alpha *= Opening;
+
+		if (Model.Account.Active())
+		{
+			PaintRoster(Paint, *Subsystem, FHeroRoster(Style, Screen, Model.Account.Heroes.Num()), Pointer, Enter, Back, NamePlace);
+			return Paint.GetLayer();
+		}
+		FBSSaveSummary Saved;
+		const bool bSaved = SavedHero(Subsystem, Saved);
+		bool bCanContinue = false;
+		FString Button, Line, Second;
+		Subsystem->GetSavedHeroWords(bCanContinue, Button, Line, Second);
+		const FBox2f Panel = ListPanelRect(Style, Screen);
+		Paint.WindowPanel(Panel);
+		Paint.WindowHeader(Panel, BSLOC("Heroes"));
+		const FBox2f Card = ListCardRect(Panel);
+		if (bSaved)
+		{
+			// One slot keeps one hero: he is the list, chosen.
+			Paint.Piece(TEXT("plate_row_selected"), Card);
+			const FVector2f Centre(Card.Min.X + 50.f, Card.GetCenter().Y);
+			const FName Portrait = Subsystem->PortraitFor(Saved.RaceId, Saved.bFemale);
+			Paint.DiscFill(Centre, 33.f, Style.Color(TEXT("cloak.900")));
+			if (!Portrait.IsNone())
+			{
+				Paint.DiscPiece(Portrait, Centre, 33.f);
+			}
+			Paint.Piece(TEXT("ring_portrait_60"), FBox2f(Centre - FVector2f(36.f, 36.f), Centre + FVector2f(36.f, 36.f)), Style.Color(TEXT("rune.amber")));
+			FString ClassName, Role, Description, Weapon;
+			Subsystem->GetClassWords(Saved.ClassId, ClassName, Role, Description, Weapon);
+			const float TextLeft = Card.Min.X + 98.f;
+			Paint.Text(FBSText::Raw(Saved.Name), Style.Type(TEXT("body.bold")), FBox2f(FVector2f(TextLeft, Card.Min.Y + 12.f), FVector2f(Card.Max.X - 10.f, Card.Min.Y + 36.f)), Style.Color(TEXT("ivory")), EBSUIAlign::Left);
+			Paint.Text(BSFMT("Level {Level} {Race} {Class}", { TEXT("Level"), Saved.Level }, { TEXT("Race"), TitleRaceWords[RaceIndex(Saved.RaceId)] }, { TEXT("Class"), ClassName }), Style.Type(TEXT("small")),
+				FBox2f(FVector2f(TextLeft, Card.Min.Y + 40.f), FVector2f(Card.Max.X - 10.f, Card.Min.Y + 58.f)), Style.Color(TEXT("thread.300")), EBSUIAlign::Left);
+			Paint.Text(Saved.Place.IsEmpty() ? Second : Saved.Place, Style.Type(TEXT("small")), FBox2f(FVector2f(TextLeft, Card.Min.Y + 60.f), FVector2f(Card.Max.X - 10.f, Card.Min.Y + 78.f)),
+				Style.Color(TEXT("ivory.soft")), EBSUIAlign::Left);
+			Paint.Text(Saved.Place.IsEmpty() ? FString() : Second, Style.Type(TEXT("small")), FBox2f(FVector2f(TextLeft, Card.Min.Y + 80.f), FVector2f(Card.Max.X - 10.f, Card.Min.Y + 98.f)),
+				Style.Color(TEXT("ivory.faint")), EBSUIAlign::Left);
+		}
+		else
+		{
+			// Nobody yet (or a file that could not be read): the list says so, and New Hero is the way.
+			Paint.Piece(TEXT("plate_row_hover"), Card);
+			Paint.Text(Line.IsEmpty() ? FString(BSLOC("No hero yet.")) : Line, Style.Type(TEXT("body.bold")), FBox2f(FVector2f(Card.Min.X + 16.f, Card.Min.Y + 22.f), FVector2f(Card.Max.X - 16.f, Card.Min.Y + 46.f)),
+				Style.Color(TEXT("ivory")), EBSUIAlign::Centre);
+			Paint.Text(Second.IsEmpty() ? FString(BSLOC("New Hero makes the first.")) : Second, Style.Type(TEXT("small")), FBox2f(FVector2f(Card.Min.X + 16.f, Card.Min.Y + 54.f), FVector2f(Card.Max.X - 16.f, Card.Min.Y + 74.f)),
+				Style.Color(TEXT("ivory.soft")), EBSUIAlign::Centre);
+		}
+		Paint.Text(BSLOC("The realm keeps one hero."), Style.Type(TEXT("small")), FBox2f(FVector2f(Panel.Min.X + 20.f, Card.Max.Y + 12.f), FVector2f(Panel.Max.X - 20.f, Card.Max.Y + 30.f)),
+			Style.Color(TEXT("ivory.faint")), EBSUIAlign::Centre);
+		BSUIPaintButton(Paint, ListNewHeroRect(Panel), BSLOC("New Hero"), Pointer, true, !bCanContinue);
+
+		if (bSaved)
+		{
+			// Under him on the stage: his name, large, and who he is.
+			FString ClassName, Role, Description, Weapon;
+			Subsystem->GetClassWords(Saved.ClassId, ClassName, Role, Description, Weapon);
+			Paint.Text(FBSText::Raw(Saved.Name), Style.Outlined(Style.Type(TEXT("banner.level")), 2), FBox2f(NamePlace.Min, FVector2f(NamePlace.Max.X, NamePlace.Min.Y + 46.f)), Style.Color(TEXT("ivory")), EBSUIAlign::Centre);
+			PaintStageLine(Paint, BSFMT("Level {Level} {Race} {Class}", { TEXT("Level"), Saved.Level }, { TEXT("Race"), TitleRaceWords[RaceIndex(Saved.RaceId)] }, { TEXT("Class"), ClassName }), Style.Type(TEXT("banner.sub")),
+				FBox2f(FVector2f(NamePlace.Min.X, NamePlace.Min.Y + 48.f), NamePlace.Max), Style.Color(TEXT("thread.300")));
+		}
+		BSUIPaintButton(Paint, Enter, BSLOC("Enter the World"), Pointer, bCanContinue, true);
+		BSUIPaintButton(Paint, Back, BSLOC("Back"), Pointer, true, false);
+		BSUIPaintButton(Paint, SettingsBesideBack(Back), BSLOC("Settings"), Pointer, true, false);
+		return Paint.GetLayer();
+	}
+
+	// ---- the new hero. The body on the stage is the hero being made: the picture is shaded at the sides only.
+	Paint.Gradient(FBox2f(FVector2f::ZeroVector, FVector2f(Screen.X * 0.36f, Screen.Y)), Dark, Clear, Dark, Clear);
+	Paint.Gradient(FBox2f(FVector2f(Screen.X * 0.7f, 0.f), Screen), Clear, Soft, Clear, Soft);
+	Paint.Gradient(FBox2f(FVector2f(0.f, Screen.Y * 0.72f), Screen), Clear, Clear, Dark, Dark);
+	Paint.Alpha *= Opening;
+
+	const FBSUIHeroChoice& Choice = Model.TitleChoice;
+	const int32 Race = RaceIndex(Choice.RaceId);
+	const FBox2f Panel = GroupRect(Style, TEXT("create.panel"), Screen);
+	BSUIPaintWindowFrame(Paint, ChooserFrame(Panel), BSLOC("New Hero"), Pointer);
+	const float Left = Panel.Min.X + 28.f;
+	const float Right = Panel.Max.X - 28.f;
+	auto Heading = [&](const TCHAR* Words, float Y)
+	{
+		Paint.Text(Words, Style.Type(TEXT("label")), FBox2f(FVector2f(Left, Panel.Min.Y + Y), FVector2f(Right, Panel.Min.Y + Y + 16.f)), Style.Color(TEXT("thread.400")), EBSUIAlign::Left);
+	};
+
+	// The twelve bodies: the races across, a man over a woman.
+	Heading(BSLOC("Race and sex"), 66.f);
+	for (int32 Row = 0; Row < 2; ++Row)
+	{
+		for (int32 Index = 0; Index < TitleRaceCount; ++Index)
+		{
+			const FVector2f Centre = PortraitCentre(Panel, Index, Row);
+			const bool bChosen = Index == Race && (Row == 1) == Choice.bFemale;
+			const bool bHover = FVector2f::DistSquared(Pointer, Centre) <= 32.f * 32.f;
+			if (bChosen)
+			{
+				Paint.Glow(Centre, FVector2f(44.f, 44.f), Style.Color(TEXT("rune.amber"), 0.55f), Style.Color(TEXT("rune.amber"), 0.f));
+			}
+			Paint.DiscFill(Centre, 27.f, Style.Color(TEXT("cloak.900")));
+			const FName Portrait = Subsystem->PortraitFor(TitleRaces[Index], Row == 1);
+			if (!Portrait.IsNone())
+			{
+				Paint.DiscPiece(Portrait, Centre, 27.f, bChosen || bHover ? FLinearColor::White : FLinearColor(.9f, .9f, .92f, 1.f));
+			}
+			Paint.Piece(TEXT("ring_portrait_60"), FBox2f(Centre - FVector2f(30.f, 30.f), Centre + FVector2f(30.f, 30.f)), bChosen ? Style.Color(TEXT("rune.amber")) : bHover ? FLinearColor::White : FLinearColor(0.75f, 0.75f, 0.8f, 1.f));
+		}
+	}
+	Paint.Text(Choice.bFemale ? BSFMT("{Race}, a woman", { TEXT("Race"), TitleRaceWords[Race] }) : BSFMT("{Race}, a man", { TEXT("Race"), TitleRaceWords[Race] }), Style.Type(TEXT("body.bold")),
+		FBox2f(FVector2f(Left, Panel.Min.Y + 234.f), FVector2f(Right, Panel.Min.Y + 256.f)), Style.Color(TEXT("ivory")), EBSUIAlign::Left);
+
+	// The five classes.
+	Heading(BSLOC("Class"), 270.f);
+	const TArray<FName>& Classes = Subsystem->GetClassOrder();
+	FString ClassName, ClassRole, ClassDescription, ClassWeapon;
+	for (int32 Index = 0; Index < Classes.Num() && Index < 5; ++Index)
+	{
+		const FBox2f Row = ClassRowRect(Panel, Index);
+		const bool bChosen = Classes[Index] == Choice.ClassId;
+		if (bChosen)
+		{
+			Paint.Piece(TEXT("plate_row_selected"), Row);
+		}
+		else if (TitleInBox(Row, Pointer))
+		{
+			Paint.Piece(TEXT("plate_row_hover"), Row);
+		}
+		FString Name, Role, Description, Weapon;
+		Subsystem->GetClassWords(Classes[Index], Name, Role, Description, Weapon);
+		const FVector2f Crest(Row.Min.X + 30.f, Row.GetCenter().Y);
+		if (Classes[Index].ToString().Contains(TEXT("skirmisher")))
+		{
+			// The kit has four shields and five classes: the Skirmisher's sign is the kit's crossed blades through a
+			// disc with a gold rim (as a trainer's sign is drawn), so that it is not the Knight's.
+			Paint.DiscFill(Crest, 19.f, Style.Color(TEXT("cloak.950"), 0.9f));
+			Paint.DiscFill(Crest, 17.6f, Style.Color(TEXT("thread.400")));
+			Paint.Disc(TEXT("icon_skill_attack"), Crest, 16.f, FVector2f(0.5f, 0.5f), FVector2f(0.5f, 0.5f));
+		}
+		else
+		{
+			Paint.Piece(ClassCrest(Classes[Index]), FBox2f(Crest - FVector2f(20.f, 20.f), Crest + FVector2f(20.f, 20.f)));
+		}
+		Paint.Text(Name, Style.Type(TEXT("body.bold")), FBox2f(FVector2f(Row.Min.X + 62.f, Row.Min.Y + 6.f), FVector2f(Row.Max.X - 8.f, Row.Min.Y + 27.f)), Style.Color(bChosen ? TEXT("ivory") : TEXT("ivory.dim")), EBSUIAlign::Left);
+		const FString RoleWords = FBSText::Tr(Role);
+		Paint.Text(BSFMT("{Role} · {Weapon}", FBSArg::Typed(TEXT("Role"), RoleWords.Left(1).ToUpper() + RoleWords.Mid(1)), { TEXT("Weapon"), Weapon }), Style.Type(TEXT("small")),
+			FBox2f(FVector2f(Row.Min.X + 62.f, Row.Min.Y + 28.f), FVector2f(Row.Max.X - 8.f, Row.Min.Y + 46.f)), Style.Color(TEXT("ivory.soft")), EBSUIAlign::Left);
+	}
+
+	// The armour on show (hero-screen-001): one row stepping through the finest sets, shown on him with his
+	// class's finest arms; this page only. Under it the line that says so: he enters the world in plain clothes.
+	FString SetName;
+	int32 SetNumber = 0, SetCount = 0;
+	FName SetChest;
+	if (Subsystem->GetStageShowcaseWords(SetName, SetNumber, SetCount, SetChest))
+	{
+		Heading(BSLOC("Armour on show"), 580.f);
+		const FBox2f Row = PieceRowRect(Panel, 0);
+		if (TitleInBox(Row, Pointer) && !TitleInBox(PieceArrowRect(Row, 0), Pointer) && !TitleInBox(PieceArrowRect(Row, 1), Pointer))
+		{
+			Paint.Piece(TEXT("plate_row_hover"), Row);
+		}
+		const FBox2f Icon(FVector2f(Row.Min.X + 6.f, Row.Min.Y + 4.f), FVector2f(Row.Min.X + 46.f, Row.Min.Y + 44.f));
+		Paint.Fill(Icon, Style.Color(TEXT("cloak.900")));
+		const FBSUIItem* Item = SetChest.IsNone() ? nullptr : Subsystem->GetBag().FindItem(SetChest);
+		if (Item)
+		{
+			Paint.Piece(Item->Icon, Icon.ExpandBy(-1.f));
+			BSUIPaintItemQuality(Paint, Icon, Item->QualityToken);
+		}
+		Paint.Piece(TEXT("slot_line"), Icon);
+		const float TextLeft = Row.Min.X + 58.f;
+		const float TextRight = PieceArrowRect(Row, 0).Min.X - 8.f;
+		Paint.Text(BSFMT("Set {Number} of {Count}", { TEXT("Number"), SetNumber }, { TEXT("Count"), SetCount }), Style.Type(TEXT("label")),
+			FBox2f(FVector2f(TextLeft, Row.Min.Y + 4.f), FVector2f(TextRight, Row.Min.Y + 20.f)), Style.Color(TEXT("thread.400")), EBSUIAlign::Left);
+		Paint.Text(SetName, Style.Type(TEXT("body.bold")), FBox2f(FVector2f(TextLeft, Row.Min.Y + 21.f), FVector2f(TextRight, Row.Min.Y + 43.f)),
+			Style.Color(TEXT("ivory")), EBSUIAlign::Left);
+		BSUIPaintButton(Paint, PieceArrowRect(Row, 0), TEXT("<"), Pointer, true, false);
+		BSUIPaintButton(Paint, PieceArrowRect(Row, 1), TEXT(">"), Pointer, true, false);
+		if (SetNumber > 1)
+		{
+			Paint.Text(BSLOC("Shown here only: your hero starts in plain clothes."), Style.Type(TEXT("small")),
+				FBox2f(FVector2f(Left, Row.Max.Y + 8.f), FVector2f(Right, Row.Max.Y + 44.f)), Style.Color(TEXT("ivory.soft")), EBSUIAlign::Left);
+		}
+	}
+
+	// At the right: the race in a line, the class in the design's words, what he carries.
+	const FBox2f Info = InfoRect(Style, Screen);
+	Paint.WindowPanel(Info);
+	Paint.WindowHeader(Info, TitleRaceWords[Race]);
+	const FBox2f Sheet(FVector2f(Info.Min.X + 18.f, Info.Min.Y + 64.f), FVector2f(Info.Max.X - 18.f, Info.Max.Y - 18.f));
+	Paint.Piece(TEXT("plate_stone"), Sheet);
+	const float SheetLeft = Sheet.Min.X + 16.f;
+	const float SheetRight = Sheet.Max.X - 16.f;
+	const FLinearColor Ink = Style.Color(TEXT("ink"));
+	const FBSUITypeStyle& Body = Style.Type(TEXT("body"));
+	const float WordsEnd = Info.Max.Y - 134.f;
+	TArray<FString> Rows;
+	float Y = Sheet.Min.Y + 14.f;
+	const FString* RaceLine = Settings->RaceLines.Find(TitleRaces[Race]);
+	FBSUIPaint::WrapText(RaceLine ? *RaceLine : FString(), Body.Font, SheetRight - SheetLeft, Paint.GetScale(), 5, Rows);
+	for (const FString& Row : Rows)
+	{
+		Paint.Text(Row, Body, FBox2f(FVector2f(SheetLeft, Y), FVector2f(SheetRight + 6.f, Y + Body.LinePx)), Ink, EBSUIAlign::Left, false);
+		Y += Body.LinePx;
+	}
+	Y += 10.f;
+	Paint.Fill(FBox2f(FVector2f(SheetLeft, Y), FVector2f(SheetRight, Y + 1.f)), Style.Color(TEXT("ink.gold"), 0.45f));
+	Y += 10.f;
+	if (Subsystem->GetClassWords(Choice.ClassId, ClassName, ClassRole, ClassDescription, ClassWeapon))
+	{
+		Paint.Text(ClassName, Style.Type(TEXT("quest.title")), FBox2f(FVector2f(SheetLeft, Y), FVector2f(SheetRight, Y + 26.f)), Ink, EBSUIAlign::Left);
+		Y += 30.f;
+		const int32 Available = FMath::Clamp(FMath::FloorToInt32((WordsEnd - Y) / FMath::Max(Body.LinePx, 1.f)), 1, 7);
+		FBSUIPaint::WrapText(ClassDescription, Body.Font, SheetRight - SheetLeft, Paint.GetScale(), Available, Rows);
+		for (const FString& Row : Rows)
+		{
+			Paint.Text(Row, Body, FBox2f(FVector2f(SheetLeft, Y), FVector2f(SheetRight + 6.f, Y + Body.LinePx)), Ink, EBSUIAlign::Left, false);
+			Y += Body.LinePx;
+		}
+		Y += 8.f;
+	}
+	FBSUICharacterSheet Carried;
+	Subsystem->BuildCharacterSheet(Carried);
+	FString Carries;
+	for (const FBSUIGearRow& Row : Carried.Gear)
+	{
+		if (Row.ItemId.IsNone() || Row.Name.IsEmpty())
+		{
+			continue;        // an empty place of the character window: the sheet lists all nine, he carries nothing there
+		}
+		Carries += (Carries.IsEmpty() ? TEXT("") : TEXT(", ")) + FBSText::Tr(Row.Name);
+	}
+	if (!Carries.IsEmpty() && Y + 20.f + Body.LinePx < WordsEnd)
+	{
+		Paint.Text(BSLOC("Carries"), Style.Type(TEXT("label")), FBox2f(FVector2f(SheetLeft, Y), FVector2f(SheetRight, Y + 16.f)), Style.Color(TEXT("ink.gold")), EBSUIAlign::Left);
+		Y += 20.f;
+		const int32 RowsLeft = FMath::Clamp(FMath::FloorToInt32((WordsEnd - Y) / FMath::Max(Body.LinePx, 1.f)), 1, 3);
+		FBSUIPaint::WrapText(Carries, Body.Font, SheetRight - SheetLeft, Paint.GetScale(), RowsLeft, Rows);
+		for (const FString& Row : Rows)
+		{
+			Paint.Text(Row, Body, FBox2f(FVector2f(SheetLeft, Y), FVector2f(SheetRight + 6.f, Y + Body.LinePx)), Ink, EBSUIAlign::Left, false);
+			Y += Body.LinePx;
+		}
+	}
+
+	// The name takes the heading's place on hover. An amber rim stays on the skill being shown.
+	const int32 Hover = StageSkillAt(Info, Pointer);
+	const int32 Playing = Subsystem->GetPlayingStageSkill();
+	FString HeadingText = BSLOC("Skills");
+	for (int32 Index = 0; Index < 4; ++Index)
+	{
+		FName Icon;
+		FString Label;
+		if (!Subsystem->GetStageSkill(Index, Icon, Label))
+		{
+			continue;
+		}
+		const FBox2f Slot = StageSkillRect(Info, Index);
+		const bool bPicked = Index == (Hover == INDEX_NONE ? Playing : Hover);
+		if (bPicked)
+		{
+			HeadingText = Label;
+			Paint.Glow(Slot.GetCenter(), FVector2f(48.f, 48.f), Style.Color(TEXT("rune.amber"), .6f), Style.Color(TEXT("rune.amber"), 0.f));
+		}
+		Paint.Fill(Slot, Style.Color(TEXT("cloak.900")));
+		Paint.Piece(Icon, Slot.ExpandBy(-3.f));
+		Paint.Piece(bPicked ? TEXT("slot_line_hover") : TEXT("slot_line"), Slot);
+		if (Playing == Index)
+		{
+			Paint.Outline(Slot, 2.f, Style.Color(TEXT("rune.amber")));
+		}
+	}
+	Paint.Line(FVector2f(SheetLeft, WordsEnd + 2.f), FVector2f(SheetRight, WordsEnd + 2.f), 1.f, Style.Color(TEXT("ink.gold"), .6f));
+	Paint.Text(HeadingText, Style.Type(TEXT("body.bold")), FBox2f(FVector2f(SheetLeft, WordsEnd + 6.f), FVector2f(SheetRight, WordsEnd + 38.f)), Ink, EBSUIAlign::Centre);
+
+	// Under the body: who he is in a line, the name typed straight in (the caret blinks), then the way in.
+	const FBox2f NameBox = NameFieldRect(Enter);
+	const bool bNameGood = UBSUISubsystem::IsValidHeroName(Choice.Name);
+	const bool bNameEmpty = Choice.Name.IsEmpty();
+	// Keep the class and the name together below the boots. Measure the final
+	// capitalisation before fitting a long race and class to the inset.
+	const FString HeroLine = BSFMT("Level {Level} {Race} {Class}", { TEXT("Level"), 1 }, { TEXT("Race"), TitleRaceWords[Race] }, { TEXT("Class"), ClassName });
+	FBSUITypeStyle CaptionStyle = Style.Type(TEXT("banner.sub"));
+	const FString Display = CaptionStyle.bUpper ? HeroLine.ToUpper() : HeroLine;
+	const float Mid = NameBox.GetCenter().X;
+	const float Gap = FMath::Min(Mid - Panel.Max.X, Info.Min.X - Mid);
+	const float Limit = FMath::Max(NameBox.GetSize().X, 2.f * (Gap - 16.f));
+	float Width = Paint.Measure(Display, CaptionStyle.Font);
+	while (CaptionStyle.Font.Size > 1 && Width + 24.f > Limit)
+	{
+		CaptionStyle.Font.Size -= 1;
+		Width = Paint.Measure(Display, CaptionStyle.Font);
+	}
+	const float Half = .5f * FMath::Max(NameBox.GetSize().X, Width + 24.f);
+	const FBox2f Strip(FVector2f(Mid - Half, NameBox.Min.Y - 38.f), FVector2f(Mid + Half, NameBox.Min.Y - 5.f));
+	Paint.Fill(Strip, Style.Color(TEXT("cloak.950"), .96f));
+	Paint.Line(Strip.Min, FVector2f(Strip.Max.X, Strip.Min.Y), 1.f, Style.Color(TEXT("thread.400"), .8f));
+	Paint.Text(HeroLine, CaptionStyle, Strip, Style.Color(TEXT("thread.300")), EBSUIAlign::Centre, false);
+	PaintField(Paint, NameBox, Choice.Name, false, !Model.bSettingsOpen, Model.Now, Style.Type(TEXT("body.bold")));
+	if (bNameEmpty)
+	{
+		// Empty until the player types: a hint stands in it, pale, after the caret.
+		Paint.Text(BSLOC("Name your hero"), Style.Type(TEXT("body")), FBox2f(FVector2f(NameBox.Min.X + 22.f, NameBox.Min.Y), FVector2f(NameBox.Max.X - 12.f, NameBox.Max.Y)), Style.Color(TEXT("ivory.faint")), EBSUIAlign::Left);
+	}
+	if (Model.Account.Active())
+	{
+		const FBSAccountTitle& A = Model.Account;
+		const FString Line = A.Message(Model.Now);
+		Paint.Text(Line.IsEmpty() ? FString(BSLOC("Use 3 to 12 letters.")) : Line, Style.Outlined(Style.Type(TEXT("small"))),
+			FBox2f(FVector2f(Mid - 260.f, NameBox.Max.Y + 4.f), FVector2f(Mid + 260.f, NameBox.Max.Y + 22.f)),
+			Style.Color(A.bError ? TEXT("danger") : TEXT("ivory.soft")), EBSUIAlign::Centre);
+		BSUIPaintButton(Paint, Enter, BSLOC("Enter the World"), Pointer, A.bFree && !A.bBusy && Model.Now >= A.RetryAt, true);
+		BSUIPaintButton(Paint, CreateBackRect(Back, Screen), BSLOC("Back"), Pointer, !A.bBusy, false);
+		return Paint.GetLayer();
+	}
+	// Under it: what a name is, until one will do; red only for a name typed that will not do.
+	Paint.Text(bNameGood ? BSLOC("Enter goes into the world.") : bNameEmpty ? BSLOC("Two to fourteen letters, then Enter.") : BSLOC("Two to fourteen letters."), Style.Outlined(Style.Type(TEXT("small"))),
+		FBox2f(FVector2f(NameBox.Min.X, NameBox.Max.Y + 4.f), FVector2f(NameBox.Max.X, NameBox.Max.Y + 22.f)), Style.Color((bNameGood || bNameEmpty) ? TEXT("ivory.soft") : TEXT("danger")), EBSUIAlign::Centre);
+	bool bSavedHero = false;
+	FString SavedButton, SavedLine, SavedSecond;
+	Subsystem->GetSavedHeroWords(bSavedHero, SavedButton, SavedLine, SavedSecond);
+	BSUIPaintButton(Paint, Enter, Subsystem->IsReplaceAsked() ? BSLOC("Click again to replace") : BSLOC("Enter the World"), Pointer, bNameGood, true);
+	BSUIPaintButton(Paint, CreateBackRect(Back, Screen), BSLOC("Back"), Pointer, true, false);
+	if (bSavedHero)
+	{
+		// One hero is kept: say who would go.
+		// The saved hero's own name (the Continue button's words are in the player's language now, not "Continue as ...").
+		FBSSaveSummary Waiting;
+		SavedHero(Subsystem, Waiting);
+		Paint.Text(BSFMT("{Hero} waits in the hero list ({Line}). A new hero replaces {Hero}.", FBSArg::Typed(TEXT("Hero"), Waiting.Name), FBSArg::Typed(TEXT("Line"), SavedLine)), Style.Outlined(Style.Type(TEXT("small"))),
+			FBox2f(FVector2f(Enter.GetCenter().X - 420.f, Enter.Max.Y + 6.f), FVector2f(Enter.GetCenter().X + 420.f, Enter.Max.Y + 24.f)),
+			Style.Color(Subsystem->IsReplaceAsked() ? TEXT("rune.amber") : TEXT("ivory.dim")), EBSUIAlign::Centre);
+	}
+	return Paint.GetLayer();
+}

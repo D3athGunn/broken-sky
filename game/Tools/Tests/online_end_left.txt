@@ -1,0 +1,13 @@
+# A player joined to the server (Tools/Online/online_end.ps1), until the server is gone. Its quit line is never
+# reached: when the connection ends, the game goes back to its own level and runs online_end_after_<case>.txt.
+# Written by make_online_end.py: change it there.
+2.00 EnableCheats
+3.00 BSOnlineEndSlot same
+3.20 BSOnlineEndExpect reason none
+3.30 BSOnlineEndExpect window down
+20.00 BSDrive 1 0 0 2
+24.00 BSOnlineEndExpect save still
+24.20 BSOnlineEndSlot same
+24.40 BSOnlineEndExpect online playing
+26.00 disconnect
+600.00 quit

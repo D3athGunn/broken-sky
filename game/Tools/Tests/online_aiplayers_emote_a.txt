@@ -1,0 +1,73 @@
+# Online, piece N (lane gear, 12 Dec 2026): the AI players' emotes on the server. The FIRST client of run_online.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_emote -Port 7820 -Headless   (no window: a dry run)
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_emote -Port 7820             (two windows: the GPU lock)
+#   python Tools/Tests/online_aiplayers_emote_check.py Saved/Online/<the run>                   (the three logs together)
+# The server runs the crowd (the line "# server:" below; off by default). This client has the server take one AI player
+# who stands by himself (pick) and then does with him what the crowd does: a laugh (the call a talking circle makes), and
+# the design's dance word for his step (the crowd's own rule begins the dance and ends it). BSAINetEmoteSee has the server
+# and both clients write what they have of him: his emote and its number, what is shown, the clip and whether it plays.
+#   b, c: he laughs, the same on the server and both clients, and it ends by its clip's length.
+#   d, e1, f: he dances, still dances 5 s later, and stops when the word goes.
+#   e2, e3: this window alone loses his clip (another clip takes his body; his body's animation is made anew, as when a
+#            hero's own mesh arrives after him; he is dressed while his body can play nothing) and shows the dance again,
+#            because the server still has him in it.
+#   refused: while he dances, and this window's own hero dances too: the server's words to begin and to end are refused on
+#            the player's hero and on this client's copy of the AI player, a word not on the list is refused, and one who
+#            walks is refused. e4: he dances on, in the same state.
+#   nudge, nudged, e5: he is walked a step aside while his step keeps its word: the dance ends once, and he dances on.
+#   g, h, i: the other client's hero goes far away (he has no body there), he begins to dance, and the other comes back and
+#            sees him dancing.
+#   j: he goes on with his day, out of the dance, and nobody sees him dance on.
+#   k, l: another one, of an even row of the roster, dances the plain dance (the first one's is the other: Dance2).
+# Source/BrokenSky/AIPlayers/BSAIPlayerEmotesOnline.cpp. No client asks a server for an AI player's emote outside a test.
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80
+2.0 EnableCheats
+3.0 BSNetWatch 0
+25.0 BSNetStartTogether 2
+26.0 BSAINetEmote pick odd
+27.0 BSNetStartTogether 2
+28.0 BSAINetEmoteSee a_stands none
+29.0 BSAINetEmoteWatch 420 25
+30.0 BSAINetEmote say laugh
+31.2 BSAINetEmoteSee b_laughs laugh
+31.6 BSNetShot online_aiplayers_emote_1_laughs
+37.0 BSAINetEmoteSee c_laughed none
+38.0 BSAINetEmote word dance
+42.0 BSAINetEmoteSee d_dances dance
+43.0 BSNetShot online_aiplayers_emote_2_dances
+47.0 BSAINetEmoteSee e1_still_dances dance
+48.0 BSAINetEmoteLose clip
+51.0 BSAINetEmoteSee e2_after_another_clip dance
+52.0 BSAINetEmoteLose body
+54.0 BSAINetEmoteSee e3_on_a_new_body dance
+54.4 BSAINetEmoteLose dress
+55.0 BSEmote dance
+55.6 BSAINetEmoteSee e3_dressed_without_a_body dance
+57.6 BSAINetEmote refused
+58.2 BSAINetEmoteSee e4_after_the_refusals dance
+58.6 BSEmote none
+59.0 BSAINetEmote nudge
+63.5 BSAINetEmote nudged
+64.0 BSAINetEmoteSee e5_dances_on_after_a_step dance
+65.0 BSAINetEmote word none
+69.0 BSAINetEmoteSee f_dance_over none
+70.0 BSNetShot online_aiplayers_emote_3_dance_over
+# The other hero goes away after this meeting (72.5 s in its script) and comes back after the next (92 s).
+72.0 BSNetStartTogether 2
+84.0 BSAINetEmoteSee g_away none/absent
+85.0 BSAINetEmote word dance
+89.0 BSAINetEmoteSee h_dances_unseen dance/absent
+91.0 BSNetStartTogether 2
+107.0 BSAINetEmoteSee i_seen_by_the_late_one dance
+108.5 BSNetShot online_aiplayers_emote_4_late_one_sees
+112.0 BSAINetEmote go
+119.0 BSAINetEmoteSee j_went_on none
+121.0 BSAINetEmoteWatch 0
+# Another one, of an even row: the plain dance (the first one, of an odd row, danced the other).
+122.0 BSAINetEmote pick even
+123.0 BSAINetEmote word dance
+127.0 BSAINetEmoteSee k_the_plain_dance dance
+128.0 BSAINetEmote word none
+132.0 BSAINetEmoteSee l_plain_dance_over none
+133.0 BSNetSee end
+137.0 quit

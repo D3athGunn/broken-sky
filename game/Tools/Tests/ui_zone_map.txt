@@ -1,0 +1,38 @@
+6.0   BSAITeleportXY -153500 57000
+8.5   shot ui_zone_map_01a_valley_gate_world
+9.4   BSUIKey M
+10.4  BSUIState
+10.6  shot ui_zone_map_01b_valley_gate_map
+11.5  BSUIKey M
+11.7  BSAITeleportXY -137500 52500
+14.2  shot ui_zone_map_02a_dawnglade_square_world
+15.1  BSUIKey M
+16.1  BSUIState
+16.3  shot ui_zone_map_02b_dawnglade_square_map
+17.2  BSUIKey M
+17.4  BSAITeleportXY -8125 19150
+19.9  shot ui_zone_map_03a_the_watchs_post_world
+20.8  BSUIKey M
+21.8  BSUIState
+22.0  shot ui_zone_map_03b_the_watchs_post_map
+22.9  BSUIKey M
+23.1  BSAITeleportXY 34500 -6000
+25.6  shot ui_zone_map_04a_lamplighters_camp_world
+26.5  BSUIKey M
+27.5  BSUIState
+27.7  shot ui_zone_map_04b_lamplighters_camp_map
+28.6  BSUIKey M
+# Highcrown's West Gate: the design's own point is under the gatehouse's roof, so the hero stands where Vaenor does, on the ground beside it.
+28.8  BSAITeleportXY 85338 -38581
+31.3  shot ui_zone_map_05a_highcrowns_west_gate_world
+32.2  BSUIKey M
+33.2  BSUIState
+33.4  shot ui_zone_map_05b_highcrowns_west_gate_map
+34.3  BSUIKey M
+34.5  BSAITeleportXY -90000 -45500
+37.0  shot ui_zone_map_06a_the_long_look_world
+37.9  BSUIKey M
+38.9  BSUIState
+39.1  shot ui_zone_map_06b_the_long_look_map
+40.0  BSUIKey M
+40.8  quit

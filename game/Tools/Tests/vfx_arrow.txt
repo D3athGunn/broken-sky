@@ -1,0 +1,46 @@
+# Effects, the archer's Quick Shot, end to end: an arrow leaves the bow hand 0.57 s after the key (Shoot hit_s),
+# flies 15 m at the design's 5,000 cm/s (0.3 s) with a pale streak behind it, and lands in a small flash and a
+# puff of feathers; the boar is held 30 ms. The damage lands when the arrow arrives: combat's own dart carries the
+# blow and the effect only dresses it. First from the game's camera behind the archer, then from his side.
+# The pictures of the flight are taken with the game slowed to a fiftieth (see vfx_hew.txt).
+# About 10 seconds of game time, two minutes of real time.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_arrow.txt -Width 1920 -Height 1080 -TimeoutSeconds 420
+1.0 BSCombatLog 1
+1.0 BSVfxLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 186 -13
+1.5 BSCombatClass cl_archer
+2.0 BSCombatSpawn cr_furrow_boar 1500 0
+3.0 BSCombatTargetNearest cr_furrow_boar 4000
+3.1 BSCombatFaceTarget
+3.2 BSVfxGear
+3.5 BSCombatUse 1
+3.98 BSSlomo 0.02
+4.0 shot vfx_arrow_01_drawn_65ms_before_release
+4.075 shot vfx_arrow_02_off_the_string
+4.11 shot vfx_arrow_03_flying_45ms
+4.16 shot vfx_arrow_04_flying_95ms
+4.22 shot vfx_arrow_05_flying_155ms
+4.28 shot vfx_arrow_06_flying_215ms
+4.33 shot vfx_arrow_07_about_to_land
+4.37 shot vfx_arrow_08_landed
+4.42 shot vfx_arrow_09_feathers
+4.56 shot vfx_arrow_10_feathers_later
+4.6 BSSlomo 1
+4.7 BSVfxStats 0
+# From his side, the boar now running at him: the arrow against the ground.
+4.8 BSLook 262 -6
+5.0 BSCombatFaceTarget
+5.1 BSCombatUse 1
+5.64 BSSlomo 0.02
+5.675 shot vfx_arrow_11_side_off_the_string
+5.705 shot vfx_arrow_12_side_flying_40ms
+5.74 shot vfx_arrow_13_side_flying_75ms
+5.78 shot vfx_arrow_14_side_flying_115ms
+5.83 shot vfx_arrow_15_side_later
+5.9 BSSlomo 1
+6.4 BSCombatUse 1
+7.5 BSCombatUse 1
+9.0 BSCombatStatus
+9.2 BSVfxStats 0
+9.5 quit

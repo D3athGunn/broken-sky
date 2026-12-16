@@ -1,0 +1,106 @@
+# The retouched recording marks, a run through the opening and Space in the air.
+#! -Extra -BSSaveSlot=Test_AstraTakes
+4.0 BSDev time last_light
+5.5 BSDevExpect sun 26
+6.0 shot admin_take_night
+7.0 BSDev time own
+8.0 BSUIKey F1
+8.4 BSDevClick Places
+8.8 BSDevClick Top of the Great Fall
+14.2 BSDevExpect at fall_lip 5
+14.6 shot admin_take_fall_lip
+15.5 BSUIKey F1
+15.9 BSDevClick Places
+16.3 BSDevClick Foot of the Great Fall
+21.7 BSDevExpect at great_fall 5
+22.1 shot admin_take_great_fall
+23.0 BSUIKey F1
+23.4 BSDevClick Places
+23.8 BSDevClick The Crownwater
+29.2 BSDevExpect at crownwater 5
+29.6 shot admin_take_crownwater
+30.5 BSUIKey F1
+30.9 BSDevClick Places
+31.3 BSDevClick Kestrel Pass
+36.7 BSDevExpect at fall_view 5
+37.1 shot admin_take_fall_view
+38.0 BSUIKey F1
+38.4 BSDevClick Story
+38.8 BSDevClick 01
+44.9 BSDevExpect idle
+45.0 BSDevExpect panel 0
+45.4 shot admin_take_01
+47.0 BSUIKey F1
+47.4 BSDevClick Story
+47.8 BSDevClick 02
+53.9 BSDevExpect idle
+54.0 BSDevExpect panel 0
+54.2 BSStable
+54.3 BSStableExpectTrail wood_dog wait 1
+54.4 shot admin_take_02
+56.0 BSUIKey F1
+56.4 BSDevClick Story
+56.8 BSDevClick 03
+62.9 BSDevExpect idle
+63.0 BSDevExpect panel 0
+63.4 shot admin_take_03
+65.0 BSUIKey F1
+65.4 BSDevClick Story
+65.8 BSDevClick 04
+71.9 BSDevExpect idle
+72.0 BSDevExpect panel 0
+72.4 shot admin_take_04
+74.0 BSUIKey F1
+74.4 BSDevClick Story
+74.8 BSDevClick 05
+80.9 BSDevExpect idle
+81.0 BSDevExpect panel 0
+81.4 shot admin_take_05
+83.0 BSUIKey F1
+83.4 BSDevClick Story
+83.8 BSDevClick 07
+89.9 BSDevExpect idle
+90.0 BSDevExpect panel 0
+90.4 shot admin_take_07
+91.0 BSRuneExpect prompt 1
+92.0 BSUIKey F1
+92.4 BSDevClick Story
+92.8 BSDevClick 08
+# The party starts fighting on arrival. Check the living boss before the party can finish her.
+96.4 BSDevExpect creature cr_foreman_brugga 40
+96.5 BSDevExpect party 4
+96.6 shot admin_take_08
+98.9 BSDevExpect idle
+99.0 BSDevExpect panel 0
+100.1 shot admin_take_08_later
+101.0 BSUIKey F1
+101.4 BSDevClick Story
+101.8 BSDevClick 09
+107.9 BSDevExpect idle
+108.0 BSDevExpect panel 0
+108.4 shot admin_take_09
+110.0 BSUIKey F1
+110.4 BSDevClick Story
+110.8 BSDevClick 10
+116.9 BSDevExpect idle
+117.0 BSDevExpect panel 0
+117.4 shot admin_take_10
+118.0 BSDemonExpect stones 5
+119.0 BSUIKey F1
+119.4 BSDevClick Story
+119.8 BSDevClick 06
+125.9 BSDevExpect idle
+126.0 BSDevExpect panel 0
+126.4 shot admin_take_06
+128.0 BSDevExpect at the_leap 4
+128.1 BSGlideLog 1
+128.2 BSDrive 1 0 0 4.5
+130.65 BSWhere
+130.90 BSUIKeyDown SpaceBar
+131.10 BSUIKeyUp SpaceBar
+131.30 BSGlideStatus
+131.4 BSWhere
+132.8 BSGlideExpect gliding 1
+133.3 shot admin_take_flight
+134.2 BSDevExpect total 28
+134.9 quit

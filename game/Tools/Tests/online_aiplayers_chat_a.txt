@@ -1,0 +1,41 @@
+# Online, piece S (lane fx, 13 Dec 2026): the AI players talk on the server, and every player who hears them reads it.
+# The FIRST client of Tools/Online/run_online.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_chat -Port 7866 -Headless  (no window: a dry run)
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_chat -Port 7866            (two windows: the GPU lock)
+# The server runs the crowd as its own (bOnServer, the line "# server:" below; off by default). BSAINetTalk
+# (Source/BrokenSky/AIPlayers/BSAIPlayerChatOnline.cpp) holds the crowd's own talk, so that each line below is the only one,
+# and has one of them speak. What a pass needs (online_aiplayers_chat_check.py holds the three logs against each other):
+#   - a line said aloud beside both heroes is read by both, over the head of the one who says it;
+#   - a line in the zone channel is read by both;
+#   - an AI player this hero waves at waves back: "... waves at you." here, "... waves." in the other window;
+#   - an AI player this hero whispers to (his name typed in small letters) whispers back, to this hero alone;
+#     my own whispers stand in my chat and in nobody else's, and a second one at once gets no second answer;
+#   - a whisper to a name nobody has is refused, with the old reason;
+#   - with the other hero 820 m away, a line said aloud is read here alone, and one in the zone channel by both;
+#   - then the crowd talks by itself for a minute and a half: each window reads exactly what the server sent it.
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80
+3.0 BSNetWatch 0
+23.0 BSNetStartTogether 2
+24.0 BSAINetSee first near=60 bodies_over=10 server=all named=all dressed=all
+25.0 BSAINetTalk hold
+27.0 BSAINetTalk say
+27.4 BSNetShot online_aiplayers_chat_1_said_aloud
+30.0 BSAINetTalk zone
+33.0 BSAINetTalk wave
+33.9 BSNetShot online_aiplayers_chat_2_waves_back
+37.0 BSAINetTalk whisper
+# (Whispered to again at once: he is busy, and no second answer comes.)
+45.0 BSAINetTalk again
+47.0 BSNetShot online_aiplayers_chat_3_whispers_back
+47.2 BSNetChatSeen own_whispers 2 whisper Saelis hello there
+48.0 BSAINetTalk nobody
+# (The runner's pass wants one snapshot of both heroes on the server and both clients: taken while they still stand together.)
+50.0 BSNetSee together
+52.0 BSNetStartTogether 2
+62.0 BSNetStartTogether 2
+64.0 BSAINetTalk say
+67.0 BSAINetTalk zone
+72.0 BSAINetTalk free
+162.0 BSAINetTalk hold
+163.0 BSNetShot online_aiplayers_chat_4_by_themselves
+168.0 quit

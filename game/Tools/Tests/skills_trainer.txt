@@ -1,0 +1,59 @@
+# The class trainer and the skill tree (task skills-001): a Knight made at level 1 gains level 6 and then level 10 as a
+# player does (BSCombatLevelUp: a level gained teaches nothing of the tree), and learns from Haathek, the
+# Knight trainer, for silver: what waits for a level is refused, "learn all" never makes the choice of level 6, the
+# choice of one way closes the other, the trainer undoes the choice for 10 silver (and with nothing chosen takes
+# nothing), the last talent of a way needs its choice, and a purse too light is refused. The prices are the design's:
+# Hew rank 2 3, Wide Sweep 5, a choice 6, Ringing Blow rank 2 8, Shield Toll 10, a last talent 12.
+# TEST'S HANDS, a player has none of these: BSCombatClass, BSCombatLevel, BSCombatLevelUp, BSBagMoney, BSTrainerLearn and BSTrainerUndo
+# (what the trainer's window does on a click), the BS...Expect lines.
+# Run: python Tools/run_batch.py --name trainer --test skills_trainer --timeout 600 --last 80 --keep "BSTrainer|BSBag|BSCombatExpectNode|BSCombatLevel|BSCombatSkills|rror"
+# Read: every "BSTrainerLearn", "BSTrainerUndo", "BSBagExpect" and "BSCombatExpectNode" line says what was wanted (an
+# error line otherwise), and the two "BSTrainer npc_haathek" lists of offers.
+1.0 BSCombatLog 1
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 1
+1.4 BSCombatLevelUp 6
+1.5 BSBagMoney 100
+1.6 BSBagExpect silver 100
+2.0 BSTrainer npc_haathek
+2.2 BSTrainerLearn npc_haathek tl_ringing_blow_2 LevelTooLow
+2.3 BSTrainerLearn npc_haathek tl_iron_patience LevelTooLow
+2.6 BSTrainerLearn npc_haathek all
+2.8 BSBagExpect silver 92
+3.0 BSCombatExpectNode tl_hew_2 1
+3.1 BSCombatExpectNode sk_wide_sweep 1
+3.2 BSCombatExpectNode tl_unbroken 0
+3.3 BSCombatExpectNode tl_follow_through 0
+# Nothing chosen yet: nothing to undo, and the purse keeps its silver.
+3.4 BSTrainerUndo npc_haathek NoSuchItem
+3.5 BSBagExpect silver 92
+# The Wall: the other way's choice is closed.
+3.6 BSTrainerLearn npc_haathek tl_unbroken Done
+3.7 BSBagExpect silver 86
+3.8 BSTrainerLearn npc_haathek tl_follow_through OtherBranch
+3.9 BSCombatExpectNode tl_follow_through 0
+4.0 BSTrainer npc_haathek
+# Undone for 10 silver, then the Charge.
+4.2 BSTrainerUndo npc_haathek Done
+4.3 BSBagExpect silver 76
+4.4 BSCombatExpectNode tl_unbroken 0
+4.6 BSTrainerLearn npc_haathek tl_follow_through Done
+4.7 BSBagExpect silver 70
+4.8 BSCombatExpectNode tl_follow_through 1
+# Level 10: the Wall's last talent is closed, the Charge's is learned with the rest (8 + 10 + 12).
+5.0 BSCombatLevelUp 10
+5.2 BSTrainerLearn npc_haathek tl_iron_patience OtherBranch
+5.4 BSTrainerLearn npc_haathek all
+5.6 BSBagExpect silver 40
+5.8 BSCombatExpectNode tl_long_charge 1
+5.9 BSCombatExpectNode tl_iron_patience 0
+6.0 BSCombatExpectNode sk_shield_toll 1
+6.2 BSTrainer npc_haathek
+6.4 BSCombatSkills
+# Too light a purse for the undo: refused, and nothing forgotten.
+6.6 BSBagMoney -35
+6.8 BSTrainerUndo npc_haathek TooPoor
+7.0 BSBagExpect silver 5
+7.2 BSCombatExpectNode tl_follow_through 1
+7.4 BSCombatExpectNode tl_long_charge 1
+8.5 quit

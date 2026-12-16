@@ -1,0 +1,387 @@
+BSSAVE 1 a6e9e275 7181
+{
+	"game": "World of Oldcraft: The Broken Sky",
+	"saved_utc": "2026-12-08T12:48:33.828Z",
+	"why": "the test command",
+	"summary":
+	{
+		"name": "Saelis",
+		"race": "light_elf",
+		"female": false,
+		"class": "cl_mage",
+		"level": 5,
+		"place": "The Bannerhouse",
+		"level_name": "/Game/BrokenSky/Maps/L_Zone",
+		"seconds_played": 27
+	},
+	"sections":
+	{
+		"hero":
+		{
+			"version": 1,
+			"data":
+			{
+				"name": "Saelis",
+				"race": "light_elf",
+				"female": false,
+				"class": "cl_mage",
+				"level": 5,
+				"guild": "",
+				"level_name": "/Game/BrokenSky/Maps/L_Zone",
+				"x": -143849,
+				"y": 53602,
+				"z": 1065,
+				"yaw": 170,
+				"place": "The Bannerhouse",
+				"placed_by": "where he stands",
+				"seconds_played": 27
+			}
+		},
+		"combat":
+		{
+			"version": 1,
+			"data":
+			{
+				"xp": 0,
+				"health": 1,
+				"learned": [
+					"sk_rune_ring",
+					"sk_stonehold",
+					"sk_shard_lance",
+					"tl_rune_bolt_2"
+				],
+				"silver": 60,
+				"bag_slots": 20,
+				"bag": [
+					{
+						"slot": 0,
+						"item": "it_fieldhands_gloves",
+						"count": 1
+					},
+					{
+						"slot": 2,
+						"item": "it_wyrmscale_bracers",
+						"count": 1
+					},
+					{
+						"slot": 3,
+						"item": "it_roadwardens_cloak",
+						"count": 1
+					},
+					{
+						"slot": 4,
+						"item": "it_guild_tabard",
+						"count": 1
+					},
+					{
+						"slot": 6,
+						"item": "it_dawnglade_tabard",
+						"count": 1
+					},
+					{
+						"slot": 7,
+						"item": "it_road_biscuit",
+						"count": 3
+					}
+				],
+				"waiting": [],
+				"worn":
+				{
+					"main_hand": "it_shardtip_staff",
+					"wrists": "it_wyrmscale_bracers",
+					"tabard": "it_dawnglade_tabard"
+				}
+			}
+		},
+		"ui_help":
+		{
+			"version": 1,
+			"data":
+			{
+				"seen": []
+			}
+		},
+		"actionbar":
+		{
+			"version": 1,
+			"data":
+			{
+				"custom": false
+			}
+		},
+		"quests":
+		{
+			"version": 2,
+			"data":
+			{
+				"quests": [],
+				"order": [],
+				"titles": [],
+				"unlocks": [],
+				"used": [],
+				"used_by":
+				{
+				},
+				"mount": "",
+				"tallies":
+				{
+				},
+				"boards": [
+					{
+						"id": "bd_dawnglade",
+						"made": 3,
+						"handed_in": 0,
+						"offers": [
+							{
+								"task": "bt_dg_rimside",
+								"reporter": "npc_kessith",
+								"count": 1,
+								"level": 1,
+								"xp": 25,
+								"silver": 3,
+								"accessory": "",
+								"thanks": 36,
+								"taken": false
+							},
+							{
+								"task": "bt_dg_boars",
+								"reporter": "npc_ossenka",
+								"count": 7,
+								"level": 1,
+								"xp": 30,
+								"silver": 3,
+								"accessory": "",
+								"thanks": 51,
+								"taken": false
+							},
+							{
+								"task": "bt_dg_sweetgrass",
+								"reporter": "npc_saevan",
+								"count": 5,
+								"level": 1,
+								"xp": 25,
+								"silver": 2,
+								"accessory": "",
+								"thanks": 9,
+								"taken": false
+							}
+						],
+						"recent": []
+					},
+					{
+						"id": "bd_fleecefold",
+						"made": 3,
+						"handed_in": 0,
+						"offers": [
+							{
+								"task": "bt_ff_hewnwood",
+								"reporter": "npc_raathun",
+								"count": 1,
+								"level": 1,
+								"xp": 25,
+								"silver": 3,
+								"accessory": "",
+								"thanks": 6,
+								"taken": false
+							},
+							{
+								"task": "bt_ff_lizards",
+								"reporter": "npc_hesk",
+								"count": 10,
+								"level": 1,
+								"xp": 40,
+								"silver": 4,
+								"accessory": "",
+								"thanks": 64,
+								"taken": false
+							},
+							{
+								"task": "bt_ff_rock_shards",
+								"reporter": "npc_ennareth",
+								"count": 5,
+								"level": 1,
+								"xp": 25,
+								"silver": 2,
+								"accessory": "",
+								"thanks": 67,
+								"taken": false
+							}
+						],
+						"recent": []
+					},
+					{
+						"id": "bd_hewnwood",
+						"made": 3,
+						"handed_in": 0,
+						"offers": [
+							{
+								"task": "bt_hw_rimside",
+								"reporter": "npc_kuuthek",
+								"count": 1,
+								"level": 1,
+								"xp": 25,
+								"silver": 3,
+								"accessory": "",
+								"thanks": 24,
+								"taken": false
+							},
+							{
+								"task": "bt_hw_wyrmlings",
+								"reporter": "npc_brakka",
+								"count": 5,
+								"level": 1,
+								"xp": 20,
+								"silver": 2,
+								"accessory": "",
+								"thanks": 42,
+								"taken": false
+							},
+							{
+								"task": "bt_hw_rock_shards",
+								"reporter": "npc_orvenne",
+								"count": 5,
+								"level": 1,
+								"xp": 25,
+								"silver": 2,
+								"accessory": "",
+								"thanks": 81,
+								"taken": false
+							}
+						],
+						"recent": []
+					},
+					{
+						"id": "bd_highcrown",
+						"made": 3,
+						"handed_in": 0,
+						"offers": [
+							{
+								"task": "bt_hc_dawnglade",
+								"reporter": "npc_burrok",
+								"count": 1,
+								"level": 1,
+								"xp": 25,
+								"silver": 3,
+								"accessory": "",
+								"thanks": 15,
+								"taken": false
+							},
+							{
+								"task": "bt_hc_lizards",
+								"reporter": "npc_maelith",
+								"count": 10,
+								"level": 1,
+								"xp": 40,
+								"silver": 4,
+								"accessory": "",
+								"thanks": 11,
+								"taken": false
+							},
+							{
+								"task": "bt_hc_rock_shards",
+								"reporter": "npc_lissane",
+								"count": 5,
+								"level": 1,
+								"xp": 25,
+								"silver": 2,
+								"accessory": "",
+								"thanks": 94,
+								"taken": false
+							}
+						],
+						"recent": []
+					},
+					{
+						"id": "bd_sheafton",
+						"made": 3,
+						"handed_in": 0,
+						"offers": [
+							{
+								"task": "bt_sf_sweetgrass",
+								"reporter": "npc_hollis",
+								"count": 5,
+								"level": 1,
+								"xp": 25,
+								"silver": 2,
+								"accessory": "",
+								"thanks": 10,
+								"taken": false
+							},
+							{
+								"task": "bt_sf_lizards",
+								"reporter": "npc_orla",
+								"count": 6,
+								"level": 1,
+								"xp": 25,
+								"silver": 2,
+								"accessory": "",
+								"thanks": 84,
+								"taken": false
+							},
+							{
+								"task": "bt_sf_fleecefold",
+								"reporter": "npc_saarith",
+								"count": 1,
+								"level": 1,
+								"xp": 25,
+								"silver": 3,
+								"accessory": "",
+								"thanks": 29,
+								"taken": false
+							}
+						],
+						"recent": []
+					}
+				]
+			}
+		},
+		"return":
+		{
+			"version": 1,
+			"data":
+			{
+				"found": [
+					"pl_dawnglade_square",
+					"pl_sixth_chair"
+				],
+				"cooldown_left": 0
+			}
+		},
+		"runes":
+		{
+			"version": 1,
+			"data":
+			{
+				"found": [],
+				"blessings": [],
+				"rests": []
+			}
+		},
+		"travel":
+		{
+			"version": 1,
+			"data":
+			{
+				"unlocked": []
+			}
+		},
+		"demon":
+		{
+			"version": 1,
+			"data":
+			{
+				"stones": 0,
+				"rewarded": false,
+				"owed": false,
+				"reward": "None"
+			}
+		},
+		"test":
+		{
+			"version": 1,
+			"data":
+			{
+			}
+		}
+	}
+}

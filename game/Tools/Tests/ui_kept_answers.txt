@@ -1,0 +1,44 @@
+# Online piece TT (lane gear, 14 Dec 2026): what the interface keeps or works out once for many is the plain answer. While
+# bs.UICheck is 1, every place in the picture (a plate, a bubble, a number), every text's width and every type's height is
+# asked for both ways, and bs.UICostTell says "yes" for each, or "NO" as an error. Three places: the village with a target, a
+# bubble and the windows open; the wardens at the gate; a fight. Between them the hero walks and the camera turns, so the
+# plates change their size in every frame.
+# TEST COMMANDS a player does not have: BSTeleport, BSCombatCamp, BSCombatHealth.
+# About 45 seconds; pictures Saved/Tests/ui_kept_*.png.
+# Run: python Tools/run_batch.py --name kept --test ui_kept_answers --zone --timeout 480 --keep "bs.UICheck|rror"
+0.5 BSUIHelpForget 0
+0.6 BSAIOnline 0
+1.0 BSNpcStart dawnglade
+1.2 BSCombatLevel 10
+2.0 bs.UICheck 1
+7.0 BSNpcGoto haathek 250
+8.0 BSUILookAtHero 0 -18
+9.5 BSUITarget Haathek
+10.0 BSUIBubble You came up the valley road, so you are either lost or new. New is better.
+11.0 shot ui_kept_01_village
+11.2 BSUIWindow bag 1
+11.3 BSUIWindow character 1
+12.5 BSUIWindow bag 0
+12.6 BSUIWindow character 0
+12.8 BSUIWindow log 1
+13.8 BSUIWindow log 0
+14.0 BSUIWindow map 1
+15.5 BSUIWindow map 0
+16.0 bs.UICostTell
+16.2 BSUITarget none
+16.4 BSTeleport -125100 50700 1500 -13
+19.0 BSLook -13 -4
+24.0 shot ui_kept_02_gate
+24.2 bs.UICostTell
+24.4 BSTeleport -113711 32685 2300 -125
+24.6 BSCombatHealth 99999
+27.0 BSCombatCamp cr_cragback 1 900 1600
+27.1 BSCombatCamp cr_grey_wolf 8 900 1600
+27.5 BSLook -125 -12
+30.0 BSUITarget nearest
+38.0 shot ui_kept_03_fight
+39.0 bs.UICostTell
+39.2 bs.UICheck 0
+39.4 bs.UICost 1
+44.0 bs.UICostTell
+45.0 quit

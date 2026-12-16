@@ -1,0 +1,160 @@
+# The skills that lay a state by a talent, each on the way that has it, with every effect off (written by Tools/VFX/make_colour_test.py; do not edit by hand).
+# Each skill on the Riftway road (camera: BSLook 165 -14), a picture every 0.12 s of its own time.
+# What to keep: BSVfxNiagara lines, every Error. Pictures: Saved/Tests/vfx_none_talents_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name colour --test vfx_none_talents --zone --timeout 1200 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSUIShow nameplates 0
+1.00 BSUIShow floating 0
+1.10 BSVfxShakeOn 0
+1.20 BSVfxHoldOn 0
+1.30 BSVfxCritChance 0
+1.40 BSDev goto -60000 34500 180
+1.50 BSVfxRowsOff ab_
+4.50 BSVfx 0
+# slip_step
+4.60 BSSlomo 1
+4.70 BSCombatWatchOff
+4.80 BSCombatEscape
+4.90 BSCombatClear
+5.00 BSCombatClass cl_skirmisher
+5.10 BSBody human m cl_skirmisher
+5.20 BSCombatLevel 10
+5.30 BSCombatBranch a
+5.40 BSCombatBranch a
+5.50 BSCombatHealth 999
+5.70 BSDev goto -60000 34500 180
+7.70 BSStop
+7.80 BSCombatSpawn cr_furrow_boar 600 0
+8.80 BSCombatTargetNearest cr_furrow_boar 3000
+8.90 BSCombatFaceTarget
+9.00 BSCombatTargetHealth 9999
+9.30 BSLook 165 -14
+9.70 BSSlomo 0.1
+9.73 shot vfx_none_talents_2_slip_step_00_before
+9.75 BSCombatUse 2
+9.790 shot vfx_none_talents_2_slip_step_01_004
+9.910 shot vfx_none_talents_2_slip_step_02_016
+10.030 shot vfx_none_talents_2_slip_step_03_028
+10.150 shot vfx_none_talents_2_slip_step_04_040
+10.270 shot vfx_none_talents_2_slip_step_05_052
+10.390 shot vfx_none_talents_2_slip_step_06_064
+10.510 shot vfx_none_talents_2_slip_step_07_076
+10.630 shot vfx_none_talents_2_slip_step_08_088
+10.750 shot vfx_none_talents_2_slip_step_09_100
+10.870 shot vfx_none_talents_2_slip_step_10_112
+10.990 shot vfx_none_talents_2_slip_step_11_124
+11.110 shot vfx_none_talents_2_slip_step_12_136
+11.230 shot vfx_none_talents_2_slip_step_13_148
+11.350 shot vfx_none_talents_2_slip_step_14_160
+11.470 shot vfx_none_talents_2_slip_step_15_172
+11.590 shot vfx_none_talents_2_slip_step_16_184
+11.710 shot vfx_none_talents_2_slip_step_17_196
+11.830 shot vfx_none_talents_2_slip_step_18_208
+11.950 shot vfx_none_talents_2_slip_step_19_220
+12.070 shot vfx_none_talents_2_slip_step_20_232
+12.15 BSSlomo 1
+12.45 BSVfxNiagara -1
+# splitting_volley
+12.55 BSSlomo 1
+12.65 BSCombatWatchOff
+12.75 BSCombatEscape
+12.85 BSCombatClear
+12.95 BSCombatClass cl_archer
+13.05 BSBody human m cl_archer
+13.15 BSCombatLevel 10
+13.25 BSCombatBranch a
+13.35 BSCombatBranch b
+13.45 BSCombatHealth 999
+13.65 BSDev goto -60000 34500 180
+15.65 BSStop
+15.75 BSCombatSpawn cr_furrow_boar 1200 -300
+15.85 BSCombatSpawn cr_furrow_boar 1200 0
+15.95 BSCombatSpawn cr_furrow_boar 1200 300
+16.95 BSCombatTargetNearest cr_furrow_boar 3000
+17.05 BSCombatFaceTarget
+17.15 BSCombatTargetHealth 9999
+17.45 BSLook 165 -14
+17.85 BSSlomo 0.1
+17.88 shot vfx_none_talents_3_splitting_volley_00_before
+17.90 BSCombatUse 3
+17.940 shot vfx_none_talents_3_splitting_volley_01_004
+18.060 shot vfx_none_talents_3_splitting_volley_02_016
+18.180 shot vfx_none_talents_3_splitting_volley_03_028
+18.300 shot vfx_none_talents_3_splitting_volley_04_040
+18.420 shot vfx_none_talents_3_splitting_volley_05_052
+18.540 shot vfx_none_talents_3_splitting_volley_06_064
+18.660 shot vfx_none_talents_3_splitting_volley_07_076
+18.780 shot vfx_none_talents_3_splitting_volley_08_088
+18.900 shot vfx_none_talents_3_splitting_volley_09_100
+19.020 shot vfx_none_talents_3_splitting_volley_10_112
+19.140 shot vfx_none_talents_3_splitting_volley_11_124
+19.260 shot vfx_none_talents_3_splitting_volley_12_136
+19.380 shot vfx_none_talents_3_splitting_volley_13_148
+19.500 shot vfx_none_talents_3_splitting_volley_14_160
+19.620 shot vfx_none_talents_3_splitting_volley_15_172
+19.740 shot vfx_none_talents_3_splitting_volley_16_184
+19.860 shot vfx_none_talents_3_splitting_volley_17_196
+19.980 shot vfx_none_talents_3_splitting_volley_18_208
+20.100 shot vfx_none_talents_3_splitting_volley_19_220
+20.220 shot vfx_none_talents_3_splitting_volley_20_232
+20.30 BSSlomo 1
+20.60 BSVfxNiagara -1
+# quiet_ground
+20.70 BSSlomo 1
+20.80 BSCombatWatchOff
+20.90 BSCombatEscape
+21.00 BSCombatClear
+21.10 BSCombatClass cl_mender
+21.20 BSBody human m cl_mender
+21.30 BSCombatLevel 10
+21.40 BSCombatBranch a
+21.50 BSCombatBranch b
+21.60 BSCombatHealth 999
+21.80 BSDev goto -60000 34500 180
+23.80 BSStop
+23.90 BSCombatSpawn cr_furrow_boar 250 -150
+24.00 BSCombatSpawn cr_furrow_boar 300 0
+24.10 BSCombatSpawn cr_furrow_boar 250 150
+25.10 BSCombatTargetNearest cr_furrow_boar 3000
+25.20 BSCombatFaceTarget
+25.30 BSCombatTargetHealth 9999
+25.60 BSLook 165 -14
+26.00 BSSlomo 0.1
+26.03 shot vfx_none_talents_3_quiet_ground_00_before
+26.05 BSCombatUse 3
+26.090 shot vfx_none_talents_3_quiet_ground_01_004
+26.210 shot vfx_none_talents_3_quiet_ground_02_016
+26.330 shot vfx_none_talents_3_quiet_ground_03_028
+26.450 shot vfx_none_talents_3_quiet_ground_04_040
+26.570 shot vfx_none_talents_3_quiet_ground_05_052
+26.690 shot vfx_none_talents_3_quiet_ground_06_064
+26.810 shot vfx_none_talents_3_quiet_ground_07_076
+26.930 shot vfx_none_talents_3_quiet_ground_08_088
+27.050 shot vfx_none_talents_3_quiet_ground_09_100
+27.170 shot vfx_none_talents_3_quiet_ground_10_112
+27.290 shot vfx_none_talents_3_quiet_ground_11_124
+27.410 shot vfx_none_talents_3_quiet_ground_12_136
+27.530 shot vfx_none_talents_3_quiet_ground_13_148
+27.650 shot vfx_none_talents_3_quiet_ground_14_160
+27.770 shot vfx_none_talents_3_quiet_ground_15_172
+27.890 shot vfx_none_talents_3_quiet_ground_16_184
+28.010 shot vfx_none_talents_3_quiet_ground_17_196
+28.130 shot vfx_none_talents_3_quiet_ground_18_208
+28.250 shot vfx_none_talents_3_quiet_ground_19_220
+28.370 shot vfx_none_talents_3_quiet_ground_20_232
+28.490 shot vfx_none_talents_3_quiet_ground_21_244
+28.610 shot vfx_none_talents_3_quiet_ground_22_256
+28.730 shot vfx_none_talents_3_quiet_ground_23_268
+28.850 shot vfx_none_talents_3_quiet_ground_24_280
+28.970 shot vfx_none_talents_3_quiet_ground_25_292
+29.05 BSSlomo 1
+29.35 BSVfxNiagara -1
+29.55 BSVfxShakeOn 1
+29.65 BSVfxHoldOn 1
+29.75 BSVfxRowsOff none
+29.85 BSUIShow nameplates 1
+29.95 BSUIShow floating 1
+30.45 quit

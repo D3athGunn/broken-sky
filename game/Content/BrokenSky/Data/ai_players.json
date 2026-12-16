@@ -1,0 +1,3344 @@
+{
+ "status": "designed, not in the game yet",
+ "about": "What the AI players are and do. They are actors run by the game, with prepared lines; none of them is a networked player.",
+ "population": {
+  "roster": 130,
+  "concurrent": 80,
+  "about": "Eighty of the 130 are in the zone at a time. Every three to six minutes one leaves (walks off through the Valley Gate or fades at an inn) and another arrives; guild members' arrivals show in guild chat.",
+  "by_area": [
+   {
+    "area": "Dawnglade: the square, the inn, the market, the Yard, the Bannerhouse",
+    "count": 24
+   },
+   {
+    "area": "Dawnglade's fields and the stable",
+    "count": 13
+   },
+   {
+    "area": "the Riftway and Rimside Camp",
+    "count": 12
+   },
+   {
+    "area": "the Long Look",
+    "count": 2
+   },
+   {
+    "area": "Kestrel Pass, the Watch's Post and the crag",
+    "count": 7
+   },
+   {
+    "area": "the Grounded Rock",
+    "count": 5,
+    "note": "only while a Cragback hunt is on; otherwise they wait at Rimside"
+   },
+   {
+    "area": "Lamplighters' Camp, the Skysteps and the Falls Bridge",
+    "count": 6
+   },
+   {
+    "area": "Highcrown: Gate Court, Gate Street, the Blue Roof, the Wallwalk",
+    "count": 9
+   },
+   {
+    "area": "in the air on the glide path",
+    "count": 2
+   }
+  ],
+  "chat_rates": {
+   "zone": "one line every 15 to 30 s across the whole zone",
+   "say": "heard within 25 m; an idle AI player speaks about once in 60 to 120 s",
+   "guild": "only when the player is in a guild: one line every 30 to 60 s from that guild's members",
+   "party": "only inside a party, tied to what happens in the fight",
+   "whisper": "only from reactions",
+   "no_repeat": "a line is not used again until every other line of its situation and voice has been used"
+  },
+  "player_guild": "If the player founds a guild, three to six unguilded AI players ask to join over the next ten minutes, so guild chat is never empty."
+ },
+ "voices": [
+  {
+   "id": "plain",
+   "how": "lower case, few words, almost no punctuation"
+  },
+  {
+   "id": "proper",
+   "how": "full sentences with capitals and full stops; polite, a little formal"
+  },
+  {
+   "id": "keen",
+   "how": "new and delighted: double exclamation marks, questions, capitals for the word that matters"
+  },
+  {
+   "id": "dry",
+   "how": "lower case deadpan; short sentences that end flat"
+  },
+  {
+   "id": "roleplay",
+   "how": "speaks as the character would in the world, in full sentences"
+  },
+  {
+   "id": "helper",
+   "how": "lower case, practical, answers questions and gives directions"
+  },
+  {
+   "id": "trader",
+   "how": "business first: WTS and WTB, prices in silver, capitals and full stops"
+  },
+  {
+   "id": "sleepy",
+   "how": "lower case, trailing off, always about to log out"
+  },
+  {
+   "id": "loud",
+   "how": "ALL CAPITALS, short"
+  },
+  {
+   "id": "shy",
+   "how": "lower case, short, a smile at the end"
+  }
+ ],
+ "archetypes": [
+  {
+   "id": "new_arrival",
+   "name": "New arrival",
+   "count": 10,
+   "levels": [
+    1,
+    2
+   ],
+   "voices": [
+    "keen",
+    "shy",
+    "plain",
+    "sleepy"
+   ],
+   "about": "Walks in through the Valley Gate, finds the Reeve, looks at everything. Makes the square feel like a place people come to.",
+   "routine": [
+    {
+     "place": "pl_valley_gate",
+     "activity": "arrive",
+     "seconds": [
+      5,
+      10
+     ],
+     "travel": "walk",
+     "says": [
+      "arriving"
+     ]
+    },
+    {
+     "place": "pl_five_hands_fountain",
+     "activity": "talk_to_npc",
+     "seconds": [
+      15,
+      30
+     ],
+     "travel": "walk",
+     "says": [
+      "square_idle"
+     ],
+     "npc": "npc_maera"
+    },
+    {
+     "place": "pl_market_row",
+     "activity": "browse_stalls",
+     "seconds": [
+      30,
+      60
+     ],
+     "travel": "walk"
+    },
+    {
+     "place": "pl_the_yard",
+     "activity": "train",
+     "seconds": [
+      40,
+      80
+     ],
+     "travel": "walk",
+     "says": [
+      "nothing_in_particular"
+     ]
+    },
+    {
+     "place": "pl_sixth_chair",
+     "activity": "sit",
+     "seconds": [
+      60,
+      120
+     ],
+     "travel": "walk",
+     "says": [
+      "square_idle"
+     ]
+    },
+    {
+     "place": "pl_barley_field",
+     "activity": "fight",
+     "seconds": [
+      120,
+      240
+     ],
+     "travel": "walk",
+     "says": [
+      "kill_react",
+      "quest_chatter"
+     ],
+     "creature": "cr_furrow_boar"
+    }
+   ],
+   "then": "becomes a field_quester after one pass"
+  },
+  {
+   "id": "square_regular",
+   "name": "Square regular",
+   "count": 14,
+   "levels": [
+    3,
+    10
+   ],
+   "voices": [
+    "dry",
+    "sleepy",
+    "proper",
+    "roleplay",
+    "loud",
+    "shy",
+    "plain",
+    "keen"
+   ],
+   "about": "Lives in the square: sits on the fountain's rim, visits the inn and the market, dances when anyone starts.",
+   "routine": [
+    {
+     "place": "pl_five_hands_fountain",
+     "activity": "sit",
+     "seconds": [
+      90,
+      240
+     ],
+     "travel": "walk",
+     "says": [
+      "square_idle",
+      "nothing_in_particular"
+     ],
+     "spot": "rim"
+    },
+    {
+     "place": "pl_market_row",
+     "activity": "browse_stalls",
+     "seconds": [
+      30,
+      90
+     ],
+     "travel": "walk"
+    },
+    {
+     "place": "pl_sixth_chair",
+     "activity": "sit",
+     "seconds": [
+      120,
+      300
+     ],
+     "travel": "walk",
+     "says": [
+      "square_idle"
+     ],
+     "spot": "benches"
+    },
+    {
+     "place": "pl_five_hands_fountain",
+     "activity": "dance",
+     "seconds": [
+      40,
+      120
+     ],
+     "travel": "walk",
+     "says": [
+      "dance"
+     ],
+     "spot": "rim"
+    },
+    {
+     "place": "pl_bannerhouse",
+     "activity": "stand",
+     "seconds": [
+      30,
+      90
+     ],
+     "travel": "walk",
+     "says": [
+      "nothing_in_particular"
+     ],
+     "spot": "steps"
+    }
+   ]
+  },
+  {
+   "id": "trader",
+   "name": "Trader",
+   "count": 8,
+   "levels": [
+    4,
+    10
+   ],
+   "voices": [
+    "trader",
+    "trader",
+    "trader",
+    "trader",
+    "trader",
+    "dry",
+    "plain"
+   ],
+   "about": "Stands at one of the two open stalls on Market Row or by the stream wall, calls goods in zone chat, trades with other AI players and offers the player a deal.",
+   "routine": [
+    {
+     "place": "pl_market_row",
+     "activity": "sell",
+     "seconds": [
+      240,
+      480
+     ],
+     "travel": "walk",
+     "says": [
+      "selling",
+      "buying"
+     ],
+     "spot": "stream_wall"
+    },
+    {
+     "place": "pl_five_hands_fountain",
+     "activity": "stand",
+     "seconds": [
+      60,
+      120
+     ],
+     "travel": "walk",
+     "says": [
+      "selling",
+      "square_idle"
+     ],
+     "spot": "steps"
+    },
+    {
+     "place": "pl_rimside_camp",
+     "activity": "sell",
+     "seconds": [
+      180,
+      300
+     ],
+     "travel": "ride",
+     "says": [
+      "selling"
+     ],
+     "spot": "rail"
+    },
+    {
+     "place": "pl_softhammers_forge",
+     "activity": "stand",
+     "seconds": [
+      30,
+      60
+     ],
+     "travel": "walk"
+    },
+    {
+     "place": "pl_fleecefold",
+     "activity": "stand",
+     "seconds": [
+      30,
+      60
+     ],
+     "travel": "ride"
+    },
+    {
+     "place": "pl_sheafton",
+     "activity": "stand",
+     "seconds": [
+      30,
+      60
+     ],
+     "travel": "ride"
+    }
+   ]
+  },
+  {
+   "id": "field_quester",
+   "name": "Field quester",
+   "count": 18,
+   "levels": [
+    2,
+    5
+   ],
+   "voices": [
+    "plain",
+    "keen",
+    "dry",
+    "helper",
+    "shy",
+    "plain",
+    "proper"
+   ],
+   "about": "Does Dawnglade's quests where the player can see it: boars in the barley, shards in the stubble, back to the givers.",
+   "routine": [
+    {
+     "place": "pl_barley_field",
+     "activity": "fight",
+     "seconds": [
+      120,
+      300
+     ],
+     "travel": "walk",
+     "says": [
+      "kill_react",
+      "quest_chatter"
+     ],
+     "creature": "cr_furrow_boar"
+    },
+    {
+     "place": "pl_barley_field",
+     "activity": "talk_to_npc",
+     "seconds": [
+      8,
+      15
+     ],
+     "travel": "walk",
+     "npc": "npc_hesta"
+    },
+    {
+     "place": "pl_west_field",
+     "activity": "collect",
+     "seconds": [
+      90,
+      200
+     ],
+     "travel": "walk",
+     "says": [
+      "quest_chatter"
+     ],
+     "object": "ob_sky_shard",
+     "fights": "cr_driftstone"
+    },
+    {
+     "place": "pl_market_row",
+     "activity": "talk_to_npc",
+     "seconds": [
+      8,
+      15
+     ],
+     "travel": "walk",
+     "npc": "npc_kazrith"
+    },
+    {
+     "place": "pl_sweetgrass_meadow",
+     "activity": "collect",
+     "seconds": [
+      40,
+      80
+     ],
+     "travel": "walk",
+     "object": "ob_sweetgrass"
+    },
+    {
+     "place": "pl_oswins_stable",
+     "activity": "stand",
+     "seconds": [
+      30,
+      60
+     ],
+     "travel": "walk",
+     "says": [
+      "quest_chatter"
+     ],
+     "spot": "paddock_rail"
+    },
+    {
+     "place": "pl_softhammers_forge",
+     "activity": "stand",
+     "seconds": [
+      20,
+      40
+     ],
+     "travel": "walk"
+    },
+    {
+     "place": "pl_sixth_chair",
+     "activity": "sit",
+     "seconds": [
+      60,
+      120
+     ],
+     "travel": "walk",
+     "says": [
+      "nothing_in_particular"
+     ]
+    },
+    {
+     "place": "pl_hewnwood",
+     "activity": "stand",
+     "seconds": [
+      20,
+      40
+     ],
+     "travel": "walk"
+    }
+   ]
+  },
+  {
+   "id": "rider",
+   "name": "Rider",
+   "count": 12,
+   "levels": [
+    4,
+    8
+   ],
+   "voices": [
+    "loud",
+    "plain",
+    "proper",
+    "keen",
+    "dry"
+   ],
+   "about": "Rides the Riftway between the Riftway Gate and Rimside Camp, sometimes on to the pass. The tiny figures on the road. Challenges a mounted player to a race.",
+   "routine": [
+    {
+     "place": "pl_oswins_stable",
+     "activity": "stand",
+     "seconds": [
+      30,
+      90
+     ],
+     "travel": "walk",
+     "says": [
+      "nothing_in_particular"
+     ],
+     "spot": "yard"
+    },
+    {
+     "place": "pl_rimside_camp",
+     "activity": "sit",
+     "seconds": [
+      60,
+      150
+     ],
+     "travel": "ride",
+     "says": [
+      "nothing_in_particular"
+     ],
+     "spot": "fire"
+    },
+    {
+     "place": "pl_hewnwood",
+     "activity": "stand",
+     "seconds": [
+      20,
+      40
+     ],
+     "travel": "ride"
+    },
+    {
+     "place": "pl_kestrel_pass",
+     "activity": "look",
+     "seconds": [
+      30,
+      60
+     ],
+     "travel": "ride",
+     "says": [
+      "first_sight_highcrown"
+     ]
+    },
+    {
+     "place": "pl_rimside_camp",
+     "activity": "stand",
+     "seconds": [
+      20,
+      60
+     ],
+     "travel": "ride",
+     "spot": "rail"
+    },
+    {
+     "place": "pl_riftway_gate",
+     "activity": "stand",
+     "seconds": [
+      20,
+      60
+     ],
+     "travel": "ride"
+    }
+   ]
+  },
+  {
+   "id": "road_hunter",
+   "name": "Road hunter",
+   "count": 10,
+   "levels": [
+    4,
+    7
+   ],
+   "voices": [
+    "plain",
+    "dry",
+    "helper",
+    "keen",
+    "roleplay"
+   ],
+   "about": "Fights along the road in pairs: wyrmlings on the shelf, lizards at the Pass Rocks. Helps a player in trouble.",
+   "routine": [
+    {
+     "place": "pl_rimside_camp",
+     "activity": "sit",
+     "seconds": [
+      40,
+      90
+     ],
+     "travel": "ride",
+     "says": [
+      "lfg"
+     ],
+     "spot": "fire"
+    },
+    {
+     "place": "pl_wyrmling_shelf",
+     "activity": "fight",
+     "seconds": [
+      180,
+      360
+     ],
+     "travel": "walk",
+     "says": [
+      "kill_react",
+      "quest_chatter"
+     ],
+     "creature": "cr_cliff_wyrmling"
+    },
+    {
+     "place": "pl_rimside_camp",
+     "activity": "talk_to_npc",
+     "seconds": [
+      8,
+      15
+     ],
+     "travel": "walk",
+     "npc": "npc_rugan"
+    },
+    {
+     "place": "pl_pass_rocks",
+     "activity": "fight",
+     "seconds": [
+      120,
+      240
+     ],
+     "travel": "ride",
+     "says": [
+      "kill_react"
+     ],
+     "creature": "cr_shade_lizard"
+    },
+    {
+     "place": "pl_watch_post",
+     "activity": "sit",
+     "seconds": [
+      40,
+      90
+     ],
+     "travel": "walk",
+     "says": [
+      "nothing_in_particular"
+     ],
+     "spot": "brazier"
+    }
+   ]
+  },
+  {
+   "id": "tower_party",
+   "name": "Tower party",
+   "count": 12,
+   "levels": [
+    6,
+    9
+   ],
+   "voices": [
+    "helper",
+    "plain",
+    "proper",
+    "keen",
+    "roleplay",
+    "shy"
+   ],
+   "about": "Three or four gather at the Watch's Post, call for one more in zone chat, climb the crag and fight the Rimcutters. They invite the player. They never light the beacon: that is the player's.",
+   "routine": [
+    {
+     "place": "pl_watch_post",
+     "activity": "gather",
+     "seconds": [
+      60,
+      150
+     ],
+     "travel": "ride",
+     "says": [
+      "lfg",
+      "party_start"
+     ],
+     "spot": "brazier"
+    },
+    {
+     "place": "pl_kestrel_crag",
+     "activity": "fight",
+     "seconds": [
+      240,
+      420
+     ],
+     "travel": "walk",
+     "says": [
+      "party_pull",
+      "party_combat",
+      "party_heal",
+      "party_loot"
+     ],
+     "creature": "cr_rimcutter_chiseler"
+    },
+    {
+     "place": "pl_watch_post",
+     "activity": "sit",
+     "seconds": [
+      60,
+      120
+     ],
+     "travel": "walk",
+     "says": [
+      "party_done"
+     ],
+     "spot": "brazier"
+    },
+    {
+     "place": "pl_lamplighters_camp",
+     "activity": "sit",
+     "seconds": [
+      60,
+      120
+     ],
+     "travel": "ride",
+     "says": [
+      "nothing_in_particular"
+     ],
+     "spot": "benches"
+    }
+   ]
+  },
+  {
+   "id": "elite_hunter",
+   "name": "Elite hunter",
+   "count": 5,
+   "levels": [
+    8,
+    10
+   ],
+   "voices": [
+    "proper",
+    "helper",
+    "plain",
+    "dry",
+    "trader"
+   ],
+   "about": "A standing party of four or five that takes on Cragback at the Grounded Rock about every fifteen minutes, and Old Brasscrest when he is up. The fight is visible from the road.",
+   "routine": [
+    {
+     "place": "pl_rimside_camp",
+     "activity": "gather",
+     "seconds": [
+      90,
+      180
+     ],
+     "travel": "ride",
+     "says": [
+      "lfg"
+     ],
+     "spot": "fire"
+    },
+    {
+     "place": "pl_grounded_rock",
+     "activity": "fight",
+     "seconds": [
+      180,
+      300
+     ],
+     "travel": "ride",
+     "says": [
+      "party_start",
+      "party_combat",
+      "party_heal",
+      "party_wipe",
+      "party_loot",
+      "rare_kill"
+     ],
+     "creature": "cr_cragback"
+    },
+    {
+     "place": "pl_brasscrests_perch",
+     "activity": "fight",
+     "seconds": [
+      90,
+      150
+     ],
+     "travel": "ride",
+     "says": [
+      "party_combat",
+      "rare_kill"
+     ],
+     "creature": "cr_old_brasscrest"
+    },
+    {
+     "place": "pl_five_hands_fountain",
+     "activity": "stand",
+     "seconds": [
+      120,
+      240
+     ],
+     "travel": "ride",
+     "says": [
+      "selling",
+      "square_idle"
+     ],
+     "spot": "steps"
+    }
+   ]
+  },
+  {
+   "id": "climber",
+   "name": "Climber",
+   "count": 8,
+   "levels": [
+    6,
+    9
+   ],
+   "voices": [
+    "helper",
+    "keen",
+    "shy",
+    "roleplay",
+    "sleepy",
+    "dry"
+   ],
+   "about": "Climbs the Skysteps slowly, stops at every lamp and at the bridge's rail to look at the fall.",
+   "routine": [
+    {
+     "place": "pl_lamplighters_camp",
+     "activity": "sit",
+     "seconds": [
+      40,
+      100
+     ],
+     "travel": "ride",
+     "says": [
+      "nothing_in_particular"
+     ],
+     "spot": "benches"
+    },
+    {
+     "place": "pl_oak_landing",
+     "activity": "sit",
+     "seconds": [
+      30,
+      70
+     ],
+     "travel": "climb",
+     "says": [
+      "skysteps"
+     ]
+    },
+    {
+     "place": "pl_falls_bridge",
+     "activity": "look",
+     "seconds": [
+      60,
+      150
+     ],
+     "travel": "climb",
+     "says": [
+      "waterfall_view"
+     ],
+     "spot": "south_rail"
+    },
+    {
+     "place": "pl_gate_court",
+     "activity": "stand",
+     "seconds": [
+      30,
+      60
+     ],
+     "travel": "walk",
+     "says": [
+      "nothing_in_particular"
+     ]
+    },
+    {
+     "place": "pl_lamplighters_camp",
+     "activity": "stand",
+     "seconds": [
+      20,
+      40
+     ],
+     "travel": "climb"
+    }
+   ]
+  },
+  {
+   "id": "city_visitor",
+   "name": "City visitor",
+   "count": 8,
+   "levels": [
+    7,
+    10
+   ],
+   "voices": [
+    "proper",
+    "keen",
+    "shy",
+    "sleepy",
+    "roleplay"
+   ],
+   "about": "Walks Gate Street, sits on the Blue Roof's terrace, goes up to the Wallwalk for the view.",
+   "routine": [
+    {
+     "place": "pl_gate_court",
+     "activity": "stand",
+     "seconds": [
+      30,
+      80
+     ],
+     "travel": "walk",
+     "says": [
+      "nothing_in_particular"
+     ]
+    },
+    {
+     "place": "pl_gate_street",
+     "activity": "wander",
+     "seconds": [
+      60,
+      150
+     ],
+     "travel": "walk"
+    },
+    {
+     "place": "pl_blue_roof",
+     "activity": "sit",
+     "seconds": [
+      120,
+      300
+     ],
+     "travel": "walk",
+     "says": [
+      "nothing_in_particular"
+     ],
+     "spot": "terrace"
+    },
+    {
+     "place": "pl_wallwalk",
+     "activity": "look",
+     "seconds": [
+      60,
+      180
+     ],
+     "travel": "walk",
+     "says": [
+      "waterfall_view",
+      "first_sight_highcrown"
+     ],
+     "spot": "parapet"
+    },
+    {
+     "place": "pl_high_mooring",
+     "activity": "stand",
+     "seconds": [
+      20,
+      50
+     ],
+     "travel": "walk"
+    }
+   ]
+  },
+  {
+   "id": "glider",
+   "name": "Glider",
+   "count": 6,
+   "levels": [
+    8,
+    10
+   ],
+   "voices": [
+    "keen",
+    "dry",
+    "shy",
+    "plain",
+    "proper"
+   ],
+   "about": "Queues at the Leap, jumps, glides the whole way home and lands on the green; then rides back. One or two are in the air at any time, which the player sees from the road.",
+   "routine": [
+    {
+     "place": "pl_the_leap",
+     "activity": "queue",
+     "seconds": [
+      20,
+      60
+     ],
+     "travel": "walk",
+     "says": [
+      "glide_before"
+     ],
+     "spot": "queue"
+    },
+    {
+     "place": "pl_landing_green",
+     "activity": "glide",
+     "seconds": [
+      90,
+      110
+     ],
+     "travel": "glide"
+    },
+    {
+     "place": "pl_landing_green",
+     "activity": "stand",
+     "seconds": [
+      15,
+      40
+     ],
+     "travel": "walk",
+     "says": [
+      "glide_landed"
+     ]
+    },
+    {
+     "place": "pl_five_hands_fountain",
+     "activity": "sit",
+     "seconds": [
+      60,
+      120
+     ],
+     "travel": "walk",
+     "says": [
+      "square_idle"
+     ],
+     "spot": "rim"
+    },
+    {
+     "place": "pl_the_leap",
+     "activity": "stand",
+     "seconds": [
+      10,
+      20
+     ],
+     "travel": "ride"
+    }
+   ]
+  },
+  {
+   "id": "guild_recruiter",
+   "name": "Guild recruiter",
+   "count": 10,
+   "levels": [
+    6,
+    10
+   ],
+   "voices": [
+    "helper",
+    "proper",
+    "loud",
+    "dry",
+    "keen"
+   ],
+   "about": "One per guild. Stands on the Bannerhouse steps or by the fountain, recruits in zone chat, plants the guild's banner, and invites a player who has no guild.",
+   "routine": [
+    {
+     "place": "pl_bannerhouse",
+     "activity": "stand",
+     "seconds": [
+      180,
+      360
+     ],
+     "travel": "walk",
+     "says": [
+      "guild_recruit"
+     ],
+     "spot": "steps"
+    },
+    {
+     "place": "pl_five_hands_fountain",
+     "activity": "stand",
+     "seconds": [
+      120,
+      240
+     ],
+     "travel": "walk",
+     "says": [
+      "guild_recruit",
+      "square_idle"
+     ],
+     "spot": "steps"
+    },
+    {
+     "place": "pl_sixth_chair",
+     "activity": "sit",
+     "seconds": [
+      90,
+      180
+     ],
+     "travel": "walk",
+     "says": [
+      "square_idle"
+     ],
+     "spot": "benches"
+    }
+   ]
+  },
+  {
+   "id": "sightseer",
+   "name": "Sightseer",
+   "count": 5,
+   "levels": [
+    4,
+    9
+   ],
+   "voices": [
+    "shy",
+    "proper",
+    "sleepy",
+    "keen",
+    "roleplay"
+   ],
+   "about": "Rides up the trail from the stile behind the Old Wheel to the Long Look and sits on the ledge for a long time. The small figure in the key art's place.",
+   "routine": [
+    {
+     "place": "pl_long_look_trailhead",
+     "activity": "stand",
+     "seconds": [
+      20,
+      60
+     ],
+     "travel": "ride"
+    },
+    {
+     "place": "pl_long_look",
+     "activity": "sit",
+     "seconds": [
+      240,
+      480
+     ],
+     "travel": "ride",
+     "says": [
+      "ledge_view",
+      "nothing_in_particular"
+     ],
+     "spot": "edge"
+    },
+    {
+     "place": "pl_five_hands_fountain",
+     "activity": "sit",
+     "seconds": [
+      60,
+      120
+     ],
+     "travel": "ride",
+     "says": [
+      "square_idle"
+     ],
+     "spot": "rim"
+    },
+    {
+     "place": "pl_sheafton",
+     "activity": "look",
+     "seconds": [
+      20,
+      40
+     ],
+     "travel": "ride"
+    },
+    {
+     "place": "pl_fleecefold",
+     "activity": "stand",
+     "seconds": [
+      20,
+      40
+     ],
+     "travel": "ride"
+    }
+   ]
+  },
+  {
+   "id": "afk_veteran",
+   "name": "Veteran at rest",
+   "count": 4,
+   "levels": [
+    10,
+    10
+   ],
+   "voices": [
+    "sleepy",
+    "dry",
+    "proper"
+   ],
+   "about": "Level 10, a title, the best gear, sitting on a mount in the square without moving. Says something once in ten minutes.",
+   "routine": [
+    {
+     "place": "pl_dawnglade_square",
+     "activity": "sit_mounted",
+     "seconds": [
+      600,
+      1200
+     ],
+     "travel": "walk",
+     "says": [
+      "nothing_in_particular"
+     ]
+    },
+    {
+     "place": "pl_five_hands_fountain",
+     "activity": "stand",
+     "seconds": [
+      60,
+      120
+     ],
+     "travel": "walk",
+     "says": [
+      "square_idle"
+     ],
+     "spot": "steps"
+    }
+   ]
+  }
+ ],
+ "group_behaviours": [
+  {
+   "id": "gb_boar_pair",
+   "size": [
+    2,
+    2
+   ],
+   "who": [
+    "field_quester"
+   ],
+   "where": "pl_barley_field",
+   "does": "Two questers share a boar and take turns pulling. They thank each other and part after six kills.",
+   "says": [
+    "kill_react",
+    "quest_chatter",
+    "thank_player"
+   ]
+  },
+  {
+   "id": "gb_shelf_pair",
+   "size": [
+    2,
+    3
+   ],
+   "who": [
+    "road_hunter"
+   ],
+   "where": "pl_wyrmling_shelf",
+   "does": "A pair works along the shelf from the camp side. If one drops below a third of its health it backs off to the road.",
+   "says": [
+    "party_pull",
+    "kill_react"
+   ]
+  },
+  {
+   "id": "gb_tower_party",
+   "size": [
+    3,
+    4
+   ],
+   "who": [
+    "tower_party"
+   ],
+   "where": "pl_kestrel_crag",
+   "does": "Forms at the Watch's Post: one calls in zone chat, members ride in over one to two minutes, sit round the brazier, then go up the crag path. Lookouts first, the lower and middle ledges, then Foreman Brugga. About one run in four ends in a wipe at Brugga and a second try. A party with three members whispers an invitation to a player who has The Dark Beacon.",
+   "says": [
+    "lfg",
+    "party_start",
+    "party_pull",
+    "party_combat",
+    "party_heal",
+    "party_loot",
+    "party_wipe",
+    "party_done"
+   ]
+  },
+  {
+   "id": "gb_cragback_hunt",
+   "size": [
+    4,
+    5
+   ],
+   "who": [
+    "elite_hunter",
+    "tower_party"
+   ],
+   "where": "pl_grounded_rock",
+   "does": "Gathers at Rimside's fire, rides to the Grounded Rock, clears two Greater Driftstones, then fights Cragback for two to four minutes. All of them run out of the ring when the shoulders flare. The kill is announced in zone chat.",
+   "says": [
+    "lfg",
+    "party_start",
+    "party_combat",
+    "party_heal",
+    "rare_kill",
+    "party_done"
+   ]
+  },
+  {
+   "id": "gb_road_race",
+   "size": [
+    2,
+    3
+   ],
+   "who": [
+    "rider"
+   ],
+   "where": "pl_riftway_gate",
+   "does": "Line up at the Riftway Gate, count down in say, gallop to the Rimside signpost, cheer or grumble, ride back at a walk.",
+   "says": [
+    "race_start",
+    "race_won_by_ai"
+   ]
+  },
+  {
+   "id": "gb_fountain_dance",
+   "size": [
+    3,
+    6
+   ],
+   "who": [
+    "square_regular",
+    "new_arrival",
+    "glider",
+    "afk_veteran"
+   ],
+   "where": "pl_five_hands_fountain",
+   "does": "One climbs onto the rim and dances; over twenty seconds others near the fountain join. It lasts a minute or two and ends in cheers.",
+   "says": [
+    "dance"
+   ]
+  },
+  {
+   "id": "gb_guild_meet",
+   "size": [
+    3,
+    6
+   ],
+   "who": [
+    "guild_recruiter",
+    "square_regular",
+    "trader"
+   ],
+   "where": "pl_bannerhouse",
+   "does": "Members of one guild gather on the Bannerhouse steps, plant the banner, cheer once and talk in guild chat.",
+   "says": [
+    "guild_chat"
+   ]
+  },
+  {
+   "id": "gb_lamp_walk",
+   "size": [
+    2,
+    3
+   ],
+   "who": [
+    "climber"
+   ],
+   "where": "pl_skysteps",
+   "does": "Climb together and stop at each lamp. They never light a lamp: if the player has lit it they stop under it and say so.",
+   "says": [
+    "skysteps",
+    "waterfall_view"
+   ]
+  },
+  {
+   "id": "gb_trade",
+   "size": [
+    2,
+    2
+   ],
+   "who": [
+    "trader",
+    "field_quester",
+    "road_hunter",
+    "elite_hunter"
+   ],
+   "where": "pl_market_row",
+   "does": "Two face each other, the trade window gesture plays for eight to fifteen seconds, both say a closing line.",
+   "says": [
+    "trade_done"
+   ]
+  },
+  {
+   "id": "gb_glide_flight",
+   "size": [
+    2,
+    3
+   ],
+   "who": [
+    "glider"
+   ],
+   "where": "pl_the_leap",
+   "does": "Jump from the Leap five to eight seconds apart and glide in a loose line down the glide path.",
+   "says": [
+    "glide_before",
+    "glide_landed"
+   ]
+  }
+ ],
+ "reactions": [
+  {
+   "id": "rx_greet",
+   "trigger": "the player comes within 6 m and in front of an idle AI player",
+   "chance": 0.35,
+   "cooldown_s": 180,
+   "does": "turns to face, waves or nods",
+   "emote": "em_wave",
+   "says": "greet_player",
+   "channel": "say"
+  },
+  {
+   "id": "rx_wave_back",
+   "trigger": "the player uses wave, bow or cheer facing an AI player within 10 m",
+   "chance": 0.9,
+   "cooldown_s": 20,
+   "does": "answers with the same emote",
+   "emote": "same"
+  },
+  {
+   "id": "rx_mount_comment",
+   "trigger": "the player mounts or rides past within 12 m of an idle AI player",
+   "chance": 0.2,
+   "cooldown_s": 240,
+   "does": "looks at the mount",
+   "says": "player_mount",
+   "channel": "say",
+   "note": "picks a line for the player's mount, else one tagged mount=any"
+  },
+  {
+   "id": "rx_race_challenge",
+   "trigger": "the player is mounted within 20 m of the Riftway Gate and a rider is idle there",
+   "chance": 0.6,
+   "cooldown_s": 600,
+   "does": "rides alongside and asks; if the player rides out through the gate within 15 s the race is on, to the Rimside signpost; the rider gallops at 92 to 104 percent of the player's mount speed",
+   "says": "race_challenge",
+   "then_says": [
+    "race_start",
+    "race_won_by_ai",
+    "race_won_by_player"
+   ],
+   "channel": "say"
+  },
+  {
+   "id": "rx_party_invite",
+   "trigger": "the player has The Dark Beacon, is within 40 m of the Watch's Post, and a tower party has three members",
+   "chance": 1.0,
+   "cooldown_s": 300,
+   "does": "whispers, then sends a party invitation; if accepted the party treats the player as its fourth and follows the player's pulls",
+   "says": "invite_player",
+   "channel": "whisper"
+  },
+  {
+   "id": "rx_guild_invite",
+   "trigger": "the player has no guild and stands within 8 m of a recruiter for 5 s",
+   "chance": 0.7,
+   "cooldown_s": 600,
+   "does": "whispers and sends a guild invitation; accepting completes A Banner to Stand Under's objective",
+   "says": "guild_invite_player",
+   "channel": "whisper"
+  },
+  {
+   "id": "rx_thank",
+   "trigger": "the player kills a creature that was attacking an AI player, or heals one",
+   "chance": 0.9,
+   "cooldown_s": 30,
+   "does": "turns, bows or cheers",
+   "emote": "em_bow",
+   "says": "thank_player",
+   "channel": "say"
+  },
+  {
+   "id": "rx_kill_comment",
+   "trigger": "the player kills a creature within 15 m of an AI player who is not fighting",
+   "chance": 0.25,
+   "cooldown_s": 90,
+   "says": "player_kill_react",
+   "channel": "say"
+  },
+  {
+   "id": "rx_help",
+   "trigger": "the player is below 40 percent health within 20 m of a road hunter or field quester",
+   "chance": 0.7,
+   "cooldown_s": 120,
+   "does": "attacks the player's target until it dies, then goes back to its own business"
+  },
+  {
+   "id": "rx_death_comment",
+   "trigger": "the player dies within 25 m",
+   "chance": 0.5,
+   "cooldown_s": 120,
+   "says": "player_death_react",
+   "channel": "say"
+  },
+  {
+   "id": "rx_levelup",
+   "trigger": "the player gains a level within 30 m",
+   "chance": 0.6,
+   "cooldown_s": 10,
+   "emote": "em_cheer",
+   "says": "player_levelup",
+   "channel": "say",
+   "note": "at most three AI players answer"
+  },
+  {
+   "id": "rx_view_company",
+   "trigger": "the player stops for 3 s at viewpoint 3, 4 or 6 with an AI player within 10 m",
+   "chance": 0.5,
+   "cooldown_s": 300,
+   "does": "steps up beside the player and looks the same way",
+   "says": "first_sight_highcrown, ledge_view or waterfall_view by place",
+   "channel": "say"
+  },
+  {
+   "id": "rx_dance_join",
+   "trigger": "the player dances within 8 m of the fountain",
+   "chance": 0.5,
+   "cooldown_s": 60,
+   "does": "up to four nearby AI players climb onto the rim and dance",
+   "emote": "em_dance",
+   "says": "dance",
+   "channel": "say"
+  },
+  {
+   "id": "rx_trade_offer",
+   "trigger": "the player carries five or more loot items and passes within 8 m of a trader",
+   "chance": 0.4,
+   "cooldown_s": 600,
+   "does": "whispers an offer; talking to the trader opens a sell window at vendor price plus one silver",
+   "says": "trade_offer_to_player",
+   "channel": "whisper"
+  },
+  {
+   "id": "rx_landing_cheer",
+   "trigger": "the player lands a glide inside the Landing Green's ring",
+   "chance": 1.0,
+   "cooldown_s": 60,
+   "does": "AI players within 40 m turn, cheer and clap",
+   "emote": "em_cheer",
+   "says": "player_landed",
+   "channel": "say"
+  },
+  {
+   "id": "rx_make_way",
+   "trigger": "a mounted player rides at an AI player on the road",
+   "chance": 1.0,
+   "cooldown_s": 0,
+   "does": "steps or steers to the left side of the road"
+  },
+  {
+   "id": "rx_wrong_whisper",
+   "trigger": "every 10 to 20 minutes of play",
+   "chance": 1.0,
+   "cooldown_s": 600,
+   "says": "whisper_misc",
+   "channel": "whisper",
+   "note": "one stray whisper from a random AI player, as happens in a live game"
+  }
+ ],
+ "guilds": [
+  {
+   "id": "g_five_hands",
+   "name": "Five Hands",
+   "motto": "One fountain, five peoples.",
+   "colour": "green and cream",
+   "emblem": "five hands round a bowl",
+   "about": "The big friendly guild. Takes everyone, runs Kestrel Watch for new players.",
+   "members": 23,
+   "recruiter": "ai_hob"
+  },
+  {
+   "id": "g_sixth_chair_regulars",
+   "name": "Sixth Chair Regulars",
+   "motto": "We were here first. We are still here.",
+   "colour": "brown and amber",
+   "emblem": "a chair",
+   "about": "Sits in the inn and comments on everyone else.",
+   "members": 9,
+   "recruiter": "ai_ilveth"
+  },
+  {
+   "id": "g_riftway_riders",
+   "name": "Riftway Riders",
+   "motto": "Gate to Rimside, no excuses.",
+   "colour": "sky blue and white",
+   "emblem": "a horseshoe over a road",
+   "about": "Races on the Riftway, every mount, every hour.",
+   "members": 11,
+   "recruiter": "ai_uurda"
+  },
+  {
+   "id": "g_lanterns_of_the_steps",
+   "name": "Lanterns of the Steps",
+   "motto": "Nobody climbs alone.",
+   "colour": "moss green and gold",
+   "emblem": "a lit lantern",
+   "about": "Walks new players up the Skysteps and knows where the third lamp is.",
+   "members": 8,
+   "recruiter": "ai_elthoren"
+  },
+  {
+   "id": "g_warm_bread_society",
+   "name": "Warm Bread Society",
+   "motto": "Boars, then bread.",
+   "colour": "wheat and red",
+   "emblem": "a round loaf",
+   "about": "Fights boars in the barley and talks about baking.",
+   "members": 5,
+   "recruiter": "ai_marigold"
+  },
+  {
+   "id": "g_beacon_keepers",
+   "name": "Beacon Keepers",
+   "motto": "The road is held.",
+   "colour": "grey and flame orange",
+   "emblem": "a tower with a flame",
+   "about": "The serious ones: Kestrel Watch and Cragback, with a plan.",
+   "members": 14,
+   "recruiter": "ai_yezda"
+  },
+  {
+   "id": "g_spire_gazers",
+   "name": "Spire Gazers",
+   "motto": "Sit down. Look at that.",
+   "colour": "pale blue and silver",
+   "emblem": "a spire",
+   "about": "Finds the best views and stays at them.",
+   "members": 8,
+   "recruiter": "ai_tzuura"
+  },
+  {
+   "id": "g_tusk_and_feather",
+   "name": "Tusk and Feather",
+   "motto": "One fire, strong opinions.",
+   "colour": "bone and deep blue",
+   "emblem": "a tusk crossed with a feather",
+   "about": "Started by an orc and an elf who met at the fountain. Small and loyal.",
+   "members": 6,
+   "recruiter": "ai_thuurak"
+  },
+  {
+   "id": "g_honest_scales",
+   "name": "Honest Scales",
+   "motto": "Fair weights, fair prices.",
+   "colour": "teal and gold",
+   "emblem": "a balance scale",
+   "about": "The traders. If it drops, they have a price for it.",
+   "members": 10,
+   "recruiter": "ai_uncle_brakk"
+  },
+  {
+   "id": "g_soft_landings",
+   "name": "Soft Landings",
+   "motto": "Jump first.",
+   "colour": "white and sky blue",
+   "emblem": "an open wing",
+   "about": "Glides from the Leap, again and again.",
+   "members": 8,
+   "recruiter": "ai_threeboars"
+  }
+ ],
+ "roster": [
+  {
+   "id": "ai_dugga",
+   "name": "Dugga",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_skirmisher",
+   "level": 10,
+   "guild": "g_five_hands",
+   "archetype": "afk_veteran",
+   "voice": "sleepy",
+   "mount": "mount_war_boar",
+   "title": "t_the_windborne"
+  },
+  {
+   "id": "ai_duskhand",
+   "name": "Duskhand",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 10,
+   "guild": "g_sixth_chair_regulars",
+   "archetype": "afk_veteran",
+   "voice": "dry",
+   "mount": "mount_dusk_lizard",
+   "title": "t_the_windborne"
+  },
+  {
+   "id": "ai_kuuri",
+   "name": "Kuuri",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_mage",
+   "level": 10,
+   "guild": "g_beacon_keepers",
+   "archetype": "afk_veteran",
+   "voice": "proper",
+   "mount": "mount_wyrmling",
+   "title": "t_the_windborne"
+  },
+  {
+   "id": "ai_quietarrow",
+   "name": "Quietarrow",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 10,
+   "guild": "g_sixth_chair_regulars",
+   "archetype": "afk_veteran",
+   "voice": "dry",
+   "mount": "mount_white_stag",
+   "title": "t_the_windborne"
+  },
+  {
+   "id": "ai_barleycorn",
+   "name": "Barleycorn",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 9,
+   "guild": "g_spire_gazers",
+   "archetype": "city_visitor",
+   "voice": "keen",
+   "mount": "mount_rift_strider",
+   "title": "t_lamplighter"
+  },
+  {
+   "id": "ai_eshaal",
+   "name": "Eshaal",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 8,
+   "guild": "g_spire_gazers",
+   "archetype": "city_visitor",
+   "voice": "sleepy",
+   "mount": "mount_rift_strider",
+   "title": null
+  },
+  {
+   "id": "ai_izmar",
+   "name": "Izmar",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 9,
+   "guild": null,
+   "archetype": "city_visitor",
+   "voice": "proper",
+   "mount": "mount_riding_horse",
+   "title": "t_lamplighter"
+  },
+  {
+   "id": "ai_linnet",
+   "name": "Linnet",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 9,
+   "guild": "g_spire_gazers",
+   "archetype": "city_visitor",
+   "voice": "keen",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_lirren",
+   "name": "Lirren",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 8,
+   "guild": null,
+   "archetype": "city_visitor",
+   "voice": "proper",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_luumet",
+   "name": "Luumet",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 10,
+   "guild": null,
+   "archetype": "city_visitor",
+   "voice": "proper",
+   "mount": "mount_wyrmling",
+   "title": "t_lamplighter"
+  },
+  {
+   "id": "ai_nerrik",
+   "name": "Nerrik",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 7,
+   "guild": "g_soft_landings",
+   "archetype": "city_visitor",
+   "voice": "roleplay",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_sunbasker",
+   "name": "Sunbasker",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 10,
+   "guild": "g_five_hands",
+   "archetype": "city_visitor",
+   "voice": "sleepy",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_aathe",
+   "name": "Aathe",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 6,
+   "guild": "g_lanterns_of_the_steps",
+   "archetype": "climber",
+   "voice": "dry",
+   "mount": "mount_wyrmling",
+   "title": null
+  },
+  {
+   "id": "ai_aerothan",
+   "name": "Aerothan",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 7,
+   "guild": "g_lanterns_of_the_steps",
+   "archetype": "climber",
+   "voice": "helper",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_applecart",
+   "name": "Applecart",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 9,
+   "guild": "g_lanterns_of_the_steps",
+   "archetype": "climber",
+   "voice": "sleepy",
+   "mount": "mount_riding_horse",
+   "title": "t_lamplighter"
+  },
+  {
+   "id": "ai_lark",
+   "name": "Lark",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 8,
+   "guild": "g_lanterns_of_the_steps",
+   "archetype": "climber",
+   "voice": "helper",
+   "mount": "mount_wyrmling",
+   "title": null
+  },
+  {
+   "id": "ai_ottilie_vane",
+   "name": "Ottilie Vane",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 8,
+   "guild": "g_lanterns_of_the_steps",
+   "archetype": "climber",
+   "voice": "shy",
+   "mount": "mount_riding_horse",
+   "title": "t_lamplighter"
+  },
+  {
+   "id": "ai_skelda",
+   "name": "Skelda",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 8,
+   "guild": "g_lanterns_of_the_steps",
+   "archetype": "climber",
+   "voice": "sleepy",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_torvug",
+   "name": "Torvug",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_skirmisher",
+   "level": 7,
+   "guild": "g_lanterns_of_the_steps",
+   "archetype": "climber",
+   "voice": "helper",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_xeshra",
+   "name": "Xeshra",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 6,
+   "guild": "g_spire_gazers",
+   "archetype": "climber",
+   "voice": "keen",
+   "mount": "mount_wyrmling",
+   "title": null
+  },
+  {
+   "id": "ai_ekzul",
+   "name": "Ekzul",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 10,
+   "guild": "g_beacon_keepers",
+   "archetype": "elite_hunter",
+   "voice": "trader",
+   "mount": "mount_dusk_lizard",
+   "title": "t_friend_of_the_watch"
+  },
+  {
+   "id": "ai_iizeth",
+   "name": "Iizeth",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_mage",
+   "level": 8,
+   "guild": "g_beacon_keepers",
+   "archetype": "elite_hunter",
+   "voice": "helper",
+   "mount": "mount_wyrmling",
+   "title": "t_friend_of_the_watch"
+  },
+  {
+   "id": "ai_notalizard",
+   "name": "Notalizard",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 9,
+   "guild": "g_honest_scales",
+   "archetype": "elite_hunter",
+   "voice": "plain",
+   "mount": "mount_wyrmling",
+   "title": "t_friend_of_the_watch"
+  },
+  {
+   "id": "ai_oszuun",
+   "name": "Oszuun",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 10,
+   "guild": "g_beacon_keepers",
+   "archetype": "elite_hunter",
+   "voice": "dry",
+   "mount": "mount_wyrmling",
+   "title": "t_friend_of_the_watch"
+  },
+  {
+   "id": "ai_tallreed",
+   "name": "Tallreed",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 8,
+   "guild": "g_beacon_keepers",
+   "archetype": "elite_hunter",
+   "voice": "trader",
+   "mount": "mount_white_stag",
+   "title": "t_friend_of_the_watch"
+  },
+  {
+   "id": "ai_aelisse",
+   "name": "Aelisse",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 3,
+   "guild": null,
+   "archetype": "field_quester",
+   "voice": "proper",
+   "mount": "mount_rift_strider",
+   "title": null
+  },
+  {
+   "id": "ai_brightquiver",
+   "name": "Brightquiver",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 5,
+   "guild": "g_tusk_and_feather",
+   "archetype": "field_quester",
+   "voice": "dry",
+   "mount": "mount_rift_strider",
+   "title": null
+  },
+  {
+   "id": "ai_haavi",
+   "name": "Haavi",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 3,
+   "guild": null,
+   "archetype": "field_quester",
+   "voice": "keen",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_jasper",
+   "name": "Jasper",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 2,
+   "guild": null,
+   "archetype": "field_quester",
+   "voice": "helper",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_maazha",
+   "name": "Maazha",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 5,
+   "guild": "g_five_hands",
+   "archetype": "field_quester",
+   "voice": "dry",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_maevra",
+   "name": "Maevra",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 3,
+   "guild": "g_warm_bread_society",
+   "archetype": "field_quester",
+   "voice": "proper",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_oakshade",
+   "name": "Oakshade",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 2,
+   "guild": null,
+   "archetype": "field_quester",
+   "voice": "plain",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_ozrith",
+   "name": "Ozrith",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_skirmisher",
+   "level": 4,
+   "guild": "g_five_hands",
+   "archetype": "field_quester",
+   "voice": "shy",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_poppyseed",
+   "name": "Poppyseed",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 2,
+   "guild": null,
+   "archetype": "field_quester",
+   "voice": "dry",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_starmoss",
+   "name": "Starmoss",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 2,
+   "guild": "g_five_hands",
+   "archetype": "field_quester",
+   "voice": "plain",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_thudda",
+   "name": "Thudda",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 2,
+   "guild": "g_five_hands",
+   "archetype": "field_quester",
+   "voice": "plain",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_thumpo",
+   "name": "Thumpo",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_skirmisher",
+   "level": 2,
+   "guild": null,
+   "archetype": "field_quester",
+   "voice": "helper",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_thyssa",
+   "name": "Thyssa",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_skirmisher",
+   "level": 2,
+   "guild": null,
+   "archetype": "field_quester",
+   "voice": "proper",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_violette",
+   "name": "Violette",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_skirmisher",
+   "level": 5,
+   "guild": null,
+   "archetype": "field_quester",
+   "voice": "dry",
+   "mount": "mount_rift_strider",
+   "title": null
+  },
+  {
+   "id": "ai_windlace",
+   "name": "Windlace",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 4,
+   "guild": "g_warm_bread_society",
+   "archetype": "field_quester",
+   "voice": "plain",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_ysarelle",
+   "name": "Ysarelle",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 4,
+   "guild": "g_warm_bread_society",
+   "archetype": "field_quester",
+   "voice": "helper",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_zhavi",
+   "name": "Zhavi",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 3,
+   "guild": "g_tusk_and_feather",
+   "archetype": "field_quester",
+   "voice": "keen",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_zheris",
+   "name": "Zheris",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_skirmisher",
+   "level": 2,
+   "guild": null,
+   "archetype": "field_quester",
+   "voice": "plain",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_aldous_greaves",
+   "name": "Aldous Greaves",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 10,
+   "guild": "g_soft_landings",
+   "archetype": "glider",
+   "voice": "shy",
+   "mount": "mount_rift_strider",
+   "title": "t_the_windborne"
+  },
+  {
+   "id": "ai_duskpetal",
+   "name": "Duskpetal",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_mage",
+   "level": 9,
+   "guild": "g_soft_landings",
+   "archetype": "glider",
+   "voice": "shy",
+   "mount": "mount_rift_strider",
+   "title": "t_the_windborne"
+  },
+  {
+   "id": "ai_lunaveil",
+   "name": "Lunaveil",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_mage",
+   "level": 8,
+   "guild": "g_soft_landings",
+   "archetype": "glider",
+   "voice": "keen",
+   "mount": "mount_white_stag",
+   "title": "t_the_windborne"
+  },
+  {
+   "id": "ai_tealscale",
+   "name": "Tealscale",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 8,
+   "guild": "g_soft_landings",
+   "archetype": "glider",
+   "voice": "proper",
+   "mount": "mount_war_boar",
+   "title": "t_the_windborne"
+  },
+  {
+   "id": "ai_vurk",
+   "name": "Vurk",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 10,
+   "guild": "g_soft_landings",
+   "archetype": "glider",
+   "voice": "proper",
+   "mount": "mount_war_boar",
+   "title": "t_the_windborne"
+  },
+  {
+   "id": "ai_zuumar",
+   "name": "Zuumar",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 9,
+   "guild": "g_soft_landings",
+   "archetype": "glider",
+   "voice": "shy",
+   "mount": "mount_wyrmling",
+   "title": "t_the_windborne"
+  },
+  {
+   "id": "ai_elthoren",
+   "name": "Elthoren",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 10,
+   "guild": "g_lanterns_of_the_steps",
+   "archetype": "guild_recruiter",
+   "voice": "helper",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_hob",
+   "name": "Hob",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 7,
+   "guild": "g_five_hands",
+   "archetype": "guild_recruiter",
+   "voice": "proper",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_ilveth",
+   "name": "Ilveth",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_skirmisher",
+   "level": 7,
+   "guild": "g_sixth_chair_regulars",
+   "archetype": "guild_recruiter",
+   "voice": "dry",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_marigold",
+   "name": "Marigold",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 8,
+   "guild": "g_warm_bread_society",
+   "archetype": "guild_recruiter",
+   "voice": "dry",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_threeboars",
+   "name": "Threeboars",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_skirmisher",
+   "level": 9,
+   "guild": "g_soft_landings",
+   "archetype": "guild_recruiter",
+   "voice": "dry",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_thuurak",
+   "name": "Thuurak",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 9,
+   "guild": "g_tusk_and_feather",
+   "archetype": "guild_recruiter",
+   "voice": "roleplay",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_tzuura",
+   "name": "Tzuura",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 10,
+   "guild": "g_spire_gazers",
+   "archetype": "guild_recruiter",
+   "voice": "keen",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_uncle_brakk",
+   "name": "Uncle Brakk",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 10,
+   "guild": "g_honest_scales",
+   "archetype": "guild_recruiter",
+   "voice": "trader",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_uurda",
+   "name": "Uurda",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 9,
+   "guild": "g_riftway_riders",
+   "archetype": "guild_recruiter",
+   "voice": "loud",
+   "mount": "mount_wyrmling",
+   "title": null
+  },
+  {
+   "id": "ai_yezda",
+   "name": "Yezda",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 7,
+   "guild": "g_beacon_keepers",
+   "archetype": "guild_recruiter",
+   "voice": "roleplay",
+   "mount": "mount_wyrmling",
+   "title": null
+  },
+  {
+   "id": "ai_faernis",
+   "name": "Faernis",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 1,
+   "guild": null,
+   "archetype": "new_arrival",
+   "voice": "shy",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_gwenna",
+   "name": "Gwenna",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 1,
+   "guild": null,
+   "archetype": "new_arrival",
+   "voice": "plain",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_haywain",
+   "name": "Haywain",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 1,
+   "guild": "g_five_hands",
+   "archetype": "new_arrival",
+   "voice": "plain",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_ikuun",
+   "name": "Ikuun",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 2,
+   "guild": null,
+   "archetype": "new_arrival",
+   "voice": "shy",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_kaarun",
+   "name": "Kaarun",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 2,
+   "guild": null,
+   "archetype": "new_arrival",
+   "voice": "shy",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_niiru",
+   "name": "Niiru",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 2,
+   "guild": null,
+   "archetype": "new_arrival",
+   "voice": "shy",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_sir_loaf",
+   "name": "Sir Loaf",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 1,
+   "guild": null,
+   "archetype": "new_arrival",
+   "voice": "shy",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_tulgar",
+   "name": "Tulgar",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 1,
+   "guild": null,
+   "archetype": "new_arrival",
+   "voice": "keen",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_twotusk",
+   "name": "Twotusk",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 2,
+   "guild": null,
+   "archetype": "new_arrival",
+   "voice": "sleepy",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_ugdra",
+   "name": "Ugdra",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 1,
+   "guild": null,
+   "archetype": "new_arrival",
+   "voice": "sleepy",
+   "mount": null,
+   "title": null
+  },
+  {
+   "id": "ai_buttercrumb",
+   "name": "Buttercrumb",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_skirmisher",
+   "level": 7,
+   "guild": "g_riftway_riders",
+   "archetype": "rider",
+   "voice": "loud",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_gruffin",
+   "name": "Gruffin",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 7,
+   "guild": "g_riftway_riders",
+   "archetype": "rider",
+   "voice": "plain",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_halyon",
+   "name": "Halyon",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 6,
+   "guild": "g_riftway_riders",
+   "archetype": "rider",
+   "voice": "keen",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_kell",
+   "name": "Kell",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 6,
+   "guild": "g_riftway_riders",
+   "archetype": "rider",
+   "voice": "plain",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_mossyboots",
+   "name": "Mossyboots",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 7,
+   "guild": "g_riftway_riders",
+   "archetype": "rider",
+   "voice": "proper",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_raazek",
+   "name": "Raazek",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 5,
+   "guild": "g_riftway_riders",
+   "archetype": "rider",
+   "voice": "dry",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_snoutwick",
+   "name": "Snoutwick",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 8,
+   "guild": null,
+   "archetype": "rider",
+   "voice": "keen",
+   "mount": "mount_wyrmling",
+   "title": null
+  },
+  {
+   "id": "ai_sorvel",
+   "name": "Sorvel",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_skirmisher",
+   "level": 7,
+   "guild": "g_riftway_riders",
+   "archetype": "rider",
+   "voice": "plain",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_tazzik",
+   "name": "Tazzik",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 8,
+   "guild": "g_five_hands",
+   "archetype": "rider",
+   "voice": "dry",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_vaazen",
+   "name": "Vaazen",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 4,
+   "guild": "g_riftway_riders",
+   "archetype": "rider",
+   "voice": "proper",
+   "mount": "mount_wyrmling",
+   "title": null
+  },
+  {
+   "id": "ai_velisha",
+   "name": "Velisha",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 6,
+   "guild": "g_riftway_riders",
+   "archetype": "rider",
+   "voice": "plain",
+   "mount": "mount_rift_strider",
+   "title": null
+  },
+  {
+   "id": "ai_warmrock",
+   "name": "Warmrock",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 6,
+   "guild": "g_riftway_riders",
+   "archetype": "rider",
+   "voice": "keen",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_auven",
+   "name": "Auven",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 6,
+   "guild": "g_tusk_and_feather",
+   "archetype": "road_hunter",
+   "voice": "plain",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_brunka",
+   "name": "Brunka",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_skirmisher",
+   "level": 4,
+   "guild": "g_five_hands",
+   "archetype": "road_hunter",
+   "voice": "roleplay",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_elowyth",
+   "name": "Elowyth",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 5,
+   "guild": "g_five_hands",
+   "archetype": "road_hunter",
+   "voice": "roleplay",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_goldscale",
+   "name": "Goldscale",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 5,
+   "guild": "g_beacon_keepers",
+   "archetype": "road_hunter",
+   "voice": "dry",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_jessamy",
+   "name": "Jessamy",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 7,
+   "guild": "g_warm_bread_society",
+   "archetype": "road_hunter",
+   "voice": "dry",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_morrug",
+   "name": "Morrug",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 7,
+   "guild": "g_five_hands",
+   "archetype": "road_hunter",
+   "voice": "roleplay",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_nightjar",
+   "name": "Nightjar",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_skirmisher",
+   "level": 5,
+   "guild": "g_tusk_and_feather",
+   "archetype": "road_hunter",
+   "voice": "roleplay",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_orisenne",
+   "name": "Orisenne",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 6,
+   "guild": "g_five_hands",
+   "archetype": "road_hunter",
+   "voice": "plain",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_petra_holloway",
+   "name": "Petra Holloway",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 6,
+   "guild": "g_beacon_keepers",
+   "archetype": "road_hunter",
+   "voice": "helper",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_sunpetal",
+   "name": "Sunpetal",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_mage",
+   "level": 4,
+   "guild": "g_beacon_keepers",
+   "archetype": "road_hunter",
+   "voice": "keen",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_ashlily",
+   "name": "Ashlily",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_skirmisher",
+   "level": 5,
+   "guild": "g_spire_gazers",
+   "archetype": "sightseer",
+   "voice": "keen",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_nolantern",
+   "name": "Nolantern",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 5,
+   "guild": null,
+   "archetype": "sightseer",
+   "voice": "keen",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_rosalind",
+   "name": "Rosalind",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 5,
+   "guild": null,
+   "archetype": "sightseer",
+   "voice": "roleplay",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_silverfern",
+   "name": "Silverfern",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_mage",
+   "level": 7,
+   "guild": "g_spire_gazers",
+   "archetype": "sightseer",
+   "voice": "roleplay",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_vuuli",
+   "name": "Vuuli",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 5,
+   "guild": "g_spire_gazers",
+   "archetype": "sightseer",
+   "voice": "keen",
+   "mount": "mount_wyrmling",
+   "title": null
+  },
+  {
+   "id": "ai_brambleberry",
+   "name": "Brambleberry",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_mage",
+   "level": 5,
+   "guild": "g_sixth_chair_regulars",
+   "archetype": "square_regular",
+   "voice": "proper",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_dewlight",
+   "name": "Dewlight",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 10,
+   "guild": "g_five_hands",
+   "archetype": "square_regular",
+   "voice": "sleepy",
+   "mount": "mount_wyrmling",
+   "title": null
+  },
+  {
+   "id": "ai_hattie",
+   "name": "Hattie",
+   "race": "human",
+   "sex": "female",
+   "class": "cl_mage",
+   "level": 6,
+   "guild": "g_sixth_chair_regulars",
+   "archetype": "square_regular",
+   "voice": "shy",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_kurna",
+   "name": "Kurna",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 4,
+   "guild": null,
+   "archetype": "square_regular",
+   "voice": "sleepy",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_kyrren",
+   "name": "Kyrren",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_skirmisher",
+   "level": 3,
+   "guild": "g_sixth_chair_regulars",
+   "archetype": "square_regular",
+   "voice": "shy",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_moonless",
+   "name": "Moonless",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 6,
+   "guild": null,
+   "archetype": "square_regular",
+   "voice": "keen",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_nimmie",
+   "name": "Nimmie",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 3,
+   "guild": "g_tusk_and_feather",
+   "archetype": "square_regular",
+   "voice": "keen",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_piers",
+   "name": "Piers",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 5,
+   "guild": null,
+   "archetype": "square_regular",
+   "voice": "loud",
+   "mount": "mount_rift_strider",
+   "title": null
+  },
+  {
+   "id": "ai_ragda",
+   "name": "Ragda",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 5,
+   "guild": "g_five_hands",
+   "archetype": "square_regular",
+   "voice": "proper",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_thaevi",
+   "name": "Thaevi",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 7,
+   "guild": null,
+   "archetype": "square_regular",
+   "voice": "proper",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_tuskabella",
+   "name": "Tuskabella",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 4,
+   "guild": "g_sixth_chair_regulars",
+   "archetype": "square_regular",
+   "voice": "sleepy",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_twoleftboots",
+   "name": "Twoleftboots",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 4,
+   "guild": "g_five_hands",
+   "archetype": "square_regular",
+   "voice": "shy",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_umbrelle",
+   "name": "Umbrelle",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 7,
+   "guild": "g_sixth_chair_regulars",
+   "archetype": "square_regular",
+   "voice": "loud",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_xavrek",
+   "name": "Xavrek",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 4,
+   "guild": "g_sixth_chair_regulars",
+   "archetype": "square_regular",
+   "voice": "shy",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_alban",
+   "name": "Alban",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 7,
+   "guild": "g_five_hands",
+   "archetype": "tower_party",
+   "voice": "shy",
+   "mount": "mount_riding_horse",
+   "title": null
+  },
+  {
+   "id": "ai_ashgrin",
+   "name": "Ashgrin",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 9,
+   "guild": "g_five_hands",
+   "archetype": "tower_party",
+   "voice": "roleplay",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_boarhugger",
+   "name": "Boarhugger",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 7,
+   "guild": "g_beacon_keepers",
+   "archetype": "tower_party",
+   "voice": "helper",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_borug",
+   "name": "Borug",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 7,
+   "guild": "g_five_hands",
+   "archetype": "tower_party",
+   "voice": "keen",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_caerissa",
+   "name": "Caerissa",
+   "race": "light elf",
+   "sex": "female",
+   "class": "cl_mage",
+   "level": 9,
+   "guild": "g_beacon_keepers",
+   "archetype": "tower_party",
+   "voice": "roleplay",
+   "mount": "mount_white_stag",
+   "title": "t_friend_of_the_watch"
+  },
+  {
+   "id": "ai_granny_ordra",
+   "name": "Granny Ordra",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_mender",
+   "level": 7,
+   "guild": "g_beacon_keepers",
+   "archetype": "tower_party",
+   "voice": "roleplay",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_hukko",
+   "name": "Hukko",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 9,
+   "guild": "g_beacon_keepers",
+   "archetype": "tower_party",
+   "voice": "plain",
+   "mount": "mount_war_boar",
+   "title": "t_friend_of_the_watch"
+  },
+  {
+   "id": "ai_hurnak",
+   "name": "Hurnak",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 7,
+   "guild": "g_five_hands",
+   "archetype": "tower_party",
+   "voice": "shy",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_orzu",
+   "name": "Orzu",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 7,
+   "guild": "g_five_hands",
+   "archetype": "tower_party",
+   "voice": "proper",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_quietknife",
+   "name": "Quietknife",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 9,
+   "guild": "g_five_hands",
+   "archetype": "tower_party",
+   "voice": "roleplay",
+   "mount": "mount_rift_strider",
+   "title": "t_friend_of_the_watch"
+  },
+  {
+   "id": "ai_tailswish",
+   "name": "Tailswish",
+   "race": "draconid",
+   "sex": "female",
+   "class": "cl_knight",
+   "level": 9,
+   "guild": "g_beacon_keepers",
+   "archetype": "tower_party",
+   "voice": "plain",
+   "mount": "mount_wyrmling",
+   "title": "t_friend_of_the_watch"
+  },
+  {
+   "id": "ai_zeshi",
+   "name": "Zeshi",
+   "race": "dark elf",
+   "sex": "female",
+   "class": "cl_mage",
+   "level": 7,
+   "guild": "g_five_hands",
+   "archetype": "tower_party",
+   "voice": "proper",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_brenk",
+   "name": "Brenk",
+   "race": "orc",
+   "sex": "male",
+   "class": "cl_knight",
+   "level": 8,
+   "guild": "g_honest_scales",
+   "archetype": "trader",
+   "voice": "trader",
+   "mount": "mount_rift_strider",
+   "title": null
+  },
+  {
+   "id": "ai_dunstan",
+   "name": "Dunstan",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_mender",
+   "level": 5,
+   "guild": "g_honest_scales",
+   "archetype": "trader",
+   "voice": "dry",
+   "mount": "mount_rift_strider",
+   "title": null
+  },
+  {
+   "id": "ai_glimmerfoot",
+   "name": "Glimmerfoot",
+   "race": "light elf",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 5,
+   "guild": "g_honest_scales",
+   "archetype": "trader",
+   "voice": "trader",
+   "mount": "mount_white_stag",
+   "title": null
+  },
+  {
+   "id": "ai_gloamer",
+   "name": "Gloamer",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 4,
+   "guild": "g_honest_scales",
+   "archetype": "trader",
+   "voice": "trader",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_ironbraid",
+   "name": "Ironbraid",
+   "race": "orc",
+   "sex": "female",
+   "class": "cl_archer",
+   "level": 6,
+   "guild": "g_honest_scales",
+   "archetype": "trader",
+   "voice": "trader",
+   "mount": "mount_war_boar",
+   "title": null
+  },
+  {
+   "id": "ai_shadefoot",
+   "name": "Shadefoot",
+   "race": "dark elf",
+   "sex": "male",
+   "class": "cl_skirmisher",
+   "level": 5,
+   "guild": "g_honest_scales",
+   "archetype": "trader",
+   "voice": "dry",
+   "mount": "mount_dusk_lizard",
+   "title": null
+  },
+  {
+   "id": "ai_twohorns",
+   "name": "Twohorns",
+   "race": "draconid",
+   "sex": "male",
+   "class": "cl_mage",
+   "level": 4,
+   "guild": "g_honest_scales",
+   "archetype": "trader",
+   "voice": "dry",
+   "mount": "mount_rift_strider",
+   "title": null
+  },
+  {
+   "id": "ai_wilmot",
+   "name": "Wilmot",
+   "race": "human",
+   "sex": "male",
+   "class": "cl_archer",
+   "level": 10,
+   "guild": "g_honest_scales",
+   "archetype": "trader",
+   "voice": "trader",
+   "mount": "mount_riding_horse",
+   "title": null
+  }
+ ]
+}

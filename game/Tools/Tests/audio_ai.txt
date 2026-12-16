@@ -1,0 +1,32 @@
+# Sound, the AI players: those in earshot of the player's hero make steps and hoof falls, with a hard limit on
+# their voices; those further away make none. About 50 seconds on L_Dev with 40 AI players on the test routes.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_ai.txt [-Sound]
+# The air and the music are muted here: these recordings hold steps, hooves and interface sounds alone.
+0.9 BSAudioMute music 1
+0.9 BSAudioMute ambience 1
+1.0 BSAISpawn 40
+1.2 BSAITeleport pl_dawnglade_square 300 -300
+1.3 BSLook 150 -32
+1.3 BSAIZoom -8
+2.0 BSAudioReset
+8.0 BSAINear 3200
+8.1 BSAudioStatus
+12.0 shot audio_ai_01_square
+# Riders leave the square past the hero.
+13.5 BSAIRide 8
+14.0 BSAudioRecord 12
+20.0 BSAudioStatus
+26.5 BSAudioRecordStop audio_ai_square
+27.0 BSAINear 3200
+27.1 BSAudioStatus
+# Heroes walk and ride within 32 m: they are heard. The player stands: none of it is his.
+27.2 BSAudioExpect ai.hero.step 10 100000
+27.2 BSAudioExpect player.hero.step 0 0
+# A minute of everyone's day, then far from everybody: 30 m above the floor's far corner nobody is in earshot.
+28.0 BSAIFastForward 60
+29.0 BSTeleport -9500 -9500 3000 0
+29.5 BSAudioReset
+29.6 BSAINear 4000
+33.0 BSAudioExpect ai 0 0
+33.1 BSAudioStatus
+34.0 quit

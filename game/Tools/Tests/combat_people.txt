@@ -1,0 +1,39 @@
+# People as creatures, on the test level: do the Rimcutters and Foreman Brugga wear bodies (townsfolk on the heroes'
+# skeleton, the body "Humanoid"), stand, walk up, swing, take a blow and lie dead? Until 21 Nov 2026 they were plain
+# boxes. A level 8 knight fights three chiselers, then two lookouts, then the foreman at level 10.
+# What to read: BSCombatStatus says each body's mesh and its animation class ("ABP_HumanoidCreature_C (3 clips by
+# name, death held)"), never "a plain box"; the BSQuestFight lines; the pictures: people, upright, feet on the floor,
+# facing the hero when they fight, lying when dead. About 190 seconds of game time, 9 pictures
+# (Saved/Tests/combat_people_*.png).
+# Run: python Tools/run_batch.py --name people --test combat_people --timeout 600 --keep "BSCreatures|BSQuestFight|plain box|rror"
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.4 BSCombatClass cl_knight
+1.5 BSCombatLevel 8
+1.6 BSTeleport -6000 0 100 0
+1.8 BSAIZoom -3
+2.0 BSCombatCamp cr_rimcutter_chiseler 3 500 1300
+3.0 BSCombatStatus
+3.2 BSLook 0 -6
+5.0 shot combat_people_01_chiselers_at_their_camp
+5.4 BSQuestFight cr_rimcutter_chiseler 3 80 0 0
+10.0 shot combat_people_02_a_chiseler_comes
+14.0 shot combat_people_03_the_fight
+20.0 shot combat_people_04_the_fight_goes_on
+60.0 BSCombatStatus
+60.2 shot combat_people_05_chiselers_lie_dead
+61.0 BSCombatClear
+62.0 BSCombatCamp cr_rimcutter_lookout 2 400 1500
+63.0 BSCombatStatus
+65.0 shot combat_people_06_lookouts
+65.4 BSQuestFight cr_rimcutter_lookout 2 70 0 0
+72.0 shot combat_people_07_a_lookout_fights
+120.0 BSCombatClear
+120.4 BSCombatLevel 10
+121.0 BSCombatCamp cr_foreman_brugga 1 100 1200
+122.0 BSCombatStatus
+124.0 shot combat_people_08_foreman_brugga
+124.4 BSQuestFight cr_foreman_brugga 1 60 0 0
+132.0 shot combat_people_09_brugga_fights
+186.0 BSCombatStatus
+187.0 quit

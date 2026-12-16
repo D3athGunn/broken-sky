@@ -1,0 +1,269 @@
+{
+ "_about": [
+  "The sway's fit for bodies of their own (armour-001: the modular heroes). Written by Tools/Heroes/sway_rows.py from",
+  "assets/heroes/sway_fit.json: do not edit by hand. A body named by its mesh sways as the profile it is 'like' (sway.json),",
+  "with its own radius for the capsules named (centimetres), capsules of its own (more_capsules: a War Pig's tail under",
+  "the cloak, and his upper arms and forearms, which only the cloak keeps off) and the bone from which a chain's joints",
+  "keep off the body, and how far under level a cloak streams at full speed where a body's own differs from the",
+  "profile's (stream_under_deg: the root's and the tip's degrees)."
+ ],
+ "bodies": {
+  "SK_DarkElfMan": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {
+    "torso": 12.6
+   }
+  },
+  "SK_DarkElfWoman": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {}
+  },
+  "SK_DraconidMan": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {
+    "torso": 12.0
+   }
+  },
+  "SK_DraconidWoman": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {
+    "torso": 9.1
+   }
+  },
+  "SK_HumanMan": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {
+    "torso": 11.4
+   }
+  },
+  "SK_HumanWoman": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {
+    "pelvis": 10.1,
+    "torso": 8.5
+   }
+  },
+  "SK_LightElfMan": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {
+    "pelvis": 12.8,
+    "torso": 10.6
+   }
+  },
+  "SK_LightElfWoman": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {}
+  },
+  "SK_OrcMan": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {}
+  },
+  "SK_OrcWoman": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {
+    "torso": 11.4
+   }
+  },
+  "SK_WarPigMan": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {
+    "pelvis": 22.6
+   },
+   "more_capsules": [
+    {
+     "name": "tail",
+     "from": "Tail1",
+     "to": "Tail3",
+     "radius_cm": 6.0,
+     "over": true
+    },
+    {
+     "name": "left upper arm",
+     "from": "LeftArm",
+     "to": "LeftForeArm",
+     "radius_cm": 14.9,
+     "only": [
+      "cloak",
+      "cloak_left",
+      "cloak_right"
+     ],
+     "afoot": true
+    },
+    {
+     "name": "right upper arm",
+     "from": "RightArm",
+     "to": "RightForeArm",
+     "radius_cm": 14.9,
+     "only": [
+      "cloak",
+      "cloak_left",
+      "cloak_right"
+     ],
+     "afoot": true
+    },
+    {
+     "name": "left forearm",
+     "from": "LeftForeArm",
+     "to": "LeftHand",
+     "radius_cm": 11.8,
+     "only": [
+      "cloak",
+      "cloak_left",
+      "cloak_right"
+     ],
+     "afoot": true
+    },
+    {
+     "name": "right forearm",
+     "from": "RightForeArm",
+     "to": "RightHand",
+     "radius_cm": 11.9,
+     "only": [
+      "cloak",
+      "cloak_left",
+      "cloak_right"
+     ],
+     "afoot": true
+    }
+   ]
+  },
+  "SK_WarPigWoman": {
+   "like": "Hero",
+   "collide_from": {
+    "cloak": "Cloak2",
+    "cloak_left": "LeftCloak2",
+    "cloak_right": "RightCloak2"
+   },
+   "capsules": {
+    "torso": 12.5,
+    "pelvis": 17.9
+   },
+   "more_capsules": [
+    {
+     "name": "tail",
+     "from": "Tail1",
+     "to": "Tail3",
+     "radius_cm": 6.0,
+     "over": true
+    },
+    {
+     "name": "left upper arm",
+     "from": "LeftArm",
+     "to": "LeftForeArm",
+     "radius_cm": 15.4,
+     "only": [
+      "cloak",
+      "cloak_left",
+      "cloak_right"
+     ],
+     "afoot": true
+    },
+    {
+     "name": "right upper arm",
+     "from": "RightArm",
+     "to": "RightForeArm",
+     "radius_cm": 15.1,
+     "only": [
+      "cloak",
+      "cloak_left",
+      "cloak_right"
+     ],
+     "afoot": true
+    },
+    {
+     "name": "left forearm",
+     "from": "LeftForeArm",
+     "to": "LeftHand",
+     "radius_cm": 11.6,
+     "only": [
+      "cloak",
+      "cloak_left",
+      "cloak_right"
+     ],
+     "afoot": true
+    },
+    {
+     "name": "right forearm",
+     "from": "RightForeArm",
+     "to": "RightHand",
+     "radius_cm": 11.9,
+     "only": [
+      "cloak",
+      "cloak_left",
+      "cloak_right"
+     ],
+     "afoot": true
+    }
+   ],
+   "stream_under_deg": {
+    "cloak": [
+     30,
+     20
+    ],
+    "cloak_left": [
+     30,
+     20
+    ],
+    "cloak_right": [
+     30,
+     20
+    ]
+   }
+  }
+ }
+}

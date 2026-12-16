@@ -1,0 +1,219 @@
+# The Niagara effects of the archer's four skills, as film strips: a picture every thirtieth of a second (written by Tools/VFX/make_look_test.py).
+# Each skill as in the capture list's shot: the Riftway road, the same boars, the camera behind the hero.
+# What to keep: BSVfxNiagara lines, Effects: Niagara lines, every Error. Pictures: Saved/Tests/vfx_film_archer_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name vfxlook --test vfx_film_archer --zone --timeout 900 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSDev goto -60000 34500 180
+3.90 BSVfxNiagara
+# quick_shot
+4.00 BSSlomo 1
+4.10 BSCombatWatchOff
+4.20 BSCombatEscape
+4.30 BSCombatClear
+4.40 BSCombatClass cl_archer
+4.50 BSBody human m cl_archer
+4.60 BSCombatLevel 10
+4.70 BSCombatHealth 999
+4.90 BSDev goto -60000 34500 180
+6.90 BSStop
+7.00 BSCombatSpawn cr_furrow_boar 2000 0
+8.00 BSCombatTargetNearest cr_furrow_boar 3000
+8.10 BSCombatFaceTarget
+8.40 BSLook 165 -14
+8.80 BSSlomo 0.04
+8.82 BSCombatUse 1
+8.820 shot vfx_film_archer_1_quick_shot_01_000
+8.853 shot vfx_film_archer_1_quick_shot_02_003
+8.887 shot vfx_film_archer_1_quick_shot_03_007
+8.920 shot vfx_film_archer_1_quick_shot_04_010
+8.953 shot vfx_film_archer_1_quick_shot_05_013
+8.987 shot vfx_film_archer_1_quick_shot_06_017
+9.020 shot vfx_film_archer_1_quick_shot_07_020
+9.053 shot vfx_film_archer_1_quick_shot_08_023
+9.087 shot vfx_film_archer_1_quick_shot_09_027
+9.120 shot vfx_film_archer_1_quick_shot_10_030
+9.153 shot vfx_film_archer_1_quick_shot_11_033
+9.187 shot vfx_film_archer_1_quick_shot_12_037
+9.220 shot vfx_film_archer_1_quick_shot_13_040
+9.253 shot vfx_film_archer_1_quick_shot_14_043
+9.287 shot vfx_film_archer_1_quick_shot_15_047
+9.320 shot vfx_film_archer_1_quick_shot_16_050
+9.353 shot vfx_film_archer_1_quick_shot_17_053
+9.387 shot vfx_film_archer_1_quick_shot_18_057
+9.420 shot vfx_film_archer_1_quick_shot_19_060
+9.453 shot vfx_film_archer_1_quick_shot_20_063
+9.487 shot vfx_film_archer_1_quick_shot_21_067
+9.520 shot vfx_film_archer_1_quick_shot_22_070
+9.553 shot vfx_film_archer_1_quick_shot_23_073
+9.587 shot vfx_film_archer_1_quick_shot_24_077
+9.620 shot vfx_film_archer_1_quick_shot_25_080
+9.653 shot vfx_film_archer_1_quick_shot_26_083
+9.687 shot vfx_film_archer_1_quick_shot_27_087
+9.720 shot vfx_film_archer_1_quick_shot_28_090
+9.753 shot vfx_film_archer_1_quick_shot_29_093
+9.787 shot vfx_film_archer_1_quick_shot_30_097
+9.820 shot vfx_film_archer_1_quick_shot_31_100
+9.90 BSSlomo 1
+10.20 BSVfxNiagara
+# drawn_shot
+10.30 BSSlomo 1
+10.40 BSCombatWatchOff
+10.50 BSCombatEscape
+10.60 BSCombatClear
+10.70 BSCombatClass cl_archer
+10.80 BSBody human m cl_archer
+10.90 BSCombatLevel 10
+11.00 BSCombatHealth 999
+11.20 BSDev goto -60000 34500 180
+13.20 BSStop
+13.30 BSCombatSpawn cr_furrow_boar 2000 0
+14.30 BSCombatTargetNearest cr_furrow_boar 3000
+14.40 BSCombatFaceTarget
+14.70 BSLook 165 -14
+15.10 BSSlomo 0.04
+15.12 BSCombatUse 2
+16.220 shot vfx_film_archer_2_drawn_shot_01_110
+16.253 shot vfx_film_archer_2_drawn_shot_02_113
+16.287 shot vfx_film_archer_2_drawn_shot_03_117
+16.320 shot vfx_film_archer_2_drawn_shot_04_120
+16.353 shot vfx_film_archer_2_drawn_shot_05_123
+16.387 shot vfx_film_archer_2_drawn_shot_06_127
+16.420 shot vfx_film_archer_2_drawn_shot_07_130
+16.453 shot vfx_film_archer_2_drawn_shot_08_133
+16.487 shot vfx_film_archer_2_drawn_shot_09_137
+16.520 shot vfx_film_archer_2_drawn_shot_10_140
+16.553 shot vfx_film_archer_2_drawn_shot_11_143
+16.587 shot vfx_film_archer_2_drawn_shot_12_147
+16.620 shot vfx_film_archer_2_drawn_shot_13_150
+16.653 shot vfx_film_archer_2_drawn_shot_14_153
+16.687 shot vfx_film_archer_2_drawn_shot_15_157
+16.720 shot vfx_film_archer_2_drawn_shot_16_160
+16.753 shot vfx_film_archer_2_drawn_shot_17_163
+16.787 shot vfx_film_archer_2_drawn_shot_18_167
+16.820 shot vfx_film_archer_2_drawn_shot_19_170
+16.853 shot vfx_film_archer_2_drawn_shot_20_173
+16.887 shot vfx_film_archer_2_drawn_shot_21_177
+16.920 shot vfx_film_archer_2_drawn_shot_22_180
+16.953 shot vfx_film_archer_2_drawn_shot_23_183
+16.987 shot vfx_film_archer_2_drawn_shot_24_187
+17.020 shot vfx_film_archer_2_drawn_shot_25_190
+17.053 shot vfx_film_archer_2_drawn_shot_26_193
+17.087 shot vfx_film_archer_2_drawn_shot_27_197
+17.120 shot vfx_film_archer_2_drawn_shot_28_200
+17.153 shot vfx_film_archer_2_drawn_shot_29_203
+17.187 shot vfx_film_archer_2_drawn_shot_30_207
+17.220 shot vfx_film_archer_2_drawn_shot_31_210
+17.253 shot vfx_film_archer_2_drawn_shot_32_213
+17.287 shot vfx_film_archer_2_drawn_shot_33_217
+17.320 shot vfx_film_archer_2_drawn_shot_34_220
+17.353 shot vfx_film_archer_2_drawn_shot_35_223
+17.387 shot vfx_film_archer_2_drawn_shot_36_227
+17.420 shot vfx_film_archer_2_drawn_shot_37_230
+17.50 BSSlomo 1
+17.80 BSVfxNiagara
+# splitting_volley
+17.90 BSSlomo 1
+18.00 BSCombatWatchOff
+18.10 BSCombatEscape
+18.20 BSCombatClear
+18.30 BSCombatClass cl_archer
+18.40 BSBody human m cl_archer
+18.50 BSCombatLevel 10
+18.60 BSCombatHealth 999
+18.80 BSDev goto -60000 34500 180
+20.80 BSStop
+20.90 BSCombatSpawn cr_furrow_boar 1200 -300
+21.00 BSCombatSpawn cr_furrow_boar 1200 0
+21.10 BSCombatSpawn cr_furrow_boar 1200 300
+22.10 BSCombatTargetNearest cr_furrow_boar 3000
+22.20 BSCombatFaceTarget
+22.50 BSLook 165 -14
+22.90 BSSlomo 0.04
+22.92 BSCombatUse 3
+22.920 shot vfx_film_archer_3_splitting_volley_01_000
+22.953 shot vfx_film_archer_3_splitting_volley_02_003
+22.987 shot vfx_film_archer_3_splitting_volley_03_007
+23.020 shot vfx_film_archer_3_splitting_volley_04_010
+23.053 shot vfx_film_archer_3_splitting_volley_05_013
+23.087 shot vfx_film_archer_3_splitting_volley_06_017
+23.120 shot vfx_film_archer_3_splitting_volley_07_020
+23.153 shot vfx_film_archer_3_splitting_volley_08_023
+23.187 shot vfx_film_archer_3_splitting_volley_09_027
+23.220 shot vfx_film_archer_3_splitting_volley_10_030
+23.253 shot vfx_film_archer_3_splitting_volley_11_033
+23.287 shot vfx_film_archer_3_splitting_volley_12_037
+23.320 shot vfx_film_archer_3_splitting_volley_13_040
+23.353 shot vfx_film_archer_3_splitting_volley_14_043
+23.387 shot vfx_film_archer_3_splitting_volley_15_047
+23.420 shot vfx_film_archer_3_splitting_volley_16_050
+23.453 shot vfx_film_archer_3_splitting_volley_17_053
+23.487 shot vfx_film_archer_3_splitting_volley_18_057
+23.520 shot vfx_film_archer_3_splitting_volley_19_060
+23.553 shot vfx_film_archer_3_splitting_volley_20_063
+23.587 shot vfx_film_archer_3_splitting_volley_21_067
+23.620 shot vfx_film_archer_3_splitting_volley_22_070
+23.653 shot vfx_film_archer_3_splitting_volley_23_073
+23.687 shot vfx_film_archer_3_splitting_volley_24_077
+23.720 shot vfx_film_archer_3_splitting_volley_25_080
+23.753 shot vfx_film_archer_3_splitting_volley_26_083
+23.787 shot vfx_film_archer_3_splitting_volley_27_087
+23.820 shot vfx_film_archer_3_splitting_volley_28_090
+23.853 shot vfx_film_archer_3_splitting_volley_29_093
+23.887 shot vfx_film_archer_3_splitting_volley_30_097
+23.920 shot vfx_film_archer_3_splitting_volley_31_100
+24.00 BSSlomo 1
+24.30 BSVfxNiagara
+# leap_back
+24.40 BSSlomo 1
+24.50 BSCombatWatchOff
+24.60 BSCombatEscape
+24.70 BSCombatClear
+24.80 BSCombatClass cl_archer
+24.90 BSBody human m cl_archer
+25.00 BSCombatLevel 10
+25.10 BSCombatHealth 999
+25.30 BSDev goto -60000 34500 180
+27.30 BSStop
+27.40 BSCombatSpawn cr_furrow_boar 250 0
+28.40 BSCombatTargetNearest cr_furrow_boar 3000
+28.50 BSCombatFaceTarget
+28.80 BSLook 165 -14
+29.20 BSSlomo 0.04
+29.22 BSCombatUse 4
+29.220 shot vfx_film_archer_4_leap_back_01_000
+29.253 shot vfx_film_archer_4_leap_back_02_003
+29.287 shot vfx_film_archer_4_leap_back_03_007
+29.320 shot vfx_film_archer_4_leap_back_04_010
+29.353 shot vfx_film_archer_4_leap_back_05_013
+29.387 shot vfx_film_archer_4_leap_back_06_017
+29.420 shot vfx_film_archer_4_leap_back_07_020
+29.453 shot vfx_film_archer_4_leap_back_08_023
+29.487 shot vfx_film_archer_4_leap_back_09_027
+29.520 shot vfx_film_archer_4_leap_back_10_030
+29.553 shot vfx_film_archer_4_leap_back_11_033
+29.587 shot vfx_film_archer_4_leap_back_12_037
+29.620 shot vfx_film_archer_4_leap_back_13_040
+29.653 shot vfx_film_archer_4_leap_back_14_043
+29.687 shot vfx_film_archer_4_leap_back_15_047
+29.720 shot vfx_film_archer_4_leap_back_16_050
+29.753 shot vfx_film_archer_4_leap_back_17_053
+29.787 shot vfx_film_archer_4_leap_back_18_057
+29.820 shot vfx_film_archer_4_leap_back_19_060
+29.853 shot vfx_film_archer_4_leap_back_20_063
+29.887 shot vfx_film_archer_4_leap_back_21_067
+29.920 shot vfx_film_archer_4_leap_back_22_070
+29.953 shot vfx_film_archer_4_leap_back_23_073
+29.987 shot vfx_film_archer_4_leap_back_24_077
+30.020 shot vfx_film_archer_4_leap_back_25_080
+30.053 shot vfx_film_archer_4_leap_back_26_083
+30.087 shot vfx_film_archer_4_leap_back_27_087
+30.120 shot vfx_film_archer_4_leap_back_28_090
+30.153 shot vfx_film_archer_4_leap_back_29_093
+30.187 shot vfx_film_archer_4_leap_back_30_097
+30.220 shot vfx_film_archer_4_leap_back_31_100
+30.30 BSSlomo 1
+30.60 BSVfxNiagara
+31.10 quit

@@ -1,0 +1,243 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+1.7 BSUIDebug 1
+1.8 BSCombatLog 1
+1.9 BSQuestDone the_reeves_welcome
+2.0 BSQuestDone know_your_neighbours
+2.1 BSQuestDone supper_round
+2.3 BSCombatLevel 3
+2.7 BSQuestExpectShown a_mount_of_your_own available
+2.8 BSQuestExpectShown word_for_highcrown unavailable
+2.9 BSQuestExpectShown thin_the_rim available
+3.0 BSQuestExpectShown the_dark_beacon unavailable
+3.1 BSQuestExpectShown lamps_on_the_skysteps unavailable
+# A Mount of Your Own: sweetgrass, the paddock gate, the lap. Each step's tracker shown.
+3.9 BSNpcGoto oswin 800
+6.1 BSNpcWalkTo oswin 250
+9.4 BSNpcTalk oswin
+10.4 BSQuestExpectShown a_mount_of_your_own available
+10.5 BSQuestExpectSaid oswin a_mount_of_your_own offer
+11.1 BSQuestYes
+11.5 BSQuestExpect a_mount_of_your_own active
+12.1 BSQuestExpectShown a_mount_of_your_own active
+12.2 BSUIState
+13.0 BSNpcGoto oswin 800
+15.2 BSNpcWalkTo oswin 250
+18.5 BSNpcTalk oswin
+19.5 BSQuestExpectShown a_mount_of_your_own active
+19.6 BSQuestExpectSaid oswin a_mount_of_your_own progress
+20.0 BSNpcBye 0
+20.6 BSUITarget none
+20.8 BSQuestGoto ob_sweetgrass 1 120 0
+22.8 BSQuestUse
+23.4 BSUITarget none
+23.6 BSQuestGoto ob_sweetgrass 2 120 0
+25.6 BSQuestUse
+26.2 BSUITarget none
+26.4 BSQuestGoto ob_sweetgrass 3 120 0
+28.4 BSQuestUse
+29.0 BSUITarget none
+29.2 BSQuestGoto ob_sweetgrass 4 120 0
+31.2 BSQuestUse
+31.6 BSQuestExpectItem it_sweetgrass_bundle 4
+31.8 BSQuestExpectShown a_mount_of_your_own active
+32.4 BSUITarget none
+32.6 BSQuestGoto ob_paddock_gate 1 150 90
+34.6 BSQuestUse
+35.4 BSQuestChoose 2
+35.8 BSQuestExpectMount WhiteStag
+36.0 BSQuestExpectShown a_mount_of_your_own active
+36.4 BSQuestGoto ob_ride_post 1 800 0
+38.6 BSUIKey H
+42.2 BSQuestWalkXY -116624 48664 100 40
+48.2 BSQuestExpectCount a_mount_of_your_own o3 1
+48.3 BSQuestExpectShown a_mount_of_your_own active
+48.7 BSQuestWalkXY -97453 43847 100 40
+68.7 BSQuestExpectCount a_mount_of_your_own o3 2
+69.1 BSQuestWalkXY -97739 25877 100 40
+87.1 BSQuestExpectCount a_mount_of_your_own o3 3
+87.5 BSQuestWalkXY -116910 19868 100 40
+107.5 BSQuestExpectCount a_mount_of_your_own o3 4
+107.9 BSQuestWalkXY -131789 36464 100 40
+129.9 BSQuestExpectCount a_mount_of_your_own o3 5
+130.3 BSQuestWalkXY -116624 48664 100 40
+150.3 BSQuestExpectCount a_mount_of_your_own o4 1
+150.5 BSQuestExpectShown a_mount_of_your_own ready
+150.9 BSDismount
+151.7 BSNpcGoto oswin 800
+153.9 BSNpcWalkTo oswin 250
+157.1 BSNpcTalk oswin
+158.1 BSQuestExpectShown a_mount_of_your_own ready
+158.2 BSQuestExpectSaid oswin a_mount_of_your_own completion
+158.8 BSQuestYes
+159.2 BSQuestExpect a_mount_of_your_own done
+159.8 BSQuestExpectShown a_mount_of_your_own done
+159.9 BSQuestExpectSilver 0
+160.0 BSQuestExpectItem it_oswins_whistle 1
+160.1 BSUIState
+# Word for Highcrown: Maera's letter (Know Your Neighbours and the mount done).
+160.2 BSQuestDone a_mount_of_your_own
+161.0 BSNpcGoto maera 800
+163.2 BSNpcWalkTo maera 250
+166.5 BSNpcTalk maera
+167.5 BSQuestExpectShown word_for_highcrown available
+167.6 BSQuestExpectSaid maera word_for_highcrown offer
+168.2 BSQuestYes
+168.6 BSQuestExpect word_for_highcrown active
+169.2 BSQuestExpectShown word_for_highcrown active
+169.3 BSUIState
+169.4 BSQuestExpectItem it_reeves_letter 1
+# The Long Look: Ysren's crate to Ilyra, three sights.
+170.2 BSNpcGoto ysren 800
+172.4 BSNpcWalkTo ysren 250
+175.7 BSNpcTalk ysren
+176.7 BSQuestExpectShown the_long_look available
+176.8 BSQuestExpectSaid ysren the_long_look offer
+177.4 BSQuestYes
+177.8 BSQuestExpect the_long_look active
+178.4 BSQuestExpectShown the_long_look active
+178.5 BSUIState
+179.3 BSNpcGoto ilyra 800
+181.5 BSNpcWalkTo ilyra 250
+184.8 BSNpcTalk ilyra
+185.6 BSQuestExpectCount the_long_look o1 1
+185.7 BSQuestExpectShown the_long_look active
+186.1 BSNpcBye 0
+186.7 BSUITarget none
+186.9 BSQuestGoto ob_spyglass 1 110 0
+188.9 BSQuestUse
+189.9 BSSpyglassExpect open 1
+190.3 BSSpyglassAim beacon 0 0
+192.1 BSSpyglassExpect found.beacon 1
+192.5 BSSpyglassAim fall 0 0
+194.3 BSSpyglassExpect found.fall 1
+194.7 BSSpyglassAim spire 0 0
+196.5 BSSpyglassExpect found.spire 1
+196.8 BSUIKey Escape
+197.4 BSSpyglassExpect open 0
+197.6 BSQuestExpectShown the_long_look ready
+198.4 BSNpcGoto ilyra 800
+200.6 BSNpcWalkTo ilyra 250
+203.9 BSNpcTalk ilyra
+204.9 BSQuestExpectShown the_long_look ready
+205.0 BSQuestExpectSaid ilyra the_long_look completion
+205.6 BSQuestYes
+206.0 BSQuestExpect the_long_look done
+206.6 BSQuestExpectShown the_long_look done
+206.7 BSQuestExpectSilver 0
+206.8 BSQuestExpectItem it_ilyras_spare_lens 1
+206.9 BSUIState
+# Thin the Rim and The Dark Beacon in the log at once: a wyrmling counts only for the first, a Rimcutter only for
+# the second. The Beacon's Rimcutters and Foreman Brugga are played by quests_zone_beacon_a and _b: here counted.
+207.0 BSQuestDone the_long_look
+207.2 BSCombatLevel 5
+207.6 BSQuestExpectShown the_dark_beacon available
+208.4 BSNpcGoto rugan 800
+210.6 BSNpcWalkTo rugan 250
+213.8 BSNpcTalk rugan
+214.8 BSQuestExpectShown thin_the_rim available
+214.9 BSQuestExpectSaid rugan thin_the_rim offer
+215.5 BSQuestYes
+215.9 BSQuestExpect thin_the_rim active
+216.5 BSQuestExpectShown thin_the_rim active
+216.6 BSUIState
+217.4 BSNpcGoto corin 800
+219.6 BSNpcWalkTo corin 250
+222.9 BSNpcTalk corin
+223.9 BSQuestExpectCount word_for_highcrown o1 1
+224.0 BSQuestExpectShown word_for_highcrown active
+224.4 BSNpcBye 0
+225.2 BSNpcGoto corin 800
+227.4 BSNpcWalkTo corin 250
+230.7 BSNpcTalk corin
+231.7 BSQuestExpectShown the_dark_beacon available
+231.8 BSQuestExpectSaid corin the_dark_beacon offer
+232.1 shot quests_comb_road_01_corin_offers
+232.7 BSQuestYes
+233.1 BSQuestExpect the_dark_beacon active
+233.7 BSQuestExpectShown the_dark_beacon active
+233.8 BSUIState
+234.0 BSAITeleportXY -45600 38400
+235.2 BSQuestFight cr_cliff_wyrmling 2 120 -40000 40500
+335.2 BSQuestExpectCount thin_the_rim o1 2
+335.3 BSQuestExpectCount the_dark_beacon o1 0
+335.4 BSQuestExpectShown thin_the_rim active
+335.5 BSQuestExpectShown the_dark_beacon active
+335.9 BSQuestCount the_dark_beacon o1 6
+336.1 BSQuestExpectCount thin_the_rim o1 2
+336.3 BSQuestGive it_beacon_lens 1
+336.5 BSQuestCount the_dark_beacon o2 1
+336.9 BSQuestExpectShown the_dark_beacon active
+337.1 BSQuestFight cr_cliff_wyrmling 4 150 -40000 40500
+477.1 BSQuestExpect thin_the_rim ready
+477.2 BSQuestExpectShown thin_the_rim ready
+477.4 BSCombatEscape
+478.2 BSNpcGoto rugan 800
+480.4 BSNpcWalkTo rugan 250
+483.7 BSNpcTalk rugan
+484.7 BSQuestExpectShown thin_the_rim ready
+484.8 BSQuestExpectSaid rugan thin_the_rim completion
+485.4 BSQuestYes
+485.8 BSQuestExpect thin_the_rim done
+486.4 BSQuestExpectShown thin_the_rim done
+486.5 BSQuestExpectSilver 10
+486.6 BSQuestExpectItem it_wyrmscale_gloves 1
+486.7 BSQuestExpectItem it_rimside_tea 2
+486.8 BSUIState
+# The brazier: dark until he lights it; the beacon's world after the hand-in (Corin's greeting, the world state).
+487.2 BSQuestExpectWorld beacon_lit 0
+# The deck inside the tower's breach, up its stair (the stair itself is walked by quests_zone_beacon_a and _b).
+487.3 BSQuestDone thin_the_rim
+487.7 BSTeleport 1340 23489 7850 0
+489.3 BSWhere
+489.5 BSQuestExpectReach ob_beacon_brazier 1
+489.7 BSQuestExpectFire ob_beacon_brazier 0
+489.9 BSLook 0 -10
+490.5 shot quests_comb_road_02_the_brazier_dark_from_the_deck
+490.9 BSQuestUse
+491.9 BSQuestExpectFire ob_beacon_brazier 1
+493.3 shot quests_comb_road_03_the_beacon_lit
+493.5 BSQuestExpectShown the_dark_beacon ready
+494.3 BSNpcGoto corin 800
+496.5 BSNpcWalkTo corin 250
+499.8 BSNpcTalk corin
+500.8 BSQuestExpectShown the_dark_beacon ready
+500.9 BSQuestExpectSaid corin the_dark_beacon completion
+501.2 shot quests_comb_road_04_corin_hand_in
+501.8 BSQuestYes
+502.2 BSQuestExpect the_dark_beacon done
+502.8 BSQuestExpectShown the_dark_beacon done
+502.9 BSQuestExpectSilver 35
+503.0 BSQuestExpectItem it_emberwing_blade 1
+503.1 BSQuestExpectItem it_beacon_lens 0
+503.2 BSUIState
+503.3 BSQuestExpectTitles 2
+503.4 BSQuestExpectWorld beacon_lit 1
+503.5 BSQuestExpectWorld beacon_dark 0
+503.6 BSQuestDone the_dark_beacon
+504.4 BSNpcGoto corin 800
+506.6 BSNpcWalkTo corin 250
+509.8 BSNpcTalk corin
+510.8 BSQuestExpectSaid corin the_dark_beacon greeting
+511.2 BSNpcBye 0
+# Word for Highcrown delivered to Vaenor at the West Gate: First Wind is to be had.
+512.0 BSNpcGoto vaenor 800
+514.2 BSNpcWalkTo vaenor 250
+517.5 BSNpcTalk vaenor
+518.5 BSQuestExpectShown word_for_highcrown ready
+519.5 BSQuestExpectShown word_for_highcrown ready
+519.6 BSQuestExpectSaid vaenor word_for_highcrown completion
+520.2 BSQuestYes
+520.6 BSQuestExpect word_for_highcrown done
+521.2 BSQuestExpectShown word_for_highcrown done
+521.3 BSQuestExpectSilver 55
+521.4 BSQuestExpectItem it_roadwardens_cloak 1
+521.5 BSQuestExpectItem it_reeves_letter 0
+521.6 BSUIState
+521.8 BSQuestExpectShown first_wind available
+522.4 BSQuestStatus 1
+522.5 BSUIState
+522.9 quit

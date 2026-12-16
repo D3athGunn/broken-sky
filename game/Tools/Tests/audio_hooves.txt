@@ -1,0 +1,56 @@
+# Sound, the mount: it appears, he gets on, hoof falls at a walk, a trot and a gallop from the stride's phase and
+# the hoof-down times of each gait (mount_clips.json), a jump's landing, getting off. About 34 seconds on L_Dev.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_hooves.txt            counted only (-nosound)
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_hooves.txt -Sound     the same, and Saved/Audio/audio_hooves_gallop.wav
+# Then: python Tools/Audio/measure_wav.py Saved/Audio/audio_hooves_gallop.wav --onsets --expect-sound
+#
+# The numbers (riding horse): a walk at 0.15 of the stick is 172 cm/s over a stride of 153 cm: 4.5 falls a second.
+# A trot at 0.37 is 425 cm/s over 252 cm: 6.7 falls a second, in pairs (3.4 sounds). A gallop is 1150 cm/s over
+# 575 cm: 8 falls a second, each hoof by itself.
+# The air and the music are muted here: these recordings hold steps, hooves and interface sounds alone.
+0.9 BSAudioMute music 1
+0.9 BSAudioMute ambience 1
+1.0 BSTeleport -8000 -3000 100 0
+1.2 BSLook 0 -18
+1.5 BSAudioReset
+1.6 BSMount RidingHorse
+4.0 BSAudioExpect player.mount.appear 1 1
+4.0 BSAudioExpect player.mount.get_on 1 1
+4.0 BSAudioExpect player.mount.step 0 0
+4.1 BSAudioReset
+# a walk, 6 s
+4.2 BSDrive 0.15 0 0 6
+10.4 BSAudioStatus
+10.5 BSAudioExpect falls.player.walk 23 30
+10.5 BSAudioExpect player.mount.step.dirt.walk 23 30
+10.5 BSAudioExpect player.mount.step.dirt.gallop 0 0
+# a trot, 5 s: two hooves land together, so half as many sounds as falls
+11.5 BSAudioReset
+11.6 BSDrive 0.37 0 0 5
+16.8 BSAudioStatus
+16.9 BSAudioExpect falls.player.walk 30 38
+16.9 BSAudioExpect player.mount.step.dirt.walk 15 20
+# a gallop, 5 s
+17.5 BSAudioReset
+17.6 BSAudioRecord 6
+17.7 BSDrive 1 0 0 5
+23.3 BSAudioRecordStop audio_hooves_gallop
+23.4 BSWhere
+23.5 BSAudioStatus
+23.6 BSAudioExpect falls.player.gallop 34 42
+23.6 BSAudioExpect player.mount.step.dirt.gallop 30 42
+# standing: nothing
+24.5 BSAudioReset
+26.5 BSAudioExpect player.mount.step 0 0
+# a jump from standing: the front hooves, then the hind ones (two sounds, four falls)
+26.6 BSJump
+27.0 shot audio_hooves_01_jump
+28.6 BSAudioExpect falls.player.gallop 4 4
+28.6 BSAudioExpect player.mount.step.dirt.gallop 2 2
+# getting off
+29.0 BSAudioReset
+29.1 BSDismount
+32.0 BSAudioExpect player.mount.get_off 1 1
+32.1 BSWhere
+32.2 BSAudioStatus
+33.0 quit

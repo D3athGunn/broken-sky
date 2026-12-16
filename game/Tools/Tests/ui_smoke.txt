@@ -1,0 +1,117 @@
+# The interface, end to end, on the test level: the HUD's frame, the banner of a place, name plates, the chat
+# window with every channel, typing through the real keys, a target by a click on a name plate, the cast bar,
+# floating numbers, the mount button by a click, the interface scale, and the HUD with no kit at all.
+# About 47 seconds of game time. Every picture is Saved/Tests/ui_smoke_*.png. A picture is taken at the end of
+# its frame, and a slow frame runs every command that fell due in it: nothing that changes the picture comes
+# sooner than 0.8 s after a shot.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/ui_smoke.txt                    (1280 x 720)
+#      pwsh -File Tools/run_game.ps1 -Test Tools/Tests/ui_smoke.txt -Width 1920 -Height 1080
+0.5 BSUIScale 1.0
+# Since 30 Nov 2026 riding is A Mount of Your Own's: this test rides as a player without the quest, by the test's switch.
+0.6 BSQuestRiding 1
+1.0 BSUIState
+1.5 shot ui_smoke_01_frame
+# People, and the place they stand in: the banner comes up when the hero arrives.
+2.4 BSAISpawn 50
+2.6 BSAITeleport pl_five_hands_fountain 450 -350
+2.7 BSLook 140 -22
+4.0 shot ui_smoke_02_banner
+# The chat: one line of every channel, then the player's own lines through the same path as the keyboard's Enter.
+7.0 BSUIPost zone Corin: Anyone for the Riftway?
+7.1 BSUIPost guild Ilyra: On my way.
+7.2 BSUIPost party Corin: Meet at the stable.
+7.3 BSUIPost whisper Vaenor: Meet me at the mill.
+7.4 BSUIPost say Maera: Welcome to Dawnglade.
+7.5 BSUIPost system x: Ilyra has come online.
+7.6 BSUIPost emote x: Corin waves at you.
+7.8 shot ui_smoke_02b_channels
+8.6 BSUISay /z looking for two more for the watchtower
+8.7 BSUISay /wave
+8.8 BSUISay /nonsense
+# Off the happy path: a whisper to someone who is not there, a target nobody has.
+8.9 BSUISay /w Nobody are you there
+8.95 BSUITarget Nobody
+9.0 BSUISay /s hello everyone
+# A target, by a click on the nearest name plate.
+9.4 BSUIClickPlate nearest
+9.8 BSUIState
+10.2 shot ui_smoke_03_chat_target
+# Typing: Enter opens the line, "/g " chooses the guild channel as it is typed, Enter sends (no guild: a red line).
+11.0 BSUIKey Enter
+11.2 BSUIType /g hello guild
+11.7 BSUIState
+12.0 shot ui_smoke_04_typing
+12.8 BSUIKey Enter
+13.1 BSUIKey Enter
+13.3 BSUIType /s that was the wrong channel
+13.7 BSUIKey Enter
+# The parts combat drives, by hand (Tools/Tests/ui_combat.txt has them from combat itself): icons in the slots
+# combat leaves empty (it fills 1 to 4 with the class's skills), a cast, numbers, a loss of health, the red line.
+14.0 BSUISlot 6 icon_skill_volley 0 0 0
+14.0 BSUISlot 7 icon_skill_blink 7 12 0
+14.0 BSUISlot 8 icon_skill_ward 0.6 1 0
+14.0 BSUISlot 9 icon_item_potion_red 0 0 3
+14.2 BSUICast 4 Aimed Shot
+15.0 BSUIHit 128 dealt target
+15.1 BSUIHit 312 crit target
+15.2 BSUIHit 64 taken player
+15.3 BSUIHit 90 heal player
+15.35 BSUIHit 0 miss target
+15.4 BSUIVitals 0.55 0.4
+15.4 BSUIError Not enough focus
+15.5 shot ui_smoke_05_combat
+16.5 BSUICastStop 1
+16.7 shot ui_smoke_06_interrupted
+17.6 BSUIVitals -1 -1
+17.7 BSUITab combat
+17.8 BSUICombatLine chat.say Your Strike hits Furrow Boar for 128.
+17.9 BSUICombatLine chat.loot You receive: Bread x2.
+18.5 shot ui_smoke_07_combat_tab
+19.4 BSUITab general
+# The mount: a click on its button, as the mouse would do it; H does the same in the controller.
+19.8 BSUIClick mountbar 0.28 0.5
+22.3 BSWhere
+22.8 shot ui_smoke_08_mounted
+23.7 BSUIClick mountbar 0.28 0.5
+25.7 BSWhere
+# A click on the world is not the HUD's.
+25.9 BSUIClick screen 0.5 0.4
+# The player's interface scale, largest and smallest.
+26.2 BSUIScale 1.3
+27.2 BSUIState
+27.7 shot ui_smoke_09_scale_130
+28.6 BSUIScale 0.8
+29.9 shot ui_smoke_10_scale_080
+30.8 BSUIScale 1.0
+# Scrolled back, with the own name plate on.
+31.2 BSUIScroll 3
+31.3 BSUIOwnPlate 1
+32.2 shot ui_smoke_11_scrolled
+33.0 BSUIScroll -30
+33.1 BSUIOwnPlate 0
+# The minimap as it would be in Dawnglade's square (the test level has no zone under it), at each zoom step.
+33.2 BSUIMapAt -137500 52500 1
+33.3 BSUIMinimap 0
+33.8 shot ui_smoke_11b_minimap_step0
+34.7 BSUIMinimap 3
+35.2 shot ui_smoke_11c_minimap_step3
+36.1 BSUIMinimap 2
+36.6 shot ui_smoke_11d_minimap_step2
+# No kit at all: plain boxes and the engine's font, and nothing breaks.
+37.5 BSUIKit none
+39.0 BSUIState
+39.5 shot ui_smoke_12_no_kit
+40.4 BSUIKit auto
+# Parts hidden one by one.
+41.5 BSUIShow chat 0
+41.5 BSUIShow minimap 0
+41.5 BSUIShow nameplates 0
+42.5 shot ui_smoke_13_parts_hidden
+43.4 BSUIShow chat 1
+43.4 BSUIShow minimap 1
+43.4 BSUIShow nameplates 1
+43.8 BSUIShow all 0
+44.8 shot ui_smoke_14_all_hidden
+45.7 BSUIShow all 1
+46.7 BSUIState
+47.2 quit

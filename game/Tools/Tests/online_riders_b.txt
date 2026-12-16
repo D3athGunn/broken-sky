@@ -1,0 +1,16 @@
+# Online: the riders of the patrols on a realm: the SECOND client's script (Vaenor, orc man, knight). What it shows is
+# told in online_riders_a.txt. He stands on the other side of the riders' way, and talks to nobody: in his window the
+# wardens ride on while they wait in the other.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+22.00 BSNetStartTogether 2
+22.50 BSNetMeetRider npc_road_warden 2 14 -420
+31.50 BSNetPeopleHere r_b_wardens body:npc_road_warden=2 riders_seen=2 riders_held=0
+41.50 BSNetPeopleHere r_b_talk riders=3 riders_off=0 riders_held=0 riders_jumped=0
+70.00 BSNetStartTogether 2
+70.50 BSNetMeetRider npc_raathun 0 14 -420
+80.50 BSNetPeopleHere r_b_raathun body:npc_raathun=1 riders_seen=1
+102.00 BSNetStartTogether 2
+106.00 quit

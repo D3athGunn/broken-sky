@@ -1,0 +1,150 @@
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+0.8 BSUIHelpForget 0
+1.0 BSNpcStart dawnglade
+1.2 BSNpcClass cl_knight
+1.3 BSCombatClass cl_knight
+1.4 BSCombatLevel 1
+
+# ---- 1. A wall before the trainer.
+7.0 BSNpcGoto haathek 700
+8.4 BSUIExpect plate.Haathek shown
+8.6 shot ui_plates_01_the_trainer
+9.4 BSUIWall Haathek 150 300 320
+10.6 BSUIExpect plate.Haathek world
+10.7 BSUIExpect plateshidden.some yes
+10.8 BSUIState
+11.0 shot ui_plates_02_behind_a_wall
+# The target's plate is hidden by the wall like any other (fx-002).
+11.8 BSUITarget Haathek
+12.8 BSUIExpect plate.Haathek world
+13.0 shot ui_plates_03_the_target_behind_the_wall_too
+13.8 BSUITarget none
+14.8 BSUIExpect plate.Haathek world
+15.0 BSUIWall none
+16.0 BSUIExpect plate.Haathek shown
+
+# ---- 2. Two people one behind the other, from far: their plates lie on each other. Neither moves: the nearer one's
+# is on top, and the farther one's shows faded behind it ("fading": drawn, at half or less).
+17.0 BSUIPlates 1
+17.2 BSUILineUp Haathek Zorna_Fencejumper 1500 -6
+19.2 BSUIExpect plate.Haathek shown
+19.3 BSUIExpect plate.Zorna_Fencejumper fading
+19.4 BSUIState
+19.6 shot ui_plates_04_one_behind_the_other
+# The target comes first: hers is whole now, and his, nearly all of it under hers, is put away.
+20.4 BSUITarget Zorna_Fencejumper
+21.6 BSUIExpect plate.Haathek noroom
+21.7 BSUIExpect plate.Zorna_Fencejumper shown
+21.8 BSUIState
+22.0 shot ui_plates_05_the_target_first
+22.8 BSUITarget none
+23.6 BSUIExpect platesapart yes
+23.7 BSUIPlates
+
+# ---- 3. A speech bubble over the nearer one lies where the further one's plate is. The look is steep, from close
+# behind him: her plate stands clear above his (no plate moves for another since hud-001), where his bubble will be.
+# (Less steep since icons-001, 14 Dec 2026: the sign is under the name, so the bubble stands higher over him.)
+24.4 BSUILineUp Haathek Zorna_Fencejumper 150 -19
+25.6 BSUIExpect plate.Zorna_Fencejumper shown
+25.8 shot ui_plates_06_before_he_speaks
+26.4 BSUITarget Haathek
+26.6 BSUIBubble Stand straight. A shield is a wall, and walls do not slouch.
+27.8 BSUIExpect plate.Zorna_Fencejumper bubble
+27.9 BSUIExpect plate.Haathek shown
+28.0 BSUIState
+28.2 shot ui_plates_07_a_plate_under_a_bubble_is_not_drawn
+36.6 BSUIExpect plate.Zorna_Fencejumper shown
+36.8 shot ui_plates_08_the_bubble_gone
+37.2 BSUITarget none
+
+# ---- 4. A level's banner lies on the plate of whoever stands under it: the look is steep, from 4 m behind him, so
+# that his plate is at the top of the picture, where the banner shows.
+38.0 BSUILineUp Haathek Zorna_Fencejumper 400 -42
+39.2 BSUIExpect plate.Haathek shown
+39.4 BSCombatXp 100
+40.6 BSUIExpect banner Level_2
+40.7 BSUIExpect plate.Haathek title
+40.8 BSUIState
+41.0 shot ui_plates_09_the_levels_banner_and_no_plate_under_it
+45.6 BSUIExpect banner none
+45.7 BSUIExpect plate.Haathek shown
+45.9 shot ui_plates_10_the_plate_again
+
+# ---- 6. The rule /accept goes by.
+46.4 BSUIExpect inviteorder yes
+
+# ---- 7. The chat's rows keep out from under a vendor's window.
+46.8 BSNpcGoto ossenka 280
+47.0 BSUILine chat.say Kurna says: what was the name of the ledge
+47.0 BSUILine chat.say Kuuri says: The Long Look. The trail starts behind the Old Wheel.
+47.1 BSUILine chat.system You gain 100 experience.
+47.1 BSUILine chat.system You have reached level 2.
+47.2 BSUILine chat.system Your trainer has something new to teach you.
+47.2 BSUILine chat.say Kurna says: thanks
+47.3 BSUILine chat.say Kuuri says: mind the wind at the top
+47.3 BSUILine chat.say Kurna says: will do
+47.4 BSUILine chat.say Kuuri says: and the lamps are lit after dusk
+47.4 BSUILine chat.say Kurna says: good to know
+47.8 BSNpcTalk ossenka
+49.2 BSUIExpect vendor open
+49.3 BSUIExpect chatclear yes
+49.4 BSUIState
+49.6 shot ui_plates_11_the_chat_under_no_window
+50.4 BSUIShop none
+
+# ---- 2 again. Eighty AI players at the fountain's place: half a minute, counted every frame.
+52.0 BSAISpawn 80
+52.3 BSAITeleport pl_five_hands_fountain 450 -350
+52.6 BSLook 20 -10
+57.0 BSUIPlates 1
+63.0 BSUIState
+63.2 shot ui_plates_12_a_crowd
+71.0 BSLook 110 -8
+73.0 BSUIState
+73.2 shot ui_plates_13_a_crowd_another_way
+81.0 BSAIZoom -6
+83.0 shot ui_plates_14_a_crowd_from_further
+89.0 BSUIExpect platesapart yes
+89.2 BSUIPlates
+89.4 BSAINear 5000
+90.0 BSUIHelpForget 1
+
+# Isolate the measured bodies on the flat test floor. Each rectangle comes from the play HUD.
+90.1 BSAIClear
+90.2 BSNpcClear
+90.3 BSCombatClear
+90.3 BSUIOwnPlate 0
+90.4 BSAITeleportXY 0 -2500
+90.5 BSAIZoom 6
+90.6 BSLook 0 -12
+91.0 BSUIPlateScene pair
+92.7 BSUIExpect platescene.pair yes
+92.8 shot ui_plates_15_side_by_side
+93.4 BSUITarget Maera
+94.5 BSUIExpect platescene.target yes
+94.7 BSUITarget none
+
+# Maera walks from left to right past Hegga. Sample offsets every paint, including the transition.
+95.1 BSUIPlateScene walk
+95.5 BSUIPlates 1
+95.7 BSUIExpect platescene.left yes
+100.6 BSUIExpect platescene.walk yes
+
+# Exactly twenty real bodies must be in the picture. Count every visible pair and every missing plate.
+101.2 BSUIPlateScene crowd
+102.8 BSUIPlates 1
+104.8 BSUIExpect platescene.crowd yes
+105.0 shot ui_plates_16_twenty_in_view
+105.6 BSUIPlates 0
+
+# From shield height the middle column is directly behind the mounted hero. Tilt down to clear it.
+105.8 BSMount RidingHorse
+107.7 BSLook 0 8
+108.8 BSWhere
+108.9 BSUIExpect plate.Hobrek_Twice-Fed hero
+109.0 shot ui_plates_17_the_riders_shield
+109.6 BSLook 0 -24
+111.3 BSUIExpect plate.Hobrek_Twice-Fed shown
+111.5 BSUIPlateScene clear
+111.7 quit

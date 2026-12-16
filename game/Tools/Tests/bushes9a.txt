@@ -1,0 +1,94 @@
+# Written by Tools/Flora/make_bushes9_test.py (round 9A, a hedgerow from the player's camera): read its head first.
+0.5 BSUIShow all 0
+2.50 BSCombatClear
+2.90 BSAITeleportXY -120700 24865
+3.40 BSMount RidingHorse
+4.00 BSLook 0.0 -8.0
+10.00 BSWhere
+10.30 shot bushes9a_along
+10.70 BSDismount
+11.10 BSAITeleportXY -119900 25205
+11.60 BSMount RidingHorse
+12.20 BSLook 270.0 -8.0
+16.20 BSWhere
+16.50 shot bushes9a_hedge
+16.90 BSDismount
+17.30 BSAITeleportXY -118100 25305
+17.80 BSMount RidingHorse
+18.40 BSLook 270.0 -8.0
+22.40 BSWhere
+22.70 shot bushes9a_wild
+23.10 BSDismount
+23.50 BSAITeleportXY -120700 24865
+24.00 BSMount RidingHorse
+24.60 BSLook 0.0 -8.0
+27.60 BSDrive 1 0 0 9
+29.10 BSPerf 6
+36.60 BSStop
+37.10 BSWhere
+37.50 BSDismount
+37.90 BSAITeleportXY -120700 24865
+38.40 BSMount RidingHorse
+39.00 BSLook 0.0 -8.0
+42.50 BSDrive 1 0 0 60
+43.70 BSSlomo 0.1
+43.75 shot bushes9a_f01
+43.83 shot bushes9a_f02
+43.90 shot bushes9a_f03
+43.98 shot bushes9a_f04
+44.05 shot bushes9a_f05
+44.13 shot bushes9a_f06
+44.20 shot bushes9a_f07
+44.28 shot bushes9a_f08
+44.35 shot bushes9a_f09
+44.43 shot bushes9a_f10
+44.50 shot bushes9a_f11
+44.58 shot bushes9a_f12
+44.65 shot bushes9a_f13
+44.73 shot bushes9a_f14
+44.80 shot bushes9a_f15
+44.88 shot bushes9a_f16
+44.95 shot bushes9a_f17
+45.03 shot bushes9a_f18
+45.10 shot bushes9a_f19
+45.18 shot bushes9a_f20
+45.25 shot bushes9a_f21
+45.33 shot bushes9a_f22
+45.40 shot bushes9a_f23
+45.48 shot bushes9a_f24
+45.55 shot bushes9a_f25
+45.63 shot bushes9a_f26
+45.70 shot bushes9a_f27
+45.78 shot bushes9a_f28
+45.85 shot bushes9a_f29
+45.93 shot bushes9a_f30
+46.00 shot bushes9a_f31
+46.08 shot bushes9a_f32
+46.15 shot bushes9a_f33
+46.23 shot bushes9a_f34
+46.30 shot bushes9a_f35
+46.38 shot bushes9a_f36
+46.45 shot bushes9a_f37
+46.53 shot bushes9a_f38
+46.60 shot bushes9a_f39
+46.68 shot bushes9a_f40
+46.75 shot bushes9a_f41
+46.83 shot bushes9a_f42
+46.90 shot bushes9a_f43
+46.98 shot bushes9a_f44
+47.05 shot bushes9a_f45
+47.13 shot bushes9a_f46
+47.20 shot bushes9a_f47
+47.28 shot bushes9a_f48
+47.35 shot bushes9a_f49
+47.43 shot bushes9a_f50
+47.50 shot bushes9a_f51
+47.58 shot bushes9a_f52
+47.65 shot bushes9a_f53
+47.73 shot bushes9a_f54
+47.80 shot bushes9a_f55
+47.88 shot bushes9a_f56
+47.98 BSSlomo 1
+48.18 BSStop
+48.48 BSWhere
+51.48 quit

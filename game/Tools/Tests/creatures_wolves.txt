@@ -1,0 +1,40 @@
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.0 BSQuestLog 1
+1.6 BSAIZoom -2
+2.0 BSCombatClass cl_knight
+2.2 BSCombatLevel 6
+2.4 BSCombatHealth 999
+# The Long Meadow's pack (two, level 3) lives at the wood's edge north of the meadow: the hero stands 45 m south of it.
+2.6 BSDev goto -80000 1500 -90
+8.0 BSCombatExpectNear cr_grey_wolf 6000
+8.2 BSCombatExpectHowls cr_grey_wolf 0 8000
+8.4 BSCombatWatch cr_grey_wolf 500 120 -12
+10.0 shot creatures_wolves_01_by_day
+10.2 BSCombatWatchOff
+# Dusk: the sun 2.5 degrees up. The camp's first howl comes 5 to 25 s after the sun is low, then every 45 to 150 s.
+# Since light-look-001 (10 Dec 2026) the light is fixed, one time of day in the afternoon: "BSDev time dusk" changes
+# nothing and no dusk comes: the check is that the pack is still there and has not howled at all (0 asks for none, and a
+# live wolf; the line gives the sun).
+10.4 BSDev time dusk
+40.0 BSCombatWatch cr_grey_wolf 500 120 -12
+58.0 BSCombatExpectHowls cr_grey_wolf 0 8000
+58.4 shot creatures_wolves_02_no_dusk
+58.6 BSCombatWatchOff
+58.8 BSDev time own
+# The pack of three at the wood's edge north of Stag Rise (level 5): the Knight walks up from 30 m and fights them all.
+# (A wolf chases further than a boar: its leash is 50 m, beyond the 40 m of its pack's call.)
+59.2 BSDev goto -44000 -17500 -90
+65.0 BSCombatExpectNear cr_grey_wolf 6000
+# (lane online's ai-001: wolves must not float, stick or crowd: their bodies are watched for sharing a place.)
+65.1 BSCombatApartWatch 1
+65.2 BSQuestClear -44000 -20500 2500 90 0 0 3
+72.0 shot creatures_wolves_03_the_pack_comes
+76.0 BSCombatApart
+78.0 shot creatures_wolves_04_one_bites_the_others_circle
+84.0 BSCombatApart
+158.0 BSCombatExpectKilled cr_grey_wolf 3
+158.2 BSQuestExpectAtOnce 2
+158.4 BSCombatExpectKillXp cr_grey_wolf
+158.8 BSCombatStatus
+159.4 quit

@@ -1,0 +1,239 @@
+# Every skill of the knight, each from its first moment to its last, with every effect off (written by Tools/VFX/make_colour_test.py; do not edit by hand).
+# Each skill on the Riftway road (camera: BSLook 165 -14), a picture every 0.12 s of its own time.
+# What to keep: BSVfxNiagara lines, every Error. Pictures: Saved/Tests/vfx_none_knight_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name colour --test vfx_none_knight --zone --timeout 1200 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSUIShow nameplates 0
+1.00 BSUIShow floating 0
+1.10 BSVfxShakeOn 0
+1.20 BSVfxHoldOn 0
+1.30 BSVfxCritChance 0
+1.40 BSDev goto -60000 34500 180
+1.50 BSVfxRowsOff ab_
+4.50 BSVfx 0
+# hew
+4.60 BSSlomo 1
+4.70 BSCombatWatchOff
+4.80 BSCombatEscape
+4.90 BSCombatClear
+5.00 BSCombatClass cl_knight
+5.10 BSBody human m cl_knight
+5.20 BSCombatLevel 10
+5.30 BSCombatBranch a
+5.40 BSCombatHealth 999
+5.60 BSDev goto -60000 34500 180
+7.60 BSStop
+7.70 BSCombatSpawn cr_furrow_boar 250 0
+8.70 BSCombatTargetNearest cr_furrow_boar 3000
+8.80 BSCombatFaceTarget
+8.90 BSCombatTargetHealth 9999
+9.20 BSLook 165 -14
+9.60 BSSlomo 0.1
+9.63 shot vfx_none_knight_1_hew_00_before
+9.65 BSCombatUse 1
+9.690 shot vfx_none_knight_1_hew_01_004
+9.810 shot vfx_none_knight_1_hew_02_016
+9.930 shot vfx_none_knight_1_hew_03_028
+10.050 shot vfx_none_knight_1_hew_04_040
+10.170 shot vfx_none_knight_1_hew_05_052
+10.290 shot vfx_none_knight_1_hew_06_064
+10.410 shot vfx_none_knight_1_hew_07_076
+10.530 shot vfx_none_knight_1_hew_08_088
+10.61 BSSlomo 1
+10.91 BSVfxNiagara -1
+# shield_rush
+11.01 BSSlomo 1
+11.11 BSCombatWatchOff
+11.21 BSCombatEscape
+11.31 BSCombatClear
+11.41 BSCombatClass cl_knight
+11.51 BSBody human m cl_knight
+11.61 BSCombatLevel 10
+11.71 BSCombatBranch a
+11.81 BSCombatHealth 999
+12.01 BSDev goto -60000 34500 180
+14.01 BSStop
+14.11 BSCombatSpawn cr_furrow_boar 900 0
+15.11 BSCombatTargetNearest cr_furrow_boar 3000
+15.21 BSCombatFaceTarget
+15.31 BSCombatTargetHealth 9999
+15.61 BSLook 165 -14
+16.01 BSSlomo 0.1
+16.04 shot vfx_none_knight_2_shield_rush_00_before
+16.06 BSCombatUse 2
+16.100 shot vfx_none_knight_2_shield_rush_01_004
+16.220 shot vfx_none_knight_2_shield_rush_02_016
+16.340 shot vfx_none_knight_2_shield_rush_03_028
+16.460 shot vfx_none_knight_2_shield_rush_04_040
+16.580 shot vfx_none_knight_2_shield_rush_05_052
+16.700 shot vfx_none_knight_2_shield_rush_06_064
+16.820 shot vfx_none_knight_2_shield_rush_07_076
+16.940 shot vfx_none_knight_2_shield_rush_08_088
+17.060 shot vfx_none_knight_2_shield_rush_09_100
+17.180 shot vfx_none_knight_2_shield_rush_10_112
+17.300 shot vfx_none_knight_2_shield_rush_11_124
+17.38 BSSlomo 1
+17.68 BSVfxNiagara -1
+# ringing_blow
+17.78 BSSlomo 1
+17.88 BSCombatWatchOff
+17.98 BSCombatEscape
+18.08 BSCombatClear
+18.18 BSCombatClass cl_knight
+18.28 BSBody human m cl_knight
+18.38 BSCombatLevel 10
+18.48 BSCombatBranch a
+18.58 BSCombatHealth 999
+18.78 BSDev goto -60000 34500 180
+20.78 BSStop
+20.88 BSCombatSpawn cr_furrow_boar 250 0
+21.88 BSCombatTargetNearest cr_furrow_boar 3000
+21.98 BSCombatFaceTarget
+22.08 BSCombatTargetHealth 9999
+22.38 BSLook 165 -14
+22.78 BSSlomo 0.1
+22.81 shot vfx_none_knight_3_ringing_blow_00_before
+22.83 BSCombatUse 3
+22.870 shot vfx_none_knight_3_ringing_blow_01_004
+22.990 shot vfx_none_knight_3_ringing_blow_02_016
+23.110 shot vfx_none_knight_3_ringing_blow_03_028
+23.230 shot vfx_none_knight_3_ringing_blow_04_040
+23.350 shot vfx_none_knight_3_ringing_blow_05_052
+23.470 shot vfx_none_knight_3_ringing_blow_06_064
+23.590 shot vfx_none_knight_3_ringing_blow_07_076
+23.710 shot vfx_none_knight_3_ringing_blow_08_088
+23.830 shot vfx_none_knight_3_ringing_blow_09_100
+23.950 shot vfx_none_knight_3_ringing_blow_10_112
+24.070 shot vfx_none_knight_3_ringing_blow_11_124
+24.190 shot vfx_none_knight_3_ringing_blow_12_136
+24.310 shot vfx_none_knight_3_ringing_blow_13_148
+24.430 shot vfx_none_knight_3_ringing_blow_14_160
+24.550 shot vfx_none_knight_3_ringing_blow_15_172
+24.670 shot vfx_none_knight_3_ringing_blow_16_184
+24.790 shot vfx_none_knight_3_ringing_blow_17_196
+24.87 BSSlomo 1
+25.17 BSVfxNiagara -1
+# stand_fast
+25.27 BSSlomo 1
+25.37 BSCombatWatchOff
+25.47 BSCombatEscape
+25.57 BSCombatClear
+25.67 BSCombatClass cl_knight
+25.77 BSBody human m cl_knight
+25.87 BSCombatLevel 10
+25.97 BSCombatBranch a
+26.07 BSCombatHealth 999
+26.27 BSDev goto -60000 34500 180
+28.27 BSStop
+28.37 BSCombatSpawn cr_furrow_boar 250 0
+29.37 BSCombatTargetNearest cr_furrow_boar 3000
+29.47 BSCombatFaceTarget
+29.57 BSCombatTargetHealth 9999
+29.87 BSLook 165 -14
+30.27 BSSlomo 0.1
+30.30 shot vfx_none_knight_4_stand_fast_00_before
+30.32 BSCombatUse 4
+30.360 shot vfx_none_knight_4_stand_fast_01_004
+30.480 shot vfx_none_knight_4_stand_fast_02_016
+30.600 shot vfx_none_knight_4_stand_fast_03_028
+30.720 shot vfx_none_knight_4_stand_fast_04_040
+30.840 shot vfx_none_knight_4_stand_fast_05_052
+30.960 shot vfx_none_knight_4_stand_fast_06_064
+31.080 shot vfx_none_knight_4_stand_fast_07_076
+31.200 shot vfx_none_knight_4_stand_fast_08_088
+31.320 shot vfx_none_knight_4_stand_fast_09_100
+31.440 shot vfx_none_knight_4_stand_fast_10_112
+31.560 shot vfx_none_knight_4_stand_fast_11_124
+31.680 shot vfx_none_knight_4_stand_fast_12_136
+31.800 shot vfx_none_knight_4_stand_fast_13_148
+31.920 shot vfx_none_knight_4_stand_fast_14_160
+32.040 shot vfx_none_knight_4_stand_fast_15_172
+32.160 shot vfx_none_knight_4_stand_fast_16_184
+32.280 shot vfx_none_knight_4_stand_fast_17_196
+32.36 BSSlomo 1
+32.66 BSVfxNiagara -1
+# wide_sweep
+32.76 BSSlomo 1
+32.86 BSCombatWatchOff
+32.96 BSCombatEscape
+33.06 BSCombatClear
+33.16 BSCombatClass cl_knight
+33.26 BSBody human m cl_knight
+33.36 BSCombatLevel 10
+33.46 BSCombatBranch a
+33.56 BSCombatHealth 999
+33.76 BSDev goto -60000 34500 180
+35.76 BSStop
+35.86 BSCombatSpawn cr_furrow_boar 250 -150
+35.96 BSCombatSpawn cr_furrow_boar 300 0
+36.06 BSCombatSpawn cr_furrow_boar 250 150
+37.06 BSCombatTargetNearest cr_furrow_boar 3000
+37.16 BSCombatFaceTarget
+37.26 BSCombatTargetHealth 9999
+37.56 BSLook 165 -14
+37.96 BSSlomo 0.1
+37.99 shot vfx_none_knight_5_wide_sweep_00_before
+38.01 BSCombatUse 5
+38.050 shot vfx_none_knight_5_wide_sweep_01_004
+38.170 shot vfx_none_knight_5_wide_sweep_02_016
+38.290 shot vfx_none_knight_5_wide_sweep_03_028
+38.410 shot vfx_none_knight_5_wide_sweep_04_040
+38.530 shot vfx_none_knight_5_wide_sweep_05_052
+38.650 shot vfx_none_knight_5_wide_sweep_06_064
+38.770 shot vfx_none_knight_5_wide_sweep_07_076
+38.890 shot vfx_none_knight_5_wide_sweep_08_088
+39.010 shot vfx_none_knight_5_wide_sweep_09_100
+39.130 shot vfx_none_knight_5_wide_sweep_10_112
+39.250 shot vfx_none_knight_5_wide_sweep_11_124
+39.370 shot vfx_none_knight_5_wide_sweep_12_136
+39.490 shot vfx_none_knight_5_wide_sweep_13_148
+39.57 BSSlomo 1
+39.87 BSVfxNiagara -1
+# shield_toll
+39.97 BSSlomo 1
+40.07 BSCombatWatchOff
+40.17 BSCombatEscape
+40.27 BSCombatClear
+40.37 BSCombatClass cl_knight
+40.47 BSBody human m cl_knight
+40.57 BSCombatLevel 10
+40.67 BSCombatBranch a
+40.77 BSCombatHealth 999
+40.97 BSDev goto -60000 34500 180
+42.97 BSStop
+43.07 BSCombatSpawn cr_furrow_boar 300 -200
+43.17 BSCombatSpawn cr_furrow_boar 350 0
+43.27 BSCombatSpawn cr_furrow_boar 300 200
+44.27 BSCombatTargetNearest cr_furrow_boar 3000
+44.37 BSCombatFaceTarget
+44.47 BSCombatTargetHealth 9999
+44.77 BSLook 165 -14
+45.17 BSSlomo 0.1
+45.20 shot vfx_none_knight_6_shield_toll_00_before
+45.22 BSCombatUse 6
+45.260 shot vfx_none_knight_6_shield_toll_01_004
+45.380 shot vfx_none_knight_6_shield_toll_02_016
+45.500 shot vfx_none_knight_6_shield_toll_03_028
+45.620 shot vfx_none_knight_6_shield_toll_04_040
+45.740 shot vfx_none_knight_6_shield_toll_05_052
+45.860 shot vfx_none_knight_6_shield_toll_06_064
+45.980 shot vfx_none_knight_6_shield_toll_07_076
+46.100 shot vfx_none_knight_6_shield_toll_08_088
+46.220 shot vfx_none_knight_6_shield_toll_09_100
+46.340 shot vfx_none_knight_6_shield_toll_10_112
+46.460 shot vfx_none_knight_6_shield_toll_11_124
+46.580 shot vfx_none_knight_6_shield_toll_12_136
+46.700 shot vfx_none_knight_6_shield_toll_13_148
+46.820 shot vfx_none_knight_6_shield_toll_14_160
+46.940 shot vfx_none_knight_6_shield_toll_15_172
+47.02 BSSlomo 1
+47.32 BSVfxNiagara -1
+47.52 BSVfxShakeOn 1
+47.62 BSVfxHoldOn 1
+47.72 BSVfxRowsOff none
+47.82 BSUIShow nameplates 1
+47.92 BSUIShow floating 1
+48.42 quit

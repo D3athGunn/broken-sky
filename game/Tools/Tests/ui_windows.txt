@@ -1,0 +1,74 @@
+# The interface's windows: the bag (B) with loot, stacks, a drag, tooltips and a full bag; tooltips on a skill and
+# on the mount button; the round menu buttons; the map (M) with its names, the hero's arrow and a tooltip on a
+# place; Escape closing a window without touching the target. About 30 seconds of game time.
+# Every picture is Saved/Tests/ui_windows_*.png. The pointer is put where the test wants it with BSUIHover.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/ui_windows.txt -Width 1920 -Height 1080
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSAISpawn 20
+1.2 BSAITeleport pl_five_hands_fountain 450 -350
+1.4 BSLook 140 -22
+2.0 BSUIState
+# The bag by its key, empty.
+2.5 BSUIKey B
+3.2 BSUIState
+3.5 shot ui_windows_01_bag_empty
+# Things come in: the chat says so, a toast shows each in turn, the purse fills.
+4.4 BSUIGive it_boar_tusk 3
+4.5 BSUIGive it_bristle_hide 1
+4.6 BSUIGive it_millwheel_loaf 5
+4.7 BSUIGive it_minor_mending_draught 2
+4.8 BSUIGive it_reeves_letter 1
+4.9 BSUIGive it_emberwing_blade 1
+5.0 BSUIGive it_grandmothers_tusk 1
+5.1 BSUIMoney 37
+5.6 shot ui_windows_02_loot_toast
+# The pointer on the first slot: the item's tooltip. Then on the fifth: a quest item.
+6.5 BSUIHover bag 0.150 0.272
+7.4 BSUIState
+7.6 shot ui_windows_03_item_tooltip
+8.5 BSUIHover bag 0.850 0.272
+9.4 shot ui_windows_04_quest_item_tooltip
+# A drag from the first slot to the tenth; more tusks then stack onto the ones that moved.
+10.2 BSUIHover off 0 0
+10.3 BSUIDrag bag 0.150 0.272 0.850 0.430
+10.6 BSUIState
+10.8 BSUIGive it_boar_tusk 4
+11.0 BSUIState
+# Off the happy path: more than fits. The rest is left behind and the red line says the bag is full.
+11.2 BSUIGive it_emberwing_blade 20
+11.8 BSUIState
+12.0 shot ui_windows_05_bag_full
+# Tooltips on the HUD: a skill, then the mount button.
+12.9 BSUIHover actionbar 0.056 0.42
+13.8 shot ui_windows_06_skill_tooltip
+14.6 BSUIHover mountbar 0.28 0.5
+15.5 shot ui_windows_07_mount_tooltip
+# The round buttons: the bag's closes the bag.
+16.3 BSUIHover menu 0.706 0.5
+16.4 BSUIClick menu 0.706 0.5
+17.0 BSUIState
+17.2 shot ui_windows_08_menu_bag_closed
+# A target first, to see that Escape closes the map and leaves the target alone.
+18.0 BSUIHover off 0 0
+18.05 BSUIClickPlate nearest
+18.1 BSUIKey M
+19.0 BSUIState
+19.2 shot ui_windows_09_map
+# As if the hero stood in Dawnglade's square; the pointer on Kestrel Watch.
+20.0 BSUIMapAt -137500 52500 1
+20.1 BSUIHover map 0.5036 0.6049
+21.0 BSUIState
+21.2 shot ui_windows_10_map_place_tooltip
+22.0 BSUIHover off 0 0
+22.1 BSUIKey Escape
+23.0 BSUIState
+23.3 BSUIKey Escape
+24.2 BSUIState
+# The map by its round button, closed by the cross in its corner.
+24.5 BSUIClick menu 0.5 0.5
+25.5 BSUIState
+25.7 BSUIClick map 0.9796 0.0305
+26.6 BSUIState
+26.8 BSUIMapAt 0 0 0
+27.2 quit

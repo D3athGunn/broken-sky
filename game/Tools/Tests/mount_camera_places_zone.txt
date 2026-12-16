@@ -1,0 +1,38 @@
+# water: the getting off is the same as on dry ground (BSMountComponent::Dismount has no rule for water); on his feet he
+3.00 BSGroundGo -3200 19000 0
+5.00 BSCamBehind -12
+5.10 BSCamPlace mark 1 slope_on_foot
+8.00 BSMount RidingHorse
+10.00 BSDrive 0.3 0 0 1.5
+12.00 BSDismount
+13.50 BSCamBehind -12
+13.60 BSCamPlace expect 1 slope_after_the_ride
+16.40 shot mount_camera_places_zone_1_slope
+17.00 BSWhere
+# ---- the Falls Bridge's deck
+18.00 BSDev place falls_bridge
+23.00 BSWhere
+23.20 BSCamBehind -12
+23.30 BSCamPlace mark 1 bridge_on_foot
+26.00 BSMount RidingHorse
+28.00 BSDrive 0.25 0 0 1.2
+30.00 BSDismount
+31.50 BSCamBehind -12
+31.60 BSCamPlace expect 1 bridge_after_the_ride
+34.40 shot mount_camera_places_zone_2_bridge
+35.00 BSWhere
+# ---- the old ford under the Falls Bridge: on foot on the bank, into the ford mounted, off in the water
+36.00 BSTeleport 74459 -36566 16740 177.4
+38.00 BSCamBehind -12
+38.10 BSCamPlace mark 1 ford_bank_on_foot
+41.00 BSMount RidingHorse
+43.00 BSDrive 0.36 0 0 4
+47.40 BSSwimStatus
+47.45 BSSwimExpect mounted 1
+48.00 BSDismount
+49.50 BSSwimStatus
+49.60 BSCamBehind -12
+49.70 BSCamPlace expect 1 ford_off_in_the_water
+52.40 shot mount_camera_places_zone_3_ford
+53.00 BSWhere
+53.50 quit

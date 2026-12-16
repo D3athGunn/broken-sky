@@ -1,0 +1,10 @@
+#! -Extra -BSSaveSlot=Test_Astra37
+6 BSDevStatus
+6.5 BSUIKey F10
+7.5 BSDevExpect panel 1
+8 shot admin_37
+9 BSDevClick Tour
+10 shot tour_37
+11 BSUIKey F10
+12 BSDevExpect panel 0
+13 quit

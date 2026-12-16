@@ -1,0 +1,44 @@
+# L_Dev. A full Rune Ring, a named target, a diagonal wall and a ledge. Pause the AI, never the skill.
+0.5 BSCombatSaving 0
+0.6 BSCombatLog 1
+0.7 BSVfxCritChance 0
+0.8 BSCombatClear
+1 BSCombatClass cl_mage
+1.1 BSCombatLevel 4
+1.3 BSTeleport -3600 -4800 100 0
+1.9 BSCombatSpawn cr_furrow_boar 255 0
+2.3 BSCombatTargetNearest cr_furrow_boar 1400
+2.4 BSCombatFaceTarget
+2.5 BSCombatPushMark
+2.9 BSCombatUse 3
+4.9 BSCombatExpectPush 365 412
+5.2 BSCombatClear
+5.4 BSCombatEscape
+16 BSTeleport -3500 -3800 100 0
+16.6 BSCombatSpawn cr_grandmother_tusk 330 0
+17.1 BSCombatTargetNearest cr_grandmother_tusk 1500
+17.15 BSCombatFaceTarget
+17.2 BSCombatPushMark
+17.5 BSCombatUse 3
+19.5 BSCombatExpectPush 0 15
+20 BSCombatClear
+20.5 BSCombatEscape
+30 BSGroundSlab -2460 -3000 0 18 85 0 600 800
+30.2 BSTeleport -3000 -3000 100 0
+31.1 BSCombatSpawn cr_furrow_boar 250 40
+31.7 BSCombatTargetNearest cr_furrow_boar 1400
+31.75 BSCombatFaceTarget
+31.8 BSCombatPushMark
+32.4 BSCombatUse 3
+34.5 BSCombatExpectPush 30 340
+34.8 BSCombatClear
+35 BSCombatEscape
+44 BSGroundSlab -1500 -1000 300 0 0 0 1200 600
+44.2 BSTeleport -797 -1000 430 0
+45.1 BSCombatSpawn cr_furrow_boar 274 0
+45.7 BSCombatTargetNearest cr_furrow_boar 1400
+45.8 BSCombatFaceTarget
+45.9 BSCombatPushMark
+46.9 BSCombatUse 3
+49 BSCombatExpectPush 30 325
+49.3 quit

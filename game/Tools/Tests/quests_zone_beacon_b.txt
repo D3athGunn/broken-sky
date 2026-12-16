@@ -1,0 +1,657 @@
+# The Dark Beacon as a player does it, on the zone's own camps and the quest's own ground: from Sergeant Corin's offer
+# up the side path of the Crag, the Rimcutters' three camps (the lower camp beyond the path's third leg, the middle ledge, the top
+# with Foreman Brugga), the brazier on Kestrel Watch, down again and the hand-in. Level 6 exactly, alone, once for
+# each of: mage, mender, skirmisher.
+# The test's hands (BSQuestClear) fight like a careful player: one part of a camp at a time, what attacks him first,
+# the nearest and weakest; a lookout is closed with; out of what a tell announces; a rest under 90% of his health
+# before the next pull.
+# What to read: for each class three lines 'BSQuestFight: done: the camp at ... health lost ... lowest health ...',
+# every BSQuestExpect... line (yes or NO), every 'BSQuestWalkXY: yes' or NO, BSQuestExpectReach and BSQuestExpectFire
+# for the brazier; on the way down 'NO, on a leg where nothing should come at him' names one that stood again too soon; the pictures beacon2_*.png (the camps in the first class's round, the lit beacon in every round).
+# A round that fails (he dies, or a leg cannot be walked) ends there: the script goes on at the next BSQuestRound line.
+# TEST COMMANDS a player does not have: the class and the level, BSNpcGoto (he is put 8 m from Corin), the camps made
+# anew for each class (BSCombatDesignCamps), the quest forgotten between classes (BSQuestReset).
+# The script's clock runs to 30505 s; a walk or a camp that is done jumps it to the next line.
+# Written by Tools/Quests/make_beacon_test.py.
+# Run: python Tools/run_batch.py --name beacon --test quests_zone_beacon_b --zone --timeout 3600 --last 200 --keep "BSQuestExpect|BSQuestFight: (done|the hero|the time|held)|BSQuestWalkXY: (NO|yes)|BSQuestWalkTo|BSCombatExpect|rror"
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSCombatLog 1
+1.6 BSAIZoom -2
+# ---- mage: level 6, alone
+2.6 BSQuestRound mage
+2.8 BSCombatRelease
+3.2 BSQuestReset
+3.4 BSCombatClear
+3.8 BSCombatDesignCamps
+4.0 BSCombatClass cl_mage
+4.1 BSCombatLevel 6
+4.2 BSQuestFresh
+4.3 BSCombatHealth 9999
+4.9 BSNpcGoto corin 800
+7.1 BSNpcWalkTo corin 250
+10.5 BSNpcTalk corin
+11.5 shot beacon2_01_corins_offer
+12.5 BSQuestYes
+12.9 BSQuestExpect the_dark_beacon active
+13.1 BSQuestExpectCount the_dark_beacon o1 0
+13.3 BSQuestExpectWhere the_dark_beacon o1 cr_rimcutter_chiseler 2500
+13.5 BSQuestExpectWhere the_dark_beacon o2 cr_foreman_brugga 2500
+13.7 BSQuestHurtWatch
+13.9 BSCombatGrounds
+# the way: from Corin to the foot of the side path, and up it to the first camp's edge
+14.9 BSQuestWalkXY -1250 17450 200 60
+76.9 BSQuestClear 0 0 0 150 90 0 0
+228.9 BSQuestWalkXY -1250 17450 200 60
+290.9 BSQuestWalkXY 875 19250 150 30
+322.9 BSQuestClear 0 0 0 150 90 0 0
+474.9 BSQuestWalkXY 875 19250 150 30
+506.9 BSQuestWalkXY 2750 20750 150 30
+538.9 BSQuestClear 0 0 0 150 90 0 0
+690.9 BSQuestWalkXY 2750 20750 150 30
+722.9 BSQuestWalkXY 2350 20772 120 20
+744.9 BSQuestClear 0 0 0 150 90 0 0
+896.9 BSQuestWalkXY 2350 20772 120 20
+918.5 BSLook 156.6 -8
+919.3 shot beacon2_02_the_lower_camp_as_he_meets_it
+919.5 BSQuestShotWhen tell:ab_pick_swing beacon2_tell_pick_swing
+919.7 BSQuestShotWhen tell:ab_lookouts_shot beacon2_tell_lookouts_shot
+919.9 BSQuestShotWhen tell:ab_sledge_swing beacon2_tell_sledge_swing
+920.1 BSQuestShotWhen tell:ab_call_the_crew beacon2_tell_call_the_crew
+# camp 1, the lower camp beyond the path's third leg: a chiseler alone on the path's verge, then a chiseler and a lookout on the shelf
+921.1 BSQuestClear 1130 21300 500 300 90 0 3
+1222.5 BSQuestExpectCount the_dark_beacon o1 3
+1222.7 BSQuestExpectLevel 6
+1223.7 BSQuestWalkXY 2350 20772 120 30
+1255.7 BSQuestClear 0 0 0 150 90 0 0
+1407.7 BSQuestWalkXY 2350 20772 120 30
+1439.7 BSQuestWalkXY 500 20875 150 30
+1471.7 BSQuestClear 0 0 0 150 90 0 0
+1623.7 BSQuestWalkXY 500 20875 150 30
+1655.7 BSQuestWalkXY 300 21300 120 20
+1677.7 BSQuestClear 0 0 0 150 90 0 0
+1829.7 BSQuestWalkXY 300 21300 120 20
+1851.3 BSLook 126.9 -8
+1852.1 shot beacon2_03_the_middle_ledge_as_he_meets_it
+# camp 2, the middle ledge: two chiselers by the path, then a chiseler and a lookout at its far end
+1853.1 BSQuestClear -450 22300 650 360 90 0 4
+2214.5 BSQuestExpectCount the_dark_beacon o1 6
+2214.7 BSQuestExpectLevel 6
+2215.7 BSQuestWalkXY 300 21300 120 30
+2247.7 BSQuestClear 0 0 0 150 90 0 0
+2399.7 BSQuestWalkXY 300 21300 120 30
+2431.7 BSQuestWalkXY -125 22125 150 30
+2463.7 BSQuestClear 0 0 0 150 90 0 0
+2615.7 BSQuestWalkXY -125 22125 150 30
+2647.7 BSQuestWalkXY 150 22400 120 30
+2679.7 BSQuestClear 0 0 0 150 90 0 0
+2831.7 BSQuestWalkXY 150 22400 120 30
+2863.3 BSLook 22.8 -6
+2864.1 shot beacon2_04_the_top_as_he_meets_it
+# camp 3, the top: a chiseler and a lookout at the path's end (Foreman Brugga, 16.5 m on, must not come), then she alone
+2865.1 BSQuestClear 1100 22800 300 240 90 0 2
+3106.5 BSQuestExpectCame cr_foreman_brugga 0
+3106.7 BSQuestExpectLevel 6
+3107.7 BSQuestWalkXY 1700 22700 120 30
+3139.7 BSQuestClear 0 0 0 150 90 0 0
+3291.7 BSQuestWalkXY 1700 22700 120 30
+3323.7 BSQuestClear 2800 22800 300 300 90 0 1
+3625.1 BSQuestExpectLevel 6
+3625.3 BSQuestExpectItem it_beacon_lens 1
+3625.5 BSQuestExpectCount the_dark_beacon o2 1
+3626.1 shot beacon2_05_brugga_down_the_lens_taken
+# the brazier on Kestrel Watch, lit from the deck: up the timber stair round the tower, leg by leg, to the plank deck
+# inside the breach (11.96 m up), where the brazier stands beside him; F lights it there. Down the same way.
+3626.5 BSQuestExpectWhere the_dark_beacon o3 ob_beacon_brazier 800
+3626.7 BSQuestObjects 0
+3627.7 BSQuestWalkXY 1900 22750 300 40
+3669.7 BSQuestClear 0 0 0 150 90 0 -1
+3821.7 BSQuestWalkXY 1900 22750 300 40
+3863.7 BSQuestWalkXY 600 22850 150 40
+3905.7 BSQuestClear 0 0 0 150 90 0 -1
+4057.7 BSQuestWalkXY 600 22850 150 40
+4099.7 BSQuestWalkXY 1316 22686 60 30
+4131.7 BSQuestClear 0 0 0 150 90 0 -1
+4283.7 BSQuestWalkXY 1316 22686 60 30
+4315.1 BSQuestUse
+4315.7 BSQuestExpectFire ob_beacon_brazier 0
+4316.7 BSQuestWalkXY 1904 22901 40 14
+4332.7 BSQuestClear 0 0 0 150 90 0 -1
+4484.7 BSQuestWalkXY 1904 22901 40 14
+4500.7 BSQuestWalkXY 2141 23187 40 14
+4516.7 BSQuestClear 0 0 0 150 90 0 -1
+4668.7 BSQuestWalkXY 2141 23187 40 14
+4684.7 BSQuestWalkXY 2202 23549 40 14
+4700.7 BSQuestClear 0 0 0 150 90 0 -1
+4852.7 BSQuestWalkXY 2202 23549 40 14
+4868.7 BSQuestWalkXY 2076 23889 40 14
+4884.7 BSQuestClear 0 0 0 150 90 0 -1
+5036.7 BSQuestWalkXY 2076 23889 40 14
+5052.7 BSQuestWalkXY 1801 24116 40 14
+5068.7 BSQuestClear 0 0 0 150 90 0 -1
+5220.7 BSQuestWalkXY 1801 24116 40 14
+5236.7 BSQuestWalkXY 1453 24175 40 14
+5252.7 BSQuestClear 0 0 0 150 90 0 -1
+5404.7 BSQuestWalkXY 1453 24175 40 14
+5420.7 BSQuestWalkXY 1127 24053 40 14
+5436.7 BSQuestClear 0 0 0 150 90 0 -1
+5588.7 BSQuestWalkXY 1127 24053 40 14
+5604.7 BSQuestWalkXY 907 23789 40 14
+5620.7 BSQuestClear 0 0 0 150 90 0 -1
+5772.7 BSQuestWalkXY 907 23789 40 14
+5788.7 BSQuestWalkXY 834 23415 40 14
+5804.7 BSQuestClear 0 0 0 150 90 0 -1
+5956.7 BSQuestWalkXY 834 23415 40 14
+5972.7 BSQuestWalkXY 1141 23475 40 14
+5988.7 BSQuestClear 0 0 0 150 90 0 -1
+6140.7 BSQuestWalkXY 1141 23475 40 14
+6156.7 BSQuestWalkXY 1340 23489 40 14
+6172.7 BSQuestClear 0 0 0 150 90 0 -1
+6324.7 BSQuestWalkXY 1340 23489 40 14
+6340.3 BSWhere
+6340.5 BSQuestExpectReach ob_beacon_brazier 1
+6340.7 BSQuestExpectFire ob_beacon_brazier 0
+6341.1 BSLook 3.9 -10
+6342.1 shot beacon2_06_on_the_deck_dark_mage
+6342.7 BSQuestUse
+6343.3 shot beacon2_07_the_beacon_catches_mage
+6343.7 BSQuestExpect the_dark_beacon ready
+6343.9 BSQuestExpectFire ob_beacon_brazier 1
+6346.5 shot beacon2_08_the_beacon_lit_from_the_deck_mage
+6347.5 BSQuestWalkXY 1141 23475 40 14
+6363.5 BSQuestClear 0 0 0 150 90 0 -1
+6515.5 BSQuestWalkXY 1141 23475 40 14
+6531.5 BSQuestWalkXY 834 23415 40 14
+6547.5 BSQuestClear 0 0 0 150 90 0 -1
+6699.5 BSQuestWalkXY 834 23415 40 14
+6715.5 BSQuestWalkXY 907 23789 40 14
+6731.5 BSQuestClear 0 0 0 150 90 0 -1
+6883.5 BSQuestWalkXY 907 23789 40 14
+6899.5 BSQuestWalkXY 1127 24053 40 14
+6915.5 BSQuestClear 0 0 0 150 90 0 -1
+7067.5 BSQuestWalkXY 1127 24053 40 14
+7083.5 BSQuestWalkXY 1453 24175 40 14
+7099.5 BSQuestClear 0 0 0 150 90 0 -1
+7251.5 BSQuestWalkXY 1453 24175 40 14
+7267.5 BSQuestWalkXY 1801 24116 40 14
+7283.5 BSQuestClear 0 0 0 150 90 0 -1
+7435.5 BSQuestWalkXY 1801 24116 40 14
+7451.5 BSQuestWalkXY 2076 23889 40 14
+7467.5 BSQuestClear 0 0 0 150 90 0 -1
+7619.5 BSQuestWalkXY 2076 23889 40 14
+7635.5 BSQuestWalkXY 2202 23549 40 14
+7651.5 BSQuestClear 0 0 0 150 90 0 -1
+7803.5 BSQuestWalkXY 2202 23549 40 14
+7819.5 BSQuestWalkXY 2141 23187 40 14
+7835.5 BSQuestClear 0 0 0 150 90 0 -1
+7987.5 BSQuestWalkXY 2141 23187 40 14
+8003.5 BSQuestWalkXY 1904 22901 40 14
+8019.5 BSQuestClear 0 0 0 150 90 0 -1
+8171.5 BSQuestWalkXY 1904 22901 40 14
+8187.5 BSQuestWalkXY 1316 22686 60 14
+8203.5 BSQuestClear 0 0 0 150 90 0 -1
+8355.5 BSQuestWalkXY 1316 22686 60 14
+8371.1 BSWhere
+8371.7 BSLook 77.3 30
+8372.5 shot beacon2_09_the_beacon_from_the_stairs_foot_mage
+8372.9 BSLook 77.3 -8
+# the way down, past the camps (their Rimcutters stand again 600 s after they fell), and the hand-in
+8373.9 BSQuestWalkXY 600 22850 150 30
+8405.9 BSQuestClear 0 0 0 150 90 0 -1
+8557.9 BSQuestWalkXY 600 22850 150 30
+8589.9 BSQuestWalkXY 150 22400 150 30
+8621.9 BSQuestClear 0 0 0 150 90 0 -1
+8773.9 BSQuestWalkXY 150 22400 150 30
+8805.5 BSLook 39.2 22
+8806.3 shot beacon2_10_the_beacon_from_the_path_mage
+8806.7 BSLook 39.2 -8
+8807.7 BSQuestWalkXY -125 22125 150 30
+8839.7 BSQuestClear 0 0 0 150 90 0 -1
+8991.7 BSQuestWalkXY -125 22125 150 30
+9023.7 BSQuestWalkXY 500 20875 150 30
+9055.7 BSQuestClear 0 0 0 150 90 0 -1
+9207.7 BSQuestWalkXY 500 20875 150 30
+9239.7 BSQuestWalkXY 2750 20750 150 30
+9271.7 BSQuestClear 0 0 0 150 90 0 -1
+9423.7 BSQuestWalkXY 2750 20750 150 30
+9455.7 BSQuestWalkXY 875 19250 150 30
+9487.7 BSQuestClear 0 0 0 150 90 0 -1
+9639.7 BSQuestWalkXY 875 19250 150 30
+9671.7 BSQuestWalkXY -1250 17450 200 30
+9703.7 BSQuestClear 0 0 0 150 90 0 -1
+9855.7 BSQuestWalkXY -1250 17450 200 30
+9887.3 BSLook 65.6 20
+9888.1 shot beacon2_11_the_beacon_from_the_paths_foot_mage
+9888.3 BSQuestExpectFire ob_beacon_brazier 1
+9888.7 BSLook 65.6 -8
+9889.7 BSQuestWalkXY -7500 19250 200 60
+9951.7 BSQuestClear 0 0 0 150 90 0 -1
+10103.7 BSQuestWalkXY -7500 19250 200 60
+10165.3 BSLook 25.3 12
+10166.1 shot beacon2_12_the_beacon_from_the_road_mage
+10166.3 BSQuestExpectFire ob_beacon_brazier 1
+10166.7 BSLook 180.0 -8
+10167.7 BSNpcWalkTo corin 250
+10171.1 BSNpcTalk corin
+10172.1 shot beacon2_13_corin_hand_in
+10173.1 BSQuestYes
+10173.5 BSQuestExpect the_dark_beacon done
+10173.7 BSQuestExpectWorld beacon_lit 1
+10173.9 BSCombatStatus
+# ---- mender: level 6, alone
+10174.9 BSQuestRound mender
+10175.1 BSCombatRelease
+10175.5 BSQuestReset
+10175.7 BSCombatClear
+10176.1 BSCombatDesignCamps
+10176.3 BSCombatClass cl_mender
+10176.4 BSCombatLevel 6
+10176.5 BSQuestFresh
+10176.6 BSCombatHealth 9999
+10177.2 BSNpcGoto corin 800
+10179.4 BSNpcWalkTo corin 250
+10182.8 BSNpcTalk corin
+10183.8 BSQuestYes
+10184.2 BSQuestExpect the_dark_beacon active
+10184.4 BSQuestExpectCount the_dark_beacon o1 0
+10184.6 BSQuestExpectWhere the_dark_beacon o1 cr_rimcutter_chiseler 2500
+10184.8 BSQuestExpectWhere the_dark_beacon o2 cr_foreman_brugga 2500
+10185.0 BSQuestHurtWatch
+# the way: from Corin to the foot of the side path, and up it to the first camp's edge
+10186.0 BSQuestWalkXY -1250 17450 200 60
+10248.0 BSQuestClear 0 0 0 150 90 0 0
+10400.0 BSQuestWalkXY -1250 17450 200 60
+10462.0 BSQuestWalkXY 875 19250 150 30
+10494.0 BSQuestClear 0 0 0 150 90 0 0
+10646.0 BSQuestWalkXY 875 19250 150 30
+10678.0 BSQuestWalkXY 2750 20750 150 30
+10710.0 BSQuestClear 0 0 0 150 90 0 0
+10862.0 BSQuestWalkXY 2750 20750 150 30
+10894.0 BSQuestWalkXY 2350 20772 120 20
+10916.0 BSQuestClear 0 0 0 150 90 0 0
+11068.0 BSQuestWalkXY 2350 20772 120 20
+# camp 1, the lower camp beyond the path's third leg: a chiseler alone on the path's verge, then a chiseler and a lookout on the shelf
+11090.0 BSQuestClear 1130 21300 500 300 90 0 3
+11391.4 BSQuestExpectCount the_dark_beacon o1 3
+11391.6 BSQuestExpectLevel 6
+11392.6 BSQuestWalkXY 2350 20772 120 30
+11424.6 BSQuestClear 0 0 0 150 90 0 0
+11576.6 BSQuestWalkXY 2350 20772 120 30
+11608.6 BSQuestWalkXY 500 20875 150 30
+11640.6 BSQuestClear 0 0 0 150 90 0 0
+11792.6 BSQuestWalkXY 500 20875 150 30
+11824.6 BSQuestWalkXY 300 21300 120 20
+11846.6 BSQuestClear 0 0 0 150 90 0 0
+11998.6 BSQuestWalkXY 300 21300 120 20
+# camp 2, the middle ledge: two chiselers by the path, then a chiseler and a lookout at its far end
+12020.6 BSQuestClear -450 22300 650 360 90 0 4
+12382.0 BSQuestExpectCount the_dark_beacon o1 6
+12382.2 BSQuestExpectLevel 6
+12383.2 BSQuestWalkXY 300 21300 120 30
+12415.2 BSQuestClear 0 0 0 150 90 0 0
+12567.2 BSQuestWalkXY 300 21300 120 30
+12599.2 BSQuestWalkXY -125 22125 150 30
+12631.2 BSQuestClear 0 0 0 150 90 0 0
+12783.2 BSQuestWalkXY -125 22125 150 30
+12815.2 BSQuestWalkXY 150 22400 120 30
+12847.2 BSQuestClear 0 0 0 150 90 0 0
+12999.2 BSQuestWalkXY 150 22400 120 30
+# camp 3, the top: a chiseler and a lookout at the path's end (Foreman Brugga, 16.5 m on, must not come), then she alone
+13031.2 BSQuestClear 1100 22800 300 240 90 0 2
+13272.6 BSQuestExpectCame cr_foreman_brugga 0
+13272.8 BSQuestExpectLevel 6
+13273.8 BSQuestWalkXY 1700 22700 120 30
+13305.8 BSQuestClear 0 0 0 150 90 0 0
+13457.8 BSQuestWalkXY 1700 22700 120 30
+13489.8 BSQuestClear 2800 22800 300 300 90 0 1
+13791.2 BSQuestExpectLevel 6
+13791.4 BSQuestExpectItem it_beacon_lens 1
+13791.6 BSQuestExpectCount the_dark_beacon o2 1
+# the brazier on Kestrel Watch, lit from the deck: up the timber stair round the tower, leg by leg, to the plank deck
+# inside the breach (11.96 m up), where the brazier stands beside him; F lights it there. Down the same way.
+13792.0 BSQuestExpectWhere the_dark_beacon o3 ob_beacon_brazier 800
+13792.2 BSQuestObjects 0
+13793.2 BSQuestWalkXY 1900 22750 300 40
+13835.2 BSQuestClear 0 0 0 150 90 0 -1
+13987.2 BSQuestWalkXY 1900 22750 300 40
+14029.2 BSQuestWalkXY 600 22850 150 40
+14071.2 BSQuestClear 0 0 0 150 90 0 -1
+14223.2 BSQuestWalkXY 600 22850 150 40
+14265.2 BSQuestWalkXY 1316 22686 60 30
+14297.2 BSQuestClear 0 0 0 150 90 0 -1
+14449.2 BSQuestWalkXY 1316 22686 60 30
+14480.6 BSQuestUse
+14481.2 BSQuestExpectFire ob_beacon_brazier 0
+14482.2 BSQuestWalkXY 1904 22901 40 14
+14498.2 BSQuestClear 0 0 0 150 90 0 -1
+14650.2 BSQuestWalkXY 1904 22901 40 14
+14666.2 BSQuestWalkXY 2141 23187 40 14
+14682.2 BSQuestClear 0 0 0 150 90 0 -1
+14834.2 BSQuestWalkXY 2141 23187 40 14
+14850.2 BSQuestWalkXY 2202 23549 40 14
+14866.2 BSQuestClear 0 0 0 150 90 0 -1
+15018.2 BSQuestWalkXY 2202 23549 40 14
+15034.2 BSQuestWalkXY 2076 23889 40 14
+15050.2 BSQuestClear 0 0 0 150 90 0 -1
+15202.2 BSQuestWalkXY 2076 23889 40 14
+15218.2 BSQuestWalkXY 1801 24116 40 14
+15234.2 BSQuestClear 0 0 0 150 90 0 -1
+15386.2 BSQuestWalkXY 1801 24116 40 14
+15402.2 BSQuestWalkXY 1453 24175 40 14
+15418.2 BSQuestClear 0 0 0 150 90 0 -1
+15570.2 BSQuestWalkXY 1453 24175 40 14
+15586.2 BSQuestWalkXY 1127 24053 40 14
+15602.2 BSQuestClear 0 0 0 150 90 0 -1
+15754.2 BSQuestWalkXY 1127 24053 40 14
+15770.2 BSQuestWalkXY 907 23789 40 14
+15786.2 BSQuestClear 0 0 0 150 90 0 -1
+15938.2 BSQuestWalkXY 907 23789 40 14
+15954.2 BSQuestWalkXY 834 23415 40 14
+15970.2 BSQuestClear 0 0 0 150 90 0 -1
+16122.2 BSQuestWalkXY 834 23415 40 14
+16138.2 BSQuestWalkXY 1141 23475 40 14
+16154.2 BSQuestClear 0 0 0 150 90 0 -1
+16306.2 BSQuestWalkXY 1141 23475 40 14
+16322.2 BSQuestWalkXY 1340 23489 40 14
+16338.2 BSQuestClear 0 0 0 150 90 0 -1
+16490.2 BSQuestWalkXY 1340 23489 40 14
+16505.8 BSWhere
+16506.0 BSQuestExpectReach ob_beacon_brazier 1
+16506.2 BSQuestExpectFire ob_beacon_brazier 0
+16506.6 BSLook 3.9 -10
+16507.6 shot beacon2_06_on_the_deck_dark_mender
+16508.2 BSQuestUse
+16508.8 shot beacon2_07_the_beacon_catches_mender
+16509.2 BSQuestExpect the_dark_beacon ready
+16509.4 BSQuestExpectFire ob_beacon_brazier 1
+16512.0 shot beacon2_08_the_beacon_lit_from_the_deck_mender
+16513.0 BSQuestWalkXY 1141 23475 40 14
+16529.0 BSQuestClear 0 0 0 150 90 0 -1
+16681.0 BSQuestWalkXY 1141 23475 40 14
+16697.0 BSQuestWalkXY 834 23415 40 14
+16713.0 BSQuestClear 0 0 0 150 90 0 -1
+16865.0 BSQuestWalkXY 834 23415 40 14
+16881.0 BSQuestWalkXY 907 23789 40 14
+16897.0 BSQuestClear 0 0 0 150 90 0 -1
+17049.0 BSQuestWalkXY 907 23789 40 14
+17065.0 BSQuestWalkXY 1127 24053 40 14
+17081.0 BSQuestClear 0 0 0 150 90 0 -1
+17233.0 BSQuestWalkXY 1127 24053 40 14
+17249.0 BSQuestWalkXY 1453 24175 40 14
+17265.0 BSQuestClear 0 0 0 150 90 0 -1
+17417.0 BSQuestWalkXY 1453 24175 40 14
+17433.0 BSQuestWalkXY 1801 24116 40 14
+17449.0 BSQuestClear 0 0 0 150 90 0 -1
+17601.0 BSQuestWalkXY 1801 24116 40 14
+17617.0 BSQuestWalkXY 2076 23889 40 14
+17633.0 BSQuestClear 0 0 0 150 90 0 -1
+17785.0 BSQuestWalkXY 2076 23889 40 14
+17801.0 BSQuestWalkXY 2202 23549 40 14
+17817.0 BSQuestClear 0 0 0 150 90 0 -1
+17969.0 BSQuestWalkXY 2202 23549 40 14
+17985.0 BSQuestWalkXY 2141 23187 40 14
+18001.0 BSQuestClear 0 0 0 150 90 0 -1
+18153.0 BSQuestWalkXY 2141 23187 40 14
+18169.0 BSQuestWalkXY 1904 22901 40 14
+18185.0 BSQuestClear 0 0 0 150 90 0 -1
+18337.0 BSQuestWalkXY 1904 22901 40 14
+18353.0 BSQuestWalkXY 1316 22686 60 14
+18369.0 BSQuestClear 0 0 0 150 90 0 -1
+18521.0 BSQuestWalkXY 1316 22686 60 14
+18536.6 BSWhere
+18537.2 BSLook 77.3 30
+18538.0 shot beacon2_09_the_beacon_from_the_stairs_foot_mender
+18538.4 BSLook 77.3 -8
+# the way down, past the camps (their Rimcutters stand again 600 s after they fell), and the hand-in
+18539.4 BSQuestWalkXY 600 22850 150 30
+18571.4 BSQuestClear 0 0 0 150 90 0 -1
+18723.4 BSQuestWalkXY 600 22850 150 30
+18755.4 BSQuestWalkXY 150 22400 150 30
+18787.4 BSQuestClear 0 0 0 150 90 0 -1
+18939.4 BSQuestWalkXY 150 22400 150 30
+18971.0 BSLook 39.2 22
+18971.8 shot beacon2_10_the_beacon_from_the_path_mender
+18972.2 BSLook 39.2 -8
+18973.2 BSQuestWalkXY -125 22125 150 30
+19005.2 BSQuestClear 0 0 0 150 90 0 -1
+19157.2 BSQuestWalkXY -125 22125 150 30
+19189.2 BSQuestWalkXY 500 20875 150 30
+19221.2 BSQuestClear 0 0 0 150 90 0 -1
+19373.2 BSQuestWalkXY 500 20875 150 30
+19405.2 BSQuestWalkXY 2750 20750 150 30
+19437.2 BSQuestClear 0 0 0 150 90 0 -1
+19589.2 BSQuestWalkXY 2750 20750 150 30
+19621.2 BSQuestWalkXY 875 19250 150 30
+19653.2 BSQuestClear 0 0 0 150 90 0 -1
+19805.2 BSQuestWalkXY 875 19250 150 30
+19837.2 BSQuestWalkXY -1250 17450 200 30
+19869.2 BSQuestClear 0 0 0 150 90 0 -1
+20021.2 BSQuestWalkXY -1250 17450 200 30
+20052.8 BSLook 65.6 20
+20053.6 shot beacon2_11_the_beacon_from_the_paths_foot_mender
+20053.8 BSQuestExpectFire ob_beacon_brazier 1
+20054.2 BSLook 65.6 -8
+20055.2 BSQuestWalkXY -7500 19250 200 60
+20117.2 BSQuestClear 0 0 0 150 90 0 -1
+20269.2 BSQuestWalkXY -7500 19250 200 60
+20330.8 BSLook 25.3 12
+20331.6 shot beacon2_12_the_beacon_from_the_road_mender
+20331.8 BSQuestExpectFire ob_beacon_brazier 1
+20332.2 BSLook 180.0 -8
+20333.2 BSNpcWalkTo corin 250
+20336.6 BSNpcTalk corin
+20337.6 BSQuestYes
+20338.0 BSQuestExpect the_dark_beacon done
+20338.2 BSQuestExpectWorld beacon_lit 1
+20338.4 BSCombatStatus
+# ---- skirmisher: level 6, alone
+20339.4 BSQuestRound skirmisher
+20339.6 BSCombatRelease
+20340.0 BSQuestReset
+20340.2 BSCombatClear
+20340.6 BSCombatDesignCamps
+20340.8 BSCombatClass cl_skirmisher
+20340.9 BSCombatLevel 6
+20341.0 BSQuestFresh
+20341.1 BSCombatHealth 9999
+20341.7 BSNpcGoto corin 800
+20343.9 BSNpcWalkTo corin 250
+20347.3 BSNpcTalk corin
+20348.3 BSQuestYes
+20348.7 BSQuestExpect the_dark_beacon active
+20348.9 BSQuestExpectCount the_dark_beacon o1 0
+20349.1 BSQuestExpectWhere the_dark_beacon o1 cr_rimcutter_chiseler 2500
+20349.3 BSQuestExpectWhere the_dark_beacon o2 cr_foreman_brugga 2500
+20349.5 BSQuestHurtWatch
+# the way: from Corin to the foot of the side path, and up it to the first camp's edge
+20350.5 BSQuestWalkXY -1250 17450 200 60
+20412.5 BSQuestClear 0 0 0 150 90 0 0
+20564.5 BSQuestWalkXY -1250 17450 200 60
+20626.5 BSQuestWalkXY 875 19250 150 30
+20658.5 BSQuestClear 0 0 0 150 90 0 0
+20810.5 BSQuestWalkXY 875 19250 150 30
+20842.5 BSQuestWalkXY 2750 20750 150 30
+20874.5 BSQuestClear 0 0 0 150 90 0 0
+21026.5 BSQuestWalkXY 2750 20750 150 30
+21058.5 BSQuestWalkXY 2350 20772 120 20
+21080.5 BSQuestClear 0 0 0 150 90 0 0
+21232.5 BSQuestWalkXY 2350 20772 120 20
+# camp 1, the lower camp beyond the path's third leg: a chiseler alone on the path's verge, then a chiseler and a lookout on the shelf
+21254.5 BSQuestClear 1130 21300 500 300 90 0 3
+21555.9 BSQuestExpectCount the_dark_beacon o1 3
+21556.1 BSQuestExpectLevel 6
+21557.1 BSQuestWalkXY 2350 20772 120 30
+21589.1 BSQuestClear 0 0 0 150 90 0 0
+21741.1 BSQuestWalkXY 2350 20772 120 30
+21773.1 BSQuestWalkXY 500 20875 150 30
+21805.1 BSQuestClear 0 0 0 150 90 0 0
+21957.1 BSQuestWalkXY 500 20875 150 30
+21989.1 BSQuestWalkXY 300 21300 120 20
+22011.1 BSQuestClear 0 0 0 150 90 0 0
+22163.1 BSQuestWalkXY 300 21300 120 20
+# camp 2, the middle ledge: two chiselers by the path, then a chiseler and a lookout at its far end
+22185.1 BSQuestClear -450 22300 650 360 90 0 4
+22546.5 BSQuestExpectCount the_dark_beacon o1 6
+22546.7 BSQuestExpectLevel 6
+22547.7 BSQuestWalkXY 300 21300 120 30
+22579.7 BSQuestClear 0 0 0 150 90 0 0
+22731.7 BSQuestWalkXY 300 21300 120 30
+22763.7 BSQuestWalkXY -125 22125 150 30
+22795.7 BSQuestClear 0 0 0 150 90 0 0
+22947.7 BSQuestWalkXY -125 22125 150 30
+22979.7 BSQuestWalkXY 150 22400 120 30
+23011.7 BSQuestClear 0 0 0 150 90 0 0
+23163.7 BSQuestWalkXY 150 22400 120 30
+# camp 3, the top: a chiseler and a lookout at the path's end (Foreman Brugga, 16.5 m on, must not come), then she alone
+23195.7 BSQuestClear 1100 22800 300 240 90 0 2
+23437.1 BSQuestExpectCame cr_foreman_brugga 0
+23437.3 BSQuestExpectLevel 6
+23438.3 BSQuestWalkXY 1700 22700 120 30
+23470.3 BSQuestClear 0 0 0 150 90 0 0
+23622.3 BSQuestWalkXY 1700 22700 120 30
+23654.3 BSQuestClear 2800 22800 300 300 90 0 1
+23955.7 BSQuestExpectLevel 6
+23955.9 BSQuestExpectItem it_beacon_lens 1
+23956.1 BSQuestExpectCount the_dark_beacon o2 1
+# the brazier on Kestrel Watch, lit from the deck: up the timber stair round the tower, leg by leg, to the plank deck
+# inside the breach (11.96 m up), where the brazier stands beside him; F lights it there. Down the same way.
+23956.5 BSQuestExpectWhere the_dark_beacon o3 ob_beacon_brazier 800
+23956.7 BSQuestObjects 0
+23957.7 BSQuestWalkXY 1900 22750 300 40
+23999.7 BSQuestClear 0 0 0 150 90 0 -1
+24151.7 BSQuestWalkXY 1900 22750 300 40
+24193.7 BSQuestWalkXY 600 22850 150 40
+24235.7 BSQuestClear 0 0 0 150 90 0 -1
+24387.7 BSQuestWalkXY 600 22850 150 40
+24429.7 BSQuestWalkXY 1316 22686 60 30
+24461.7 BSQuestClear 0 0 0 150 90 0 -1
+24613.7 BSQuestWalkXY 1316 22686 60 30
+24645.1 BSQuestUse
+24645.7 BSQuestExpectFire ob_beacon_brazier 0
+24646.7 BSQuestWalkXY 1904 22901 40 14
+24662.7 BSQuestClear 0 0 0 150 90 0 -1
+24814.7 BSQuestWalkXY 1904 22901 40 14
+24830.7 BSQuestWalkXY 2141 23187 40 14
+24846.7 BSQuestClear 0 0 0 150 90 0 -1
+24998.7 BSQuestWalkXY 2141 23187 40 14
+25014.7 BSQuestWalkXY 2202 23549 40 14
+25030.7 BSQuestClear 0 0 0 150 90 0 -1
+25182.7 BSQuestWalkXY 2202 23549 40 14
+25198.7 BSQuestWalkXY 2076 23889 40 14
+25214.7 BSQuestClear 0 0 0 150 90 0 -1
+25366.7 BSQuestWalkXY 2076 23889 40 14
+25382.7 BSQuestWalkXY 1801 24116 40 14
+25398.7 BSQuestClear 0 0 0 150 90 0 -1
+25550.7 BSQuestWalkXY 1801 24116 40 14
+25566.7 BSQuestWalkXY 1453 24175 40 14
+25582.7 BSQuestClear 0 0 0 150 90 0 -1
+25734.7 BSQuestWalkXY 1453 24175 40 14
+25750.7 BSQuestWalkXY 1127 24053 40 14
+25766.7 BSQuestClear 0 0 0 150 90 0 -1
+25918.7 BSQuestWalkXY 1127 24053 40 14
+25934.7 BSQuestWalkXY 907 23789 40 14
+25950.7 BSQuestClear 0 0 0 150 90 0 -1
+26102.7 BSQuestWalkXY 907 23789 40 14
+26118.7 BSQuestWalkXY 834 23415 40 14
+26134.7 BSQuestClear 0 0 0 150 90 0 -1
+26286.7 BSQuestWalkXY 834 23415 40 14
+26302.7 BSQuestWalkXY 1141 23475 40 14
+26318.7 BSQuestClear 0 0 0 150 90 0 -1
+26470.7 BSQuestWalkXY 1141 23475 40 14
+26486.7 BSQuestWalkXY 1340 23489 40 14
+26502.7 BSQuestClear 0 0 0 150 90 0 -1
+26654.7 BSQuestWalkXY 1340 23489 40 14
+26670.3 BSWhere
+26670.5 BSQuestExpectReach ob_beacon_brazier 1
+26670.7 BSQuestExpectFire ob_beacon_brazier 0
+26671.1 BSLook 3.9 -10
+26672.1 shot beacon2_06_on_the_deck_dark_skirmisher
+26672.7 BSQuestUse
+26673.3 shot beacon2_07_the_beacon_catches_skirmisher
+26673.7 BSQuestExpect the_dark_beacon ready
+26673.9 BSQuestExpectFire ob_beacon_brazier 1
+26676.5 shot beacon2_08_the_beacon_lit_from_the_deck_skirmisher
+26677.5 BSQuestWalkXY 1141 23475 40 14
+26693.5 BSQuestClear 0 0 0 150 90 0 -1
+26845.5 BSQuestWalkXY 1141 23475 40 14
+26861.5 BSQuestWalkXY 834 23415 40 14
+26877.5 BSQuestClear 0 0 0 150 90 0 -1
+27029.5 BSQuestWalkXY 834 23415 40 14
+27045.5 BSQuestWalkXY 907 23789 40 14
+27061.5 BSQuestClear 0 0 0 150 90 0 -1
+27213.5 BSQuestWalkXY 907 23789 40 14
+27229.5 BSQuestWalkXY 1127 24053 40 14
+27245.5 BSQuestClear 0 0 0 150 90 0 -1
+27397.5 BSQuestWalkXY 1127 24053 40 14
+27413.5 BSQuestWalkXY 1453 24175 40 14
+27429.5 BSQuestClear 0 0 0 150 90 0 -1
+27581.5 BSQuestWalkXY 1453 24175 40 14
+27597.5 BSQuestWalkXY 1801 24116 40 14
+27613.5 BSQuestClear 0 0 0 150 90 0 -1
+27765.5 BSQuestWalkXY 1801 24116 40 14
+27781.5 BSQuestWalkXY 2076 23889 40 14
+27797.5 BSQuestClear 0 0 0 150 90 0 -1
+27949.5 BSQuestWalkXY 2076 23889 40 14
+27965.5 BSQuestWalkXY 2202 23549 40 14
+27981.5 BSQuestClear 0 0 0 150 90 0 -1
+28133.5 BSQuestWalkXY 2202 23549 40 14
+28149.5 BSQuestWalkXY 2141 23187 40 14
+28165.5 BSQuestClear 0 0 0 150 90 0 -1
+28317.5 BSQuestWalkXY 2141 23187 40 14
+28333.5 BSQuestWalkXY 1904 22901 40 14
+28349.5 BSQuestClear 0 0 0 150 90 0 -1
+28501.5 BSQuestWalkXY 1904 22901 40 14
+28517.5 BSQuestWalkXY 1316 22686 60 14
+28533.5 BSQuestClear 0 0 0 150 90 0 -1
+28685.5 BSQuestWalkXY 1316 22686 60 14
+28701.1 BSWhere
+28701.7 BSLook 77.3 30
+28702.5 shot beacon2_09_the_beacon_from_the_stairs_foot_skirmisher
+28702.9 BSLook 77.3 -8
+# the way down, past the camps (their Rimcutters stand again 600 s after they fell), and the hand-in
+28703.9 BSQuestWalkXY 600 22850 150 30
+28735.9 BSQuestClear 0 0 0 150 90 0 -1
+28887.9 BSQuestWalkXY 600 22850 150 30
+28919.9 BSQuestWalkXY 150 22400 150 30
+28951.9 BSQuestClear 0 0 0 150 90 0 -1
+29103.9 BSQuestWalkXY 150 22400 150 30
+29135.5 BSLook 39.2 22
+29136.3 shot beacon2_10_the_beacon_from_the_path_skirmisher
+29136.7 BSLook 39.2 -8
+29137.7 BSQuestWalkXY -125 22125 150 30
+29169.7 BSQuestClear 0 0 0 150 90 0 -1
+29321.7 BSQuestWalkXY -125 22125 150 30
+29353.7 BSQuestWalkXY 500 20875 150 30
+29385.7 BSQuestClear 0 0 0 150 90 0 -1
+29537.7 BSQuestWalkXY 500 20875 150 30
+29569.7 BSQuestWalkXY 2750 20750 150 30
+29601.7 BSQuestClear 0 0 0 150 90 0 -1
+29753.7 BSQuestWalkXY 2750 20750 150 30
+29785.7 BSQuestWalkXY 875 19250 150 30
+29817.7 BSQuestClear 0 0 0 150 90 0 -1
+29969.7 BSQuestWalkXY 875 19250 150 30
+30001.7 BSQuestWalkXY -1250 17450 200 30
+30033.7 BSQuestClear 0 0 0 150 90 0 -1
+30185.7 BSQuestWalkXY -1250 17450 200 30
+30217.3 BSLook 65.6 20
+30218.1 shot beacon2_11_the_beacon_from_the_paths_foot_skirmisher
+30218.3 BSQuestExpectFire ob_beacon_brazier 1
+30218.7 BSLook 65.6 -8
+30219.7 BSQuestWalkXY -7500 19250 200 60
+30281.7 BSQuestClear 0 0 0 150 90 0 -1
+30433.7 BSQuestWalkXY -7500 19250 200 60
+30495.3 BSLook 25.3 12
+30496.1 shot beacon2_12_the_beacon_from_the_road_skirmisher
+30496.3 BSQuestExpectFire ob_beacon_brazier 1
+30496.7 BSLook 180.0 -8
+30497.7 BSNpcWalkTo corin 250
+30501.1 BSNpcTalk corin
+30502.1 BSQuestYes
+30502.5 BSQuestExpect the_dark_beacon done
+30502.7 BSQuestExpectWorld beacon_lit 1
+30502.9 BSCombatStatus
+30503.9 BSQuestRound the end
+30504.1 BSCombatRelease
+30504.5 BSQuestExpectShots
+30504.9 quit

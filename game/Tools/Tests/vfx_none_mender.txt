@@ -1,0 +1,276 @@
+# Every skill of the mender, each from its first moment to its last, with every effect off (written by Tools/VFX/make_colour_test.py; do not edit by hand).
+# Each skill on the Riftway road (camera: BSLook 165 -14), a picture every 0.12 s of its own time.
+# What to keep: BSVfxNiagara lines, every Error. Pictures: Saved/Tests/vfx_none_mender_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name colour --test vfx_none_mender --zone --timeout 1200 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSUIShow nameplates 0
+1.00 BSUIShow floating 0
+1.10 BSVfxShakeOn 0
+1.20 BSVfxHoldOn 0
+1.30 BSVfxCritChance 0
+1.40 BSDev goto -60000 34500 180
+1.50 BSVfxRowsOff ab_
+4.50 BSVfx 0
+# dawn_spark
+4.60 BSSlomo 1
+4.70 BSCombatWatchOff
+4.80 BSCombatEscape
+4.90 BSCombatClear
+5.00 BSCombatClass cl_mender
+5.10 BSBody human m cl_mender
+5.20 BSCombatLevel 10
+5.30 BSCombatBranch a
+5.40 BSCombatHealth 999
+5.60 BSDev goto -60000 34500 180
+7.60 BSStop
+7.70 BSCombatSpawn cr_furrow_boar 2000 0
+8.70 BSCombatTargetNearest cr_furrow_boar 3000
+8.80 BSCombatFaceTarget
+8.90 BSCombatTargetHealth 9999
+9.20 BSLook 165 -14
+9.60 BSSlomo 0.1
+9.63 shot vfx_none_mender_1_dawn_spark_00_before
+9.65 BSCombatUse 1
+9.690 shot vfx_none_mender_1_dawn_spark_01_004
+9.810 shot vfx_none_mender_1_dawn_spark_02_016
+9.930 shot vfx_none_mender_1_dawn_spark_03_028
+10.050 shot vfx_none_mender_1_dawn_spark_04_040
+10.170 shot vfx_none_mender_1_dawn_spark_05_052
+10.290 shot vfx_none_mender_1_dawn_spark_06_064
+10.410 shot vfx_none_mender_1_dawn_spark_07_076
+10.530 shot vfx_none_mender_1_dawn_spark_08_088
+10.650 shot vfx_none_mender_1_dawn_spark_09_100
+10.770 shot vfx_none_mender_1_dawn_spark_10_112
+10.890 shot vfx_none_mender_1_dawn_spark_11_124
+11.010 shot vfx_none_mender_1_dawn_spark_12_136
+11.09 BSSlomo 1
+11.39 BSVfxNiagara -1
+# mending_light
+11.49 BSSlomo 1
+11.59 BSCombatWatchOff
+11.69 BSCombatEscape
+11.79 BSCombatClear
+11.89 BSCombatClass cl_mender
+11.99 BSBody human m cl_mender
+12.09 BSCombatLevel 10
+12.19 BSCombatBranch a
+12.29 BSCombatHealth 999
+12.49 BSDev goto -60000 34500 180
+14.49 BSStop
+14.59 BSCombatSpawn cr_furrow_boar 400 0
+15.59 BSCombatTargetNearest cr_furrow_boar 3000
+15.69 BSCombatFaceTarget
+15.79 BSCombatTargetHealth 9999
+15.89 BSCombatHealth 40
+16.19 BSLook 165 -14
+16.59 BSSlomo 0.1
+16.62 shot vfx_none_mender_2_mending_light_00_before
+16.64 BSCombatUse 2
+16.680 shot vfx_none_mender_2_mending_light_01_004
+16.800 shot vfx_none_mender_2_mending_light_02_016
+16.920 shot vfx_none_mender_2_mending_light_03_028
+17.040 shot vfx_none_mender_2_mending_light_04_040
+17.160 shot vfx_none_mender_2_mending_light_05_052
+17.280 shot vfx_none_mender_2_mending_light_06_064
+17.400 shot vfx_none_mender_2_mending_light_07_076
+17.520 shot vfx_none_mender_2_mending_light_08_088
+17.640 shot vfx_none_mender_2_mending_light_09_100
+17.760 shot vfx_none_mender_2_mending_light_10_112
+17.880 shot vfx_none_mender_2_mending_light_11_124
+18.000 shot vfx_none_mender_2_mending_light_12_136
+18.120 shot vfx_none_mender_2_mending_light_13_148
+18.240 shot vfx_none_mender_2_mending_light_14_160
+18.360 shot vfx_none_mender_2_mending_light_15_172
+18.480 shot vfx_none_mender_2_mending_light_16_184
+18.600 shot vfx_none_mender_2_mending_light_17_196
+18.720 shot vfx_none_mender_2_mending_light_18_208
+18.840 shot vfx_none_mender_2_mending_light_19_220
+18.960 shot vfx_none_mender_2_mending_light_20_232
+19.080 shot vfx_none_mender_2_mending_light_21_244
+19.200 shot vfx_none_mender_2_mending_light_22_256
+19.320 shot vfx_none_mender_2_mending_light_23_268
+19.440 shot vfx_none_mender_2_mending_light_24_280
+19.560 shot vfx_none_mender_2_mending_light_25_292
+19.64 BSSlomo 1
+19.94 BSVfxNiagara -1
+# quiet_ground
+20.04 BSSlomo 1
+20.14 BSCombatWatchOff
+20.24 BSCombatEscape
+20.34 BSCombatClear
+20.44 BSCombatClass cl_mender
+20.54 BSBody human m cl_mender
+20.64 BSCombatLevel 10
+20.74 BSCombatBranch a
+20.84 BSCombatHealth 999
+21.04 BSDev goto -60000 34500 180
+23.04 BSStop
+23.14 BSCombatSpawn cr_furrow_boar 250 0
+24.14 BSCombatTargetNearest cr_furrow_boar 3000
+24.24 BSCombatFaceTarget
+24.34 BSCombatTargetHealth 9999
+24.64 BSLook 165 -14
+25.04 BSSlomo 0.1
+25.07 shot vfx_none_mender_3_quiet_ground_00_before
+25.09 BSCombatUse 3
+25.130 shot vfx_none_mender_3_quiet_ground_01_004
+25.250 shot vfx_none_mender_3_quiet_ground_02_016
+25.370 shot vfx_none_mender_3_quiet_ground_03_028
+25.490 shot vfx_none_mender_3_quiet_ground_04_040
+25.610 shot vfx_none_mender_3_quiet_ground_05_052
+25.730 shot vfx_none_mender_3_quiet_ground_06_064
+25.850 shot vfx_none_mender_3_quiet_ground_07_076
+25.970 shot vfx_none_mender_3_quiet_ground_08_088
+26.090 shot vfx_none_mender_3_quiet_ground_09_100
+26.210 shot vfx_none_mender_3_quiet_ground_10_112
+26.330 shot vfx_none_mender_3_quiet_ground_11_124
+26.450 shot vfx_none_mender_3_quiet_ground_12_136
+26.570 shot vfx_none_mender_3_quiet_ground_13_148
+26.690 shot vfx_none_mender_3_quiet_ground_14_160
+26.810 shot vfx_none_mender_3_quiet_ground_15_172
+26.930 shot vfx_none_mender_3_quiet_ground_16_184
+27.050 shot vfx_none_mender_3_quiet_ground_17_196
+27.170 shot vfx_none_mender_3_quiet_ground_18_208
+27.290 shot vfx_none_mender_3_quiet_ground_19_220
+27.410 shot vfx_none_mender_3_quiet_ground_20_232
+27.49 BSSlomo 1
+27.79 BSVfxNiagara -1
+# warding_glow
+27.89 BSSlomo 1
+27.99 BSCombatWatchOff
+28.09 BSCombatEscape
+28.19 BSCombatClear
+28.29 BSCombatClass cl_mender
+28.39 BSBody human m cl_mender
+28.49 BSCombatLevel 10
+28.59 BSCombatBranch a
+28.69 BSCombatHealth 999
+28.89 BSDev goto -60000 34500 180
+30.89 BSStop
+30.99 BSCombatSpawn cr_furrow_boar 400 0
+31.99 BSCombatTargetNearest cr_furrow_boar 3000
+32.09 BSCombatFaceTarget
+32.19 BSCombatTargetHealth 9999
+32.29 BSCombatHealth 40
+32.59 BSLook 165 -14
+32.99 BSSlomo 0.1
+33.02 shot vfx_none_mender_4_warding_glow_00_before
+33.04 BSCombatUse 4
+33.080 shot vfx_none_mender_4_warding_glow_01_004
+33.200 shot vfx_none_mender_4_warding_glow_02_016
+33.320 shot vfx_none_mender_4_warding_glow_03_028
+33.440 shot vfx_none_mender_4_warding_glow_04_040
+33.560 shot vfx_none_mender_4_warding_glow_05_052
+33.680 shot vfx_none_mender_4_warding_glow_06_064
+33.800 shot vfx_none_mender_4_warding_glow_07_076
+33.920 shot vfx_none_mender_4_warding_glow_08_088
+34.040 shot vfx_none_mender_4_warding_glow_09_100
+34.160 shot vfx_none_mender_4_warding_glow_10_112
+34.280 shot vfx_none_mender_4_warding_glow_11_124
+34.400 shot vfx_none_mender_4_warding_glow_12_136
+34.520 shot vfx_none_mender_4_warding_glow_13_148
+34.640 shot vfx_none_mender_4_warding_glow_14_160
+34.760 shot vfx_none_mender_4_warding_glow_15_172
+34.880 shot vfx_none_mender_4_warding_glow_16_184
+35.000 shot vfx_none_mender_4_warding_glow_17_196
+35.08 BSSlomo 1
+35.38 BSVfxNiagara -1
+# glimmer
+35.48 BSSlomo 1
+35.58 BSCombatWatchOff
+35.68 BSCombatEscape
+35.78 BSCombatClear
+35.88 BSCombatClass cl_mender
+35.98 BSBody human m cl_mender
+36.08 BSCombatLevel 10
+36.18 BSCombatBranch a
+36.28 BSCombatHealth 999
+36.48 BSDev goto -60000 34500 180
+38.48 BSStop
+38.58 BSCombatSpawn cr_furrow_boar 400 0
+39.58 BSCombatTargetNearest cr_furrow_boar 3000
+39.68 BSCombatFaceTarget
+39.78 BSCombatTargetHealth 9999
+39.88 BSCombatHealth 40
+40.18 BSLook 165 -14
+40.58 BSSlomo 0.1
+40.61 shot vfx_none_mender_5_glimmer_00_before
+40.63 BSCombatUse 5
+40.670 shot vfx_none_mender_5_glimmer_01_004
+40.790 shot vfx_none_mender_5_glimmer_02_016
+40.910 shot vfx_none_mender_5_glimmer_03_028
+41.030 shot vfx_none_mender_5_glimmer_04_040
+41.150 shot vfx_none_mender_5_glimmer_05_052
+41.270 shot vfx_none_mender_5_glimmer_06_064
+41.390 shot vfx_none_mender_5_glimmer_07_076
+41.510 shot vfx_none_mender_5_glimmer_08_088
+41.630 shot vfx_none_mender_5_glimmer_09_100
+41.750 shot vfx_none_mender_5_glimmer_10_112
+41.870 shot vfx_none_mender_5_glimmer_11_124
+41.990 shot vfx_none_mender_5_glimmer_12_136
+42.110 shot vfx_none_mender_5_glimmer_13_148
+42.230 shot vfx_none_mender_5_glimmer_14_160
+42.350 shot vfx_none_mender_5_glimmer_15_172
+42.470 shot vfx_none_mender_5_glimmer_16_184
+42.590 shot vfx_none_mender_5_glimmer_17_196
+42.67 BSSlomo 1
+42.97 BSVfxNiagara -1
+# first_light
+43.07 BSSlomo 1
+43.17 BSCombatWatchOff
+43.27 BSCombatEscape
+43.37 BSCombatClear
+43.47 BSCombatClass cl_mender
+43.57 BSBody human m cl_mender
+43.67 BSCombatLevel 10
+43.77 BSCombatBranch a
+43.87 BSCombatHealth 999
+44.07 BSDev goto -60000 34500 180
+46.07 BSStop
+46.17 BSCombatSpawn cr_furrow_boar 350 -200
+46.27 BSCombatSpawn cr_furrow_boar 400 0
+46.37 BSCombatSpawn cr_furrow_boar 350 200
+47.37 BSCombatTargetNearest cr_furrow_boar 3000
+47.47 BSCombatFaceTarget
+47.57 BSCombatTargetHealth 9999
+47.67 BSCombatHealth 40
+47.97 BSLook 165 -14
+48.37 BSSlomo 0.1
+48.40 shot vfx_none_mender_6_first_light_00_before
+48.42 BSCombatUse 6
+48.460 shot vfx_none_mender_6_first_light_01_004
+48.580 shot vfx_none_mender_6_first_light_02_016
+48.700 shot vfx_none_mender_6_first_light_03_028
+48.820 shot vfx_none_mender_6_first_light_04_040
+48.940 shot vfx_none_mender_6_first_light_05_052
+49.060 shot vfx_none_mender_6_first_light_06_064
+49.180 shot vfx_none_mender_6_first_light_07_076
+49.300 shot vfx_none_mender_6_first_light_08_088
+49.420 shot vfx_none_mender_6_first_light_09_100
+49.540 shot vfx_none_mender_6_first_light_10_112
+49.660 shot vfx_none_mender_6_first_light_11_124
+49.780 shot vfx_none_mender_6_first_light_12_136
+49.900 shot vfx_none_mender_6_first_light_13_148
+50.020 shot vfx_none_mender_6_first_light_14_160
+50.140 shot vfx_none_mender_6_first_light_15_172
+50.260 shot vfx_none_mender_6_first_light_16_184
+50.380 shot vfx_none_mender_6_first_light_17_196
+50.500 shot vfx_none_mender_6_first_light_18_208
+50.620 shot vfx_none_mender_6_first_light_19_220
+50.740 shot vfx_none_mender_6_first_light_20_232
+50.860 shot vfx_none_mender_6_first_light_21_244
+50.980 shot vfx_none_mender_6_first_light_22_256
+51.100 shot vfx_none_mender_6_first_light_23_268
+51.220 shot vfx_none_mender_6_first_light_24_280
+51.340 shot vfx_none_mender_6_first_light_25_292
+51.42 BSSlomo 1
+51.72 BSVfxNiagara -1
+51.92 BSVfxShakeOn 1
+52.02 BSVfxHoldOn 1
+52.12 BSVfxRowsOff none
+52.22 BSUIShow nameplates 1
+52.32 BSUIShow floating 1
+52.82 quit

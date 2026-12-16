@@ -1,0 +1,27 @@
+# The player's keys are kept, part 2 of 2: a new start of the game with -BSUserSettings has the keys and the mouse
+# part 1 set, in the key map and on the action bar, before anything here touches them. Then every key is put back as
+# the game ships it, which is saved too.
+# Run: see controls_saved_1.txt.
+#! -Extra -BSUserSettings
+0.5 BSUIScale 1.0
+2.0 BSKeysList
+2.2 BSKeysExpect Bag I 1
+2.3 BSKeysExpect Slot1 F6 1
+2.4 BSKeysExpect MoveForward W 1
+2.5 BSKeysExpect MoveForward None 2
+2.6 BSKeysExpect Map M 1
+2.7 BSKeysExpectMouse 1.5 1
+2.8 BSKeysExpectDefaults 0
+3.0 BSUIState
+3.1 BSKeysExpectShown bar.1 F6
+3.2 BSKeysExpectShown fill.Bag I
+3.4 BSKeysWatch
+3.6 BSUIKey I
+4.2 BSKeysExpectWindow bag open
+4.4 BSUIKey I
+4.8 BSKeysExpectFired Bag 2
+# --- back as the game ships it, and saved
+5.0 BSKeysDefaults
+5.2 BSKeysExpectDefaults 1
+5.3 BSKeysExpectMouse 1 0
+5.6 quit

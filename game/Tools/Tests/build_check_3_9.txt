@@ -1,0 +1,69 @@
+# One packaged route from Login into the world. Keep the desktop player's save separate.
+#! -Person
+#! -Extra -BSSaveSlot=Test_AstraStart39
+0.50 BSUIScale 1.0
+1.00 BSSaveWipe
+48.00 BSUIExpect titlepage title
+48.30 shot build39_title
+49.10 BSUIType Lantern
+49.70 BSUIClick title.login 0.5 0.5
+52.50 BSUIClick create.panel 0.5 0.4072
+54.00 BSUIClick create.panel 0.875 0.147
+54.80 BSUIClick create.panel 0.5 0.3831
+55.80 BSUIType Tobba
+57.50 BSUIClick select.enter 0.5 0.5
+58.85 shot build39_load_02_screen
+74.00 BSLoadingExpect up no
+74.10 BSUIExpect titlepage none
+74.20 BSUIExpect body warpig_man_cl_knight
+74.30 BSDevExpect level 1
+74.50 shot build39_world
+75.00 BSUIKey F1
+75.60 BSDevExpect panel 1
+76.00 BSDevClick Heroes
+76.60 BSDevExpect page Heroes
+77.00 BSDevClick Orc
+79.00 BSDevExpect race orc m
+79.50 BSDevClick Archer
+81.50 BSDevExpect class cl_archer
+81.80 shot build39_heroes
+82.20 BSDevClick Mounts
+82.70 BSDevExpect page Mounts
+83.30 BSDevClick Riding Horse
+86.30 BSDevExpect mount RidingHorse
+86.50 BSUIKey F1
+87.30 shot build39_rider
+87.80 BSUIKey F1
+88.50 BSDevClick Mounts
+89.00 BSDevClick On foot
+91.20 BSDevExpect mount none
+91.60 BSDevClick Places
+92.30 BSDevClick Highcrown court
+93.90 shot build39_load_03_screen
+105.00 BSDevExpect panel 0
+105.20 BSDevExpect at gate_court 5
+105.40 BSLoadingExpect up no
+105.60 BSDevExpect total 10
+105.80 shot build39_court
+# A blow fills the empty target. Kill a second, deliberately selected enemy using Quick Shot.
+106.00 BSAIClear
+106.30 BSCombatLevel 15
+106.50 BSCombatHealth 99999
+106.70 BSCombatLog 1
+106.90 BSCombatEscape
+107.00 BSCombatSpawn cr_furrow_boar -175 0
+107.80 BSCombatGather cr_furrow_boar 600
+111.80 BSCombatExpectTarget cr_furrow_boar 1
+112.00 BSCombatSpawn cr_shade_lizard 680 0
+113.20 BSCombatTargetNearest cr_shade_lizard 1000
+115.80 BSCombatExpectTarget cr_shade_lizard 0
+116.00 BSCombatTargetHealth 1
+116.30 BSCombatFaceTarget
+116.60 BSCombatUse 1
+119.30 BSCombatExpectKilled cr_shade_lizard 1
+119.50 BSCombatExpectTarget cr_furrow_boar 1
+119.70 BSCombatStatus
+120.10 shot build39_target
+121.00 BSDev reset
+121.80 BSSaveWipe
+122.50 quit

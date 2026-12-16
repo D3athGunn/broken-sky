@@ -1,0 +1,76 @@
+# Sound, ambience in the zone: the bed of the place, the sounds that come from a place (fountain, wheel, stream,
+# the great fall), and the bed changing as the hero rides from Dawnglade out onto the Riftway. About 75 s on L_Zone.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_ambience.txt -Map /Game/BrokenSky/Maps/L_Zone -TimeoutSeconds 480 -Sound
+#   python Tools/Audio/measure_wav.py Saved/Audio/audio_amb_fountain_near.wav --expect-sound
+#   python Tools/Audio/measure_wav.py Saved/Audio/audio_amb_fountain_far.wav --expect-sound
+#   python Tools/Audio/measure_wav.py Saved/Audio/audio_amb_ride.wav --expect-sound
+# The near recording is louder than the far one (the fountain); the ride's brightness drifts from one bed's to the
+# other's. Music and effects are muted so the recordings hold the air alone.
+5.0 BSAudioMute music 1
+5.0 BSAudioMute effects 1
+6.0 BSAudioExpectIs place.hero dawnglade
+6.0 BSAudioExpectIs place.bed dawnglade
+6.0 BSAudioExpectGain bed.SW_BedDawngladeDay 1 1
+6.1 BSAudioStatus
+# the fountain, from 3.5 m: nearly its full level (it is full within 2.5 m and gone at 17.5 m)
+7.0 BSTeleport -138150 51750 1320 180
+9.0 BSWhere
+9.0 BSAudioExpectGain fountain 0.4 1
+9.1 BSAudioStatus
+9.2 BSAudioRecord 4
+13.4 BSAudioRecordStop audio_amb_fountain_near
+# 34 m from it, still on the square: the fountain is gone, the bed is the same
+13.6 BSTeleport -137500 55000 1350 0
+16.0 BSWhere
+16.0 BSAudioExpectGain fountain 0 0
+16.0 BSAudioExpectGain bed.SW_BedDawngladeDay 1 1
+16.2 BSAudioRecord 4
+20.4 BSAudioRecordStop audio_amb_fountain_far
+# on the small bridge over the mill stream: the stream follows the listener along its water line
+20.6 BSAITeleportXY -132000 52500
+23.0 BSWhere
+23.0 BSAudioExpectGain mill_stream 0.3 1
+23.1 BSAudioStatus
+# beside the water wheel
+23.5 BSAITeleportXY -140665 41115
+26.0 BSWhere
+26.0 BSAudioExpectGain mill_wheel 0.1 1
+26.0 BSAudioExpectGain mill_stream 0.3 1
+26.1 BSAudioStatus
+# the foot of the Skysteps, 360 m from the great fall: its far layer, not its near one
+26.5 BSAITeleportXY 37000 -8000
+29.5 BSWhere
+29.5 BSAudioExpectGain great_fall_far 0.3 0.8
+29.5 BSAudioExpectGain great_fall_near 0 0
+29.5 BSAudioExpectGain fountain 0 0
+29.6 BSAudioStatus
+# at the foot of the fall, in the rift: both layers
+30.0 BSAITeleportXY 69800 -6200
+33.0 BSWhere
+33.0 BSAudioExpectGain great_fall_near 0.5 1
+33.0 BSAudioExpectGain great_fall_far 0.9 1
+33.1 BSAudioStatus
+# back to Dawnglade, on the road east of the stream bridge; its bed comes back
+34.0 BSTeleport -130090 51956 1240 -13.8
+34.2 BSLook -13.8 -14
+39.5 BSAudioExpectIs place.bed dawnglade
+39.5 BSAudioExpectGain bed.SW_BedDawngladeDay 1 1
+39.6 BSMount RidingHorse
+42.5 BSAudioReset
+42.6 BSAudioRecord 24
+# a gallop along the road, 17 s: the village's edge (30 m past its outline) is crossed after about 10 s
+43.0 BSDrive 1 0 0 17
+50.0 BSAudioStatus
+54.0 BSAudioStatus
+62.0 BSWhere
+62.0 BSAudioExpectIs place.hero riftway
+62.0 BSAudioExpectIs place.bed riftway
+62.0 BSAudioExpectGain bed.SW_BedPlainRiftway 1 1
+62.0 BSAudioExpectGain bed.SW_BedDawngladeDay 0 0
+62.0 BSAudioExpect bed.change 1 1
+62.0 BSAudioExpect loop.start.bed.SW_BedPlainRiftway 1 1
+62.0 BSAudioExpect loop.stop.bed.SW_BedDawngladeDay 1 1
+62.1 BSAudioStatus
+66.0 BSAudioRecordStop audio_amb_ride
+66.5 shot audio_ambience_01_on_the_riftway
+68.5 quit

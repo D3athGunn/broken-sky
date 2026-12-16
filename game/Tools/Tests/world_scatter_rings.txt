@@ -1,0 +1,87 @@
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+0.90 BSPhotoOff
+1.00 ShowFlag.LightFunctions 0
+1.20 BSCombatWatchOff
+1.30 BSCombatClear
+1.60 BSDev goto 80500 -40500 -65
+11.60 BSCombatClass cl_mage
+11.70 BSBody human m cl_mage
+11.80 BSGear class 0
+12.10 BSLook -65 4
+12.70 BSWhere
+15.00 BSCombatWatch player 550 -65 4
+15.10 BSDev time own
+16.50 BSWhere
+16.90 shot world_scatter_castle_wall
+17.00 BSCombatWatchOff
+17.10 ShowFlag.LightFunctions 2
+# ---- 2. gate_bridge: pl_west_gate_day: Highcrown's West Gate from the bridge's end by day
+17.20 BSPhotoOff
+17.50 BSDev goto 78000 -37250 0
+27.50 BSWhere
+29.80 BSPhotoCamOver 78500 -37250 450 0 0 0 50
+29.90 BSPhotoLookAt 84000 -37250 18300 0.5 0.5
+30.00 BSDev time own
+31.40 BSWhere
+31.80 shot world_scatter_gate_bridge
+32.00 BSPerf 6
+38.40 BSPerf 6
+44.80 BSPerf 6
+# ---- 3. dawnglade_ring: a free camera
+51.40 BSPhotoOff
+51.70 BSDev goto -154000 40500 0
+63.70 BSWhere
+64.00 BSPhotoCamOver -155160 39560 2200 0 0 0 55
+64.10 BSPhotoLookAtOver -151000 42800 0 0.5 0.5
+64.20 BSDev time own
+65.80 BSWhere
+66.20 shot world_scatter_dawnglade_ring
+# ---- 4. hamlet_ring: a free camera
+66.40 BSPhotoOff
+66.70 BSDev goto 106500 102500 0
+78.70 BSWhere
+79.00 BSPhotoCamOver 106500 104000 2200 0 0 0 55
+79.10 BSPhotoLookAtOver 107000 99000 0 0.5 0.5
+79.20 BSDev time own
+80.80 BSWhere
+81.20 shot world_scatter_hamlet_ring
+# ---- 5. farm_ring: a free camera
+81.40 BSPhotoOff
+81.70 BSDev goto -113500 59250 0
+93.70 BSWhere
+94.00 BSPhotoCamOver -112000 59250 2200 0 0 0 55
+94.10 BSPhotoLookAtOver -117000 59250 0 0.5 0.5
+94.20 BSDev time own
+95.80 BSWhere
+96.20 shot world_scatter_farm_ring
+# ---- 6. castle_meadow: a free camera
+96.40 BSPhotoOff
+96.70 BSDev goto 76000 -44000 0
+108.70 BSWhere
+109.00 BSPhotoCamOver 74500 -47500 2600 0 0 0 55
+109.10 BSPhotoLookAtOver 81500 -40500 300 0.5 0.5
+109.20 BSDev time own
+110.80 BSWhere
+111.20 shot world_scatter_castle_meadow
+# ---- 7. castle_wall_above: a free camera
+111.40 BSPhotoOff
+111.70 BSDev goto 78500 -50000 0
+123.70 BSWhere
+124.00 BSPhotoCamOver 77000 -53500 1800 0 0 0 55
+124.10 BSPhotoLookAtOver 80500 -44000 300 0.5 0.5
+124.20 BSDev time own
+125.80 BSWhere
+126.20 shot world_scatter_castle_wall_above
+# ---- 8. white_tree: a free camera
+126.40 BSPhotoOff
+126.70 BSDev goto 79200 -38900 0
+138.70 BSWhere
+139.00 BSPhotoCamOver 78600 -41800 1500 0 0 0 50
+139.10 BSPhotoLookAtOver 80800 -39688 500 0.5 0.5
+139.20 BSDev time own
+140.80 BSWhere
+141.20 shot world_scatter_white_tree
+142.20 quit

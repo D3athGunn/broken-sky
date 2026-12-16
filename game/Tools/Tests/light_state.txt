@@ -1,0 +1,187 @@
+# The light as data (lane light, task light-001): Content/BrokenSky/Data/light.json is read and written onto the
+# zone's own light actors when the world begins to play (Source/BrokenSky/Light/BSLightSubsystem). This test checks
+# the values as they are on the level, not what was asked for: the file's light at the start, the map's own light
+# and back (with the trees' shadow cache, "foliage"), the Low level of global illumination and back, dusk and back, a
+# value set by hand given back, a value written by another system left alone, and the slack at the low sun's line.
+# About a minute on the zone.
+#   python Tools/run_batch.py --name light --test light_state --zone --timeout 420 --keep "^BSLight"
+#   python Tools/Light/measure.py --same Saved/Screenshots/WindowsEditor/light_state_1_file.png <...3_file_again.png> <...6_day_again.png>
+# Read: every BSLightExpect, BSLightExpectValue and BSLightExpectVariable line says yes (a NO is an error line), and
+# measure.py says pictures 1, 3 and 6 are the same. The pictures: 1 the file's light, 2 the map's own (build 3.1's
+# values with this branch's ambient occlusion: darker shade), 3 the file's again, 4 the Low level of global
+# illumination (no Lumen: flatter, and not black), 5 dusk, 6 the day again. The clouds' shadows are off for the whole
+# run, because they move between two pictures; their values are still on the sun's light function (the target
+# "clouds", light-007), and are checked. The map's own numbers below are those of build 3.1's map
+# (review/light/level_own_build31.txt); when the map is baked anew (Tools/Light/make_round.py), they change with it.
+0.5   BSAIClear
+0.6   BSUIShow all 0
+0.7   ShowFlag.LightFunctions 0
+3.0   BSTeleport -138050 51200 1400 129
+5.5   BSLook 129 -10
+# The file's light, the day, every quality level at Epic.
+9.0   BSLight
+9.05  BSLightExpect applied 1
+9.1   BSLightExpect refused 0
+9.15  BSLightExpect written 28
+9.2   BSLightExpectValue sky_light Intensity 1.4
+9.25  BSLightExpectValue sky_light LowerHemisphereColor 0 0 0
+9.3   BSLightExpectValue sun IndirectLightingIntensity 2.0
+9.32  BSLightExpectValue clouds ShadowMin 0.75
+9.33  BSLightExpectValue clouds Soft 3
+9.35  BSLightExpectValue look LocalExposureShadowContrastScale 0.68
+9.4   BSLightExpectValue look ColorGainShadows 1.12 1.08 1.63 1
+9.45  BSLightExpectValue look bOverride_LocalExposureShadowContrastScale 1
+9.5   BSLightExpectValue place:Dawnglade LocalExposureShadowContrastScale 0.63
+9.55  BSLightExpectValue place:LanternWood_Low LumenSkylightLeaking 0.43
+9.6   BSLightExpectVariable r.SkylightIntensityMultiplier 1 Scalability
+# Niagara's particle lights are off, from the project's settings (light-007): no quality level may switch them on.
+9.61  BSLightExpectVariable fx.EnableNiagaraLightRendering 0 SystemSettingsIni
+9.62  BSLightExpectValue material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift ShadeFloor 0.17
+9.63  BSLightExpectValue material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift FloorTint 0.70 0.85 1.10
+9.64  BSLightExpectValue material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift Weight 1
+9.645 BSLightExpect materials 1
+9.648 BSLightExpectValue look Volume.Materials 1
+9.649 BSLightExpect rigid_foliage 20
+# A value the file does not name, written as another system of the game would write it: it must stay through
+# everything below (the file's light off and on, a quality level, dusk).
+9.65  BSLightPoke look VignetteIntensity 0.33
+9.7   BSLightLevel
+11.0  shot light_state_1_file
+# The map's own light: every value written over is given back.
+12.0  BSLightOwn 1
+12.1  BSLightExpect applied 0
+12.15 BSLightExpectValue sky_light Intensity 1.2038
+12.2  BSLightExpectValue sun IndirectLightingIntensity 1.025
+12.22 BSLightExpectValue clouds ShadowMin 0.12
+12.23 BSLightExpectValue clouds Soft 2
+12.25 BSLightExpectValue look LocalExposureShadowContrastScale 0.8
+12.3  BSLightExpectValue look ColorGainShadows 0.9001 0.8689 1.3099 1
+12.35 BSLightExpectValue look bOverride_LocalExposureShadowContrastScale 1
+12.4  BSLightExpectValue place:Dawnglade LocalExposureShadowContrastScale 0.75
+12.45 BSLightExpectValue place:LanternWood_Low LumenSkylightLeaking 0.4
+12.5  BSLightExpectValue look VignetteIntensity 0.33
+12.55 BSLightExpect materials 0
+12.57 BSLightExpectValue look Volume.Materials 0
+12.58 BSLightExpect rigid_foliage 0
+12.6  obj gc
+15.0  shot light_state_2_own
+16.0  BSLightOwn 0
+16.1  BSLightExpect applied 1
+16.15 BSLightExpect refused 0
+16.2  BSLightExpectValue sky_light Intensity 1.4
+16.22 BSLightExpectValue clouds ShadowMin 0.75
+16.25 BSLightExpectValue look LocalExposureShadowContrastScale 0.68
+16.3  BSLightExpectValue place:LanternWood_Low LumenSkylightLeaking 0.43
+16.35 BSLightExpectValue look VignetteIntensity 0.33
+16.4  BSLightExpect materials 1
+16.42 BSLightExpectValue look Volume.Materials 1
+16.43 BSLightExpect rigid_foliage 20
+16.45 BSLightExpectValue material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift ShadeFloor 0.17
+19.0  shot light_state_3_file_again
+# A quality level changes while the game runs (the settings window does this): the light is written again on the
+# next frame, with the level's own values on top (the sky light's lower half at Low), and they go when the level does.
+19.5  sg.GlobalIlluminationQuality 0
+20.5  BSLight
+20.55 BSLightExpect applied 1
+20.6  BSLightExpect refused 0
+20.65 BSLightExpect written 29
+20.7  BSLightExpectValue sky_light LowerHemisphereColor 0.11 0.10 0.08
+20.75 BSLightExpectVariable r.SkylightIntensityMultiplier 1.3 Scalability
+20.77 BSLightExpectValue clouds ShadowMin 0.75
+20.8  BSLightExpectValue look LocalExposureShadowContrastScale 0.68
+24.5  shot light_state_4_gi_low
+25.0  sg.GlobalIlluminationQuality 3
+26.0  BSLight
+26.05 BSLightExpect refused 0
+26.1  BSLightExpect written 28
+26.15 BSLightExpectValue sky_light LowerHemisphereColor 0 0 0
+26.2  BSLightExpectVariable r.SkylightIntensityMultiplier 1 Scalability
+26.25 BSLightExpectValue sky_light Intensity 1.4
+# The sun goes down (the admin panel's dusk): a low sun has its own, gentler values, and the day's come back with the day.
+27.0  BSDev time dusk
+28.5  BSLight
+28.55 BSLightExpect applied 1
+28.6  BSLightExpect refused 0
+28.65 BSLightExpect written 39
+28.7  BSLightExpectValue look LocalExposureShadowContrastScale 0.75
+28.75 BSLightExpectValue look ColorGainShadows 1.0 0.966 1.455 1
+28.8  BSLightExpectValue place:Dawnglade LocalExposureShadowContrastScale 0.7
+28.85 BSLightExpectValue sky_light Intensity 1.4
+28.9  BSLightExpectValue material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift ShadeFloor 0.1
+32.5  shot light_state_5_dusk
+33.0  BSDev time own
+34.5  BSLight
+34.55 BSLightExpect refused 0
+34.6  BSLightExpect written 28
+34.63 BSLightExpectValue clouds ShadowMin 0.75
+34.65 BSLightExpectValue look LocalExposureShadowContrastScale 0.68
+34.7  BSLightExpectValue look ColorGainShadows 1.12 1.08 1.63 1
+34.75 BSLightExpectValue place:Dawnglade LocalExposureShadowContrastScale 0.63
+34.8  BSLightExpectValue look VignetteIntensity 0.33
+34.85 BSLightExpectValue material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift ShadeFloor 0.17
+38.5  shot light_state_6_day_again
+# A value set by hand is given back with the rest, and the file's light does not bring it back.
+39.0  BSLightSet look FilmToe 0.3
+39.2  BSLightExpectValue look FilmToe 0.3
+39.4  BSLightOwn 1
+39.6  BSLightExpectValue look FilmToe 0.56
+# With the map's own light on, nothing is followed: a quality level changes and the sky light keeps its own lower half.
+40.0  sg.GlobalIlluminationQuality 0
+41.0  BSLightExpectValue sky_light LowerHemisphereColor 0 0 0
+41.1  BSLightExpect applied 0
+41.5  sg.GlobalIlluminationQuality 3
+42.5  BSLightOwn 0
+42.7  BSLightExpectValue look FilmToe 0.56
+42.8  BSLightExpectValue look LocalExposureShadowContrastScale 0.68
+42.9  BSLightExpect refused 0
+# The clouds' shadows: a value set by hand is on the sun's light function, the map's own light gives the map's back,
+# and the file's light brings the file's (not the hand's).
+42.91 BSLightSet clouds ShadowMin 0.5
+42.92 BSLightExpectValue clouds ShadowMin 0.5
+42.93 BSLightOwn 1
+42.94 BSLightExpectValue clouds ShadowMin 0.12
+42.95 BSLightOwn 0
+42.96 BSLightExpectValue clouds ShadowMin 0.75
+42.97 BSLightExpectValue clouds Lo 0.1
+# A refused value leaves nothing kept: the value another system writes afterwards stays when the map's own light comes back.
+43.0  BSLightExpectRefused look FilmSlope bad
+43.05 BSLightExpectRefused look bOverride_FilmToe 0
+43.1  BSLightExpectRefused sun Intensity 5
+43.15 BSLightExpectRefused look AutoExposureMethod 1.5
+43.155 BSLightExpectRefused sky_light Intensity 1000000000000000
+43.157 BSLightExpectRefused look AutoExposureMethod 300
+43.158 BSLightExpectRefused clouds NoSuchNumber 1
+43.159 BSLightExpectRefused clouds ShadowMin 1 2
+# The lift's material: a value that is refused changes nothing, and after the engine has collected its garbage the
+# instance is still the one on the volume, with the file's numbers.
+43.16 BSLightExpectRefused material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift NoSuchNumber 1
+43.17 BSLightExpectRefused material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift Weight 1 2 3
+43.18 BSLightExpectRefused material:look:/Game/BrokenSky/Environment/Light/M_NoSuchMaterial ShadeFloor 0.3
+43.19 obj gc
+43.2  BSLightPoke look FilmSlope 0.77
+43.25 BSLightExpect materials 1
+43.27 BSLightExpectValue look Volume.Materials 1
+43.3  BSLightExpectValue material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift ShadeFloor 0.17
+43.35 BSLightExpectValue material:look:/Game/BrokenSky/Environment/Light/M_ShadeLift Weight 1
+43.4  BSLightOwn 1
+43.6  BSLightExpectValue look FilmSlope 0.77
+43.8  BSLightOwn 0
+# The low sun's band lets go a quarter of a degree later than it takes hold, and holds through a writing again: the
+# sun at 2.5 degrees (the band), then at 8.1 (still the band), a quality level changes (still the band), then 8.4 (day).
+44.0  BSPhotoSun 2.5 -22.5 1 0.8 0.6 6 0
+45.0  BSLightExpectValue look LocalExposureShadowContrastScale 0.75
+45.2  BSPhotoSun 8.1 -22.5 1 0.8 0.6 6 0
+46.2  BSLightExpectValue look LocalExposureShadowContrastScale 0.75
+46.4  sg.GlobalIlluminationQuality 0
+47.4  BSLightExpectValue sky_light LowerHemisphereColor 0.11 0.10 0.08
+47.5  BSLightExpectValue look LocalExposureShadowContrastScale 0.75
+47.7  sg.GlobalIlluminationQuality 3
+48.7  BSLightExpectValue look LocalExposureShadowContrastScale 0.75
+48.9  BSPhotoSun 8.4 -22.5 1 0.8 0.6 6 0
+49.9  BSLightExpectValue look LocalExposureShadowContrastScale 0.68
+50.1  BSPhotoSun -999 0 0 0 0 0 0
+51.1  BSLightExpectValue look LocalExposureShadowContrastScale 0.68
+51.2  BSLightExpect refused 0
+51.25 BSLightExpectValue clouds ShadowMin 0.75
+51.3  BSLightExpectVariable fx.EnableNiagaraLightRendering 0 SystemSettingsIni
+52.5  quit

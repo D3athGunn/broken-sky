@@ -1,0 +1,99 @@
+# saddle: no clip, all as before. In a glide: no clip.
+# Run: python Tools/run_batch.py --name handcut --test hand_work_cut --zone --timeout 600 --keep "BSHandWork|Hands:|BSQuestExpect" --last 100
+#! -Extra -BSSaveSlot=Test_hand_work_cut
+0.40 BSUIScale 1.0
+0.50 BSUIHelpForget 0
+0.60 BSQuestLog 1
+0.70 BSAIOnline 0
+0.80 BSAIClear
+0.90 BSQuestReset
+1.00 BSCombatClass cl_knight
+1.10 BSCombatLevel 8
+1.20 BSQuestHoldCredits 1
+1.30 BSHandWorkPose 1
+1.40 BSQuestStart q_tibbets_chores
+1.50 BSQuestCount q_tibbets_chores o1 5
+1.60 BSQuestCount q_tibbets_chores o2 1
+1.70 BSQuestCount q_tibbets_chores o3 5
+1.80 BSQuestCount q_tibbets_chores o4 1
+1.90 BSQuestGoto ob_granny_weed 1 140 180
+# ---- 1 a key that moves him, in the middle of the clip
+8.90 BSQuestGoto ob_granny_weed 1 140 180
+10.10 BSQuestUse
+10.70 BSHandWorkBusy 1
+10.75 BSDrive 1 0 0 0.5
+11.05 BSHandWorkExpectCut moved
+11.30 BSQuestExpectCount q_tibbets_chores o5 1
+# ---- 2 a key that turns him
+11.60 BSQuestGoto ob_granny_weed 2 140 180
+12.80 BSQuestUse
+13.40 BSUIKeyDown D
+13.60 BSUIKeyUp D
+13.75 BSHandWorkExpectCut moved
+14.00 BSQuestExpectCount q_tibbets_chores o5 2
+# ---- 3 a key while he still steps up to it
+14.30 BSQuestGoto ob_granny_weed 3 230 180
+15.50 BSQuestUse
+15.62 BSDrive -1 0 0 0.4
+15.95 BSHandWorkExpectCut moved
+16.70 BSQuestExpectCount q_tibbets_chores o5 3
+# ---- 4 a hit
+17.00 BSQuestGoto ob_granny_weed 4 140 180
+18.20 BSQuestUse
+18.80 BSCombatHealth 60
+19.10 BSHandWorkExpectCut hit
+19.40 BSQuestExpectCount q_tibbets_chores o5 4
+# ---- 5 a jump
+19.70 BSQuestGoto ob_granny_weed 5 140 180
+20.90 BSQuestUse
+21.50 BSJump
+21.80 BSHandWorkExpectCut taken
+22.50 BSQuestExpectCount q_tibbets_chores o5 5
+# ---- 6 he runs past it with the key held: nothing of his hands is seen, as before
+22.80 BSQuestGoto ob_granny_weed 6 560 180
+24.00 BSDrive 1 0 0 1.4
+24.55 BSQuestUse
+25.00 BSHandWorkExpectCut moved
+25.00 BSQuestExpectHeroStill
+26.00 BSQuestExpectCount q_tibbets_chores o5 6
+# ---- 7 he runs up to it and lets the key go as he presses: the clip plays
+26.30 BSQuestGoto ob_granny_weed 7 560 180
+27.50 BSDrive 1 0 0 0.62
+28.05 BSQuestUse
+30.10 BSHandWorkExpect ob_granny_weed 3
+30.30 BSQuestExpectCount q_tibbets_chores o5 7
+# ---- 8 two things at once: the first is cut, the second plays to its end
+30.60 BSQuestGoto ob_granny_weed 9 140 180
+31.80 BSQuestUseAt ob_granny_weed 9
+32.40 BSQuestUseAt ob_granny_weed 10
+34.40 BSHandWorkExpect ob_granny_weed 3
+34.60 BSQuestExpectCount q_tibbets_chores o5 9
+# ---- 9 in the saddle: no clip; the pail is taken as before
+34.90 BSQuestCount q_tibbets_chores o5 1
+35.20 BSQuestCount q_tibbets_chores o6 1
+35.50 BSQuestGoto ob_granny_pig_feed 1 170 0
+36.50 BSMount
+39.50 BSHandWorkMark
+39.70 BSQuestUse
+40.00 BSHandWorkExpectNone
+40.20 BSQuestExpectHeroStill
+40.40 BSQuestExpectCount q_tibbets_chores o7 1
+40.60 BSHandWorkExpectRefused ob_sky_shard
+40.80 BSDismount
+# ---- 10 with the weapons drawn: put away for the clip
+43.30 BSQuestGoto ob_granny_pig_feed 2 170 0
+44.30 BSGear class 1
+45.10 BSQuestUse
+47.10 BSHandWorkExpect ob_granny_pig_feed 3
+47.30 BSQuestExpectCount q_tibbets_chores o7 2
+# ---- 11 in a glide
+47.50 BSGlideGrant 1
+47.70 BSTeleport 83729 -41125 20592 32.4
+53.70 BSTeleport 83729 -41125 20592 32.4
+54.70 BSGlideBegin
+54.80 BSDrive 1 0 0 1.5
+54.80 BSGlideTo 88290 -38228 17349
+57.80 BSGlideExpect gliding 1
+58.00 BSHandWorkExpectRefused ob_sky_shard
+58.20 BSGlideExpect gliding 1
+58.40 quit

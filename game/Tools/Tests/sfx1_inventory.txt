@@ -1,0 +1,28 @@
+# sfx-001 (6 Dec 2026, lane fx): what every skill sounds like now. The skill trees' test (skills_trees.txt: every class at
+# level 10, the old four, the tree's two and the race's ability, in both aimings, on Furrow Boars) with the sound's and the
+# effects' logs on: each effect moment ('Effects <t>: <moment> of <row> by <unit>') is matched with the sound events
+# ('BSAudioEvent <t> ...') that start within 0.15 s of it by Tools/Audio/sfx1_inventory.py.
+# Run: python Tools/run_batch.py --name sfx1_inv --test sfx1_inventory --timeout 1200 --keep "BSCombatTrees|BSAudioEvent|Effects [0-9]|begins|uses|Combat:"
+#
+# The skill trees in play (task skills-001, design/skill_trees.md, step 12): every skill of each class's bar at level 10,
+# the old four, the tree's two (slots 5 and 6) and the race's ability (slot 7), used once through the player's own path
+# (as a key does) on Furrow Boars that stand still, in classic aiming (the boar chosen first; branch a) and in mixed
+# aiming (nobody chosen: the skill finds its aim by the pointer or as the soft target; branch b). Each use is judged by
+# what it did: the boars it struck, the hero it healed, the guard, shell, burst or hold it laid, how far he moved, and
+# in mixed aiming whom the game picked. In mixed aiming also: a blow with nobody in the soft target's angle swings
+# freely and lands on the boar in its arc, and a dash or a circle with nobody to aim at goes ahead.
+# BSCombatTrees (Source/BrokenSky/Combat/BSCombatTrees.h). About 8 minutes of game time; when the test is done the
+# script's clock jumps to its last line, and the game ends by the script's own quit.
+# Read: "BSCombatTrees <class> <aim> slot N <skill>: yes, ..." for every use; the last line "BSCombatTrees: done, N yes
+# and 0 NO over 10 runs".
+1.0 BSCombatLog 1
+1.0 BSVfxLog 1
+1.0 BSAudioLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 200 -22
+1.4 BSAIZoom -4
+2.0 BSCombatClass cl_knight
+2.1 BSCombatLevel 10
+3.0 BSCombatTrees all both 10 none 1
+# The test ends the game three seconds after its last line; this is the longest it may take.
+1000 quit

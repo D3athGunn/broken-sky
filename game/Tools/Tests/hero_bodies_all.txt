@@ -1,0 +1,224 @@
+# Written by Tools/Tests/make_hero_bodies.py from the +HeroBodies= rows: every hero's body, asked for every class,
+# stands, runs and rides.
+# Run: python Tools/run_batch.py --name hero_bodies --test hero_bodies_all --timeout 420 --keep "BSBody|BSBodies|BSWhere|rror"
+# Read: five BSBody lines a body, each naming the mesh in the note above them; each BSWhere (600 cm/s at a run);
+# the last BSBodies line says 0 faults; the pictures.
+0.50  BSUIShow all 0
+# SK_HumanMan
+2.00  BSTeleport 0 -2500 110 0
+2.10  BSBody human m cl_archer
+2.20  BSBody human m cl_mage
+2.30  BSBody human m cl_mender
+2.40  BSBody human m cl_skirmisher
+2.50  BSBody human m cl_knight
+2.70  BSCombatClass cl_knight
+2.80  BSLook 150 -6
+4.20  shot hero_bodies_01_human_m_1_standing
+5.00  BSLook -90 -4
+5.10  BSDrive 1 0 0 2.2
+6.40  shot hero_bodies_01_human_m_2_running
+7.20  BSWhere
+7.50  BSLook 150 -6
+7.60  BSMount
+9.50  shot hero_bodies_01_human_m_3_seated
+10.30  BSDismount
+# SK_HumanWoman
+11.00  BSTeleport 0 -2500 110 0
+11.10  BSBody human f cl_mage
+11.20  BSBody human f cl_mender
+11.30  BSBody human f cl_skirmisher
+11.40  BSBody human f cl_knight
+11.50  BSBody human f cl_archer
+11.70  BSCombatClass cl_archer
+11.80  BSLook 150 -6
+13.20  shot hero_bodies_02_human_f_1_standing
+14.00  BSLook -90 -4
+14.10  BSDrive 1 0 0 2.2
+15.40  shot hero_bodies_02_human_f_2_running
+16.20  BSWhere
+16.50  BSLook 150 -6
+16.60  BSMount
+18.50  shot hero_bodies_02_human_f_3_seated
+19.30  BSDismount
+# SK_LightElfMan
+20.00  BSTeleport 0 -2500 110 0
+20.10  BSBody light_elf m cl_mender
+20.20  BSBody light_elf m cl_skirmisher
+20.30  BSBody light_elf m cl_knight
+20.40  BSBody light_elf m cl_archer
+20.50  BSBody light_elf m cl_mage
+20.70  BSCombatClass cl_mage
+20.80  BSLook 150 -6
+22.20  shot hero_bodies_03_light_elf_m_1_standing
+23.00  BSLook -90 -4
+23.10  BSDrive 1 0 0 2.2
+24.40  shot hero_bodies_03_light_elf_m_2_running
+25.20  BSWhere
+25.50  BSLook 150 -6
+25.60  BSMount
+27.50  shot hero_bodies_03_light_elf_m_3_seated
+28.30  BSDismount
+# SK_LightElfWoman
+29.00  BSTeleport 0 -2500 110 0
+29.10  BSBody light_elf f cl_skirmisher
+29.20  BSBody light_elf f cl_knight
+29.30  BSBody light_elf f cl_archer
+29.40  BSBody light_elf f cl_mage
+29.50  BSBody light_elf f cl_mender
+29.70  BSCombatClass cl_mender
+29.80  BSLook 150 -6
+31.20  shot hero_bodies_04_light_elf_f_1_standing
+32.00  BSLook -90 -4
+32.10  BSDrive 1 0 0 2.2
+33.40  shot hero_bodies_04_light_elf_f_2_running
+34.20  BSWhere
+34.50  BSLook 150 -6
+34.60  BSMount
+36.50  shot hero_bodies_04_light_elf_f_3_seated
+37.30  BSDismount
+# SK_DarkElfMan
+38.00  BSTeleport 0 -2500 110 0
+38.10  BSBody dark_elf m cl_knight
+38.20  BSBody dark_elf m cl_archer
+38.30  BSBody dark_elf m cl_mage
+38.40  BSBody dark_elf m cl_mender
+38.50  BSBody dark_elf m cl_skirmisher
+38.70  BSCombatClass cl_skirmisher
+38.80  BSLook 150 -6
+40.20  shot hero_bodies_05_dark_elf_m_1_standing
+41.00  BSLook -90 -4
+41.10  BSDrive 1 0 0 2.2
+42.40  shot hero_bodies_05_dark_elf_m_2_running
+43.20  BSWhere
+43.50  BSLook 150 -6
+43.60  BSMount
+45.50  shot hero_bodies_05_dark_elf_m_3_seated
+46.30  BSDismount
+# SK_DarkElfWoman
+47.00  BSTeleport 0 -2500 110 0
+47.10  BSBody dark_elf f cl_archer
+47.20  BSBody dark_elf f cl_mage
+47.30  BSBody dark_elf f cl_mender
+47.40  BSBody dark_elf f cl_skirmisher
+47.50  BSBody dark_elf f cl_knight
+47.70  BSCombatClass cl_knight
+47.80  BSLook 150 -6
+49.20  shot hero_bodies_06_dark_elf_f_1_standing
+50.00  BSLook -90 -4
+50.10  BSDrive 1 0 0 2.2
+51.40  shot hero_bodies_06_dark_elf_f_2_running
+52.20  BSWhere
+52.50  BSLook 150 -6
+52.60  BSMount
+54.50  shot hero_bodies_06_dark_elf_f_3_seated
+55.30  BSDismount
+# SK_OrcMan
+56.00  BSTeleport 0 -2500 110 0
+56.10  BSBody orc m cl_mage
+56.20  BSBody orc m cl_mender
+56.30  BSBody orc m cl_skirmisher
+56.40  BSBody orc m cl_knight
+56.50  BSBody orc m cl_archer
+56.70  BSCombatClass cl_archer
+56.80  BSLook 150 -6
+58.20  shot hero_bodies_07_orc_m_1_standing
+59.00  BSLook -90 -4
+59.10  BSDrive 1 0 0 2.2
+60.40  shot hero_bodies_07_orc_m_2_running
+61.20  BSWhere
+61.50  BSLook 150 -6
+61.60  BSMount
+63.50  shot hero_bodies_07_orc_m_3_seated
+64.30  BSDismount
+# SK_OrcWoman
+65.00  BSTeleport 0 -2500 110 0
+65.10  BSBody orc f cl_mender
+65.20  BSBody orc f cl_skirmisher
+65.30  BSBody orc f cl_knight
+65.40  BSBody orc f cl_archer
+65.50  BSBody orc f cl_mage
+65.70  BSCombatClass cl_mage
+65.80  BSLook 150 -6
+67.20  shot hero_bodies_08_orc_f_1_standing
+68.00  BSLook -90 -4
+68.10  BSDrive 1 0 0 2.2
+69.40  shot hero_bodies_08_orc_f_2_running
+70.20  BSWhere
+70.50  BSLook 150 -6
+70.60  BSMount
+72.50  shot hero_bodies_08_orc_f_3_seated
+73.30  BSDismount
+# SK_DraconidMan
+74.00  BSTeleport 0 -2500 110 0
+74.10  BSBody draconid m cl_skirmisher
+74.20  BSBody draconid m cl_knight
+74.30  BSBody draconid m cl_archer
+74.40  BSBody draconid m cl_mage
+74.50  BSBody draconid m cl_mender
+74.70  BSCombatClass cl_mender
+74.80  BSLook 150 -6
+76.20  shot hero_bodies_09_draconid_m_1_standing
+77.00  BSLook -90 -4
+77.10  BSDrive 1 0 0 2.2
+78.40  shot hero_bodies_09_draconid_m_2_running
+79.20  BSWhere
+79.50  BSLook 150 -6
+79.60  BSMount
+81.50  shot hero_bodies_09_draconid_m_3_seated
+82.30  BSDismount
+# SK_DraconidWoman
+83.00  BSTeleport 0 -2500 110 0
+83.10  BSBody draconid f cl_knight
+83.20  BSBody draconid f cl_archer
+83.30  BSBody draconid f cl_mage
+83.40  BSBody draconid f cl_mender
+83.50  BSBody draconid f cl_skirmisher
+83.70  BSCombatClass cl_skirmisher
+83.80  BSLook 150 -6
+85.20  shot hero_bodies_10_draconid_f_1_standing
+86.00  BSLook -90 -4
+86.10  BSDrive 1 0 0 2.2
+87.40  shot hero_bodies_10_draconid_f_2_running
+88.20  BSWhere
+88.50  BSLook 150 -6
+88.60  BSMount
+90.50  shot hero_bodies_10_draconid_f_3_seated
+91.30  BSDismount
+# SK_WarPigMan
+92.00  BSTeleport 0 -2500 110 0
+92.10  BSBody warpig m cl_archer
+92.20  BSBody warpig m cl_mage
+92.30  BSBody warpig m cl_mender
+92.40  BSBody warpig m cl_skirmisher
+92.50  BSBody warpig m cl_knight
+92.70  BSCombatClass cl_knight
+92.80  BSLook 150 -6
+94.20  shot hero_bodies_11_warpig_m_1_standing
+95.00  BSLook -90 -4
+95.10  BSDrive 1 0 0 2.2
+96.40  shot hero_bodies_11_warpig_m_2_running
+97.20  BSWhere
+97.50  BSLook 150 -6
+97.60  BSMount
+99.50  shot hero_bodies_11_warpig_m_3_seated
+100.30  BSDismount
+# SK_WarPigWoman
+101.00  BSTeleport 0 -2500 110 0
+101.10  BSBody warpig f cl_mage
+101.20  BSBody warpig f cl_mender
+101.30  BSBody warpig f cl_skirmisher
+101.40  BSBody warpig f cl_knight
+101.50  BSBody warpig f cl_archer
+101.70  BSCombatClass cl_archer
+101.80  BSLook 150 -6
+103.20  shot hero_bodies_12_warpig_f_1_standing
+104.00  BSLook -90 -4
+104.10  BSDrive 1 0 0 2.2
+105.40  shot hero_bodies_12_warpig_f_2_running
+106.20  BSWhere
+106.50  BSLook 150 -6
+106.60  BSMount
+108.50  shot hero_bodies_12_warpig_f_3_seated
+109.30  BSDismount
+111.20  BSBodies
+111.80  quit

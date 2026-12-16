@@ -1,0 +1,172 @@
+# Quests, the experience of the whole line: a new knight of level 1 is given every quest's reward in the order a player
+# meets them, and the experience of exactly the kills the quests ask for (6 Furrow Boars at 12, 6 Cliff Wyrmlings at 22,
+# 6 Rimcutters at 26, Foreman Brugga at 120: 480). The sixteen quests give 2,720. He must be level 9 before The Glide
+# Home is handed in and level 10 after it, and level 3 (the gate of A Mount of Your Own) after the three quests before
+# it and one boar.
+# What to keep: every BSBagExpect and BSQuestExpect "yes", the "gains ... experience" lines, the BSQuestStatus at the end.
+# TEST COMMANDS a player does not have, all of it: BSQuestStart and BSQuestFinish (no quest is played: only its hand-in
+# is real, by the talk's own code and the Y key's), BSCombatXp (the kills), BSNpcGoto (he is put beside each person).
+# NOT PROVEN HERE: the order a player can really take the quests in, real kills and their experience (quests_zone_first_hour
+# fights six boars), the credit for an AI party member's kill.
+# Written by hand for server-004, 30 Nov 2026. About 108 seconds of game time, 2 pictures (Saved/Tests/quests_level_ten_*.png).
+# Run (PowerShell): python Tools/run_batch.py --name level_ten --test quests_level_ten --zone --timeout 600 --keep "BSBagExpect|BSQuestExpect|experience"
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.0 BSCombatLog 1
+1.5 BSBagExpect level 1
+# 1. The Reeve's Welcome: 55 experience, handed in to maera.
+2.6 BSQuestStart the_reeves_welcome
+2.9 BSQuestFinish the_reeves_welcome
+3.2 BSNpcGoto maera 250
+6.2 BSNpcTalk maera
+7.2 BSQuestComplete 0
+7.8 BSQuestExpect the_reeves_welcome done
+8.2 BSQuestNo
+# 2. Know Your Neighbours: 75 experience, handed in to maera.
+8.8 BSQuestStart know_your_neighbours
+9.1 BSQuestFinish know_your_neighbours
+9.4 BSNpcGoto maera 250
+12.4 BSNpcTalk maera
+13.4 BSQuestComplete 0
+14.0 BSQuestExpect know_your_neighbours done
+14.4 BSQuestNo
+# 3. Supper Round: 110 experience, handed in to oswin.
+15.0 BSQuestStart supper_round
+15.3 BSQuestFinish supper_round
+15.6 BSNpcGoto oswin 250
+18.6 BSNpcTalk oswin
+19.6 BSQuestComplete 0
+20.2 BSQuestExpect supper_round done
+20.6 BSQuestNo
+# The three quests that must come before A Mount of Your Own give 240: level 2, ten short of level 3.
+20.9 BSBagExpect level 2
+20.9 BSBagExpect xp 140
+21.0 BSQuestExpect a_mount_of_your_own unavailable
+# One Furrow Boar (12) and he is level 3: A Mount of Your Own is offered. Any kill gives its experience, with a quest or
+# without; a boar counts for Furrows and Tusks only once Hesta's quest is taken, and she offers it from the first quest on.
+21.2 BSCombatXp 12
+21.5 BSBagExpect level 3
+22.1 BSQuestExpect a_mount_of_your_own available
+# 4. The Sixth Chair: 70 experience, handed in to hobrek.
+22.7 BSQuestStart the_sixth_chair
+23.0 BSQuestFinish the_sixth_chair
+23.3 BSNpcGoto hobrek 250
+26.3 BSNpcTalk hobrek
+27.3 BSQuestComplete 0
+27.9 BSQuestExpect the_sixth_chair done
+28.3 BSQuestNo
+# 5. A Banner to Stand Under: 80 experience, handed in to yrvane.
+28.9 BSQuestStart a_banner_to_stand_under
+29.2 BSQuestFinish a_banner_to_stand_under
+29.5 BSNpcGoto yrvane 250
+32.5 BSNpcTalk yrvane
+33.5 BSQuestComplete 0
+34.1 BSQuestExpect a_banner_to_stand_under done
+34.5 BSQuestNo
+# 6. Furrows and Tusks: 120 experience, handed in to hesta.
+35.1 BSQuestStart furrows_and_tusks
+# The kills it asks for: five more Furrow Boars (the first was counted above).
+35.4 BSCombatXp 60
+35.7 BSQuestFinish furrows_and_tusks
+36.0 BSNpcGoto hesta 250
+39.0 BSNpcTalk hesta
+40.0 BSQuestComplete 0
+40.6 BSQuestExpect furrows_and_tusks done
+41.0 BSQuestNo
+# 7. What the Sky Dropped: 110 experience, handed in to kazrith.
+41.6 BSQuestStart what_the_sky_dropped
+41.9 BSQuestFinish what_the_sky_dropped
+42.2 BSNpcGoto kazrith 250
+45.2 BSNpcTalk kazrith
+46.2 BSQuestComplete 0
+46.8 BSQuestExpect what_the_sky_dropped done
+47.2 BSQuestNo
+# 8. Home Before Dark: 100 experience, handed in to uumek.
+47.8 BSQuestStart home_before_dark
+48.1 BSQuestFinish home_before_dark
+48.4 BSNpcGoto uumek 250
+51.4 BSNpcTalk uumek
+52.4 BSQuestComplete 0
+53.0 BSQuestExpect home_before_dark done
+53.4 BSQuestNo
+# 9. A Mount of Your Own: 150 experience, handed in to oswin.
+54.0 BSQuestStart a_mount_of_your_own
+54.3 BSQuestFinish a_mount_of_your_own
+54.6 BSNpcGoto oswin 250
+57.6 BSNpcTalk oswin
+58.6 BSQuestComplete 0
+59.2 BSQuestExpect a_mount_of_your_own done
+59.6 BSQuestNo
+# 10. Word for Highcrown: 250 experience, handed in to vaenor.
+60.2 BSQuestStart word_for_highcrown
+60.5 BSQuestFinish word_for_highcrown
+60.8 BSNpcGoto vaenor 250
+63.8 BSNpcTalk vaenor
+64.8 BSQuestComplete 0
+65.4 BSQuestExpect word_for_highcrown done
+65.8 BSQuestNo
+# 11. The Long Look: 200 experience, handed in to ilyra.
+66.4 BSQuestStart the_long_look
+66.7 BSQuestFinish the_long_look
+67.0 BSNpcGoto ilyra 250
+70.0 BSNpcTalk ilyra
+71.0 BSQuestComplete 0
+71.6 BSQuestExpect the_long_look done
+72.0 BSQuestNo
+# 12. Thin the Rim: 180 experience, handed in to rugan.
+72.6 BSQuestStart thin_the_rim
+# The kills it asks for: six Cliff Wyrmlings at 22.
+72.9 BSCombatXp 132
+73.2 BSQuestFinish thin_the_rim
+73.5 BSNpcGoto rugan 250
+76.5 BSNpcTalk rugan
+77.5 BSQuestComplete 0
+78.1 BSQuestExpect thin_the_rim done
+78.5 BSQuestNo
+# 13. The Dark Beacon: 350 experience, handed in to corin.
+79.1 BSQuestStart the_dark_beacon
+# The kills it asks for: six Rimcutters at 26 and Foreman Brugga at 120.
+79.4 BSCombatXp 276
+79.7 BSQuestFinish the_dark_beacon
+80.0 BSNpcGoto corin 250
+83.0 BSNpcTalk corin
+84.0 BSQuestComplete 0
+84.6 BSQuestExpect the_dark_beacon done
+85.0 BSQuestNo
+# 14. Lamps on the Skysteps: 220 experience, handed in to eloren.
+85.6 BSQuestStart lamps_on_the_skysteps
+85.9 BSQuestFinish lamps_on_the_skysteps
+86.2 BSNpcGoto eloren 250
+89.2 BSNpcTalk eloren
+90.2 BSQuestComplete 0
+90.8 BSQuestExpect lamps_on_the_skysteps done
+91.2 BSQuestNo
+# 15. First Wind: 250 experience, handed in to saelis.
+91.8 BSQuestStart first_wind
+92.1 BSQuestFinish first_wind
+92.4 BSNpcGoto saelis 250
+95.4 BSNpcTalk saelis
+96.4 BSQuestComplete 0
+97.0 BSQuestExpect first_wind done
+97.4 BSQuestNo
+# 16. The Glide Home: 400 experience, handed in to maera.
+98.0 BSQuestStart the_glide_home
+98.3 BSQuestFinish the_glide_home
+98.6 BSNpcGoto maera 250
+101.6 BSNpcTalk maera
+# Before the last hand-in: 2,800 of 3,200, level 9 with 300 of the 700 to level 10. The hand-in gives 400: not one more
+# and not one less takes him to level 10 with nothing over.
+102.2 BSBagExpect level 9
+102.2 BSBagExpect xp 300
+102.4 BSQuestStatus 0
+102.8 shot quests_level_ten_01_before_the_last_hand_in
+103.8 BSQuestComplete 0
+104.4 BSQuestExpect the_glide_home done
+104.8 BSQuestNo
+# After it: level 10, with nothing left over.
+105.4 BSBagExpect level 10
+105.4 BSBagExpect xp 0
+105.6 BSQuestStatus 0
+105.8 BSBag
+107.3 shot quests_level_ten_02_level_ten
+108.3 quit

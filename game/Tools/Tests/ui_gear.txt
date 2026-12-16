@@ -1,0 +1,92 @@
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSCombatClass cl_knight
+1.1 BSCombatLevel 3
+1.3 BSBagGive it_roadwardens_cloak 1
+1.4 BSBagGive it_emberwing_blade 1
+1.5 BSBagGive it_minor_mending_draught 2
+1.6 BSBagGive it_millwheel_loaf 3
+1.7 BSBagGive it_travellers_pack 1
+1.8 BSBagGive it_ashwood_bow 1
+1.9 BSBagGive it_boar_tusk 7
+2.0 BSBagMoney 31
+2.2 BSUIWindow bag 1
+2.3 BSUIWindow character 1
+3.0 BSUIExpect worn.main_hand it_watchmans_sword
+3.0 BSUIExpect worn.off_hand it_watchmans_shield
+3.05 BSUIExpect toastclear yes
+3.1 BSUIState
+3.3 shot ui_gear_01_bag_and_character
+# The tier 2 blade's tooltip in the bag (the second slot).
+4.2 BSUIHover bag 0.325 0.272
+5.2 BSUIState
+5.4 shot ui_gear_02_weapon_tooltip
+6.3 BSUIHover off
+# A right click puts the cloak on (the first slot); the Emberwing Blade changes places with the blade in his hand.
+6.4 BSUIRightClick bag 0.150 0.272
+6.6 BSUIExpect worn.back it_roadwardens_cloak
+6.7 BSUIRightClick bag 0.325 0.272
+6.9 BSUIExpect worn.main_hand it_emberwing_blade
+6.9 BSUIExpect has.it_watchmans_sword 1
+# The archer's bow (the sixth slot) is another class's: refused in red.
+7.1 BSUIRightClick bag 0.150 0.430
+7.3 BSUIExpect worn.main_hand it_emberwing_blade
+7.4 BSUIState
+7.6 shot ui_gear_03_worn_and_refused
+# A right click on the worn cloak takes it off, into the first empty slot.
+8.5 BSUIRightClick character 0.114 0.554
+8.7 BSUIExpect worn.back none
+# Dragged from the bag onto the sheet, it is on again; the shield dragged off the sheet onto the bag is off.
+8.9 BSUIDragTo bag 0.150 0.272 character 0.5 0.5
+9.1 BSUIExpect worn.back it_roadwardens_cloak
+9.3 BSUIDragTo character 0.114 0.428 bag 0.5 0.9
+9.5 BSUIExpect worn.off_hand none
+9.6 BSUIState
+9.8 shot ui_gear_04_shield_off
+# Hurt, he drinks a draught (the third slot): 40 health at once, and the slot sweeps its minute.
+10.7 BSCombatHealth 20
+10.9 BSUIRightClick bag 0.500 0.272
+11.1 BSUIExpect has.it_minor_mending_draught 1
+11.2 BSUIHover bag 0.500 0.272
+12.2 BSUIState
+12.4 shot ui_gear_05_draught_cooldown
+13.3 BSUIHover off
+# The second at once is refused (not ready yet); a loaf (the fourth slot) is eaten.
+13.4 BSUIRightClick bag 0.500 0.272
+13.6 BSUIExpect has.it_minor_mending_draught 1
+13.7 BSUIRightClick bag 0.675 0.272
+13.9 BSUIExpect has.it_millwheel_loaf 2
+# The Traveller's Pack (the fifth slot) opened: 48 slots, and the wide window takes the bag's place.
+14.1 BSUIRightClick bag 0.850 0.272
+14.5 BSUIExpect slots 48
+14.5 BSUIExpect part.bag32 shown
+14.5 BSUIExpect part.bag hidden
+# Filled until things wait outside the slots, then emptied again.
+14.7 BSBagGive it_whetstone 1000
+15.1 BSUIState
+15.3 shot ui_gear_06_bag_32_full
+16.2 BSBagTake it_whetstone 1000
+# The tusks (the seventh slot: the top row's seventh) dragged to the last slot.
+16.4 BSUIDrag bag32 0.787 0.181 0.901 0.706
+16.7 BSUIState
+16.9 shot ui_gear_07_bag_32
+
+# ---- The settings: Camera shake and Hit pause, off and on again (they are kept in the user's settings).
+17.8 BSUIWindow menu 1
+18.0 BSUIWindow settings 1
+18.6 BSUIExpect shake on
+18.6 BSUIExpect hold on
+18.7 BSUIState
+18.9 shot ui_gear_08_settings
+19.8 BSUIClick settings 0.5 0.6953
+20.0 BSUIExpect shake off
+20.1 BSUIClick settings 0.5 0.7554
+20.3 BSUIExpect hold off
+20.4 BSUIState
+20.6 shot ui_gear_09_settings_off
+21.5 BSUIClick settings 0.5 0.6953
+21.6 BSUIClick settings 0.5 0.7554
+21.8 BSUIExpect shake on
+21.8 BSUIExpect hold on
+22.0 BSUIKey Escape
+22.4 quit

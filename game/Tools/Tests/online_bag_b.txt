@@ -1,0 +1,23 @@
+# Online, stage 3, part 2: the bag, traders and trainers on the server (task online-003): the SECOND client's script
+# (Vaenor, knight). It acts once the first client's part (online_bag_a.txt, Saelis) has ended, while that client stays:
+# by Orelle's stall he gets 15 silver from the server (a test's gift), buys her cloak of ochre (8 silver) and puts it
+# on. The server puts Saelis beside him, and his window shows the cloak on Vaenor's back; Vaenor's purse and bag show
+# only on the server and here. (Until the armour's swap came into main on 9 Dec 2026 it was the Dawnglade tabard, at 10.)
+# It stays until the first client's last part (the request limit) is over, so that those lines are written here too.
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_bag -Headless
+2.00 EnableCheats
+3.00 BSNetWatch 0
+22.50 BSLook 0 -12
+112.00 BSNetPlace -143700 54100 ground 225
+112.10 BSNetPlaceOther -144000 53800 ground 45
+112.20 BSNetWatch 0
+112.30 BSNetWatchOther 1 700 160 -28
+114.00 BSNetSee g_b_before who=Vaenor silver=0 bagdone=0 gear_back=none bag=none
+116.00 BSNetGive silver 15
+118.00 BSNetSee g_b_silver who=Vaenor silver=15 bagdone=0
+120.00 BSVendorBuy npc_orelle it_ochre_cloak 1
+122.00 BSNetSee g_b_bought who=Vaenor silver=7 bagdone=1 bag=0:it_ochre_cloak*1 gear_back=none
+124.00 BSBagUseSlot 0
+126.00 BSNetSee g_b_cloak_worn who=Vaenor silver=7 bagdone=2 bag=none gear_back=it_ochre_cloak
+126.70 BSNetShot online_bag_04_b_cloak_worn
+197.00 quit

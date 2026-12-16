@@ -1,0 +1,29 @@
+# demon_online_stomp (demon-001-fix-1): the second client (Vaenor, a Knight); see demon_online_stomp_a.txt. The two
+# scripts do not keep time with each other (this client may begin many seconds after the first): this one waits for the
+# fight's phases as the server tells them, and the first waits 27 s at the pentagram before it goes in.
+#  1. His five stones by a test's word. When the demon rises (Saelis has arrived), the server puts him in the forest
+#     pentagram's middle; F: he is in the arena. The first client's script puts him 9.75 m before the demon then.
+#  2. The demon walks up to him, strikes twice and stomps; the stomp fells him (a level 1 hero).
+#  3. This client's own measure of that stomp: one ring of fire and one set of cracks on this machine, the ring begun
+#     with his right toe on the floor, its middle under his foot; and of his walk: his standing feet's slide.
+2.0 EnableCheats
+3.0 BSNetWatch 0
+20.0 BSDemonSet 31 0 0
+22.0 BSDemonExpect stones 5
+22.1 BSDemonMeasure 1
+22.2 BSDemonWaitPhase rising 120
+22.4 BSNetPlace -81647 -8136 ground 300
+23.4 BSDemonUse
+24.0 BSDemonWait 1 0 60
+24.2 BSDemonExpect inarena 1
+24.4 BSDemonWaitAbility ab_demon_stomp 90 after
+24.7 BSNetShot demon_online_stomp_b_ring
+27.1 BSDemonExpect stompmade 1
+27.2 BSDemonExpect ringtoe 2
+27.25 BSDemonExpect ringlag -1,100
+27.3 BSDemonExpect ringoff 15
+27.35 BSDemonExpect slide 15
+27.37 BSDemonExpect drawn 10,30
+27.38 BSDemonExpect foe 1
+27.4 BSDemonMeasured
+29.5 quit

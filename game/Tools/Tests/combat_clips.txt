@@ -1,0 +1,22 @@
+# The clip of every skill of the five classes. About 12 s on L_Dev.
+# Run: python Tools/run_batch.py --name clips --test combat_clips --timeout 300 --keep "BSCombatStatus slot"
+# Read: 20 lines "BSCombatStatus slot <n>: <skill> | ... | clip <clip>": Shield Rush Attack1HShield, Slip Step Attack1H; Hew,
+# Low Cut Attack1H, Twin Cut Attack1HTwin, Ringing Blow Attack2H, Six Cuts Channel, the archer's shots Shoot,
+# Leap Back LeapBack, the mage's and the mender's skills Cast, Stand Fast StandFast.
+1.0 BSCombatLog 1
+2.0 BSCombatClass cl_knight
+2.1 BSCombatLevel 4
+2.5 BSCombatStatus
+3.0 BSCombatClass cl_archer
+3.1 BSCombatLevel 4
+3.5 BSCombatStatus
+4.0 BSCombatClass cl_mage
+4.1 BSCombatLevel 4
+4.5 BSCombatStatus
+5.0 BSCombatClass cl_mender
+5.1 BSCombatLevel 4
+5.5 BSCombatStatus
+6.0 BSCombatClass cl_skirmisher
+6.1 BSCombatLevel 4
+6.5 BSCombatStatus
+8.0 quit

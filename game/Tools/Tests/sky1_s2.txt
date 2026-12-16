@@ -1,0 +1,35 @@
+# The sky lane's round 1: S2, bold: the target's deep blue, more and taller cumulus, darker shadows. Written by Tools/Sky/make_sky1_files.py.
+# No checks: the pictures are the result (Saved/Tests/sky1_s2_*.png), laid beside the other strengths by
+# Tools/Sky/sky1_sheets.py. A BSPerf 3 at each view (the frame with the sky filling half the picture).
+# Run: python Tools/run_batch.py --name sky1_s2 --test sky1_s2 --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+0.5  BSUIShow all 0
+# 21_the_plain_to_the_horizon: south over the plain to the flat horizon, the sun from the right: cumulus at every height, their shadows on the plain
+3.00  BSPhotoOff
+3.20  BSTeleport -60000 34500 3222 80
+6.50  BSPhotoCam -60200 34300 3240 80 7 0 75
+10.50  BSWhere
+10.90  shot sky1_s2_21_the_plain_to_the_horizon
+12.00  BSPerf 3
+# 22_highcrown_against_the_sky: Highcrown from the Long Look, low in the frame, the sky over it: the deep blue up high, the warm pale horizon behind the spires
+16.00  BSPhotoOff
+16.20  BSTeleport -89300 -45300 25100 1
+19.50  BSPhotoCam -89900 -45350 25276 1 4 0 60
+19.70  BSPhotoLookAt 100000 -41000 22359 0.5 0.68
+23.50  BSWhere
+23.90  shot sky1_s2_22_highcrown_against_the_sky
+25.00  BSPerf 3
+# 23_the_pass: the Riftway past the watchtower towards the Skysteps, the sky over the spur
+29.00  BSPhotoOff
+29.20  BSTeleport -2150 17858 4811 -23
+32.50  BSPhotoCam -2900 18500 4888 -23 8 0 70
+36.50  BSWhere
+36.90  shot sky1_s2_23_the_pass
+38.00  BSPerf 3
+# the drift: the plain twice, 30 s apart, time running (the clouds and their shadows move 240 m)
+42.00  BSPhotoOff
+42.20  BSTeleport -60000 34500 3222 80
+45.50  BSPhotoCam -60200 34300 3240 80 7 0 75
+49.90  shot sky1_s2_24_drift_a
+79.90  shot sky1_s2_24_drift_b
+81.00  BSPhotoOff
+81.50  quit

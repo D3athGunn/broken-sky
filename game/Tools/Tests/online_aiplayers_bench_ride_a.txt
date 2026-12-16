@@ -1,0 +1,21 @@
+# The AI players online: one rides off straight from a bench (lanes fx and gear, 13 Dec 2026). Client A of the pair
+# online_aiplayers_bench_ride. Run: pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_bench_ride [-Headless] [-Lag 200 -Loss 5]
+# The server runs the crowd. It gives one AI player the bench by Dawnglade's fountain (BSAINetSit, lane gear's word), and then
+# has the nearest one who sits get on his mount from there, as when his next step is a ride that begins at the bench
+# (BSAINetRide bench). What a pass needs: the script to its end, no error line, and from every look (BSAINetRide see) the same
+# word of the server and of both clients: one rider, his body in his saddle and not sunk into it by the seat's lift; then on foot.
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80
+2.0 EnableCheats
+3.0 BSNetWatch 0
+20.0 BSNetPlace -138010 51480 ground 30
+25.0 BSNetStartTogether 2
+26.0 BSAINetSit seat bench_2_a human
+27.0 BSAINetSitSee b1_on_the_bench bench_2_a
+36.0 BSAINetRide bench
+43.0 BSAINetRide see from_the_bench riders=1
+48.0 BSNetShot online_aiplayers_bench_ride_1_from_the_bench
+49.0 BSAINetRide off
+55.0 BSAINetRide see on_foot riders=0 onfoot=1
+60.0 BSNetSee end
+63.0 BSNetStartTogether 2
+64.0 quit

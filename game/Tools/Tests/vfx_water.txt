@@ -1,0 +1,54 @@
+# Effects, the water's own, from swimming's events on the test level's pool (a pool 30 m across and 170 cm deep with a
+# ramp into it, made by the swim lane's test commands; the blue shape is the water's level): he walks down the ramp,
+# wades in and swims across (the splash of going in, rings on the surface, two swirls a stroke), then falls 6 m into
+# the middle of the pool (the great splash).
+# About 14 seconds of game time, a minute of real time.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_water.txt -Width 1920 -Height 1080 -TimeoutSeconds 420
+1.0 BSSwimPool 6000 -6000 1500 170
+1.1 BSSwimRamp 7700 -6000 180 230 14 600
+1.2 BSVfxLog 1
+1.3 BSSwimLog 1
+# ---- Down the ramp into the pool and across it: the splash of going in, rings while he wades, the strokes' swirls when he swims.
+2.00 BSTeleport 7650 -6000 320 180
+2.20 BSLook 186 -16
+2.90 BSVfxStats 1
+3.00 BSDrive 1 0 0 7
+3.56 BSSlomo 0.1
+3.60 shot vfx_water_01_down_the_ramp
+3.67 BSSlomo 1
+3.96 BSSlomo 0.1
+4.00 shot vfx_water_02_into_the_water
+4.07 BSSlomo 1
+4.36 BSSlomo 0.1
+4.40 shot vfx_water_03_wading
+4.47 BSSlomo 1
+4.86 BSSlomo 0.1
+4.90 shot vfx_water_04_wading_deeper
+4.97 BSSlomo 1
+5.56 BSSlomo 0.1
+5.60 shot vfx_water_05_going_afloat
+5.67 BSSlomo 1
+6.56 BSSlomo 0.1
+6.60 shot vfx_water_06_swimming
+6.67 BSSlomo 1
+7.56 BSSlomo 0.1
+7.60 shot vfx_water_07_swimming
+7.67 BSSlomo 1
+8.76 BSSlomo 0.1
+8.80 shot vfx_water_08_swimming
+8.87 BSSlomo 1
+10.60 BSVfxStats 1
+# ---- A fall of 6 m into the middle of the pool: the great splash.
+11.00 BSTeleport 6000 -6000 862 0
+11.10 BSLook 6 -24
+11.70 BSSlomo 0.1
+11.82 shot vfx_water_09_falling
+11.94 shot vfx_water_10_the_splash
+12.04 shot vfx_water_11_the_splash
+12.14 shot vfx_water_12_the_splash
+12.26 shot vfx_water_13_the_rings
+12.42 shot vfx_water_14_the_rings
+12.55 BSSlomo 1
+13.50 BSVfxStats 0
+14.00 BSSwimClear
+14.40 quit

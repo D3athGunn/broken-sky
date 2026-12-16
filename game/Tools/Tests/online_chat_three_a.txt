@@ -1,0 +1,54 @@
+# Online piece M (lane gear, 12 Dec 2026): what a third player must not hear. Three players stand together: Saelis (this
+# script) and Vaenor (_b) are of one party and one guild, Linneth (_c) of no party and of another guild. Run it with
+#   pwsh -File Tools/Online/run_third.ps1 -Test online_chat_three -Port 7824 -Headless [-Lag 200 -Loss 5]
+# (run_online.ps1 alone starts two clients, and the scripts would wait for the third).
+#  1. All within a few metres: a Say reaches all three, so each of them is there and hears. A whisper each way, a party line
+#     each, a guild line each and Linneth's own guild line reach only whom they are for, and Saelis's wave at Vaenor reads
+#     "Saelis waves at you." to Vaenor and "Saelis waves." to Linneth.
+#  2. Vaenor stands 44 m away and Linneth near Saelis: the same wave reaches Linneth and not Vaenor, whom it is aimed at.
+# The server's counts say how many players each line went to: a line sent to everyone would count three.
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+20.40 BSNetGive quest q_the_reeves_welcome
+21.00 BSNetPlace -143927 54058 ground 166
+# ---- 1. together at the guild's ledger
+24.00 BSNetStartTogether 3
+# (After the meeting: each has been set in his place by his own script, and one of the three can be behind.)
+24.20 BSNetSee t_book_a who=Saelis dead=0 x_over=-144027 x_under=-143827 y_over=53958 y_under=54158
+24.30 BSNetSee t_book_b who=Vaenor dead=0 x_over=-144090 x_under=-143890 y_over=54075 y_under=54275
+24.40 BSNetSee t_book_c who=Linneth dead=0 x_over=-144005 x_under=-143805 y_over=54050 y_under=54250
+25.00 BSUISay "/s All three hear this."
+25.50 BSUISay "/w Vaenor For you alone."
+27.00 BSUISay "/invite Vaenor"
+29.50 BSPartyExpect members 2
+30.00 BSUISay "/p For the party alone."
+32.00 BSNpcTalk yrvane
+33.50 BSUIExpect quest open
+34.00 BSQuestYes
+36.00 BSNetAsk quest.guild 1 0 n:join t:Sixth_Chair_Regulars
+37.50 BSQuestExpectGuildOf Saelis Sixth_Chair_Regulars
+40.00 BSNetStartTogether 3
+40.50 BSUISay "/g For the Regulars alone."
+41.00 BSUITarget Vaenor
+41.20 BSUISay "/wave"
+44.00 BSNetChatSeen t_a_say 1 say Saelis All three hear this.
+44.10 BSNetChatSeen t_a_whisper 1 whisper Vaenor And for you alone.
+44.20 BSNetChatSeen t_a_party 1 party Vaenor The two of us.
+44.30 BSNetChatSeen t_a_guild 1 guild Vaenor We Regulars two.
+44.40 BSNetChatSeen t_a_not_guild 0 guild Linneth *
+44.50 BSNetChatSeen t_a_wave 1 emote Saelis You wave at Vaenor.
+44.60 BSNetRequests t_server chat.say_lines=1 chat.say_heard=3 chat.whisper_lines=2 chat.whisper_heard=4 chat.party_lines=2 chat.party_heard=4 chat.guild_lines=3 chat.guild_heard=5 chat.emote_lines=1 chat.emote_heard=3
+# ---- 2. Vaenor far, Linneth near
+47.00 BSNetStartTogether 3
+47.20 BSNetPlace -60000 34500 ground 180
+52.00 BSNetStartTogether 3
+52.20 BSNetSee t_far who=Vaenor dead=0 x_over=-60600 x_under=-60400 y_over=38800 y_under=39000
+52.50 BSUITarget Vaenor
+53.00 BSUISay "/wave"
+55.50 BSNetChatSeen t_a_wave_far 2 emote Saelis You wave at Vaenor.
+55.70 BSNetRequests t_far_server chat.emote_lines=2 chat.emote_heard=5
+56.00 BSNetSent t_a_end heard.chat.bad_line=0 heard.chat.own_wrong=0 heard.chat.whisper=2 heard.chat.party=2 heard.chat.guild=2 heard.chat.emote=2
+58.00 BSNetStartTogether 3
+62.00 quit

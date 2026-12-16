@@ -1,0 +1,58 @@
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+0.8 BSUIHelpForget 1
+1.0 BSAISpawn 80
+1.3 BSAITeleport pl_five_hands_fountain 450 -350
+8.0 BSAIInvite
+10.0 BSUISay /accept
+11.4 BSUIInviteNearest
+12.6 BSUIState
+12.7 BSUIExpect inparty yes
+12.8 shot ui_sizes_01_party_frames
+13.6 BSUIClick party 0.5 0.111
+14.2 BSUIState
+14.4 shot ui_sizes_02_a_member_is_the_target
+15.0 BSNpcStart dawnglade
+15.2 BSNpcClass cl_knight
+15.3 BSCombatClass cl_knight
+15.6 BSNpcGoto ossenka 250
+17.0 BSUIMinimap 0
+17.2 BSUIShop npc_ossenka
+17.8 BSUIKey C
+18.4 BSUIToast A viewpoint found:The Sixth Chair's roof
+18.6 BSUIError You cannot afford it
+19.0 BSUIState
+19.1 shot ui_sizes_03_news_above_the_window_beside
+20.0 BSUIKey C
+20.4 BSUIShop none
+20.8 BSUIKey M
+21.8 BSUIState
+22.0 shot ui_sizes_04_the_map_and_its_legend
+22.8 BSUIKey M
+23.2 BSNpcStartAt dawnglade -111000 43000 0 0 0.6
+23.6 BSQuestStart a_mount_of_your_own
+24.4 BSUIState
+24.6 shot ui_sizes_05_a_line_of_help
+25.2 BSQuestCount a_mount_of_your_own o1 4
+25.6 BSQuestGoto ob_paddock_gate 1 150
+26.8 BSUIKey F
+27.8 BSUIState
+28.0 shot ui_sizes_06_the_paddock
+28.8 BSUIKey Escape
+29.4 BSUIWindow settings 1
+30.2 BSUIState
+30.4 shot ui_sizes_07_the_settings
+31.2 BSUIWindow settings 0
+31.35 BSUIWindow menu 0
+31.6 BSGlideGrant 1
+31.8 BSTeleport 3000 -3000 9000 0
+32.4 BSUIState
+32.5 BSUIExpect prompt Space:Open_the_glider
+32.6 shot ui_sizes_08_space_opens_the_glider
+33.4 BSGlideBegin
+34.4 BSUIState
+34.6 shot ui_sizes_09_in_the_wing
+35.4 BSGlideEnd
+35.8 BSTeleport 3000 -3000 200 0
+37.0 BSUISay /leave
+37.6 quit

@@ -1,0 +1,22 @@
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+1.00 BSTeleport -3000 -3000 100 180
+1.10 BSBody human m
+1.20 BSGear cl_knight 0
+1.40 BSSwayCam 15 170 150 135
+5.00 BSWornParts 4 0
+5.10 shot armour_ask_skin_chest_sun
+5.20 BSSwayCam 70 170 150 135
+5.90 shot armour_ask_skin_side_sun
+6.00 BSSwayCam 20 120 172 165
+6.70 shot armour_ask_skin_face_sun
+6.80 BSSwayCam 20 200 70 60
+7.50 shot armour_ask_skin_legs_sun
+7.60 BSTeleport -3000 -3000 100 0
+7.70 BSSwayCam 15 170 150 135
+9.00 shot armour_ask_skin_chest_shade
+9.10 BSSwayCam 20 120 172 165
+9.80 shot armour_ask_skin_face_shade
+10.60 BSSwayCam 0 0 0 0
+11.00 quit

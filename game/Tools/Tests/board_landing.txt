@@ -1,0 +1,42 @@
+# board-001: the marks of the glides (banner poles: the Practice Step, the Leap, the Landing Green) while their steps
+# are open: the name over the first pole, the map's goal, and what the map and the minimap show (BSUIState lists their
+# marks). A level 8 knight on the zone; 200 m from the Landing Green, since a landing within 150 m of it counts the step.
+# TEST COMMANDS a player does not have: the quests before it counted as done and its steps counted by command
+# (BSQuestDone, BSQuestStart, BSQuestCount), the hero put somewhere (BSDev goto, BSQuestGoto).
+# What to keep: BSQuestExpect, BSUIState. About 30 seconds of game time.
+# Run: python Tools/run_batch.py --name landing --test board_landing --zone --timeout 300 --keep "BSQuestExpect|BSUIState" --last 40
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSCombatClass cl_knight
+1.6 BSCombatLevel 8
+1.8 BSQuestReset
+2.0 BSQuestDone q_first_wind
+2.2 BSQuestStart q_the_glide_home
+2.4 BSQuestGoto ob_leap_mark 1 2400
+5.4 BSQuestExpectMark ob_leap_mark 1 1 0
+5.6 BSQuestExpectThingMark ob_leap_mark
+5.8 BSUIState
+6.0 shot board_landing_01_the_leap
+6.4 BSQuestCount q_the_glide_home o1 1
+6.8 BSQuestGoto ob_landing_ring 1 20000 0
+10.0 BSQuestExpectMark ob_landing_ring 4 1 0
+10.2 BSQuestExpectThingMark ob_landing_ring
+10.4 BSUIState
+10.6 shot board_landing_02_landing_green
+11.0 BSUIWindow map 1
+12.2 shot board_landing_03_map
+12.6 BSUIWindow map 0
+13.0 BSQuestReset
+13.2 BSQuestDone q_word_for_highcrown
+13.4 BSQuestStart q_first_wind
+13.6 BSQuestCount q_first_wind o1 1
+13.8 BSQuestCount q_first_wind o2 1
+14.0 BSDev goto 86500 -38500 180
+# First Wind (lap-001, 5 Dec 2026): the Practice Step's pole keeps its name but is no goal now (the glide starts at the
+# Leap); the ring on Fledgling Green stands across the river, its middle with the quest's marker and the maps' pin.
+17.0 BSQuestExpectMark ob_glide_ring 6 1 0
+17.2 BSQuestExpectThingMark ob_glide_ring
+17.4 BSUIState
+17.6 shot board_landing_04_practice_step
+18.0 quit

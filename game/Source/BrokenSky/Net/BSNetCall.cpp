@@ -1,0 +1,101 @@
+#include "BSNetCall.h"
+#include "BrokenSky.h"
+#include "HttpManager.h"
+#include "HttpModule.h"
+#include "Interfaces/IHttpRequest.h"
+#include "Interfaces/IHttpResponse.h"
+#include "Misc/CommandLine.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Parse.h"
+#include "Policies/CondensedJsonPrintPolicy.h"
+#include "Serialization/JsonReader.h"
+#include "Serialization/JsonSerializer.h"
+#include "Serialization/JsonWriter.h"
+
+int64 FBSNetAnswer::Int(const TCHAR* Field, int64 Else) const
+{
+	double Value = 0.0;
+	return Body.IsValid() && Body->TryGetNumberField(Field, Value) && FMath::IsFinite(Value) && FMath::Abs(Value) < 9.0e15 ? static_cast<int64>(Value) : Else;
+}
+
+FString FBSNetAnswer::Text(const TCHAR* Field) const
+{
+	FString Value;
+	return Body.IsValid() && Body->TryGetStringField(Field, Value) ? Value : FString();
+}
+
+bool FBSNetCall::IsCode(const FString& Word)
+{
+	static const TCHAR* Codes[] = { TEXT("bad_request"), TEXT("too_fast"), TEXT("unavailable"), TEXT("login_refused"),
+		TEXT("email_invalid"), TEXT("password_invalid"), TEXT("email_unconfirmed"), TEXT("mail_failed"), TEXT("code_invalid"), TEXT("test_logins_off"), TEXT("session_unknown"), TEXT("realm_unknown"),
+		TEXT("name_taken"), TEXT("name_short"), TEXT("name_long"), TEXT("name_letters"), TEXT("name_refused"), TEXT("too_many_heroes"), TEXT("identity_refused"), TEXT("hero_unknown"), TEXT("hero_online"),
+		TEXT("realm_full"), TEXT("realm_down"), TEXT("realm_refused"), TEXT("realm_replaced"), TEXT("ticket_unknown"), TEXT("ticket_used"), TEXT("ticket_old"), TEXT("wrong_realm"), TEXT("version_old"),
+		TEXT("not_here"), TEXT("no_ticket"), TEXT("hero_refused") };
+	for (const TCHAR* Code : Codes)
+	{
+		if (Word.Equals(Code, ESearchCase::CaseSensitive))
+		{
+			return true;
+		}
+	}
+	return false;
+}
+
+void FBSNetCall::Post(int32 Port, const TCHAR* Route, const TSharedRef<FJsonObject>& Body, TFunction<void(const FBSNetAnswer&)> Done, float TimeoutSeconds, const FString& Origin)
+{
+	// (The number only tells this call's answer from another's; the service gives it back.)
+	static int32 LastAsk = 0;
+	const int32 Ask = ++LastAsk;
+	Body->SetNumberField(TEXT("ask"), Ask);
+	FString Text;
+	const TSharedRef<TJsonWriter<TCHAR, TCondensedJsonPrintPolicy<TCHAR>>> Writer = TJsonWriterFactory<TCHAR, TCondensedJsonPrintPolicy<TCHAR>>::Create(&Text);
+	FJsonSerializer::Serialize(Body, Writer);
+
+	const TSharedRef<IHttpRequest> Request = FHttpModule::Get().CreateRequest();
+	Request->SetVerb(TEXT("POST"));
+	Request->SetURL(Origin.IsEmpty() ? FString::Printf(TEXT("http://127.0.0.1:%d%s"), Port, Route) : Origin + Route);
+	Request->SetHeader(TEXT("Content-Type"), TEXT("application/json; charset=utf-8"));
+	Request->SetTimeout(TimeoutSeconds);
+	Request->SetContentAsString(Text);
+	Request->OnProcessRequestComplete().BindLambda([Ask, Done = MoveTemp(Done)](FHttpRequestPtr, FHttpResponsePtr Response, bool bWell)
+	{
+		FBSNetAnswer Answer;
+		if (bWell && Response.IsValid())
+		{
+			TSharedPtr<FJsonObject> Read;
+			const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Response->GetContentAsString());
+			double Back = 0.0;
+			if (FJsonSerializer::Deserialize(Reader, Read) && Read.IsValid() && Read->TryGetNumberField(TEXT("ask"), Back) && Back == Ask)
+			{
+				Answer.bCame = true;
+				Answer.Body = Read;
+				Read->TryGetBoolField(TEXT("ok"), Answer.bOk);
+				if (!Answer.bOk && (!Read->TryGetStringField(TEXT("why"), Answer.Why) || !IsCode(Answer.Why)))
+				{
+					Answer.Why = TEXT("bad_request");
+				}
+			}
+		}
+		Done(Answer);
+	});
+	Request->ProcessRequest();
+}
+
+void FBSNetCall::Flush()
+{
+	FHttpModule::Get().GetHttpManager().Flush(EHttpFlushReason::Default);
+}
+
+TSharedPtr<FJsonObject> FBSNetCall::ReadCallerFile(const FString& Path)
+{
+	FString Text;
+	TSharedPtr<FJsonObject> Read;
+	return FFileHelper::LoadFileToString(Text, *Path) && FJsonSerializer::Deserialize(TJsonReaderFactory<>::Create(Text), Read) ? Read : nullptr;
+}
+
+int32 FBSNetCall::GetPort()
+{
+	int32 Port = 7700;
+	FParse::Value(FCommandLine::Get(), TEXT("-BSAccountsPort="), Port);
+	return FMath::Clamp(Port, 1, 65535);
+}

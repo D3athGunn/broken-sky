@@ -1,0 +1,71 @@
+# Online, the group with three players: the THIRD client's script (Linneth, knight). What is tested, and how to run it, is
+# in online_group_three_a.txt. She stands outside the group, forges what a cheater would, asks to be let in, is refused,
+# let in, put out, invited again, and goes before the two others.
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+21.00 BSNetPlace -143905 54150 ground 180
+24.00 BSNetStartTogether 3
+# ---- 1. no group is there: what she forges is refused
+24.20 BSPartyExpect menu Saelis:invite
+25.00 BSPartyDo join Saelis
+25.50 BSNetAsk party.remove 1 70 t:Saelis
+26.00 BSNetAsk party.join 1 71
+26.50 BSNetAsk party.join 1 72 5 t:Saelis
+27.00 BSNetAsk party.remove 1 0 t:Saelis
+27.50 BSNetAsk party.join 1 73 t:Nobody_Here
+28.00 BSNetAsk party.join 1 74 t:Linneth
+30.00 BSNetStartTogether 3
+# ---- 2. the invite is Vaenor's alone; the group is not hers to see into
+33.00 BSPartyExpect calls 0
+35.00 BSNetStartTogether 3
+45.00 BSPartyExpect part Saelis:leader
+45.20 BSPartyExpect part Vaenor:member
+45.40 BSPartyExpect menu Saelis:join
+45.60 BSPartyExpect menu Vaenor:nothing
+45.80 BSPartyExpect members 0
+49.00 BSNetStartTogether 3
+49.20 BSNetChatSeen g_c_not_two 0 party Vaenor *
+# ---- 3. she asks to be let in
+50.00 BSPartyDo join Saelis
+52.00 BSNetStartTogether 3
+# (Her own yes to her own request, and a second one while the first waits.)
+52.20 BSNetAsk party.answer 1 81 1 3
+52.70 BSPartyDo join Saelis
+55.00 BSNetStartTogether 3
+60.00 BSNetStartTogether 3
+60.20 BSPartyDo join Saelis
+68.00 BSPartyDo join Saelis
+70.00 BSPartyExpect members 3
+70.20 BSPartyExpect leader Saelis
+70.40 BSPartyExpect menu Vaenor:mine
+75.00 BSNetStartTogether 3
+75.20 BSNetChatSeen g_c_three 1 party Saelis For all three.
+# ---- 4. far away
+76.00 BSNetPlace -60000 34500 ground 180
+84.00 BSNetStartTogether 3
+84.20 BSPartyExpect place Saelis:-143927:54058:300:far
+84.40 BSPartyExpect place Vaenor:-143990:54175:300:far
+# ---- 5. she does not lead; she is put out, and cannot ask back at once
+85.00 BSNetAsk party.remove 1 91 t:Vaenor
+88.00 BSNetStartTogether 3
+89.00 BSPartyExpect members 0
+90.50 BSPartyDo join Saelis
+95.00 BSNetStartTogether 3
+95.20 BSNetChatSeen g_c_not_without 0 party Saelis Without her.
+96.50 BSPartyExpect call invite:Saelis
+97.00 BSPartyDo answer yes
+98.00 BSPartyExpect members 3
+99.00 BSNetPlace -143905 54150 ground 180
+106.00 BSNetStartTogether 3
+# ---- 6. the leader leaves; he who joined first leads
+108.00 BSPartyExpect members 2
+108.20 BSPartyExpect leader Vaenor
+108.40 BSPartyExpect part Saelis:none
+112.00 BSNetStartTogether 3
+114.00 BSPartyExpect members 3
+114.20 BSPartyExpect calls 0
+116.00 BSNetSent g_c_heard heard.party.ask_sent=2 heard.party.ask_declined=1 heard.party.you_joined=2 heard.party.you_removed=1 heard.party.leads=1 heard.party.refused_too_soon=2 heard.party.refused_waiting=1 heard.party.asked=0 heard.party.bad_notice=0
+118.00 BSNetStartTogether 3
+# ---- 7. her player goes
+118.50 quit

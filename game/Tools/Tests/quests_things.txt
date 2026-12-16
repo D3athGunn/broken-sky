@@ -1,0 +1,260 @@
+# Quests, the things of the world, on the test level: each kind once, by play, with a check after each step.
+#   gather      five sky shards (one taken twice: gone; one from too far: the red line); four tufts of sweetgrass
+#   use         the sixth chair (the tale begins by itself), the guild ledger (refused without a guild), Ilyra's
+#               spyglass (three sights), the beacon's brazier (refused without the lens), six lamps of the Skysteps
+#   choose      a mount at the paddock gate (a number that is no mount: refused), and again after the quest
+#   ride past   the lap's five gates and its finish (on foot: not counted; the first ridden through, the second and the
+#               finish stood beside in the saddle; the third to the fifth lie off this level: counted by the test command)
+#   find, lead  the lost lamb, from the wood's edge to the pasture, and the three ambushes of two wolves on the way
+# The F key itself is pressed three times (BSUIKey F), the Y key once; elsewhere the commands call the keys' code.
+# Written by Tools/Quests/make_things_test.py. About 327 seconds of game time.
+# Pictures: Saved/Tests/quests_things_*.png.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/quests_things.txt -Width 1920 -Height 1080 -TimeoutSeconds 480
+0.5 BSUIScale 1.0
+0.7 BSNpcLog 1
+0.7 BSQuestLog 1
+0.7 BSAIChatLog 1
+# The village (Dawnglade's people fitted onto the floor): the chair and the ledger stand at their buildings' doors.
+1.1 BSNpcStart dawnglade
+1.3 BSNpcClass cl_knight
+# Since 22 Nov the people of the inn stand at its door (the village's round): on this shrunken floor they crowd the chair.
+# The quest's F now takes the chair whoever stands nearer (the comb, 22 Nov); the hero stands on the chair's far side.
+1.5 BSQuestGoto ob_sixth_chair 1 70 180
+1.7 BSAIZoom -2
+3.3 BSQuestObjects 1
+# No quest wants the chair: it is a seat like any other, and F seats him (a person nearer than the seat would keep the key). A move key stands him up.
+3.7 BSQuestUse
+# (Not checked here since 22 Nov: on this shrunken floor the inn's people stand within a metre of the chair and F with no
+# quest finds no free seat; quests_zone_seats proves a plain seat, a bench and the fountain's ring on the zone.)
+7.5 BSLook 35 -24
+7.9 shot quests_things_01_chair_unwanted
+8.1 BSDrive -1 0 0 0.3
+9.7 BSQuestExpectSeated none
+# On this floor F above talked to Nell Oakes, who stands nearest: she is in the target frame now, and the person in
+# the target frame keeps the F key while in reach (fx-002). A player lets her go with Escape or a click on the ground;
+# the test lets her go as Escape does. (On the zone she stands 2.7 m from the chair, and F at the chair takes the chair
+# after the talk with Hobrek: online_seats, online-a-001.)
+9.9 BSNpcBye 0
+10.1 BSUITarget none
+10.3 BSUIExpect target none
+10.5 BSQuestStart the_sixth_chair
+11.5 BSQuestObjects 0
+11.7 shot quests_things_02_chair_wanted
+11.9 BSUIExpect prompt F:Sit_in:_The_Sixth_Chair
+# The F key itself: the chair is nearer than the people at the door, it takes the key; he sits down, it counts when he is seated, and the tale begins without asking.
+12.9 BSUIKey F
+13.3 BSQuestExpectCount the_sixth_chair o1 0
+16.9 BSQuestExpectSeated ob_sixth_chair
+17.0 BSQuestExpectCount the_sixth_chair o1 1
+17.2 BSQuestExpectSaying sc_sixth_chair_tale
+18.6 shot quests_things_03_sat_and_the_tale
+# The ledger, from the side away from Yrvane (on this floor she stands 88 cm behind it): no guild, no signature yet (the ledger's window opens); under a banner it counts.
+19.6 BSQuestStart a_banner_to_stand_under
+19.8 BSQuestGoto ob_guild_ledger 1 80 166
+21.0 BSQuestUse
+21.4 BSQuestExpectCount a_banner_to_stand_under o1 0
+21.8 shot quests_things_04_ledger_no_guild
+22.6 BSAIGuild "Five Hands"
+23.0 BSQuestUse
+23.4 BSQuestExpect a_banner_to_stand_under ready
+23.8 shot quests_things_05_ledger_signed
+# The stable, the lap's posts and the sweetgrass meadow (the east of Dawnglade at 0.6 of its size).
+24.8 BSNpcStartAt dawnglade -111000 43000 0 0 0.6
+25.2 BSQuestStart a_mount_of_your_own
+25.6 BSQuestGoto ob_sweetgrass 1 120
+26.8 BSQuestUse
+27.1 shot quests_things_06_sweetgrass
+27.7 BSQuestGoto ob_sweetgrass 2 120
+28.9 BSQuestUse
+29.5 BSQuestGoto ob_sweetgrass 3 120
+30.7 BSQuestUse
+31.3 BSQuestGoto ob_sweetgrass 4 120
+32.5 BSQuestUse
+32.9 BSQuestExpectCount a_mount_of_your_own o1 4
+33.1 BSQuestExpectItem it_sweetgrass_bundle 4
+# The paddock gate: the choice of six. All six are in the stable since the Rift Strider came on 20 Nov, so a mount
+# that is not there can no longer be asked for: a number that is no mount is refused instead.
+33.5 BSQuestGoto ob_paddock_gate 1 150
+34.7 BSQuestUse
+34.9 BSLook 40 -22
+35.5 shot quests_things_07_mount_choice
+36.3 BSQuestChoose 9
+36.7 BSQuestExpectMount none
+36.9 shot quests_things_08_no_such_mount
+37.7 BSQuestChoose 2
+38.1 BSQuestExpectMount WhiteStag
+38.3 BSQuestExpectCount a_mount_of_your_own o2 1
+# The lap (lap-001, 5 Dec 2026): five gates, each beside its post, then the finish at the first gate's place. On foot
+# beside the first post: not counted. Then the H key calls the chosen mount, and he rides through it.
+38.9 BSQuestGoto ob_ride_post 1 200
+40.1 BSQuestExpectCount a_mount_of_your_own o3 0
+40.3 BSQuestGoto ob_ride_post 1 1800
+40.9 BSUIKey H
+44.3 BSWhere
+44.5 BSDrive 1 0 0 4.0
+46.5 shot quests_things_09_riding_past_the_post
+49.1 BSQuestExpectCount a_mount_of_your_own o3 1
+# The second post, stood beside in the saddle. The third to the fifth lie off this test level's ground (the lap is laid
+# round the zone's Barley Field since lap-001; its order and the whole ride are lap_loop's, in the zone): each is
+# counted by the test command. Then the finish, stood beside in the saddle.
+49.5 BSQuestGoto ob_ride_post 2 300
+50.3 BSQuestExpectCount a_mount_of_your_own o3 2
+50.7 BSQuestCount a_mount_of_your_own o3 1
+51.1 BSQuestExpectCount a_mount_of_your_own o3 3
+51.5 BSQuestCount a_mount_of_your_own o3 1
+51.9 BSQuestExpectCount a_mount_of_your_own o3 4
+52.3 BSQuestCount a_mount_of_your_own o3 1
+52.7 BSQuestExpectCount a_mount_of_your_own o3 5
+53.1 BSQuestGoto ob_lap_finish 1 300
+53.9 BSQuestExpectCount a_mount_of_your_own o4 1
+54.1 BSQuestExpect a_mount_of_your_own ready
+54.3 BSQuestObjects 0
+54.5 shot quests_things_10_lap_done
+55.1 BSDismount
+# Handed in to Oswin; after the quest the gate still opens the choice, and N leaves it.
+57.5 BSNpcGoto oswin 280
+58.5 BSNpcTalk oswin
+59.3 BSQuestYes
+59.7 BSQuestExpect a_mount_of_your_own done
+60.1 BSQuestNo
+60.5 BSNpcBye 0
+# Oswin is in the target frame after the hand-in and keeps the F key while he is in reach (fx-002): he is let go as
+# Escape does, and F opens the gate.
+60.7 BSUITarget none
+60.9 BSUIExpect target none
+61.1 BSQuestGoto ob_paddock_gate 1 150
+62.3 BSQuestUse
+62.9 BSUIKey Y
+63.7 BSQuestExpectMount RidingHorse
+# The west and south fields at half their size: eight shards lie there, the quest asks for five.
+64.7 BSNpcStartAt dawnglade -152000 79000 0 0 0.5
+65.1 BSQuestStart what_the_sky_dropped
+65.5 BSQuestGoto ob_sky_shard 1 130
+66.7 BSQuestObjects 0
+66.9 BSLook 40 -22
+67.1 shot quests_things_11_sky_shard
+67.9 BSUIKey F
+68.9 BSQuestExpectCount what_the_sky_dropped o1 1
+# Taken: it is gone for thirty seconds, and F finds nothing there.
+69.1 BSQuestUse
+69.5 BSQuestExpectCount what_the_sky_dropped o1 1
+69.7 shot quests_things_12_shard_gone
+# From eight metres: the red line. From beside it, as a right click does it.
+70.3 BSQuestGoto ob_sky_shard 2 800
+71.5 BSQuestUseAt ob_sky_shard 2
+71.9 BSQuestExpectCount what_the_sky_dropped o1 1
+72.1 shot quests_things_13_too_far
+72.7 BSQuestGoto ob_sky_shard 2 130
+73.9 BSQuestUseAt ob_sky_shard 2
+74.5 BSQuestGoto ob_sky_shard 3 130
+75.7 BSQuestUseAt ob_sky_shard 3
+76.3 BSQuestGoto ob_sky_shard 4 130
+77.5 BSQuestUseAt ob_sky_shard 4
+78.1 BSQuestGoto ob_sky_shard 5 130
+79.3 BSQuestUseAt ob_sky_shard 5
+79.7 BSQuestExpect what_the_sky_dropped ready
+79.9 BSQuestExpectItem it_sky_shard 5
+# Ready: the three shards left are scenery again, with no name over them.
+80.3 BSQuestGoto ob_sky_shard 6 130
+81.5 BSQuestUse
+81.9 BSQuestExpectItem it_sky_shard 5
+82.1 BSQuestObjects 0
+# The wood's edge and the pasture at 0.3 of their distance: the lamb is found, follows, and is home.
+83.1 BSNpcStartAt dawnglade -133500 82250 0 0 0.3
+83.5 BSQuestObjects 1
+83.7 BSQuestStart home_before_dark
+84.1 BSQuestGoto cr_lost_lamb 1 160
+85.3 BSQuestObjects 0
+85.5 BSLook 40 -22
+85.7 shot quests_things_14_the_lost_lamb
+86.5 BSQuestUse
+86.9 BSQuestExpectCount home_before_dark o1 1
+# To the pasture, 102 m to the north-east on this floor; the lamb trots behind. Since wolf-001 two Grey Wolves come
+# out three times on the way: at 0.3 of the zone's size they come when she is 87, 57 and 27 m from the pasture. So
+# the hero goes in three legs towards Uumek (75, 45 and 18 m short of him), stands until she is with him, and fights
+# the two as a player would (BSQuestFight; a wolf he strikes turns on him). The hero is the quest's level, 2.
+87.1 BSCombatLevel 2
+87.5 BSNpcWalkTo uumek 7500
+99.5 BSQuestObjects 0
+99.7 BSQuestFight cr_grey_wolf 2 50 0 0
+104.7 shot quests_things_15_lamb_follows
+150.7 BSQuestExpectLed cr_lost_lamb 1 1
+151.1 BSNpcWalkTo uumek 4500
+163.1 BSQuestObjects 0
+163.3 BSQuestFight cr_grey_wolf 2 50 0 0
+214.3 BSQuestExpectLed cr_lost_lamb 1 1
+214.7 BSNpcWalkTo uumek 1800
+226.7 BSQuestObjects 0
+226.9 BSQuestFight cr_grey_wolf 2 50 0 0
+277.9 BSQuestExpectLed cr_lost_lamb 1 1
+278.3 BSNpcWalkTo uumek 300
+290.3 BSQuestObjects 0
+290.7 BSQuestExpectAmbushes home_before_dark 3
+290.9 BSQuestExpect home_before_dark ready
+291.1 BSQuestObjects 0
+291.3 BSLook 150 -22
+291.9 shot quests_things_16_lamb_home
+# The whole zone on the floor (0.068 of its size): the spyglass, the brazier and the six lamps.
+292.9 BSNpcStart all
+293.3 BSQuestStart the_long_look
+293.5 BSNpcGoto ilyra 250
+294.7 BSNpcTalk ilyra
+295.3 BSQuestExpectCount the_long_look o1 1
+295.5 BSNpcBye 0
+# Ilyra stands beside her glass and is in the target frame after the talk: she is let go as Escape does, and F opens the glass.
+295.7 BSUITarget none
+295.9 BSUIExpect target none
+296.1 BSQuestGoto ob_spyglass 1 90
+297.3 BSQuestUse
+298.3 BSSpyglassExpect open 1
+298.7 BSSpyglassAim beacon 0 0
+300.5 BSSpyglassExpect found.beacon 1
+300.7 shot quests_things_17_through_the_glass
+301.1 BSSpyglassAim fall 0 0
+302.9 BSSpyglassExpect found.fall 1
+303.3 BSSpyglassAim spire 0 0
+305.1 BSSpyglassExpect found.spire 1
+305.4 BSUIKey Escape
+306.0 BSSpyglassExpect open 0
+306.2 BSQuestExpect the_long_look ready
+# The brazier without the lens: refused. With it: lit, the lens gone, the beacon's world state on.
+306.8 BSQuestStart the_dark_beacon
+307.0 BSQuestCount the_dark_beacon o1 6
+307.2 BSQuestCount the_dark_beacon o2 1
+307.4 BSQuestGoto ob_beacon_brazier 1 150
+308.6 BSQuestUse
+309.0 BSQuestExpectCount the_dark_beacon o3 0
+309.2 shot quests_things_18_brazier_needs_the_lens
+310.0 BSQuestGive it_beacon_lens 1
+310.4 BSQuestUse
+310.8 BSQuestExpect the_dark_beacon ready
+311.0 BSQuestExpectItem it_beacon_lens 0
+311.2 BSNpcStatus 0
+311.4 shot quests_things_19_beacon_lit
+# Six lamps with the taper, which is kept for the bridge's guard; a lamp lit is not lit twice.
+312.2 BSQuestStart lamps_on_the_skysteps
+312.7 BSQuestGoto ob_skysteps_lamp 1 130
+313.8 BSQuestUse
+314.1 BSQuestUse
+314.4 BSQuestExpectCount lamps_on_the_skysteps o1 1
+314.9 BSQuestGoto ob_skysteps_lamp 2 130
+316.0 BSQuestUse
+316.5 BSQuestGoto ob_skysteps_lamp 3 130
+317.6 BSQuestUse
+317.9 shot quests_things_20_third_lamp
+318.4 BSQuestGoto ob_skysteps_lamp 4 130
+319.5 BSQuestUse
+320.0 BSQuestGoto ob_skysteps_lamp 5 130
+321.1 BSQuestUse
+321.6 BSQuestGoto ob_skysteps_lamp 6 130
+322.7 BSQuestUse
+323.1 BSQuestExpectCount lamps_on_the_skysteps o1 6
+323.3 BSQuestExpectItem it_lamplighters_taper 1
+323.5 BSQuestObjects 0
+323.7 BSNpcGoto eloren 250
+324.9 BSNpcTalk eloren
+325.5 BSQuestExpect lamps_on_the_skysteps ready
+325.7 BSQuestExpectItem it_lamplighters_taper 0
+326.1 BSQuestStatus 1
+326.5 BSAIChatDump 0
+327.1 quit

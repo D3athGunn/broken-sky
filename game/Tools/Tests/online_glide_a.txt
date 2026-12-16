@@ -1,0 +1,105 @@
+# Online, the last kinds of quest (task online-a-001, lane light): the two glide quests, First Wind and The Glide Home,
+# counted by the server. The FIRST client's script (Saelis, mage); the second is online_glide_b.txt (Vaenor, knight).
+# Played by Tools/Online/run_online.ps1 (a server and two clients), with windows or without:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_glide -Port 7812 -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_glide -Port 7812 -Headless -Lag 200 -Loss 5
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_glide -Port 7812        (two windows, under the GPU lock)
+# His own client flies him (lane online's glide: the server takes the wing's moves and is told when it opens and closes,
+# and why). The server sees each glide of each hero it serves and counts it in his own book by the single-player rules
+# (Quests/BSQuestGlide.cpp: WatchGlide): the jump from the Leap's mark, the practice landing from the air inside the
+# ring on Fledgling Green (firstwind-001: wing open, closed or never opened; WatchPracticeFall), the landing at home
+# within 150 m of the ring, and one who comes down in the rift is set
+# on the Leap again by the server. Nothing of it can be asked for: the things of these steps are refused to the F key.
+#  1. Saelis takes First Wind from the trainer on the Wallwalk (its first two steps are the test's gift). He asks the
+#     server for the ring and the Leap's mark by the F key's request: refused (no thing to use: they are marks).
+#  2. Set 8 m over the Leap, he falls onto it (from the wall, far outside the ring): not counted, and the chat says
+#     "You came down outside". Set 2.7 m over the ring's ground, he falls into it with no wing: under the 3 m a
+#     landing needs, not counted (the judge's first read, 9 Dec). Then the glide the step's words teach, over the river
+#     and round to the ring: it lands inside, the wing open, and the step is done. He hands First Wind in.
+#  3. The Glide Home: the wing opened at the Leap counts the jump. He closes it, and is put on the rift's floor (the
+#     test's shortcut for the long fall): the server sets him on the Leap again. Put on the Landing Green (the test's
+#     shortcut for the long flight), the landing counts.
+# Vaenor stands on the Practice Step and watches; his own glide, with no quest, counts nothing.
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 8
+20.40 BSNetGive quest q_word_for_highcrown
+# ---- 1. the lesson, and what may not be asked for
+21.00 BSNetPlace 82064 -42826 20652 73
+21.30 BSNetPlaceOther 83729 -41125 20592 -135
+22.00 BSLook 73 -10
+23.00 BSNpcTalk saelis
+24.50 BSUIExpect quest open
+25.00 BSQuestYes
+26.00 BSNetGive count q_first_wind o1 1
+26.30 BSNetGive count q_first_wind o2 1
+28.00 BSNetSee w_lesson who=Saelis quests=q_first_wind:a:2:o1.1+o2.1,q_word_for_highcrown:d:2:- qlog=q_first_wind
+28.10 BSNetSeeWait w_lesson
+28.50 BSNetAsk quest.use 1 0 n:ob_glide_ring
+28.70 BSNetAsk quest.use 1 0 n:ob_leap_mark
+30.00 BSNetRequests w_cheats quest.refused_NoThing_Saelis=2 quest.use_done_Saelis=0 quest.glide_practice_Saelis=0
+30.30 BSNetShot online_glide_01_the_lesson_taken
+# ---- 2. a fall onto the Leap, outside the ring: not counted, and told so; then the glide the words teach, into the ring
+31.00 BSNetPlace 82064 -42826 21452 174.2
+31.50 BSLook 174.2 -10
+37.00 BSNetRequests w_short_count quest.glide_practice_Saelis=0 quest.glide_practice_not_Saelis=1
+37.20 BSUIExpect chathas.You_came_down_outside yes
+45.20 BSNetSee w_short who=Saelis quests=q_first_wind:a:2:o1.1+o2.1,q_word_for_highcrown:d:2:-
+45.30 BSNetSeeWait w_short
+45.50 BSNetShot online_glide_02_short_not_counted
+# (where the glide below comes down inside the ring: 17109 is his middle standing there)
+45.60 BSNetPlace 67970 -41722 17379 0
+46.90 BSNetRequests w_low quest.glide_practice_Saelis=0 quest.glide_practice_not_Saelis=1 quest.glide_practice_low_Saelis=1
+47.00 BSNetStartTogether 2
+48.00 BSNetPlace 82064 -42826 20652 174.2
+48.50 BSLook 174.2 -10
+50.50 BSGlideBegin
+50.60 BSDrive 1 0 0 1.6
+51.60 BSQuestGlideAlong 66000,-38500_68000,-40500_69000,-41500 17100
+96.00 BSNetSee w_landed who=Saelis quests=q_first_wind:r:3:o1.1+o2.1+o3.1,q_word_for_highcrown:d:2:-
+96.10 BSNetSeeWait w_landed
+96.30 BSNetRequests w_practice quest.glide_practice_Saelis=1
+96.50 BSNetShot online_glide_03_landed_in_the_ring
+97.00 BSNetPlace 82064 -42826 20652 73
+98.00 BSLook 73 -10
+99.00 BSNpcTalk saelis
+100.50 BSUIExpect quest open
+101.00 BSQuestYes
+102.50 BSNetSee w_fw_done who=Saelis quests=q_first_wind:d:3:o1.1+o2.1+o3.1,q_word_for_highcrown:d:2:-
+102.60 BSNetSeeWait w_fw_done
+103.00 BSNpcBye
+# ---- 3. the glide home: the jump, a fall into the rift, the landing
+104.00 BSNpcTalk saelis
+105.50 BSUIExpect quest open
+106.00 BSQuestYes
+107.50 BSNetSee w_home_taken who=Saelis quests=q_first_wind:d:3:o1.1+o2.1+o3.1,q_the_glide_home:a:0:-,q_word_for_highcrown:d:2:-
+107.60 BSNetSeeWait w_home_taken
+108.00 BSNpcBye
+108.50 BSNetStartTogether 2
+109.00 BSNetPlace 82064 -42826 20652 164.5
+109.50 BSLook 164.5 -10
+111.50 BSGlideBegin
+111.60 BSDrive 1 0 0 1.6
+114.00 BSNetRequests w_jump quest.glide_jump_Saelis=1
+114.20 BSNetSee w_jumped who=Saelis quests=q_first_wind:d:3:o1.1+o2.1+o3.1,q_the_glide_home:a:1:o1.1,q_word_for_highcrown:d:2:-
+114.30 BSNetSeeWait w_jumped
+114.50 BSNetShot online_glide_04_the_jump_counted
+115.00 BSGlideEnd
+# (Set down there at once: a free fall of 25 m kills since 12 Dec 2026, and from here it is 37 m to the ground.)
+115.30 BSNetPlace 70750 -6750 ground 0
+124.00 BSNetRequests w_rift quest.glide_rift_Saelis=1
+124.20 BSUIExpect chathas.You_fell_into_the_rift yes
+124.40 BSNetShot online_glide_05_back_on_the_leap
+129.00 BSNetPlace -127400 47100 ground 0
+# (Vaenor beside him, 6 m off: a hero more than 300 m away is not sent to the other client, and with the AI players on
+# the server he was gone from it before the check, gl195c, 12 Dec 2026.)
+129.20 BSNetPlaceOther -126800 47100 ground 180
+131.00 BSNetRequests w_landing quest.glide_landing_Saelis=1
+131.20 BSNetSee w_home who=Saelis quests=q_first_wind:d:3:o1.1+o2.1+o3.1,q_the_glide_home:a:2:o1.1+o2.1,q_word_for_highcrown:d:2:-
+131.30 BSNetSeeWait w_home
+131.50 BSNetShot online_glide_06_landed_at_home
+132.00 BSNetStartTogether 2
+138.00 quit

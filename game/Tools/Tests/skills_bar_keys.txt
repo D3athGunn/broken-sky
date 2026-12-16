@@ -1,0 +1,95 @@
+# skills-001, the judge's read of the merge (3 Dec 2026, point 1): a circle on the ground held on the action bar's own
+# keys in mixed aiming, the keys pressed and let go through Slate as the keyboard would. A level 10 archer on the test
+# level is taught High Volley (a circle on the ground, slot 6, a 1 s cast, a 20 s cooldown; with no target and no
+# pointer it falls 8 m ahead), which is put on place 6 (the key 6) and on place 12 (the key =).
+#  1. = held: its ring shows and nothing is used; = let go: the ring is gone and High Volley is used once.
+#  2. = held, the title put up: the ring is gone at once; = let go under the title, the title taken down: nothing more
+#     is used.
+#  3. 6 and = held together (both hold High Volley), let go one after the other: it is used once.
+#  4. After the cooldown, = held and 1 pressed and let go (Quick Shot, refused with no target): the ring stays while =
+#     is held and nothing else is used; = let go: High Volley is used once more and no ring is left.
+#  5. = held, the game's window loses the keyboard (another program in front): the ring is gone at once; = let go
+#     after: nothing is used (the judge's read of the answers, 3 Dec 2026).
+#  6. After the cooldown, = held and Quick Shot put on place 12 meanwhile: = let go uses High Volley once, the skill
+#     that was pressed, and not Quick Shot.
+# BSCombatExpectRing 1 6: a key held and the ring of slot 6 shown; 0: no key held at all and no ring.
+# TEST'S HANDS, a player has none of these: BSCombatTeach, BSUIBarPutSkill (as a drag from the skills window does),
+# BSUITitle, BSUIAppActive (the window's keyboard, as when another program comes in front), BSCombatClass,
+# BSCombatLevel, BSTeleport, BSLook.
+# Every BSUIBarExpect and BSCombatExpectRing writes an Error line when it is not so. About 90 seconds; 4 pictures
+# Saved/Tests/skills_bar_keys_*.png.
+# Run: python Tools/run_batch.py --name barkeys --test skills_bar_keys --timeout 600 --keep "BSUIBarExpect|BSCombatExpectRing|BSUIBarPutSkill|BSCombatTeach|BSUIAppActive|held key|lost the keyboard|rror" --last 70
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSTeleport -2500 -2500 100 180
+1.4 BSLook 215 -24
+1.5 BSCombatClass cl_archer
+1.6 BSCombatLevel 10
+2.0 BSCombatTeach sk_high_volley
+2.2 BSCombatAim mixed
+2.5 BSUIBarPutSkill sk_high_volley 6
+2.6 BSUIBarPutSkill sk_high_volley 12
+2.8 BSUIBarExpect place.6 sk_high_volley
+2.8 BSUIBarExpect place.12 sk_high_volley
+3.0 BSUIBarUseMark
+# 1. One hold, one cast on the release.
+4.0 BSUIKeyDown Equals
+4.5 BSCombatExpectRing 1 6
+4.6 BSUIBarExpect used.sk_high_volley 0
+5.0 shot skills_bar_keys_01_ring_held
+5.5 BSUIKeyUp Equals
+6.0 BSCombatExpectRing 0
+6.1 BSUIBarExpect used.sk_high_volley 1
+# 2. The title comes up while it is held: the hold is given up and its release uses nothing (the cooldown is no matter:
+#    the ring shows while the key is held whether the skill is ready or not).
+10.0 BSUIKeyDown Equals
+10.5 BSCombatExpectRing 1 6
+11.0 BSUITitle 1
+11.5 BSCombatExpectRing 0
+12.0 BSUIKeyUp Equals
+12.5 BSUITitle 0
+13.5 BSCombatExpectRing 0
+13.6 BSUIBarExpect used.sk_high_volley 1
+14.0 shot skills_bar_keys_02_after_the_title
+# 3 and 4 after High Volley's cooldown (used at 5.5, a 1 s cast and 20 s).
+# 3. Two keys on the one skill, held together: one cast.
+30.0 BSUIKeyDown Six
+30.2 BSUIKeyDown Equals
+30.6 BSCombatExpectRing 1 6
+31.0 BSUIKeyUp Six
+31.1 BSCombatExpectRing 1 6
+31.4 BSUIKeyUp Equals
+32.0 BSCombatExpectRing 0
+32.1 BSUIBarExpect used.sk_high_volley 2
+# 4. Another key pressed while it is held, after the cooldown again (used at 31.4).
+55.0 BSUIKeyDown Equals
+55.4 BSCombatExpectRing 1 6
+55.6 BSUIKey One
+56.0 BSCombatExpectRing 1 6
+56.1 BSUIBarExpect used.sk_quick_shot 0
+56.5 BSUIKeyUp Equals
+57.0 BSCombatExpectRing 0
+57.1 BSUIBarExpect used.sk_high_volley 3
+58.5 shot skills_bar_keys_03_after_another_key
+# 5. The window loses the keyboard while = is held: the hold is given up, and the release later uses nothing.
+60.0 BSUIKeyDown Equals
+60.4 BSCombatExpectRing 1 6
+60.6 BSUIAppActive 0
+61.0 BSCombatExpectRing 0
+61.4 BSUIKeyUp Equals
+61.6 BSUIAppActive 1
+62.0 BSCombatExpectRing 0
+62.1 BSUIBarExpect used.sk_high_volley 3
+# 6. After the cooldown again (used at 56.5): Quick Shot put on place 12 while = holds High Volley; its release uses
+#    High Volley, the skill that was pressed.
+80.0 BSUIKeyDown Equals
+80.4 BSCombatExpectRing 1 6
+80.6 BSUIBarPutSkill sk_quick_shot 12
+80.8 BSUIBarExpect place.12 sk_quick_shot
+81.0 BSCombatExpectRing 1 6
+81.4 BSUIKeyUp Equals
+82.0 BSCombatExpectRing 0
+82.1 BSUIBarExpect used.sk_high_volley 4
+82.2 BSUIBarExpect used.sk_quick_shot 0
+83.0 shot skills_bar_keys_04_end
+85.0 quit

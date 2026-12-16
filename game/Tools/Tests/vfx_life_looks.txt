@@ -1,0 +1,197 @@
+# Read: "material (look N) is compiled" before 20 s; then python Tools/Effects/life_seen.py <log> Saved/Tests <out>
+1.00 BSVfxLog 1
+1.20 BSTeleport -3000 -3000 100 180
+1.40 BSLook 180 -6
+1.60 BSVfxLifeDebug look 2
+1.80 BSVfxLifeDebug look 1
+2.00 BSVfxWorld 1
+# ---- A. The small kinds near the eye, 4 to 20 m off (the shaders of the looks compile first: 20 s).
+20.00 shot s8a_ref
+20.20 BSVfxStand life_butterflies 600 -200 0 4000
+20.20 BSVfxStand life_butterflies 1200 250 0 4000
+20.20 BSVfxStand life_butterflies 2000 -400 0 4000
+20.20 BSVfxStand life_fireflies 800 300 0 3000
+20.20 BSVfxStand life_motes 400 -100 0 3000
+20.20 BSVfxStand life_petals 900 -350 450 4500
+20.20 BSVfxStand life_leaves 900 350 450 4500
+20.20 BSVfxStand life_dragonflies 700 100 0 3000
+23.80 BSVfxLifeDebug look 0
+23.80 BSVfxLifeDebug least 0
+23.80 BSVfxLifeDebug tilt 0
+24.60 BSVfxLifeProbe s8a_1 80
+24.60 shot s8a_1
+24.80 BSVfxLifeDebug least -1
+24.80 BSVfxLifeDebug tilt -1
+25.60 BSVfxLifeProbe s8a_2 80
+25.60 shot s8a_2
+25.80 BSVfxLifeDebug look 1
+26.80 BSVfxLifeProbe s8a_3 80
+26.80 shot s8a_3
+27.00 BSVfxLifeDebug look 2
+28.00 BSVfxLifeProbe s8a_4 80
+28.00 shot s8a_4
+28.20 BSVfxLifeDebug look 1
+28.20 r.AntiAliasingMethod 0
+29.20 BSVfxLifeProbe s8a_5 80
+29.20 shot s8a_5
+29.40 r.AntiAliasingMethod 4
+29.40 BSVfxLifeDebug marker 1
+29.40 BSVfxLifeDebug look 0
+30.40 BSVfxLifeProbe s8a_6 80
+30.40 shot s8a_6
+30.60 BSVfxLifeDebug look 1
+31.60 BSVfxLifeProbe s8a_7 80
+31.60 shot s8a_7
+31.80 BSVfxLifeDebug look 2
+32.80 BSVfxLifeProbe s8a_8 80
+32.80 shot s8a_8
+33.00 BSVfxLifeDebug marker 0
+33.00 BSVfxLifeDebug look 1
+34.00 BSVfxLifeProbe s8a_strip_1 80
+34.00 shot s8a_strip_1
+34.45 BSVfxLifeProbe s8a_strip_2 80
+34.45 shot s8a_strip_2
+34.90 BSVfxLifeProbe s8a_strip_3 80
+34.90 shot s8a_strip_3
+35.35 BSVfxLifeProbe s8a_strip_4 80
+35.35 shot s8a_strip_4
+35.80 BSVfxLifeProbe s8a_strip_5 80
+35.80 shot s8a_strip_5
+36.25 BSVfxLifeProbe s8a_strip_6 80
+36.25 shot s8a_strip_6
+36.70 BSVfxLifeProbe s8a_strip_7 80
+36.70 shot s8a_strip_7
+37.15 BSVfxLifeProbe s8a_strip_8 80
+37.15 shot s8a_strip_8
+# ---- B. Birds circling over two places 40 and 50 m ahead, a flock across the view; the camera looking up 10 degrees.
+38.00 BSVfxStandClear
+38.00 BSLook 180 10
+41.00 shot s8b_ref
+41.20 BSVfxStand life_birds_high 4000 -1500 0 40000
+41.20 BSVfxStand life_birds_high 5000 1500 300 40000
+41.20 BSVfxStand life_flock 0 0 0 200000
+45.80 BSVfxLifeDebug look 0
+46.60 BSVfxLifeProbe s8b_1 80
+46.60 shot s8b_1
+46.80 BSVfxLifeDebug look 1
+47.80 BSVfxLifeProbe s8b_2 80
+47.80 shot s8b_2
+48.00 BSVfxLifeDebug look 2
+49.00 BSVfxLifeProbe s8b_3 80
+49.00 shot s8b_3
+49.20 BSVfxLifeDebug look 1
+50.00 BSVfxLifeProbe s8b_strip_1 80
+50.00 shot s8b_strip_1
+50.45 BSVfxLifeProbe s8b_strip_2 80
+50.45 shot s8b_strip_2
+50.90 BSVfxLifeProbe s8b_strip_3 80
+50.90 shot s8b_strip_3
+51.35 BSVfxLifeProbe s8b_strip_4 80
+51.35 shot s8b_strip_4
+51.80 BSVfxLifeProbe s8b_strip_5 80
+51.80 shot s8b_strip_5
+52.25 BSVfxLifeProbe s8b_strip_6 80
+52.25 shot s8b_strip_6
+52.70 BSVfxLifeProbe s8b_strip_7 80
+52.70 shot s8b_strip_7
+53.15 BSVfxLifeProbe s8b_strip_8 80
+53.15 shot s8b_strip_8
+# ---- C. Pigeons 7 m ahead; he walks into them: they scatter and come down again.
+54.00 BSVfxStandClear
+54.00 BSLook 180 -6
+54.20 BSVfxStand life_pigeons 700 0 0 6000
+58.00 BSVfxLifeProbe s8c_1 80
+58.00 shot s8c_1
+58.20 BSDrive 0.35 0 0 4
+58.40 BSVfxLifeProbe s8c_strip_1 80
+58.40 shot s8c_strip_1
+58.80 BSVfxLifeProbe s8c_strip_2 80
+58.80 shot s8c_strip_2
+59.20 BSVfxLifeProbe s8c_strip_3 80
+59.20 shot s8c_strip_3
+59.60 BSVfxLifeProbe s8c_strip_4 80
+59.60 shot s8c_strip_4
+60.00 BSVfxLifeProbe s8c_strip_5 80
+60.00 shot s8c_strip_5
+60.40 BSVfxLifeProbe s8c_strip_6 80
+60.40 shot s8c_strip_6
+60.80 BSVfxLifeProbe s8c_strip_7 80
+60.80 shot s8c_strip_7
+61.20 BSVfxLifeProbe s8c_strip_8 80
+61.20 shot s8c_strip_8
+61.60 BSVfxLifeProbe s8c_strip_9 80
+61.60 shot s8c_strip_9
+62.00 BSVfxLifeProbe s8c_strip_10 80
+62.00 shot s8c_strip_10
+# ---- D. Three birds on the road 18 m ahead; he rides at them and they fly up.
+63.00 BSVfxStandClear
+63.00 BSTeleport -3000 -3000 100 180
+63.20 BSLook 180 -4
+63.40 BSVfxStand life_road_birds 1800 0 0 6000
+64.00 BSMount
+66.50 BSVfxLifeProbe s8d_1 80
+66.50 shot s8d_1
+67.00 BSDrive 1 0 0 3
+67.20 BSVfxLifeProbe s8d_strip_1 80
+67.20 shot s8d_strip_1
+67.45 BSVfxLifeProbe s8d_strip_2 80
+67.45 shot s8d_strip_2
+67.70 BSVfxLifeProbe s8d_strip_3 80
+67.70 shot s8d_strip_3
+67.95 BSVfxLifeProbe s8d_strip_4 80
+67.95 shot s8d_strip_4
+68.20 BSVfxLifeProbe s8d_strip_5 80
+68.20 shot s8d_strip_5
+68.45 BSVfxLifeProbe s8d_strip_6 80
+68.45 shot s8d_strip_6
+68.70 BSVfxLifeProbe s8d_strip_7 80
+68.70 shot s8d_strip_7
+68.95 BSVfxLifeProbe s8d_strip_8 80
+68.95 shot s8d_strip_8
+69.20 BSVfxLifeProbe s8d_strip_9 80
+69.20 shot s8d_strip_9
+69.45 BSVfxLifeProbe s8d_strip_10 80
+69.45 shot s8d_strip_10
+70.00 BSDismount
+# ---- E. The finders of the zone here, with a blossom tree and an autumn tree that stand in (round 6 is not in the zone yet).
+71.00 BSVfxStandClear
+71.00 BSTeleport -3000 -3000 100 180
+71.20 BSLook 180 0
+71.40 BSVfxLifeFindersOf L_Zone
+71.60 BSVfxLifeStandIn SM_Tree_Blossom_01 1000 -350 700 300
+71.60 BSVfxLifeStandIn SM_Tree_Autumn_01 1000 350 800 320
+77.00 BSVfxLife
+77.20 BSVfxLifeProbe s8e_strip_1 80
+77.20 shot s8e_strip_1
+77.65 BSVfxLifeProbe s8e_strip_2 80
+77.65 shot s8e_strip_2
+78.10 BSVfxLifeProbe s8e_strip_3 80
+78.10 shot s8e_strip_3
+78.55 BSVfxLifeProbe s8e_strip_4 80
+78.55 shot s8e_strip_4
+79.00 BSVfxLifeProbe s8e_strip_5 80
+79.00 shot s8e_strip_5
+79.45 BSVfxLifeProbe s8e_strip_6 80
+79.45 shot s8e_strip_6
+# ---- F. A test pool 40 cm deep 8 m ahead: fish rings and a dragonfly over it.
+80.50 BSVfxStandClear
+80.50 BSSwimPool -3800 -3000 500 40
+80.60 BSVfxStand life_fish_rings 700 0 42 4000
+80.60 BSVfxStand life_dragonflies 700 0 42 3000
+80.70 BSLook 180 -14
+84.50 BSVfxLifeProbe s8f_strip_1 80
+84.50 shot s8f_strip_1
+84.95 BSVfxLifeProbe s8f_strip_2 80
+84.95 shot s8f_strip_2
+85.40 BSVfxLifeProbe s8f_strip_3 80
+85.40 shot s8f_strip_3
+85.85 BSVfxLifeProbe s8f_strip_4 80
+85.85 shot s8f_strip_4
+86.30 BSVfxLifeProbe s8f_strip_5 80
+86.30 shot s8f_strip_5
+86.75 BSVfxLifeProbe s8f_strip_6 80
+86.75 shot s8f_strip_6
+87.50 BSVfxLife
+87.70 BSVfxWorld
+87.90 BSVfxWorldExpect life_made 30
+88.10 quit

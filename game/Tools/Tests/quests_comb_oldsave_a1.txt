@@ -1,0 +1,74 @@
+0.5 BSUIScale 1.0
+0.7 BSNpcLog 1
+0.7 BSQuestLog 1
+0.9 BSSaveWipe
+1.6 BSAIZoom -2
+1.8 BSCombatLevel 6
+# The crier while the lamb is lost.
+2.4 BSQuestExpectWorld lamb_missing 1
+2.6 BSQuestExpectWorld lamb_home 0
+2.8 BSNpcGoto bram 800
+5.0 BSNpcSay bram cry
+5.5 BSNpcSay bram cry
+6.0 BSNpcSay bram cry
+6.5 BSNpcSay bram cry
+7.0 BSNpcSay bram cry
+7.5 BSNpcSay bram cry
+8.0 BSNpcSay bram cry
+8.5 BSNpcSay bram cry
+9.0 BSNpcSay bram cry
+9.5 BSNpcSay bram cry
+# The ledger with no guild: F opens its window and counts nothing, then a right click on Yrvane from the same spot (people first, then things).
+10.2 BSQuestStart a_banner_to_stand_under
+10.4 BSQuestGoto ob_guild_ledger 1 80 166
+12.4 BSUIState
+12.6 BSUIKey F
+13.0 BSQuestExpectCount a_banner_to_stand_under o1 0
+13.2 BSUIKey F
+13.6 BSQuestExpectCount a_banner_to_stand_under o1 0
+13.8 shot quests_comb_oldsave_a1_01_ledger_refused
+14.2 BSNpcClick yrvane right
+15.0 BSQuestExpectSaid yrvane a_banner_to_stand_under progress
+15.2 shot quests_comb_oldsave_a1_02_yrvane_by_right_click
+15.6 BSNpcBye 0
+# The beacon lit from the deck, ready to hand in.
+16.2 BSQuestStart the_dark_beacon
+16.4 BSQuestCount the_dark_beacon o1 6
+16.6 BSQuestCount the_dark_beacon o2 1
+16.8 BSQuestGive it_beacon_lens 1
+17.0 BSTeleport 1340 23489 7850 0
+18.6 BSWhere
+18.8 BSQuestExpectReach ob_beacon_brazier 1
+19.0 BSQuestExpectFire ob_beacon_brazier 0
+19.2 BSLook 0 -10
+19.6 BSQuestUse
+20.6 BSQuestExpect the_dark_beacon ready
+20.8 BSQuestExpectWorld beacon_lit 1
+21.0 BSQuestExpectWorld beacon_dark 0
+21.2 BSQuestExpectFire ob_beacon_brazier 1
+21.6 shot quests_comb_oldsave_a1_03_the_beacon_lit
+# Two lamps, then given up as the old build did: the two stay lit.
+22.2 BSQuestStart lamps_on_the_skysteps
+22.4 BSQuestExpectItem it_lamplighters_taper 1
+22.8 BSQuestGoto ob_skysteps_lamp 1 140 0
+24.8 BSQuestUse
+25.4 BSQuestExpectSpent ob_skysteps_lamp 1 1
+26.2 BSQuestGoto ob_skysteps_lamp 2 140 0
+28.2 BSQuestUse
+28.8 BSQuestExpectSpent ob_skysteps_lamp 2 1
+29.0 BSQuestExpectCount lamps_on_the_skysteps o1 2
+29.4 BSQuestAbandonOld lamps_on_the_skysteps
+29.8 BSQuestExpectSpent ob_skysteps_lamp 2 1
+30.0 BSLook 35 -22
+30.4 shot quests_comb_oldsave_a1_04_lamp_2_lit_after_the_old_give_up
+30.8 BSQuestGoto ob_skysteps_lamp 1 140 0
+32.8 BSQuestExpectSpent ob_skysteps_lamp 1 1
+# Home Before Dark as handed in (the test command; the load makes lamb_home from the quests handed in).
+33.2 BSQuestStart home_before_dark
+33.4 BSQuestDone home_before_dark
+33.8 BSQuestAbandonOld none
+34.0 BSQuestObjects 0
+34.4 BSSaveNow
+35.2 BSSaveDump
+35.6 BSSaveExpect section.quests yes
+36.0 quit

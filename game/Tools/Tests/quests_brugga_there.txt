@@ -1,0 +1,47 @@
+# The Dark Beacon, Foreman Brugga and her lens (server-004, 30 Nov 2026). Three things a player must be able to count on:
+#   1. she is there at once when the hero appears in her camp (a jump from Highcrown to the Crag's top: before, the
+#      camp's bodies came one each quarter second in no order, and she was missing for the first seconds);
+#   2. a lens taken from her before the quest counts when the quest is taken;
+#   3. a hero who takes the quest without the lens while she lies dead meets her again within half a minute, not five,
+#      but only once in her own five minutes: giving the quest up after every kill does not bring her back each time.
+# What to keep: every BSDevExpect, BSQuestExpectItem and BSQuestExpectCount "yes"; the Creatures line "is wanted by a quest".
+# TEST COMMANDS a player does not have: BSDev god and place, BSCombatTargetNearest and BSCombatKillTarget (she is felled
+# by the test, her loot is the game's own), BSQuestStart (the quest without its giver and its level 5).
+# About 52 seconds of game time, 3 pictures (Saved/Tests/quests_brugga_there_*.png).
+# Run (PowerShell): python Tools/run_batch.py --name brugga --test quests_brugga_there --zone --timeout 400 --keep "BSDevExpect|BSQuestExpect|wanted by a quest|carries"
+0.5 BSCombatLog 1
+0.6 BSQuestLog 1
+1.0 BSDev god 1
+2.0 BSDev place west_gate
+9.0 BSDev place brugga
+9.2 BSDev panel 0
+# 1. Within a second of the jump.
+10.0 BSDevExpect creature cr_foreman_brugga 40
+10.2 shot quests_brugga_there_01_at_once
+# 2. Felled before the quest: the lens is in the bag, and it counts when the quest is taken.
+11.0 BSQuestExpectItem it_beacon_lens 0
+11.2 BSCombatTargetNearest cr_foreman_brugga 4000
+11.6 BSCombatKillTarget
+13.0 BSQuestExpectItem it_beacon_lens 1
+13.4 BSQuestStart the_dark_beacon
+13.8 BSQuestExpectCount the_dark_beacon o2 1
+13.9 BSQuestExpectCount the_dark_beacon o1 0
+14.0 shot quests_brugga_there_02_the_lens_counts
+# 3. Given up (the quest takes its lens back) and taken again while she lies dead: she is due within 30 seconds.
+14.5 BSQuestAbandon the_dark_beacon
+15.0 BSQuestExpectItem it_beacon_lens 0
+15.2 BSQuestStart the_dark_beacon
+15.6 BSQuestExpectCount the_dark_beacon o2 0
+# She is due 30 s after the quest was taken again (15.2 + 30): there by 46.5.
+46.5 BSDevExpect creature cr_foreman_brugga 40
+46.7 shot quests_brugga_there_03_back_within_half_a_minute
+# 4. Felled with the quest open: the loot's own count, as before, and one lens in the bag.
+47.0 BSCombatTargetNearest cr_foreman_brugga 4000
+47.4 BSCombatKillTarget
+49.0 BSQuestExpectCount the_dark_beacon o2 1
+49.1 BSQuestExpectItem it_beacon_lens 1
+# 5. Given up and taken again at once: she was hurried once in her five minutes, so now she is not (no lens farm).
+49.5 BSQuestAbandon the_dark_beacon
+50.0 BSQuestStart the_dark_beacon
+# What to read: the line 'Creatures: cr_foreman_brugga is wanted by a quest' stands once in the log, not twice.
+52.0 quit

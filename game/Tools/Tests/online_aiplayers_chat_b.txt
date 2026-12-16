@@ -1,0 +1,14 @@
+# Online, piece S (lane fx): the SECOND client of Tools/Online/run_online.ps1 -Test online_aiplayers_chat (the first,
+# online_aiplayers_chat_a, says what the test is). It listens: beside the other hero, then 820 m away, out of earshot of
+# what is said at the market.
+3.0 BSNetWatch 0
+23.0 BSNetStartTogether 2
+24.0 BSAINetSee first near=60 bodies_over=10 server=all named=all dressed=all
+27.4 BSNetShot online_aiplayers_chat_1_said_aloud
+33.9 BSNetShot online_aiplayers_chat_2_waves_back
+# (What the other player whispered to an AI player is not read here.)
+50.0 BSNetChatSeen no_whispers 0 whisper Saelis *
+52.0 BSNetStartTogether 2
+53.0 BSNetPlace -81647 -8136 ground 300
+62.0 BSNetStartTogether 2
+172.0 quit

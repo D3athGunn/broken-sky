@@ -1,0 +1,55 @@
+# The flora lane's views of the grass itself (round 4, 21 Nov 2026): the road's verge near and far, the pass's bank, the
+# crag, Dawnglade's square, a yard, a door and its path, the stable's track, the barley from along and across its
+# furrows, the meadow's middle distance, the Riftway as in the tour, Highcrown's Gate Court. No checks: the pictures are
+# the result (Saved/Tests/flora_grass_*.png). Every camera is fixed in this file, so the same test run before and after
+# a change of the grass gives pairs to lay side by side; 02, 04, 05, 06, 07, 10, 12 and 13 are also the cameras of
+# flora_views 03, 07, 08, 14, 16, 10, 05 and 04. BSPerf beside other games says nothing: the rate counts only from a
+# run made with --alone. Five seconds at every place before the picture: the grass round the camera is grown when the
+# camera arrives. About 80 seconds of game time, 14 pictures.
+# Run: python Tools/run_batch.py --name flora4 --test flora_grass --zone --timeout 900 --keep "^BSWhere|^BSPerf"
+0.5 BSUIScale 1.0
+2.0 BSAITeleportXY -78726 38952
+2.6 BSLook -14.5 -24
+7.0 BSWhere
+7.4 shot flora_grass_01_the_verge_at_the_riders_feet
+8.0 BSLook -14.5 -6
+8.4 BSPerf 3
+11.8 shot flora_grass_02_the_verge_far
+12.4 BSLook 75.5 -12
+14.8 shot flora_grass_03_the_roads_edge_from_across
+15.4 BSAITeleportXY -2150 17858
+16.0 BSLook -23 -4
+16.4 BSPerf 3
+20.6 BSWhere
+21.0 shot flora_grass_04_the_pass_and_its_bank
+21.6 BSLook -110 -2
+24.0 shot flora_grass_05_the_crag
+24.6 BSAITeleportXY -139250 53500
+25.2 BSLook -21 -6
+30.2 shot flora_grass_06_the_square
+30.8 BSAITeleportXY -139300 51000
+31.4 BSLook 180 -3
+36.4 shot flora_grass_07_a_yard_between_the_houses
+37.0 BSAITeleportXY -130839 56616
+37.6 BSLook -7.3 -10
+42.6 shot flora_grass_08_a_door_and_its_path
+43.2 BSAITeleportXY -124350 50500
+43.8 BSLook -90 -10
+48.4 BSWhere
+48.8 shot flora_grass_09_the_stables_track
+49.4 BSAITeleportXY -108000 31000
+50.0 BSLook 0 -8
+55.0 shot flora_grass_10_the_barley_along_the_furrows
+55.6 BSLook 90 -8
+58.0 shot flora_grass_11_the_barley_across_the_furrows
+58.6 BSAITeleportXY -60000 34500
+59.2 BSLook 78 -4
+59.6 BSPerf 3
+64.2 shot flora_grass_12_the_meadows_middle_distance
+64.8 BSLook -11.7 -6
+67.2 shot flora_grass_13_the_riftway_as_in_the_tour
+67.8 BSAITeleportXY 88290 -38228
+68.4 BSLook 0 -8
+73.0 BSWhere
+73.4 shot flora_grass_14_gate_court_no_grass_through_the_paving
+74.0 quit

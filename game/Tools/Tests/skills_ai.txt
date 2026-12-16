@@ -1,0 +1,115 @@
+# skills-001: AI players use their tree's two skills (slots 5 and 6) and their race's ability (slot 7), and hold one
+# way, chosen by the name (an even number of letters: way a). On the test level: a level 10 knight played by the test's
+# player (BSCombatBot) with four AI players of the other classes put into his party at level 10, against two camps of
+# Rimcutters, twice (a second party after the first has left, so that more races are seen); then a third party (a mage,
+# an archer, a mender) with a foe made beside each member in turn while he is low, the fight's counts reset before each,
+# so that what he uses when something fights him at arm's length is checked member by member. The members' names, and
+# with them their races, are not the same from run to run, so the third party's races for combat are given (the judge's
+# read of the answers, 3 Dec 2026): the mage a draconid (Coiled Lash), the archer a light elf (Long Stride), the mender
+# an orc (Shrug It Off); then the mage a human (Firm Stance, and his Rune Step) and the archer a dark elf (Sharp Hour).
+# The mage's Rune Step is checked as a human: as a draconid his Coiled Lash throws both his foes 3 m back, and nothing is
+# left at arm's length to step away from (the first run after the read, 4 Dec).
+# (The first two fights seldom bring a foe to a member's arm's length.)
+# TEST'S HANDS, a player has none of these: BSAIPartyOf, BSAIPartyHealth (a member's health set, so that what he uses
+# when he is low is used), BSAIPartyFoeOn (a foe made beside a member and set on him, his cooldowns over first),
+# BSAIPartyRace (a member's race for combat, his body unchanged), BSAILeave, BSCombatClass, BSCombatLevel, BSCombatCamp,
+# BSCombatBot, BSTeleport, BSLook, BSAIZoom, BSAISpawn.
+# What to read: each member's "BSAIPartyFight: <name>, level 10 <class> (<race>, <ability>, the way <a|b>)" line, with
+# "N skills (<skill> <count>, ...)": the slot 5 and 6 skills of his class and his race's ability among them; the way
+# against his name's letters; "BSAIExpectPartyFight", "BSCombatExpectKills", "BSCombatExpectDead 0: yes"; the four
+# "BSAIExpectUsed <place> ..." lines of the third party.
+# About 200 seconds of game time, 5 pictures (Saved/Tests/skills_ai_*.png).
+# Run: python Tools/run_batch.py --name skillsai --test skills_ai --timeout 900 --keep "BSAIPartyFight|BSAIPartyOf|BSAIPartyFoeOn|BSAIPartyRace|BSAIExpectPartyFight|BSAIExpectUsed|BSAILeave|BSCombatExpect|BSCombatBot:|rror" --last 60
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 10
+1.5 BSTeleport 3000 -3000 100 180
+1.8 BSAISpawn 40
+2.0 BSLook 180 -14
+2.0 BSAIZoom -4
+3.0 BSAIPartyOf cl_mender 10
+3.2 BSAIPartyOf cl_archer 10
+3.4 BSAIPartyOf cl_mage 10
+3.6 BSAIPartyOf cl_skirmisher 10
+6.0 BSAIPartyFight 1
+7.0 BSCombatCamp cr_rimcutter_chiseler 6 500 1900
+7.2 BSCombatCamp cr_rimcutter_lookout 2 300 2300
+10.0 BSCombatBot cr_rimcutter_chiseler 6 0 30 0
+14.0 shot skills_ai_01_the_first_party
+# Each member low for a moment, so that a heal, a ward or a shell of his own is wanted.
+18.0 BSAIPartyHealth 1 0.45
+18.2 BSAIPartyHealth 2 0.45
+18.4 BSAIPartyHealth 3 0.45
+18.6 BSAIPartyHealth 4 0.45
+20.0 shot skills_ai_02_the_first_party_later
+60.0 BSAIPartyFight 0
+60.2 BSAIExpectPartyFight 4 6.0 -1
+60.4 BSCombatExpectDead 0
+61.0 BSAILeave
+# The second party, 60 m away.
+63.0 BSTeleport -3000 -3000 100 180
+66.0 BSAIPartyOf cl_knight 10
+66.2 BSAIPartyOf cl_archer 10
+66.4 BSAIPartyOf cl_mage 10
+66.6 BSAIPartyOf cl_mender 10
+69.0 BSAIPartyFight 1
+70.0 BSCombatCamp cr_rimcutter_chiseler 6 500 1900
+70.2 BSCombatCamp cr_rimcutter_lookout 2 300 2300
+73.0 BSCombatBot cr_rimcutter_chiseler 6 0 30 0
+77.0 shot skills_ai_03_the_second_party
+81.0 BSAIPartyHealth 1 0.45
+81.2 BSAIPartyHealth 2 0.45
+81.4 BSAIPartyHealth 3 0.45
+81.6 BSAIPartyHealth 4 0.45
+83.0 shot skills_ai_04_the_second_party_later
+125.0 BSAIPartyFight 0
+125.2 BSAIExpectPartyFight 4 6.0 -1
+125.4 BSCombatExpectKills 12
+125.6 BSCombatExpectDead 0
+126.0 BSAILeave
+# The third party, 60 m away: a foe beside each member in turn while he is low, the counts reset before each. The mage
+# gets two each time (the second half a second later, once the first is set on him, and with his cooldowns left as they
+# are), so that his fight lasts long enough for his race's ability and Rune Step both.
+128.0 BSTeleport -3000 3000 100 180
+131.0 BSAIPartyOf cl_mage 10
+131.2 BSAIPartyOf cl_archer 10
+131.4 BSAIPartyOf cl_mender 10
+132.0 BSAIPartyRace 1 draconid
+132.2 BSAIPartyRace 2 light_elf
+132.4 BSAIPartyRace 3 orc
+134.0 BSAIPartyFight 1
+135.0 BSAIPartyHealth 1 0.35
+135.1 BSAIPartyFoeOn 1 cr_rimcutter_chiseler 150
+135.5 BSAIPartyFoeOn 1 cr_rimcutter_chiseler -150 0
+140.0 shot skills_ai_05_foes_at_arms_length
+146.0 BSAIPartyFight 0
+146.2 BSAIExpectUsed 1 rc_coiled_lash 1
+147.0 BSAIPartyFight 1
+148.0 BSAIPartyHealth 2 0.35
+148.1 BSAIPartyFoeOn 2 cr_rimcutter_chiseler 150
+158.0 BSAIPartyFight 0
+158.2 BSAIExpectUsed 2 rc_long_stride 1
+159.0 BSAIPartyFight 1
+160.0 BSAIPartyHealth 3 0.35
+160.1 BSAIPartyFoeOn 3 cr_rimcutter_chiseler 150
+170.0 BSAIPartyFight 0
+170.2 BSAIExpectUsed 3 rc_shrug_it_off 1
+# The other two races the heroes may be: the mage a human, the archer a dark elf.
+171.0 BSAIPartyRace 1 human
+171.2 BSAIPartyRace 2 dark_elf
+172.0 BSAIPartyFight 1
+173.0 BSAIPartyHealth 1 0.35
+173.1 BSAIPartyFoeOn 1 cr_rimcutter_chiseler 150
+173.5 BSAIPartyFoeOn 1 cr_rimcutter_chiseler -150 0
+183.0 BSAIPartyFight 0
+183.2 BSAIExpectUsed 1 rc_firm_stance 1
+183.4 BSAIExpectUsed 1 sk_rune_step 1
+184.0 BSAIPartyFight 1
+185.0 BSAIPartyHealth 2 0.35
+185.1 BSAIPartyFoeOn 2 cr_rimcutter_chiseler 150
+195.0 BSAIPartyFight 0
+195.2 BSAIExpectUsed 2 rc_sharp_hour 1
+195.4 BSCombatExpectDead 0
+196.0 BSAILeave
+198.0 quit

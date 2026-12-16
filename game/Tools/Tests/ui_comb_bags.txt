@@ -1,0 +1,403 @@
+# Every icon of the kit where the game draws it, with its tooltip (the comb, 22 Nov 2026): the game's sixty items in
+# the bag, three bags of twenty (each slot hovered and pictured), then each class's four skills on the action bar
+# (each hovered and pictured), the mount bar's two slots and the five round menu buttons. A picture shows at once an
+# icon that is missing, blurred, the wrong one or shared, and a tooltip that does not fit or leaves the picture.
+# A tooltip comes 0.35 s after the pointer rests (game time); a picture stalls the game and the next command runs late,
+# so each picture is taken 0.8 s after its hover, and the tooltip's title is checked to be the item's name (the
+# reviewer's read of wave 1: a picture alone passes a blank tooltip). On the test level at 1920 x 1080. Pictures
+# Saved/Tests/ui_comb_bags_*.png (90).
+# Run: python Tools/UI/comb_batch.py --name bags ui_comb_bags
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+0.8 BSUIMinimap 0
+1.0 BSCombatClass cl_knight
+1.1 BSCombatLevel 10
+# Bag 1: it_reeves_letter, it_highcrowns_answer, it_sky_shard, it_supper_basket, it_sweetgrass_bundle, it_lens_crate, it_beacon_lens, it_lamplighters_taper, it_glider_frame, it_travellers_pack, it_shard_charm, it_fieldhands_gloves, it_guild_emblem, it_oswins_whistle, it_roadwardens_cloak, it_wyrmscale_gloves, it_ilyras_spare_lens, it_lamplighters_lantern, it_sailcloth_glider, it_dawnglade_cloak
+1.50 BSBagGive it_reeves_letter 1
+1.52 BSBagGive it_highcrowns_answer 1
+1.54 BSBagGive it_sky_shard 1
+1.56 BSBagGive it_supper_basket 1
+1.58 BSBagGive it_sweetgrass_bundle 1
+1.60 BSBagGive it_lens_crate 1
+1.62 BSBagGive it_beacon_lens 1
+1.64 BSBagGive it_lamplighters_taper 1
+1.66 BSBagGive it_glider_frame 1
+1.68 BSBagGive it_travellers_pack 1
+1.70 BSBagGive it_shard_charm 1
+1.72 BSBagGive it_fieldhands_gloves 1
+1.74 BSBagGive it_guild_emblem 1
+1.76 BSBagGive it_oswins_whistle 1
+1.78 BSBagGive it_roadwardens_cloak 1
+1.80 BSBagGive it_wyrmscale_gloves 1
+1.82 BSBagGive it_ilyras_spare_lens 1
+1.84 BSBagGive it_lamplighters_lantern 1
+1.86 BSBagGive it_sailcloth_glider 1
+1.88 BSBagGive it_dawnglade_cloak 1
+2.1 BSUIWindow bag 1
+2.6 BSUIState
+2.7 shot ui_comb_bags_1_00_the_bag
+3.30 BSUIHover bag 0.15 0.272
+4.10 shot ui_comb_bags_1_01_reeves_letter
+4.20 BSUIExpect tooltip The_Reeve's_Letter
+4.50 BSUIHover bag 0.325 0.272
+5.30 shot ui_comb_bags_1_02_highcrowns_answer
+5.40 BSUIExpect tooltip Highcrown's_Answer
+5.70 BSUIHover bag 0.5 0.272
+6.50 shot ui_comb_bags_1_03_sky_shard
+6.60 BSUIExpect tooltip Sky_Shard
+6.90 BSUIHover bag 0.675 0.272
+7.70 shot ui_comb_bags_1_04_supper_basket
+7.80 BSUIExpect tooltip Supper_Basket
+8.10 BSUIHover bag 0.85 0.272
+8.90 shot ui_comb_bags_1_05_sweetgrass_bundle
+9.00 BSUIExpect tooltip Sweetgrass_Bundle
+9.30 BSUIHover bag 0.15 0.43
+10.10 shot ui_comb_bags_1_06_lens_crate
+10.20 BSUIExpect tooltip Crate_of_Ground_Lenses
+10.50 BSUIHover bag 0.325 0.43
+11.30 shot ui_comb_bags_1_07_beacon_lens
+11.40 BSUIExpect tooltip Beacon_Lens
+11.70 BSUIHover bag 0.5 0.43
+12.50 shot ui_comb_bags_1_08_lamplighters_taper
+12.60 BSUIExpect tooltip Lamplighter's_Taper
+12.90 BSUIHover bag 0.675 0.43
+13.70 shot ui_comb_bags_1_09_glider_frame
+13.80 BSUIExpect tooltip Glider_Frame
+14.10 BSUIHover bag 0.85 0.43
+14.90 shot ui_comb_bags_1_10_travellers_pack
+15.00 BSUIExpect tooltip Traveller's_Pack
+15.30 BSUIHover bag 0.15 0.589
+16.10 shot ui_comb_bags_1_11_shard_charm
+16.20 BSUIExpect tooltip Shard_Charm
+16.50 BSUIHover bag 0.325 0.589
+17.30 shot ui_comb_bags_1_12_fieldhands_gloves
+17.40 BSUIExpect tooltip Fieldhand's_Gloves
+17.70 BSUIHover bag 0.5 0.589
+18.50 shot ui_comb_bags_1_13_guild_emblem
+18.60 BSUIExpect tooltip Guild_Emblem
+18.90 BSUIHover bag 0.675 0.589
+19.70 shot ui_comb_bags_1_14_oswins_whistle
+19.80 BSUIExpect tooltip Oswin's_Whistle
+20.10 BSUIHover bag 0.85 0.589
+20.90 shot ui_comb_bags_1_15_roadwardens_cloak
+21.00 BSUIExpect tooltip Roadwarden's_Cloak
+21.30 BSUIHover bag 0.15 0.747
+22.10 shot ui_comb_bags_1_16_wyrmscale_gloves
+22.20 BSUIExpect tooltip Wyrmscale_Gloves
+22.50 BSUIHover bag 0.325 0.747
+23.30 shot ui_comb_bags_1_17_ilyras_spare_lens
+23.40 BSUIExpect tooltip Ilyra's_Spare_Lens
+23.70 BSUIHover bag 0.5 0.747
+24.50 shot ui_comb_bags_1_18_lamplighters_lantern
+24.60 BSUIExpect tooltip Lamplighter's_Lantern
+24.90 BSUIHover bag 0.675 0.747
+25.70 shot ui_comb_bags_1_19_sailcloth_glider
+25.80 BSUIExpect tooltip Sailcloth_Glider
+26.10 BSUIHover bag 0.85 0.747
+26.90 shot ui_comb_bags_1_20_dawnglade_cloak
+27.00 BSUIExpect tooltip Dawnglade_Cloak
+27.30 BSUIHover off 0 0
+27.40 BSBagTake it_reeves_letter 1
+27.42 BSBagTake it_highcrowns_answer 1
+27.44 BSBagTake it_sky_shard 1
+27.46 BSBagTake it_supper_basket 1
+27.48 BSBagTake it_sweetgrass_bundle 1
+27.50 BSBagTake it_lens_crate 1
+27.52 BSBagTake it_beacon_lens 1
+27.54 BSBagTake it_lamplighters_taper 1
+27.56 BSBagTake it_glider_frame 1
+27.58 BSBagTake it_travellers_pack 1
+27.60 BSBagTake it_shard_charm 1
+27.62 BSBagTake it_fieldhands_gloves 1
+27.64 BSBagTake it_guild_emblem 1
+27.66 BSBagTake it_oswins_whistle 1
+27.68 BSBagTake it_roadwardens_cloak 1
+27.70 BSBagTake it_wyrmscale_gloves 1
+27.72 BSBagTake it_ilyras_spare_lens 1
+27.74 BSBagTake it_lamplighters_lantern 1
+27.76 BSBagTake it_sailcloth_glider 1
+27.78 BSBagTake it_dawnglade_cloak 1
+# Bag 2: it_watchmans_sword, it_watchmans_shield, it_ashwood_bow, it_shardtip_staff, it_curlwood_crook, it_needle_daggers, it_emberwing_blade, it_shardglass_bow, it_cradled_orb_staff, it_dawnsun_staff, it_emberwing_knives, it_boar_tusk, it_bristle_hide, it_grandmothers_tusk, it_wyrmling_scale, it_bright_scale, it_brass_crest_scale, it_lizard_tail, it_striped_hide, it_shed_antler
+28.30 BSBagGive it_watchmans_sword 1
+28.32 BSBagGive it_watchmans_shield 1
+28.34 BSBagGive it_ashwood_bow 1
+28.36 BSBagGive it_shardtip_staff 1
+28.38 BSBagGive it_curlwood_crook 1
+28.40 BSBagGive it_needle_daggers 1
+28.42 BSBagGive it_emberwing_blade 1
+28.44 BSBagGive it_shardglass_bow 1
+28.46 BSBagGive it_cradled_orb_staff 1
+28.48 BSBagGive it_dawnsun_staff 1
+28.50 BSBagGive it_emberwing_knives 1
+28.52 BSBagGive it_boar_tusk 1
+28.54 BSBagGive it_bristle_hide 1
+28.56 BSBagGive it_grandmothers_tusk 1
+28.58 BSBagGive it_wyrmling_scale 1
+28.60 BSBagGive it_bright_scale 1
+28.62 BSBagGive it_brass_crest_scale 1
+28.64 BSBagGive it_lizard_tail 1
+28.66 BSBagGive it_striped_hide 1
+28.68 BSBagGive it_shed_antler 1
+28.9 BSUIWindow bag 1
+29.4 BSUIState
+29.5 shot ui_comb_bags_2_00_the_bag
+30.10 BSUIHover bag 0.15 0.272
+30.90 shot ui_comb_bags_2_01_watchmans_sword
+31.00 BSUIExpect tooltip Watchman's_Sword
+31.30 BSUIHover bag 0.325 0.272
+32.10 shot ui_comb_bags_2_02_watchmans_shield
+32.20 BSUIExpect tooltip Watchman's_Shield
+32.50 BSUIHover bag 0.5 0.272
+33.30 shot ui_comb_bags_2_03_ashwood_bow
+33.40 BSUIExpect tooltip Ashwood_Bow
+33.70 BSUIHover bag 0.675 0.272
+34.50 shot ui_comb_bags_2_04_shardtip_staff
+34.60 BSUIExpect tooltip Shardtip_Staff
+34.90 BSUIHover bag 0.85 0.272
+35.70 shot ui_comb_bags_2_05_curlwood_crook
+35.80 BSUIExpect tooltip Curlwood_Crook
+36.10 BSUIHover bag 0.15 0.43
+36.90 shot ui_comb_bags_2_06_needle_daggers
+37.00 BSUIExpect tooltip Needle_Daggers
+37.30 BSUIHover bag 0.325 0.43
+38.10 shot ui_comb_bags_2_07_emberwing_blade
+38.20 BSUIExpect tooltip Emberwing_Blade
+38.50 BSUIHover bag 0.5 0.43
+39.30 shot ui_comb_bags_2_08_shardglass_bow
+39.40 BSUIExpect tooltip Shardglass_Bow
+39.70 BSUIHover bag 0.675 0.43
+40.50 shot ui_comb_bags_2_09_cradled_orb_staff
+40.60 BSUIExpect tooltip Cradled_Orb_Staff
+40.90 BSUIHover bag 0.85 0.43
+41.70 shot ui_comb_bags_2_10_dawnsun_staff
+41.80 BSUIExpect tooltip Dawnsun_Staff
+42.10 BSUIHover bag 0.15 0.589
+42.90 shot ui_comb_bags_2_11_emberwing_knives
+43.00 BSUIExpect tooltip Emberwing_Knives
+43.30 BSUIHover bag 0.325 0.589
+44.10 shot ui_comb_bags_2_12_boar_tusk
+44.20 BSUIExpect tooltip Boar_Tusk
+44.50 BSUIHover bag 0.5 0.589
+45.30 shot ui_comb_bags_2_13_bristle_hide
+45.40 BSUIExpect tooltip Bristle_Hide
+45.70 BSUIHover bag 0.675 0.589
+46.50 shot ui_comb_bags_2_14_grandmothers_tusk
+46.60 BSUIExpect tooltip Grandmother's_Tusk
+46.90 BSUIHover bag 0.85 0.589
+47.70 shot ui_comb_bags_2_15_wyrmling_scale
+47.80 BSUIExpect tooltip Wyrmling_Scale
+48.10 BSUIHover bag 0.15 0.747
+48.90 shot ui_comb_bags_2_16_bright_scale
+49.00 BSUIExpect tooltip Bright_Scale
+49.30 BSUIHover bag 0.325 0.747
+50.10 shot ui_comb_bags_2_17_brass_crest_scale
+50.20 BSUIExpect tooltip Brass_Crest_Scale
+50.50 BSUIHover bag 0.5 0.747
+51.30 shot ui_comb_bags_2_18_lizard_tail
+51.40 BSUIExpect tooltip Lizard_Tail
+51.70 BSUIHover bag 0.675 0.747
+52.50 shot ui_comb_bags_2_19_striped_hide
+52.60 BSUIExpect tooltip Striped_Hide
+52.90 BSUIHover bag 0.85 0.747
+53.70 shot ui_comb_bags_2_20_shed_antler
+53.80 BSUIExpect tooltip Shed_Antler
+54.10 BSUIHover off 0 0
+54.20 BSBagTake it_watchmans_sword 1
+54.22 BSBagTake it_watchmans_shield 1
+54.24 BSBagTake it_ashwood_bow 1
+54.26 BSBagTake it_shardtip_staff 1
+54.28 BSBagTake it_curlwood_crook 1
+54.30 BSBagTake it_needle_daggers 1
+54.32 BSBagTake it_emberwing_blade 1
+54.34 BSBagTake it_shardglass_bow 1
+54.36 BSBagTake it_cradled_orb_staff 1
+54.38 BSBagTake it_dawnsun_staff 1
+54.40 BSBagTake it_emberwing_knives 1
+54.42 BSBagTake it_boar_tusk 1
+54.44 BSBagTake it_bristle_hide 1
+54.46 BSBagTake it_grandmothers_tusk 1
+54.48 BSBagTake it_wyrmling_scale 1
+54.50 BSBagTake it_bright_scale 1
+54.52 BSBagTake it_brass_crest_scale 1
+54.54 BSBagTake it_lizard_tail 1
+54.56 BSBagTake it_striped_hide 1
+54.58 BSBagTake it_shed_antler 1
+# Bag 3: it_strider_moss, it_cragbacks_runestone, it_driftstone_core, it_rimcutter_chisel, it_stolen_runestone, it_millwheel_loaf, it_sixth_chair_stew, it_glade_cider, it_rimside_tea, it_road_biscuit, it_skystep_honeycake, it_terrace_pear, it_blue_roof_tea, it_minor_mending_draught, it_lamp_oil, it_whetstone, it_spare_bowstring, it_wishing_coin, it_glowstone_pendant, it_guild_banner
+55.10 BSBagGive it_strider_moss 1
+55.12 BSBagGive it_cragbacks_runestone 1
+55.14 BSBagGive it_driftstone_core 1
+55.16 BSBagGive it_rimcutter_chisel 1
+55.18 BSBagGive it_stolen_runestone 1
+55.20 BSBagGive it_millwheel_loaf 1
+55.22 BSBagGive it_sixth_chair_stew 1
+55.24 BSBagGive it_glade_cider 1
+55.26 BSBagGive it_rimside_tea 1
+55.28 BSBagGive it_road_biscuit 1
+55.30 BSBagGive it_skystep_honeycake 1
+55.32 BSBagGive it_terrace_pear 1
+55.34 BSBagGive it_blue_roof_tea 1
+55.36 BSBagGive it_minor_mending_draught 1
+55.38 BSBagGive it_lamp_oil 1
+55.40 BSBagGive it_whetstone 1
+55.42 BSBagGive it_spare_bowstring 1
+55.44 BSBagGive it_wishing_coin 1
+55.46 BSBagGive it_glowstone_pendant 1
+55.48 BSBagGive it_guild_banner 1
+55.7 BSUIWindow bag 1
+56.2 BSUIState
+56.3 shot ui_comb_bags_3_00_the_bag
+56.90 BSUIHover bag 0.15 0.272
+57.70 shot ui_comb_bags_3_01_strider_moss
+57.80 BSUIExpect tooltip Strider_Moss
+58.10 BSUIHover bag 0.325 0.272
+58.90 shot ui_comb_bags_3_02_cragbacks_runestone
+59.00 BSUIExpect tooltip Cragback's_Runestone
+59.30 BSUIHover bag 0.5 0.272
+60.10 shot ui_comb_bags_3_03_driftstone_core
+60.20 BSUIExpect tooltip Driftstone_Core
+60.50 BSUIHover bag 0.675 0.272
+61.30 shot ui_comb_bags_3_04_rimcutter_chisel
+61.40 BSUIExpect tooltip Rimcutter_Chisel
+61.70 BSUIHover bag 0.85 0.272
+62.50 shot ui_comb_bags_3_05_stolen_runestone
+62.60 BSUIExpect tooltip Stolen_Runestone
+62.90 BSUIHover bag 0.15 0.43
+63.70 shot ui_comb_bags_3_06_millwheel_loaf
+63.80 BSUIExpect tooltip Millwheel_Loaf
+64.10 BSUIHover bag 0.325 0.43
+64.90 shot ui_comb_bags_3_07_sixth_chair_stew
+65.00 BSUIExpect tooltip Sixth_Chair_Stew
+65.30 BSUIHover bag 0.5 0.43
+66.10 shot ui_comb_bags_3_08_glade_cider
+66.20 BSUIExpect tooltip Glade_Cider
+66.50 BSUIHover bag 0.675 0.43
+67.30 shot ui_comb_bags_3_09_rimside_tea
+67.40 BSUIExpect tooltip Rimside_Tea
+67.70 BSUIHover bag 0.85 0.43
+68.50 shot ui_comb_bags_3_10_road_biscuit
+68.60 BSUIExpect tooltip Road_Biscuit
+68.90 BSUIHover bag 0.15 0.589
+69.70 shot ui_comb_bags_3_11_skystep_honeycake
+69.80 BSUIExpect tooltip Skystep_Honeycake
+70.10 BSUIHover bag 0.325 0.589
+70.90 shot ui_comb_bags_3_12_terrace_pear
+71.00 BSUIExpect tooltip Terrace_Pear
+71.30 BSUIHover bag 0.5 0.589
+72.10 shot ui_comb_bags_3_13_blue_roof_tea
+72.20 BSUIExpect tooltip Blue_Roof_Tea
+72.50 BSUIHover bag 0.675 0.589
+73.30 shot ui_comb_bags_3_14_minor_mending_draught
+73.40 BSUIExpect tooltip Minor_Mending_Draught
+73.70 BSUIHover bag 0.85 0.589
+74.50 shot ui_comb_bags_3_15_lamp_oil
+74.60 BSUIExpect tooltip Lamp_Oil
+74.90 BSUIHover bag 0.15 0.747
+75.70 shot ui_comb_bags_3_16_whetstone
+75.80 BSUIExpect tooltip Whetstone
+76.10 BSUIHover bag 0.325 0.747
+76.90 shot ui_comb_bags_3_17_spare_bowstring
+77.00 BSUIExpect tooltip Spare_Bowstring
+77.30 BSUIHover bag 0.5 0.747
+78.10 shot ui_comb_bags_3_18_wishing_coin
+78.20 BSUIExpect tooltip Wishing_Coin
+78.50 BSUIHover bag 0.675 0.747
+79.30 shot ui_comb_bags_3_19_glowstone_pendant
+79.40 BSUIExpect tooltip Glowstone_Pendant
+79.70 BSUIHover bag 0.85 0.747
+80.50 shot ui_comb_bags_3_20_guild_banner
+80.60 BSUIExpect tooltip Guild_Banner
+80.90 BSUIHover off 0 0
+81.00 BSBagTake it_strider_moss 1
+81.02 BSBagTake it_cragbacks_runestone 1
+81.04 BSBagTake it_driftstone_core 1
+81.06 BSBagTake it_rimcutter_chisel 1
+81.08 BSBagTake it_stolen_runestone 1
+81.10 BSBagTake it_millwheel_loaf 1
+81.12 BSBagTake it_sixth_chair_stew 1
+81.14 BSBagTake it_glade_cider 1
+81.16 BSBagTake it_rimside_tea 1
+81.18 BSBagTake it_road_biscuit 1
+81.20 BSBagTake it_skystep_honeycake 1
+81.22 BSBagTake it_terrace_pear 1
+81.24 BSBagTake it_blue_roof_tea 1
+81.26 BSBagTake it_minor_mending_draught 1
+81.28 BSBagTake it_lamp_oil 1
+81.30 BSBagTake it_whetstone 1
+81.32 BSBagTake it_spare_bowstring 1
+81.34 BSBagTake it_wishing_coin 1
+81.36 BSBagTake it_glowstone_pendant 1
+81.38 BSBagTake it_guild_banner 1
+81.9 BSUIWindow bag 0
+# The knight's skills on the bar
+82.4 BSCombatClass cl_knight
+82.5 BSCombatLevel 10
+83.20 BSUIHover actionbar 0.0557 0.421
+84.00 shot ui_comb_bags_skills_knight_1
+84.40 BSUIHover actionbar 0.1365 0.421
+85.20 shot ui_comb_bags_skills_knight_2
+85.60 BSUIHover actionbar 0.2173 0.421
+86.40 shot ui_comb_bags_skills_knight_3
+86.80 BSUIHover actionbar 0.2981 0.421
+87.60 shot ui_comb_bags_skills_knight_4
+# The archer's skills on the bar
+88.0 BSCombatClass cl_archer
+88.1 BSCombatLevel 10
+88.80 BSUIHover actionbar 0.0557 0.421
+89.60 shot ui_comb_bags_skills_archer_1
+90.00 BSUIHover actionbar 0.1365 0.421
+90.80 shot ui_comb_bags_skills_archer_2
+91.20 BSUIHover actionbar 0.2173 0.421
+92.00 shot ui_comb_bags_skills_archer_3
+92.40 BSUIHover actionbar 0.2981 0.421
+93.20 shot ui_comb_bags_skills_archer_4
+# The mage's skills on the bar
+93.6 BSCombatClass cl_mage
+93.7 BSCombatLevel 10
+94.40 BSUIHover actionbar 0.0557 0.421
+95.20 shot ui_comb_bags_skills_mage_1
+95.60 BSUIHover actionbar 0.1365 0.421
+96.40 shot ui_comb_bags_skills_mage_2
+96.80 BSUIHover actionbar 0.2173 0.421
+97.60 shot ui_comb_bags_skills_mage_3
+98.00 BSUIHover actionbar 0.2981 0.421
+98.80 shot ui_comb_bags_skills_mage_4
+# The mender's skills on the bar
+99.2 BSCombatClass cl_mender
+99.3 BSCombatLevel 10
+100.00 BSUIHover actionbar 0.0557 0.421
+100.80 shot ui_comb_bags_skills_mender_1
+101.20 BSUIHover actionbar 0.1365 0.421
+102.00 shot ui_comb_bags_skills_mender_2
+102.40 BSUIHover actionbar 0.2173 0.421
+103.20 shot ui_comb_bags_skills_mender_3
+103.60 BSUIHover actionbar 0.2981 0.421
+104.40 shot ui_comb_bags_skills_mender_4
+# The skirmisher's skills on the bar
+104.8 BSCombatClass cl_skirmisher
+104.9 BSCombatLevel 10
+105.60 BSUIHover actionbar 0.0557 0.421
+106.40 shot ui_comb_bags_skills_skirmisher_1
+106.80 BSUIHover actionbar 0.1365 0.421
+107.60 shot ui_comb_bags_skills_skirmisher_2
+108.00 BSUIHover actionbar 0.2173 0.421
+108.80 shot ui_comb_bags_skills_skirmisher_3
+109.20 BSUIHover actionbar 0.2981 0.421
+110.00 shot ui_comb_bags_skills_skirmisher_4
+# The mount bar and the round menu buttons.
+110.40 BSUIHover mountbar 0.277 0.5
+111.20 shot ui_comb_bags_bar_mount
+111.60 BSUIHover mountbar 0.723 0.5
+112.40 shot ui_comb_bags_bar_glider
+112.80 BSUIHover menu 0.087 0.5
+113.60 shot ui_comb_bags_menu_character
+114.00 BSUIHover menu 0.294 0.5
+114.80 shot ui_comb_bags_menu_quests
+115.20 BSUIHover menu 0.5 0.5
+116.00 shot ui_comb_bags_menu_map
+116.40 BSUIHover menu 0.706 0.5
+117.20 shot ui_comb_bags_menu_bag
+117.60 BSUIHover menu 0.913 0.5
+118.40 shot ui_comb_bags_menu_settings
+118.80 BSUIHover off 0 0
+119.1 BSUIState
+119.6 quit

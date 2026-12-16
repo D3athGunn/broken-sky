@@ -1,0 +1,67 @@
+# Read: python Tools/Effects/life_seen.py <log> Saved/Tests <out> --ref b1_=b1_ref
+1.00 BSVfxLog 1
+1.20 BSTeleport -3000 -3000 100 180
+1.40 BSLook 180 -8
+1.60 BSVfxLifeDebug look 2
+1.80 BSVfxLifeDebug look 1
+2.00 BSVfxWorld 1
+2.20 BSVfxLifeDebug size 2.5
+2.40 BSVfxLifeDebug least 2
+# ---- Butterflies 5, 8 and 11 m from the camera, beside the hero (the camera is 6 m behind him).
+20.00 shot b1_ref
+20.20 BSVfxStand life_butterflies -100 -250 0 4000
+20.20 BSVfxStand life_butterflies 200 250 0 4000
+20.20 BSVfxStand life_butterflies 500 -150 0 4000
+20.20 BSVfxStand life_butterflies 300 450 0 4000
+# look 0: the effects' translucent sheet, TSR on.
+22.00 BSVfxLifeDebug look 0
+23.40 BSVfxLifeProbe b1_l0a 80
+23.40 shot b1_l0a
+23.90 BSVfxLifeProbe b1_l0b 80
+23.90 shot b1_l0b
+# look 1: its own sheet, masked (writes depth), TSR on.
+24.20 BSVfxLifeDebug look 1
+25.60 BSVfxLifeProbe b1_l1a 80
+25.60 shot b1_l1a
+26.10 BSVfxLifeProbe b1_l1b 80
+26.10 shot b1_l1b
+# look 2: its own sheet, translucent with depth and velocity, TSR on.
+26.40 BSVfxLifeDebug look 2
+27.80 BSVfxLifeProbe b1_l2a 80
+27.80 shot b1_l2a
+28.30 BSVfxLifeProbe b1_l2b 80
+28.30 shot b1_l2b
+# look 0 with TSR's flickering heuristic off: is it what averages them away?
+28.60 BSVfxLifeDebug look 0
+28.60 r.TSR.ShadingRejection.Flickering 0
+30.00 BSVfxLifeProbe b1_l0f 80
+30.00 shot b1_l0f
+30.20 r.TSR.ShadingRejection.Flickering 1
+# look 1 with TSR off: what the screen is given.
+30.40 BSVfxLifeDebug look 1
+30.40 r.AntiAliasingMethod 0
+31.20 BSVfxLifeProbe b1_l1n 80
+31.20 shot b1_l1n
+31.40 r.AntiAliasingMethod 4
+# look 1 with the marker colour, TSR on.
+31.60 BSVfxLifeDebug marker 1
+33.00 BSVfxLifeProbe b1_l1m 80
+33.00 shot b1_l1m
+33.20 BSVfxLifeDebug marker 0
+# look 1, a strip of six as it moves, TSR on.
+33.40 BSVfxLifeDebug look 1
+34.80 BSVfxLifeProbe b1_s1 80
+34.80 shot b1_s1
+35.30 BSVfxLifeProbe b1_s2 80
+35.30 shot b1_s2
+35.80 BSVfxLifeProbe b1_s3 80
+35.80 shot b1_s3
+36.30 BSVfxLifeProbe b1_s4 80
+36.30 shot b1_s4
+36.80 BSVfxLifeProbe b1_s5 80
+36.80 shot b1_s5
+37.30 BSVfxLifeProbe b1_s6 80
+37.30 shot b1_s6
+38.00 BSVfxLife
+38.20 BSVfxWorld
+38.40 quit

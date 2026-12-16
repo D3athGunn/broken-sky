@@ -1,0 +1,98 @@
+# Where the frame goes: at three standing places of the zone the same view is measured eight times, once as it is
+# and seven times with one part of the picture switched off (the interface, every skinned body, static meshes,
+# the landscape, shadows, the effects' sheet, translucent things such as water). No pictures are taken.
+# Written by the main chat on 20 Nov, after the tour fell from 63-66 to 47-52 frames a second in one day.
+# Run alone on the card, on a quiet machine:
+#   python Tools/run_batch.py --name perf_parts --test zone_perf_parts --zone --alone --timeout 600 --last 200 --keep "^BSPerf|^BSTest|^BSAIStats|^BSCreatures|^BSNpcStatus|rror|recognized"
+# Read: each BSPerf line follows the BSTest line of its switch; render_ms is the render thread, game_ms the game
+# thread, gpu_ms the card. What a part costs is the baseline's number less the number with the part off.
+# A CSV profile of six seconds is taken at the first place (Saved/Profiling/CSV).
+0.5   BSUIScale 1.0
+# --- Place 1: Dawnglade's square, looking at the fountain and the people round it.
+3.0   BSTeleport -138050 51200 1400 129
+5.5   BSLook 129 -10
+8.0   BSPerf 4
+13.0  CsvProfile Start
+19.0  CsvProfile Stop
+20.0  BSUIShow all 0
+20.6  BSPerf 4
+25.0  BSUIShow all 1
+25.2  ShowFlag.SkeletalMeshes 0
+25.8  BSPerf 4
+30.0  ShowFlag.SkeletalMeshes 2
+30.2  ShowFlag.StaticMeshes 0
+30.8  BSPerf 4
+35.0  ShowFlag.StaticMeshes 2
+35.2  ShowFlag.Landscape 0
+35.8  BSPerf 4
+40.0  ShowFlag.Landscape 2
+40.2  ShowFlag.DynamicShadows 0
+40.8  BSPerf 4
+45.0  ShowFlag.DynamicShadows 2
+45.2  BSVfx 0
+45.8  BSPerf 4
+50.0  BSVfx 1
+50.2  ShowFlag.Translucency 0
+50.8  BSPerf 4
+55.0  ShowFlag.Translucency 2
+55.2  BSAIStats
+55.4  BSCreatures
+55.6  BSNpcStatus
+# --- Place 2: the Riftway at the third lap post, looking east along the road.
+56.0  BSTeleport -105500 42000 2500 0
+58.5  BSLook 0 -8
+61.0  BSPerf 4
+66.0  BSUIShow all 0
+66.6  BSPerf 4
+71.0  BSUIShow all 1
+71.2  ShowFlag.SkeletalMeshes 0
+71.8  BSPerf 4
+76.0  ShowFlag.SkeletalMeshes 2
+76.2  ShowFlag.StaticMeshes 0
+76.8  BSPerf 4
+81.0  ShowFlag.StaticMeshes 2
+81.2  ShowFlag.Landscape 0
+81.8  BSPerf 4
+86.0  ShowFlag.Landscape 2
+86.2  ShowFlag.DynamicShadows 0
+86.8  BSPerf 4
+91.0  ShowFlag.DynamicShadows 2
+91.2  BSVfx 0
+91.8  BSPerf 4
+96.0  BSVfx 1
+96.2  ShowFlag.Translucency 0
+96.8  BSPerf 4
+101.0 ShowFlag.Translucency 2
+101.2 BSAIStats
+101.4 BSCreatures
+101.6 BSNpcStatus
+# --- Place 3: the Falls Bridge's west end beside its guard, looking east along the deck to Highcrown's gate.
+102.0 BSNpcGoto npc_eloren 400
+104.5 BSLook -6 -4
+107.0 BSWhere
+107.2 BSPerf 4
+112.0 BSUIShow all 0
+112.6 BSPerf 4
+117.0 BSUIShow all 1
+117.2 ShowFlag.SkeletalMeshes 0
+117.8 BSPerf 4
+122.0 ShowFlag.SkeletalMeshes 2
+122.2 ShowFlag.StaticMeshes 0
+122.8 BSPerf 4
+127.0 ShowFlag.StaticMeshes 2
+127.2 ShowFlag.Landscape 0
+127.8 BSPerf 4
+132.0 ShowFlag.Landscape 2
+132.2 ShowFlag.DynamicShadows 0
+132.8 BSPerf 4
+137.0 ShowFlag.DynamicShadows 2
+137.2 BSVfx 0
+137.8 BSPerf 4
+142.0 BSVfx 1
+142.2 ShowFlag.Translucency 0
+142.8 BSPerf 4
+147.0 ShowFlag.Translucency 2
+147.2 BSAIStats
+147.4 BSCreatures
+147.6 BSNpcStatus
+148.5 quit

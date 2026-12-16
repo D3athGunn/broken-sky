@@ -1,0 +1,89 @@
+# A quest's places on the minimap and the map (light-004, point 6). "Supper Round" (q_supper_round) is put into the
+# log with the quest cheats; its three places are marked: Tobin at the Old Wheel and Dursh at the Tall Sails (the two
+# suppers of its first step) and Oswin, who waits for it. A click on each mark (BSUIMapClick) pins its note: the quest,
+# the step in the tracker's words, the progress. One supper served: its mark goes, the other two stay.
+# BSUIMarks lists every mark with its world distance from the hero, where the minimap draws it and where the map does;
+# BSUIExpectMark <name> within <cm> says yes when both maps draw it as far from the hero as it stands in the world.
+# Two quests at one person: "A Mount of Your Own" taken too, Oswin takes both in and his note lists both. The clicks
+# go through Slate at the interface's scale 1.0 and again at 1.3.
+# On the test level with Dawnglade's people fitted onto its floor (as ui_marks): the numbers prove the drawing; the
+# zone's look is the main chat's (the same lines from 3.0 on, after a teleport to the village, without BSNpcStart).
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/ui_map_quests.txt -Width 1920 -Height 1080
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.2 BSNpcStart dawnglade
+1.4 BSNpcClass cl_knight
+1.6 BSNpcGoto wenna 700
+# The quest taken: three marks of it, the step's two goals at the two people and the one who takes it in.
+3.0 BSQuestStart supper_round
+4.0 BSUIMarks
+4.1 BSUIExpectMarks supper_round 3
+4.2 BSUIExpectMark Tobin quest supper_round
+4.3 BSUIExpectMark Dursh quest supper_round
+4.4 BSUIExpectMark Oswin quest supper_round
+# The minimap at its widest, so that all three are inside its disc: each drawn where it stands, east and south.
+4.8 BSUIMinimap 3
+5.2 BSUIMarks
+5.3 BSUIExpectMark Tobin within 100
+5.4 BSUIExpectMark Dursh within 100
+5.5 BSUIExpectMark Oswin within 100
+5.8 shot ui_map_quests_01_minimap
+# The map: a click on each mark pins its note.
+6.4 BSUIKey M
+7.4 BSUIMapClick Tobin
+7.5 BSUIExpectMark Tobin pinned supper_round
+8.2 shot ui_map_quests_02_note_tobin
+8.8 BSUIMapClick Dursh
+8.9 BSUIExpectMark Dursh pinned supper_round
+9.6 shot ui_map_quests_03_note_dursh
+10.2 BSUIMapClick Oswin
+10.3 BSUIExpectMark Oswin pinned supper_round
+11.0 shot ui_map_quests_04_note_oswin
+# The same mark again: the note goes.
+11.6 BSUIMapClick Oswin
+12.2 shot ui_map_quests_05_no_note
+# Tobin's supper served: his mark goes, Dursh's and Oswin's stay, and the progress reads 1 / 3.
+12.8 BSQuestCount supper_round o1 1
+13.8 BSUIMarks
+13.9 BSUIExpectMark Tobin gone supper_round
+14.0 BSUIExpectMarks supper_round 2
+14.1 BSUIMapClick Dursh
+14.2 BSUIExpectMark Dursh pinned supper_round
+14.9 shot ui_map_quests_06_tobin_served
+# Two quests at one person: Oswin takes in "A Mount of Your Own" too. His note lists both (BSUIMapClick logs its lines),
+# and the mount's sweetgrass meadow is a ground with its own mark.
+15.4 BSQuestStart a_mount_of_your_own
+16.4 BSUIMarks
+16.5 BSUIExpectMark Oswin notes 2
+16.6 BSUIExpectMark Oswin quest supper_round
+16.7 BSUIExpectMark Oswin quest a_mount_of_your_own
+16.8 BSUIExpectMark Sweetgrass quest a_mount_of_your_own
+16.9 BSUIMapClick Oswin
+17.0 BSUIExpectMark Oswin pinned a_mount_of_your_own
+17.7 shot ui_map_quests_07_note_two_quests
+# The same clicks at the interface's scale 1.3: the window and its picture are larger, the click still lands on the mark.
+18.2 BSUIMapClick Oswin
+18.6 BSUIScale 1.3
+19.4 BSUIMapClick Dursh
+19.5 BSUIExpectMark Dursh pinned supper_round
+20.2 shot ui_map_quests_08_note_dursh_scale_1_3
+20.6 BSUIMapClick Oswin
+20.7 BSUIExpectMark Oswin pinned a_mount_of_your_own
+20.8 BSUIExpectMark Oswin pinned supper_round
+21.5 shot ui_map_quests_09_note_two_quests_scale_1_3
+22.0 BSUIScale 1.0
+# A pinned note stays while its mark still carries the step it was pinned for (the judge's second read, 2 Dec 2026).
+# Oswin's note is pinned (20.6) for "Supper Round", which stands first in it. "A Mount of Your Own" made ready to hand
+# in comes to stand first; the pin holds. "Supper Round" made ready too: still the same quest's note at the same person.
+22.2 BSUIExpectMark Oswin first supper_round
+22.4 BSQuestFinish a_mount_of_your_own
+23.4 BSUIMarks
+23.5 BSUIExpectMark Oswin first a_mount_of_your_own
+23.6 BSUIExpectMark Oswin pinned supper_round
+24.2 shot ui_map_quests_10_pin_holds_when_another_quest_is_ready
+24.6 BSQuestFinish supper_round
+25.6 BSUIMarks
+25.7 BSUIExpectMark Oswin pinned supper_round
+26.2 BSUIKey Escape
+26.4 BSUIMinimap 2
+27.0 quit

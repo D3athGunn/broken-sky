@@ -1,0 +1,42 @@
+# Online, stage 1: the interface on a client joined to a server (lane online). The FIRST client's script. Played by
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_windows
+# The world's rules stand still on a joined client in stage 1 (no AI players, creatures, people, quests, traders, no
+# save): the interface's windows must open over those empty lists with no error line. This opens them one by one by
+# their keys (character, bag, quest log, map, the menu and its settings), writes the interface's state after each
+# (BSUIState) and takes a picture; then the other hero as every machine has him.
+# What a pass needs: run_online.ps1's PASS (no error line in the three logs, the pictures there). Look at the pictures.
+2.0 EnableCheats
+3.0 BSNetWatch 0
+24.0 BSNetPlace -60000 34500 ground 180
+24.2 BSNetPlaceOther -59700 34900 ground 180
+25.0 BSLook 150 -14
+27.0 BSUIState
+27.2 shot online_windows_01_hud
+28.0 BSUIKey C
+28.9 BSUIState
+29.1 shot online_windows_02_character
+29.6 BSUIKey Escape
+30.4 BSUIKey B
+31.3 BSUIState
+31.5 shot online_windows_03_bag
+32.0 BSUIKey Escape
+32.8 BSUIKey L
+33.7 BSUIState
+33.9 shot online_windows_04_quest_log
+34.4 BSUIKey Escape
+35.2 BSUIKey M
+36.4 BSUIState
+36.6 shot online_windows_05_map
+37.2 BSUIKey Escape
+38.0 BSUIKey Escape
+38.9 BSUIState
+39.1 shot online_windows_06_menu
+39.8 BSUIClick pause 0.5 0.446
+40.7 BSUIState
+40.9 shot online_windows_07_settings
+41.6 BSUIKey Escape
+42.2 BSUIKey Escape
+43.0 BSUIState
+43.5 BSNetSee windows who=Saelis mode=walking riding=0
+44.0 BSNetSee windows_other who=Vaenor mode=walking riding=0
+46.0 quit

@@ -1,0 +1,129 @@
+# bag-001: every item's quality on its icon. A level 12 human Knight on the zone with a bag of every quality (as the
+# capture's BAG_UI_START): the check over every item of the data (BSUIQualityCheck), the bag at the interface's smallest
+# and largest scale, a trophy's loot toast, the character window with three qualities worn, Quillane's wares, a quest's
+# rewards; then the name plates: a Rimcutter's red name in the Lantern Wood, alive and fallen, and the hero's own name
+# standing and fallen. The board window (carry notice: "(0/1)", "Then report to") and the experience bar's tooltip
+# placed over the action bar's places. A townsperson's name that lies under the open character window is not drawn
+# (BSUIExpect plate.Hulma_Breadsharer window), at the scales 1.0, 0.8 and 1.3; the tooltip at 0.8 and 1.3 too. A common
+# item and a quest's thing keep the slot's plain line.
+# TEST COMMANDS a player does not have: the bag filled (BSBagGive, BSBagMoney), the class and level set, the hero put
+# somewhere (BSNpcGoto, BSDev goto, BSQuestGoto), a quest's window opened (BSQuestShow), a creature spawned and killed
+# (BSCombatSpawn, BSCombatKillTarget), the hero struck down (BSCombatStrike), the photo camera (BSCombatWatch).
+# Run: python Tools/run_batch.py --name bag --test bag_quality --zone --timeout 600 --keep "BSUIQualityCheck|BSBag|BSCombatKill|BSQuestShow|BSUIScale"
+# Read: "script ran to its end: True", every picture (16); BSUIQualityCheck: "0 wrong"; no line "BSUIExpect ...: NO".
+0.5  BSUIScale 1.0
+0.7  BSAIClear
+0.9  BSUIHelpForget 0
+1.0  BSCombatClass cl_knight
+1.1  BSBody human m cl_knight
+1.2  BSCombatLevel 12
+1.3  BSBagMoney 3000
+1.4  BSUIQualityCheck
+1.5  BSBagGive it_millwrights_blade 1
+1.6  BSBagGive it_kestrel_blade 1
+1.7  BSBagGive it_watchmans_sword 1
+1.8  BSBagGive it_pale_crescent_sword 1
+1.9  BSBagGive it_wyrmblood_blade 1
+2.0  BSBagGive it_frostbloom_staff 1
+2.1  BSBagGive it_ashhorn_sword 1
+2.2  BSBagGive it_copper_band 1
+2.3  BSBagGive it_ilyras_spare_lens 1
+2.4  BSBagGive it_whitehorn_pendant 1
+2.5  BSBagGive it_crag_collar 1
+2.6  BSBagGive it_shard_charm 1
+2.7  BSBagGive it_grandmothers_tusk 3
+2.8  BSBagGive it_reeves_letter 1
+2.9  BSBagGive it_millwheel_loaf 4
+3.0  BSBagGive it_minor_mending_draught 3
+3.1  BSBagGive it_boar_tusk 5
+3.2  BSBagGive it_wyrmscale_gloves 1
+3.6  BSBag
+# ---- the bag at 0.8 and 1.3, then a trophy's toast
+6.0  BSUIScale 0.8
+6.2  BSUIWindow bag 1
+7.2  shot bag_quality_01_bag_scale_0_8
+7.4  BSUIScale 1.3
+8.4  shot bag_quality_02_bag_scale_1_3
+8.6  BSUIScale 1.0
+8.8  BSUIWindow bag 0
+9.0  BSBagGive it_cragbacks_runestone 1
+9.7  shot bag_quality_03_loot_toast
+# ---- three qualities worn: a unique sword, an elite belt, a magic ring
+10.4 BSUIExpect plate.Hulma_Breadsharer shown
+10.5 BSBagGive it_gilded_lion_blade 1
+10.6 BSBagGive it_bruggas_ironbound_belt 1
+10.7 BSBagGive it_riftglass_ring 1
+10.8 BSBagUse it_gilded_lion_blade
+10.9 BSBagUse it_bruggas_ironbound_belt
+11.0 BSBagUse it_riftglass_ring
+11.2 BSUIWindow character 1
+11.3 BSUIWindow bag 1
+12.2 BSUIExpect plate.Hulma_Breadsharer window
+12.3 shot bag_quality_04_character
+# the same at the smallest and the largest scale: the windows' boxes follow the scale (the judge's read)
+12.4 BSUIScale 0.8
+13.0 BSUIExpect plate.Hulma_Breadsharer window
+13.1 shot bag_quality_13_character_scale_0_8
+13.3 BSUIScale 1.3
+13.9 BSUIExpect plate.Hulma_Breadsharer window
+14.0 shot bag_quality_14_character_scale_1_3
+14.2 BSUIScale 1.0
+14.5 BSUIWindow character 0
+14.6 BSUIWindow bag 0
+# ---- a quest's rewards
+14.8 BSQuestShow thin_the_rim offer
+16.0 shot bag_quality_05_quest_rewards
+16.2 BSQuestShow thin_the_rim none
+# ---- Quillane's wares in Highcrown
+16.8 BSNpcGoto quillane 280
+22.8 BSNpcTalk quillane
+24.3 shot bag_quality_06_trader
+24.6 BSUIKey Escape
+24.8 BSUIKey Escape
+# ---- the name plates in the Lantern Wood: a Rimcutter alive and fallen, then the hero
+25.2 BSCombatWatchOff
+25.3 BSCombatEscape
+25.4 BSCombatClear
+25.5 BSCombatHealth 999
+25.6 BSDev goto 43750 -12500 0
+28.6 BSStop
+28.7 BSCombatSpawn cr_rimcutter_chiseler 900 220
+29.1 BSCombatTargetNearest cr_rimcutter_chiseler 3000
+29.3 BSUIExpect plate.Rimcutter_Chiseler shown
+29.4 shot bag_quality_07_plate_alive
+29.6 BSCombatKillTarget 0
+32.5 BSUIExpect plate.Rimcutter_Chiseler shown
+32.6 shot bag_quality_08_plate_fallen
+33.0 BSCombatClear
+33.1 BSUIOwnPlate 1
+33.3 BSCombatWatch player 700 90 -5
+34.2 BSUIExpect plate.Saelis shown
+34.3 shot bag_quality_09_own_plate_standing
+34.5 BSCombatStrike 100000
+37.9 BSUIExpect plate.Saelis shown
+38.0 shot bag_quality_10_own_plate_fallen
+38.4 BSCombatWatchOff
+38.6 BSCombatRelease
+# ---- the board window (a carry notice: "(0/1)", "Then report to") and the experience bar's tooltip
+42.0 BSUIOwnPlate 0
+42.2 BSCombatLevel 3
+42.4 BSQuestReset
+42.6 BSQuestGoto ob_notice_board 1 220 0
+44.2 BSQuestUse
+45.4 shot bag_quality_11_board_window
+45.6 BSUIKey Escape
+46.0 BSCombatLevel 5
+46.2 BSUIHover actionbar 0.5 0.947
+47.2 shot bag_quality_12_xp_tooltip
+# the tooltip at the smallest and the largest scale: it stands over the bar at each (the judge's read)
+47.4 BSUIScale 0.8
+47.8 BSUIHover actionbar 0.5 0.947
+48.7 BSUIExpect tooltip Experience
+48.8 shot bag_quality_15_xp_tooltip_scale_0_8
+49.0 BSUIScale 1.3
+49.4 BSUIHover actionbar 0.5 0.947
+50.3 BSUIExpect tooltip Experience
+50.4 shot bag_quality_16_xp_tooltip_scale_1_3
+50.6 BSUIScale 1.0
+51.0 BSUIHover off 0 0
+51.6 quit

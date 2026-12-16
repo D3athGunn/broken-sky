@@ -1,0 +1,62 @@
+# The painted clouds' round (SKYPAINT): AFTER: the painted clouds, the volume hidden. Written by Tools/Sky/make_skypaint_files.py.
+# The pictures are the result (Saved/Tests/skypaint_1_*.png), laid out and measured by Tools/Sky/paint_sheets.py.
+# Run: python Tools/run_batch.py --name skypaint_1 --test skypaint_1 --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+0.5  BSUIShow all 0
+# 21_the_plain_to_the_horizon: south over the plain to the flat horizon, the sun from the right: cumulus at every height, their shadows on the plain
+3.00  BSPhotoOff
+3.20  BSTeleport -60000 34500 3222 80
+6.50  BSPhotoCam -60200 34300 3240 80 7 0 75
+10.50  BSWhere
+10.90  shot skypaint_1_21_the_plain_to_the_horizon
+12.00  BSPerf 3
+# 22_highcrown_against_the_sky: Highcrown from the Long Look, low in the frame, the sky over it: the deep blue up high, the warm pale horizon behind the spires
+16.00  BSPhotoOff
+16.20  BSTeleport -89300 -45300 25100 1
+19.50  BSPhotoCam -89900 -45350 25276 1 4 0 60
+19.70  BSPhotoLookAt 100000 -41000 22359 0.5 0.68
+23.50  BSWhere
+23.90  shot skypaint_1_22_highcrown_against_the_sky
+25.00  BSPerf 3
+# 23_the_pass: the Riftway past the watchtower towards the Skysteps, the sky over the spur
+29.00  BSPhotoOff
+29.20  BSTeleport -2150 17858 4811 -23
+32.50  BSPhotoCam -2900 18500 4888 -23 8 0 70
+36.50  BSWhere
+36.90  shot skypaint_1_23_the_pass
+38.00  BSPerf 3
+# the grain run: the camera still, a slow pan across the clouds, a quick pan back, a ride (stills 1 s apart)
+42.00  BSPhotoOff
+42.20  BSTeleport -60000 34500 3222 20
+43.00  BSLook 20 9
+47.00  shot skypaint_1_g_still_0
+48.00  shot skypaint_1_g_still_1
+49.00  shot skypaint_1_g_still_2
+50.00  shot skypaint_1_g_still_3
+51.00  BSDrive 0 0 0.0421 9.0
+52.00  shot skypaint_1_g_pan_0
+53.00  shot skypaint_1_g_pan_1
+54.00  shot skypaint_1_g_pan_2
+55.00  shot skypaint_1_g_pan_3
+56.00  shot skypaint_1_g_pan_4
+57.00  shot skypaint_1_g_pan_5
+58.00  shot skypaint_1_g_pan_6
+59.00  shot skypaint_1_g_pan_7
+60.20  BSDrive 0 0 -0.1579 3.0
+61.00  shot skypaint_1_g_fast_0
+61.90  shot skypaint_1_g_fast_1
+62.80  shot skypaint_1_g_fast_2
+63.50  BSStop
+63.70  BSLook 80 8
+64.50  BSMount
+66.50  BSDrive 1 0 0 10.0
+68.00  shot skypaint_1_g_ride_0
+69.00  shot skypaint_1_g_ride_1
+70.00  shot skypaint_1_g_ride_2
+71.00  shot skypaint_1_g_ride_3
+72.00  shot skypaint_1_g_ride_4
+73.00  shot skypaint_1_g_ride_5
+74.00  shot skypaint_1_g_ride_6
+75.00  shot skypaint_1_g_ride_7
+76.80  BSStop
+77.30  BSDismount
+78.30  quit

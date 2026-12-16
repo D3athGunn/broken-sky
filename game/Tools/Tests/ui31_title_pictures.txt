@@ -1,0 +1,41 @@
+# Build 3.1's start (lane ui, 23 Nov 2026): the login over the view from the Long Look and its drift (two pictures
+# ten seconds apart), the hero list with nobody saved, New Hero on the stage (the hero turning, a race, a class, a
+# name), Enter the World, and the hero list again with the hero just made standing on the stage.
+# On the zone, the title forced (-BSTitle), a save slot of the test's own, wiped first.
+# Pictures Saved/Tests/ui31_title_pictures_*.png (9).
+# Run: python Tools/run_batch.py --name ui31pics --test ui31_title_pictures --zone --timeout 480 --keep "Interface: the title|Interface: the stage|Interface: logged|BSUIExpect|BSUIState: the title"
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui31_pictures
+0.5 BSUIScale 1.0
+1.0 BSSaveWipe
+4.0 BSUIState
+4.1 BSUIExpect titlepage title
+5.0 shot ui31_title_pictures_01_login
+15.0 shot ui31_title_pictures_02_login_10_s_later
+15.4 BSUIType Lantern
+16.0 shot ui31_title_pictures_03_login_password_typed
+16.5 BSUIKey Enter
+# The list: nobody saved yet, New Hero is the gold button.
+18.5 BSUIState
+18.6 BSUIExpect titlepage title
+19.0 shot ui31_title_pictures_04_heroes_nobody_yet
+19.5 BSUIClick create.panel 0.5 0.4072
+21.0 BSUIExpect titlepage new
+21.5 BSUIState
+22.0 shot ui31_title_pictures_05_new_hero_turning
+23.0 BSUIClick create.panel 0.425 0.147
+24.0 BSUIClick create.panel 0.5 0.3831
+25.0 BSUIType Auven
+27.0 BSUIState
+27.1 BSUIExpect titlename Auven
+27.5 shot ui31_title_pictures_06_new_hero_human_knight_named
+31.0 shot ui31_title_pictures_07_new_hero_4_s_later
+31.5 BSUIClick select.enter 0.5 0.5
+36.0 BSUIState
+36.1 BSUIExpect titlepage none
+36.5 shot ui31_title_pictures_08_in_the_world
+37.0 BSUITitle 1
+40.0 BSUIState
+40.1 BSUIExpect titlepage title
+41.0 shot ui31_title_pictures_09_heroes_with_the_hero
+42.0 quit

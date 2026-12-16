@@ -1,0 +1,22 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_screen_resize
+# hero-screen-001 (the judge's read): the New Hero page's backdrop is laid out again when the window changes shape, and
+# the zone's light (dusk) changes nothing on the stage.
+# Run: python Tools/run_batch.py --name hero_screen_resize --test hero_screen_resize --size 1920x1080 --zone --timeout 300 --keep "studio|backdrop|rror"
+0.10 BSUIScale 1.0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+9.40 BSUIClick create.panel 0.5 0.4072
+13.00 BSUIState
+13.20 shot hs_resize_1_day
+14.00 BSDev time dusk
+18.00 BSUIState
+18.20 shot hs_resize_2_dusk
+19.00 BSDev time own
+19.50 r.SetRes 1440x1080w
+24.00 BSUIState
+24.20 shot hs_resize_3_narrow
+25.00 r.SetRes 1920x1080w
+29.00 BSUIState
+29.50 quit

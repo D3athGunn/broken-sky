@@ -1,0 +1,60 @@
+# Orelle the tailor's whole stock: 20 wares (lane gear's test of armour-002, then of three wares; rewritten on
+# the game after the swap of the heroes by lane light for gear, armour-swap-light-002). Written by
+# game/Tools/Items/make_armour_tests.py from the armour tables and its own two rows for her wares that are not
+# armour, in the order of design/npcs.json (her "sells"): do not edit by hand.
+# Run (one window, about a minute): python Tools/run_batch.py --name armour_orelle_wares --test armour_orelle_wares
+#      --timeout 300 --keep 'BSBagExpect|BSVendor|NO SUCH|rror' --last 40
+# Read: BSVendor npc_orelle says 20 wares; every BSBagExpect line ends in yes (sold.<npc>.<item> is what she asks
+# for it, 0 when it is not in her stock); no Error line; the four pictures of her window show her list from its top
+# to its end, every ware in one of them.
+1.00 BSUIScale 1.0
+1.10 BSUIHelpForget 0
+1.20 BSBagMoneySet 2000
+1.40 BSTeleport 3000 -3000 100 180
+# ---- 1. Her stock as the game read it: 20 wares, each at its price
+2.40 BSVendor npc_orelle
+2.60 BSBagExpect sold.npc_orelle.it_bannerhouse_sash 8
+2.70 BSBagExpect sold.npc_orelle.it_silkweave_girdle 24
+2.80 BSBagExpect sold.npc_orelle.it_bonesetters_coat 6
+2.90 BSBagExpect sold.npc_orelle.it_bonesetters_gloves 6
+3.00 BSBagExpect sold.npc_orelle.it_bonesetters_trousers 6
+3.10 BSBagExpect sold.npc_orelle.it_bonesetters_boots 6
+3.20 BSBagExpect sold.npc_orelle.it_fieldhands_shirt 6
+3.30 BSBagExpect sold.npc_orelle.it_fieldhands_trousers 6
+3.40 BSBagExpect sold.npc_orelle.it_fieldhands_boots 6
+3.50 BSBagExpect sold.npc_orelle.it_scribes_vest 6
+3.60 BSBagExpect sold.npc_orelle.it_scribes_gloves 6
+3.70 BSBagExpect sold.npc_orelle.it_scribes_trousers 6
+3.80 BSBagExpect sold.npc_orelle.it_scribes_boots 6
+3.90 BSBagExpect sold.npc_orelle.it_madder_cloak 8
+4.00 BSBagExpect sold.npc_orelle.it_ochre_cloak 8
+4.10 BSBagExpect sold.npc_orelle.it_ashgrey_cloak 8
+4.20 BSBagExpect sold.npc_orelle.it_walnut_cloak 8
+4.30 BSBagExpect sold.npc_orelle.it_heather_cloak 8
+4.40 BSBagExpect sold.npc_orelle.it_charcoal_cloak 8
+4.50 BSBagExpect sold.npc_orelle.it_fieldhands_gloves 6
+# ---- 2. What she does not sell (0: not in her stock)
+# it_guild_banner: a toy that does nothing yet, kept in the items' data for the guilds (lane gear's decision 28)
+4.60 BSBagExpect sold.npc_orelle.it_guild_banner 0
+# it_dawnglade_cloak: a quest's reward, the stand-in of the tabard that left
+4.70 BSBagExpect sold.npc_orelle.it_dawnglade_cloak 0
+# it_guild_emblem: a keepsake of the guild, the stand-in of the guild's tabard that left
+4.80 BSBagExpect sold.npc_orelle.it_guild_emblem 0
+# the worn things that left the game with the swap of the heroes
+4.90 BSBagExpect sold.npc_orelle.it_dawnglade_tabard 0
+5.00 BSBagExpect sold.npc_orelle.it_guild_tabard 0
+5.10 BSBagExpect sold.npc_orelle.it_wyrmscale_bracers 0
+# ---- 3. Her window, six rows at a time while its list scrolls (a notch of the wheel is a row): the top of her
+#      list, two pages on, and its end (the pictures)
+5.20 BSUIHover off 0 0
+5.40 BSUIShop npc_orelle
+6.90 BSUIState
+7.30 shot armour_orelle_wares
+7.80 BSUIWheel vendor 0.5 0.4 -6
+8.60 shot armour_orelle_wares_2
+9.10 BSUIWheel vendor 0.5 0.4 -6
+9.90 shot armour_orelle_wares_3
+10.40 BSUIWheel vendor 0.5 0.4 -30
+11.20 shot armour_orelle_wares_end
+11.70 BSUIShop none
+12.20 quit

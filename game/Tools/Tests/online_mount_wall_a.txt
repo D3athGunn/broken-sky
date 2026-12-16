@@ -1,0 +1,51 @@
+# Online: getting on a horse hard against something solid (lane online, 14 Dec 2026). A horse is wider than he is (60 cm
+# to 38): beside a stone its body stood 22 cm in it. The server's run of his moves pushed the two out of it at once and
+# his own client did not, so the server refused his places and set him 21 cm aside (online_basic on the packaged pair,
+# three runs of three). Now he steps clear of it as he gets on, and the server makes the same step
+# (UBSMountComponent::WayToRoom, UBSHeroMovementComponent::ServerTakeMountStep). Played by the FIRST client of
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_mount_wall -Headless [-Lag 200 -Loss 5]
+#  1. He runs against the stone west of the Barley Field's road, and gets on there.
+#  2. He runs against the paddock's fence, and gets on with the fence before him.
+#  3. He stands along the fence, the fence at his right hand: the step aside goes into it.
+#  4. The same with the fence at his left hand: there is room, and the step is the old one.
+# After each he rides off: the first moves from such a place are where the server set him aside.
+# What a pass needs: run_online.ps1's PASS: no place of his refused, and each step made by the server too.
+3.0 BSNetWatch 0
+25.0 BSNetPlace -136420 52079 ground -21
+27.0 BSDrive 1 0 0 1.5
+29.5 BSMount RidingHorse
+31.5 BSNetSee w_stone who=Saelis riding=1 mount=RidingHorse mode=walking
+32.0 BSNetGuard w_stone_moves who=Saelis refused=0
+32.5 BSDrive -1 0 0 0.8
+34.5 BSNetSee w_stone_off who=Saelis riding=1 mode=walking
+35.0 BSNetGuard w_stone_off_moves who=Saelis refused=0
+35.5 BSDismount
+37.5 BSNetPlace -122800 48955 ground -90
+39.5 BSDrive 1 0 0 1.5
+42.0 BSMount RidingHorse
+44.0 BSNetSee w_fence who=Saelis riding=1 mount=RidingHorse mode=walking
+44.5 BSNetGuard w_fence_moves who=Saelis refused=0
+45.0 BSDrive -1 0 0 0.8
+47.0 BSNetSee w_fence_off who=Saelis riding=1 mode=walking
+47.5 BSNetGuard w_fence_off_moves who=Saelis refused=0
+48.0 BSDismount
+50.0 BSNetPlace -122800 48664 ground 180
+52.0 BSMount RidingHorse
+54.0 BSNetSee w_right who=Saelis riding=1 mount=RidingHorse mode=walking
+54.5 BSNetGuard w_right_moves who=Saelis refused=0
+55.0 BSDrive -1 0 0 0.8
+57.0 BSNetSee w_right_off who=Saelis riding=1 mode=walking
+57.5 BSNetGuard w_right_off_moves who=Saelis refused=0
+58.0 BSDismount
+60.0 BSNetPlace -122800 48664 ground 0
+62.0 BSMount RidingHorse
+64.0 BSNetSee w_left who=Saelis riding=1 mount=RidingHorse mode=walking
+64.5 BSNetGuard w_left_moves who=Saelis refused=0
+65.0 BSDrive -1 0 0 0.8
+67.0 BSNetSee w_left_off who=Saelis riding=1 mode=walking
+67.5 BSNetGuard w_left_off_moves who=Saelis refused=0
+68.0 BSDismount
+70.0 BSNetSee w_end who=Saelis riding=0 mount=none mode=walking
+70.5 BSNetRequests w_end_asked mount.step_made_Saelis=4
+72.0 BSNetStartTogether 2
+74.0 quit

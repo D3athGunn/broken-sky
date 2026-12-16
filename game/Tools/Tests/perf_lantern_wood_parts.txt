@@ -1,0 +1,32 @@
+# What the Lantern Wood's frame costs, by part (lane light, task light-005, 3 Dec 2026): light-5 drew 55.5 fps there at
+# Epic where build 3.3 drew 67.2 (perf_five_epic, window 3). The same view as perf_five_epic's third window, four
+# windows: as it is, without the terrain's grass (ShowFlag.InstancedGrass 0: the grass, the ferns and the forest
+# floor's plants), without the placed foliage (ShowFlag.InstancedFoliage 0: the trees, bushes, rocks of the scatter),
+# and without both.
+#   python Tools/Light/perf_builds.py --test perf_lantern_wood_parts --windows "the Lantern Wood,without the grass,without the foliage,without both" build-3-3 light-5
+0.2   BSGraphicsPreset 3
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+1.0   BSAIClear
+3.0   BSTeleport 36000 -7000 5200 -41
+5.0   BSLook -41 -6
+11.0  BSPerf 8
+19.5  BSPerfCount
+19.6  shot perf_lantern_wood_parts_1
+20.0  ShowFlag.InstancedGrass 0
+23.0  BSPerf 8
+31.5  BSPerfCount
+31.6  shot perf_lantern_wood_parts_2
+32.0  ShowFlag.InstancedGrass 1
+32.1  ShowFlag.InstancedFoliage 0
+35.0  BSPerf 8
+43.5  BSPerfCount
+43.6  shot perf_lantern_wood_parts_3
+44.0  ShowFlag.InstancedGrass 0
+47.0  BSPerf 8
+55.5  BSPerfCount
+55.6  shot perf_lantern_wood_parts_4
+56.0  ShowFlag.InstancedGrass 1
+56.1  ShowFlag.InstancedFoliage 1
+56.5  BSGraphicsReset
+57.5  quit

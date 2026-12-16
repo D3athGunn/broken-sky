@@ -1,0 +1,105 @@
+#     game: an old save's tabard becomes the emblem or is paid for, and the test of that is armour_oldsave.)
+# Run: python Tools/run_batch.py --name guild_emblem --test quests_guild_emblem --zone --timeout 500 --keep "BSEmblem|BSBagExpect|BSBagGive|BSBagDrop|BSBagTake|BSQuestExpect|BSUIExpect|BSVendorSell|BSBagUse|BSBag:" --last 100
+#! -Extra -BSSaveSlot=Test_guild_emblem
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSQuestLog 1
+1.2 BSQuestReset
+1.4 BSAIGuild
+# 1. What the quest promises, and the hand-in.
+1.6 BSBagExpect reward.q_a_banner_to_stand_under.it_guild_emblem 1
+1.7 BSBagExpect reward.q_a_banner_to_stand_under.it_guild_tabard 0
+1.8 BSBagExpect count.it_guild_emblem 0
+1.9 BSBagExpect used 0
+1.95 BSEmblemWorn remember
+2.0 BSQuestStart a_banner_to_stand_under
+2.3 BSQuestGoto ob_guild_ledger 1 80 166
+5.4 BSUIKey F
+6.4 BSUIExpect guild open
+6.6 BSUIClick guild 0.5 0.25
+7.2 BSUIExpect guildchosen Sixth_Chair_Regulars
+7.4 BSUIClick guild 0.5 0.747
+8.0 BSUIExpect heroguild Sixth_Chair_Regulars
+8.2 BSQuestExpect a_banner_to_stand_under ready
+8.4 BSUIClick guild 0.5 0.93
+9.0 BSUIExpect guild closed
+9.4 BSNpcGoto yrvane 800
+11.6 BSNpcWalkTo yrvane 250
+14.9 BSNpcTalk yrvane
+15.9 BSQuestExpectShown a_banner_to_stand_under ready
+16.0 BSQuestExpectSaid yrvane a_banner_to_stand_under completion
+16.4 BSUIHover quest 0.25 0.7645
+17.4 shot guild_e01_the_reward_window
+17.8 BSUIHover off 0 0
+18.2 BSQuestYes
+18.8 BSQuestExpect a_banner_to_stand_under done
+# 2. One emblem in the bag, no clothing; not worn, not used, not sold, not thrown away; its tooltip names the guild.
+19.0 BSQuestExpectItem it_guild_emblem 1
+19.1 BSQuestExpectItem it_guild_tabard 0
+19.2 BSBagExpect worn.tabard none
+19.25 BSEmblemWorn same
+19.3 BSEmblemExpect Sixth_Chair_Regulars 0
+19.5 BSBagUse it_guild_emblem NotUsable
+19.7 BSVendorSell npc_quillane it_guild_emblem 1 NotSellable
+19.9 BSBagExpect sells.it_guild_emblem 0
+20.0 BSBagExpect count.it_guild_emblem 1
+20.02 BSBagExpect used 1
+20.04 BSBagGive it_guild_emblem 1
+20.06 BSBagExpect count.it_guild_emblem 1
+20.08 BSBagExpect used 1
+20.1 BSBag
+20.4 BSUIWindow bag 1
+21.2 BSUIHover bag 0.15 0.272
+22.2 BSUIExpect tooltip Guild_Emblem
+22.3 BSEmblemExpect Sixth_Chair_Regulars 0 1
+22.4 shot guild_e02_the_emblem_in_the_bag
+# 3. He leaves the guild: the emblem stays and says so; another guild: it names that one.
+23.0 BSAIGuild
+24.0 BSEmblemExpect none 0 1
+24.2 BSUIExpect tooltip Guild_Emblem
+24.4 shot guild_e03_in_no_guild_now
+25.0 BSAIGuild "Five Hands"
+26.0 BSEmblemExpect Five_Hands 0 1
+26.2 shot guild_e04_in_another_guild
+26.6 BSUIHover off 0 0
+27.0 BSUIWindow bag 0
+# 5. A full bag at the hand-in: the emblem waits for room, a second one asked for adds none while it waits, and with
+#    room it comes in once. (The quest is forgotten and taken again. The emblem of the first hand-in is taken back by
+#    rule code, BSBagTake: no player can part with it. He is in a guild already, so the ledger's use counts the step.)
+29.6 BSQuestReset
+29.7 BSBagTake it_guild_emblem 1
+29.8 BSBagExpect count.it_guild_emblem 0
+29.9 BSBagExpect slots 20
+30.0 BSBagGive it_watchmans_sword 20
+30.2 BSBagExpect used 20
+30.3 BSBagExpect waiting 0
+30.4 BSQuestStart a_banner_to_stand_under
+30.6 BSQuestGoto ob_guild_ledger 1 80 166
+32.8 BSQuestUse
+33.6 BSUIClick guild 0.5 0.93
+34.2 BSUIExpect guild closed
+34.3 BSQuestExpect a_banner_to_stand_under ready
+34.4 BSNpcGoto yrvane 800
+36.6 BSNpcWalkTo yrvane 250
+39.8 BSNpcTalk yrvane
+40.6 BSQuestExpectShown a_banner_to_stand_under ready
+41.0 BSQuestYes
+41.6 BSQuestExpect a_banner_to_stand_under done
+# (A thing that waits for room counts as his, so "count" says 1 from the hand-in on; that it lies in no slot yet is
+# shown by the twenty slots, which still hold the twenty swords that fill them, and by the one thing that waits.)
+41.8 BSBagExpect count.it_guild_emblem 1
+41.85 BSBagExpect count.it_watchmans_sword 20
+41.9 BSBagExpect waiting 1
+42.0 BSBagGive it_guild_emblem 1
+42.1 BSBagExpect count.it_guild_emblem 1
+42.2 BSBagExpect waiting 1
+42.3 BSBagDrop 0 1
+42.5 BSBagExpect count.it_guild_emblem 1
+42.55 BSBagExpect count.it_watchmans_sword 19
+42.6 BSBagExpect waiting 0
+42.7 BSBagExpect used 20
+42.8 BSBagGive it_guild_emblem 1
+42.9 BSBagExpect count.it_guild_emblem 1
+43.0 BSBagExpect waiting 0
+43.1 BSBag
+43.6 quit

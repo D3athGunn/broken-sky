@@ -1,0 +1,493 @@
+# Online, stage 3, part 3: a dash, a charge and a leap are run by the server (task online-003). The FIRST client's
+# script (Saelis, a dark elf skirmisher); the second (online_dash_b.txt, Vaenor, an archer) acts once this one's part
+# has ended, while this client stays. Played by Tools/Online/run_online.ps1, which reads the heroes from the next line:
+# heroes: Saelis,dark_elf,m,cl_skirmisher | Vaenor,orc,m,cl_archer
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_dash -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_dash -Headless -Lag 200 -Loss 5
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_dash -Headless -LagMin 40 -LagMax 360
+# On the field. With nobody chosen and mixed aiming's "ahead" (set by hand: a run without a window has no pointer),
+# Slip Step carries Saelis 8 m straight ahead on all three machines: the server runs the dash, his own window shows it
+# and says when it has (combat.dash_shown), and none of his places is refused for it. His race's ability (Sharp Hour)
+# gives his blows a tenth more for a while: the server and his own window know it (burst=110). Then a boar: Slip Step
+# goes through it, he stands behind it and faces it again (the turn is the rule's, told to his window), and it is hurt.
+# With nobody chosen, Twin Cut swings freely and lands on the boar in its arc. Last, with the forward key held for
+# 2.5 s: Slip Step ahead in the middle of the run. His keys do not move him while the dash is shown, he runs on after
+# it, and he ends further than his keys alone could have carried him. That is measured on his own client, not read
+# off a place on the field (BSNetRun mark before the run, BSNetRun check after it): how far he is from the mark,
+# against the most his keys could have carried him (his top speed in every frame they asked him to move, and the way
+# he needs to stop from it). The gain is judged on a clean or evenly delayed line (gain_clean_over=250: a run without
+# the dash has no gain at all); with packets lost or delayed 40 to 360 ms his keys can wait for the show and a whole
+# round trip, about 640 cm of his run, and the dash may gain him nothing there. The snapshot holds only what holds on
+# every line: he is past the dash's end, the same on all three machines, and no place is refused.
+# Each dash's end is counted once on his client, by the dash's number, as what its own window had done by then
+# (heard.dash.<number>.most: it had moved him half the way or more; little, late, over, stray, expired, unknown
+# otherwise): the dashes are checked to be "most" (judged in a run whose line is clean or evenly delayed; a line that
+# loses packets may make one "late") but for those made otherwise on purpose below, and at the end there are as many
+# ends as dashes, one expired or more and five over or more and one unknown (on purpose, below; an end taken inside the
+# reading's margin may be over, near or expired), none of them little or stray.
+# Then what a client's word that it has shown the dash may be, each with the server's count of it and the hero's
+# place the same on all three machines afterwards (from the third of them on at another spot of the field, away from
+# the two boars' camps: the boars come again after a while and would stand in a dash's way):
+#   kept back (BSNetDashWord keep), with the forward key held: a word for the dash while it still runs on the server
+#     and a word with a wrong number change nothing (unknown), the server's own clock ends its wait (runs_late=1) and
+#     sends him its place, so he is set back and ends far short of where an unchecked run would have taken him; a word
+#     for that dash after the wait is unknown too;
+#   with a stamp 20 s ahead of his moves (ahead 20, a cheater's) and with no stamp at all (bare): not believed
+#     (bad_stamp); the wait ends as the clock ends it, with the server's place sent to him, and he walks on afterwards;
+#   with a stamp 1 s ahead (ahead 1: within what the server believes), the forward key held through the dash: his
+#     moves up to that stamp are left out (stale_last), also after any length of time, until a newer one comes; the
+#     walk of that second is set back, and he ends short of an unchecked run;
+#   sent before the moves he made while the dash was shown (BSNetMoves late 2.0 keeps those back and sends them 2 s
+#     after the show's end: after the word, later than the server's own wait would have lasted, and before any newer
+#     move): each of them is left out (stale_last; judged on a clean or evenly delayed line, since a line that delays
+#     packets unevenly lets a newer move pass them, after which the engine takes none of them), none is judged against the place the dash ended at (refused_last=0:
+#     no place of his refused since that dash began);
+#   kept back by a client whose moves have stopped too (BSNetMoves stop): the server's clock alone ends the wait
+#     (runs_late has risen, and no move of his has come since before the wait's end: silent_ms over 1.5 s, at a check
+#     made about 1.3 s after that end);
+#   kept back while he turns on his own screen (the turn key): the server keeps him facing as the dash left him
+#     while it holds him (yaw), though his moves carry the turn;
+#   then, after the second player's part, along the turn's way (a boar's camp 11 m off draws it to him):
+#   with the stamp his client had when the dash began (early, an old one): on a clean or evenly delayed line it is
+#     older than a move the server had from him when it ended the dash, and is not believed (bad_stamp); the server's
+#     place is sent to him (on a line that delays his moves the stamp may be the newer one, and it is taken);
+#   with the dash's end taken as one that came 2 s late (overdue: after the server's wait): his window ends the show
+#     where it is, puts him nowhere by that end, sends no word and counts the end as expired; the server's clock ends
+#     its wait (runs_late=4) and sends him its place, and takes no place of his until his window stands there (a move
+#     made before that is set right without a count): he stands at the dash's end the server ran, the same on all
+#     three machines, none of his places refused;
+#   across a new beginning of his client's move stamps (BSNetMoves wrap: the engine begins them anew every few
+#     minutes; here in the middle of the dash on a clean line), with the moves made while it was shown kept back for
+#     2 s: his word, whose stamp may be of the new count before the server has any move of it, is believed and taken;
+#     the moves kept back are left out, the new beginning is seen once (stamp_resets=1), his word is read one count
+#     later (stamp_ahead=1), and no place is refused;
+#   with both words of a dash, that it began and that it ended, dealt with 3 s after they came (BSNetDashWord hold 3
+#     both, as a client whose connection stood still for that long): the beginning comes after the server's wait, so
+#     his window does not show it and his keys stay his (heard.dash_begun_late); the end is over (no show runs), no
+#     saved move is let go by it (heard.dash_closed=0); the server's clock ends its wait and sends him its place: he
+#     stands at the dash's end on all three machines, and walks on from there;
+#   with only the end's word dealt with 3 s late (hold 3 end): the show runs to the dash's end and ends by its own
+#     clock, which runs no longer than the server waits; the end is over, no saved move is let go; he stands at the
+#     dash's end and walks on;
+#   on a client that cannot read the server's clock (noclock both, as one that has not heard it yet): it cannot tell
+#     how old the words are, so the beginning is not shown (heard.dash_begun_unknown) and the end is over; the
+#     server's place comes, and he walks on;
+#   on a client that can read it at the beginning and not at the end (noclock end): the show runs, and its end's word
+#     is unknown: the show ends where it is, no saved move is let go, no word goes back; the server's place comes, and
+#     he walks on;
+#   with a rock in the way that only the server has (BSNetBlock 400 0 200) and the end's word dealt with 3 s late: the
+#     server's run stops at the rock, early, and still waits as long as it promised when the dash began (the way's
+#     whole length and the catch-up time), so his window's show, which runs no longer than that promise less its
+#     margin, has ended by its own clock and given him his keys back (heard.dash.18.show_timed_out) while the end's
+#     word has not been dealt with yet (over=0); the server's place comes (he stands at the rock on all three
+#     machines), and he walks back from it; the end is over, and no saved move is let go; the server's wait ended at
+#     the promise, later than the dash's end and the catch-up time (combat.dash_wait_to_promise=1), never before it
+#     (combat.dash_wait_before_promise=0);
+#   with the end's word dealt with 1.25 s late (hold 1.25 end: within the catch-up time, by less than the reading's
+#     margin): his client cannot be sure the server still waits, so the end is never taken as fresh (not most, little
+#     or late): no saved move is let go (heard.dash_closed=0), no word goes back, and the server's clock ends its wait;
+#   with the word that the dash was shown sent for him by the OTHER player while the server waits for his own client's
+#     (BSNetDashWord other, his own word kept back): not heard (combat.dash_shown_other_player=1), the server still
+#     holds him (held=1), nothing is taken, and its own clock ends the wait (runs_late=11);
+#   with the end's word taken as one that came 1.38 s late (endlate 1.38) while the show still runs: on a clean line
+#     that is inside the margin of his client's reading of the server's clock (near: the wait may be over), on any other
+#     line near or expired: never fresh, so no saved move is let go, no word goes back, the server's clock ends its
+#     wait and sends him its place, and he stands at the dash's end on all three machines;
+#   on a client that stands still for 2.5 s in the middle of the show (BSNetStall 2.5 show 22: a tenth of a second
+#     after the show of dash 22 begins, as a machine that hangs; heard.stall_in_show; its own word is kept back, so that the
+#     server's clock ends the wait on every line): the show's time is up by the real clock when the client goes on,
+#     whatever its world's clock says of so long a frame, so the end's word finds no show (over, not expired); no saved
+#     move is let go, and the server's place comes. (Judged on a clean or evenly delayed line: on a line that delays
+#     packets unevenly both of the dash's words can come in one frame, and then no show runs for the stall to meet.)
+#   on a client that stands still for 2.5 s between its reading of the server's clock for the dash and its look at
+#     whether the beginning is still in time (BSNetStall 2.5 begin 23; heard.stall_at_begin): that look counts the
+#     real time since the reading, so the beginning is late (heard.dash.23.begun_late) and is not shown at all: nothing
+#     moves him, his keys stay his and bodies still block him (the judge's eighth read: a beginning shown after its
+#     time had set his window as showing a dash), the end's word finds no show (over, not expired), no saved move is
+#     let go, and the server's place comes. His window is looked at in each tick from that beginning until its end's
+#     word (dealt with 1.5 s after it comes: BSNetDashWord hold 1.5 end, so that there are ticks to look at) or the
+#     first correction the engine takes: in none of them does a show run, does his capsule let bodies through, are his
+#     keys kept from moving him, or is he faster than his own top speed, and with no key held nothing moves him from
+#     where he stood (heard.dash_unshown_showing, _passing, _moves_alone, _too_fast, _moved all 0; ticks looked at
+#     over 0 on every line: the judge's tenth and eleventh reads). The stall is for that one dash by its number: given up if that dash ends,
+#     or a later one begins, first (heard.stall_given_up=0 on a clean line).
+# Bodies: a dash through a body lets his capsule pass other bodies while it is shown. After the dash through the boar
+# (dash 2) they block him again when the end's word ends the show (heard.dash_bodies_block_again=1 at d_shown_2; a
+# dash straight ahead never passes bodies and counts nothing). At the very end a second dash through a boar (dash 24)
+# with the end's word dealt with 3 s late: its show ends by its own clock (heard.dash.24.show_timed_out), and bodies
+# block him again then too (heard.dash_bodies_block_again=1 at d_timed_24), before the end's word is dealt with. He
+# is never left passing bodies with no show and no dash running (heard.dash_bodies_left_passing_ever=0, twice).
+# (The counts of bodies blocking again are judged on a clean or evenly delayed line: where both of a dash's words
+# come in one frame no show runs, and nothing was passed.)
+# Then a floor over a floor: a slab 2.5 m over the ground on all three machines (BSNetBlock 0 0 20 lift 250 both),
+# Saelis under it. His client takes no place the server sends (BSNetCheat stay), and the server puts him on the slab's
+# top, right over where he stands: his client goes on reporting the ground under it, the same x and y a floor lower,
+# and the server takes none of those reports (awaits_place=1 some seconds later, while his client lets its places go
+# by). For the first second of that his client says its moves are under the wing, in long frames (BSNetCheat wing: a
+# move only his client runs may end a fall's way under the server's place in its own time, 4.4 m in 0.11 s): such a
+# report is within that of the place, a floor lower, and the server refuses it because the slab lies between its
+# place and the report (place_blocked is over 0 at p_wing_guard, and 0 before the cheat), and goes on waiting.
+# Then his client takes the server's place and reports every move from there as a swimmer's (BSNetCheat afloat):
+# those reports are at the place, and another rule of the check refuses them (no water there: water_over=0), so the
+# wait is not over (awaits_place=1 still). When his client reports its moves as they are again (BSNetCheat off), the
+# server's wait is over (awaits_place=0: a report within 10 cm of that place, in height too, that every rule takes),
+# and he stands on the slab's top on all three machines (p_top: the height on each of them, 2.7 m over the ground he
+# stood on before).
+# At the end: no own state ever came to this client for the other player's hero (heard.own_state_other_ever=0).
+# Then three cases for the judge's eighth read:
+#   the server's world set to run twice as fast (BSNetSlomo 2 force): held back to its own speed before its clock
+#     moved (net.clock_dilation_held=1, net.clock_ran_ahead=0: its clock can still be read, net.clock_void=0);
+#   what becomes of the server's corrections around a dash's end, his own word that it was shown sent late, 4.5 s after
+#     the show's end with the stamp it had then (BSNetDashWord after 4.5), and the moves made while it was shown kept
+#     back too, until 3 s after the show's end (BSNetMoves late 3.0),
+#     with a rock in the way that only the server has (BSNetBlock 400 0 200) and the forward key held: the server's
+#     run stops at the rock, its end's word comes while the show runs (fresh: his client lets its saved moves go,
+#     heard.dash_closed=1), the server's clock ends its wait (runs_late=16) and sends its place; the moves kept back
+#     reach it after that, and the correction that names one of them (made before the close) finds no saved move and
+#     is dropped (heard.correction_before_close, 1 or more, judged on a clean line only: a correction is an unreliable
+#     word, and one lost on a line that loses packets leaves none to drop; 6 Dec 2026, d57lag); the first correction the
+#     engine takes names a move made
+#     after the close (heard.correction_taken_after_close=1, none declined), and the replay from its place is played
+#     once (heard.correction_replay_played=1), by that correction or by a later one taken before it played
+#     (heard.correction_replay_from_later), with every move the engine had saved (heard.correction_replay_short=0) and
+#     every one made after the close (heard.correction_replayed_before_close=0; the judge's ninth read: counted as the
+#     engine plays them, not as they stood; its seventh read of the chat piece: whichever correction plays them); on a
+#     clean line they are one or more (heard.correction_replayed_after_close_clean_over=0: under uneven delay a later
+#     correction took the replay in d64var, 6 Dec 2026, and a later one can leave no saved move to play): he stands at the rock on all
+#     three machines, and his own word, come after the wait, is unknown. These are judged on every line, delayed or not,
+#     but for the two marked clean;
+#   a wait for the server's place with long moves checked as one (BSNetJoinChecks 600: as when the engine lets moves
+#     pass between two checks, the server's own run of them standing; each batch is 0.6 s or more,
+#     place_move_ms_most): his client takes no place (stay) and reports its moves with the wing's flag from where it
+#     stands, in long frames (wing: moves his client runs, for the first second after a place), and the server puts
+#     him 2.5 m off on open ground. Such a move may be no further from the place than one move's time allows (0.25 s
+#     at his top speed on foot, which his reports name, and the 10 cm: 1.7 m), however long the batch, so every report
+#     is refused as too far, never as blocked (place_refused_last over 0, place_blocked_last=0) and the wait goes on
+#     (awaits_place=1); the batch's own time would have allowed the 2.5 m (0.6 s: 3.8 m), and the way over the ground
+#     in the time that passed allows it too. When his client takes the place again, the wait ends;
+#   a block on all three machines that only the edge of his capsule would meet (BSNetBlock 150 120 200 both: its
+#     near face 20 cm to the side of the straight line, his capsule 38 cm wide each way): the server sets him 3 m on,
+#     past it, and the other player's window sets its copy of him there at once rather than ease him through the block
+#     (the second client's heard.proxy_set_through=1: the judge's eighth read; a line between the two middles would
+#     miss the block).
+# Before anything else, the rule a client makes a test's block under is tried on 18 names (BSNetBlock names: the
+# prefix and 1 to 9 of the digits 0 to 9, and nothing else): each is judged right (heard.block_name_right_ever=18).
+# The server's counts read after the second client's part are this hero's own (combat.dash_shown_taken_Saelis):
+# what the other player's client did meanwhile, by its own clock, is not in them.
+# A step that changes what a snapshot shows comes 2 s after it, so that it waits until every client has written it.
+# Slip Step is ready again 8 s after a use: two dashes here are 9 s apart or more.
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+3.00 BSNetWatch 0
+21.00 BSNetPlace -60000 34500 ground 180
+21.30 BSNetPlaceOther -60300 35500 ground -90
+22.00 BSLook 180 -12
+22.20 BSNetWatchOther 1 900 200 -60
+23.00 BSNetBlock names
+23.20 BSNetSent b_names heard.block_name_right_ever=18 heard.block_name_wrong_ever=0
+26.00 BSNetSee d_start who=Saelis class=cl_skirmisher race=dark_elf race_skill=rc_sharp_hour level=1 burst=0 x_over=-60020 x_under=-59980
+27.00 BSNetAim ahead
+28.00 BSCombatUse 2
+30.00 BSNetSee d_ahead who=Saelis x_over=-60860 x_under=-60740 y_over=34460 y_under=34540
+30.20 BSNetGuard d_ahead_guard who=Saelis refused=0 runs_late=0
+30.40 BSNetRequests d_ahead_server combat.aim_taken=1 combat.dash_shown_taken=1 combat.dash_shown_unknown=0
+30.50 BSNetSent d_shown_1 heard.dash.1.most_clean=1
+30.60 BSNetShot online_dash_01_ahead
+32.00 BSCombatUse 7
+34.00 BSNetSee d_burst who=Saelis burst=110
+36.00 BSNetSpawn cr_furrow_boar 600 0
+38.00 BSCombatTargetNearest cr_furrow_boar 3000
+39.00 BSCombatUse 2
+41.00 BSNetSee d_through who=Saelis x_over=-61400 x_under=-61110 yaw_over=-60 yaw_under=60
+41.20 BSNetUnit d_through_boar Furrow_Boar hp_under=60 x_over=-61100 x_under=-60900
+41.40 BSNetGuard d_through_guard who=Saelis refused=0 runs_late=0
+41.60 BSNetRequests d_through_server combat.dash_shown_taken=2 combat.dash_shown_unknown=0
+41.70 BSNetSent d_shown_2 heard.dash.2.most_clean=1 heard.dash_bodies_block_again_clean=1 heard.dash_bodies_left_passing=0
+41.80 BSNetShot online_dash_02_through
+43.20 BSNetHurt Furrow_Boar 1000
+45.20 BSNetSpawn cr_furrow_boar 180 0
+47.20 BSCombatEscape
+47.70 BSNetAim swing
+47.90 BSCombatUse 1
+49.70 BSNetUnit d_swing_boar Furrow_Boar hp_under=60
+49.90 BSNetRequests d_swing_server combat.aim_taken=2 combat.aim_left_out=0
+51.70 BSNetHurt Furrow_Boar 1000
+54.00 BSNetPlace -60000 33500 ground 180
+56.00 BSNetSee d_keys_start who=Saelis x_over=-60020 x_under=-59980
+57.80 BSNetRun mark
+58.00 BSDrive 1 0 0 2.5
+58.40 BSNetAim ahead
+58.60 BSCombatUse 2
+62.40 BSNetRun check d_keys_run gain_clean_over=250 keys_ms_clean_over=1500 keys_ms_under=2900
+62.60 BSNetSee d_keys who=Saelis x_over=-62500 x_under=-60850 y_over=33440 y_under=33560 speed=0
+62.80 BSNetGuard d_keys_guard who=Saelis refused=0 runs_late=0
+63.00 BSNetRequests d_keys_server combat.dash_shown_taken=3 combat.dash_shown_unknown=0
+63.20 BSNetSent d_shown_3 heard.dash.3.most_clean=1
+66.00 BSNetPlace -60000 33500 ground 180
+67.60 BSNetDashWord keep
+68.00 BSDrive 1 0 0 3.0
+68.40 BSNetAim ahead
+68.60 BSCombatUse 2
+68.60 BSNetAsk combat.dash_shown 1 4
+69.30 BSNetAsk combat.dash_shown 1 9
+69.50 BSNetRequests d_kept_server combat.dash_shown_taken=3 combat.dash_shown_unknown=2
+69.60 BSNetGuard d_kept_guard who=Saelis runs_late=0
+71.60 BSNetGuard d_let_go who=Saelis refused=0 runs_late=1
+71.70 BSNetAsk combat.dash_shown 1 4
+73.00 BSNetSee d_late who=Saelis x_over=-61850 x_under=-61100 y_over=33440 y_under=33560 speed=0
+73.20 BSNetRequests d_late_server combat.dash_shown_taken=3 combat.dash_shown_unknown=3
+73.30 BSNetGuard d_late_guard who=Saelis refused=0 runs_late=1
+73.40 BSNetSent d_shown_4 heard.dash.4.most_clean=1
+76.00 BSNetPlace -60000 33500 ground 180
+78.20 BSNetDashWord ahead 20
+78.40 BSNetAim ahead
+78.60 BSCombatUse 2
+81.50 BSDrive 1 0 0 2.0
+85.50 BSNetSee d_stamp who=Saelis x_over=-62300 x_under=-61700 y_over=33440 y_under=33560 speed=0
+85.70 BSNetGuard d_stamp_guard who=Saelis refused=0 runs_late=1
+85.90 BSNetRequests d_stamp_server combat.dash_shown_taken=3 combat.dash_shown_bad_stamp=1 combat.dash_shown_unknown=3
+86.00 BSNetSent d_shown_5 heard.dash.5.most_clean=1
+88.00 BSNetPlace -62800 36000 ground 0
+90.00 BSNetDashWord bare
+90.40 BSNetAim ahead
+90.60 BSCombatUse 2
+93.00 BSNetSee d_bare who=Saelis x_over=-62060 x_under=-61940 y_over=35960 y_under=36040 speed=0
+93.20 BSNetGuard d_bare_guard who=Saelis refused=0 runs_late=1 held=0
+93.40 BSNetRequests d_bare_server combat.dash_shown_taken=3 combat.dash_shown_bad_stamp=2 combat.dash_shown_unknown=3
+93.50 BSNetSent d_shown_6 heard.dash.6.most_clean=1
+100.00 BSNetPlace -62800 36000 ground 0
+102.00 BSNetDashWord ahead 1
+102.20 BSDrive 1 0 0 3.0
+102.40 BSNetAim ahead
+102.60 BSCombatUse 2
+107.00 BSNetSee d_little who=Saelis x_over=-61900 x_under=-60500 y_over=35940 y_under=36060 speed=0
+107.20 BSNetGuard d_little_guard who=Saelis runs_late=1 stale_last_over=3 held=0 refused_last_over=0 apart_over=0 speed=0 wall=0
+107.40 BSNetRequests d_little_server combat.dash_shown_taken=4 combat.dash_shown_bad_stamp=2 combat.dash_shown_unknown=3
+107.50 BSNetSent d_shown_7 heard.dash.7.most_clean=1
+110.00 BSNetPlace -62800 36000 ground 0
+112.00 BSNetDashWord send
+112.10 BSNetMoves late 2.0
+112.40 BSNetAim ahead
+112.60 BSCombatUse 2
+117.20 BSNetSee d_after who=Saelis x_over=-62060 x_under=-61940 y_over=35960 y_under=36040 speed=0
+117.40 BSNetGuard d_after_guard who=Saelis refused_last=0 runs_late=1 stale_last_clean_over=3 held=0
+117.50 BSNetRequests d_after_server combat.dash_shown_taken=5 combat.dash_shown_bad_stamp=2 combat.dash_shown_unknown=3
+117.60 BSNetSent d_shown_8 heard.dash.8.most_clean=1
+117.80 BSNetMoves send
+120.00 BSNetPlace -62800 36000 ground 0
+122.00 BSNetDashWord keep
+122.40 BSNetAim ahead
+122.60 BSCombatUse 2
+122.80 BSNetMoves stop
+123.80 BSNetGuard d_silent_held who=Saelis held=1 runs_late=1
+126.00 BSNetGuard d_silent_let_go who=Saelis held=0 runs_late=2 silent_ms_over=1500
+127.60 BSNetMoves send
+129.60 BSNetSee d_silent who=Saelis x_over=-62060 x_under=-61940 y_over=35960 y_under=36040 speed=0
+129.80 BSNetGuard d_silent_guard who=Saelis refused_last=0 runs_late=2
+129.90 BSNetSent d_shown_9 heard.dash.9.most_clean=1
+131.70 BSNetPlace -62800 36000 ground -90
+134.10 BSNetAim ahead
+134.30 BSCombatUse 2
+134.60 BSDrive 0 0 1 0.5
+135.60 BSNetGuard d_turn_held who=Saelis held=1 yaw_over=-95 yaw_under=-85
+135.70 BSNetSeeHere d_turn_here who=Saelis yaw_over=-70
+137.00 BSNetDashWord send
+139.00 BSNetSee d_turn who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+139.20 BSNetGuard d_turn_guard who=Saelis refused_last=0 runs_late=3
+139.30 BSNetSent d_shown_10 heard.dash.10.most_clean=1
+174.00 BSNetPlace -62800 36000 ground -90
+175.00 BSNetDashWord early
+176.40 BSNetAim ahead
+176.60 BSCombatUse 2
+179.00 BSNetSee d_early who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+179.20 BSNetGuard d_early_guard who=Saelis held=0 runs_late=3 refused_last=0
+179.40 BSNetRequests d_early_server combat.dash_shown_unknown_Saelis=3 combat.dash_shown_bad_stamp_Saelis_clean=3 combat.dash_shown_taken_Saelis_clean=5
+179.50 BSNetSent d_shown_11 heard.dash.11.most_clean=1
+182.00 BSNetPlace -62800 36000 ground -90
+183.00 BSNetDashWord overdue
+185.40 BSNetAim ahead
+185.60 BSCombatUse 2
+186.60 BSNetGuard d_overdue_held who=Saelis held=1 runs_late=3
+189.00 BSNetSee d_overdue who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+189.20 BSNetGuard d_overdue_guard who=Saelis held=0 runs_late=4 refused_last=0 awaits_place=0
+189.40 BSNetRequests d_overdue_server combat.dash_shown_unknown_Saelis=3 combat.dash_shown_bad_stamp_Saelis_clean=3 combat.dash_shown_taken_Saelis_clean=5
+189.50 BSNetSent d_shown_12 heard.dash.12.expired=1
+190.00 BSNetDashWord send
+191.00 BSNetPlace -62800 36000 ground -90
+191.60 BSNetMoves wrap 30
+192.60 BSNetMoves wrap 30
+193.00 BSNetMoves late 2.0
+194.00 BSNetMoves wrap 0.5
+194.10 BSNetAim ahead
+194.30 BSCombatUse 2
+198.60 BSNetSee d_wrap who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+198.80 BSNetGuard d_wrap_guard who=Saelis held=0 refused_last=0 runs_late=4 stamp_resets=1 stale_last_clean_over=0 stamp_ahead_clean=1 stamp_back=0
+199.00 BSNetRequests d_wrap_server combat.dash_shown_bad_stamp_since=0 combat.dash_shown_taken_since=1
+199.10 BSNetSent d_shown_13 heard.dash.13.most_clean=1
+199.30 BSNetMoves send
+200.70 BSNetPlace -62800 36000 ground -90
+201.40 BSNetDashWord hold 3 both
+203.20 BSNetAim ahead
+203.40 BSCombatUse 2
+207.60 BSNetDashWord send
+208.00 BSNetSee d_held who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+208.20 BSNetGuard d_held_guard who=Saelis held=0 runs_late=5 awaits_place=0 refused_last_clean=0
+208.40 BSNetSent d_shown_14 heard.dash.14.over=1 heard.dash_shown_any=1 heard.dash_begun_late=1 heard.dash_begun_unknown=0 heard.dash_closed=0
+210.40 BSDrive 1 0 0 0.5
+212.20 BSNetSee d_held_walk who=Saelis y_under=35100 mode=walking
+214.60 BSNetPlace -62800 36000 ground -90
+215.60 BSNetDashWord hold 3 end
+217.40 BSNetAim ahead
+217.60 BSCombatUse 2
+221.80 BSNetDashWord send
+222.20 BSNetSee d_held_end who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+222.40 BSNetGuard d_held_end_guard who=Saelis held=0 runs_late=6 awaits_place=0 refused_last_clean=0
+222.60 BSNetSent d_shown_15 heard.dash.15.over=1 heard.dash_shown_any=1 heard.dash_begun_late=0 heard.dash_closed=0
+224.60 BSDrive 1 0 0 0.5
+226.40 BSNetSee d_held_end_walk who=Saelis y_under=35100 mode=walking
+228.80 BSNetPlace -62800 36000 ground -90
+229.80 BSNetDashWord noclock both
+231.60 BSNetAim ahead
+231.80 BSCombatUse 2
+235.00 BSNetDashWord send
+235.40 BSNetSee d_noclock who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+235.60 BSNetGuard d_noclock_guard who=Saelis held=0 runs_late=7 awaits_place=0 refused_last_clean=0
+235.80 BSNetSent d_shown_16 heard.dash.16.over=1 heard.dash_shown_any=1 heard.dash_begun_unknown=1 heard.dash_closed=0
+237.80 BSDrive 1 0 0 0.5
+239.60 BSNetSee d_noclock_walk who=Saelis y_under=35100 mode=walking
+243.00 BSNetPlace -62800 36000 ground -90
+244.00 BSNetDashWord noclock end
+245.80 BSNetAim ahead
+246.00 BSCombatUse 2
+249.20 BSNetDashWord send
+249.60 BSNetSee d_noclock_end who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+249.80 BSNetGuard d_noclock_end_guard who=Saelis held=0 runs_late=8 awaits_place=0 refused_last_clean=0
+250.00 BSNetSent d_shown_17 heard.dash.17.unknown=1 heard.dash_shown_any=1 heard.dash_begun_unknown=0 heard.dash_closed=0
+252.00 BSDrive 1 0 0 0.5
+253.80 BSNetSee d_noclock_end_walk who=Saelis y_under=35100 mode=walking
+256.00 BSNetPlace -62800 36000 ground -90
+256.60 BSNetRequests d_before_wall_server combat.dash_wait_before_promise=0
+257.00 BSNetBlock 400 0 200
+257.40 BSNetDashWord hold 3 end
+259.00 BSNetAim ahead
+259.20 BSCombatUse 2
+261.60 BSNetSent d_timed_18 heard.dash.18.show_timed_out=1 heard.dash.18.over=0 heard.dash_closed=0 heard.dash_bodies_block_again=0
+262.00 BSNetSee d_wall who=Saelis x_over=-62840 x_under=-62760 y_over=35690 y_under=35800 speed=0
+262.60 BSNetGuard d_wall_guard who=Saelis held=0 runs_late=9 awaits_place=0
+262.80 BSNetRequests d_wall_server combat.dash_wait_to_promise_since=1 combat.dash_wait_before_promise=0
+264.00 BSNetDashWord send
+264.20 BSNetBlock off
+264.40 BSDrive -1 0 0 0.5
+266.80 BSNetSee d_wall_walk who=Saelis y_over=35800 mode=walking
+267.00 BSNetSent d_shown_18 heard.dash.18.over=1 heard.dash_shown_any=1 heard.dash_closed=0
+269.00 BSNetPlace -62800 36000 ground -90
+270.00 BSNetDashWord hold 1.25 end
+271.80 BSNetAim ahead
+272.00 BSCombatUse 2
+275.40 BSNetDashWord send
+275.80 BSNetSee d_margin who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+276.00 BSNetGuard d_margin_guard who=Saelis held=0 runs_late=10 awaits_place=0
+276.10 BSNetRequests d_margin_server combat.dash_shown_other_player=0 combat.aim_depth_unknown=0
+276.20 BSNetSent d_shown_19 heard.dash.19.most=0 heard.dash.19.little=0 heard.dash.19.late=0 heard.dash.19.stray=0 heard.dash_shown_any=1 heard.dash_closed=0
+278.20 BSNetPlace -62800 36000 ground -90
+279.20 BSNetDashWord keep
+281.00 BSNetAim ahead
+281.20 BSCombatUse 2
+282.10 BSNetDashWord other
+282.40 BSNetGuard d_other_held who=Saelis held=1 runs_late=10
+282.60 BSNetRequests d_other_server combat.dash_shown_other_player=1 combat.dash_shown_taken_since=0 combat.dash_shown_bad_stamp_since=0
+285.00 BSNetSee d_other who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+285.20 BSNetGuard d_other_guard who=Saelis held=0 runs_late=11 awaits_place=0
+285.40 BSNetSent d_shown_20 heard.dash.20.most_clean=1 heard.dash_shown_any=1
+287.40 BSNetPlace -62800 36000 ground -90
+288.40 BSNetDashWord endlate 1.38
+290.20 BSNetAim ahead
+290.40 BSCombatUse 2
+293.80 BSNetDashWord send
+294.20 BSNetSee d_near who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+294.40 BSNetGuard d_near_guard who=Saelis held=0 runs_late=12 awaits_place=0
+294.60 BSNetSent d_shown_21 heard.dash.21.near_clean=1 heard.dash.21.most=0 heard.dash.21.little=0 heard.dash.21.late=0 heard.dash_shown_any=1 heard.dash_closed=0
+296.40 BSNetPlace -62800 36000 ground -90
+297.40 BSNetDashWord keep
+298.80 BSNetStall 2.5 show 22
+299.20 BSNetAim ahead
+299.40 BSCombatUse 2
+304.00 BSNetSee d_stall who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+304.20 BSNetGuard d_stall_guard who=Saelis held=0 runs_late=13 awaits_place=0
+304.40 BSNetSent d_shown_22 heard.dash.22.over_clean=1 heard.dash.22.expired_clean=0 heard.dash.22.near_clean=0 heard.stall_in_show_clean=1 heard.dash_shown_any=1 heard.dash_closed_clean=0
+304.60 BSNetDashWord send
+306.40 BSNetPlace -62800 36000 ground -90
+307.60 BSNetBlock 0 0 20 lift 250 both
+309.00 BSNetSee p_under who=Saelis z_under=3050 mode=walking
+309.60 BSNetCheat stay
+310.20 BSNetGuard p_wing_before who=Saelis place_blocked=0
+310.40 BSNetCheat wing
+311.20 BSNetPlace -62800 36000 ground -90
+312.60 BSNetGuard p_wing_guard who=Saelis awaits_place=1 place_blocked_over=0
+312.80 BSNetCheat wing off
+314.20 BSNetGuard p_stale_guard who=Saelis awaits_place=1 water=0
+314.40 BSNetSent p_stale heard.place_not_taken_over=2
+314.60 BSNetCheat afloat
+316.60 BSNetSeeHere p_afloat_here who=Saelis z_over=3080 z_under=3160
+316.80 BSNetGuard p_afloat_guard who=Saelis awaits_place=1 water_over=0
+317.00 BSNetCheat off
+319.80 BSNetGuard p_top_guard who=Saelis awaits_place=0
+320.00 BSNetSee p_top who=Saelis z_over=3080 z_under=3160 mode=walking
+322.20 BSNetBlock off both
+323.00 BSNetPlace -62800 36000 ground -90
+325.40 BSNetSent d_private heard.own_state_other_ever=0 heard.dash_shown_any_ever=22 heard.dash_shown_expired_ever_over=0 heard.dash_shown_expired_ever_under=4 heard.dash_shown_near_ever_under=3 heard.dash_shown_little_ever=0 heard.dash_shown_over_ever_over=4 heard.dash_shown_over_ever_under=8 heard.dash_shown_unknown_ever=1 heard.dash_shown_stray_ever=0 heard.dash_shown_late_ever_clean=0 heard.dash_begun_late_ever_over=0 heard.dash_begun_late_ever_under=3 heard.dash_begun_unknown_ever=1 heard.dash_show_timed_out_ever_over=0 heard.dash_bodies_left_passing_ever=0
+325.50 BSNetDashWord hold 1.5 end
+325.60 BSNetStall 2.5 begin 23
+326.00 BSNetAim ahead
+326.20 BSCombatUse 2
+331.00 BSNetSee d_begin_stall who=Saelis x_over=-62840 x_under=-62760 y_over=35140 y_under=35260 speed=0
+331.20 BSNetGuard d_begin_stall_guard who=Saelis held=0 runs_late=14 awaits_place=0
+331.40 BSNetSent d_shown_23 heard.stall_at_begin_clean=1 heard.dash_begun_late_clean=1 heard.dash.23.begun_late_clean=1 heard.dash.23.over_clean=1 heard.dash.23.expired_clean=0 heard.dash.23.near_clean=0 heard.dash.23.most=0 heard.dash.23.little=0 heard.dash_show_timed_out=0 heard.dash_bodies_block_again=0 heard.dash_shown_any=1 heard.dash_closed=0 heard.stall_given_up_clean=0 heard.dash_unshown_tick_over=0 heard.dash_unshown_showing=0 heard.dash_unshown_passing=0 heard.dash_unshown_moves_alone=0 heard.dash_unshown_too_fast=0 heard.dash_unshown_moved=0
+331.60 BSNetDashWord send
+333.20 BSNetPlace -62800 36000 ground -90
+335.60 BSNetSpawn cr_furrow_boar 600 0
+336.20 BSNetDashWord hold 3 end
+337.60 BSCombatTargetNearest cr_furrow_boar 3000
+338.60 BSCombatUse 2
+341.00 BSNetSent d_timed_24 heard.dash.24.show_timed_out_clean=1 heard.dash.24.over=0 heard.dash_closed=0 heard.dash_bodies_block_again_clean=1 heard.dash_bodies_left_passing=0
+341.20 BSNetGuard d_timed_24_guard who=Saelis held=0 runs_late=15 awaits_place=0
+341.40 BSNetRequests d_timed_24_server combat.dash_wait_before_promise=0 combat.dash_shown_other_player=1
+343.40 BSNetDashWord send
+343.60 BSNetSent d_shown_24 heard.dash.24.over=1 heard.dash_shown_any=1 heard.dash_closed=0 heard.dash_bodies_block_again=0
+343.80 BSNetHurt Furrow_Boar 1000
+345.80 BSNetSee d_through_timed who=Saelis y_under=35800 mode=walking speed=0
+346.00 BSNetSent d_bodies heard.dash_bodies_left_passing_ever=0 heard.dash_bodies_block_again_ever_clean=2 heard.dash_shown_any_ever=24
+347.90 BSNetPlace -62800 36000 ground -90
+348.80 BSNetSlomo 2 force
+349.00 BSNetRequests d_held_server net.clock_dilation_held=1 net.clock_ran_ahead=0 net.clock_void=0 net.clock_fixed_step=0
+350.90 BSNetBlock 400 0 200
+351.10 BSNetDashWord after 4.5
+351.30 BSNetMoves late 3.0
+352.30 BSNetAim ahead
+352.50 BSCombatUse 2
+352.60 BSDrive 1 0 0 5.0
+358.90 BSNetDashWord send
+359.10 BSNetMoves send
+359.90 BSNetSee d_close who=Saelis x_over=-62840 x_under=-62760 y_over=35690 y_under=35800 speed=0
+360.10 BSNetGuard d_close_guard who=Saelis held=0 runs_late=16 awaits_place=0
+360.30 BSNetSent d_shown_25 heard.dash_closed=1 heard.correction_before_close_clean_over=0 heard.correction_taken_after_close=1 heard.correction_declined=0 heard.correction_replay_played=1 heard.correction_replay_short=0 heard.correction_replayed_after_close_clean_over=0 heard.correction_replayed_before_close=0 heard.dash_shown_any=1
+360.50 BSNetRequests d_close_server combat.dash_shown_unknown_since=1 net.clock_void=0 net.clock_ran_ahead=0
+360.70 BSNetBlock off
+362.30 BSNetPlace -62800 36000 ground -90
+363.70 BSNetCheat stay
+364.10 BSNetCheat wing
+364.70 BSNetPlace -62550 36000 ground -90
+364.70 BSNetJoinChecks 600
+367.70 BSNetGuard p_batch_guard who=Saelis awaits_place=1 place_refused_last_over=0 place_blocked_last=0 place_move_ms_most_over=500
+367.90 BSNetCheat wing off
+368.10 BSNetJoinChecks 0
+368.30 BSNetCheat off
+370.30 BSNetGuard p_batch_after who=Saelis awaits_place=0
+370.50 BSNetSee p_batch who=Saelis x_over=-62600 x_under=-62500 y_over=35940 y_under=36060 speed=0
+372.50 BSNetPlace -62800 36000 ground -90
+376.50 BSNetBlock 150 120 200 both
+377.50 BSNetPlace -62800 35700 ground -90
+379.10 BSNetSee p_edge who=Saelis x_over=-62850 x_under=-62750 y_over=35640 y_under=35760 speed=0
+379.50 BSNetBlock off both
+379.70 BSNetRequests d_end_server net.clock_ran_ahead=0 net.clock_void=0
+382.70 quit

@@ -1,0 +1,54 @@
+# dreamer-001: the balance note's numbers. A level 3 human Knight fights level 6 Rimcutter Chiselers (the Dark Beacon's
+# camp, 130 health) on the open grass south of the Falls Bridge, as a player would (BSCombatBot: the test's player fights
+# for the hero, rests never; a death would be an error line): one, then a pull of two, first plain and then under the Dreamer's Draught (a
+# swig just before each). Each fight starts at full health (BSCombatLevel 3 again). The lines "BSCombatBot: done." or
+# "the hero died" give the seconds, the lowest health and the kills. No pictures but one of each fight.
+# Run: python Tools/run_batch.py --name dreamerbal --test gear_dreamer_balance --zone --timeout 600 --keep "BSCombatBot|BSBagExpect|BSBagUse|rror"
+#! -Extra -BSSaveSlot=Test_dreamer_balance
+0.5 BSUIScale 1.0
+0.6 BSSaveWipe
+0.7 BSAIClear
+0.8 BSAIOnline 0
+1.0 BSCombatClass cl_knight
+1.1 BSCombatLevel 3
+1.2 BSBagGive it_dreamers_draught 3
+1.5 BSDev goto 76000 -33000 0
+6.0 BSCombatStatus
+# ---- 1. One chiseler, plain.
+6.2 BSCombatSpawn cr_rimcutter_chiseler 900 0
+6.4 BSBagExpect blow 1
+6.6 BSCombatBot cr_rimcutter_chiseler 1 0 0 0
+40.0 shot gear_dreamer_balance_1_plain
+70.0 BSCombatBot cr_rimcutter_chiseler 0
+70.2 BSCombatClear
+70.4 BSCombatLevel 3
+70.6 BSDev goto 76000 -33000 0
+# ---- 2. One chiseler under the draught.
+75.0 BSBagUse it_dreamers_draught Done
+75.2 BSCombatSpawn cr_rimcutter_chiseler 900 0
+75.4 BSBagExpect blow 2
+75.6 BSCombatBot cr_rimcutter_chiseler 1 0 0 0
+95.0 shot gear_dreamer_balance_2_draught
+135.0 BSCombatBot cr_rimcutter_chiseler 0
+135.2 BSCombatClear
+135.4 BSCombatLevel 3
+135.6 BSDev goto 76000 -33000 0
+# ---- 3. Two at once, plain (the draught's blessings taken off first).
+139.0 BSRuneSkip 200
+140.0 BSBagExpect dmgx 1.0
+140.2 BSCombatSpawn cr_rimcutter_chiseler 900 -150
+140.3 BSCombatSpawn cr_rimcutter_chiseler 900 150
+140.6 BSCombatBot cr_rimcutter_chiseler 2 0 0 0
+170.0 shot gear_dreamer_balance_3_two_plain
+210.0 BSCombatBot cr_rimcutter_chiseler 0
+210.2 BSCombatClear
+210.4 BSCombatLevel 3
+210.6 BSDev goto 76000 -33000 0
+# ---- 4. Two at once under the draught.
+215.0 BSBagUse it_dreamers_draught Done
+215.2 BSCombatSpawn cr_rimcutter_chiseler 900 -150
+215.3 BSCombatSpawn cr_rimcutter_chiseler 900 150
+215.6 BSCombatBot cr_rimcutter_chiseler 2 0 0 0
+245.0 shot gear_dreamer_balance_4_two_draught
+285.0 BSCombatBot cr_rimcutter_chiseler 0
+285.5 quit

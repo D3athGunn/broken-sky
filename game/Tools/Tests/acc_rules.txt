@@ -1,0 +1,95 @@
+# Written by Tools/Gear/accessories.py tests (acc-001): every new accessory where the table puts it. Read its head.
+# Read: every BSBagExpect and BSVendor line; no Error line. The traders' stock is the vendor list (BSVendor), the
+# quests' and the creatures' as the game read them: BSBagExpect sold.<npc>.<item> (what that trader asks for it),
+# reward.<quest>.<item> (how many the quest gives) and
+# drop.<creature>.<item> (the chance in thousandths); sells.<item> is what a trader gives for one: half its price.
+# Run: python Tools/run_batch.py --name acc_rules --test acc_rules --timeout 300 --keep 'BSBagExpect.*NO|BSVendor|rror' --last 60
+1.00 BSCombatLog 1
+1.20 BSTeleport 3000 -3000 100 180
+2.00 BSVendor npc_kazrith
+2.20 BSVendor npc_ossenka
+2.40 BSVendor npc_orelle
+2.60 BSVendor npc_tamsin
+2.80 BSVendor npc_vosha
+3.00 BSVendor npc_lissane
+3.20 BSBagExpect sells.it_shardset_ring 4
+3.25 BSBagExpect sold.npc_kazrith.it_shardset_ring 8
+3.30 BSBagExpect sells.it_wire_bound_shard 4
+3.35 BSBagExpect sold.npc_kazrith.it_wire_bound_shard 8
+3.40 BSBagExpect sells.it_liftstone_pendant 12
+3.45 BSBagExpect sold.npc_kazrith.it_liftstone_pendant 24
+3.50 BSBagExpect sells.it_setters_loupe 14
+3.55 BSBagExpect sold.npc_kazrith.it_setters_loupe 28
+3.60 BSBagExpect sells.it_riftglass_ring 14
+3.65 BSBagExpect sold.npc_kazrith.it_riftglass_ring 28
+3.70 BSBagExpect sells.it_good_leather_belt 3
+3.75 BSBagExpect sold.npc_ossenka.it_good_leather_belt 6
+3.80 BSBagExpect sells.it_copper_band 3
+3.85 BSBagExpect sold.npc_ossenka.it_copper_band 6
+3.90 BSBagExpect sells.it_bannerhouse_sash 4
+3.95 BSBagExpect sold.npc_orelle.it_bannerhouse_sash 8
+4.00 BSBagExpect sells.it_silkweave_girdle 12
+4.05 BSBagExpect sold.npc_orelle.it_silkweave_girdle 24
+4.10 BSBagExpect sells.it_rimside_locket 6
+4.15 BSBagExpect sold.npc_tamsin.it_rimside_locket 12
+4.20 BSBagExpect sells.it_milestone_ring 7
+4.25 BSBagExpect sold.npc_tamsin.it_milestone_ring 14
+4.30 BSBagExpect sells.it_peddlers_lucky_knot 16
+4.35 BSBagExpect sold.npc_tamsin.it_peddlers_lucky_knot 32
+4.40 BSBagExpect sells.it_lamplighters_torc 8
+4.45 BSBagExpect sold.npc_vosha.it_lamplighters_torc 16
+4.50 BSBagExpect sells.it_lampbearers_girdle 18
+4.55 BSBagExpect sold.npc_vosha.it_lampbearers_girdle 36
+4.60 BSBagExpect sells.it_whitehorn_pendant 38
+4.65 BSBagExpect sold.npc_vosha.it_whitehorn_pendant 76
+4.70 BSBagExpect sells.it_crownwater_ring 22
+4.75 BSBagExpect sold.npc_lissane.it_crownwater_ring 44
+4.80 BSBagExpect sells.it_spireglass_pendant 24
+4.85 BSBagExpect sold.npc_lissane.it_spireglass_pendant 48
+4.90 BSBagExpect sells.it_blue_roof_bell 50
+4.95 BSBagExpect sold.npc_lissane.it_blue_roof_bell 100
+5.00 BSBagExpect sells.it_highcrown_signet 50
+5.05 BSBagExpect sold.npc_lissane.it_highcrown_signet 100
+5.10 BSBagExpect sells.it_reeves_badge 3
+5.15 BSBagExpect reward.q_the_reeves_welcome.it_reeves_badge 1
+5.20 BSBagExpect sells.it_neighbours_ring 3
+5.25 BSBagExpect reward.q_know_your_neighbours.it_neighbours_ring 1
+5.30 BSBagExpect sells.it_tusk_toggle 3
+5.35 BSBagExpect reward.q_furrows_and_tusks.it_tusk_toggle 1
+5.40 BSBagExpect sells.it_kitchen_cord 3
+5.45 BSBagExpect reward.q_supper_round.it_kitchen_cord 1
+5.50 BSBagExpect sells.it_sixth_chair_ring 3
+5.55 BSBagExpect reward.q_the_sixth_chair.it_sixth_chair_ring 1
+5.60 BSBagExpect sells.it_stirrup_charm 12
+5.65 BSBagExpect reward.q_a_mount_of_your_own.it_stirrup_charm 1
+5.70 BSBagExpect sells.it_drift_pebble 4
+5.75 BSBagExpect drop.cr_driftstone.it_drift_pebble 50
+5.80 BSBagExpect sells.it_tine_pendant 5
+5.85 BSBagExpect drop.cr_dapple_stag.it_tine_pendant 50
+5.90 BSBagExpect sells.it_wyrmling_scale_ring 14
+5.95 BSBagExpect drop.cr_cliff_wyrmling.it_wyrmling_scale_ring 40
+6.00 BSBagExpect sells.it_shadefang_charm 16
+6.05 BSBagExpect drop.cr_shade_lizard.it_shadefang_charm 40
+6.10 BSBagExpect sells.it_humming_lodestone 18
+6.15 BSBagExpect drop.cr_greater_driftstone.it_humming_lodestone 40
+6.20 BSBagExpect sells.it_rimcutters_ring 18
+6.25 BSBagExpect drop.cr_rimcutter_chiseler.it_rimcutters_ring 40
+6.30 BSBagExpect sells.it_lookouts_whistle 20
+6.35 BSBagExpect drop.cr_rimcutter_lookout.it_lookouts_whistle 40
+6.40 BSBagExpect sells.it_strider_hide_belt 20
+6.45 BSBagExpect drop.cr_wild_rift_strider.it_strider_hide_belt 40
+6.50 BSBagExpect sells.it_tuskmother_girdle 35
+6.55 BSBagExpect drop.cr_grandmother_tusk.it_tuskmother_girdle 250
+6.60 BSBagExpect sells.it_brasscrest_ring 41
+6.65 BSBagExpect drop.cr_old_brasscrest.it_brasscrest_ring 200
+6.70 BSBagExpect sells.it_foremans_chain 47
+6.75 BSBagExpect drop.cr_foreman_brugga.it_foremans_chain 150
+6.80 BSBagExpect sells.it_bruggas_ironbound_belt 55
+6.85 BSBagExpect drop.cr_foreman_brugga.it_bruggas_ironbound_belt 80
+6.90 BSBagExpect sells.it_cragheart_shard 50
+6.95 BSBagExpect drop.cr_cragback.it_cragheart_shard 200
+7.00 BSBagExpect sells.it_cragbacks_ring 56
+7.05 BSBagExpect drop.cr_cragback.it_cragbacks_ring 80
+7.10 BSBagExpect sells.it_crag_collar 57
+7.15 BSBagExpect drop.cr_cragback.it_crag_collar 60
+8.20 quit

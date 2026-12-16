@@ -1,0 +1,164 @@
+0.3    BSUIScale 1.0
+0.5    BSUIShow all 0
+0.8    BSCombatClass cl_knight
+0.9    BSBody human m cl_knight
+1.2    BSAIClear
+1.4    BSGraphicsPreset 3
+1.7    fx.EnableNiagaraLightRendering
+1.8    r.Streaming.PoolSize
+1.9    r.Shadow.Virtual.MaxPhysicalPages
+2.0    r.LumenScene.SurfaceCache.AtlasSize
+2.1    D3D12.ResidencyDebugBudgetMB
+2.2    r.Streaming.PoolSize 150
+2.3    r.Shadow.Virtual.MaxPhysicalPages 1024
+2.4    r.LumenScene.SurfaceCache.AtlasSize 1024
+2.5    D3D12.ResidencyDebugBudgetMB 2200
+2.6    r.Streaming.PoolSize
+2.7    r.Shadow.Virtual.MaxPhysicalPages
+2.8    r.LumenScene.SurfaceCache.AtlasSize
+2.9    D3D12.ResidencyDebugBudgetMB
+3.1    ShowFlag.LightFunctions 0
+3.3    BSCombatClear
+3.6    BSTeleport 1340 23489 7850 0
+14.0   BSWhere
+14.3   BSAITeleportXY 279 22428
+14.6   BSLook 225 -12
+16.2   shot l7b_day_dark_rock_a
+16.5   shot l7b_day_dark_rock_b
+16.8   BSAITeleportXY 1340 21489
+17.1   BSLook 90 22
+18.7   shot l7b_day_dark_tower20_a
+19.0   shot l7b_day_dark_tower20_b
+19.3   BSAITeleportXY 1340 20489
+19.6   BSLook 90 25
+21.2   shot l7b_day_dark_tower30_a
+21.5   shot l7b_day_dark_tower30_b
+21.8   BSPhotoCam 1500 23500 17700 0 -89 0 60
+23.4   shot l7b_day_dark_top_a
+23.7   shot l7b_day_dark_top_b
+24.0   BSPhotoOff
+24.3   BSDev time last_light
+32.3   BSLight
+32.6   BSAITeleportXY 279 22428
+32.9   BSLook 225 -12
+35.9   shot l7b_night_dark_rock_a
+36.2   shot l7b_night_dark_rock_b
+36.5   BSAITeleportXY 1340 21489
+36.8   BSLook 90 22
+39.8   shot l7b_night_dark_tower20_a
+40.1   shot l7b_night_dark_tower20_b
+40.4   BSAITeleportXY 1340 20489
+40.7   BSLook 90 25
+43.7   shot l7b_night_dark_tower30_a
+44.0   shot l7b_night_dark_tower30_b
+44.3   BSPhotoCam 1500 23500 17700 0 -89 0 60
+47.3   shot l7b_night_dark_top_a
+47.6   shot l7b_night_dark_top_b
+47.9   BSPhotoOff
+48.2   BSDev time own
+48.6   BSQuestStart the_dark_beacon
+49.0   BSQuestCount the_dark_beacon o1 6
+49.4   BSQuestCount the_dark_beacon o2 1
+49.8   BSQuestGive it_beacon_lens 1
+50.2   BSTeleport 1340 23489 7850 0
+52.7   BSQuestExpectReach ob_beacon_brazier 1
+53.0   BSLook 0 -10
+53.5   BSQuestUse
+59.5   BSQuestExpectFire ob_beacon_brazier 1
+59.8   BSVfxPlaces
+60.0   BSCombatClear
+60.2   BSCombatClass cl_knight
+66.2   BSWhere
+66.5   BSAITeleportXY 279 22428
+66.8   BSLook 225 -12
+68.4   shot l7b_day_lit_rock_a
+68.7   shot l7b_day_lit_rock_b
+68.9   ShowFlag.PointLights 0
+70.5   shot l7b_day_lit_rock_nopoint
+70.7   ShowFlag.Niagara 0
+71.9   shot l7b_day_lit_rock_nofx
+72.1   ShowFlag.Niagara 2
+72.2   ShowFlag.PointLights 2
+73.8   shot l7b_day_lit_rock_c
+74.1   BSAITeleportXY 1340 21489
+74.4   BSLook 90 22
+76.0   shot l7b_day_lit_tower20_a
+76.3   shot l7b_day_lit_tower20_b
+76.5   ShowFlag.PointLights 0
+78.1   shot l7b_day_lit_tower20_nopoint
+78.3   ShowFlag.Niagara 0
+79.5   shot l7b_day_lit_tower20_nofx
+79.7   ShowFlag.Niagara 2
+79.8   ShowFlag.PointLights 2
+81.4   shot l7b_day_lit_tower20_c
+81.7   BSAITeleportXY 1340 20489
+82.0   BSLook 90 25
+83.6   shot l7b_day_lit_tower30_a
+83.9   shot l7b_day_lit_tower30_b
+84.1   ShowFlag.PointLights 0
+85.7   shot l7b_day_lit_tower30_nopoint
+85.9   ShowFlag.Niagara 0
+87.1   shot l7b_day_lit_tower30_nofx
+87.3   ShowFlag.Niagara 2
+87.4   ShowFlag.PointLights 2
+89.0   shot l7b_day_lit_tower30_c
+89.3   BSPhotoCam 1500 23500 17700 0 -89 0 60
+90.9   shot l7b_day_lit_top_a
+91.2   shot l7b_day_lit_top_b
+91.4   ShowFlag.PointLights 0
+93.0   shot l7b_day_lit_top_nopoint
+93.2   ShowFlag.Niagara 0
+94.4   shot l7b_day_lit_top_nofx
+94.6   ShowFlag.Niagara 2
+94.7   ShowFlag.PointLights 2
+96.3   shot l7b_day_lit_top_c
+96.6   BSPhotoOff
+96.9   BSDev time last_light
+104.9  BSLight
+105.2  BSAITeleportXY 279 22428
+105.5  BSLook 225 -12
+108.5  shot l7b_night_lit_rock_a
+108.8  shot l7b_night_lit_rock_b
+109.0  ShowFlag.PointLights 0
+110.6  shot l7b_night_lit_rock_nopoint
+110.8  ShowFlag.Niagara 0
+112.0  shot l7b_night_lit_rock_nofx
+112.2  ShowFlag.Niagara 2
+112.3  ShowFlag.PointLights 2
+113.9  shot l7b_night_lit_rock_c
+114.2  BSAITeleportXY 1340 21489
+114.5  BSLook 90 22
+117.5  shot l7b_night_lit_tower20_a
+117.8  shot l7b_night_lit_tower20_b
+118.0  ShowFlag.PointLights 0
+119.6  shot l7b_night_lit_tower20_nopoint
+119.8  ShowFlag.Niagara 0
+121.0  shot l7b_night_lit_tower20_nofx
+121.2  ShowFlag.Niagara 2
+121.3  ShowFlag.PointLights 2
+122.9  shot l7b_night_lit_tower20_c
+123.2  BSAITeleportXY 1340 20489
+123.5  BSLook 90 25
+126.5  shot l7b_night_lit_tower30_a
+126.8  shot l7b_night_lit_tower30_b
+127.0  ShowFlag.PointLights 0
+128.6  shot l7b_night_lit_tower30_nopoint
+128.8  ShowFlag.Niagara 0
+130.0  shot l7b_night_lit_tower30_nofx
+130.2  ShowFlag.Niagara 2
+130.3  ShowFlag.PointLights 2
+131.9  shot l7b_night_lit_tower30_c
+132.2  BSPhotoCam 1500 23500 17700 0 -89 0 60
+135.2  shot l7b_night_lit_top_a
+135.5  shot l7b_night_lit_top_b
+135.7  ShowFlag.PointLights 0
+137.3  shot l7b_night_lit_top_nopoint
+137.5  ShowFlag.Niagara 0
+138.7  shot l7b_night_lit_top_nofx
+138.9  ShowFlag.Niagara 2
+139.0  ShowFlag.PointLights 2
+140.6  shot l7b_night_lit_top_c
+140.9  BSPhotoOff
+141.2  BSDev time own
+142.2  BSLight
+142.7  quit

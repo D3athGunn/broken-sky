@@ -1,0 +1,152 @@
+# Effects, the world's small ones and the rows that hang on no skill: a level gained and three deaths as the game
+# does them (experience to level 2; boars killed with a blow each, and loot if one drops any), then by hand loot
+# taken, a quest thing used, a quest handed in, a glider landing, the water's four (a splash small and great, a
+# ring, a stroke, the drips), what a unit is under (a guard, a shell, a stun, a root, a slow) and the new
+# creatures' tells (the wyrmling's tail sweep and ember spit, the strider's stamp and flare).
+# About 43 seconds of game time, three minutes of real time.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_world.txt -Width 1920 -Height 1080 -TimeoutSeconds 600
+1.0 BSCombatLog 1
+1.0 BSVfxLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 186 -13
+1.5 BSCombatLevel 4
+2.00 BSCombatClass cl_knight
+# ---- A level gained as the game does it (experience to level 2), then three boars killed with a blow each: a death, and loot if one drops any.
+2.20 BSCombatLevel 1
+2.54 BSSlomo 0.1
+2.60 BSCombatXp 100
+2.90 shot vfx_world_01_level_gained
+3.40 shot vfx_world_02_level_gained_later
+3.50 BSSlomo 1
+4.20 BSCombatSpawn cr_furrow_boar 260 0
+4.50 BSCombatTargetNearest cr_furrow_boar 3000
+4.60 BSCombatTargetHealth 1
+4.70 BSCombatFaceTarget
+4.84 BSSlomo 0.1
+4.90 BSCombatUse 1
+4.92 BSCombatAuto 0
+5.40 shot vfx_world_03_a_death
+5.75 shot vfx_world_04_a_death_later
+5.85 BSSlomo 1
+6.60 BSCombatSpawn cr_furrow_boar 260 0
+6.90 BSCombatTargetNearest cr_furrow_boar 3000
+7.00 BSCombatTargetHealth 1
+7.10 BSCombatFaceTarget
+7.24 BSSlomo 0.1
+7.30 BSCombatUse 1
+7.32 BSCombatAuto 0
+7.80 shot vfx_world_05_a_death
+8.15 shot vfx_world_06_a_death_later
+8.25 BSSlomo 1
+9.00 BSCombatSpawn cr_furrow_boar 260 0
+9.30 BSCombatTargetNearest cr_furrow_boar 3000
+9.40 BSCombatTargetHealth 1
+9.50 BSCombatFaceTarget
+9.64 BSSlomo 0.1
+9.70 BSCombatUse 1
+9.72 BSCombatAuto 0
+10.20 shot vfx_world_07_a_death
+10.55 shot vfx_world_08_a_death_later
+10.65 BSSlomo 1
+# ---- By hand: loot taken, a quest thing used, a quest handed in, a glider landing 3 m before him.
+11.60 BSCombatClear
+11.70 BSCombatEscape
+11.94 BSSlomo 0.1
+12.00 BSVfxPlay loot impact 0 1
+12.12 shot vfx_world_09_loot_taken
+12.40 shot vfx_world_10_loot_taken_later
+12.50 BSSlomo 1
+13.14 BSSlomo 0.1
+13.20 BSVfxPlay quest_use impact 0 1
+13.40 shot vfx_world_11_quest_thing_used
+13.50 BSSlomo 1
+14.14 BSSlomo 0.1
+14.20 BSVfxPlay quest_done impact 0 1
+14.50 shot vfx_world_12_quest_handed_in
+14.60 BSSlomo 1
+15.34 BSSlomo 0.1
+15.40 BSVfxAt glide_land 300 0 0 1
+15.54 shot vfx_world_13_glider_lands
+15.70 shot vfx_world_14_glider_lands_later
+15.80 BSSlomo 1
+# ---- The water, by hand, on the floor 3 m before him as if it were the surface: a small splash, a great one, a ring, a stroke, the drips.
+16.54 BSSlomo 0.1
+16.60 BSVfxWater enter 0.3 300
+16.72 shot vfx_world_15_splash_small
+16.96 shot vfx_world_16_splash_small_rings
+17.06 BSSlomo 1
+17.74 BSSlomo 0.1
+17.80 BSVfxWater enter 1 300
+17.92 shot vfx_world_17_splash_great
+18.16 shot vfx_world_18_splash_great_rings
+18.26 BSSlomo 1
+18.94 BSSlomo 0.1
+19.00 BSVfxWater ripple 0.5 300
+19.45 shot vfx_world_19_ripple
+19.55 BSSlomo 1
+20.14 BSSlomo 0.1
+20.20 BSVfxWater stroke 0.7 300
+20.45 shot vfx_world_20_stroke
+20.55 BSSlomo 1
+21.14 BSSlomo 0.1
+21.20 BSVfxWater leave 0.3 300
+21.36 shot vfx_world_21_drips
+21.46 BSSlomo 1
+# ---- What a unit is under, by hand on the knight: a guard, a shell, a stun, a root, a slow.
+22.14 BSSlomo 0.1
+22.20 BSVfxPlay state_guard cast 0 1.6
+22.80 shot vfx_world_22_guarding
+22.90 BSSlomo 1
+24.14 BSSlomo 0.1
+24.20 BSVfxPlay state_ward cast 0 1.6
+24.80 shot vfx_world_23_warded
+24.90 BSSlomo 1
+26.14 BSSlomo 0.1
+26.20 BSVfxPlay state_stun cast 0 1.6
+26.80 shot vfx_world_24_stunned
+26.90 BSSlomo 1
+28.14 BSSlomo 0.1
+28.20 BSVfxPlay state_root cast 0 1.6
+28.35 shot vfx_world_25_stone_growing
+28.90 shot vfx_world_26_held_by_stone
+29.00 BSSlomo 1
+30.14 BSSlomo 0.1
+30.20 BSVfxPlay state_slow cast 0 1.6
+30.80 shot vfx_world_27_slowed
+30.90 BSSlomo 1
+# ---- The new creatures' tells, by hand on the knight as if he were the creature: the tell for its time, then what follows it.
+32.14 BSSlomo 0.1
+32.20 BSVfxPlay ab_tail_sweep tell 0 0.7
+32.80 shot vfx_world_28_tail_sweep_tell
+32.90 BSSlomo 1
+32.94 BSSlomo 0.1
+33.00 BSVfxPlay ab_tail_sweep swing 0 1
+33.36 shot vfx_world_29_tail_sweep
+33.46 BSSlomo 1
+34.14 BSSlomo 0.1
+34.20 BSVfxPlay ab_stone_stamp tell 0 1.2
+35.30 shot vfx_world_30_stone_stamp_tell
+35.40 BSSlomo 1
+35.44 BSSlomo 0.1
+35.50 BSVfxPlay ab_stone_stamp swing 0 1
+35.86 shot vfx_world_31_stone_stamp
+35.96 BSSlomo 1
+36.74 BSSlomo 0.1
+36.80 BSVfxPlay ab_shoulder_flare tell 0 1.5
+38.20 shot vfx_world_32_shoulder_flare_tell
+38.30 BSSlomo 1
+38.34 BSSlomo 0.1
+38.40 BSVfxPlay ab_shoulder_flare swing 0 1
+38.76 shot vfx_world_33_shoulder_flare
+38.86 BSSlomo 1
+39.74 BSSlomo 0.1
+39.80 BSVfxPlay ab_ember_spit tell 0 1.0
+40.70 shot vfx_world_34_ember_spit_tell
+40.80 BSSlomo 1
+40.94 BSSlomo 0.1
+41.00 BSVfxPlay ab_ember_spit impact 400 1
+41.08 shot vfx_world_35_ember_lands
+41.30 shot vfx_world_36_ember_scorch
+41.40 BSSlomo 1
+42.20 BSVfxStats 0
+42.60 quit

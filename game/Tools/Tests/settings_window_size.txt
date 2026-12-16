@@ -1,0 +1,24 @@
+# The window's size is changed at once (task server-007, 1 Dec 2026): with -BSWindowSettings a test may change its own
+# window as a person's game does. The window goes to 1600 x 900, the picture the game draws is 1600 x 900; back to
+# 1920 x 1080, and it is 1920 x 1080 again. Only a window is tried (mode 2): nothing here goes to full screen. The
+# test saves nothing (no -BSUserSettings): the settings file holds afterwards what it held before.
+# Run: python Tools/run_batch.py --name window --test settings_window_size --timeout 240 --keep "^BSGraphics|^Graphics:|rror|recognized"
+# Pictures: Saved/Tests/settings_window_size_*.png (the first is 1600 x 900 pixels, the second 1920 x 1080).
+#! -Extra -BSWindowSettings
+0.5  BSUIScale 1.0
+3.0  BSGraphics
+3.2  BSGraphicsExpect viewwidth 1920
+3.3  BSGraphicsExpect viewheight 1080
+3.4  BSGraphicsExpect viewmode 2
+3.5  BSGraphicsWindow 2
+4.0  BSGraphicsSize 1600 900
+6.0  BSGraphicsExpect width 1600
+6.1  BSGraphicsExpect viewwidth 1600
+6.2  BSGraphicsExpect viewheight 900
+6.5  shot settings_window_size_1_1600x900
+8.0  BSGraphicsSize 1920 1080
+10.0 BSGraphicsExpect viewwidth 1920
+10.1 BSGraphicsExpect viewheight 1080
+10.2 BSGraphicsExpect viewmode 2
+10.5 shot settings_window_size_2_1920x1080
+12.0 quit

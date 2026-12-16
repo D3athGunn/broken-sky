@@ -1,0 +1,68 @@
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+# ---- 1. dawnglade_square: vp1_dawnglade_square_day: Viewpoint 1, Dawnglade Square: the square, the fountain, Highcrown far over the roofs by day
+0.90 BSPhotoOff
+1.20 BSDev goto -140900 54200 0
+5.20 BSWhere
+8.50 BSPhotoCamOver -140200 53600 450 0 0 0 50
+8.60 BSPhotoLookAt -136000 50000 2500 0.5 0.5
+8.70 BSDev time own
+10.10 BSWhere
+10.50 shot leaf_litter_dawnglade_square
+10.70 BSPerf 6
+17.10 BSPerf 6
+23.50 BSPerf 6
+# ---- 2. forest_floor: a free camera
+30.10 BSPhotoOff
+30.40 BSDev goto -144656 68476 0
+42.40 BSWhere
+42.70 BSPhotoCamOver -144656 68476 220 0 0 0 60
+42.80 BSPhotoLookAtOver -145303 68208 0 0.5 0.5
+42.90 BSDev time own
+44.50 BSWhere
+44.90 shot leaf_litter_forest_floor
+45.10 BSPerf 6
+51.50 BSPerf 6
+57.90 BSPerf 6
+# ---- 3. under_tree: a free camera
+64.50 BSPhotoOff
+64.80 BSDev goto -150392 51413 0
+76.80 BSWhere
+77.10 BSPhotoCamOver -150392 51413 170 0 0 0 55
+77.20 BSPhotoLookAtOver -150392 51893 30 0.5 0.5
+77.30 BSDev time own
+78.90 BSWhere
+79.30 shot leaf_litter_under_tree
+# ---- 4. village_ground: a free camera
+79.50 BSPhotoOff
+79.80 BSDev goto -141921 48942 0
+91.80 BSWhere
+92.10 BSPhotoCamOver -141921 48942 220 0 0 0 55
+92.20 BSPhotoLookAtOver -141320 49191 0 0.5 0.5
+92.30 BSDev time own
+93.90 BSWhere
+94.30 shot leaf_litter_village_ground
+# ---- 5. road_edge: a free camera
+94.50 BSPhotoOff
+94.80 BSDev goto 23610 4038 0
+106.80 BSWhere
+107.10 BSPhotoCamOver 23610 4038 200 0 0 0 55
+107.20 BSPhotoLookAtOver 24210 3790 0 0.5 0.5
+107.30 BSDev time own
+108.90 BSWhere
+109.30 shot leaf_litter_road_edge
+# ---- 6. gate_bridge: pl_west_gate_day: Highcrown's West Gate from the bridge's end by day
+109.40 BSPhotoOff
+109.70 BSDev goto 78000 -37250 0
+119.70 BSWhere
+122.00 BSPhotoCamOver 78500 -37250 450 0 0 0 50
+122.10 BSPhotoLookAt 84000 -37250 18300 0.5 0.5
+122.20 BSDev time own
+123.60 BSWhere
+124.00 shot leaf_litter_gate_bridge
+124.20 BSPerf 6
+130.60 BSPerf 6
+137.00 BSPerf 6
+144.40 quit

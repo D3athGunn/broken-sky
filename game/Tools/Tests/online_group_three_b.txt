@@ -1,0 +1,70 @@
+# Online, the group with three players: the SECOND client's script (Vaenor, knight). What is tested, and how to run it, is
+# in online_group_three_a.txt. He says no and then yes to Saelis's invite, forges an answer and a removal, leads once
+# Saelis has left, lets Saelis in, and puts him out.
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+21.00 BSNetPlace -143990 54175 ground -90
+24.00 BSNetStartTogether 3
+24.20 BSPartyExpect menu Saelis:invite
+30.00 BSNetStartTogether 3
+# ---- 2.
+31.50 BSPartyExpect call invite:Saelis
+32.00 BSPartyExpect calls 1
+33.00 BSPartyDo answer no
+33.10 BSPartyExpect calls 0
+35.00 BSNetStartTogether 3
+# (The second invite comes 8 s after the no.)
+42.00 BSPartyExpect calls 0
+43.50 BSPartyExpect call invite:Saelis
+44.00 BSPartyDo answer yes
+45.00 BSPartyExpect members 2
+45.20 BSPartyExpect leader Saelis
+45.40 BSPartyExpect menu Saelis:mine
+45.60 BSPartyExpect menu Linneth:nothing
+46.50 BSUISay "/p For the two alone."
+49.00 BSNetStartTogether 3
+# ---- 3. the request is the leader's to answer, not his
+52.00 BSNetStartTogether 3
+52.10 BSPartyExpect calls 0
+52.20 BSNetAsk party.answer 1 80 1 3
+55.00 BSNetStartTogether 3
+60.00 BSNetStartTogether 3
+70.00 BSPartyExpect members 3
+75.00 BSNetStartTogether 3
+75.20 BSNetChatSeen g_b_three 1 party Saelis For all three.
+# ---- 4.
+84.00 BSNetStartTogether 3
+84.20 BSPartyExpect place Linneth:-60000:34500:300:far
+84.40 BSPartyExpect place Saelis:-143927:54058:300
+# ---- 5. he does not lead
+85.00 BSNetAsk party.remove 1 90 t:Saelis
+88.00 BSNetStartTogether 3
+89.00 BSPartyExpect members 2
+95.00 BSNetStartTogether 3
+98.00 BSPartyExpect members 3
+106.00 BSNetStartTogether 3
+# ---- 6. he leads
+108.00 BSPartyExpect members 2
+108.20 BSPartyExpect leader Vaenor
+108.40 BSPartyExpect menu Linneth:mine+remove
+112.00 BSNetStartTogether 3
+113.00 BSPartyExpect call join:Saelis
+113.50 BSPartyDo answer yes
+114.00 BSPartyExpect members 3
+118.00 BSNetStartTogether 3
+# ---- 7.
+120.00 BSPartyExpect members 2
+126.00 BSNetStartTogether 2
+127.00 BSPartyDo remove Saelis
+128.00 BSPartyExpect members 0
+128.20 BSPartyExpect part Saelis:none
+# ---- 8.
+137.00 BSNetStartTogether 2
+138.00 BSPartyDo invite Saelis
+140.00 BSPartyExpect members 2
+140.20 BSPartyExpect calls 0
+142.00 BSNetStartTogether 2
+142.40 BSNetSent g_b_heard heard.party.asked=1 heard.party.you_lead=1 heard.party.ended=1 heard.party.removed=1 heard.party.refused_not_leader=1 heard.party.bad_notice=0
+144.00 BSNetStartTogether 2
+145.00 quit

@@ -1,0 +1,72 @@
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSUIDebug 0
+1.2 BSNpcClass cl_knight
+1.3 BSCombatClass cl_knight
+1.4 BSCombatLevel 1
+1.5 BSUITrainerRule 1
+# ---- a trader with no quest: the trader's marker, his line under the title
+2.0 BSNpcGoto alder 450
+7.4 BSServiceExpect head.Alder_Cobb marker_service_trader
+7.5 BSServiceExpect glyph.Alder_Cobb none
+7.6 BSServiceExpect mini.Alder_Cobb marker_service_trader
+7.7 BSServiceExpect line.Alder_Cobb Sells_food_and_drink.
+7.8 BSServiceExpect tip.Alder_Cobb Sells_food_and_drink.
+8.0 shot items_services_01_trader_near
+8.8 BSNpcGoto alder 4000
+14.2 BSServiceExpect head.Alder_Cobb marker_service_trader
+14.3 BSServiceExpect mini.Alder_Cobb marker_service_trader
+# (No BSUIExpect plate here: at 40 m his name plate is drawn faint by its distance, 11 percent on 3 Dec, which the
+# check calls "fading"; the marker over his head and on the minimap are what this point needs, and the picture.)
+14.6 shot items_services_02_trader_at_40_m
+# ---- the guild book's keeper with her quest: the quest's marker over the head, the guild's glyph in the name line
+15.4 BSQuestDone the_reeves_welcome
+15.8 BSNpcGoto yrvane 450
+21.2 BSServiceExpect head.Yrvane marker_quest_available
+21.3 BSServiceExpect glyph.Yrvane marker_service_guild
+21.4 BSServiceExpect line.Yrvane none
+21.5 BSServiceExpect mini.Yrvane marker_quest_available
+21.6 BSServiceExpect tip.Yrvane Has_a_quest_for_you/Keeps_the_guild_book:_join_or_found_a_guild.
+21.8 shot items_services_03_guild_keeper_with_her_quest_near
+22.6 BSNpcGoto yrvane 4000
+28.0 BSServiceExpect head.Yrvane marker_quest_available
+28.2 shot items_services_04_guild_keeper_with_her_quest_at_40_m
+# ---- her quest done: the guild's own marker
+29.0 BSQuestDone a_banner_to_stand_under
+29.4 BSNpcGoto yrvane 450
+34.8 BSServiceExpect head.Yrvane marker_service_guild
+34.9 BSServiceExpect glyph.Yrvane none
+35.0 BSServiceExpect mini.Yrvane marker_service_guild
+35.1 BSServiceExpect line.Yrvane Keeps_the_guild_book:_join_or_found_a_guild.
+35.3 shot items_services_05_guild_keeper_near
+36.1 BSNpcGoto yrvane 4000
+41.5 BSServiceExpect head.Yrvane marker_service_guild
+41.6 BSServiceExpect mini.Yrvane marker_service_guild
+41.8 shot items_services_06_guild_keeper_at_40_m
+# ---- a quest and a trade: the innkeeper's quest comes first, his trade goes into the name line
+42.6 BSNpcGoto hobrek 450
+48.0 BSServiceExpect head.Hobrek_Twice-Fed marker_quest_available
+48.1 BSServiceExpect glyph.Hobrek_Twice-Fed marker_service_trader
+48.2 BSServiceExpect mini.Hobrek_Twice-Fed marker_quest_available
+48.3 BSServiceExpect tip.Hobrek_Twice-Fed Has_a_quest_for_you/Sells_food_and_drink.
+48.5 shot items_services_07_innkeeper_quest_and_trade
+# ---- the trainer of the hero's class: his marker, and what is next for a level 1 Knight
+49.3 BSNpcGoto haathek 450
+54.7 BSServiceExpect head.Haathek marker_service_trainer
+54.8 BSServiceExpect glyph.Haathek none
+54.9 BSServiceExpect mini.Haathek marker_service_trainer
+55.0 BSServiceExpect line.Haathek Next:_Ringing_Blow_at_level_2.
+55.2 shot items_services_08_trainer_near
+56.0 BSNpcGoto haathek 4000
+61.4 BSServiceExpect head.Haathek marker_service_trainer
+61.5 BSServiceExpect mini.Haathek marker_service_trainer
+61.6 BSUIExpect plate.Haathek shown
+61.8 shot items_services_09_trainer_at_40_m
+# ---- another class's trainer: the same marker, and his line says he is not the hero's
+62.6 BSNpcGoto tirenne 450
+68.0 BSServiceExpect head.Tirenne marker_service_trainer
+68.1 BSServiceExpect mini.Tirenne marker_service_trainer
+68.2 BSServiceExpect line.Tirenne Not_your_class.
+68.4 shot items_services_10_another_class_trainer
+69.2 BSServiceList
+70.0 quit

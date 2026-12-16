@@ -1,0 +1,123 @@
+# Online piece K (lane gear, 12 Dec 2026): the accessories' effects (acc-001) on a server. The FIRST client's script
+# (Saelis, mage, who wears them); the second is online_accessories_b.txt (Vaenor, knight, who wears none). The scripts
+# meet where one waits for the other. Played by Tools/Online/run_online.ps1 (a server and two clients):
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_accessories -Port 7820 -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_accessories -Port 7820 -Headless -Lag 200 -Loss 5
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_accessories -Port 7820        (two windows, under the GPU lock)
+# Online the server owns the bag: a piece worn is a request, and the server refits the hero (UBSInventoryComponent::
+# Refit), which sets his combat's gear bonus and his body's mount speed and jump; his own client refits its copy from the
+# server's bag message (ShowServerBag). Each kind is checked where it acts:
+#  1. A faster mount: the Stirrup Charm (+8 %) and the Strider-Hide Belt (+12 %) worn. Both ride the riding horse
+#     (1,150 cm/s at its top, no gallop) in a circle on the open grass east of the Split Rock: Saelis at 1,380 on all
+#     three machines, Vaenor at 1,150, and the server's guard refuses none of Saelis's moves. Taken off, Saelis rides at
+#     1,150 again. (The gallop itself needs Shift, which a client with no window does not take: online_stamina.)
+#  2. Jump height: the Shard Charm (+10 % of height) worn, three jumps, and the server's guard refuses none of them.
+#  3. Experience from quests: the Rimside Locket (+8 %) worn. Both take The Reeve's Welcome from Hegga and hand it in to
+#     Maera: the server pays Saelis 59 (55 and 8 %, rounded) and Vaenor 55 (quest.experience_given_<name>, counted on a server
+#     only).
+#  4. Health back on a kill: the Tuskmother Girdle (+3 %) worn, hurt, a Furrow Boar killed (combat.kills_<name>): the server gives back 3 % of
+#     his greatest health (combat.kill_heal_given_<name>: 6 of her 202). Taken off, a second boar killed gives nothing back.
+# The camera's zoom-out distance is the client's own and has no server part.
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 7
+20.40 BSNetGive it_stirrup_charm 1
+20.60 BSNetGive it_strider_hide_belt 1
+20.80 BSNetGive it_rimside_locket 1
+21.00 BSNetGive it_tuskmother_girdle 1
+21.20 BSNetGive it_shard_charm 1
+22.00 BSNetPlace -91000 -2500 ground 0
+22.30 BSLook 0 -12
+23.00 BSBagUseSlot 0
+24.00 BSBagUseSlot 1
+25.50 BSNetSee k_a_ready who=Saelis level=7 dead=0 riding=0 bag=2:it_rimside_locket*1,3:it_tuskmother_girdle*1,4:it_shard_charm*1
+25.60 BSNetSeeWait k_a_ready
+# ---- 1. the faster mount
+26.00 BSNetStartTogether 2
+27.00 BSMount RidingHorse
+30.00 BSNetSee k_a_horse who=Saelis riding=1 mount=RidingHorse gallop=0
+30.50 BSDrive 1 0 0.248 8
+35.00 BSNetSee k_a_fast who=Saelis riding=1 gallop=0 speed_over=1330 speed_under=1430
+35.10 BSNetShot online_accessories_01_faster_mount
+39.50 BSNetGuard k_a_ride who=Saelis refused=0
+40.00 BSDismount
+42.00 BSBagUnequip trinket
+42.50 BSBagUnequip belt
+43.50 BSNetSee k_a_off who=Saelis riding=0 bag=0:it_stirrup_charm*1,1:it_strider_hide_belt*1,2:it_rimside_locket*1,3:it_tuskmother_girdle*1,4:it_shard_charm*1
+43.60 BSNetSeeWait k_a_off
+44.00 BSNetStartTogether 2
+45.00 BSMount RidingHorse
+48.00 BSDrive 1 0 0.248 8
+53.00 BSNetSee k_a_plain who=Saelis riding=1 gallop=0 speed_over=1100 speed_under=1200
+57.50 BSNetGuard k_a_ride2 who=Saelis refused=0
+58.00 BSDismount
+# ---- 2. the jump
+60.00 BSBagUseSlot 4
+61.00 BSNetSee k_a_charm who=Saelis bag=0:it_stirrup_charm*1,1:it_strider_hide_belt*1,2:it_rimside_locket*1,3:it_tuskmother_girdle*1
+61.10 BSNetSeeWait k_a_charm
+62.00 BSJump
+64.00 BSJump
+66.00 BSJump
+68.50 BSNetGuard k_a_jump who=Saelis refused=0
+# ---- 3. experience from quests
+69.00 BSBagUseSlot 2
+69.60 BSNetSee k_a_locket who=Saelis bag=0:it_stirrup_charm*1,1:it_strider_hide_belt*1,3:it_tuskmother_girdle*1
+69.70 BSNetSeeWait k_a_locket
+70.00 BSNetStartTogether 2
+71.00 BSNetPlace -153333 56889 ground -34
+72.00 BSLook -34 -12
+73.00 BSNpcTalk hegga
+74.50 BSUIExpect quest open
+75.00 BSQuestYes
+77.00 BSNetSee k_a_taken who=Saelis quests=q_the_reeves_welcome:a:0:-
+77.10 BSNetSeeWait k_a_taken
+78.00 BSNetPlace -137638 52454 ground -162
+79.00 BSLook -162 -12
+80.00 BSNpcTalk maera
+82.50 BSUIExpect quest open
+83.00 BSQuestYes
+85.00 BSNetSee k_a_handed_in who=Saelis quests=q_the_reeves_welcome:d:1:o1.1
+85.10 BSNetSeeWait k_a_handed_in
+85.50 BSQuestNo
+86.00 BSNetRequests k_a_xp quest.experience_given_Saelis=59
+# ---- 4. health back on a kill
+87.00 BSNetStartTogether 2
+88.00 BSBagUseSlot 3
+88.50 BSNetSee k_a_girdle who=Saelis bag=0:it_stirrup_charm*1,1:it_strider_hide_belt*1,2:it_reeves_badge*1,4:it_millwheel_loaf*2
+88.60 BSNetSeeWait k_a_girdle
+89.00 BSNetPlace -60000 34500 ground 180
+90.00 BSLook 180 -12
+91.00 BSNetHurt self 100
+92.00 BSNetSpawn cr_furrow_boar 1500 0
+95.00 BSCombatTargetNearest cr_furrow_boar 2000
+95.50 BSCombatUse 1
+99.50 BSCombatUse 1
+103.50 BSCombatUse 1
+107.50 BSCombatUse 1
+111.50 BSCombatUse 1
+115.50 BSCombatUse 1
+120.00 BSNetSee k_a_killed who=Saelis dead=0
+120.20 BSNetRequests k_a_heal combat.kills_Saelis=1 combat.kill_heal_given_Saelis=6
+# (Vaenor kills a boar of his own, wounded and without the girdle, while she still wears hers: online_accessories_b.txt)
+120.50 BSNetStartTogether 2
+121.00 BSNetStartTogether 2
+122.00 BSBagUnequip belt
+# (what the boar dropped is in the bag now, so the server's list of what she wears says the girdle is off)
+122.80 BSNetSee k_a_girdle_off who=Saelis worn=main_hand:it_shardtip_staff,hands:it_scribes_gloves,neck:it_rimside_locket,trinket:it_shard_charm,chest:it_scribes_vest,legs:it_scribes_trousers,feet:it_scribes_boots
+122.90 BSNetSeeWait k_a_girdle_off
+# (40 m from the first boar's body: the nearest boar to target is the new one)
+123.00 BSNetPlace -60000 30500 ground 180
+123.30 BSLook 180 -12
+124.00 BSNetSpawn cr_furrow_boar 1500 0
+127.00 BSCombatTargetNearest cr_furrow_boar 2000
+127.20 BSNetHurt self 150
+127.50 BSCombatUse 1
+131.50 BSCombatUse 1
+135.50 BSCombatUse 1
+# (still short of her greatest health, so a heal would have shown: the kill came after the hurt)
+137.00 BSNetSee k_a_killed2 who=Saelis dead=0 hp_under=202
+137.20 BSNetRequests k_a_heal_off combat.kills_Saelis=2 combat.kill_heal_given_Saelis_since=0 combat.kill_heal_given_Saelis=6
+140.00 BSNetStartTogether 2
+143.00 quit

@@ -1,0 +1,45 @@
+# The road's creatures on the test level: can a script make and fight the wyrmlings, the rimcutters and Foreman Brugga,
+# and do Thin the Rim and The Dark Beacon count them? Six wyrmlings (level 6 knight), three chiselers and three
+# lookouts, which both count (level 8), then the foreman, whose fall gives the Beacon Lens (level 10). The levels are
+# those at which the test's hands win; a player comes here at 4 to 6, and that balance is NOT measured here.
+# What to read: the BSQuestFight lines, the counts in the chat, the four checks. About 367 seconds of game time,
+# 4 pictures (Saved/Tests/quests_road_*.png).
+# The timeout is generous on purpose: on 20 Nov a start took four and a half minutes before the first command.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/quests_road.txt -Width 1920 -Height 1080 -TimeoutSeconds 1200
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.0 BSCombatLog 1
+1.2 BSNpcStart pl_wyrmling_shelf
+1.4 BSCombatClass cl_knight
+1.5 BSCombatLevel 6
+1.6 BSTeleport -6000 0 100 0
+1.8 BSAIZoom -3
+2.0 BSQuestStart thin_the_rim
+2.4 BSCombatCamp cr_cliff_wyrmling 6 1500 4000
+4.0 BSCombatStatus
+4.4 BSQuestFight cr_cliff_wyrmling 6 100 0 0
+16.0 shot quests_road_01_wyrmlings
+106.0 BSQuestExpect thin_the_rim ready
+106.2 BSCombatClear
+107.0 BSQuestStart the_dark_beacon
+107.2 BSCombatLevel 8
+108.0 BSCombatCamp cr_rimcutter_chiseler 3 1200 3500
+108.4 BSCombatStatus
+109.0 BSQuestFight cr_rimcutter_chiseler 3 80 0 0
+120.0 shot quests_road_02_chiselers
+190.0 BSQuestExpectCount the_dark_beacon o1 3
+190.2 BSCombatClear
+191.0 BSCombatCamp cr_rimcutter_lookout 3 1200 3500
+192.0 BSQuestFight cr_rimcutter_lookout 3 80 0 0
+203.0 shot quests_road_03_lookouts
+273.0 BSQuestExpectCount the_dark_beacon o1 6
+273.2 BSCombatClear
+274.0 BSCombatLevel 10
+274.4 BSCombatCamp cr_foreman_brugga 1 100 2500
+275.0 BSCombatStatus
+275.4 BSQuestFight cr_foreman_brugga 1 90 0 0
+286.0 shot quests_road_04_brugga
+366.0 BSQuestExpectCount the_dark_beacon o2 1
+366.2 BSQuestExpectItem it_beacon_lens 1
+366.6 BSQuestStatus 1
+367.0 quit

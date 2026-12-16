@@ -1,0 +1,46 @@
+0.5 BSUIScale 1.0
+1.0 BSVfxLog 1
+1.2 BSUIShow all 0
+1.4 BSAIOnline 0
+# ---- from the south, 12 m: the whole fountain
+2.0 BSAITeleportXY -138500 52950
+2.2 BSLook -90 2
+9.0 BSVfxPlaces
+9.2 shot fx2_fountain_from_the_south_1
+9.5 shot fx2_fountain_from_the_south_2
+9.8 shot fx2_fountain_from_the_south_3
+# ---- close, 5 m, looking up at the bowl and down into the basin
+10.5 BSAITeleportXY -138500 52250
+10.7 BSLook -90 14
+14.0 shot fx2_fountain_the_bowl_1
+14.3 shot fx2_fountain_the_bowl_2
+14.6 BSLook -90 -12
+16.0 shot fx2_fountain_the_basin_1
+16.3 shot fx2_fountain_the_basin_2
+16.6 shot fx2_fountain_the_basin_3
+# ---- from the east, 9 m (another pair of hands and a spout)
+17.0 BSAITeleportXY -137600 51750
+17.2 BSLook 180 4
+20.5 shot fx2_fountain_from_the_east_1
+20.8 shot fx2_fountain_from_the_east_2
+# ---- from across the square, 30 m
+21.5 BSAITeleportXY -138200 54700
+21.7 BSLook -90 1
+25.0 shot fx2_fountain_from_30_m_1
+25.3 shot fx2_fountain_from_30_m_2
+# ---- the busy square: the frame rate with the water and without it
+26.0 BSAIOnline 80
+27.0 BSTeleport -138050 51200 1400 129
+29.5 BSLook 129 -10
+40.0 BSUIShow all 1
+40.5 BSVfxPlaces
+41.0 BSPerf 8
+49.5 BSPerfCount
+49.8 shot fx2_fountain_busy_square_with_the_water
+50.0 BSVfxNiagara 0
+53.0 BSVfxPlaces
+53.5 BSPerf 8
+62.0 BSPerfCount
+62.3 shot fx2_fountain_busy_square_still_threads
+62.6 BSVfxNiagara 1
+64.0 quit

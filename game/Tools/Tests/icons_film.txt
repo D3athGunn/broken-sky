@@ -1,0 +1,17 @@
+0.40 BSAIClear
+0.90 BSUIScale 1.0
+1.00 BSCombatClass cl_knight
+1.10 BSBody human m cl_knight
+1.20 BSCombatLevel 6
+1.40 BSDev gear cl_knight
+1.90 BSQuestStart the_reeves_welcome
+2.10 BSQuestStart furrows_and_tusks
+2.30 BSUIShow all 1
+2.60 BSNpcGoto maera 260
+4.60 BSNpcTalk maera
+6.00 BSUIKey Escape
+6.40 BSNpcGoto maera 420
+9.00 BSUIState
+9.20 BSWhere
+21.00 shot icons_film_end__screen
+21.50 quit

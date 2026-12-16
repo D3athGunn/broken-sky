@@ -1,0 +1,45 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_build_check
+# Pictures: 1 the title, 2 the New Hero window, 3 the first moment in Dawnglade, 4 Tibbet's Croft from the Riftway,
+# Read: "script ran to its end: True", six pictures, no error lines; BSUIExpect body warpig_man_cl_knight says yes; the
+0.50  BSUIScale 1.0
+1.00  BSSaveWipe
+5.40  shot build351_1_title
+5.80  BSUIType Lantern
+6.40  BSUIKey Enter
+# ---- New Hero: the War Pig man, a Knight, in his class's start set (the rows as the window offers them)
+9.80  BSUIClick create.panel 0.5 0.4072
+11.20 BSUIClick create.panel 0.875 0.147
+12.00 BSUIClick create.panel 0.5 0.3831
+13.00 BSUIState
+13.40 BSUIType Tobba
+14.80 shot build351_2_new_hero
+15.40 BSUIClick select.enter 0.5 0.5
+# ---- the zone: Dawnglade
+22.50 BSUIExpect body warpig_man_cl_knight
+22.70 BSUIState
+23.60 shot build351_3_in_the_world
+# ---- the level holds the quest sites build 3.5 lacked
+24.00 BSLevelExpect QuestSites quest_croft 53 53
+24.10 BSLevelExpect QuestSites quest_rock 1 1
+24.20 BSLevelExpect QuestSites quest_wood 1 1
+24.30 BSLevelExpect QuestSites quest_croft 1 1 mesh SM_Dawnglade_HouseG near -22669 21028 100
+24.40 BSLevelExpect QuestSites quest_rock 1 1 mesh SM_SplitRock near -96000 400 100
+24.50 BSLevelExpect QuestSites quest_wood 1 1 mesh SM_Bedroll_Dropped near -59982 25414 100
+# ---- Tibbet's Croft at noon: from the Riftway, then before her bench
+25.00 BSDev time noon
+25.50 BSDev goto -22331 24300 270
+36.00 BSWhere
+36.20 BSLook 270 -8
+37.00 shot build351_4_croft_from_the_road
+37.50 BSDev goto -22234 21724 252
+46.00 BSWhere
+46.20 BSLook 225 -10
+47.00 shot build351_5_granny_tibbet
+# ---- the split rock on the open grass west of the Long Meadow
+47.50 BSDev goto -93750 400 180
+58.00 BSWhere
+58.20 BSLook 180 -8
+59.00 shot build351_6_split_rock
+59.50 BSDev time own
+60.00 quit

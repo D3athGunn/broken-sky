@@ -1,0 +1,73 @@
+# villages-001: the three hamlets' notice boards (board-001's system, design/board.json bd_sheafton, bd_hewnwood,
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSCombatClass cl_knight
+1.6 BSCombatLevel 5
+1.8 BSQuestReset
+2.0 BSUICuts start 0 0
+# ---- Sheafton: the board's "!" and its window, then the hunt
+2.4 BSQuestGoto ob_sheafton_notice_board 1 700 241
+4.6 BSBoardExpectNotice bd_sheafton 1
+4.8 BSBoardStatus bd_sheafton
+5.6 shot board_hamlets_01_sheafton_board
+6.0 BSQuestGoto ob_sheafton_notice_board 1 220 241
+7.0 BSQuestUse
+8.0 BSBoardStatus bd_sheafton
+8.4 shot board_hamlets_02_sheafton_window
+9.0 BSBoardTake hunt
+9.4 BSBoardExpectNotice bd_sheafton 1
+9.8 BSUIKey Escape
+10.2 BSBoardGoto reporter 500
+11.4 shot board_hamlets_03_sheafton_reporter_grey
+11.8 BSBoardWork
+12.6 BSBoardGoto reporter 240
+13.4 BSNpcKey
+14.6 shot board_hamlets_04_sheafton_thanks
+15.0 BSQuestYes
+15.8 BSBoardExpectPaid
+16.0 BSBoardStatus bd_sheafton
+# ---- Hewnwood: the gather
+16.6 BSQuestGoto ob_hewnwood_notice_board 1 700 256
+18.8 BSBoardExpectNotice bd_hewnwood 1
+19.0 shot board_hamlets_05_hewnwood_board
+19.4 BSQuestGoto ob_hewnwood_notice_board 1 220 256
+20.4 BSQuestUse
+21.4 BSBoardStatus bd_hewnwood
+21.8 shot board_hamlets_06_hewnwood_window
+22.4 BSBoardTake gather
+22.8 BSUIKey Escape
+23.2 BSBoardWork
+24.0 BSBoardGoto reporter 240
+24.8 BSNpcKey
+26.0 shot board_hamlets_07_hewnwood_thanks
+26.4 BSQuestYes
+27.2 BSBoardExpectPaid
+27.4 BSBoardStatus bd_hewnwood
+# ---- Fleecefold: the parcel or note, carried to another hamlet or a camp, then the report at home
+28.0 BSQuestGoto ob_fleecefold_notice_board 1 700 54
+30.2 BSBoardExpectNotice bd_fleecefold 1
+30.4 shot board_hamlets_08_fleecefold_board
+30.8 BSQuestGoto ob_fleecefold_notice_board 1 220 54
+31.8 BSQuestUse
+32.8 BSBoardStatus bd_fleecefold
+33.2 shot board_hamlets_09_fleecefold_window
+33.8 BSBoardTake deliver
+34.4 BSUIKey Escape
+34.8 BSQuestStatus 0
+35.2 BSBoardGoto target 240
+36.6 shot board_hamlets_10_carried_to
+37.0 BSNpcKey
+38.4 shot board_hamlets_11_handed_over
+39.0 BSUIKey Escape
+39.4 BSBoardGoto reporter 240
+40.4 BSNpcKey
+41.6 shot board_hamlets_12_fleecefold_thanks
+42.0 BSQuestYes
+42.8 BSBoardExpectPaid
+43.0 BSBoardStatus bd_fleecefold
+43.4 BSQuestGoto ob_fleecefold_notice_board 1 700 54
+45.6 BSBoardExpectNotice bd_fleecefold 1
+45.8 shot board_hamlets_13_fleecefold_new_notices
+46.2 BSUICuts expect 0 0
+46.8 quit

@@ -1,0 +1,40 @@
+# AI players, ride test: on a road leg longer than the threshold they get on their mounts and get off at the
+# end; parties ride in formation; the galloping player makes those on foot step aside. About 50 seconds.
+# Mounts have no mesh yet: with the debug switch on, a brown box is drawn under everyone in the saddle.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/aiplayers_ride.txt
+1.0 BSAIDebug 1
+1.0 BSAIChatLog 1
+1.1 BSAISpawn 60
+2.0 BSAIPopulation
+# Twelve of those who stand about are sent to a far place: they walk to the road, mount and ride.
+2.2 BSAIRide 12
+2.4 BSAITeleport pl_riftway_gate 500 -200
+2.5 BSLook 75 -26
+2.5 BSAIZoom -12
+9.0 BSAIPopulation
+9.2 shot aiplayers_ride_01_leaving_the_village
+# Further along the road, by the marked cliff edge.
+9.4 BSAITeleportXY 2600 4300
+9.5 BSLook 20 -24
+16.0 shot aiplayers_ride_02_on_the_road
+16.2 BSAIPopulation
+16.4 BSAIStats 0
+# The player gets on the horse east of the square and gallops west along its street, through the people
+# at the fountain: those on foot in its line step aside, and someone may have a word for the mount.
+16.6 BSAITeleportXY -700 0
+16.7 BSAIFace 180
+17.0 BSMount RidingHorse
+18.2 BSDrive 1 0 0 3.6
+20.3 shot aiplayers_ride_03_player_gallops
+22.0 BSWhere
+22.2 BSStop
+23.0 BSDismount
+24.0 BSAIStats 0
+# Where riders arrive: they get off and walk the last steps.
+29.0 BSAITeleport pl_watch_post -600 500
+29.1 BSLook -40 -28
+38.0 shot aiplayers_ride_04_arriving
+38.2 BSAIPopulation
+38.4 BSAIStats 0
+39.0 BSAIChatDump 20
+40.0 quit

@@ -1,0 +1,359 @@
+{
+ "about": "Bodies of their own for the design's people, from the hero lane's wardrobe (assets/characters/hero-pipeline/scripts/make_npc_bodies.py writes this file; do not edit by hand). A person without a row wears the hero's body of their race and sex.",
+ "changed_17_nov_evening": [
+  "npc_wystan: old head; was TownRobeHumanM",
+  "npc_maera: older head; was TownRobeHumanF",
+  "npc_edda: older head; was TownRobeHumanFCream",
+  "npc_granny_tibbet: older head; was TownRobeHumanFCream",
+  "npc_oswin: old head; was TownApronHumanM",
+  "npc_hulma: the orc woman's head with white braids; was TownWomanOrcF"
+ ],
+ "bodies": [
+  {
+   "npc": "npc_alder",
+   "mesh": "/Game/BrokenSky/Characters/TownManHumanM/SK_TownManHumanM.SK_TownManHumanM",
+   "scale": 1.022,
+   "stride": 0.948
+  },
+  {
+   "npc": "npc_bolka",
+   "mesh": "/Game/BrokenSky/Characters/TownApronOrcF/SK_TownApronOrcF.SK_TownApronOrcF",
+   "scale": 1.127,
+   "stride": 1.041
+  },
+  {
+   "npc": "npc_bram",
+   "mesh": "/Game/BrokenSky/Characters/TownManHumanMBlue/SK_TownManHumanMBlue.SK_TownManHumanMBlue",
+   "scale": 1.042,
+   "stride": 0.967
+  },
+  {
+   "npc": "npc_burrok",
+   "mesh": "/Game/BrokenSky/Characters/TownManOrcM/SK_TownManOrcM.SK_TownManOrcM",
+   "scale": 1.144,
+   "stride": 1.062
+  },
+  {
+   "npc": "npc_colm_briarley",
+   "mesh": "/Game/BrokenSky/Characters/TownManHumanM/SK_TownManHumanM.SK_TownManHumanM",
+   "scale": 1.053,
+   "stride": 0.977
+  },
+  {
+   "npc": "npc_corran",
+   "mesh": "/Game/BrokenSky/Characters/ArcherHumanM/SK_ArcherHumanM.SK_ArcherHumanM",
+   "scale": 1.0,
+   "stride": 0.985
+  },
+  {
+   "npc": "npc_court_watchman",
+   "mesh": "/Game/BrokenSky/Characters/TownWardenLightElfM/SK_TownWardenLightElfM.SK_TownWardenLightElfM",
+   "scale": 1.033,
+   "stride": 0.966
+  },
+  {
+   "npc": "npc_dabney",
+   "mesh": "/Game/BrokenSky/Characters/TownManHumanM/SK_TownManHumanM.SK_TownManHumanM",
+   "scale": 1.022,
+   "stride": 0.948
+  },
+  {
+   "npc": "npc_dursh",
+   "mesh": "/Game/BrokenSky/Characters/TownApronOrcM/SK_TownApronOrcM.SK_TownApronOrcM",
+   "scale": 1.088,
+   "stride": 1.045
+  },
+  {
+   "npc": "npc_edda",
+   "mesh": "/Game/BrokenSky/Characters/TownRobeOldHumanFCream/SK_TownRobeOldHumanFCream.SK_TownRobeOldHumanFCream",
+   "scale": 0.977,
+   "stride": 0.915,
+   "changed": "older head; was TownRobeHumanFCream"
+  },
+  {
+   "npc": "npc_gate_guard",
+   "mesh": "/Game/BrokenSky/Characters/LightElfF/SK_LightElfF.SK_LightElfF",
+   "scale": 1.0,
+   "stride": 0.995,
+   "female": true
+  },
+  {
+   "npc": "npc_gorza_lightpurse",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanOrcF/SK_TownWomanOrcF.SK_TownWomanOrcF",
+   "scale": 1.138,
+   "stride": 1.082
+  },
+  {
+   "npc": "npc_granny_tibbet",
+   "mesh": "/Game/BrokenSky/Characters/TownRobeOldHumanFCream/SK_TownRobeOldHumanFCream.SK_TownRobeOldHumanFCream",
+   "scale": 0.918,
+   "stride": 0.86,
+   "changed": "older head; was TownRobeHumanFCream"
+  },
+  {
+   "npc": "npc_grubbek",
+   "mesh": "/Game/BrokenSky/Characters/TownManOrcM/SK_TownManOrcM.SK_TownManOrcM",
+   "scale": 1.122,
+   "stride": 1.041
+  },
+  {
+   "npc": "npc_hegga",
+   "mesh": "/Game/BrokenSky/Characters/TownWardenOrcF/SK_TownWardenOrcF.SK_TownWardenOrcF",
+   "scale": 1.011,
+   "stride": 0.945
+  },
+  {
+   "npc": "npc_hesta",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanHumanF/SK_TownWomanHumanF.SK_TownWomanHumanF",
+   "scale": 1.012,
+   "stride": 0.962
+  },
+  {
+   "npc": "npc_hobb_coyle",
+   "mesh": "/Game/BrokenSky/Characters/TownApronHumanM/SK_TownApronHumanM.SK_TownApronHumanM",
+   "scale": 1.031,
+   "stride": 0.99
+  },
+  {
+   "npc": "npc_hobrek",
+   "mesh": "/Game/BrokenSky/Characters/TownApronOrcM/SK_TownApronOrcM.SK_TownApronOrcM",
+   "scale": 1.164,
+   "stride": 1.118
+  },
+  {
+   "npc": "npc_hulma",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanOldOrcF/SK_TownWomanOldOrcF.SK_TownWomanOldOrcF",
+   "scale": 1.017,
+   "stride": 0.967,
+   "changed": "the orc woman's head with white braids; was TownWomanOrcF"
+  },
+  {
+   "npc": "npc_ilvaine",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanLightElfF/SK_TownWomanLightElfF.SK_TownWomanLightElfF",
+   "scale": 1.071,
+   "stride": 1.018
+  },
+  {
+   "npc": "npc_ilyra",
+   "mesh": "/Game/BrokenSky/Characters/TownRobeDarkElfF/SK_TownRobeDarkElfF.SK_TownRobeDarkElfF",
+   "scale": 1.011,
+   "stride": 0.947
+  },
+  {
+   "npc": "npc_ithren",
+   "mesh": "/Game/BrokenSky/Characters/TownWardenLightElfM/SK_TownWardenLightElfM.SK_TownWardenLightElfM",
+   "scale": 1.033,
+   "stride": 0.966
+  },
+  {
+   "npc": "npc_jhaveth",
+   "mesh": "/Game/BrokenSky/Characters/TownManOldDraconidM/SK_TownManOldDraconidM.SK_TownManOldDraconidM",
+   "scale": 1.024,
+   "stride": 0.95
+  },
+  {
+   "npc": "npc_jory",
+   "mesh": "/Game/BrokenSky/Characters/TownManHumanM/SK_TownManHumanM.SK_TownManHumanM",
+   "scale": 1.053,
+   "stride": 0.977
+  },
+  {
+   "npc": "npc_kazrith",
+   "mesh": "/Game/BrokenSky/Characters/TownRobeDarkElfM/SK_TownRobeDarkElfM.SK_TownRobeDarkElfM",
+   "scale": 1.068,
+   "stride": 1.0
+  },
+  {
+   "npc": "npc_kessith",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanDarkElfF/SK_TownWomanDarkElfF.SK_TownWomanDarkElfF",
+   "scale": 1.047,
+   "stride": 0.996
+  },
+  {
+   "npc": "npc_kiiren",
+   "mesh": "/Game/BrokenSky/Characters/TownManDraconidM/SK_TownManDraconidM.SK_TownManDraconidM",
+   "scale": 0.982,
+   "stride": 0.911
+  },
+  {
+   "npc": "npc_lissane",
+   "mesh": "/Game/BrokenSky/Characters/TownApronLightElfF/SK_TownApronLightElfF.SK_TownApronLightElfF",
+   "scale": 1.071,
+   "stride": 0.99
+  },
+  {
+   "npc": "npc_maelith",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanLightElfF/SK_TownWomanLightElfF.SK_TownWomanLightElfF",
+   "scale": 1.071,
+   "stride": 1.018
+  },
+  {
+   "npc": "npc_maera",
+   "mesh": "/Game/BrokenSky/Characters/TownRobeOldHumanF/SK_TownRobeOldHumanF.SK_TownRobeOldHumanF",
+   "scale": 0.977,
+   "stride": 0.915,
+   "changed": "older head; was TownRobeHumanF"
+  },
+  {
+   "npc": "npc_naethis",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanLightElfF/SK_TownWomanLightElfF.SK_TownWomanLightElfF",
+   "scale": 1.071,
+   "stride": 1.018
+  },
+  {
+   "npc": "npc_nell",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanHumanF/SK_TownWomanHumanF.SK_TownWomanHumanF",
+   "scale": 0.992,
+   "stride": 0.943
+  },
+  {
+   "npc": "npc_orelle",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanLightElfF/SK_TownWomanLightElfF.SK_TownWomanLightElfF",
+   "scale": 1.071,
+   "stride": 1.018
+  },
+  {
+   "npc": "npc_orimel",
+   "mesh": "/Game/BrokenSky/Characters/TownApronLightElfM/SK_TownApronLightElfM.SK_TownApronLightElfM",
+   "scale": 1.044,
+   "stride": 1.003
+  },
+  {
+   "npc": "npc_ossenka",
+   "mesh": "/Game/BrokenSky/Characters/TownApronDraconidF/SK_TownApronDraconidF.SK_TownApronDraconidF",
+   "scale": 1.059,
+   "stride": 0.979
+  },
+  {
+   "npc": "npc_oswin",
+   "mesh": "/Game/BrokenSky/Characters/TownApronOldHumanM/SK_TownApronOldHumanM.SK_TownApronOldHumanM",
+   "scale": 0.991,
+   "stride": 0.952,
+   "changed": "old head; was TownApronHumanM"
+  },
+  {
+   "npc": "npc_road_warden",
+   "mesh": "/Game/BrokenSky/Characters/TownWardenHumanF/SK_TownWardenHumanF.SK_TownWardenHumanF",
+   "scale": 0.935,
+   "stride": 0.874,
+   "female": true
+  },
+  {
+   "npc": "npc_rugan",
+   "mesh": "/Game/BrokenSky/Characters/TownWardenOrcM/SK_TownWardenOrcM.SK_TownWardenOrcM",
+   "scale": 1.076,
+   "stride": 1.006
+  },
+  {
+   "npc": "npc_saavi",
+   "mesh": "/Game/BrokenSky/Characters/TownRobeDraconidF/SK_TownRobeDraconidF.SK_TownRobeDraconidF",
+   "scale": 1.023,
+   "stride": 0.958
+  },
+  {
+   "npc": "npc_saevan",
+   "mesh": "/Game/BrokenSky/Characters/TownManLightElfM/SK_TownManLightElfM.SK_TownManLightElfM",
+   "scale": 1.056,
+   "stride": 0.98
+  },
+  {
+   "npc": "npc_shell_onlooker",
+   "mesh": "/Game/BrokenSky/Characters/TownApronOrcF/SK_TownApronOrcF.SK_TownApronOrcF",
+   "scale": 1.094,
+   "stride": 1.011,
+   "female": true,
+   "race": "orc"
+  },
+  {
+   "npc": "npc_tam_quickley",
+   "mesh": "/Game/BrokenSky/Characters/TownManHumanMBlue/SK_TownManHumanMBlue.SK_TownManHumanMBlue",
+   "scale": 1.002,
+   "stride": 0.93
+  },
+  {
+   "npc": "npc_tamsin",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanHumanF/SK_TownWomanHumanF.SK_TownWomanHumanF",
+   "scale": 1.012,
+   "stride": 0.962
+  },
+  {
+   "npc": "npc_thiira",
+   "mesh": "/Game/BrokenSky/Characters/TownApronDraconidF/SK_TownApronDraconidF.SK_TownApronDraconidF",
+   "scale": 1.059,
+   "stride": 0.979
+  },
+  {
+   "npc": "npc_tobin",
+   "mesh": "/Game/BrokenSky/Characters/TownApronHumanM/SK_TownApronHumanM.SK_TownApronHumanM",
+   "scale": 0.981,
+   "stride": 0.942
+  },
+  {
+   "npc": "npc_uumek",
+   "mesh": "/Game/BrokenSky/Characters/TownManDraconidM/SK_TownManDraconidM.SK_TownManDraconidM",
+   "scale": 1.067,
+   "stride": 0.99
+  },
+  {
+   "npc": "npc_vaarik",
+   "mesh": "/Game/BrokenSky/Characters/TownManDraconidM/SK_TownManDraconidM.SK_TownManDraconidM",
+   "scale": 1.046,
+   "stride": 0.971
+  },
+  {
+   "npc": "npc_vessaly",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanLightElfF/SK_TownWomanLightElfF.SK_TownWomanLightElfF",
+   "scale": 1.071,
+   "stride": 1.018
+  },
+  {
+   "npc": "npc_vethaan",
+   "mesh": "/Game/BrokenSky/Characters/TownWardenDraconidM/SK_TownWardenDraconidM.SK_TownWardenDraconidM",
+   "scale": 1.043,
+   "stride": 0.975
+  },
+  {
+   "npc": "npc_vorzen",
+   "mesh": "/Game/BrokenSky/Characters/TownRobeDarkElfM/SK_TownRobeDarkElfM.SK_TownRobeDarkElfM",
+   "scale": 1.068,
+   "stride": 1.0
+  },
+  {
+   "npc": "npc_vosha",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanOrcF/SK_TownWomanOrcF.SK_TownWomanOrcF",
+   "scale": 1.094,
+   "stride": 1.04
+  },
+  {
+   "npc": "npc_wenna",
+   "mesh": "/Game/BrokenSky/Characters/TownApronHumanF/SK_TownApronHumanF.SK_TownApronHumanF",
+   "scale": 1.012,
+   "stride": 0.935
+  },
+  {
+   "npc": "npc_wystan",
+   "mesh": "/Game/BrokenSky/Characters/TownRobeOldHumanM/SK_TownRobeOldHumanM.SK_TownRobeOldHumanM",
+   "scale": 0.982,
+   "stride": 0.919,
+   "changed": "old head; was TownRobeHumanM"
+  },
+  {
+   "npc": "npc_yrvane",
+   "mesh": "/Game/BrokenSky/Characters/TownRobeDarkElfF/SK_TownRobeDarkElfF.SK_TownRobeDarkElfF",
+   "scale": 1.011,
+   "stride": 0.947
+  },
+  {
+   "npc": "npc_ysren",
+   "mesh": "/Game/BrokenSky/Characters/TownApronLightElfM/SK_TownApronLightElfM.SK_TownApronLightElfM",
+   "scale": 1.002,
+   "stride": 0.962
+  },
+  {
+   "npc": "npc_zhaari",
+   "mesh": "/Game/BrokenSky/Characters/TownWomanDraconidF/SK_TownWomanDraconidF.SK_TownWomanDraconidF",
+   "scale": 1.059,
+   "stride": 1.007
+  }
+ ]
+}

@@ -1,0 +1,508 @@
+#    out: the hero stands at the forest's pentagram.
+# Run: python Tools/run_batch.py --name wall --test demon_wall --zone --timeout 600 --size 1600x900 --keep "BSDemonExpect|BSDemonWall 0|Demon: the net|is thrown|Leap Back|Rune Step|FAIL"
+#! -Extra -BSSaveSlot=Test_demon_wall
+0.50 BSUIScale 1.0
+0.70 BSUIHelpForget 0
+0.90 BSSaveWipe
+1.10 BSCombatClass cl_knight
+1.30 BSCombatLevel 10
+1.40 BSCombatLog 1
+2.10 BSDemonWait 0 0 120
+3.10 BSDemonSet 31 0 0
+3.60 BSDemonGo centre
+9.60 BSDemonGo centre
+10.60 BSDemonUse
+11.60 BSDemonWait 1 0 60
+11.62 BSCombatHealth 999
+11.72 BSDemonExpect inarena 1
+# ---- 1. before the fight
+12.00 BSCombatHealth 999
+12.02 BSDemonGo edge 21 100
+12.30 BSDemonWall 1
+12.40 BSDrive 1 0 0 2.8
+13.50 BSJump
+14.20 BSJump
+15.70 BSDemonWall 0
+15.72 BSDemonExpect wall -1,3
+15.74 BSDemonExpect wallpress 30
+15.76 BSDemonExpect wallback 3
+15.78 BSDemonExpect wallfeet -6,150
+15.80 BSDemonExpect wallnet 0
+15.82 BSDemonExpect inarena 1
+16.02 shot demon_wall_01_before_the_fight
+# ---- 2. in the fight: eight points
+16.32 BSDemonWaitPhase fighting 40
+16.60 BSCombatHealth 999
+16.62 BSDemonGo edge 21 0
+16.90 BSDemonWall 1
+17.00 BSDrive 1 0 0 2.8
+18.10 BSJump
+18.80 BSJump
+20.30 BSDemonWall 0
+20.32 BSDemonExpect wall -1,3
+20.34 BSDemonExpect wallpress 30
+20.36 BSDemonExpect wallback 3
+20.38 BSDemonExpect wallfeet -6,150
+20.40 BSDemonExpect wallnet 0
+20.42 BSDemonExpect inarena 1
+20.70 BSCombatHealth 999
+20.72 BSDemonGo edge 21 45
+21.00 BSDemonWall 1
+21.10 BSDrive 1 0 0 2.8
+22.20 BSJump
+22.90 BSJump
+24.40 BSDemonWall 0
+24.42 BSDemonExpect wall -1,3
+24.44 BSDemonExpect wallpress 30
+24.46 BSDemonExpect wallback 3
+24.48 BSDemonExpect wallfeet -6,150
+24.50 BSDemonExpect wallnet 0
+24.52 BSDemonExpect inarena 1
+24.80 BSCombatHealth 999
+24.82 BSDemonGo edge 21 90
+25.10 BSDemonWall 1
+25.20 BSDrive 1 0 0 2.8
+26.30 BSJump
+27.00 BSJump
+28.50 BSDemonWall 0
+28.52 BSDemonExpect wall -1,3
+28.54 BSDemonExpect wallpress 30
+28.56 BSDemonExpect wallback 3
+28.58 BSDemonExpect wallfeet -6,150
+28.60 BSDemonExpect wallnet 0
+28.62 BSDemonExpect inarena 1
+28.90 BSCombatHealth 999
+28.92 BSDemonGo edge 21 135
+29.20 BSDemonWall 1
+29.30 BSDrive 1 0 0 2.8
+30.40 BSJump
+31.10 BSJump
+32.60 BSDemonWall 0
+32.62 BSDemonExpect wall -1,3
+32.64 BSDemonExpect wallpress 30
+32.66 BSDemonExpect wallback 3
+32.68 BSDemonExpect wallfeet -6,150
+32.70 BSDemonExpect wallnet 0
+32.72 BSDemonExpect inarena 1
+33.00 BSCombatHealth 999
+33.02 BSDemonGo edge 21 180
+33.30 BSDemonWall 1
+33.40 BSDrive 1 0 0 2.8
+34.50 BSJump
+35.20 BSJump
+36.70 BSDemonWall 0
+36.72 BSDemonExpect wall -1,3
+36.74 BSDemonExpect wallpress 30
+36.76 BSDemonExpect wallback 3
+36.78 BSDemonExpect wallfeet -6,150
+36.80 BSDemonExpect wallnet 0
+36.82 BSDemonExpect inarena 1
+37.10 BSCombatHealth 999
+37.12 BSDemonGo edge 21 225
+37.40 BSDemonWall 1
+37.50 BSDrive 1 0 0 2.8
+38.60 BSJump
+39.30 BSJump
+40.80 BSDemonWall 0
+40.82 BSDemonExpect wall -1,3
+40.84 BSDemonExpect wallpress 30
+40.86 BSDemonExpect wallback 3
+40.88 BSDemonExpect wallfeet -6,150
+40.90 BSDemonExpect wallnet 0
+40.92 BSDemonExpect inarena 1
+41.20 BSCombatHealth 999
+41.22 BSDemonGo edge 21 270
+41.50 BSDemonWall 1
+41.60 BSDrive 1 0 0 2.8
+42.70 BSJump
+43.40 BSJump
+44.90 BSDemonWall 0
+44.92 BSDemonExpect wall -1,3
+44.94 BSDemonExpect wallpress 30
+44.96 BSDemonExpect wallback 3
+44.98 BSDemonExpect wallfeet -6,150
+45.00 BSDemonExpect wallnet 0
+45.02 BSDemonExpect inarena 1
+45.30 BSCombatHealth 999
+45.32 BSDemonGo edge 21 315
+45.60 BSDemonWall 1
+45.70 BSDrive 1 0 0 2.8
+46.80 BSJump
+47.50 BSJump
+49.00 BSDemonWall 0
+49.02 BSDemonExpect wall -1,3
+49.04 BSDemonExpect wallpress 30
+49.06 BSDemonExpect wallback 3
+49.08 BSDemonExpect wallfeet -6,150
+49.10 BSDemonExpect wallnet 0
+49.12 BSDemonExpect inarena 1
+49.32 shot demon_wall_02_at_the_edge
+# (two seams of the wall's 96 pieces: 1.875 and 46.875 degrees)
+49.60 BSCombatHealth 999
+49.62 BSDemonGo edge 21 1.875
+49.90 BSDemonWall 1
+50.00 BSDrive 1 0 0 2.8
+51.10 BSJump
+51.80 BSJump
+53.30 BSDemonWall 0
+53.32 BSDemonExpect wall -1,3
+53.34 BSDemonExpect wallpress 30
+53.36 BSDemonExpect wallback 3
+53.38 BSDemonExpect wallfeet -6,150
+53.40 BSDemonExpect wallnet 0
+53.42 BSDemonExpect inarena 1
+53.70 BSCombatHealth 999
+53.72 BSDemonGo edge 21 46.875
+54.00 BSDemonWall 1
+54.10 BSDrive 1 0 0 2.8
+55.20 BSJump
+55.90 BSJump
+57.40 BSDemonWall 0
+57.42 BSDemonExpect wall -1,3
+57.44 BSDemonExpect wallpress 30
+57.46 BSDemonExpect wallback 3
+57.48 BSDemonExpect wallfeet -6,150
+57.50 BSDemonExpect wallnet 0
+57.52 BSDemonExpect inarena 1
+# (at a slant, 55 degrees off straight out, both ways: he slides along it)
+57.80 BSCombatHealth 999
+57.82 BSTeleport -109623 -107018 49530 255.00
+57.92 BSLook 255.00 -15
+58.20 BSDemonWall 1
+58.30 BSDrive 1 0 0 3.2
+59.40 BSJump
+60.10 BSJump
+62.00 BSDemonWall 0
+62.02 BSDemonExpect wall -1,3
+62.04 BSDemonExpect wallpress 30
+62.06 BSDemonExpect wallback 3
+62.08 BSDemonExpect wallfeet -6,150
+62.10 BSDemonExpect wallnet 0
+62.12 BSDemonExpect inarena 1
+62.40 BSCombatHealth 999
+62.42 BSTeleport -106600 -108119 49530 245.00
+62.52 BSLook 245.00 -15
+62.80 BSDemonWall 1
+62.90 BSDrive 1 0 0 3.2
+64.00 BSJump
+64.70 BSJump
+66.60 BSDemonWall 0
+66.62 BSDemonExpect wall -1,3
+66.64 BSDemonExpect wallpress 30
+66.66 BSDemonExpect wallback 3
+66.68 BSDemonExpect wallfeet -6,150
+66.70 BSDemonExpect wallnet 0
+66.72 BSDemonExpect inarena 1
+# (sideways along it while he presses on it)
+67.00 BSCombatHealth 999
+67.02 BSDemonGo edge 21 250
+67.30 BSDemonWall 1
+67.40 BSDrive 1 1 0 3.4
+68.50 BSJump
+69.20 BSJump
+71.30 BSDemonWall 0
+71.32 BSDemonExpect wall -1,3
+71.34 BSDemonExpect wallpress 30
+71.36 BSDemonExpect wallback 3
+71.38 BSDemonExpect wallfeet -6,150
+71.40 BSDemonExpect wallnet 0
+71.42 BSDemonExpect inarena 1
+# (he backs up to it from 22.5 m out: the camera, behind him, stands outside the wall and is not pulled in)
+71.72 BSCombatHealth 999
+71.74 BSDemonGo portal 22.5 160
+72.04 BSLook 340 -15
+73.24 BSDemonWall 1
+73.34 BSDrive -1 0 0 2.4
+76.24 BSDemonWall 0
+76.26 BSDemonExpect wall -1,3
+76.28 BSDemonExpect wallpress 30
+76.30 BSDemonExpect wallback 3
+76.32 BSDemonExpect wallfeet -6,150
+76.34 BSDemonExpect wallnet 0
+76.36 BSDemonExpect inarena 1
+76.38 BSDemonExpect wallcamera 300,1200
+76.58 shot demon_wall_03_back_to_it
+# ---- 3. thrown at it: straight out at three points, 12 m and then 25 m
+76.88 BSCombatHealth 999
+76.90 BSDemonGo edge 22 30
+77.20 BSDemonWall 1
+77.30 BSDemonThrow 1200 1
+78.60 BSDemonThrow 2500 1
+80.00 BSDemonWall 0
+80.02 BSDemonExpect wall -1,3
+80.04 BSDemonExpect wallfeet -6,60
+80.06 BSDemonExpect wallnet 0
+80.08 BSDemonExpect inarena 1
+80.38 BSCombatHealth 999
+80.40 BSDemonGo edge 22 150
+80.70 BSDemonWall 1
+80.80 BSDemonThrow 1200 1
+82.10 BSDemonThrow 2500 1
+83.50 BSDemonWall 0
+83.52 BSDemonExpect wall -1,3
+83.54 BSDemonExpect wallfeet -6,60
+83.56 BSDemonExpect wallnet 0
+83.58 BSDemonExpect inarena 1
+83.88 BSCombatHealth 999
+83.90 BSDemonGo edge 22 270
+84.20 BSDemonWall 1
+84.30 BSDemonThrow 1200 1
+85.60 BSDemonThrow 2500 1
+87.00 BSDemonWall 0
+87.02 BSDemonExpect wall -1,3
+87.04 BSDemonExpect wallfeet -6,60
+87.06 BSDemonExpect wallnet 0
+87.08 BSDemonExpect inarena 1
+# (by the demon's side: the hero waits 22 m out until the demon has come and stomped, then is thrown away from him)
+87.38 BSCombatHealth 999
+87.40 BSDemonGo edge 22 75
+87.60 BSCombatTargetNearest cr_demon 6000
+87.80 BSDemonWall 1
+88.00 BSDemonWaitAbility ab_demon_stomp 90 after
+88.02 BSCombatHealth 999
+88.12 BSDemonThrow 1200
+89.62 BSDemonWall 0
+89.64 BSDemonExpect wall -1,3
+89.66 BSDemonExpect wallfeet -6,60
+89.68 BSDemonExpect wallnet 0
+89.70 BSDemonExpect inarena 1
+89.72 BSDemonExpect walldemon 0,2600
+89.92 shot demon_wall_04_thrown
+# ---- 4. an Archer's Leap Back, his back to the edge: from the ground, then begun in a jump
+90.22 BSCombatClass cl_archer
+90.32 BSCombatLevel 10
+90.42 BSCombatHealth 999
+90.72 BSDemonGo portal 22.5 60
+91.12 BSDemonWall 1
+91.22 BSCombatUse 4
+92.42 BSDemonWall 0
+92.44 BSDemonExpect wall -1,31
+92.46 BSDemonExpect wallfeet -6,60
+92.48 BSDemonExpect wallnet 0
+92.50 BSDemonExpect inarena 1
+92.52 BSCombatExpectFree
+92.72 shot demon_wall_05_leap_from_the_ground
+# (Leap Back is ready again 15 s after it was used)
+107.72 BSCombatHealth 999
+107.74 BSDemonGo portal 22.5 240
+108.14 BSDemonWall 1
+108.24 BSJump
+108.49 BSCombatUse 4
+109.99 BSDemonWall 0
+110.01 BSDemonExpect wall -1,31
+110.03 BSDemonExpect wallfeet -6,150
+110.04 BSDemonExpect wallair 30
+110.05 BSDemonExpect wallnet 0
+110.07 BSDemonExpect inarena 1
+110.09 BSCombatExpectFree
+110.29 shot demon_wall_06_leap_from_a_jump
+# (a Mage's Rune Step, 10 m forwards at once, facing the edge from 21 m: from the ground, then from a jump)
+110.59 BSCombatClass cl_mage
+110.69 BSCombatLevel 10
+110.79 BSCombatTeach sk_rune_step
+110.89 BSCombatHealth 999
+111.19 BSDemonGo edge 21 120
+111.59 BSDemonWall 1
+111.69 BSCombatUse 6
+112.69 BSDemonWall 0
+112.71 BSDemonExpect wall -1,31
+112.73 BSDemonExpect wallfeet -6,60
+112.75 BSDemonExpect wallnet 0
+112.77 BSDemonExpect inarena 1
+112.79 BSCombatExpectFree
+130.79 BSCombatHealth 999
+130.81 BSDemonGo edge 21 330
+131.21 BSDemonWall 1
+131.31 BSJump
+131.56 BSCombatUse 6
+133.06 BSDemonWall 0
+133.08 BSDemonExpect wall -1,31
+133.10 BSDemonExpect wallfeet -6,150
+133.11 BSDemonExpect wallair 30
+133.12 BSDemonExpect wallnet 0
+133.14 BSDemonExpect inarena 1
+133.16 BSCombatExpectFree
+133.36 shot demon_wall_07_rune_step
+# ---- 5. the demon and the wall: he follows a hero who stands pressed on it, strikes him there, and comes away again
+133.66 BSCombatClass cl_knight
+133.76 BSCombatLevel 10
+133.86 BSCombatHealth 999
+134.16 BSDemonGo edge 25 10
+134.36 BSCombatTargetNearest cr_demon 6000
+134.56 BSDemonWall 1
+134.58 BSDemonMark
+134.78 BSDemonWaitAbility ab_demon_stomp 90 after
+134.80 BSCombatHealth 999
+136.80 BSCombatHealth 999
+138.80 BSCombatHealth 999
+140.80 BSCombatHealth 999
+142.80 BSCombatHealth 999
+144.80 BSCombatHealth 999
+145.10 shot demon_wall_08_the_demon_at_the_edge
+145.20 BSDemonWall 0
+145.22 BSDemonExpect walldemon 0,700
+145.24 BSDemonExpect blows attack,1
+145.26 BSDemonExpect wallnet 0
+# (to the far side, 48 m from him: he comes across and stomps there)
+145.56 BSCombatHealth 999
+145.58 BSDemonGo edge 23 190
+145.78 BSDemonWall 1
+145.80 BSDemonMark
+149.80 BSCombatHealth 999
+153.80 BSCombatHealth 999
+157.80 BSCombatHealth 999
+158.00 BSDemonWaitAbility ab_demon_stomp 90 after
+158.02 BSCombatHealth 999
+158.12 BSDemonWall 0
+# (No blow is asked: the wait above fails the test if he does not stomp within 90 s, and he stomps only with a hero
+#  within 5.25 m of his body, so he came across; whether the ring reaches a hero who stands still that far off
+#  depends on where he stops, and in one run of four it did not, 6.96 m from his foot.)
+158.16 BSDemonExpect walldemon 0,2600
+158.18 BSDemonExpect wallnet 0
+# ---- 6. after his fall: on foot, then on a mount
+158.48 BSDemonHealth 0
+158.78 BSDemonWaitPhase gone 40
+159.08 BSDemonChoose 0
+165.08 BSCombatHealth 999
+165.36 BSCombatHealth 999
+165.38 BSDemonGo edge 21 20
+165.66 BSDemonWall 1
+165.76 BSDrive 1 0 0 2.8
+166.86 BSJump
+167.56 BSJump
+169.06 BSDemonWall 0
+169.08 BSDemonExpect wall -1,3
+169.10 BSDemonExpect wallpress 30
+169.12 BSDemonExpect wallback 3
+169.14 BSDemonExpect wallfeet -6,150
+169.16 BSDemonExpect wallnet 0
+169.18 BSDemonExpect inarena 1
+169.46 BSCombatHealth 999
+169.48 BSDemonGo edge 21 215
+169.76 BSDemonWall 1
+169.86 BSDrive 1 0 0 2.8
+170.96 BSJump
+171.66 BSJump
+173.16 BSDemonWall 0
+173.18 BSDemonExpect wall -1,3
+173.20 BSDemonExpect wallpress 30
+173.22 BSDemonExpect wallback 3
+173.24 BSDemonExpect wallfeet -6,150
+173.26 BSDemonExpect wallnet 0
+173.28 BSDemonExpect inarena 1
+173.58 BSMount
+177.58 BSCombatExpectMount 1
+177.86 BSCombatHealth 999
+177.88 BSDemonGo edge 19.5 65
+178.16 BSDemonWall 1
+178.26 BSDrive 1 0 0 3.2
+179.36 BSJump
+180.06 BSJump
+181.96 BSDemonWall 0
+181.98 BSDemonExpect wall -1,3
+182.00 BSDemonExpect wallpress 30
+182.02 BSDemonExpect wallback 3
+182.04 BSDemonExpect wallfeet -6,260
+182.06 BSDemonExpect wallnet 0
+182.08 BSDemonExpect inarena 1
+182.36 BSCombatHealth 999
+182.38 BSDemonGo edge 19.5 185
+182.66 BSDemonWall 1
+182.76 BSDrive 1 0 0 3.2
+183.86 BSJump
+184.56 BSJump
+186.46 BSDemonWall 0
+186.48 BSDemonExpect wall -1,3
+186.50 BSDemonExpect wallpress 30
+186.52 BSDemonExpect wallback 3
+186.54 BSDemonExpect wallfeet -6,260
+186.56 BSDemonExpect wallnet 0
+186.58 BSDemonExpect inarena 1
+186.86 BSCombatHealth 999
+186.88 BSDemonGo edge 19.5 305
+187.16 BSDemonWall 1
+187.26 BSDrive 1 0 0 3.2
+188.36 BSJump
+189.06 BSJump
+190.96 BSDemonWall 0
+190.98 BSDemonExpect wall -1,3
+191.00 BSDemonExpect wallpress 30
+191.02 BSDemonExpect wallback 3
+191.04 BSDemonExpect wallfeet -6,260
+191.06 BSDemonExpect wallnet 0
+191.08 BSDemonExpect inarena 1
+191.28 shot demon_wall_09_on_a_mount
+191.58 BSDismount
+# ---- 7. at a slant: the side of his body meets the wall first (the leap's and the step's path, 60 degrees off straight
+#    out). A Leap Back from 22.5 m on the bearing 200 degrees, facing 80 (his back to 260), and a Rune Step from 21 m on
+#    the bearing 60 degrees, facing 120. The dash knows the wall's inner faces as numbers (the dash fence) and stops
+#    with his side 1 cm short of the face it goes toward, so his edge stays inside the 2560 cm ring and is not pushed
+#    back (before, the Leap Back put his side 10.7 cm in and was pushed back 12 cm, his feet 82 cm up).
+191.88 BSCombatClass cl_archer
+191.98 BSCombatLevel 10
+192.08 BSCombatHealth 999
+192.18 BSTeleport -109764 -107070 49530 80
+192.78 BSDemonWall 1
+192.88 BSCombatUse 4
+194.38 BSDemonWall 0
+194.40 BSDemonExpect wall 0,60
+194.42 BSDemonExpect wallfeet -6,60
+194.44 BSDemonExpect wallnet 0
+194.46 BSDemonExpect inarena 1
+194.48 BSCombatExpectFree
+194.68 shot demon_wall_10_leap_at_a_slant
+194.98 BSCombatClass cl_mage
+195.08 BSCombatLevel 10
+195.18 BSCombatTeach sk_rune_step
+195.28 BSCombatHealth 999
+195.38 BSTeleport -106600 -104481 49530 120
+195.98 BSDemonWall 1
+196.08 BSCombatUse 6
+197.08 BSDemonWall 0
+197.10 BSDemonExpect wall 0,60
+197.12 BSDemonExpect wallfeet -6,60
+197.14 BSDemonExpect wallnet 0
+197.16 BSDemonExpect inarena 1
+197.18 BSCombatExpectFree
+197.38 shot demon_wall_11_rune_step_at_a_slant
+# (along a piece of the wall: the Archer 3 cm off the face of the piece at 30 degrees, his back along the wall toward
+#  the next piece. The Leap Back goes about 113 cm, until his side is 1 cm from the next piece's face. Leap Back is
+#  ready again 15 s after it was used)
+208.38 BSCombatClass cl_archer
+208.48 BSCombatLevel 10
+208.58 BSCombatHealth 999
+208.68 BSTeleport -105469.7 -105041.2 49530 300
+209.28 BSDemonWall 1
+209.38 BSCombatUse 4
+210.88 BSDemonWall 0
+210.90 BSDemonExpect wall 0,60
+210.92 BSDemonExpect wallfeet -6,60
+210.94 BSDemonExpect wallnet 0
+210.96 BSDemonExpect inarena 1
+210.98 BSCombatExpectFree
+211.18 shot demon_wall_12_leap_along_the_wall
+# (from a corner: the Mage 3 cm inside the corner where the pieces at 26.25 and 30 degrees meet (28.125 degrees),
+#  facing 119, 1 degree into the face of the piece at 30. The Rune Step goes about 115 cm, until his side is 1 cm from
+#  that face. Rune Step is ready again 18 s after it was used)
+214.58 BSCombatClass cl_mage
+214.68 BSCombatLevel 10
+214.78 BSCombatTeach sk_rune_step
+214.88 BSCombatHealth 999
+214.98 BSTeleport -105428.5 -105112.6 49530 119
+215.58 BSDemonWall 1
+215.68 BSCombatUse 6
+216.68 BSDemonWall 0
+216.70 BSDemonExpect wall 0,60
+216.72 BSDemonExpect wallfeet -6,60
+216.74 BSDemonExpect wallnet 0
+216.76 BSDemonExpect inarena 1
+216.78 BSCombatExpectFree
+216.98 shot demon_wall_13_rune_step_from_a_corner
+# (the way back in the middle is the way out)
+224.58 BSDemonGo portal 0
+225.38 BSDemonExpect prompt Return
+225.58 BSDemonUse
+226.18 BSDemonWait 1 1 60
+226.38 BSDemonExpect where pentagram
+226.40 BSDemonExpect wallnet 0
+227.40 quit

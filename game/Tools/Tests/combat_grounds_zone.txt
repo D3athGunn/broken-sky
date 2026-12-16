@@ -1,0 +1,60 @@
+# Combat, the new grounds on the zone: the Wyrmling Shelf, Brasscrest's Perch, the Pass Rocks, the Lantern Wood's
+# south side, the Strider Ground and the Grounded Rock, each visited by a level 10 knight who stands outside it
+# (hostile kinds notice him from half their distance), with a fixed camera at the nearest creature of the ground's
+# kind: once near it and once from further off and higher, so that its neighbours show. At the end one line for
+# every camp of the zone (BSCombatGrounds): how many live there, between which heights, how many homes were moved
+# off deep water, steep ground or a drop.
+# L_Zone is built on the machine and is not in Git: copy the main checkout's before the run.
+# Run: python Tools/run_batch.py --name grounds --test combat_grounds_zone --zone --timeout 900 --keep "BSCombatGrounds|BSAITeleport|covers the ground|Creatures:|BSCombatExpect"
+# Expect: a BSCombatGrounds line for each of the 18 camps; for the six grounds visited "N homes looked at on the
+# ground" equals how many live there. "BSCombatExpectDead 0: yes". No error lines.
+2.0 BSCombatLog 1
+2.2 BSCombatClass cl_knight
+2.3 BSCombatLevel 10
+2.4 BSAIZoom -10
+
+# The Wyrmling Shelf: eight Cliff Wyrmlings in pairs, 45 m round. He stands 15 m outside it, on the Rimside side.
+3.0 BSAITeleportXY -45600 38400
+14.0 BSCombatWatch cr_cliff_wyrmling 800 40 -12
+14.6 shot combat_grounds_01_a_pair_on_the_shelf
+14.8 BSCombatWatch cr_cliff_wyrmling 4200 20 -32
+15.4 shot combat_grounds_02_the_shelf
+
+# Brasscrest's Perch: Old Brasscrest and three wyrmlings, 15 m round. He stands 28 m west of it.
+16.0 BSAITeleportXY -22300 30500
+26.0 BSCombatWatch cr_old_brasscrest 1000 40 -12
+26.6 shot combat_grounds_03_old_brasscrest
+26.8 BSCombatWatch cr_old_brasscrest 2600 200 -30
+27.4 shot combat_grounds_04_the_perch
+
+# The Pass Rocks: five Shade Lizards lying still, 18 m round. He stands 26 m west of them.
+28.0 BSAITeleportXY -13900 16400
+38.0 BSCombatWatch cr_shade_lizard 700 40 -12
+38.6 shot combat_grounds_05_a_shade_lizard
+38.8 BSCombatWatch cr_shade_lizard 2600 20 -32
+39.4 shot combat_grounds_06_the_pass_rocks
+
+# The Lantern Wood's low south side: six Shade Lizards, 30 m round. He stands 40 m west of them.
+40.0 BSAITeleportXY 36750 -2500
+51.0 BSCombatWatch cr_shade_lizard 700 40 -12
+51.6 shot combat_grounds_07_a_lizard_in_the_wood
+51.8 BSCombatWatch cr_shade_lizard 3000 20 -32
+52.4 shot combat_grounds_08_the_wood
+
+# The Strider Ground: three Wild Rift Striders, 60 m round. He stands in its middle: they mind nobody.
+53.0 BSAITeleportXY -40000 8750
+64.0 BSCombatWatch cr_wild_rift_strider 1000 40 -10
+64.6 shot combat_grounds_09_a_wild_rift_strider
+64.8 BSCombatWatch cr_wild_rift_strider 4500 20 -30
+65.4 shot combat_grounds_10_the_strider_ground
+
+# The Grounded Rock: Cragback. He stands 30 m west of him (Cragback rumbles at 18 m).
+66.0 BSAITeleportXY -36750 15000
+76.0 BSCombatWatch cr_cragback 1300 40 -10
+76.6 shot combat_grounds_11_cragback
+76.8 BSCombatWatch cr_cragback 3500 200 -28
+77.4 shot combat_grounds_12_the_grounded_rock
+78.0 BSCombatWatchOff
+78.4 BSCombatGrounds
+79.0 BSCombatExpectDead 0
+80.0 quit

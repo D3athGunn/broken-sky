@@ -1,0 +1,110 @@
+0.5 BSUIScale 1.0
+1.0 BSFences 1
+# 1. straight in over the south rail
+3.00 BSTeleport -122800 48955 1500 -90
+4.60 BSLook -90 -12
+5.00 BSJumpWatch 2.2
+5.05 BSDrive 1 0 0 1.5
+5.33 BSJump
+5.62 shot fence_jump_01_over_the_rail
+7.40 BSJumpExpect y under 48575 1 0
+# 2. in at 60 degrees to the rail
+8.00 BSTeleport -123115 48911 1500 -60
+9.60 BSLook -60 -12
+10.00 BSJumpWatch 2.2
+10.05 BSDrive 1 0 0 1.5
+10.33 BSJump
+12.40 BSJumpExpect y under 48575 1 0
+# 3. in at 60 degrees from the other side
+13.00 BSTeleport -122485 48911 1500 -120
+14.60 BSLook -120 -12
+15.00 BSJumpWatch 2.2
+15.05 BSDrive 1 0 0 1.5
+15.33 BSJump
+17.40 BSJumpExpect y under 48575 1 0
+# 4. in at 45 degrees
+18.00 BSTeleport -123733 48858 1500 -45
+19.60 BSLook -45 -12
+20.00 BSJumpWatch 2.2
+20.05 BSDrive 1 0 0 1.5
+20.33 BSJump
+20.62 shot fence_jump_04_over_the_rail
+22.40 BSJumpExpect y under 48575 1 0
+# 5. in at 45 degrees from the other side
+23.00 BSTeleport -121867 48858 1500 -135
+24.60 BSLook -135 -12
+25.00 BSJumpWatch 2.2
+25.05 BSDrive 1 0 0 1.5
+25.33 BSJump
+27.40 BSJumpExpect y under 48575 1 0
+# 6. straight out over the south rail
+28.00 BSTeleport -122800 48295 1500 90
+29.60 BSLook 90 -12
+30.00 BSJumpWatch 2.2
+30.05 BSDrive 1 0 0 1.5
+30.33 BSJump
+32.40 BSJumpExpect y over 48675 1 0
+# 7. out at 60 degrees
+33.00 BSTeleport -123465 48339 1500 60
+34.60 BSLook 60 -12
+35.00 BSJumpWatch 2.2
+35.05 BSDrive 1 0 0 1.5
+35.33 BSJump
+37.40 BSJumpExpect y over 48675 1 0
+# 8. over a post of the south rail
+38.00 BSTeleport -123050 48955 1500 -90
+39.60 BSLook -90 -12
+40.00 BSJumpWatch 2.2
+40.05 BSDrive 1 0 0 1.5
+40.33 BSJump
+40.62 shot fence_jump_08_over_the_rail
+42.40 BSJumpExpect y under 48575 1 0
+# 9. in over the west rail
+43.00 BSTeleport -124780 48100 1500 0
+44.60 BSLook 0 -12
+45.00 BSJumpWatch 2.2
+45.05 BSDrive 1 0 0 1.5
+45.33 BSJump
+47.40 BSJumpExpect x over -124400 1 0
+# 10. in over the east rail
+48.00 BSTeleport -121220 48350 1500 180
+49.60 BSLook 180 -12
+50.00 BSJumpWatch 2.2
+50.05 BSDrive 1 0 0 1.5
+50.33 BSJump
+52.40 BSJumpExpect x under -121600 1 0
+# on a mount: straight in over the south rail
+53.00 BSTeleport -122800 49145 1500 -90
+54.40 BSMount RidingHorse
+56.60 BSLook -90 -12
+57.00 BSJumpWatch 2.4
+57.05 BSDrive 1 0 0 1.6
+57.45 BSJump
+59.60 BSJumpExpect y under 48575 1 0
+# on a mount: straight out over the south rail
+60.40 BSTeleport -122800 48105 1500 90
+61.80 BSLook 90 -12
+64.00 BSLook 90 -12
+64.40 BSJumpWatch 2.4
+64.45 BSDrive 1 0 0 1.6
+64.85 BSJump
+67.00 BSJumpExpect y over 48675 1 0
+67.80 BSDismount
+# A fence still stops one who only walks at it: from outside the south rail, with no jump.
+70.00 BSTeleport -122800 48955 1500 -90
+71.60 BSLook -90 -12
+72.00 BSJumpWatch 2.2
+72.05 BSDrive 1 0 0 1.5
+74.40 BSFenceExpectBlocked y under 48575
+# ... and after a jump over it: he jumps in, turns round and walks back at the rail from inside.
+75.00 BSTeleport -122800 48955 1500 -90
+76.60 BSLook -90 -12
+77.00 BSJumpWatch 2.2
+77.05 BSDrive 1 0 0 1.5
+77.33 BSJump
+79.40 BSJumpExpect y under 48575 1 0
+79.60 BSLook 90 -12
+80.00 BSJumpWatch 2.2
+80.05 BSDrive 1 0 0 1.5
+82.40 BSFenceExpectBlocked y over 48675
+83.40 quit

@@ -1,0 +1,120 @@
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+# A. Found a guild.
+1.5 BSAIGuild
+2.0 BSQuestStart a_banner_to_stand_under
+2.3 BSQuestGoto ob_guild_ledger 1 80 166
+5.0 shot quests_guild_ledger_01_at_the_ledger
+5.4 BSUIKey F
+6.4 BSUIExpect guild open
+6.5 BSUIExpect guildrows 10
+6.6 BSUIExpect heroguild none
+6.8 shot quests_guild_ledger_02_the_window
+7.2 BSUIClick guild 0.37 0.83
+7.8 BSUIExpect guildfocus yes
+8.0 BSUIType Ab
+8.4 BSUIKey Enter
+8.8 BSUIExpect guilderror yes
+8.9 BSUIExpect heroguild none
+9.0 shot quests_guild_ledger_03_a_short_name_refused
+9.4 BSUIKey BackSpace
+9.6 BSUIKey BackSpace
+9.9 BSUIType "five hands"
+10.3 BSUIExpect guildname Five_Hands
+10.5 BSUIKey Enter
+10.9 BSUIExpect guilderror yes
+11.0 BSUIExpect heroguild none
+11.2 BSUIKey BackSpace
+11.3 BSUIKey BackSpace
+11.4 BSUIKey BackSpace
+11.5 BSUIKey BackSpace
+11.6 BSUIKey BackSpace
+11.7 BSUIKey BackSpace
+11.8 BSUIKey BackSpace
+11.9 BSUIKey BackSpace
+12.0 BSUIKey BackSpace
+12.1 BSUIKey BackSpace
+12.4 BSUIExpect guildname none
+12.6 BSUIType "moss lantern"
+13.0 BSUIExpect guildname Moss_Lantern
+13.2 shot quests_guild_ledger_04_a_name_typed
+13.6 BSUIClick guild 0.86 0.83
+14.2 BSUIExpect heroguild Moss_Lantern
+14.3 BSQuestExpectCount a_banner_to_stand_under o1 1
+14.4 BSQuestExpect a_banner_to_stand_under ready
+14.5 BSUIExpect guildfocus no
+14.8 shot quests_guild_ledger_05_founded
+15.4 BSUIKey Escape
+16.0 BSUIExpect guild closed
+# B. Sign under one of the ten: the second row, then Join.
+16.5 BSAIGuild
+16.7 BSQuestReset
+17.0 BSQuestStart a_banner_to_stand_under
+17.3 BSQuestGoto ob_guild_ledger 1 80 166
+20.0 BSUIKey F
+21.0 BSUIExpect guild open
+21.2 BSUIClick guild 0.5 0.25
+21.8 BSUIExpect guildchosen Sixth_Chair_Regulars
+22.0 shot quests_guild_ledger_06_a_guild_chosen
+22.4 BSUIClick guild 0.5 0.747
+23.0 BSUIExpect heroguild Sixth_Chair_Regulars
+23.1 BSQuestExpectCount a_banner_to_stand_under o1 1
+23.2 BSQuestExpect a_banner_to_stand_under ready
+23.6 shot quests_guild_ledger_07_joined
+24.0 BSUIClick guild 0.5 0.93
+24.6 BSUIExpect guild closed
+# C. In a guild already (an invitation accepted on the road): the quest's step counts as it is taken; F opens the book.
+25.0 BSQuestReset
+25.2 BSAIGuild "Five Hands"
+25.5 BSQuestStart a_banner_to_stand_under
+25.6 BSQuestExpectCount a_banner_to_stand_under o1 1
+25.8 BSQuestGoto ob_guild_ledger 1 80 166
+28.5 BSUIKey F
+29.5 BSQuestExpectCount a_banner_to_stand_under o1 1
+29.6 BSUIExpect guild open
+29.8 shot quests_guild_ledger_08_in_a_guild_already
+30.2 BSUIKey Escape
+30.8 BSUIExpect guild closed
+# D. With no quest and no guild the ledger opens all the same, and says where the quest is; nobody signs.
+31.0 BSQuestReset
+31.2 BSAIGuild
+31.5 BSQuestGoto ob_guild_ledger 1 80 166
+34.0 BSUIKey F
+35.0 BSUIExpect guild open
+35.1 BSUIExpect heroguild none
+35.2 BSGuildExpect mayjoin no
+35.3 BSGuildExpect gate A_Banner_to_Stand_Under
+35.4 BSUIClick guild 0.5 0.25
+35.8 BSUIClick guild 0.5 0.747
+36.2 BSUIExpect heroguild none
+36.3 BSUIExpect guilderror yes
+36.4 BSUIKey Escape
+36.8 BSUIExpect guild closed
+36.9 BSQuestStart a_banner_to_stand_under
+# E. What closes it and what the keys do: Escape leaves the field first and closes the window second; a reset with
+# the window open closes it; walking away with the field in use closes it and gives the keys back.
+37.0 BSUIKey F
+38.0 BSUIExpect guild open
+38.2 BSUIClick guild 0.37 0.83
+38.8 BSUIExpect guildfocus yes
+39.0 BSUIType "w"
+39.4 BSUIExpect guildname W
+39.6 BSUIKey Escape
+40.0 BSUIExpect guildfocus no
+40.1 BSUIExpect guild open
+40.3 BSUIKey Escape
+40.9 BSUIExpect guild closed
+41.2 BSUIKey F
+42.2 BSUIExpect guild open
+42.4 BSQuestReset
+43.0 BSUIExpect guild closed
+43.2 BSQuestStart a_banner_to_stand_under
+43.4 BSQuestGoto ob_guild_ledger 1 80 166
+45.5 BSUIKey F
+46.5 BSUIExpect guild open
+46.7 BSUIClick guild 0.37 0.83
+47.3 BSUIExpect guildfocus yes
+47.5 BSQuestGoto ob_sixth_chair 1 200 0
+49.5 BSUIExpect guild closed
+49.6 BSUIExpect guildfocus no
+50.0 quit

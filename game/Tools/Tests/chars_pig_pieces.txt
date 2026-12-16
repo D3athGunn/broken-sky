@@ -1,0 +1,223 @@
+# chars-update-001: each War Pig in one piece alone (Ord2, Med1, Uni1), near the edges a neighbour would cover.
+# Written by Tools/Heroes/make_chars_tests.py --pieces: change that, not this file.
+# Run (one window, about three minutes): python Tools/run_batch.py --name chars_pig_pieces --test chars_pig_pieces
+#      --zone --size 1920x1080 --timeout 600 --keep "rror|NOT DRAWN|BSWornParts"
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+1.00 BSDev goto -60000 34500 180
+4.00 BSWhere
+5.00 BSNpcClear
+# ---- WarPigMan
+8.00 BSBody warpig m
+8.10 BSGear unarmed 0
+8.20 BSBagUnequip chest
+8.25 BSBagUnequip hands
+8.30 BSBagUnequip legs
+8.35 BSBagUnequip feet
+8.40 BSBagUnequip back
+8.45 BSWornParts 5 0
+8.50 BSWorn it_fieldhands_shirt 1
+8.60 BSSwayCam 0 120 101 101
+9.60 BSWornParts 4 1
+10.60 BSSwayCam 0 120 101 101
+11.30 shot chars_pig_pieces_WarPigMan_Ord2_chest_waist_front
+11.40 BSSwayCam 90 120 101 101
+12.10 shot chars_pig_pieces_WarPigMan_Ord2_chest_waist_side
+12.20 BSWorn it_fieldhands_shirt 0
+12.30 BSWorn it_fieldhands_gloves 1
+12.40 BSSwayCam 20 110 92 92
+13.40 BSWornParts 4 1
+14.40 BSSwayCam 20 110 92 92
+15.10 shot chars_pig_pieces_WarPigMan_Ord2_hands_cuff_front
+15.20 BSSwayCam 90 110 92 92
+15.90 shot chars_pig_pieces_WarPigMan_Ord2_hands_cuff_side
+16.00 BSWorn it_fieldhands_gloves 0
+16.10 BSWorn it_fieldhands_trousers 1
+16.20 BSSwayCam 0 120 101 101
+17.20 BSWornParts 5 1
+18.20 BSSwayCam 0 120 101 101
+18.90 shot chars_pig_pieces_WarPigMan_Ord2_legs_waist_front
+19.00 BSSwayCam 90 110 19 19
+19.70 shot chars_pig_pieces_WarPigMan_Ord2_legs_ankle_side
+19.80 BSWorn it_fieldhands_trousers 0
+19.90 BSWorn it_fieldhands_boots 1
+20.00 BSSwayCam 0 110 33 33
+21.00 BSWornParts 4 1
+22.00 BSSwayCam 0 110 33 33
+22.70 shot chars_pig_pieces_WarPigMan_Ord2_feet_boot_top_front
+22.80 BSSwayCam 90 110 33 33
+23.50 shot chars_pig_pieces_WarPigMan_Ord2_feet_boot_top_side
+23.60 BSWorn it_fieldhands_boots 0
+23.70 BSWorn it_wallwalk_breastplate 1
+23.80 BSSwayCam 0 120 101 101
+24.80 BSWornParts 4 1
+25.80 BSSwayCam 0 120 101 101
+26.50 shot chars_pig_pieces_WarPigMan_Med1_chest_waist_front
+26.60 BSSwayCam 90 120 101 101
+27.30 shot chars_pig_pieces_WarPigMan_Med1_chest_waist_side
+27.40 BSWorn it_wallwalk_breastplate 0
+27.50 BSWorn it_wallwalk_gauntlets 1
+27.60 BSSwayCam 20 110 92 92
+28.60 BSWornParts 4 1
+29.60 BSSwayCam 20 110 92 92
+30.30 shot chars_pig_pieces_WarPigMan_Med1_hands_cuff_front
+30.40 BSSwayCam 90 110 92 92
+31.10 shot chars_pig_pieces_WarPigMan_Med1_hands_cuff_side
+31.20 BSWorn it_wallwalk_gauntlets 0
+31.30 BSWorn it_wallwalk_legguards 1
+31.40 BSSwayCam 0 120 101 101
+32.40 BSWornParts 5 1
+33.40 BSSwayCam 0 120 101 101
+34.10 shot chars_pig_pieces_WarPigMan_Med1_legs_waist_front
+34.20 BSSwayCam 90 110 19 19
+34.90 shot chars_pig_pieces_WarPigMan_Med1_legs_ankle_side
+35.00 BSWorn it_wallwalk_legguards 0
+35.10 BSWorn it_wallwalk_boots 1
+35.20 BSSwayCam 0 110 33 33
+36.20 BSWornParts 4 1
+37.20 BSSwayCam 0 110 33 33
+37.90 shot chars_pig_pieces_WarPigMan_Med1_feet_boot_top_front
+38.00 BSSwayCam 90 110 33 33
+38.70 shot chars_pig_pieces_WarPigMan_Med1_feet_boot_top_side
+38.80 BSWorn it_wallwalk_boots 0
+38.90 BSWorn it_nightvane_cuirass 1
+39.00 BSSwayCam 0 120 101 101
+40.00 BSWornParts 4 1
+41.00 BSSwayCam 0 120 101 101
+41.70 shot chars_pig_pieces_WarPigMan_Uni1_chest_waist_front
+41.80 BSSwayCam 90 120 101 101
+42.50 shot chars_pig_pieces_WarPigMan_Uni1_chest_waist_side
+42.60 BSWorn it_nightvane_cuirass 0
+42.70 BSWorn it_nightvane_gauntlets 1
+42.80 BSSwayCam 20 110 92 92
+43.80 BSWornParts 4 1
+44.80 BSSwayCam 20 110 92 92
+45.50 shot chars_pig_pieces_WarPigMan_Uni1_hands_cuff_front
+45.60 BSSwayCam 90 110 92 92
+46.30 shot chars_pig_pieces_WarPigMan_Uni1_hands_cuff_side
+46.40 BSWorn it_nightvane_gauntlets 0
+46.50 BSWorn it_nightvane_legguards 1
+46.60 BSSwayCam 0 120 101 101
+47.60 BSWornParts 5 1
+48.60 BSSwayCam 0 120 101 101
+49.30 shot chars_pig_pieces_WarPigMan_Uni1_legs_waist_front
+49.40 BSSwayCam 90 110 19 19
+50.10 shot chars_pig_pieces_WarPigMan_Uni1_legs_ankle_side
+50.20 BSWorn it_nightvane_legguards 0
+50.30 BSWorn it_nightvane_boots 1
+50.40 BSSwayCam 0 110 33 33
+51.40 BSWornParts 4 1
+52.40 BSSwayCam 0 110 33 33
+53.10 shot chars_pig_pieces_WarPigMan_Uni1_feet_boot_top_front
+53.20 BSSwayCam 90 110 33 33
+53.90 shot chars_pig_pieces_WarPigMan_Uni1_feet_boot_top_side
+54.00 BSWorn it_nightvane_boots 0
+# ---- WarPigWoman
+54.10 BSBody warpig f
+54.20 BSGear unarmed 0
+54.30 BSBagUnequip chest
+54.35 BSBagUnequip hands
+54.40 BSBagUnequip legs
+54.45 BSBagUnequip feet
+54.50 BSBagUnequip back
+54.55 BSWornParts 5 0
+54.60 BSWorn it_fieldhands_shirt 1
+54.70 BSSwayCam 0 120 99 99
+55.70 BSWornParts 4 1
+56.70 BSSwayCam 0 120 99 99
+57.40 shot chars_pig_pieces_WarPigWoman_Ord2_chest_waist_front
+57.50 BSSwayCam 90 120 99 99
+58.20 shot chars_pig_pieces_WarPigWoman_Ord2_chest_waist_side
+58.30 BSWorn it_fieldhands_shirt 0
+58.40 BSWorn it_fieldhands_gloves 1
+58.50 BSSwayCam 20 110 90 90
+59.50 BSWornParts 4 1
+60.50 BSSwayCam 20 110 90 90
+61.20 shot chars_pig_pieces_WarPigWoman_Ord2_hands_cuff_front
+61.30 BSSwayCam 90 110 90 90
+62.00 shot chars_pig_pieces_WarPigWoman_Ord2_hands_cuff_side
+62.10 BSWorn it_fieldhands_gloves 0
+62.20 BSWorn it_fieldhands_trousers 1
+62.30 BSSwayCam 0 120 99 99
+63.30 BSWornParts 5 1
+64.30 BSSwayCam 0 120 99 99
+65.00 shot chars_pig_pieces_WarPigWoman_Ord2_legs_waist_front
+65.10 BSSwayCam 90 110 19 19
+65.80 shot chars_pig_pieces_WarPigWoman_Ord2_legs_ankle_side
+65.90 BSWorn it_fieldhands_trousers 0
+66.00 BSWorn it_fieldhands_boots 1
+66.10 BSSwayCam 0 110 32 32
+67.10 BSWornParts 4 1
+68.10 BSSwayCam 0 110 32 32
+68.80 shot chars_pig_pieces_WarPigWoman_Ord2_feet_boot_top_front
+68.90 BSSwayCam 90 110 32 32
+69.60 shot chars_pig_pieces_WarPigWoman_Ord2_feet_boot_top_side
+69.70 BSWorn it_fieldhands_boots 0
+69.80 BSWorn it_wallwalk_breastplate 1
+69.90 BSSwayCam 0 120 99 99
+70.90 BSWornParts 4 1
+71.90 BSSwayCam 0 120 99 99
+72.60 shot chars_pig_pieces_WarPigWoman_Med1_chest_waist_front
+72.70 BSSwayCam 90 120 99 99
+73.40 shot chars_pig_pieces_WarPigWoman_Med1_chest_waist_side
+73.50 BSWorn it_wallwalk_breastplate 0
+73.60 BSWorn it_wallwalk_gauntlets 1
+73.70 BSSwayCam 20 110 90 90
+74.70 BSWornParts 4 1
+75.70 BSSwayCam 20 110 90 90
+76.40 shot chars_pig_pieces_WarPigWoman_Med1_hands_cuff_front
+76.50 BSSwayCam 90 110 90 90
+77.20 shot chars_pig_pieces_WarPigWoman_Med1_hands_cuff_side
+77.30 BSWorn it_wallwalk_gauntlets 0
+77.40 BSWorn it_wallwalk_legguards 1
+77.50 BSSwayCam 0 120 99 99
+78.50 BSWornParts 5 1
+79.50 BSSwayCam 0 120 99 99
+80.20 shot chars_pig_pieces_WarPigWoman_Med1_legs_waist_front
+80.30 BSSwayCam 90 110 19 19
+81.00 shot chars_pig_pieces_WarPigWoman_Med1_legs_ankle_side
+81.10 BSWorn it_wallwalk_legguards 0
+81.20 BSWorn it_wallwalk_boots 1
+81.30 BSSwayCam 0 110 32 32
+82.30 BSWornParts 4 1
+83.30 BSSwayCam 0 110 32 32
+84.00 shot chars_pig_pieces_WarPigWoman_Med1_feet_boot_top_front
+84.10 BSSwayCam 90 110 32 32
+84.80 shot chars_pig_pieces_WarPigWoman_Med1_feet_boot_top_side
+84.90 BSWorn it_wallwalk_boots 0
+85.00 BSWorn it_nightvane_cuirass 1
+85.10 BSSwayCam 0 120 99 99
+86.10 BSWornParts 4 1
+87.10 BSSwayCam 0 120 99 99
+87.80 shot chars_pig_pieces_WarPigWoman_Uni1_chest_waist_front
+87.90 BSSwayCam 90 120 99 99
+88.60 shot chars_pig_pieces_WarPigWoman_Uni1_chest_waist_side
+88.70 BSWorn it_nightvane_cuirass 0
+88.80 BSWorn it_nightvane_gauntlets 1
+88.90 BSSwayCam 20 110 90 90
+89.90 BSWornParts 4 1
+90.90 BSSwayCam 20 110 90 90
+91.60 shot chars_pig_pieces_WarPigWoman_Uni1_hands_cuff_front
+91.70 BSSwayCam 90 110 90 90
+92.40 shot chars_pig_pieces_WarPigWoman_Uni1_hands_cuff_side
+92.50 BSWorn it_nightvane_gauntlets 0
+92.60 BSWorn it_nightvane_legguards 1
+92.70 BSSwayCam 0 120 99 99
+93.70 BSWornParts 5 1
+94.70 BSSwayCam 0 120 99 99
+95.40 shot chars_pig_pieces_WarPigWoman_Uni1_legs_waist_front
+95.50 BSSwayCam 90 110 19 19
+96.20 shot chars_pig_pieces_WarPigWoman_Uni1_legs_ankle_side
+96.30 BSWorn it_nightvane_legguards 0
+96.40 BSWorn it_nightvane_boots 1
+96.50 BSSwayCam 0 110 32 32
+97.50 BSWornParts 4 1
+98.50 BSSwayCam 0 110 32 32
+99.20 shot chars_pig_pieces_WarPigWoman_Uni1_feet_boot_top_front
+99.30 BSSwayCam 90 110 32 32
+100.00 shot chars_pig_pieces_WarPigWoman_Uni1_feet_boot_top_side
+100.10 BSWorn it_nightvane_boots 0
+100.70 BSSwayCam 0 0 0 0
+101.20 quit

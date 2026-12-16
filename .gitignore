@@ -1,0 +1,27 @@
+# Machine-local files
+.env
+.env.*
+.vs/
+.vscode/
+.idea/
+__pycache__/
+.venv/
+*.sln
+*.suo
+*.user
+*.blend[0-9]*
+*.log
+.DS_Store
+Thumbs.db
+
+# Unreal output, local play and the separately supplied level
+/game/Binaries/
+/game/Intermediate/
+/game/DerivedDataCache/
+/game/Saved/
+/game/Plugins/**/Intermediate/
+/game/Plugins/**/Binaries/
+/game/Content/Developers/
+/game/Content/BrokenSky/Maps/L_Zone.umap
+/builds/
+/server/accounts/local/

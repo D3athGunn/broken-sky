@@ -1,0 +1,40 @@
+#! -Extra -nullrhi
+# The flood of the open cells (15 Dec 2026, the AI players' ways, part two). Once the routes' ends are in the open, a search goes
+# from each open place's end over every cell of 50 cm from which a body walks to it, by the way search's own step taken from that
+# cell, over the place's draw circle and 5 m more. It begins at the cells the way search counts as the end reached (within 1.1
+# cells and two steps of its height). Where the end gives none (in two fountains, three houses and the windmill; no ground within
+# a step on the Great Fall's pinnacle) or its cells lead nowhere (a nook at Split Rock), it begins at the first open ground along
+# the place's link instead (the end stays). It is spread over the frames with 2 ms as its aim in one: 51 places, about 670,000 cells.
+# Where it reached the rim of its circle (or the road's end of the link), a point to stand at in the place is taken only on a cell
+# it reached, within a step of that height, with a straight step from the point to the cell's middle (StandIsOpen). The fenced
+# gardens of Sheafton and Fleecefold, which a roam took with no way out (1 and 4 of 200 draws in aiplayers_way_ends, whose rule is
+# the one before), are refused now, and so are the wells' own stones and the smithy's pockets. A spot of the design that no flood
+# reached is given out at the nearest reached cell within 3 m, or not given out. Until a place's flood is done, the rule it had.
+# BSAIExpectFloods: done at the zone's 51 open places, none says nothing, and every free spot there is reached. BSAIExpectStandsOpen:
+# strict at the three places (no point taken that a search of its own proves shut in), and each garden's first point, which a
+# search of 2000 cells proves shut in, is refused. BSAIExpectStandTaken: the open ground beside each garden is taken (the rule
+# refuses the garden, not everything), and so is the open ground before the forge. BSAIExpectSpot: Sheafton's idle spot in the garden is
+# given out 2.5 m away, outside it; Fleecefold's in a pocket and the reeve's house's three inside the house are not given out.
+# BSAIExpectSpotRelease: that spot, held, moved into the garden as a way cut short moves a spot, and let go, may not be taken at
+# once, and once looked at is given out on reached ground again or not given out.
+# L_Zone is built on the machine and is not in Git. About 6 minutes, no window.
+# Run: python Tools/run_batch.py --name flood --test aiplayers_flood --zone --timeout 600 --keep "flood|BSAIExpect" --last 30
+# Expect: "BSAIExpectFloods: yes, ...", "BSAIExpectStandsOpen: yes, ..." three times, "BSAIExpectStandTaken: yes, ..." three times
+# "BSAIExpectSpot: yes, ..." three times and "BSAIExpectSpotRelease: yes, ...". With bStandsOnFlood=False (the "before"): NO at Sheafton and Fleecefold, each garden's point taken.
+2.0 BSAISpawn 80
+2.5 BSAITeleport pl_dawnglade_square -350 -150
+3.0 BSAIFastForward 120
+6.0 BSAIFloodLog
+200.0 BSAIExpectFloods none 51
+200.5 BSAIExpectStandsOpen pl_softhammers_forge,pl_sheafton,pl_fleecefold 200 -140520 57353
+202.0 BSAIExpectStandsOpen pl_sheafton 200 7594 -55101
+203.5 BSAIExpectStandsOpen pl_fleecefold 200 114894 95694
+205.0 BSAIExpectStandTaken pl_sheafton 7100 -55101
+205.2 BSAIExpectStandTaken pl_fleecefold 115600 95694
+205.4 BSAIExpectStandTaken pl_softhammers_forge -140600 57000
+205.6 BSAIExpectSpot pl_sheafton 8000 -54700 1 1
+205.7 BSAIExpectSpot pl_fleecefold 115655 97529 0 1
+205.8 BSAIExpectSpot pl_reeves_house -142000 47000 0 3
+205.9 BSAIExpectSpotRelease pl_sheafton 8000 -54700 7594 -55101
+206.0 BSAIFloodLog
+207.0 quit

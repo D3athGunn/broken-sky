@@ -1,0 +1,38 @@
+# Shade in walled places, round 10 of the look, part 4: a fifth of the sky light let through (lumen_skylight_leaking 0.2). Written by Tools/Look/make_look10_shade_files.py;
+# no checks: the pictures are the result (Saved/Tests/look_shade10_a_*.png), to be laid beside the other two runs' stop by stop.
+# Run: python Tools/run_batch.py --name shade10a --test look_shade10_a --zone --timeout 600 --keep "^BSWhere"
+# 01_dawnglade_square: open land: houses' shade on the square, as the tour's first picture. Must not change by more than a few grey levels
+6.0  BSLook -21.0 -8.0
+10.0  BSWhere
+10.4  shot look_shade10_a_01_dawnglade_square
+# 02_the_court_through_the_gate: job 13's court 01: the shaded half of the court by the wall
+11.0  BSTeleport 84900 -37250 17611 -6.0
+14.4  BSLook -6.0 2.0
+18.4  BSWhere
+18.8  shot look_shade10_a_02_the_court_through_the_gate
+# 03_the_court_looking_back: job 13's court 07
+19.4  BSTeleport 89832 -38816 17611 163.2
+22.8  BSLook 163.2 2.0
+26.8  BSWhere
+27.2  shot look_shade10_a_03_the_court_looking_back
+# 04_on_the_riftway: open land: the road, grass, trees and their shade
+27.8  BSTeleport -60000 34500 3222 -11.7
+31.2  BSLook -11.7 -6.0
+35.2  BSWhere
+35.6  shot look_shade10_a_04_on_the_riftway
+# 05_beside_the_watchtower: open land, the far view: must not go flat
+36.2  BSTeleport 50 23150 6752 -26.7
+39.6  BSLook -26.7 -1.9
+43.6  BSWhere
+44.0  shot look_shade10_a_05_beside_the_watchtower
+# 06_the_plateau_river: open land with water
+44.6  BSTeleport 80074 -63386 18023 -26.6
+48.0  BSLook -26.6 -12.0
+52.0  BSWhere
+52.4  shot look_shade10_a_06_the_plateau_river
+# 07_the_rifts_floor: a walled place of rock: the rift's shaded wall and the fall in it
+53.0  BSTeleport 65394 -3068 -9074 325.5
+56.4  BSLook 325.5 14.0
+60.4  BSWhere
+60.8  shot look_shade10_a_07_the_rifts_floor
+61.9  quit

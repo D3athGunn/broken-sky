@@ -1,0 +1,141 @@
+0.5 BSCamLog 1
+0.6 BSCamFollow 0
+0.7 BSCamProbe 1 1200
+
+# 1. A post (20 x 20 x 250 cm).
+1.0 BSTeleport 6000 6000 110 -115
+1.1 BSLook 155 0
+1.3 BSCamThing post 400 250
+1.8 BSCamMark
+1.9 BSDrive 1 0 0 1.5
+3.9 BSCamExpect arm_pull_under 1
+3.9 BSCamExpect arm_passed_over 1
+
+# 2. A rail, or a fence's run (400 long, 10 thick, 200 tall).
+4.2 BSCamThingsClear
+4.3 BSTeleport 6000 6000 110 -115
+4.4 BSLook 155 0
+4.6 BSCamThing rail 500 250
+5.1 BSCamMark
+5.2 BSDrive 1 0 0 1.8
+7.4 BSCamExpect arm_pull_under 1
+7.4 BSCamExpect arm_passed_over 5
+
+# 3. A low crate (150 x 150 x 125), the camera lower than his head.
+7.7 BSCamThingsClear
+7.8 BSTeleport 6000 6000 110 -115
+7.9 BSLook 155 10
+8.1 BSCamThing crate 450 250
+8.6 BSCamMark
+8.7 BSDrive 1 0 0 1.6
+10.8 BSCamExpect arm_pull_under 1
+10.8 BSCamExpect arm_passed_over 2
+
+# 4. A wall (400 long, 50 thick, 300 tall): the camera comes in front of it at once, and goes back out at a speed.
+11.1 BSCamThingsClear
+11.2 BSTeleport 6000 6000 110 -115
+11.3 BSLook 155 0
+11.5 BSCamThing wall 500 250
+12.0 BSCamMark
+12.1 BSDrive 1 0 0 2.2
+12.95 shot camthings_02_wall
+15.0 BSCamExpect arm_pull_over 250
+15.0 BSCamExpect arm_out_under 1300
+15.0 BSCamExpect arm_out_over 600
+
+# 5. A great trunk (150 x 150 x 600).
+15.3 BSCamThingsClear
+15.4 BSTeleport 6000 6000 110 -115
+15.5 BSLook 155 0
+15.7 BSCamThing trunk 450 250
+16.2 BSCamMark
+16.3 BSDrive 1 0 0 1.8
+18.6 BSCamExpect arm_pull_over 200
+18.6 BSCamExpect arm_out_under 1300
+
+# 6. A fence: three posts and a rail between them.
+18.9 BSCamThingsClear
+19.0 BSTeleport 6000 6000 110 -115
+19.1 BSLook 155 0
+19.3 BSCamThing post 300 250
+19.35 BSCamThing post 500 250
+19.4 BSCamThing post 700 250
+19.45 BSCamThing rail 500 250
+19.9 BSCamMark
+20.0 BSDrive 1 0 0 1.8
+22.3 BSCamExpect arm_pull_under 1
+22.3 BSCamExpect arm_passed_over 5
+
+# 7. A post in front of a wall: the probe goes through the post and still finds the wall behind it.
+22.6 BSCamThingsClear
+22.7 BSTeleport 6000 6000 110 -115
+22.8 BSLook 155 0
+23.0 BSCamThing post 450 200
+23.05 BSCamThing wall 450 400
+23.5 BSCamMark
+23.6 BSDrive 1 0 0 1.8
+25.9 BSCamExpect arm_pull_over 100
+25.9 BSCamExpect arm_passed_over 1
+25.9 BSCamExpect arm_out_under 1300
+
+# 8. The rule off, the engine's own arm (what the game did until 22 Nov): the post pulls the camera in to itself
+#    and lets it jump back out in one frame: 3.7 m in a sixtieth of a second is 22000 cm a second. (The check asks
+#    for 1500: in a frame longer than a quarter of a second, on a crowded machine, the jump is no faster than that.
+#    No picture in this pass: part 10 takes it.)
+26.2 BSCamProbe 0 0
+26.3 BSCamThingsClear
+26.4 BSTeleport 6000 6000 110 -115
+26.5 BSLook 155 0
+26.7 BSCamThing post 400 250
+27.2 BSCamMark
+27.3 BSDrive 1 0 0 1.5
+29.3 BSCamExpect arm_pull_over 250
+29.3 BSCamExpect arm_out_over 1500
+
+# 9. The rule on again, the same post once more: nothing pulls.
+29.5 BSCamProbe 1 1200
+29.6 BSCamThingsClear
+29.7 BSTeleport 6000 6000 110 -115
+29.8 BSLook 155 0
+30.0 BSCamThing post 400 250
+30.5 BSCamMark
+30.6 BSDrive 1 0 0 1.5
+32.6 BSCamExpect arm_pull_under 1
+32.6 BSCamExpect arm_passed_over 1
+
+# 10. The pictures, in passes of their own with no check: a picture's own frame is long (0.3 to 0.5 s beside other
+#     games) and falls where the arm crosses the post, a crossing of seven hundredths of a second: in a measured pass
+#     the probe then never met the post (15:30 UTC on 22 Nov, part 1: "went through something in 0 frames", NO) or
+#     the jump took the long frame's time (15:01, part 8: 937 cm a second, NO). 01: the post between him and the
+#     camera, the rule on. 03: the same with the rule off, the camera pulled in to the post.
+32.9 BSCamThingsClear
+33.0 BSTeleport 6000 6000 110 -115
+33.1 BSLook 155 0
+33.3 BSCamThing post 400 250
+33.9 BSDrive 1 0 0 1.5
+34.65 shot camthings_01_post
+36.1 BSCamProbe 0 0
+36.2 BSCamThingsClear
+36.3 BSTeleport 6000 6000 110 -115
+36.4 BSLook 155 0
+36.6 BSCamThing post 400 250
+37.2 BSDrive 1 0 0 1.5
+37.95 shot camthings_03_post_rule_off
+39.2 BSCamProbe 1 1200
+
+# 11. On the horse (the arm is longer, his head higher), past the fence of part 6. Last: a dismount does not always
+#     take, and what follows would be ridden.
+39.5 BSCamThingsClear
+39.6 BSTeleport 6000 6000 110 -115
+39.7 BSLook 155 0
+39.8 BSMount
+41.5 BSCamThing post 500 300
+41.55 BSCamThing post 800 300
+41.6 BSCamThing rail 650 300
+42.1 BSCamMark
+42.2 BSDrive 1 0 0 1.8
+44.5 BSCamExpect arm_pull_under 1
+44.5 BSCamExpect arm_passed_over 3
+44.6 BSCamThingsClear
+44.7 BSDismount
+46.2 quit

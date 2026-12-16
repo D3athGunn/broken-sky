@@ -1,0 +1,64 @@
+# quests-002-fix-1, THE OLD WAY (bs.OldWay.DogLead 1): the dog as it led before the task, measured by the same commands
+# over the same legs as quests_dog_lead, to show the fault before the mend in the same build. The dog ran from point to
+# point of its trail at 470 cm/s and stopped at each until the hero was within 9 m: a hero at his full run (600 cm/s)
+# passed it. Its lines "NO ... (the old way)" are plain lines, not errors: this script is not a check, it is the
+# task's "before" numbers. The legs: a walking pace (the hero's run speed set to 240), a stop, his full run, a turn back,
+# a sprint from behind cutting the trail's bends, to the trail's end; then it waits until the dog has come too.
+# TEST COMMANDS a player does not have: the hero put by an animal (BSStableGoto), the test's legs (BSQuestWalkXY), the
+# hero's run speed (BSDev test run), the measure (BSStableLead, BSStableExpectLead).
+# What to keep: BSStable, Stable:. About 50 seconds of game time.
+# Run: python Tools/run_batch.py --name dog_lead_before --test quests_dog_lead_before --zone --timeout 600 --keep "BSStable|Stable:|BSQuestWalk" --last 80
+#! -Extra -BSSaveSlot=Test_dog_lead
+0.4 bs.OldWay.DogLead 1
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSQuestReset
+1.6 BSCombatClass cl_knight
+1.8 BSCombatLevel 3
+2.0 BSQuestHoldCredits 1
+2.6 BSTeleport -58600 34550 3000 180
+5.0 BSStable
+# (the measure first: the dog takes the lead as soon as the hero stands by it)
+5.2 BSStableLead wood_dog 120
+5.4 BSStableGoto wood_dog 600 0
+# (The camera of the task's film: two notches of the wheel out and 30 degrees down, so that the dog shows over the
+# hero's head. Straight behind him at 14 degrees his body hid a dog that ran 3 m before him. A walk turns the camera
+# to the way he goes; the pitch and the wheel hold.)
+5.8 BSUILookAtHero 20 -30
+5.9 BSCamWheel -2
+# 1. a walking pace
+6.2 BSDev test run 240
+6.4 BSQuestWalkXY -59475 31675 150 20
+11.0 BSStable
+11.2 shot dogo_01_at_a_walking_pace
+14.0 BSStable
+# 2. he stops
+18.0 BSStable
+18.2 shot dogo_02_he_stops
+# 3. his full run
+19.0 BSDev test run 600
+19.2 BSQuestWalkXY -59475 29475 150 12
+21.2 BSStable
+21.4 shot dogo_03_at_his_full_run
+# 4. he turns back
+24.0 BSQuestWalkXY -59475 30300 150 6
+26.4 BSStable
+26.6 shot dogo_04_he_turned_back
+# 5. he sprints up from behind and on, cutting the bends
+27.0 BSQuestWalkXY -59475 27500 150 12
+29.0 BSStable
+29.2 shot dogo_05_sprinting_after_it
+30.9 BSQuestWalkXY -60075 26000 150 8
+32.4 BSStable
+33.4 BSQuestWalkXY -60075 25800 60 6
+36.4 BSStable
+# (By Colm the camera goes back in and looks at the hero from before him: behind him it stood behind a fir's trunk.)
+36.5 BSCamWheel 2
+36.6 BSUILookAtHero 160 -20
+37.8 shot dogo_06_at_the_trails_end
+46.0 BSStable
+48.0 BSStableExpectLead wood_dog 150 0 1800 1000 450
+48.4 bs.OldWay.DogLead 0
+48.8 quit

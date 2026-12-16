@@ -1,0 +1,40 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_portrait_checks
+#! -Extra -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bEnabled=False
+#! -Extra -RenderOffscreen
+#! -Extra -BENCHMARK
+#! -Extra -FPS=12
+# New Hero and three portrait rings, with the Settings switch. 1600x900.
+0.10000 BSUIScale 1.0
+0.30000 BSUIStage StageTurnSpeed=0
+0.60000 BSSaveWipe
+5.40000 BSUIType Lantern
+6.00000 BSUIKey Enter
+9.40000 BSUIClick create.panel 0.5 0.4072
+11.00000 BSUIType Auven
+12.50000 BSUIClick create.panel 0.125 0.2337
+13.00000 BSUIClick create.panel 0.5 0.5133
+13.50000 BSUIHover screen 0.5 0.45
+16.20000 shot portrait_checks_maker
+16.50000 BSUIClick select.enter 0.5 0.5
+20.50000 BSCombatSpawn cr_grandmother_tusk 1600 0
+21.00000 BSCombatTargetNearest cr_grandmother_tusk 3000
+22.00000 BSUIState
+22.50000 shot portrait_checks_painted
+22.75000 BSUIWindow settings 1
+23.15000 BSUIClick settings 0.70 0.8764
+23.55000 BSUIHover screen 0.5 0.4
+23.95000 shot portrait_checks_switch
+24.20000 BSUIWindow settings 0
+24.70000 BSUIState
+25.20000 shot portrait_checks_studio
+25.45000 BSUIWindow settings 1
+25.85000 BSUIClick settings 0.70 0.8764
+26.25000 BSUIWindow settings 0
+26.75000 BSNpcGoto bolka 250
+28.25000 BSUITarget Bolka_Softhammer
+29.00000 BSUIState
+29.25000 shot portrait_checks_town
+29.50000 BSSaveWipe
+29.75000 BSSaveSlot none
+30.00000 quit

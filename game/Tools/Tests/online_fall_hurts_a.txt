@@ -1,0 +1,60 @@
+# Online: a fall that hurts (lane online, 12 Dec 2026). The rule is astra's (Movement/BSGlideComponent.cpp): a drop of
+# more than 3 m costs a share of his greatest health (5 m until 12 Dec, 17:30 UTC), 25 m costs all of it. Online the server alone measures the drop,
+# on the moves it takes from his client, and takes the health. The FIRST client's script (Saelis); the second,
+# online_fall_hurts_b.txt, is Vaenor, 4 m off, who sees the same health.
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_fall_hurts -Headless -Port 7790
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_fall_hurts -Headless -Port 7790 -Lag 200 -Loss 5
+# His place on the ground here is z=3139 (the middle of his body), and his greatest health is 90.
+#  1. A drop of 2.5 m costs nothing and starts no fight.
+#  2. In the middle of a drop of 30 m, seen falling on the server, the server puts him on the ground 4 m to the side: the
+#     gap between the two places is no fall, for his health or for his own client's landing (heard.fall_placed).
+#  3. In the middle of another drop of 30 m the server puts him 15 m over the ground: the fall from there costs 12 parts
+#     in 22 of his health, 49 points, not all of it, on all three machines. He counts as in a fight then, so the mount he asks for
+#     is refused.
+#  4. His health whole again, a drop of 30 m kills him, on all three machines. Dead, he asks for a mount: refused.
+#     Released, he stands up.
+# The server writes one line for each landing that costs health ("Landing: <cm>, lost <health>"): two in a whole run.
+# What a pass needs: every check "yes" and the script to its end.
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+3.1 BSNetPeopleWait fallhurts_bodies_a
+3.2 BSNetStartTogether 2
+4.0 BSNetPlace -55000 33300 ground 180
+4.2 BSNetPlaceOther -55000 33700 ground 180
+5.0 BSLook 180 -12
+5.1 BSNetRequests fh_before mount.asked_Saelis=0
+5.2 BSNetSee fh_whole who=Saelis hp_over=89 dead=0
+5.3 BSNetSeeWait fh_whole
+# 1. A small drop.
+5.5 BSNetPlace -55000 33300 3389 180
+7.5 BSNetSee fh_small who=Saelis mode=walking z_under=3200 hp_over=89 combat=0 dead=0
+7.6 BSNetSeeWait fh_small
+# 2. Put on the ground after about 6 m of a fall.
+8.0 BSNetPlace -55000 33300 6139 180
+9.1 BSNetSeeServer fh_midair who=Saelis mode=falling z_over=4000 z_under=6000 hp_over=89
+9.2 BSNetPlace -55400 33300 ground 180
+11.0 BSNetSee fh_placed who=Saelis mode=walking x_over=-55500 x_under=-55300 z_under=3300 hp_over=89 combat=0 dead=0
+11.1 BSNetSeeWait fh_placed
+11.2 BSNetSent fh_placed_heard heard.fall_placed_over=0
+# 3. Put 15 m over the ground in the middle of a fall.
+11.5 BSNetPlace -55400 33300 6139 180
+12.6 BSNetSeeServer fh_midair2 who=Saelis mode=falling z_over=4639 z_under=6000 hp_over=89
+12.7 BSNetPlace -55000 33300 4639 180
+16.0 BSNetSee fh_hurt who=Saelis mode=walking z_under=3200 hp_over=38 hp_under=44 combat=1 dead=0
+16.1 BSNetCheat ride RidingHorse
+16.2 BSNetSeeWait fh_hurt
+16.4 BSNetShot online_fall_hurts_01_fifteen_metres
+17.8 BSNetRequests fh_no_mount mount.asked_Saelis=1 mount.refused_fight_Saelis=1
+# 4. A drop of 30 m, from whole health (out of the fight he wins back 4 parts of 100 a second).
+39.0 BSNetSeeServer fh_whole_again who=Saelis mode=walking hp_over=89 combat=0
+39.5 BSNetPlace -55000 33300 6139 180
+43.5 BSNetSee fh_dead who=Saelis z_under=3200 hp_under=1 dead=1
+43.6 BSNetSeeWait fh_dead
+43.8 BSNetShot online_fall_hurts_02_thirty_metres
+44.0 BSNetCheat ride RidingHorse
+45.7 BSNetRequests fh_dead_no_mount mount.asked_Saelis=2 mount.refused_fight_Saelis=2
+45.9 BSCombatRelease
+49.0 BSNetSee fh_up who=Saelis mode=walking dead=0 riding=0 hp_over=1
+49.1 BSNetSeeWait fh_up
+50.0 BSNetStartTogether 2
+51.0 quit

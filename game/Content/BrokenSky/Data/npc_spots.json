@@ -1,0 +1,834 @@
+{
+ "about": "Where the level's layout stands each person, zone centimetres (X east, Y south), yaw in degrees (0 looks east, 90 south). Written by Tools/Quests/sync_data.py from the layouts; change those, not this. A spot may carry z: the floor's height.",
+ "spots": [
+  {
+   "id": "npc_hegga",
+   "cm": [
+    -153125.0,
+    56750.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 146.3,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_maera",
+   "cm": [
+    -137875.0,
+    52375.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 18.4,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_hobrek",
+   "cm": [
+    -138350.3,
+    49231.7
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 75.4,
+   "note": "designed at [-138280.28135304467, 48766.68306564631] inside inn; stands at its door until there is an interior facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_wenna",
+   "cm": [
+    -137955.3,
+    49291.7
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 81.9,
+   "note": "designed at [-137955.28135304467, 48466.68306564631] inside inn; stands at its door until there is an interior facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_jhaveth",
+   "cm": [
+    -138035.3,
+    49231.7
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 80.7,
+   "note": "designed at [-138105.28135304467, 48666.68306564631] inside inn; stands at its door until there is an interior facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_nell",
+   "cm": [
+    -138015.3,
+    49291.7
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 80.9,
+   "note": "designed at [-138155.28135304467, 49091.68306564631] inside inn; stands at its door until there is an interior facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_ossenka",
+   "cm": [
+    -136043.5,
+    53811.5
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -138.0,
+   "note": "designed at [-136000.0, 54000.0]; stands behind the counter of his stall in the row on the square's south-east rim facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_alder",
+   "cm": [
+    -136640.8,
+    54261.7
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -116.0,
+   "note": "designed at [-135500.0, 54375.0]; stands behind the counter of his stall in the row on the square's south-east rim facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_orelle",
+   "cm": [
+    -144125.0,
+    53650.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -9.8,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_kazrith",
+   "cm": [
+    -138105.7,
+    54364.1
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -72.0,
+   "note": "designed at [-137875.0, 55875.0]; stands behind the counter of his stall in the row on the square's south-east rim facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_bolka",
+   "cm": [
+    -140375.0,
+    57375.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -59.5,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_yrvane",
+   "cm": [
+    -144160.0,
+    54115.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -13.6,
+   "note": "designed at [-144500.0, 54075.0] inside guild_hall; stands at its door until there is an interior facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_bram",
+   "cm": [
+    -139625.0,
+    52750.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -6.7,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_haathek",
+   "cm": [
+    -146750.0,
+    59375.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -9.5,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_tirenne",
+   "cm": [
+    -145250.0,
+    58625.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 140.2,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_vorzen",
+   "cm": [
+    -144625.0,
+    59500.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -169.7,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_edda",
+   "cm": [
+    -145875.0,
+    60125.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -98.1,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_zorna",
+   "cm": [
+    -147250.0,
+    58625.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 26.6,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_tobin",
+   "cm": [
+    -141057.6,
+    42193.6
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -85.3,
+   "note": "designed at [-140875.0, 41750.0] inside water_mill; stands at its door until there is an interior facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_dursh",
+   "cm": [
+    -152479.6,
+    47919.7
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 38.9,
+   "note": "designed at [-152875.0, 47750.0] inside windmill; stands at its door until there is an interior faces out of the mill door, towards the village (the comb, 22 Nov: at -141.1 he faced his mill)"
+  },
+  {
+   "id": "npc_oswin",
+   "cm": [
+    -122625.0,
+    47875.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 135.0,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_kiiren",
+   "cm": [
+    -122250.0,
+    47443.4
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 132.9,
+   "note": "designed at [-122250.0, 47250.0] under the stable's roof, 34 cm from a partition; stands 85 cm before the eave facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_hesta",
+   "cm": [
+    -122750.0,
+    35000.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -30.1,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_uumek",
+   "cm": [
+    -127750.0,
+    65000.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 48.8,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_ithren",
+   "cm": [
+    -124500.0,
+    50000.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 40.4,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_kessith",
+   "cm": [
+    -132117.3,
+    52237.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -101.8,
+   "note": "designed at [-132125.0, 52200.0] on the stream bridge's parapet; stands on the deck 45 cm from the rail, looking out over it "
+  },
+  {
+   "id": "npc_saevan",
+   "cm": [
+    -139125.0,
+    51500.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 31.6,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_hulma",
+   "cm": [
+    -136875.0,
+    51625.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 125.5,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_thiira",
+   "cm": [
+    -131500.0,
+    53500.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -170.5,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_ysren",
+   "cm": [
+    -140675.0,
+    42850.0
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -129.8,
+   "note": "facing is a guess: towards the square"
+  },
+  {
+   "id": "npc_road_warden",
+   "cm": [
+    -123787.0,
+    50899.1
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -13.1,
+   "note": "posted outside the Riftway Gate's south post, facing out along the road, clear of the way through (task ai-001, 2 Dec 2026)"
+  },
+  {
+   "id": "npc_road_warden",
+   "also": true,
+   "cm": [
+    -124018.2,
+    49905.6
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": -13.1,
+   "note": "posted outside the Riftway Gate's north post, facing out along the road"
+  },
+  {
+   "id": "npc_road_warden",
+   "also": true,
+   "cm": [
+    -122437.0,
+    50523.3
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 166.9,
+   "note": "the patrol's first rider: beside the road past the gate until the patrol's way is known"
+  },
+  {
+   "id": "npc_road_warden",
+   "also": true,
+   "cm": [
+    -122144.9,
+    50455.3
+   ],
+   "source": "Village/dawnglade_layout.json",
+   "yaw": 166.9,
+   "note": "the patrol's second rider: beside the road past the gate until the patrol's way is known"
+  },
+  {
+   "id": "npc_gate_guard",
+   "cm": [
+    82600.0,
+    -37850.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 180.0,
+   "z": 17337.8,
+   "note": "outside the arch, in front of its north jamb, 6 m from the road's middle, facing out along the road"
+  },
+  {
+   "id": "npc_vaenor",
+   "cm": [
+    85338.0,
+    -38581.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 127.4,
+   "z": 17349.2,
+   "note": "inside the gate beside the arch's north pier, facing the passage's inner mouth: whoever rides in passes him"
+  },
+  {
+   "id": "npc_vessaly",
+   "cm": [
+    86585.0,
+    -38506.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 150.7,
+   "z": 17394.2,
+   "note": "on the mounting block in Gate Court beside the street, facing the gate"
+  },
+  {
+   "id": "npc_zhaari",
+   "cm": [
+    89400.0,
+    -37400.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 216.7,
+   "z": 17361.2,
+   "note": "behind her barrow on the court's south side, facing the court's middle"
+  },
+  {
+   "id": "npc_orimel",
+   "cm": [
+    92200.0,
+    -40400.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 82.4,
+   "z": 17361.2,
+   "note": "in front of the Open Wing's door, on Gate Street's edge, facing the street"
+  },
+  {
+   "id": "npc_lissane",
+   "cm": [
+    94743.0,
+    -38151.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 148.9,
+   "z": 17740.9,
+   "note": "in front of the Blue Roof's door, looking at her terrace"
+  },
+  {
+   "id": "npc_zhuren",
+   "cm": [
+    93700.0,
+    -37400.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 134.5,
+   "z": 17740.9,
+   "note": "on the Blue Roof's terrace beside the north-west table, facing it (he sits there)"
+  },
+  {
+   "id": "npc_burrok",
+   "cm": [
+    94918.0,
+    -32137.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 253.4,
+   "z": 17921.4,
+   "note": "in front of the High Mooring's roped door, facing the lane people come by"
+  },
+  {
+   "id": "npc_maelith",
+   "cm": [
+    94549.0,
+    -32182.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 56.5,
+   "z": 17896.7,
+   "note": "near the High Mooring's foot, looking up at the tower and its pier"
+  },
+  {
+   "id": "npc_sylric",
+   "cm": [
+    82845.0,
+    -41562.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 164.5,
+   "z": 20500.0,
+   "note": "on the wall walk between the gate's tower and the bastion, at the outer parapet, looking west over the zone"
+  },
+  {
+   "id": "npc_saelis",
+   "cm": [
+    82186.0,
+    -42424.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 291.4,
+   "z": 20500.0,
+   "note": "on the bastion's top beside the way to the ledge, 4 m south of it, facing whoever comes along the walk from the stair"
+  },
+  {
+   "id": "npc_gate_guard",
+   "also": true,
+   "cm": [
+    82600.0,
+    -36650.0
+   ],
+   "source": "Highcrown/highcrown_layout.json",
+   "yaw": 180.0,
+   "z": 17337.8,
+   "note": "the second guard, in front of the arch's south jamb"
+  },
+  {
+   "id": "npc_orla",
+   "cm": [
+    10309.3,
+    -57039.4
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 31.2,
+   "note": "the well spot of the layout's people_spots; she stands with her back to the well and looks to the board and the way in (the judge's look, 4 Dec: facing the well, a visitor 3 m before her stood in it)"
+  },
+  {
+   "id": "npc_wilda",
+   "cm": [
+    10981.2,
+    -56792.4
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 221.2,
+   "note": "the board spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_dobbek",
+   "cm": [
+    13013.6,
+    -58513.7
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 151.2,
+   "note": "the barn spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_pell",
+   "cm": [
+    7661.8,
+    -62647.6
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 91.2,
+   "note": "the field spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_saarith",
+   "cm": [
+    8704.7,
+    -55961.5
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 319.2,
+   "note": "the garden spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_hollis",
+   "cm": [
+    7765.7,
+    -59966.3
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 221.2,
+   "note": "the mill spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_brakka",
+   "cm": [
+    -63902.8,
+    -7655.2
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 346.0,
+   "note": "the logs spot of the layout's people_spots; she stands with her back to the logs and looks to the ring (the judge's look, 4 Dec: facing the logs, a visitor 3 m before her stood on one)"
+  },
+  {
+   "id": "npc_edwy",
+   "cm": [
+    -65455.3,
+    -9328.5
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 146.0,
+   "note": "the edge spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_kuuthek",
+   "cm": [
+    -57298.4,
+    -9178.6
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 316.0,
+   "note": "the smithy spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_orvenne",
+   "cm": [
+    -60914.9,
+    -8402.6
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 286.0,
+   "note": "the shrine spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_mirren",
+   "cm": [
+    -59952.0,
+    -8097.1
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 236.0,
+   "note": "the board spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_kyvash",
+   "cm": [
+    -61829.8,
+    -9766.7
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 46.0,
+   "note": "the door spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_bettany",
+   "cm": [
+    115529.0,
+    95509.3
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 53.7,
+   "note": "the fold spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_raathun",
+   "cm": [
+    110775.9,
+    94782.6
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 143.7,
+   "note": "the stable spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_gorra",
+   "cm": [
+    113285.2,
+    92827.2
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 3.7,
+   "note": "the well spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_neddy",
+   "cm": [
+    108963.4,
+    94004.8
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 143.7,
+   "note": "the paddock spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_ennareth",
+   "cm": [
+    115453.2,
+    92576.0
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 171.7,
+   "note": "the door spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_hesk",
+   "cm": [
+    112586.7,
+    92670.3
+   ],
+   "source": "Hamlets/hamlets_layout.json",
+   "yaw": 33.7,
+   "note": "the board spot of the layout's people_spots"
+  },
+  {
+   "id": "npc_granny_tibbet",
+   "cm": [
+    -22357.5,
+    21344.5
+   ],
+   "source": "QuestSites/quest_sites_layout.json",
+   "yaw": 71.9,
+   "note": "quests-002: sits on the bench in front of her cottage, facing the road"
+  },
+  {
+   "id": "npc_colm_briarley",
+   "cm": [
+    -60075.0,
+    25475.0
+   ],
+   "source": "QuestSites/quest_sites_layout.json",
+   "yaw": 345.1,
+   "note": "quests-002: lies on the ground with a hurt leg until the hero gives him something that heals, then stands"
+  },
+  {
+   "id": "npc_tam_quickley",
+   "cm": [
+    87050.0,
+    -37170.0
+   ],
+   "source": "QuestSites/quest_sites_layout.json",
+   "yaw": 270.0,
+   "note": "quests-002: sits at his shell game, facing the players' side of the table"
+  },
+  {
+   "id": "npc_shell_onlooker",
+   "cm": [
+    86955.0,
+    -37310.0
+   ],
+   "source": "QuestSites/quest_sites_layout.json",
+   "yaw": 49.0,
+   "note": "quests-002: the first onlooker, in front of the table's west end"
+  },
+  {
+   "id": "npc_hobb_coyle",
+   "cm": [
+    86300.0,
+    -37400.0
+   ],
+   "source": "QuestSites/quest_sites_layout.json",
+   "yaw": 15.0,
+   "note": "quests-002: with Ilvaine and Gorza, 7 m west of the table (clear of the court's signpost), watching it"
+  },
+  {
+   "id": "npc_ilvaine",
+   "cm": [
+    86130.0,
+    -37330.0
+   ],
+   "source": "QuestSites/quest_sites_layout.json",
+   "yaw": 8.0,
+   "note": "quests-002: with Hobb and Gorza, watching the table"
+  },
+  {
+   "id": "npc_gorza_lightpurse",
+   "cm": [
+    86330.0,
+    -37230.0
+   ],
+   "source": "QuestSites/quest_sites_layout.json",
+   "yaw": 2.0,
+   "note": "quests-002: with Hobb and Ilvaine, watching the table"
+  },
+  {
+   "id": "npc_court_watchman",
+   "cm": [
+    90050.0,
+    -39250.0
+   ],
+   "source": "QuestSites/quest_sites_layout.json",
+   "yaw": 151.0,
+   "note": "quests-002: the watchman's post on Gate Court's east side, facing the fountain"
+  },
+  {
+   "id": "npc_shell_onlooker",
+   "also": true,
+   "cm": [
+    87150.0,
+    -37320.0
+   ],
+   "source": "QuestSites/quest_sites_layout.json",
+   "yaw": 130.0,
+   "note": "the second onlooker, in front of the table's east end"
+  },
+  {
+   "id": "npc_shell_onlooker",
+   "also": true,
+   "cm": [
+    86870.0,
+    -37215.0
+   ],
+   "source": "QuestSites/quest_sites_layout.json",
+   "yaw": 5.0,
+   "note": "the third onlooker, at the table's west side (the judge's look: the front stays open to a player who comes up)"
+  },
+  {
+   "id": "npc_dabney",
+   "cm": [
+    75150.0,
+    -36900.0
+   ],
+   "source": "Dreamer/dreamer_spots.json",
+   "yaw": 90.0,
+   "z": 16660.0,
+   "note": "the dry arch at the east foot of the Falls Bridge"
+  },
+  {
+   "id": "npc_corran",
+   "cm": [
+    -71500.0,
+    -1500.0
+   ],
+   "source": "HamletQuests/hamlet_quests_spots.json",
+   "yaw": 160.0,
+   "note": "the Hunter's Hide, at the south edge of Sawpit Wood, between the Long Meadow's wolves and the Roadside Scrub's boars"
+  },
+  {
+   "id": "npc_jory",
+   "cm": [
+    -73500.0,
+    -6000.0
+   ],
+   "source": "HamletQuests/hamlet_quests_spots.json",
+   "yaw": 90.0,
+   "note": "asleep in the grass of Sawpit Wood, west of Hewnwood (Gone for a Log)"
+  },
+  {
+   "id": "npc_grubbek",
+   "cm": [
+    -1500.0,
+    -53700.0
+   ],
+   "source": "HamletQuests/hamlet_quests_spots.json",
+   "yaw": 200.0,
+   "note": "asleep on the floor of Oatfield Copse under its trees, west of Sheafton's fields (An Early Riser; out of the meadow's tall flowers, which hid him)"
+  },
+  {
+   "id": "npc_vaarik",
+   "cm": [
+    96000.0,
+    82500.0
+   ],
+   "source": "HamletQuests/hamlet_quests_spots.json",
+   "yaw": 300.0,
+   "note": "asleep on the floor of Lambswool Copse, just inside its south edge, north-west of Fleecefold (Where Is Vaarik?; out of the meadow's tall grass, which hid him)"
+  },
+  {
+   "id": "ob_guild_ledger",
+   "cm": [
+    -144004.5,
+    54077.4
+   ],
+   "yaw": -13.6,
+   "source": "Tools/Quests/sync_data.py",
+   "note": "designed inside a building with no inside yet; stands 1.6 m in front of npc_yrvane at the door"
+  },
+  {
+   "id": "ob_sixth_chair",
+   "cm": [
+    -138009.4,
+    49389.6
+   ],
+   "yaw": 80.7,
+   "source": "Tools/Quests/sync_data.py",
+   "note": "designed inside a building with no inside yet; stands 1.6 m in front of npc_jhaveth at the door"
+  }
+ ]
+}

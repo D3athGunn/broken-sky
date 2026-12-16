@@ -1,0 +1,59 @@
+# Online: the riders of the patrols on a realm (lane online, 14 Dec 2026). The road wardens ride the Riftway between its
+# gate and Rimside Camp, Raathun rides a young horse from Fleecefold to the Rope Bridge, and each player sees them at the
+# same place: where a rider is follows from the server's clock on every machine, and nothing about him goes over the line
+# (NPCs/BSNpcPatrolOnline.cpp). The FIRST client's script (Saelis); the second is online_riders_b.txt (Vaenor).
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_riders [-Headless] [-Lag 200 -Loss 5]
+# A rider is somewhere else at every start, so the heroes are put beside the place he comes by in a moment
+# (BSNetMeetRider). BSNetPeople writes each machine's riders, and riders_off counts those more than 1.5 m from where the
+# clock has them; Tools/Online/net_see.py holds the three logs against each other by the time they were written.
+#  1. From where they joined: three ride, by the same road, on the server and in both windows.
+#  2. The two wardens of the second pair come by between the heroes, in the saddle, at the same moment in both windows.
+#  3. Saelis talks to one: the pair waits in his window only. He takes his leave, and they ride faster until they are
+#     where everybody has them.
+#     Then Saelis' game stands still for a second and a half, as after a hitch. Three seconds later his window has the
+#     riders where everybody has them again (ABSGameState: the engine's own reading of the clock needs 25 s).
+#  4. Raathun comes by, and Saelis talks to him. He takes in notices of Fleecefold's board, and on the server he has long
+#     ridden on: a hand-in to him is still answered by the quest's own state (there is none to hand in), not "too far".
+#     From a hero nowhere near his road it is too far (asked at the start).
+# (BSNetRidersRule works the rule through over two rounds of each rider. BSNetWaitRider holds the script until the rider has a
+# stretch of road before him, so that no rest at an end falls into what is looked at.)
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetPeople r_joined away=0 riders=3 riders_off=0 bodies_off=0 missing=0 far=0
+21.00 BSNetSee r_joined_heroes who=Saelis riding=0 mode=walking
+21.50 BSNetRidersRule r_rule
+21.60 BSNetAsk quest.turnin 1 n:q_board_fleecefold n:npc_raathun
+21.75 BSNetRequests r_far quest.refused_TooFar_Saelis=1 quest.refused_Saelis=1
+21.80 BSNetWaitRider npc_road_warden 2 75
+22.00 BSNetStartTogether 2
+22.50 BSNetMeetRider npc_road_warden 2 14 220
+31.00 BSNetPeople r_wardens away=0 riders=3 riders_off=0 bodies_off=0 missing=0 far=0
+31.50 BSNetPeopleHere r_a_wardens body:npc_road_warden=2 riders_seen=2 riders_held=0
+35.50 BSNetShot online_riders_1_wardens
+36.30 BSNpcKey
+41.50 BSNetPeopleHere r_a_talk riders=3 riders_off=2 riders_seen=2 riders_held=2 riders_jumped=0
+42.00 BSNetShot online_riders_2_talk
+43.00 BSNpcBye 1
+46.00 BSNetPeopleHere r_a_rides_after riders=3 riders_off=2 riders_seen=2 riders_held=0 riders_jumped=0
+49.50 BSNetPeopleHere r_a_catches_up riders=3 riders_seen=2 riders_held=0 riders_jumped=0
+62.00 BSNetStall 1.5
+65.00 BSNetPeople r_after_a_stall away=0 riders=3 riders_off=0
+68.00 BSNetPeople r_after away=0 riders=3 riders_off=0 missing=0 far=0
+69.50 BSNetWaitRider npc_raathun 0 60
+70.00 BSNetStartTogether 2
+70.50 BSNetMeetRider npc_raathun 0 14 220
+80.00 BSNetPeople r_raathun away=0 riders=3 riders_off=0 bodies_off=0 missing=0 far=0
+80.50 BSNetPeopleHere r_a_raathun body:npc_raathun=1 riders_seen=1
+83.50 BSNetShot online_riders_3_raathun
+84.30 BSNpcKey
+90.00 BSNetShot online_riders_4_raathun_talks
+98.00 BSNetPeopleHere r_a_raathun_waits riders=3 riders_off=1 riders_seen=1 riders_held=1
+98.20 BSNetAsk quest.turnin 1 n:q_board_fleecefold n:npc_raathun
+99.00 BSNetRequests r_near quest.refused_TooFar_Saelis=1 quest.refused_Saelis=2 quest.talk_done_Saelis=0
+99.50 BSNpcBye 1
+101.00 BSNetSee r_end who=Saelis riding=0 mode=walking
+102.00 BSNetStartTogether 2
+104.00 quit

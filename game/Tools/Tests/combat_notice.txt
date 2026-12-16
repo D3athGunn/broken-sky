@@ -1,0 +1,23 @@
+# Combat, how a creature notices: by its radius and by the hero's level against its own.
+# A level 1 hero 9 m from a level 1 boar is inside its warning distance (10 m): the boar faces it, and attacks
+# after three seconds of being crowded. A level 10 hero at the same 9 m is not noticed at all (the distances
+# shrink by a tenth a level, to half at most): it walks up, and the boar attacks at 3 m. About 25 seconds.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_notice.txt
+1.0 BSCombatLog 1
+1.0 BSCombatDebug 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 215 -24
+1.4 BSAIZoom -3
+2.0 BSCombatSpawn cr_furrow_boar 900 0
+4.0 BSCombatStatus
+4.2 shot combat_notice_01_warned
+7.0 BSCombatStatus
+8.0 BSCombatClear
+9.0 BSCombatLevel 10
+9.2 BSCombatSpawn cr_furrow_boar 900 0
+14.0 BSCombatStatus
+# Walk up to it: 600 cm/s for one second leaves about 2 m.
+14.2 BSDrive 1 0 0 1.0
+16.5 BSCombatStatus
+16.7 shot combat_notice_02_level_ten_walks_up
+17.5 quit

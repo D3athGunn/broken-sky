@@ -1,0 +1,7 @@
+# Single player (or any world with the AI players): their look along a way, with and without the one look over four pieces
+# at a time (online piece GG, 13 Dec 2026). Three sets of lines between points of the routes and spots of the places.
+# What a pass needs: "BSAICompareLooks: yes" three times, with not one other answer. The line gives both ways' times.
+20.0 BSAICompareLooks 3000 13
+30.0 BSAICompareLooks 3000 14
+40.0 BSAICompareLooks 3000 15
+55.0 quit

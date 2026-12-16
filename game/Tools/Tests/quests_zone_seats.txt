@@ -1,0 +1,97 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.6 BSAIZoom 2
+# 1. The Sixth Chair with its quest: he stands 1.3 m before it, F, and it counts when he is seated.
+2.0 BSQuestStart the_sixth_chair
+2.4 BSQuestExpect the_sixth_chair active
+2.8 BSQuestSeatGoto ob_sixth_chair 128
+4.4 BSQuestSeats
+4.6 BSUIState
+4.8 shot quests_zone_seats_01_before_the_chair
+5.4 BSQuestUse
+5.6 BSQuestExpectCount the_sixth_chair o1 0
+6.0 shot quests_zone_seats_02_on_his_way
+11.0 BSQuestExpectSeated ob_sixth_chair
+11.1 BSQuestExpectCount the_sixth_chair o1 1
+11.2 BSQuestExpectSaying sc_sixth_chair_tale
+11.3 BSQuestExpectSeatTaken ob_sixth_chair 1
+11.4 BSUIState
+11.6 shot quests_zone_seats_03_chair_players_camera
+# The camera is the player's: it goes round him and he stays seated as he was.
+12.0 BSLook 170 -8
+12.8 shot quests_zone_seats_04_chair_from_the_side
+13.2 BSLook -10 -8
+14.0 shot quests_zone_seats_05_chair_other_side
+14.2 BSQuestExpectSeated ob_sixth_chair
+# A move key stands him up.
+14.4 BSDrive 1 0 0 0.3
+16.0 BSQuestExpectSeated none
+16.1 BSQuestExpectSeatTaken ob_sixth_chair 0
+16.2 BSWhere
+# 2. A bench by the fountain, no quest: the prompt is "Sit".
+16.6 BSQuestSeatGoto bench_3 180
+17.8 BSUIState
+18.0 shot quests_zone_seats_06_bench_prompt
+18.4 BSQuestUse
+23.6 BSQuestExpectSeated bench_3
+23.8 shot quests_zone_seats_07_bench_players_camera
+24.2 BSLook 180 -8
+25.0 shot quests_zone_seats_08_bench_from_the_side
+25.4 BSDrive 0 1 0 0.3
+27.0 BSQuestExpectSeated none
+# 3. The fountain's ring: its first spot nobody is on (AI players stand on the ring, and a spot one stands on is taken).
+27.4 BSQuestSeatGoto fountain_seat 180
+28.6 BSUIState
+29.0 BSQuestUse
+34.2 BSQuestExpectSeated fountain_seat
+34.4 shot quests_zone_seats_09_fountain_players_camera
+34.8 BSQuestSeats
+35.0 BSAIZoom -2
+35.6 shot quests_zone_seats_10_fountain_from_further
+35.8 BSAIZoom 2
+36.0 BSDrive -1 0 0 0.3
+37.6 BSQuestExpectSeated none
+# 4. A large body in the chair (its objective is counted: the chair is a seat like any other now, the prompt "Sit").
+38.0 BSBody orc m
+38.6 BSQuestSeatGoto ob_sixth_chair 128
+39.8 BSUIState
+40.2 BSQuestUse
+45.4 BSQuestExpectSeated ob_sixth_chair
+45.6 BSLook 170 -8
+46.4 shot quests_zone_seats_11_orc_chair_from_the_side
+46.8 BSDrive 1 0 0 0.3
+48.4 BSQuestExpectSeated none
+48.6 BSQuestSeatGoto bench_2 180
+49.8 BSQuestUse
+55.0 BSQuestExpectSeated bench_2
+55.2 BSLook -90 -8
+56.0 shot quests_zone_seats_12_orc_bench_from_the_side
+56.4 BSDrive 1 0 0 0.3
+58.0 BSQuestExpectSeated none
+# 5. A small body on the same bench and in the chair.
+58.2 BSBody human f
+58.8 BSQuestSeatGoto bench_2 180
+60.0 BSQuestUse
+65.2 BSQuestExpectSeated bench_2
+65.4 BSLook -90 -8
+66.2 shot quests_zone_seats_13_human_woman_bench_from_the_side
+# Something that moves him (a test's legs here) ends the seat at once.
+66.6 BSQuestSeatGoto ob_sixth_chair 128
+67.0 BSQuestExpectSeated none
+67.8 BSQuestUse
+73.0 BSQuestExpectSeated ob_sixth_chair
+73.2 BSLook 170 -8
+74.0 shot quests_zone_seats_14_human_woman_chair_from_the_side
+74.4 BSDrive 1 0 0 0.3
+76.0 BSQuestExpectSeated none
+# 6. A right click on a seat does what F does (the quests lane's diff of 20 Nov, built on 21 Nov).
+76.2 BSBody light_elf m
+76.8 BSQuestSeatGoto bench_3 180
+78.0 BSQuestSeatClick
+83.2 BSQuestExpectSeated bench_3
+83.4 BSDrive 1 0 0 0.3
+85.0 BSQuestExpectSeated none
+85.2 BSQuestSeats
+85.4 BSQuestStatus 1
+85.8 quit

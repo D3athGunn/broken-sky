@@ -1,0 +1,26 @@
+# online-a-001, point 3 (lane light, 8 Dec 2026): kestrel_top.txt the old way, in the same build: with the switch
+# bs.OldWay.CreatureSight 1 a creature strikes from afar at a target out of its sight, notices him and never gives him
+# up for it, as before online-a-001. The before of the before-and-after pair (the pictures from the same camera as
+# kestrel_top's); kestrel_top.txt is the after. The game says the switch is on at the start and before it quits.
+# Run: python Tools/run_batch.py --name kestrel_top_old_way --test kestrel_top_old_way --zone --timeout 300 --keep "Rimcutter|Brugga|BSCombatStatus player|BSCombatStatus target|BSCombatSightHole|BSCombatTargetNearest|BSOldWay"
+# Check (the judge's first read, 9 Dec): the old way he is in a fight by now, shot through the stone.
+0.2 bs.OldWay.CreatureSight 1
+0.3 BSOldWay CreatureSight
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSCombatLevel 8
+2.0 BSTeleport 1340 23489 7900 0
+3.0 BSLook 0 -5
+5.0 BSCombatStatus
+8.0 shot kestrel_top_old_way_01_at_the_brazier
+12.0 shot kestrel_top_old_way_02_four_seconds_on
+16.0 shot kestrel_top_old_way_03_eight_seconds_on
+20.0 BSCombatStatus
+20.1 BSCombatExpectFight 1
+20.5 BSCombatTargetNearest cr_rimcutter_lookout 4000
+20.7 BSCombatStatus
+20.9 BSCombatSightHole 3 1
+24.0 shot kestrel_top_old_way_04_sixteen_seconds_on
+30.0 BSCombatStatus
+33.5 BSOldWay CreatureSight
+34.0 quit

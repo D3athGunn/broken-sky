@@ -1,0 +1,143 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_screen_002_film
+# hero-screen-002: the film of the mouse parallax on the human knight's New Hero page, the turntable stopped. The pointer
+# rests in the middle (nothing moves), then goes to the right edge, the left, the top, the bottom and round, and rests
+# again (its 120 places, 0.1 s apart, eased, were written by a short script). The interface blinks off once at 16.2 s:
+# the mark the film is cut by. Filmed with Tools/Demon/film_test.py record.
+# Run: python Tools/run_batch.py --name hero_screen_002_film --test hero_screen_002_film --size 1920x1080 --zone --timeout 300 --keep "studio|backdrop|BSUIStage|rror"
+0.10 BSUIScale 1.0
+0.30 BSUIStage StageTurnSpeed=0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+9.40 BSUIClick create.panel 0.5 0.4072
+10.20 BSUIClick create.panel 0.425 0.147
+11.00 BSUIClick create.panel 0.5 0.3831
+11.20 BSUIType Auven
+11.40 BSUIHover screen 0.5 0.5
+16.00 BSUIState
+16.20 BSUIShow all 0
+16.50 BSUIShow all 1
+19.10 BSUIHover screen 0.503 0.500
+19.20 BSUIHover screen 0.513 0.500
+19.30 BSUIHover screen 0.529 0.500
+19.40 BSUIHover screen 0.549 0.500
+19.50 BSUIHover screen 0.573 0.500
+19.60 BSUIHover screen 0.602 0.500
+19.70 BSUIHover screen 0.632 0.500
+19.80 BSUIHover screen 0.665 0.500
+19.90 BSUIHover screen 0.700 0.500
+20.00 BSUIHover screen 0.735 0.500
+20.10 BSUIHover screen 0.770 0.500
+20.20 BSUIHover screen 0.805 0.500
+20.30 BSUIHover screen 0.838 0.500
+20.40 BSUIHover screen 0.868 0.500
+20.50 BSUIHover screen 0.897 0.500
+20.60 BSUIHover screen 0.921 0.500
+20.70 BSUIHover screen 0.941 0.500
+20.80 BSUIHover screen 0.957 0.500
+20.90 BSUIHover screen 0.967 0.500
+21.00 BSUIHover screen 0.970 0.500
+21.60 BSUIHover screen 0.966 0.500
+21.70 BSUIHover screen 0.953 0.500
+21.80 BSUIHover screen 0.933 0.500
+21.90 BSUIHover screen 0.906 0.500
+22.00 BSUIHover screen 0.872 0.500
+22.10 BSUIHover screen 0.834 0.500
+22.20 BSUIHover screen 0.790 0.500
+22.30 BSUIHover screen 0.743 0.500
+22.40 BSUIHover screen 0.692 0.500
+22.50 BSUIHover screen 0.639 0.500
+22.60 BSUIHover screen 0.584 0.500
+22.70 BSUIHover screen 0.528 0.500
+22.80 BSUIHover screen 0.472 0.500
+22.90 BSUIHover screen 0.416 0.500
+23.00 BSUIHover screen 0.361 0.500
+23.10 BSUIHover screen 0.308 0.500
+23.20 BSUIHover screen 0.257 0.500
+23.30 BSUIHover screen 0.210 0.500
+23.40 BSUIHover screen 0.166 0.500
+23.50 BSUIHover screen 0.128 0.500
+23.60 BSUIHover screen 0.094 0.500
+23.70 BSUIHover screen 0.067 0.500
+23.80 BSUIHover screen 0.047 0.500
+23.90 BSUIHover screen 0.034 0.500
+24.00 BSUIHover screen 0.030 0.500
+24.60 BSUIHover screen 0.036 0.494
+24.70 BSUIHover screen 0.053 0.478
+24.80 BSUIHover screen 0.079 0.452
+24.90 BSUIHover screen 0.112 0.419
+25.00 BSUIHover screen 0.152 0.381
+25.10 BSUIHover screen 0.195 0.338
+25.20 BSUIHover screen 0.242 0.293
+25.30 BSUIHover screen 0.288 0.247
+25.40 BSUIHover screen 0.335 0.202
+25.50 BSUIHover screen 0.378 0.159
+25.60 BSUIHover screen 0.418 0.121
+25.70 BSUIHover screen 0.451 0.088
+25.80 BSUIHover screen 0.477 0.062
+25.90 BSUIHover screen 0.494 0.046
+26.00 BSUIHover screen 0.500 0.040
+26.10 BSUIHover screen 0.500 0.047
+26.20 BSUIHover screen 0.500 0.066
+26.30 BSUIHover screen 0.500 0.096
+26.40 BSUIHover screen 0.500 0.136
+26.50 BSUIHover screen 0.500 0.184
+26.60 BSUIHover screen 0.500 0.239
+26.70 BSUIHover screen 0.500 0.299
+26.80 BSUIHover screen 0.500 0.364
+26.90 BSUIHover screen 0.500 0.431
+27.00 BSUIHover screen 0.500 0.500
+27.10 BSUIHover screen 0.500 0.569
+27.20 BSUIHover screen 0.500 0.636
+27.30 BSUIHover screen 0.500 0.701
+27.40 BSUIHover screen 0.500 0.761
+27.50 BSUIHover screen 0.500 0.816
+27.60 BSUIHover screen 0.500 0.864
+27.70 BSUIHover screen 0.500 0.904
+27.80 BSUIHover screen 0.500 0.934
+27.90 BSUIHover screen 0.500 0.953
+28.00 BSUIHover screen 0.500 0.960
+28.10 BSUIHover screen 0.421 0.950
+28.20 BSUIHover screen 0.346 0.920
+28.30 BSUIHover screen 0.278 0.872
+28.40 BSUIHover screen 0.219 0.808
+28.50 BSUIHover screen 0.173 0.730
+28.60 BSUIHover screen 0.141 0.642
+28.70 BSUIHover screen 0.124 0.548
+28.80 BSUIHover screen 0.124 0.452
+28.90 BSUIHover screen 0.141 0.358
+29.00 BSUIHover screen 0.173 0.270
+29.10 BSUIHover screen 0.219 0.192
+29.20 BSUIHover screen 0.278 0.128
+29.30 BSUIHover screen 0.346 0.080
+29.40 BSUIHover screen 0.421 0.050
+29.50 BSUIHover screen 0.500 0.040
+29.60 BSUIHover screen 0.579 0.050
+29.70 BSUIHover screen 0.654 0.080
+29.80 BSUIHover screen 0.722 0.128
+29.90 BSUIHover screen 0.781 0.192
+30.00 BSUIHover screen 0.827 0.270
+30.10 BSUIHover screen 0.859 0.358
+30.20 BSUIHover screen 0.876 0.452
+30.30 BSUIHover screen 0.876 0.548
+30.40 BSUIHover screen 0.859 0.642
+30.50 BSUIHover screen 0.827 0.730
+30.60 BSUIHover screen 0.781 0.808
+30.70 BSUIHover screen 0.722 0.872
+30.80 BSUIHover screen 0.654 0.920
+30.90 BSUIHover screen 0.579 0.950
+31.00 BSUIHover screen 0.500 0.960
+31.30 BSUIHover screen 0.500 0.947
+31.40 BSUIHover screen 0.500 0.912
+31.50 BSUIHover screen 0.500 0.861
+31.60 BSUIHover screen 0.500 0.798
+31.70 BSUIHover screen 0.500 0.730
+31.80 BSUIHover screen 0.500 0.662
+31.90 BSUIHover screen 0.500 0.599
+32.00 BSUIHover screen 0.500 0.548
+32.10 BSUIHover screen 0.500 0.513
+32.20 BSUIHover screen 0.500 0.500
+32.40 BSUIState
+35.20 BSUIHover off
+35.70 quit

@@ -1,0 +1,93 @@
+0.3    BSUIScale 1.0
+0.5    BSUIShow all 0
+0.8    BSCombatClass cl_knight
+0.9    BSBody human m cl_knight
+1.2    BSAIClear
+1.4    BSGraphicsPreset 3
+1.7    fx.EnableNiagaraLightRendering
+2.0    BSAITeleportXY -137300 53000
+2.4    BSAIFace 180
+4.0    BSLook 180 -12
+6.0    r.LocalExposure
+6.2    r.Lumen.ScreenProbeGather.ScreenTraces
+6.4    r.Lumen.DiffuseIndirect.Allow
+6.6    ShowFlag.Niagara
+6.8    ShowFlag.PointLights
+7.0    ShowFlag.EyeAdaptation
+7.2    BSLight
+7.4    BSLightLevel
+7.6    BSLanterns 0
+7.8    BSVfxPlaces
+8.0    BSWhere
+68.5   shot l7s_sun_ref_a
+68.9   shot l7s_sun_ref_b
+69.2   ShowFlag.LightFunctions 0
+70.6   shot l7s_sun_no_clouds
+70.9   ShowFlag.LightFunctions 2
+71.6   BSWhere
+71.9   ShowFlag.PointLights 0
+73.7   shot l7s_sun_no_pointlights
+74.0   ShowFlag.PointLights 2
+74.7   BSWhere
+75.0   ShowFlag.Niagara 0
+76.8   shot l7s_sun_no_niagara
+77.1   ShowFlag.Niagara 2
+77.8   BSWhere
+78.1   r.Lumen.ScreenProbeGather.ScreenTraces 0
+79.9   shot l7s_sun_no_screentraces
+80.2   r.Lumen.ScreenProbeGather.ScreenTraces 1
+80.9   BSWhere
+81.2   r.Lumen.DiffuseIndirect.Allow 0
+83.0   shot l7s_sun_no_lumen
+83.3   r.Lumen.DiffuseIndirect.Allow 1
+84.0   BSWhere
+84.3   r.LocalExposure 0
+85.5   shot l7s_sun_no_localexposure
+85.8   r.LocalExposure 1
+86.5   BSWhere
+86.8   ShowFlag.EyeAdaptation 0
+88.0   shot l7s_sun_no_eyeadaptation
+88.3   ShowFlag.EyeAdaptation 2
+89.0   BSWhere
+89.3   BSLightOwn 1
+91.1   shot l7s_sun_no_ownlight
+91.4   BSLightOwn 0
+92.1   BSWhere
+92.5   shot l7s_sun_ref_c
+116.6  shot l7s_shade_ref_a
+117.0  shot l7s_shade_ref_b
+117.3  ShowFlag.LightFunctions 0
+118.7  shot l7s_shade_no_clouds
+119.0  ShowFlag.LightFunctions 2
+119.7  BSWhere
+120.0  ShowFlag.PointLights 0
+121.8  shot l7s_shade_no_pointlights
+122.1  ShowFlag.PointLights 2
+122.8  BSWhere
+123.1  ShowFlag.Niagara 0
+124.9  shot l7s_shade_no_niagara
+125.2  ShowFlag.Niagara 2
+125.9  BSWhere
+126.2  r.Lumen.ScreenProbeGather.ScreenTraces 0
+128.0  shot l7s_shade_no_screentraces
+128.3  r.Lumen.ScreenProbeGather.ScreenTraces 1
+129.0  BSWhere
+129.3  r.Lumen.DiffuseIndirect.Allow 0
+131.1  shot l7s_shade_no_lumen
+131.4  r.Lumen.DiffuseIndirect.Allow 1
+132.1  BSWhere
+132.4  r.LocalExposure 0
+133.6  shot l7s_shade_no_localexposure
+133.9  r.LocalExposure 1
+134.6  BSWhere
+134.9  ShowFlag.EyeAdaptation 0
+136.1  shot l7s_shade_no_eyeadaptation
+136.4  ShowFlag.EyeAdaptation 2
+137.1  BSWhere
+137.4  BSLightOwn 1
+139.2  shot l7s_shade_no_ownlight
+139.5  BSLightOwn 0
+140.2  BSWhere
+140.6  shot l7s_shade_ref_c
+141.6  BSLight
+142.1  quit

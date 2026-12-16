@@ -1,0 +1,32 @@
+# online-a-001, point 3 (lane light, 8 Dec 2026): what strikes a hero who stands at the top of Kestrel Watch, by the
+# beacon's brazier. Lane online saw it in the film of online_gather: a red ring on the floor under the heroes, and some
+# 25 health lost every few seconds, with nothing in sight. A red ring under a hero is the mark of a creature's aimed
+# shot (EBSAbilityKind::Spit); on Kestrel Crag only the Rimcutter Lookout has one (ab_lookouts_shot, 20 m), and one
+# of them stands on the crag's top 6 m from the tower.
+# A level 8 hero (a player who comes for The Dark Beacon) stands at the brazier, where online_gather put Saelis, with
+# the combat's own lines in the log. The pictures are taken from the same camera before and after a change.
+# What to keep: every line naming a Rimcutter or Brugga (the combat log's own and the creatures' list), the player's
+# status, the sight check and the target.
+# TEST COMMANDS a player does not have: BSCombatLevel, BSTeleport, BSCombatTargetNearest, BSCombatSightHole 3 1 (asked only: the line
+# from his eyes to his target, the old way and now; it places nothing, and says "not in sight" as an error line).
+# Run: python Tools/run_batch.py --name kestrel_top --test kestrel_top --zone --timeout 300 --keep "Rimcutter|Brugga|BSCombatStatus player|BSCombatStatus target|BSCombatSightHole|BSCombatTargetNearest"
+# Checks (the judge's first read, 9 Dec): by the brazier no lookout fights him and he is in no fight (the stone keeps
+# its shot off); the old way he is in one, shot through the stone.
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSCombatLevel 8
+2.0 BSTeleport 1340 23489 7900 0
+3.0 BSLook 0 -5
+5.0 BSCombatStatus
+8.0 shot kestrel_top_01_at_the_brazier
+12.0 shot kestrel_top_02_four_seconds_on
+16.0 shot kestrel_top_03_eight_seconds_on
+20.0 BSCombatStatus
+20.1 BSCombatExpectFight 0
+20.2 BSCombatExpectState cr_rimcutter_lookout fight 0 4000
+20.5 BSCombatTargetNearest cr_rimcutter_lookout 4000
+20.7 BSCombatStatus
+20.9 BSCombatSightHole 3 1
+24.0 shot kestrel_top_04_sixteen_seconds_on
+30.0 BSCombatStatus
+34.0 quit

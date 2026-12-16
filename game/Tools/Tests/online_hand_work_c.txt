@@ -1,0 +1,29 @@
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+20.40 BSNetGive quest q_the_reeves_welcome
+21.00 BSNetPlace -138200 54000 ground 70
+32.00 BSNetStartTogether 3
+33.00 BSNetPlace -167500 68400 ground 220
+40.00 BSHandWorkPose 1
+43.00 BSNetStartTogether 3
+# (Another player's clip is seen here a little after it ends there: with 200 ms of delay and a lost packet sent again,
+# by up to about 0.7 s. So each check comes half a second later than it would need to without them, the first more.)
+48.00 BSHandWorkExpectSeen Saelis LiftLow 5
+51.40 BSHandWorkExpectSeen Saelis PickGround 5
+55.00 BSHandWorkExpectSeen Saelis PullGround 5
+58.60 BSHandWorkExpectSeen Saelis UseLow 5
+62.20 BSHandWorkExpectSeen Saelis UseWaist 5
+65.80 BSHandWorkExpectSeen Saelis ReachHigh 5
+66.00 BSNetStartTogether 3
+69.70 BSHandWorkExpectSeen Saelis LiftLow 5 moved,taken,done
+78.90 BSHandWorkExpectSeen Vaenor LiftLow 5
+79.40 BSNetStartTogether 3
+80.00 BSHandWorkMark
+83.60 BSHandWorkExpectSeen Saelis none
+84.40 BSHandWorkMark
+88.30 BSHandWorkExpectSeen Saelis UseWaist 5
+88.40 BSNetStartTogether 3
+88.80 quit

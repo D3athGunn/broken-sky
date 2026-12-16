@@ -1,0 +1,225 @@
+# The world's own small effects, the ground (piece 4): dust under hooves and boots, a landing, a skid. L_Dev, about 106 s.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_ground.txt -Width 1920 -Height 1080 -TimeoutSeconds 600
+# Read: every "BSVfxWorldExpect" and "BSVfxWorldSame" line must end in "yes"; the "BSVfxWorld:" lines say how many
+# hoof falls the sound announced on each ground and how many of them raised something ("dirt 21 of 21, stone 0 of 22").
+# "Effects ...: world: ... comes down at N cm/s" is a landing, "stops short" a skid.
+# The test floor's slabs are plain grey whatever they sound like: its pictures count, the zone's (vfx_road) show the look.
+# Written by Tools/Effects/make_world_tests.py.
+1.0 BSVfxLog 1
+1.2 BSTeleport -8000 3000 100 0
+1.4 BSLook 0 -18
+# ---- The sound lane's test floor: four slabs ahead of him, each 30 m: grass 2 to 32 m, dirt 32 to 62 m, stone 62 to 92 m, wood 92 to 122 m.
+2.00 BSAudioTestFloor 3000
+2.40 BSMount RidingHorse
+5.00 BSVfxWorld 1
+# ---- A gallop over all four (1150 cm/s): on grass from 5.6, on dirt from 8.2, on stone from 10.8, on wood from 13.4.
+5.20 BSDrive 1 0 0 9.6
+6.86 BSSlomo 0.1
+6.90 shot vfx_ground_01_gallop_on_grass_1
+7.00 shot vfx_ground_01_gallop_on_grass_2
+7.10 shot vfx_ground_01_gallop_on_grass_3
+7.20 shot vfx_ground_01_gallop_on_grass_4
+7.28 BSSlomo 1
+9.46 BSSlomo 0.1
+9.50 shot vfx_ground_02_gallop_on_dirt_1
+9.60 shot vfx_ground_02_gallop_on_dirt_2
+9.70 shot vfx_ground_02_gallop_on_dirt_3
+9.80 shot vfx_ground_02_gallop_on_dirt_4
+9.88 BSSlomo 1
+12.06 BSSlomo 0.1
+12.10 shot vfx_ground_03_gallop_on_stone_1
+12.20 shot vfx_ground_03_gallop_on_stone_2
+12.30 shot vfx_ground_03_gallop_on_stone_3
+12.40 shot vfx_ground_03_gallop_on_stone_4
+12.48 BSSlomo 1
+15.20 BSWhere
+15.30 BSVfxWorld
+# ---- The check lines: a puff for every hoof fall on dirt, none on stone and none on wood, tufts under some falls on grass.
+15.40 BSVfxWorldSame hoof.dirt heard.hoof.dirt 15
+15.40 BSVfxWorldExpect heard.hoof.stone 15
+15.40 BSVfxWorldExpect hoof.stone 0 0
+15.40 BSVfxWorldExpect hoof.wood 0 0
+15.40 BSVfxWorldExpect heard.hoof.grass 15
+15.40 BSVfxWorldExpect hoof.grass 4
+# ---- On the test level's own floor, which the sound hears as dirt: a walk, a trot, a gallop seen from the side, then a stop from the gallop (a skid).
+16.00 BSTeleport -8000 -3000 100 0
+16.20 BSLook 0 -18
+16.50 BSVfxWorld 1
+16.60 BSDrive 0.15 0 0 4
+18.96 BSSlomo 0.1
+19.00 shot vfx_ground_04_walk_on_dirt_1
+19.10 shot vfx_ground_04_walk_on_dirt_2
+19.20 shot vfx_ground_04_walk_on_dirt_3
+19.30 shot vfx_ground_04_walk_on_dirt_4
+19.38 BSSlomo 1
+20.80 BSVfxWorld 1
+21.00 BSDrive 0.37 0 0 4
+23.36 BSSlomo 0.1
+23.40 shot vfx_ground_05_trot_on_dirt_1
+23.50 shot vfx_ground_05_trot_on_dirt_2
+23.60 shot vfx_ground_05_trot_on_dirt_3
+23.70 shot vfx_ground_05_trot_on_dirt_4
+23.78 BSSlomo 1
+25.20 BSVfxWorld 1
+25.40 BSLook 90 -8
+25.50 BSDrive 1 0 0 3.2
+27.36 BSSlomo 0.1
+27.40 shot vfx_ground_06_gallop_from_the_side_1
+27.50 shot vfx_ground_06_gallop_from_the_side_2
+27.60 shot vfx_ground_06_gallop_from_the_side_3
+27.70 shot vfx_ground_06_gallop_from_the_side_4
+27.78 BSSlomo 1
+# ---- The stop: the key is let go at 28.7 and the horse loses 1800 cm/s every second.
+28.76 BSSlomo 0.1
+28.80 shot vfx_ground_07_the_stop_a_skid_1
+28.92 shot vfx_ground_07_the_stop_a_skid_2
+29.04 shot vfx_ground_07_the_stop_a_skid_3
+29.16 shot vfx_ground_07_the_stop_a_skid_4
+29.24 BSSlomo 1
+30.00 BSVfxWorld
+30.10 BSVfxWorldExpect skids 1
+# ---- A jump at the gallop: where it comes down, a burst by the speed it came down with.
+30.50 BSTeleport -8000 -3000 100 0
+30.60 BSLook 90 -8
+30.80 BSVfxWorld 1
+31.00 BSDrive 1 0 0 3.0
+32.40 BSJump
+33.46 BSSlomo 0.1
+33.50 shot vfx_ground_08_the_jump_comes_down_1
+33.60 shot vfx_ground_08_the_jump_comes_down_2
+33.70 shot vfx_ground_08_the_jump_comes_down_3
+33.80 shot vfx_ground_08_the_jump_comes_down_4
+33.88 BSSlomo 1
+34.60 BSVfxWorld
+34.70 BSVfxWorldExpect landings 1
+# ---- Each of the six mounts at its gallop on dirt, from behind as the game holds the camera: hooves, claws, stone pads.
+35.00 BSDismount
+37.20 BSTeleport -8000 -3000 100 0
+37.30 BSLook 0 -16
+37.50 BSMount RidingHorse
+40.00 BSVfxWorld 1
+40.10 BSDrive 1 0 0 3.4
+42.16 BSSlomo 0.1
+42.20 shot vfx_ground_09_RidingHorse_hooves_1
+42.30 shot vfx_ground_09_RidingHorse_hooves_2
+42.40 shot vfx_ground_09_RidingHorse_hooves_3
+42.50 shot vfx_ground_09_RidingHorse_hooves_4
+42.58 BSSlomo 1
+43.60 BSVfxWorld
+43.70 BSVfxWorldSame hoof.dirt heard.hoof.dirt 8
+44.00 BSDismount
+46.20 BSTeleport -8000 -3600 100 0
+46.30 BSLook 0 -16
+46.50 BSMount WhiteStag
+49.00 BSVfxWorld 1
+49.10 BSDrive 1 0 0 3.4
+51.16 BSSlomo 0.1
+51.20 shot vfx_ground_10_WhiteStag_hooves_1
+51.30 shot vfx_ground_10_WhiteStag_hooves_2
+51.40 shot vfx_ground_10_WhiteStag_hooves_3
+51.50 shot vfx_ground_10_WhiteStag_hooves_4
+51.58 BSSlomo 1
+52.60 BSVfxWorld
+52.70 BSVfxWorldSame hoof.dirt heard.hoof.dirt 8
+53.00 BSDismount
+55.20 BSTeleport -8000 -4200 100 0
+55.30 BSLook 0 -16
+55.50 BSMount WarBoar
+58.00 BSVfxWorld 1
+58.10 BSDrive 1 0 0 3.4
+60.16 BSSlomo 0.1
+60.20 shot vfx_ground_11_WarBoar_hooves_1
+60.30 shot vfx_ground_11_WarBoar_hooves_2
+60.40 shot vfx_ground_11_WarBoar_hooves_3
+60.50 shot vfx_ground_11_WarBoar_hooves_4
+60.58 BSSlomo 1
+61.60 BSVfxWorld
+61.70 BSVfxWorldSame hoof.dirt heard.hoof.dirt 8
+62.00 BSDismount
+64.20 BSTeleport -8000 -4800 100 0
+64.30 BSLook 0 -16
+64.50 BSMount Wyrmling
+67.00 BSVfxWorld 1
+67.10 BSDrive 1 0 0 3.4
+69.16 BSSlomo 0.1
+69.20 shot vfx_ground_12_Wyrmling_claws_1
+69.30 shot vfx_ground_12_Wyrmling_claws_2
+69.40 shot vfx_ground_12_Wyrmling_claws_3
+69.50 shot vfx_ground_12_Wyrmling_claws_4
+69.58 BSSlomo 1
+70.60 BSVfxWorld
+70.70 BSVfxWorldSame hoof.dirt heard.hoof.dirt 8
+71.00 BSDismount
+73.20 BSTeleport -8000 -5400 100 0
+73.30 BSLook 0 -16
+73.50 BSMount DuskLizard
+76.00 BSVfxWorld 1
+76.10 BSDrive 1 0 0 3.4
+78.16 BSSlomo 0.1
+78.20 shot vfx_ground_13_DuskLizard_claws_1
+78.30 shot vfx_ground_13_DuskLizard_claws_2
+78.40 shot vfx_ground_13_DuskLizard_claws_3
+78.50 shot vfx_ground_13_DuskLizard_claws_4
+78.58 BSSlomo 1
+79.60 BSVfxWorld
+79.70 BSVfxWorldSame hoof.dirt heard.hoof.dirt 8
+80.00 BSDismount
+82.20 BSTeleport -8000 -6000 100 0
+82.30 BSLook 0 -16
+82.50 BSMount RiftStrider
+85.00 BSVfxWorld 1
+85.10 BSDrive 1 0 0 3.4
+87.16 BSSlomo 0.1
+87.20 shot vfx_ground_14_RiftStrider_stone_pads_1
+87.30 shot vfx_ground_14_RiftStrider_stone_pads_2
+87.40 shot vfx_ground_14_RiftStrider_stone_pads_3
+87.50 shot vfx_ground_14_RiftStrider_stone_pads_4
+87.58 BSSlomo 1
+88.60 BSVfxWorld
+88.70 BSVfxWorldSame hoof.dirt heard.hoof.dirt 8
+# ---- On foot: a run raises a faint puff at each boot, a walk none; a jump, a stop from the run, and a fall of six metres.
+89.00 BSDismount
+91.20 BSTeleport -8000 -3000 100 0
+91.30 BSLook 0 -14
+91.60 BSVfxWorld 1
+91.70 BSDrive 1 0 0 3.5
+93.56 BSSlomo 0.1
+93.60 shot vfx_ground_15_boots_at_a_run_1
+93.70 shot vfx_ground_15_boots_at_a_run_2
+93.80 shot vfx_ground_15_boots_at_a_run_3
+93.90 shot vfx_ground_15_boots_at_a_run_4
+93.98 BSSlomo 1
+95.26 BSSlomo 0.1
+95.30 shot vfx_ground_16_boots_stop_1
+95.40 shot vfx_ground_16_boots_stop_2
+95.50 shot vfx_ground_16_boots_stop_3
+95.60 shot vfx_ground_16_boots_stop_4
+95.68 BSSlomo 1
+96.40 BSVfxWorld
+96.50 BSVfxWorldExpect boot.dirt 8
+96.60 BSVfxWorld 1
+96.70 BSDrive 0.27 0 0 3
+99.90 BSVfxWorld
+100.00 BSVfxWorldExpect boot.dirt 0 0
+100.10 BSVfxWorld 1
+100.20 BSJump
+100.96 BSSlomo 0.1
+101.00 shot vfx_ground_17_a_jump_lands_1
+101.10 shot vfx_ground_17_a_jump_lands_2
+101.20 shot vfx_ground_17_a_jump_lands_3
+101.28 BSSlomo 1
+102.00 BSVfxWorldExpect landings 1 1
+102.00 BSVfxWorldExpect landings_made 1 1
+102.20 BSLook 0 -24
+102.30 BSTeleport -7000 -3000 700 0
+103.42 BSSlomo 0.1
+103.46 shot vfx_ground_18_a_fall_of_six_metres_lands_1
+103.56 shot vfx_ground_18_a_fall_of_six_metres_lands_2
+103.66 shot vfx_ground_18_a_fall_of_six_metres_lands_3
+103.76 shot vfx_ground_18_a_fall_of_six_metres_lands_4
+103.84 BSSlomo 1
+104.60 BSVfxWorld
+104.70 BSVfxWorldExpect landings 2 2
+104.70 BSVfxWorldExpect landings_made 2 2
+105.00 BSVfxStats
+105.50 quit

@@ -1,0 +1,43 @@
+# Online (lane online, 15 Dec 2026): a target that a player's game is no longer sent. The FIRST client's script (Saelis,
+# mage). Played by Tools/Online/run_online.ps1, never by run_game.ps1 (it needs a server and the other client):
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_target_far -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_target_far -Headless -Lag 200 -Loss 5
+# The server makes a Furrow Boar 15 m in front of the two heroes, and Saelis takes it as his target. The server puts him
+# 235 m from it for 2 s, still within sight of Vaenor (a hero is sent to the players within 300 m, a creature within
+# 150 m of where a player looks from), and back: the engine goes on sending a unit for 5 s after it leaves a player's
+# sight, so his game has the boar all the time, and he keeps it as his target there and back (the judge's reads
+# online-target-sent and -2). Then the server puts him there for good: once his game no longer has the boar, the server
+# lets his target go
+# (UBSNetUnitComponent::TickServer, its count combat.target_not_sent): the server and both games have him with no target.
+# Before this rule the server kept it, his own game lost the boar and showed none, and Vaenor's, which still has the
+# boar, showed it (the cheater's run on pair-2, 15 Dec 2026, with a boar at the edge of the target reach). Vaenor stays
+# at the boar: in a first version both heroes went, and Vaenor's target went too by another way than this rule. Back
+# at the boar, Saelis takes it as his target again.
+# What a pass needs: run_online.ps1's PASS (every BSNetExpect yes, every BSNetSee and BSNetUnit line the same on the
+# server and both clients).
+2.00 EnableCheats
+3.00 BSNetWatch 0
+21.00 BSNetPlace -60000 34500 ground 180
+21.30 BSNetPlaceOther -59700 34900 ground 180
+22.00 BSLook 180 -12
+26.00 BSNetSee t_start who=Saelis dead=0 target=none
+26.50 BSNetSee t_start_b who=Vaenor dead=0 target=none
+27.00 BSNetSpawn cr_furrow_boar 1500 0
+30.00 BSNetUnit t_boar_made Furrow_Boar dead=0 combat=0 kind=cr_furrow_boar
+31.00 BSCombatTargetNearest cr_furrow_boar 4000
+33.00 BSNetSee t_targeted who=Saelis target=Furrow_Boar
+33.50 BSNetSee t_targeted_b who=Vaenor target=none
+35.00 BSNetPlace -38000 34500 ground 180
+36.50 BSNetSee t_away who=Saelis target=Furrow_Boar
+37.00 BSNetPlace -60000 34500 ground 180
+40.00 BSNetSee t_brief who=Saelis target=Furrow_Boar
+41.00 BSNetPlace -38000 34500 ground 180
+50.00 BSNetSee t_far who=Saelis target=none
+50.50 BSNetSee t_far_b who=Vaenor target=none
+51.00 BSNetRequests t_far_server combat.target_not_sent=1
+53.00 BSNetPlace -60000 34500 ground 180
+59.00 BSNetSee t_back who=Saelis target=none
+60.00 BSCombatTargetNearest cr_furrow_boar 4000
+62.00 BSNetSee t_again who=Saelis target=Furrow_Boar
+63.00 BSNetRequests t_end combat.target_not_sent=1
+67.00 quit

@@ -1,0 +1,125 @@
+# polish-002 (lane gear), item 6, the code's side: Drawn Shot plays ShootHeld from its cast's first moment (FBSSkillSpec::CastClip),
+# and a Drawn Shot with no cast (the talent after Leap Back) still plays Shoot and lands at once.
+# An archer against a meadow horse 14 m before him on the test level: a human woman of level 4 (a cast of 1.5 s), opening the
+# fight with the bow on her back (the game puts it in the hand at once);
+# an orc woman of level 10, branch a (Steady Draw, 1.2 s: the clip a quarter faster); a human woman of level 10, branch b: Leap Back,
+# then Drawn Shot within 4 s (loosed at once); a step aside in the middle of the draw (it is broken off); High Volley (its own clip).
+# Read: every BSGearExpect clip line ends in "yes"; "begins Drawn Shot" to "hits" 1.5 to 2.0 s, then 1.2 to 1.7 s; "uses Drawn Shot"
+# to "hits" under 1 s; in part 4 "Drawn Shot interrupted" and no "hits" by sk_drawn_shot after it.
+# TEST COMMANDS a player does not have: BSTeleport, BSBody, BSCombatClass, BSCombatLevel, BSCombatBranch, BSCombatHealth,
+# BSCombatSpawn, BSCombatClear, BSCombatTargetNearest, BSCombatTargetHealth, BSCombatFaceTarget, BSCombatUse (the bar's key),
+# BSDrive (the keys), BSCombatLog, BSSwayCam, BSGear (says where the bow is), BSGearExpect (the check).
+# Run: python Tools/run_batch.py --name drawn_use --test gear_polish2_drawn_use --timeout 300 --keep "Combat |BSGearExpect|BSCombatUse|slot 2|NO SUCH|rror"
+0.5 BSUIShow all 0
+0.6 BSUIOwnPlate 0
+0.8 BSCombatLog 1
+# ---- 1_human_f_1_5_s
+1.00 BSCombatClear
+1.10 BSTeleport -3000 -3000 100 180
+1.20 BSCombatClass cl_archer
+1.30 BSBody human f cl_archer
+1.40 BSCombatLevel 4
+1.50 BSCombatBranch a
+1.60 BSCombatHealth 99999
+2.20 BSCombatSpawn cr_meadow_horse 1400 0
+2.70 BSCombatTargetNearest cr_meadow_horse 3000
+2.80 BSCombatTargetHealth 99999
+2.90 BSCombatFaceTarget
+3.00 BSGear
+3.10 BSSwayCam -55 330 150 125
+3.60 BSCombatStatus
+4.00 BSCombatUse 2
+4.10 BSGearExpect clip ShootHeld
+4.25 shot gear_polish2_drawn_use_1_human_f_1_5_s_0_25_s
+4.60 shot gear_polish2_drawn_use_1_human_f_1_5_s_0_6_s
+5.00 shot gear_polish2_drawn_use_1_human_f_1_5_s_1_0_s
+5.40 BSGearExpect clip ShootHeld
+5.40 shot gear_polish2_drawn_use_1_human_f_1_5_s_1_4_s
+7.00 BSSwayCam 0 0
+7.10 BSCombatClear
+# ---- 2_orc_f_1_2_s
+7.40 BSCombatClear
+7.50 BSTeleport -3000 -3000 100 180
+7.60 BSCombatClass cl_archer
+7.70 BSBody orc f cl_archer
+7.80 BSCombatLevel 10
+7.90 BSCombatBranch a
+8.00 BSCombatHealth 99999
+8.60 BSCombatSpawn cr_meadow_horse 1400 0
+9.10 BSCombatTargetNearest cr_meadow_horse 3000
+9.20 BSCombatTargetHealth 99999
+9.30 BSCombatFaceTarget
+9.40 BSGear
+9.50 BSSwayCam -55 330 150 125
+10.00 BSCombatStatus
+10.40 BSCombatUse 2
+10.50 BSGearExpect clip ShootHeld
+10.65 shot gear_polish2_drawn_use_2_orc_f_1_2_s_0_25_s
+11.00 shot gear_polish2_drawn_use_2_orc_f_1_2_s_0_6_s
+11.40 shot gear_polish2_drawn_use_2_orc_f_1_2_s_1_0_s
+11.50 BSGearExpect clip ShootHeld
+11.80 shot gear_polish2_drawn_use_2_orc_f_1_2_s_1_4_s
+13.40 BSSwayCam 0 0
+13.50 BSCombatClear
+# ---- 3_human_f_at_once
+13.80 BSCombatClear
+13.90 BSTeleport -3000 -3000 100 180
+14.00 BSCombatClass cl_archer
+14.10 BSBody human f cl_archer
+14.20 BSCombatLevel 10
+14.30 BSCombatBranch b
+14.40 BSCombatHealth 99999
+15.00 BSCombatSpawn cr_meadow_horse 1400 0
+15.50 BSCombatTargetNearest cr_meadow_horse 3000
+15.60 BSCombatTargetHealth 99999
+15.70 BSCombatFaceTarget
+15.80 BSGear
+15.90 BSSwayCam -55 330 150 125
+16.40 BSCombatStatus
+16.80 BSCombatUse 4
+18.20 BSCombatFaceTarget
+18.40 BSCombatUse 2
+18.55 BSGearExpect clip Shoot
+18.90 shot gear_polish2_drawn_use_3_human_f_at_once_0_5_s
+21.40 BSSwayCam 0 0
+21.50 BSCombatClear
+# ---- 4_human_f_broken_off
+21.80 BSCombatClear
+21.90 BSTeleport -3000 -3000 100 180
+22.00 BSCombatClass cl_archer
+22.10 BSBody human f cl_archer
+22.20 BSCombatLevel 4
+22.30 BSCombatBranch a
+22.40 BSCombatHealth 99999
+23.00 BSCombatSpawn cr_meadow_horse 1400 0
+23.50 BSCombatTargetNearest cr_meadow_horse 3000
+23.60 BSCombatTargetHealth 99999
+23.70 BSCombatFaceTarget
+23.80 BSGear
+23.90 BSSwayCam -55 330 150 125
+24.80 BSCombatUse 2
+25.10 BSGearExpect clip ShootHeld
+25.40 BSDrive 0 1 0 0.4
+25.90 shot gear_polish2_drawn_use_4_human_f_broken_off
+27.40 BSSwayCam 0 0
+27.50 BSCombatClear
+# ---- 5_human_f_high_volley
+27.80 BSCombatClear
+27.90 BSTeleport -3000 -3000 100 180
+28.00 BSCombatClass cl_archer
+28.10 BSBody human f cl_archer
+28.20 BSCombatLevel 10
+28.30 BSCombatBranch a
+28.40 BSCombatHealth 99999
+29.00 BSCombatSpawn cr_meadow_horse 1400 0
+29.50 BSCombatTargetNearest cr_meadow_horse 3000
+29.60 BSCombatTargetHealth 99999
+29.70 BSCombatFaceTarget
+29.80 BSGear
+29.90 BSSwayCam -55 330 150 125
+30.80 BSCombatUse 6
+31.60 BSGearExpect clip Shoot
+31.70 shot gear_polish2_drawn_use_5_human_f_high_volley
+33.80 BSSwayCam 0 0
+33.90 BSCombatClear
+34.50 quit

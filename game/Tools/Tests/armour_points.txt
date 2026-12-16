@@ -1,0 +1,270 @@
+# Then: python Tools/Heroes/make_points_test.py --check, and --sheets
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+1.00 BSTeleport -3000 -3000 100 180
+1.20 BSBody human m
+# ---- archer, row a
+3.00 BSBagUnequip chest
+3.05 BSBagUnequip hands
+3.10 BSBagUnequip legs
+3.15 BSBagUnequip feet
+3.20 BSBagUnequip back
+3.25 BSBagTake it_watchmans_jerkin 1
+3.28 BSBagTake it_watchmans_gloves 1
+3.31 BSBagTake it_watchmans_breeches 1
+3.34 BSBagTake it_watchmans_boots 1
+3.37 BSCombatClass cl_archer
+3.67 BSGear unarmed 0
+3.72 BSBag
+3.77 BSSwayCam 0 350 112 98
+5.97 BSWornParts 0 4
+6.02 BSWornStatus
+6.07 shot armour_points_a_archer_front
+6.22 BSSwayCam 180 350 112 98
+6.92 shot armour_points_a_archer_back
+# ---- mage, row a
+7.07 BSBagUnequip chest
+7.12 BSBagUnequip hands
+7.17 BSBagUnequip legs
+7.22 BSBagUnequip feet
+7.27 BSBagUnequip back
+7.32 BSBagTake it_foresters_tunic 1
+7.35 BSBagTake it_foresters_gloves 1
+7.38 BSBagTake it_foresters_trousers 1
+7.41 BSBagTake it_foresters_boots 1
+7.44 BSCombatClass cl_mage
+7.74 BSGear unarmed 0
+7.79 BSBag
+7.84 BSSwayCam 0 350 112 98
+10.04 BSWornParts 0 4
+10.09 BSWornStatus
+10.14 shot armour_points_a_mage_front
+10.29 BSSwayCam 180 350 112 98
+10.99 shot armour_points_a_mage_back
+# ---- mender, row a
+11.14 BSBagUnequip chest
+11.19 BSBagUnequip hands
+11.24 BSBagUnequip legs
+11.29 BSBagUnequip feet
+11.34 BSBagUnequip back
+11.39 BSBagTake it_scribes_vest 1
+11.42 BSBagTake it_scribes_gloves 1
+11.45 BSBagTake it_scribes_trousers 1
+11.48 BSBagTake it_scribes_boots 1
+11.51 BSCombatClass cl_mender
+11.81 BSGear unarmed 0
+11.86 BSBag
+11.91 BSSwayCam 0 350 112 98
+14.11 BSWornParts 0 4
+14.16 BSWornStatus
+14.21 shot armour_points_a_mender_front
+14.36 BSSwayCam 180 350 112 98
+15.06 shot armour_points_a_mender_back
+# ---- skirmisher, row a
+15.21 BSBagUnequip chest
+15.26 BSBagUnequip hands
+15.31 BSBagUnequip legs
+15.36 BSBagUnequip feet
+15.41 BSBagUnequip back
+15.46 BSBagTake it_bonesetters_coat 1
+15.49 BSBagTake it_bonesetters_gloves 1
+15.52 BSBagTake it_bonesetters_trousers 1
+15.55 BSBagTake it_bonesetters_boots 1
+15.58 BSCombatClass cl_skirmisher
+15.88 BSGear unarmed 0
+15.93 BSBag
+15.98 BSSwayCam 0 350 112 98
+18.18 BSWornParts 0 4
+18.23 BSWornStatus
+18.28 shot armour_points_a_skirmisher_front
+18.43 BSSwayCam 180 350 112 98
+19.13 shot armour_points_a_skirmisher_back
+# ---- knight, row a
+19.28 BSBagUnequip chest
+19.33 BSBagUnequip hands
+19.38 BSBagUnequip legs
+19.43 BSBagUnequip feet
+19.48 BSBagUnequip back
+19.53 BSBagTake it_couriers_vest 1
+19.56 BSBagTake it_couriers_gloves 1
+19.59 BSBagTake it_couriers_trousers 1
+19.62 BSBagTake it_couriers_boots 1
+19.65 BSCombatClass cl_knight
+19.95 BSGear unarmed 0
+20.00 BSBag
+20.05 BSSwayCam 0 350 112 98
+22.25 BSWornParts 0 4
+22.30 BSWornStatus
+22.35 shot armour_points_a_knight_front
+22.50 BSSwayCam 180 350 112 98
+23.20 shot armour_points_a_knight_back
+# ---- archer, row b
+23.35 BSBody light_elf f
+23.65 BSBagUnequip chest
+23.70 BSBagUnequip hands
+23.75 BSBagUnequip legs
+23.80 BSBagUnequip feet
+23.85 BSBagUnequip back
+23.90 BSBagTake it_watchmans_jerkin 1
+23.93 BSBagTake it_watchmans_gloves 1
+23.96 BSBagTake it_watchmans_breeches 1
+23.99 BSBagTake it_watchmans_boots 1
+24.02 BSCombatClass cl_archer
+24.32 BSGear unarmed 0
+24.37 BSBag
+24.42 BSSwayCam 0 350 112 98
+26.62 BSWornParts 0 4
+26.67 BSWornStatus
+26.72 shot armour_points_b_archer_front
+26.87 BSSwayCam 180 350 112 98
+27.57 shot armour_points_b_archer_back
+# ---- mage, row b
+27.72 BSBody dark_elf m
+28.02 BSBagUnequip chest
+28.07 BSBagUnequip hands
+28.12 BSBagUnequip legs
+28.17 BSBagUnequip feet
+28.22 BSBagUnequip back
+28.27 BSBagTake it_foresters_tunic 1
+28.30 BSBagTake it_foresters_gloves 1
+28.33 BSBagTake it_foresters_trousers 1
+28.36 BSBagTake it_foresters_boots 1
+28.39 BSCombatClass cl_mage
+28.69 BSGear unarmed 0
+28.74 BSBag
+28.79 BSSwayCam 0 350 112 98
+30.99 BSWornParts 0 4
+31.04 BSWornStatus
+31.09 shot armour_points_b_mage_front
+31.24 BSSwayCam 180 350 112 98
+31.94 shot armour_points_b_mage_back
+# ---- mender, row b
+32.09 BSBody human f
+32.39 BSBagUnequip chest
+32.44 BSBagUnequip hands
+32.49 BSBagUnequip legs
+32.54 BSBagUnequip feet
+32.59 BSBagUnequip back
+32.64 BSBagTake it_scribes_vest 1
+32.67 BSBagTake it_scribes_gloves 1
+32.70 BSBagTake it_scribes_trousers 1
+32.73 BSBagTake it_scribes_boots 1
+32.76 BSCombatClass cl_mender
+33.06 BSGear unarmed 0
+33.11 BSBag
+33.16 BSSwayCam 0 350 112 98
+35.36 BSWornParts 0 4
+35.41 BSWornStatus
+35.46 shot armour_points_b_mender_front
+35.61 BSSwayCam 180 350 112 98
+36.31 shot armour_points_b_mender_back
+# ---- skirmisher, row b
+36.46 BSBody draconid m
+36.76 BSBagUnequip chest
+36.81 BSBagUnequip hands
+36.86 BSBagUnequip legs
+36.91 BSBagUnequip feet
+36.96 BSBagUnequip back
+37.01 BSBagTake it_bonesetters_coat 1
+37.04 BSBagTake it_bonesetters_gloves 1
+37.07 BSBagTake it_bonesetters_trousers 1
+37.10 BSBagTake it_bonesetters_boots 1
+37.13 BSCombatClass cl_skirmisher
+37.43 BSGear unarmed 0
+37.48 BSBag
+37.53 BSSwayCam 0 350 112 98
+39.73 BSWornParts 1 4
+39.78 BSWornStatus
+39.83 shot armour_points_b_skirmisher_front
+39.98 BSSwayCam 180 350 112 98
+40.68 shot armour_points_b_skirmisher_back
+# ---- knight, row b
+40.83 BSBody orc m
+41.13 BSBagUnequip chest
+41.18 BSBagUnequip hands
+41.23 BSBagUnequip legs
+41.28 BSBagUnequip feet
+41.33 BSBagUnequip back
+41.38 BSBagTake it_couriers_vest 1
+41.41 BSBagTake it_couriers_gloves 1
+41.44 BSBagTake it_couriers_trousers 1
+41.47 BSBagTake it_couriers_boots 1
+41.50 BSCombatClass cl_knight
+41.80 BSGear unarmed 0
+41.85 BSBag
+41.90 BSSwayCam 0 350 112 98
+44.10 BSWornParts 0 4
+44.15 BSWornStatus
+44.20 shot armour_points_b_knight_front
+44.35 BSSwayCam 180 350 112 98
+45.05 shot armour_points_b_knight_back
+# ---- the ten cloaks, on the human man in the plainest set, the sun on his back
+45.20 BSBody human m
+45.50 BSTeleport -3000 -3000 100 0
+45.60 BSWorn it_fieldhands_shirt 1
+45.65 BSWorn it_fieldhands_gloves 1
+45.70 BSWorn it_fieldhands_trousers 1
+45.75 BSWorn it_fieldhands_boots 1
+45.80 BSGear unarmed 0
+45.85 BSWorn it_roadwardens_cloak 1
+45.90 BSSwayCam 180 350 112 98
+47.70 BSWornStatus
+47.75 shot armour_points_cloak_01_back
+47.90 BSSwayCam 120 350 112 98
+48.60 shot armour_points_cloak_01_side
+48.75 BSWorn it_dawnglade_cloak 1
+48.80 BSSwayCam 180 350 112 98
+50.60 BSWornStatus
+50.65 shot armour_points_cloak_02_back
+50.80 BSSwayCam 120 350 112 98
+51.50 shot armour_points_cloak_02_side
+51.65 BSWorn it_madder_cloak 1
+51.70 BSSwayCam 180 350 112 98
+53.50 BSWornStatus
+53.55 shot armour_points_cloak_03_back
+53.70 BSSwayCam 120 350 112 98
+54.40 shot armour_points_cloak_03_side
+54.55 BSWorn it_ochre_cloak 1
+54.60 BSSwayCam 180 350 112 98
+56.40 BSWornStatus
+56.45 shot armour_points_cloak_04_back
+56.60 BSSwayCam 120 350 112 98
+57.30 shot armour_points_cloak_04_side
+57.45 BSWorn it_ashgrey_cloak 1
+57.50 BSSwayCam 180 350 112 98
+59.30 BSWornStatus
+59.35 shot armour_points_cloak_05_back
+59.50 BSSwayCam 120 350 112 98
+60.20 shot armour_points_cloak_05_side
+60.35 BSWorn it_walnut_cloak 1
+60.40 BSSwayCam 180 350 112 98
+62.20 BSWornStatus
+62.25 shot armour_points_cloak_06_back
+62.40 BSSwayCam 120 350 112 98
+63.10 shot armour_points_cloak_06_side
+63.25 BSWorn it_heather_cloak 1
+63.30 BSSwayCam 180 350 112 98
+65.10 BSWornStatus
+65.15 shot armour_points_cloak_07_back
+65.30 BSSwayCam 120 350 112 98
+66.00 shot armour_points_cloak_07_side
+66.15 BSWorn it_charcoal_cloak 1
+66.20 BSSwayCam 180 350 112 98
+68.00 BSWornStatus
+68.05 shot armour_points_cloak_08_back
+68.20 BSSwayCam 120 350 112 98
+68.90 shot armour_points_cloak_08_side
+69.05 BSWorn it_crownwater_cloak 1
+69.10 BSSwayCam 180 350 112 98
+70.90 BSWornStatus
+70.95 shot armour_points_cloak_09_back
+71.10 BSSwayCam 120 350 112 98
+71.80 shot armour_points_cloak_09_side
+71.95 BSWorn it_rimside_cloak 1
+72.00 BSSwayCam 180 350 112 98
+73.80 BSWornStatus
+73.85 shot armour_points_cloak_10_back
+74.00 BSSwayCam 120 350 112 98
+74.70 shot armour_points_cloak_10_side
+75.45 BSSwayCam 0 0 0 0
+75.85 quit

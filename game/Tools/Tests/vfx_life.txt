@@ -1,0 +1,124 @@
+# Read: "Small life: bodies ..." (three bodies), every "BSVfxLife:" line (alive by kind, fled), the BSVfxWorldExpect lines "yes".
+1.00 BSVfxLog 1
+1.20 BSTeleport -3000 -3000 100 180
+1.40 BSLook 180 -6
+2.00 BSVfxWorld 1
+# ---- A. Butterflies: two pairs 5 and 8 m ahead, one 1.2 m ahead (near the camera).
+2.10 BSVfxStand life_butterflies 500 -150 0 4000
+2.10 BSVfxStand life_butterflies 800 250 0 4000
+2.10 BSVfxStand life_butterflies 120 60 0 4000
+6.00 BSVfxLife
+6.20 shot vfx_life_01_butterflies_1
+6.50 shot vfx_life_01_butterflies_2
+6.80 shot vfx_life_01_butterflies_3
+7.10 shot vfx_life_01_butterflies_4
+7.40 shot vfx_life_01_butterflies_5
+7.70 shot vfx_life_01_butterflies_6
+# ---- B. Birds circling high: three places 30 to 35 m ahead and 15 to 18 m up (two birds each), the camera looking up.
+8.00 BSVfxStandClear
+8.10 BSVfxStand life_birds_high 3000 -800 1500 40000
+8.10 BSVfxStand life_birds_high 3500 900 1800 40000
+8.10 BSVfxStand life_birds_high 2600 0 1600 40000
+8.20 BSLook 180 22
+13.00 shot vfx_life_02_birds_circling_1
+13.50 shot vfx_life_02_birds_circling_2
+14.00 shot vfx_life_02_birds_circling_3
+14.50 shot vfx_life_02_birds_circling_4
+15.00 shot vfx_life_02_birds_circling_5
+15.50 shot vfx_life_02_birds_circling_6
+# ---- C. A flock crossing the sky: two places over the player (each throws a flock of seven at once, four times in five).
+16.50 BSVfxStandClear
+16.60 BSVfxStand life_flock 0 0 0 200000
+16.60 BSVfxStand life_flock 0 0 0 200000
+16.70 BSLook 180 28
+18.00 shot vfx_life_03_flock_1
+19.00 shot vfx_life_03_flock_2
+20.00 shot vfx_life_03_flock_3
+21.00 shot vfx_life_03_flock_4
+22.00 shot vfx_life_03_flock_5
+23.00 shot vfx_life_03_flock_6
+24.00 shot vfx_life_03_flock_7
+25.00 shot vfx_life_03_flock_8
+26.00 shot vfx_life_03_flock_9
+27.00 shot vfx_life_03_flock_10
+# ---- D. Three birds on the road 18 m ahead; he mounts and rides at them: they fly up at 11 m.
+28.20 BSVfxLife
+28.40 BSVfxStandClear
+28.50 BSVfxStand life_road_birds 1800 0 0 6000
+28.60 BSLook 180 -4
+29.00 BSMount
+31.50 shot vfx_life_04_road_birds_sitting
+32.00 BSDrive 1 0 0 3
+32.20 shot vfx_life_04_road_birds_fly_up_1
+32.45 shot vfx_life_04_road_birds_fly_up_2
+32.70 shot vfx_life_04_road_birds_fly_up_3
+32.95 shot vfx_life_04_road_birds_fly_up_4
+33.20 shot vfx_life_04_road_birds_fly_up_5
+33.45 shot vfx_life_04_road_birds_fly_up_6
+33.70 shot vfx_life_04_road_birds_fly_up_7
+33.95 shot vfx_life_04_road_birds_fly_up_8
+34.20 shot vfx_life_04_road_birds_fly_up_9
+34.45 shot vfx_life_04_road_birds_fly_up_10
+35.00 BSVfxLife
+35.20 BSDismount
+# ---- E. Seven pigeons 7 m ahead; he walks into them: they scatter, circle and come down again.
+36.50 BSVfxStandClear
+36.60 BSTeleport -3000 -3000 100 180
+36.80 BSLook 180 -10
+37.00 BSVfxStand life_pigeons 700 0 0 6000
+40.00 shot vfx_life_05_pigeons_walking_1
+40.50 shot vfx_life_05_pigeons_walking_2
+41.00 shot vfx_life_05_pigeons_walking_3
+41.50 shot vfx_life_05_pigeons_walking_4
+42.00 BSDrive 0.35 0 0 4
+42.20 shot vfx_life_05_pigeons_scatter_1
+42.60 shot vfx_life_05_pigeons_scatter_2
+43.00 shot vfx_life_05_pigeons_scatter_3
+43.40 shot vfx_life_05_pigeons_scatter_4
+43.80 shot vfx_life_05_pigeons_scatter_5
+44.20 shot vfx_life_05_pigeons_scatter_6
+44.60 shot vfx_life_05_pigeons_scatter_7
+45.00 shot vfx_life_05_pigeons_scatter_8
+45.40 shot vfx_life_05_pigeons_scatter_9
+45.80 shot vfx_life_05_pigeons_scatter_10
+46.20 shot vfx_life_05_pigeons_scatter_11
+46.60 shot vfx_life_05_pigeons_scatter_12
+47.00 BSVfxLife
+47.20 BSVfxWorldExpect life_fled 5
+# ---- F. Petals and leaves from two "crowns" 4.5 m up, 4.5 m ahead.
+47.40 BSVfxStandClear
+47.50 BSTeleport -3000 -3000 100 180
+47.60 BSLook 180 2
+47.70 BSVfxStand life_petals 450 -250 450 4500
+47.70 BSVfxStand life_leaves 450 250 450 4500
+52.00 shot vfx_life_06_petals_and_leaves_1
+52.30 shot vfx_life_06_petals_and_leaves_2
+52.60 shot vfx_life_06_petals_and_leaves_3
+52.90 shot vfx_life_06_petals_and_leaves_4
+# ---- G. Fireflies and motes (a test's own place shows them in the open, whatever the light they need).
+53.20 BSVfxStandClear
+53.30 BSVfxStand life_fireflies 350 0 0 3000
+53.30 BSVfxStand life_motes 250 0 0 3000
+53.40 BSLook 180 -4
+57.00 shot vfx_life_07_fireflies_and_motes_1
+57.40 shot vfx_life_07_fireflies_and_motes_2
+57.80 shot vfx_life_07_fireflies_and_motes_3
+58.20 shot vfx_life_07_fireflies_and_motes_4
+# ---- H. A test pool 40 cm deep 8 m ahead: fish rings and a dragonfly over it.
+59.00 BSVfxStandClear
+59.10 BSSwimPool -3800 -3000 500 40
+59.20 BSVfxStand life_fish_rings 700 0 42 4000
+59.20 BSVfxStand life_dragonflies 700 0 42 3000
+59.30 BSLook 180 -14
+63.00 shot vfx_life_08_fish_rings_and_a_dragonfly_1
+63.40 shot vfx_life_08_fish_rings_and_a_dragonfly_2
+63.80 shot vfx_life_08_fish_rings_and_a_dragonfly_3
+64.20 shot vfx_life_08_fish_rings_and_a_dragonfly_4
+64.60 shot vfx_life_08_fish_rings_and_a_dragonfly_5
+65.00 shot vfx_life_08_fish_rings_and_a_dragonfly_6
+65.50 BSVfxLife
+65.70 BSVfxWorld
+65.80 BSVfxWorldExpect life_made 30
+65.90 BSVfxWorldExpect life_places 0 0
+66.00 BSVfxWorldExpect life_peak 10 200
+66.50 quit

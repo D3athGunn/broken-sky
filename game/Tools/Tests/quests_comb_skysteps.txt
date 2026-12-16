@@ -1,0 +1,217 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+1.7 BSUIDebug 1
+1.8 BSCombatLog 1
+1.9 BSQuestDone the_reeves_welcome
+2.0 BSQuestDone know_your_neighbours
+2.1 BSQuestDone supper_round
+2.2 BSQuestDone a_mount_of_your_own
+2.3 BSQuestDone the_long_look
+2.4 BSQuestDone thin_the_rim
+2.5 BSQuestDone the_dark_beacon
+2.7 BSCombatLevel 6
+# The six lamps before the quest: dark, and F lights none of them.
+3.3 BSQuestGoto ob_skysteps_lamp 1 140 0
+4.9 BSQuestExpectSpent ob_skysteps_lamp 1 0
+5.1 BSLook 35 -22
+5.5 shot quests_comb_skysteps_01_lamp_1_before_the_quest
+6.1 BSQuestGoto ob_skysteps_lamp 2 140 0
+7.7 BSQuestExpectSpent ob_skysteps_lamp 2 0
+8.3 BSQuestGoto ob_skysteps_lamp 3 140 0
+9.9 BSQuestExpectSpent ob_skysteps_lamp 3 0
+10.5 BSQuestGoto ob_skysteps_lamp 4 140 0
+12.1 BSQuestExpectSpent ob_skysteps_lamp 4 0
+12.7 BSQuestGoto ob_skysteps_lamp 5 140 0
+14.3 BSQuestExpectSpent ob_skysteps_lamp 5 0
+14.9 BSQuestGoto ob_skysteps_lamp 6 140 0
+16.5 BSQuestExpectSpent ob_skysteps_lamp 6 0
+16.7 BSLook 35 -22
+17.1 shot quests_comb_skysteps_02_lamp_6_before_the_quest
+17.3 BSQuestUse
+17.9 BSQuestExpectSpent ob_skysteps_lamp 6 0
+18.1 BSQuestExpectShown lamps_on_the_skysteps available
+# Lamps on the Skysteps: two lamps lit, the quest given up, taken again: every lamp must be there to light.
+18.9 BSNpcGoto wystan 800
+21.1 BSNpcWalkTo wystan 250
+24.4 BSNpcTalk wystan
+25.4 BSQuestExpectShown lamps_on_the_skysteps available
+25.5 BSQuestExpectSaid wystan lamps_on_the_skysteps offer
+26.1 BSQuestYes
+26.5 BSQuestExpect lamps_on_the_skysteps active
+27.1 BSQuestExpectShown lamps_on_the_skysteps active
+27.2 BSUIState
+27.3 BSQuestExpectItem it_lamplighters_taper 1
+27.9 BSUITarget none
+28.1 BSQuestGoto ob_skysteps_lamp 1 140 0
+30.1 BSQuestUse
+30.7 BSQuestExpectSpent ob_skysteps_lamp 1 1
+31.3 BSUITarget none
+31.5 BSQuestGoto ob_skysteps_lamp 2 140 0
+33.5 BSQuestUse
+34.1 BSQuestExpectSpent ob_skysteps_lamp 2 1
+34.3 BSQuestExpectCount lamps_on_the_skysteps o1 2
+34.4 BSQuestExpectShown lamps_on_the_skysteps active
+34.8 BSQuestAbandon lamps_on_the_skysteps
+35.2 BSQuestExpectShown lamps_on_the_skysteps available
+35.3 BSQuestExpectItem it_lamplighters_taper 0
+35.7 BSQuestExpectSpent ob_skysteps_lamp 1 0
+35.8 BSQuestExpectSpent ob_skysteps_lamp 2 0
+36.6 BSNpcGoto wystan 800
+38.8 BSNpcWalkTo wystan 250
+42.1 BSNpcTalk wystan
+43.1 BSQuestExpectShown lamps_on_the_skysteps available
+43.2 BSQuestExpectSaid wystan lamps_on_the_skysteps offer
+43.5 shot quests_comb_skysteps_03_offered_again
+44.1 BSQuestYes
+44.5 BSQuestExpect lamps_on_the_skysteps active
+45.1 BSQuestExpectShown lamps_on_the_skysteps active
+45.2 BSUIState
+45.3 BSQuestExpectCount lamps_on_the_skysteps o1 0
+45.9 BSUITarget none
+46.1 BSQuestGoto ob_skysteps_lamp 1 140 0
+48.1 BSQuestUse
+48.7 BSQuestExpectSpent ob_skysteps_lamp 1 1
+49.3 BSUITarget none
+49.5 BSQuestGoto ob_skysteps_lamp 2 140 0
+51.5 BSQuestUse
+52.1 BSQuestExpectSpent ob_skysteps_lamp 2 1
+52.7 BSUITarget none
+52.9 BSQuestGoto ob_skysteps_lamp 3 140 0
+54.7 BSLook 35 -22
+55.1 shot quests_comb_skysteps_04_lamp_3
+55.5 BSQuestUse
+56.1 BSQuestExpectSpent ob_skysteps_lamp 3 1
+56.5 shot quests_comb_skysteps_05_lamp_3_lit
+57.1 BSUITarget none
+57.3 BSQuestGoto ob_skysteps_lamp 4 140 0
+59.3 BSQuestUse
+59.9 BSQuestExpectSpent ob_skysteps_lamp 4 1
+60.5 BSUITarget none
+60.7 BSQuestGoto ob_skysteps_lamp 5 140 0
+62.7 BSQuestUse
+63.3 BSQuestExpectSpent ob_skysteps_lamp 5 1
+63.9 BSUITarget none
+64.1 BSQuestGoto ob_skysteps_lamp 6 140 0
+65.9 BSLook 35 -22
+66.3 shot quests_comb_skysteps_06_lamp_6
+66.7 BSQuestUse
+67.3 BSQuestExpectSpent ob_skysteps_lamp 6 1
+67.7 shot quests_comb_skysteps_07_lamp_6_lit
+68.1 BSQuestExpectCount lamps_on_the_skysteps o1 6
+68.3 BSQuestExpectShown lamps_on_the_skysteps active
+69.1 BSNpcGoto eloren 800
+71.3 BSNpcWalkTo eloren 250
+74.5 BSNpcTalk eloren
+75.5 BSQuestExpectShown lamps_on_the_skysteps ready
+75.6 BSQuestExpectSaid eloren lamps_on_the_skysteps completion
+75.9 shot quests_comb_skysteps_08_eloren
+76.5 BSQuestYes
+76.9 BSQuestExpect lamps_on_the_skysteps done
+77.5 BSQuestExpectShown lamps_on_the_skysteps done
+77.6 BSQuestExpectItem it_lamplighters_lantern 1
+77.7 BSQuestExpectItem it_lamplighters_taper 0
+77.8 BSUIState
+# First Wind and The Glide Home (Word for Highcrown handed in by the test command).
+77.9 BSQuestDone lamps_on_the_skysteps
+78.1 BSQuestDone word_for_highcrown
+78.9 BSNpcGoto saelis 800
+81.1 BSNpcWalkTo saelis 250
+84.4 BSNpcTalk saelis
+85.4 BSQuestExpectShown first_wind available
+85.5 BSQuestExpectSaid saelis first_wind offer
+86.1 BSQuestYes
+86.5 BSQuestExpect first_wind active
+87.1 BSQuestExpectShown first_wind active
+87.2 BSUIState
+88.0 BSNpcGoto saelis 800
+90.2 BSNpcWalkTo saelis 250
+93.5 BSNpcTalk saelis
+94.5 BSQuestExpectShown first_wind active
+94.6 BSQuestExpectSaid saelis first_wind progress
+95.0 BSNpcBye 0
+95.8 BSNpcGoto orimel 800
+98.0 BSNpcWalkTo orimel 250
+101.3 BSNpcTalk orimel
+102.3 BSQuestExpectItem it_glider_frame 1
+102.4 BSQuestExpectShown first_wind active
+103.2 BSNpcGoto saelis 800
+105.4 BSNpcWalkTo saelis 250
+108.7 BSNpcTalk saelis
+109.5 BSQuestExpectCount first_wind o2 1
+109.6 BSQuestExpectShown first_wind active
+110.0 BSNpcBye 0
+110.4 BSTeleport 82064 -42826 20652 174
+112.0 BSLook 174 -10
+112.4 BSLook 174 -10
+112.8 BSQuestGlide
+113.0 BSQuestKeyInAir SpaceBar 300 5
+113.1 BSDrive 1 0 0 1.6
+115.3 BSQuestGlideAlong 66000,-38500_68000,-40500_69000,-41500 17100
+155.3 BSGlideExpect landed_in pl_fledgling_green
+155.6 BSQuestExpectShown first_wind ready
+156.4 BSNpcGoto saelis 800
+158.6 BSNpcWalkTo saelis 250
+161.8 BSNpcTalk saelis
+162.8 BSQuestExpectShown first_wind ready
+162.9 BSQuestExpectSaid saelis first_wind completion
+163.5 BSQuestYes
+163.9 BSQuestExpect first_wind done
+164.5 BSQuestExpectShown first_wind done
+164.6 BSQuestExpectItem it_sailcloth_glider 1
+164.7 BSUIState
+165.7 BSQuestExpect the_glide_home available
+166.7 BSQuestExpectShown the_glide_home available
+166.8 BSQuestExpectSaid saelis the_glide_home offer
+166.9 BSQuestDone first_wind
+167.5 BSQuestYes
+167.9 BSQuestExpect the_glide_home active
+168.5 BSQuestExpectShown the_glide_home active
+168.6 BSUIState
+168.7 BSQuestExpectItem it_highcrowns_answer 1
+169.1 BSNpcBye 0
+169.5 BSTeleport 82064 -42826 20652 164.5
+169.9 BSLook 164.5 -16
+171.1 BSQuestGlide
+171.3 BSQuestKeyInAir SpaceBar 300 6
+171.4 BSDrive 1 0 0 2.2
+173.8 BSGlideHome
+174.8 BSQuestExpectCount the_glide_home o1 1
+174.9 BSQuestExpectShown the_glide_home active
+340.9 BSGlideExpect ended landed
+341.3 BSQuestExpectCount the_glide_home o2 1
+341.4 BSQuestExpectShown the_glide_home active
+342.2 BSNpcGoto maera 800
+344.4 BSNpcWalkTo maera 250
+347.7 BSNpcTalk maera
+348.7 BSQuestExpectShown the_glide_home ready
+348.8 BSQuestExpectSaid maera the_glide_home completion
+349.1 shot quests_comb_skysteps_09_maera_the_windborne
+349.7 BSQuestYes
+350.1 BSQuestExpect the_glide_home done
+350.7 BSQuestExpectShown the_glide_home done
+350.8 BSQuestExpectItem it_dawnsun_breastplate 1
+350.9 BSQuestExpectItem it_highcrowns_answer 0
+351.0 BSUIState
+351.1 BSQuestExpectWorld player_flew_home 1
+351.2 BSQuestExpectShown the_reeves_welcome any
+351.3 BSQuestExpectShown know_your_neighbours any
+351.4 BSQuestExpectShown furrows_and_tusks any
+351.5 BSQuestExpectShown what_the_sky_dropped any
+351.6 BSQuestExpectShown supper_round any
+351.7 BSQuestExpectShown the_sixth_chair any
+351.8 BSQuestExpectShown home_before_dark any
+351.9 BSQuestExpectShown a_banner_to_stand_under any
+352.0 BSQuestExpectShown a_mount_of_your_own any
+352.1 BSQuestExpectShown word_for_highcrown any
+352.2 BSQuestExpectShown thin_the_rim any
+352.3 BSQuestExpectShown the_long_look any
+352.4 BSQuestExpectShown the_dark_beacon any
+352.5 BSQuestExpectShown lamps_on_the_skysteps any
+352.6 BSQuestExpectShown first_wind any
+352.7 BSQuestExpectShown the_glide_home any
+353.3 BSQuestStatus 1
+353.4 BSUIState
+353.8 quit

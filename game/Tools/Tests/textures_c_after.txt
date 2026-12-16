@@ -1,0 +1,32 @@
+# The textures lane's variant C (the stone to the target; 22 Nov, the third chat), AFTER its import: four
+# close views of the maps C changes, on their models. No checks: the pictures are the result (Saved/Tests/textures_c_after_*.png).
+# The views are the A/B test's 02, 03, 08 and 09 (Tools/Textures/tests/textures_ab_before.txt), shots renamed.
+# Run: python Tools/run_batch.py --name textures_c_after --test textures_c_after --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+0.5   BSUIShow all 0
+1.0   BSCombatClear
+# 08_gate_court: Highcrown's ashlar, paving and blue roofs, the rider (stone, roof)
+1.6   BSTeleport 88264 -36992 17611 -85.1
+2.2   BSMount RidingHorse
+5.1   BSPhotoCam 87626 -36641 17551 -45.1 6.6 0 72
+5.3   BSPhotoLookAtHero 0 0.70 0.68
+9.1   BSWhere
+9.5   shot textures_c_after_08_gate_court
+# 09_the_great_stair: from the stair's top over the court and the roofs: the stone's colour at a middle distance
+10.2  BSPhotoOff
+10.4  BSDismount
+10.8  BSTeleport 99422 -41024 20850 167.2
+14.1  BSLook 167.2 -14
+18.1  BSWhere
+18.5  BSPerf 3
+22.0  shot textures_c_after_09_the_great_stair
+# 02_the_inn_close: the inn's unwrap (roof, timber, plaster, stone) from the square (roof)
+22.7  BSTeleport -138755 50302 1486 -107
+26.1  BSLook -107 -4
+30.2  BSWhere
+30.6  shot textures_c_after_02_the_inn_close
+# 03_the_stable: the village's wood and roof tiles, the paddock's ground (wood)
+31.3  BSTeleport -122450 48345 1549 -115
+34.7  BSLook -115 -4
+38.8  BSWhere
+39.2  shot textures_c_after_03_the_stable
+39.9  quit

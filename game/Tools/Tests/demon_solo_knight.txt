@@ -1,0 +1,73 @@
+# demon-001: how long a Knight of level 10 in good gear of the zone (the knight's best sword and shield, the fighters'
+# best neck, ring, belt and trinket, with the Wyrmscale Gloves and the Roadwarden's Cloak over his class's start
+# armour) takes to kill the demon alone, or whether he falls. (Since the swap of the heroes, armour-swap-fx-001: the
+# Wyrmscale Bracers left the game and became these gloves, which take the hands' place from the Fieldhand's Gloves;
+# chest, legs and feet hold the Watchman's pieces every new Knight wears. Lane light's armour_p1_demon_knight_1 is
+# this fight in the zone's best armour.)
+# The test's player (BSCombatBot) fights for him from the moment the sword is out. A measure for the tuning,
+# read from the log ("Demon: fighting -> dying" or the hero's death, and every blow with its damage: BSCombatLog). The
+# hero's fall is an Error line here: the run then says the fight is lost.
+# Run: python Tools/run_batch.py --name demon_solo_knight --test demon_solo_knight --zone --timeout 900 --keep "Demon:|BSCombatBot|dies|BSCombatStatus|BSDemon|rror"
+#! -Extra -BSSaveSlot=Test_demon_solo_knight
+0.5 BSUIScale 1.0
+1 BSSaveWipe
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 10
+1.4 BSCombatLog 1
+2.1 BSBagGive it_duskpinion_sword 1
+2.2 BSBagUse it_duskpinion_sword
+2.3 BSBagGive it_eaglewall_shield 1
+2.4 BSBagUse it_eaglewall_shield
+2.5 BSBagGive it_foremans_chain 1
+2.6 BSBagUse it_foremans_chain
+2.7 BSBagGive it_rimcutters_ring 1
+2.8 BSBagUse it_rimcutters_ring
+2.9 BSBagGive it_tuskmother_girdle 1
+3 BSBagUse it_tuskmother_girdle
+3.1 BSBagGive it_shadefang_charm 1
+3.2 BSBagUse it_shadefang_charm
+3.3 BSBagGive it_wyrmscale_gloves 1
+3.4 BSBagUse it_wyrmscale_gloves
+3.5 BSBagGive it_roadwardens_cloak 1
+3.6 BSBagUse it_roadwardens_cloak
+3.7 BSBagExpect worn.hands it_wyrmscale_gloves
+3.72 BSBagExpect worn.back it_roadwardens_cloak
+3.74 BSBagExpect worn.chest it_watchmans_jerkin
+3.76 BSBagExpect worn.legs it_watchmans_breeches
+3.78 BSBagExpect worn.feet it_watchmans_boots
+4 BSCombatStatus
+5 BSDemonSet 31 0 0
+5.5 BSDemonGo centre
+11.5 BSDemonGo centre
+12.5 BSDemonUse
+13 BSDemonWait 1 0 60
+13.2 BSDemonWaitPhase rising 20
+14 BSDemonGo demon 9 0
+23 BSDemonExpect phase fighting
+23.2 BSCombatBot cr_demon 1 1 0 0
+# (demon-001-fix-3: the wall's watch over the whole fight. Its line at the end says how near the arena's wall the hero
+# and the demon came, that the net under the wall caught nobody, and how near the hero's own camera came to the
+# demon's body.)
+23.25 BSDemonWall 1
+23.3 BSDemonList
+53.3 BSDemonList
+83.3 BSDemonList
+113.3 BSDemonList
+143.3 BSDemonList
+173.3 BSDemonList
+203.3 BSDemonList
+233.3 BSDemonList
+263.3 BSDemonList
+293.3 BSDemonList
+323.3 BSDemonList
+353.3 BSDemonList
+383.3 BSDemonList
+413.3 BSDemonList
+443.3 BSDemonList
+473.3 BSDemonList
+475 BSDemonWall 0
+475.2 BSDemonExpect wallnet 0
+# (The bot ends the game when the fight is over, so these last lines are reached only when neither has fallen by now:
+#  then this line is the Error line that says so. The judge's read, 8 Dec 2026: a run with both alive must not pass.)
+475.6 BSCombatExpectKilled cr_demon 1
+476 quit

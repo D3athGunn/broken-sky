@@ -1,0 +1,124 @@
+# The quests' camp fire (light-007, step 4): its three points (ob_camp_fire) at dusk, the clouds' shadows off. At each:
+# what the effects' places say (BSVfxPlaces: rimside_camp_fire "found" or "NOT found yet"), then the camera turned
+# through four directions, two pictures 0.3 s apart with every light on and one with point lights and Niagara off.
+# python Tools/Light/fire_sweep.py run <build> l7_campfire
+0.3    BSUIScale 1.0
+0.5    BSUIShow all 0
+0.8    BSCombatClass cl_knight
+0.9    BSBody human m cl_knight
+1.2    BSAIClear
+1.4    BSGraphicsPreset 3
+1.7    fx.EnableNiagaraLightRendering
+1.9    ShowFlag.LightFunctions 0
+2.4    BSDev time dusk
+2.8    BSDev goto -63250 31750 0
+13.8   BSWhere
+14.0   BSVfxPlaces
+14.1   BSLanterns 0
+14.4   BSLook 0 -12
+15.2   shot l7c_dusk_rimside_y000_a
+15.5   shot l7c_dusk_rimside_y000_b
+15.7   ShowFlag.PointLights 0
+15.8   ShowFlag.Niagara 0
+17.3   shot l7c_dusk_rimside_y000_off
+17.5   ShowFlag.Niagara 2
+17.6   ShowFlag.PointLights 2
+17.9   BSLook 90 -12
+18.7   shot l7c_dusk_rimside_y090_a
+19.0   shot l7c_dusk_rimside_y090_b
+19.2   ShowFlag.PointLights 0
+19.3   ShowFlag.Niagara 0
+20.8   shot l7c_dusk_rimside_y090_off
+21.0   ShowFlag.Niagara 2
+21.1   ShowFlag.PointLights 2
+21.4   BSLook 180 -12
+22.2   shot l7c_dusk_rimside_y180_a
+22.5   shot l7c_dusk_rimside_y180_b
+22.7   ShowFlag.PointLights 0
+22.8   ShowFlag.Niagara 0
+24.3   shot l7c_dusk_rimside_y180_off
+24.5   ShowFlag.Niagara 2
+24.6   ShowFlag.PointLights 2
+24.9   BSLook 270 -12
+25.7   shot l7c_dusk_rimside_y270_a
+26.0   shot l7c_dusk_rimside_y270_b
+26.2   ShowFlag.PointLights 0
+26.3   ShowFlag.Niagara 0
+27.8   shot l7c_dusk_rimside_y270_off
+28.0   ShowFlag.Niagara 2
+28.1   ShowFlag.PointLights 2
+28.5   BSDev goto -8250 19000 0
+39.5   BSWhere
+39.7   BSVfxPlaces
+39.8   BSLanterns 0
+40.1   BSLook 0 -12
+40.9   shot l7c_dusk_pass_y000_a
+41.2   shot l7c_dusk_pass_y000_b
+41.4   ShowFlag.PointLights 0
+41.5   ShowFlag.Niagara 0
+43.0   shot l7c_dusk_pass_y000_off
+43.2   ShowFlag.Niagara 2
+43.3   ShowFlag.PointLights 2
+43.6   BSLook 90 -12
+44.4   shot l7c_dusk_pass_y090_a
+44.7   shot l7c_dusk_pass_y090_b
+44.9   ShowFlag.PointLights 0
+45.0   ShowFlag.Niagara 0
+46.5   shot l7c_dusk_pass_y090_off
+46.7   ShowFlag.Niagara 2
+46.8   ShowFlag.PointLights 2
+47.1   BSLook 180 -12
+47.9   shot l7c_dusk_pass_y180_a
+48.2   shot l7c_dusk_pass_y180_b
+48.4   ShowFlag.PointLights 0
+48.5   ShowFlag.Niagara 0
+50.0   shot l7c_dusk_pass_y180_off
+50.2   ShowFlag.Niagara 2
+50.3   ShowFlag.PointLights 2
+50.6   BSLook 270 -12
+51.4   shot l7c_dusk_pass_y270_a
+51.7   shot l7c_dusk_pass_y270_b
+51.9   ShowFlag.PointLights 0
+52.0   ShowFlag.Niagara 0
+53.5   shot l7c_dusk_pass_y270_off
+53.7   ShowFlag.Niagara 2
+53.8   ShowFlag.PointLights 2
+54.2   BSDev goto 34543 -5953 0
+65.2   BSWhere
+65.4   BSVfxPlaces
+65.5   BSLanterns 0
+65.8   BSLook 0 -12
+66.6   shot l7c_dusk_east_y000_a
+66.9   shot l7c_dusk_east_y000_b
+67.1   ShowFlag.PointLights 0
+67.2   ShowFlag.Niagara 0
+68.7   shot l7c_dusk_east_y000_off
+68.9   ShowFlag.Niagara 2
+69.0   ShowFlag.PointLights 2
+69.3   BSLook 90 -12
+70.1   shot l7c_dusk_east_y090_a
+70.4   shot l7c_dusk_east_y090_b
+70.6   ShowFlag.PointLights 0
+70.7   ShowFlag.Niagara 0
+72.2   shot l7c_dusk_east_y090_off
+72.4   ShowFlag.Niagara 2
+72.5   ShowFlag.PointLights 2
+72.8   BSLook 180 -12
+73.6   shot l7c_dusk_east_y180_a
+73.9   shot l7c_dusk_east_y180_b
+74.1   ShowFlag.PointLights 0
+74.2   ShowFlag.Niagara 0
+75.7   shot l7c_dusk_east_y180_off
+75.9   ShowFlag.Niagara 2
+76.0   ShowFlag.PointLights 2
+76.3   BSLook 270 -12
+77.1   shot l7c_dusk_east_y270_a
+77.4   shot l7c_dusk_east_y270_b
+77.6   ShowFlag.PointLights 0
+77.7   ShowFlag.Niagara 0
+79.2   shot l7c_dusk_east_y270_off
+79.4   ShowFlag.Niagara 2
+79.5   ShowFlag.PointLights 2
+79.8   BSDev time own
+80.8   BSLight
+81.3   quit

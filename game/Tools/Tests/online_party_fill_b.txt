@@ -1,0 +1,56 @@
+# Online, piece Z: AI players fill a real player's party. The SECOND client's script (Vaenor, knight); the first is
+# online_party_fill_a.txt (what the test does, and how to run it). Vaenor sees the units of the two AI players of Saelis's
+# party before he is in it; he takes the place of one of them; he shares her boars and strikes none; he sees the AI player
+# fight, fall and stand again; he leads when she leaves, walks off, and the AI player follows him; he leaves last.
+2.0 EnableCheats
+2.2 BSUIDebug 1
+3.0 BSNetWatch 0
+3.1 BSDev time noon
+3.2 BSPartyRulesCheck
+4.0 BSNetGive made 12
+20.0 BSNetPlace -138210 51300 ground 30
+25.0 BSNetStartTogether 2
+34.0 BSNetStartTogether 2
+34.2 BSAINetParty units 2
+34.4 BSPartyExpect members 0
+38.0 BSNetStartTogether 2
+38.2 BSNetPlace -138300 49500 ground 0
+40.0 BSPartyExpect invite Saelis
+40.5 BSUISay "/accept"
+42.0 BSNetStartTogether 2
+43.0 BSPartyExpect members 3
+43.2 BSPartyExpect leader Saelis
+43.4 BSAINetParty units 1
+43.5 BSAINetParty mine 1
+43.6 BSUIExpect party 2
+43.8 BSNetShot online_party_fill_3_vaenor_has_the_place
+44.0 BSNetStartTogether 2
+50.4 BSNetStartTogether 2
+51.0 BSLook 180 -12
+56.0 BSAINetParty fights 20
+56.2 BSNetShot online_party_fill_4_vaenor_sees_him_fight
+78.0 BSNetStartTogether 2
+83.5 BSAINetParty fights 20
+106.0 BSNetStartTogether 2
+106.6 BSAINetParty dead 1
+109.0 BSNetStartTogether 2
+109.1 BSAINetParty units 1 again
+109.3 BSNetStartTogether 2
+109.5 BSAINetParty units 1 fresh
+109.6 BSNetStartTogether 2
+109.8 BSAINetParty dead 1
+109.9 BSAINetParty in 1 60
+116.5 BSNetStartTogether 2
+121.0 BSNetStartTogether 2
+121.2 BSPartyExpect members 2
+121.4 BSPartyExpect leader Vaenor
+121.6 BSAINetParty units 1 again
+122.0 BSAINetParty in 1
+122.2 BSNetPlace -122425 45825 ground 180
+124.0 BSAINetParty near 1 12 60
+124.5 BSUISay "/leave"
+125.5 BSPartyExpect members 0
+126.0 BSAINetParty out 1
+126.5 BSNetStartTogether 2
+127.0 BSAINetParty units 0
+130.0 quit

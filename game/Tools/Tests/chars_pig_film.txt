@@ -1,0 +1,63 @@
+# chars-update-001: the War Pigs' new model moving at the game's own speed, for a film. Written by
+0.40 BSAIClear
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+0.80 BSCombatLevel 5
+1.00 BSDev goto -60000 34500 180
+4.00 BSWhere
+5.00 BSNpcClear
+8.00 BSUIShow all 0
+8.30 BSUIShow all 1
+9.30 BSUIShow all 0
+# ---- WarPigMan
+10.00 BSCombatClear
+10.10 BSDev goto -60000 34500 180
+10.70 BSBody warpig m cl_knight
+10.80 BSGear class 0
+10.90 BSCombatLevel 5
+11.00 BSCombatHealth 999
+11.10 BSSwayCam 35 420 146 117
+14.10 BSSwayCam 150 460 166 117
+14.30 BSDrive 1 0 0 3.0
+17.90 BSDev goto -60000 34500 180
+18.50 BSMount
+20.70 BSSwayCam 90 420 205 175
+21.00 BSDrive 1 0 0 3.5
+25.00 BSDismount
+26.50 BSDev goto -60000 34500 180
+27.10 BSSwayCam 70 520 146 107
+27.40 BSCombatSpawn cr_grandmother_tusk 900 0
+28.00 BSCombatTargetNearest cr_grandmother_tusk 2000
+28.10 BSCombatFaceTarget
+28.40 BSCombatUse 2
+30.00 BSCombatFaceTarget
+30.10 BSCombatUse 1
+31.70 BSCombatUse 3
+33.70 BSCombatClear
+# ---- WarPigWoman
+34.00 BSCombatClear
+34.10 BSDev goto -60000 34500 180
+34.70 BSBody warpig f cl_knight
+34.80 BSGear class 0
+34.90 BSCombatLevel 5
+35.00 BSCombatHealth 999
+35.10 BSSwayCam 35 420 143 114
+38.10 BSSwayCam 150 460 162 114
+38.30 BSDrive 1 0 0 3.0
+41.90 BSDev goto -60000 34500 180
+42.50 BSMount
+44.70 BSSwayCam 90 420 200 172
+45.00 BSDrive 1 0 0 3.5
+49.00 BSDismount
+50.50 BSDev goto -60000 34500 180
+51.10 BSSwayCam 70 520 143 105
+51.40 BSCombatSpawn cr_grandmother_tusk 900 0
+52.00 BSCombatTargetNearest cr_grandmother_tusk 2000
+52.10 BSCombatFaceTarget
+52.40 BSCombatUse 2
+54.00 BSCombatFaceTarget
+54.10 BSCombatUse 1
+55.70 BSCombatUse 3
+57.70 BSCombatClear
+58.00 BSSwayCam 0 0 0 0
+58.50 quit

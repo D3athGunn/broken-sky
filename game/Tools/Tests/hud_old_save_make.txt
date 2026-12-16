@@ -1,0 +1,17 @@
+#! -Extra -BSSaveSlot=Test_hud001_old
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSCombatClass cl_knight
+1.6 BSCombatLevel 3
+1.8 BSQuestReset
+2.4 BSQuestGoto ob_notice_board 1 220 0
+3.4 BSQuestUse
+4.4 BSBoardTake hunt
+4.8 BSUIKey Escape
+5.2 BSQuestCount q_board_dawnglade o1 2
+5.6 BSBoardStatus bd_dawnglade
+5.8 BSWhere
+6.0 BSSaveNow
+7.0 shot hud_old_save_make_01_saved_at_the_bannerhouse_board
+8.0 quit

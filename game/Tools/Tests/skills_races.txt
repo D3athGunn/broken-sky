@@ -1,0 +1,31 @@
+# The racial abilities and traits (task skills-001, part 2): for each of the six races (the War Pigs with a stand-in
+# body: they are in the data only) a level 10 Knight is of that race for combat; his trait is measured (the greatest
+# health, a critical hit's chance, a heal of 40, a blow of 100, a slow of 4 s, and four seconds of health coming back
+# out of a fight) and his racial ability, in slot 7, is used on Furrow Boars and judged by what it did. Before that the
+# server's check (FBSNetSkill::MayUse) is asked for every skill of his bar, another race's ability and a node he does
+# not hold, as a light elf and as a War Pig. Each race's ability is also compared with its tooltip, read at its use
+# (BSTipCheckSkills races, the judge's read of the answers, 3 Dec 2026): its cooldown and the use's length, the damage
+# of each blow, the heal, and the shell, guard or burst it lays.
+# BSCombatTrees with races (Source/BrokenSky/Combat/BSCombatTrees.h), BSCombatServerCheck (BSCombatCheats.h). About
+# 2 minutes of game time; when the test is done the script's clock jumps to its last line.
+# Run: python Tools/run_batch.py --name races --test skills_races --timeout 600 --last 60 --keep "BSCombatTrees|BSCombatServerCheck|BSTipCheckSkills"
+# Read: "BSCombatTrees <race> (cl_knight) the ability / the trait / the trait's regen / slot 7 ...: yes" for each race,
+# twice "BSCombatServerCheck: N asked, 0 where the server and the client disagree", and the last line "BSCombatTrees:
+# done, N yes and 0 NO over 6 runs"; "BSTipCheckSkills races: the tooltip of ... read" six times, and "BSTipCheckSkills
+# expect 1: yes".
+1.0 BSCombatLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 200 -22
+1.4 BSAIZoom -4
+2.0 BSCombatClass cl_knight
+2.1 BSCombatLevel 10
+2.5 BSCombatRace light_elf
+3.0 BSCombatServerCheck
+3.5 BSCombatRace warpig
+4.0 BSCombatServerCheck
+4.5 BSCombatRace none
+4.8 BSTipCheckSkills races
+5.0 BSCombatTrees all classic 10 all 1
+398 BSTipCheckSkills expect 1
+# The test ends the game three seconds after its last line; this is the longest it may take.
+400 quit

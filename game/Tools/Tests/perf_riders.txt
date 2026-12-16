@@ -1,0 +1,19 @@
+# The riders alone (lane perf, 30 Nov 2026): thirty AI players ride across Highcrown's Gate Court while the hero
+# watches, three times, BSPerf 8 s each. The busy places' test (perf_busy) has the same scene last, but there it
+# varies by 3 to 4 ms from run to run; this one repeats it on its own. About 100 seconds.
+# Run alone on the card, the editor closed:
+#   python Tools/run_batch.py --name riders --test perf_riders --zone --alone --timeout 300 --keep "^BSPerf frames|^BSPerfCount actors=|ran to its end"
+0.5   BSUIScale 1.0
+3.0   BSDev place gate_court
+6.0   BSAIRideThrough pl_west_gate pl_gate_street 30
+13.0  BSPerf 8
+21.5  BSPerfCount
+22.0  BSDev place gate_court
+25.0  BSAIRideThrough pl_west_gate pl_gate_street 30
+32.0  BSPerf 8
+40.5  BSPerfCount
+41.0  BSDev place gate_court
+44.0  BSAIRideThrough pl_west_gate pl_gate_street 30
+51.0  BSPerf 8
+59.5  BSPerfCount
+60.0  quit

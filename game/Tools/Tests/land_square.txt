@@ -1,0 +1,21 @@
+# Five Hands from the starting spot, looking towards the fountain, then over the shoulder.
+0.2 BSGraphicsPreset 3
+0.3 BSGraphics
+0.4 BSUIShow all 0
+0.5 BSUIOwnPlate 0
+0.6 BSAIClear
+0.7 BSDev time own
+1 BSDev goto -137500 52500 -143.13
+1.5 BSLook -143.13 -11
+2 BSCombatWatch player 520 -143.13 -10
+4.7 BSWhere
+5 shot five_start
+5.4 BSCombatWatchOff
+6 BSTeleport -138212 52173 1375 -90
+6.6 BSLook -90 -54
+7 BSCombatWatch player 500 -90 -54
+10 BSWhere
+10.4 shot five_setts
+10.8 BSCombatWatchOff
+11 BSGraphicsReset
+11.4 quit

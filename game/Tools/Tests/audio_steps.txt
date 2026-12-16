@@ -1,0 +1,60 @@
+# Sound, the hero on foot: steps from the stride's phase on four surfaces, at a run and at a walk; jump, landing, cloth.
+# About 36 seconds on L_Dev. Run (PowerShell):
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_steps.txt             counted only (-nosound)
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_steps.txt -Sound      the same, and Saved/Audio/audio_steps_run.wav
+# With -nosound the two BSAudioRecord lines are skipped with a warning: that is the only difference.
+# Then: python Tools/Audio/measure_wav.py Saved/Audio/audio_steps_run.wav --min-gap 0.2 --expect-onsets 31 37
+# (no picture is taken while it records: a shot stops the game for a second, and the recording shows the hole)
+#
+# The numbers: a run is 600 cm/s over a stride of 340 cm (two boots a stride): a step every 170 cm, 3.5 a second.
+# A walk at 0.27 of the stick is 162 cm/s over a stride of 181 cm: 1.8 steps a second.
+# The air and the music are muted here: these recordings hold steps, hooves and interface sounds alone.
+0.9 BSAudioMute music 1
+0.9 BSAudioMute ambience 1
+1.0 BSTeleport -8000 3000 100 0
+1.2 BSLook 0 -20
+1.5 BSAudioStatus
+# Four slabs of 12 m ahead of him: grass, dirt, stone, wood. The level's own floor says nothing about itself (a guess: dirt).
+2.0 BSAudioTestFloor 1200
+2.2 BSAudioSurface
+2.3 BSAudioReset
+2.4 BSAudioRecord 12
+2.5 BSDrive 1 0 0 10
+6.1 BSAudioSurface
+13.0 BSAudioRecordStop audio_steps_run
+13.2 BSWhere
+13.3 BSAudioStatus
+# 10 s at a run: 59 m, a step every 1.7 m.
+13.4 BSAudioExpect player.hero.step 33 37
+13.4 BSAudioExpect player.hero.step.grass.run 6 8
+13.4 BSAudioExpect player.hero.step.dirt.run 12 16
+13.4 BSAudioExpect player.hero.step.stone.run 6 8
+13.4 BSAudioExpect player.hero.step.wood.run 6 8
+# Only the level's own floor is a guess: 2 m before the slabs and what is left after them.
+13.4 BSAudioExpect surface.guessed 5 9
+13.4 BSAudioExpect player.hero.cloth 1 1
+13.4 BSAudioExpect player.hero.step.grass.walk 0 0
+# A walk, away from the slabs: 10 s.
+14.0 BSTeleport -8000 6000 100 0
+14.5 BSAudioReset
+14.6 BSDrive 0.27 0 0 10
+20.0 shot audio_steps_01_walking
+25.0 BSWhere
+25.1 BSAudioExpect player.hero.step.dirt.walk 14 19
+25.1 BSAudioExpect player.hero.step 14 19
+# Standing still makes no step.
+25.5 BSAudioReset
+28.5 BSAudioExpect player.hero.step 0 0
+# A jump from standing: one push, one landing 0.8 s later, no step in the air.
+28.6 BSJump
+30.5 BSAudioExpect player.hero.jump 1 1
+30.5 BSAudioExpect player.hero.land 1 1
+30.5 BSAudioExpect player.hero.step 0 0
+# Backwards and sideways are strides too (360 and 600 cm/s).
+31.0 BSAudioReset
+31.1 BSDrive -1 0 0 2
+33.2 BSAudioExpect player.hero.step 5 9
+33.3 BSDrive 0 1 0 2
+35.4 BSAudioExpect player.hero.step 14 22
+35.5 BSAudioStatus
+36.0 quit

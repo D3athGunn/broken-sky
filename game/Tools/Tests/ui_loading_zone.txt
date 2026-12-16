@@ -1,0 +1,96 @@
+# -WindowPictures: the window pictured from outside once a second (Saved/Tests/win/ui_loading_zone_*.jpg): what is seen
+#! -Person
+#! -Extra -BSSaveSlot=Test_ui_loading
+#! -Extra -BSLoadingShots=ui_loading_zone
+0.5 BSUIScale 1.0
+1.0 BSSaveWipe
+# 1. The game's start: the screen was up until the title's view was ready.
+70.0 BSLoadingExpect up no
+70.1 BSLoadingExpect covers 1
+70.2 BSLoadingExpect reason.1 the_game_starts
+70.3 BSLoadingExpect ready.1 yes
+70.4 BSLoadingExpect movie yes
+70.5 BSLoadingExpect messages off
+70.6 BSLoadingExpect stills 3
+70.65 BSLoadingExpect pieces.1 yes
+70.7 BSLoadingExpect held none
+70.75 BSLoadingExpect guard off
+70.76 BSLoadingExpect place.1 none
+70.77 BSLoadingExpect clock settings
+70.78 BSLoadingExpect bar.1 clock
+70.79 BSLoadingExpect logo.1 logo_woo_g
+70.8 BSUIExpect titlebody new
+71.0 shot ui_loading_zone_a_the_title_after_the_screen
+# 2. A hero is made and enters the world behind the screen.
+# Build 3.1: the title opens on the login; Enter logs in (any name will do), then the hero list's buttons.
+71.4 BSUIKey Enter
+72.0 BSUIClick create.panel 0.5 0.4072
+# The new hero's name field opens empty in a person's game (22 Nov: it opened with "Saelis").
+73.5 BSUIExpect titlename none
+73.6 shot ui_loading_zone_a2_the_new_hero_page_as_it_opens
+74.5 BSUIClick create.panel 0.275 0.147
+75.1 BSUIClick create.panel 0.5 0.6434
+75.7 BSUIType Vaenor
+76.5 BSUIClick select.enter 0.5 0.5
+76.7 BSLoadingExpect up yes
+105.0 BSLoadingExpect up no
+105.1 BSLoadingExpect covers 2
+105.2 BSLoadingExpect reason.2 Enter_the_World
+105.3 BSLoadingExpect ready.2 yes
+105.35 BSLoadingExpect place.2 some
+105.36 BSLoadingExpect logo.2 logo_woo_g
+105.37 BSUIExpect bannersunder 0
+105.38 BSUIExpect bannerbegun.Valley_Gate 1
+105.4 BSUIExpect titlebody down
+105.5 BSUIExpect onland yes
+105.6 BSLoadingExpect held none
+105.8 shot ui_loading_zone_b_in_the_world_after_the_screen
+# 3. A far move nobody announced (a test's teleport stands for it): to Sweetgrass Meadow, half a kilometre away. No
+# title may begin under the screen, its fade-out too (bannersunder), and the place's title shows once, after it.
+# A tenth of a second before it the Valley Gate's title begins anew (a test's command stands for a title that had just
+# begun): it is the title of the place he leaves, so it is ended and keeps its count (bannerbegun.Valley_Gate 2,
+# bannersleft 1); before 22 Nov it was taken back as if it were the destination's.
+106.9 BSUIPlaceTitle Dawnglade:Valley Gate
+107.0 BSAITeleportXY -100000 36250
+107.3 BSLoadingExpect up yes
+135.0 BSLoadingExpect up no
+135.1 BSLoadingExpect covers 3
+135.2 BSLoadingExpect reason.3 was_moved
+135.3 BSLoadingExpect ready.3 yes
+135.35 BSLoadingExpect place.3 Sweetgrass_Meadow
+135.36 BSUIExpect bannersunder 0
+135.37 BSUIExpect bannerbegun.Sweetgrass_Meadow 1
+135.38 BSUIExpect bannerbegun.Valley_Gate 2
+135.39 BSUIExpect bannersleft 1
+135.5 BSWhere
+# 4. He falls there and stands again at the nearest safe place, far away, behind the screen.
+137.0 BSLoadingFell
+172.0 BSLoadingExpect up no
+172.1 BSLoadingExpect covers 4
+172.2 BSLoadingExpect reason.4 stands_again
+172.3 BSLoadingExpect ready.4 yes
+172.35 BSLoadingExpect place.4 some
+172.36 BSUIExpect bannersunder 0
+172.5 BSWhere
+# 5. The title is put up and Continue pressed.
+174.0 BSUITitle 1
+176.0 BSUIClick select.enter 0.5 0.5
+176.3 BSLoadingExpect up yes
+205.0 BSLoadingExpect up no
+205.1 BSLoadingExpect covers 5
+205.2 BSLoadingExpect reason.5 Continue
+205.3 BSLoadingExpect ready.5 yes
+205.35 BSLoadingExpect place.5 some
+205.36 BSUIExpect bannersunder 0
+205.4 BSUIExpect titlebody down
+205.6 BSLoadingExpect minimum yes
+205.7 BSLoadingExpect norepeat yes
+# The bar moved while the level loaded under the first screen (two paints of the engine's loading thread, the later
+# farther) and under Enter the World; and the hero made here, a human man, was shown no still with the light elf
+# knight in it on the four screens after he was chosen.
+205.72 BSLoadingExpect barmoved.1 load
+205.74 BSLoadingExpect barmoved.2 yes
+205.76 BSLoadingExpect nohero yes
+205.8 BSLoadingState
+206.5 BSSaveWipe
+207.0 quit

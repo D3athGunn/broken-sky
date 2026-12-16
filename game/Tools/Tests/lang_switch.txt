@@ -1,0 +1,46 @@
+# Language switching in the middle of play (lang-001): the language changes at once, without a restart, for the HUD
+# and for every open window; a text is looked up in the language now; and back again. The game starts in English
+# (a test always does unless it is given -BSLanguage) and saves nothing.
+# Run: python Tools/run_batch.py --name lang --test lang_switch --zone --timeout 300 --keep "^BSLanguage|^BSTextLookup|^Language:|rror|recognized"
+# Pictures: Saved/Tests/lang_switch_*.png (the quest log, the character window and the bag, the Esc menu with its
+# Language row; each in the first language, in the second, and the menu in the first again).
+0.5  BSUIScale 1.0
+0.6  BSAIClear
+1.0  BSCombatClass cl_knight
+1.1  BSBody human m cl_knight
+1.2  BSCombatLevel 6
+1.3  BSBagMoney 140
+1.4  BSDev gear cl_knight
+1.5  BSBagGive it_millwheel_loaf 4
+1.6  BSBagGive it_minor_mending_draught 3
+1.7  BSBagGive it_boar_tusk 5
+1.9  BSQuestStart the_reeves_welcome
+2.1  BSQuestStart furrows_and_tusks
+3.0  BSLanguageExpect en
+3.1  BSTextLookup Knight 0
+3.2  BSTextLookup Return_to_the_game 0
+4.0  BSUIWindow log 1
+5.0  shot lang_switch_1_log_first
+# --- the second language, with the log open
+5.5  BSLanguage next
+5.6  BSTextLookup Knight 1
+5.7  BSTextLookup Return_to_the_game 1
+5.8  BSTextLookup Dawnglade 1
+6.8  shot lang_switch_2_log_second
+7.0  BSUIWindow log 0
+7.2  BSUIWindow character 1
+7.4  BSUIWindow bag 1
+8.4  shot lang_switch_3_character_bag_second
+8.6  BSUIWindow character 0
+8.7  BSUIWindow bag 0
+8.9  BSUIWindow menu 1
+9.9  shot lang_switch_4_menu_second
+# --- the menu's Language row is the fifth part of the menu; a click on it goes on to the next language (the first again)
+10.2 BSLanguage next
+10.4 BSLanguageExpect en
+10.5 BSTextLookup Knight 0
+11.5 shot lang_switch_5_menu_first_again
+11.8 BSUIWindow menu 0
+12.0 BSUIWindow log 1
+13.0 shot lang_switch_6_log_first_again
+14.0 quit

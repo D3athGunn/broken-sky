@@ -1,0 +1,21 @@
+# runes-001 online: the second client of Tools/Online/run_online.ps1 -Test runes_online. Vaenor's window's camera is set
+# on Saelis by the first client's script, which also puts Vaenor beside him at the stone in the meadow east of Stag Rise.
+# At 20 s this script waits until Saelis's touch has flared here (BSRuneWaitFlares 1: the two clients' scripts do not
+# keep time with each other; one run had this one 2 s ahead of the first, another 11 s behind). Then, unblessed and
+# having seen that one flare, Vaenor touches the same stone, while it rests for Saelis. The rest is each
+# hero's own, so the server blesses him with Vigour too. Both touches the server took flared the stone on this machine
+# (the ones it refused do not flare): two flares shown here. The first client's sped-up time (at its 42 s) ends his
+# blessing too. (A BSNetOther word cannot ask this client: it runs only the words UBSNetPlayerComponent::ClientRun lists.)
+2.0 EnableCheats
+3.0 BSNetWatch 0
+20.0 BSRuneWaitFlares 1 25
+20.2 BSRuneExpect count 0
+20.4 BSRuneExpect flares 1
+20.6 BSRuneTouch rune_stag_meadow
+22.6 BSRuneExpect count 1
+22.8 BSRuneExpect has vigour
+23.0 BSRuneExpect left vigour,585,600
+23.2 BSRuneExpect row 1
+46.0 BSRuneExpect count 0
+46.2 BSRuneExpect flares 2
+50.0 quit

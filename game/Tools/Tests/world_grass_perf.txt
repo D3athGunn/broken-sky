@@ -1,0 +1,48 @@
+0.2   BSGraphicsPreset 3
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+# --- 1. the gate bridge's lawns, from the bridge's west end
+3.0   BSDev goto 68700 -36300 0
+7.5   BSPhotoCamOver 69200 -36300 350 0 0 0 50
+7.6   BSPhotoLookAt 84000 -37250 18200 0.5 0.5
+7.7   BSDev time own
+11.0  BSMeadowGrassExpect 1
+11.2  BS.MeadowGrass 0
+13.0  BSPerf 8
+21.5  BS.MeadowGrass 1
+21.6  BSPerf 3
+25.0  BSMeadowGrassExpect 1
+25.2  BSPerf 8
+33.7  BS.MeadowGrass 0
+35.5  BSPerf 8
+44.0  BS.MeadowGrass 1
+44.1  BSPerf 3
+47.5  BSMeadowGrassExpect 1
+47.7  BSPerf 8
+56.2  BSMeadowGrass
+56.4  BSPerfCount
+56.6  shot world_grass_perf_1_gate_bridge
+57.0  BSPhotoOff
+# --- 2. Dawnglade's square, looking at the fountain and the people round it (as perf_five_epic)
+58.0  BSTeleport -138050 51200 1400 129
+60.5  BSLook 129 -10
+64.0  BSMeadowGrassExpect 1
+64.2  BS.MeadowGrass 0
+66.0  BSPerf 8
+74.5  BS.MeadowGrass 1
+74.6  BSPerf 3
+78.0  BSMeadowGrassExpect 1
+78.2  BSPerf 8
+86.7  BS.MeadowGrass 0
+88.5  BSPerf 8
+97.0  BS.MeadowGrass 1
+97.1  BSPerf 3
+100.5 BSMeadowGrassExpect 1
+100.7 BSPerf 8
+109.2 BSMeadowGrass
+109.4 BSPerfCount
+109.6 BSAIStats 1
+109.8 shot world_grass_perf_2_square
+110.5 BSGraphicsReset
+111.5 quit

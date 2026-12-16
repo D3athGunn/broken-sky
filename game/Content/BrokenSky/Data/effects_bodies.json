@@ -1,0 +1,531 @@
+{
+ "what": "Small life's bodies (a butterfly, a bird, a dragonfly) as quads on cells of the effects' sheet, in the game's frame (X forward, Y right, Z up, a body 100 long), each part turning about its hinge: written by Tools/Effects/life_bodies.py in Blender; do not edit.",
+ "bodies": {
+  "butterfly": {
+   "length": 100,
+   "parts": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      0
+     ],
+     "rest": 0,
+     "share": 0,
+     "glide": 0,
+     "parent": -1
+    },
+    {
+     "name": "wing_l",
+     "pivot": [
+      0,
+      -2,
+      0
+     ],
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "rest": 25,
+     "share": 1,
+     "glide": 12,
+     "parent": -1
+    },
+    {
+     "name": "wing_r",
+     "pivot": [
+      0,
+      2,
+      0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "rest": 25,
+     "share": 1,
+     "glide": 12,
+     "parent": -1
+    }
+   ],
+   "quads": [
+    {
+     "part": 1,
+     "cell": "wing_butterfly",
+     "corners": [
+      [
+       30,
+       -2,
+       0
+      ],
+      [
+       30,
+       -50,
+       0
+      ],
+      [
+       -30,
+       -50,
+       0
+      ],
+      [
+       -30,
+       -2,
+       0
+      ]
+     ],
+     "uv": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "part": 2,
+     "cell": "wing_butterfly",
+     "corners": [
+      [
+       30,
+       2,
+       0
+      ],
+      [
+       30,
+       50,
+       0
+      ],
+      [
+       -30,
+       50,
+       0
+      ],
+      [
+       -30,
+       2,
+       0
+      ]
+     ],
+     "uv": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  "bird": {
+   "length": 100,
+   "parts": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      0
+     ],
+     "rest": 0,
+     "share": 0,
+     "glide": 0,
+     "parent": -1
+    },
+    {
+     "name": "inner_l",
+     "pivot": [
+      4,
+      -4,
+      0
+     ],
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "rest": 6,
+     "share": 1,
+     "glide": 4,
+     "parent": -1
+    },
+    {
+     "name": "outer_l",
+     "pivot": [
+      4,
+      -28,
+      0
+     ],
+     "axis": [
+      -1,
+      0,
+      0
+     ],
+     "rest": 0,
+     "share": 0.7,
+     "glide": -4,
+     "parent": 1
+    },
+    {
+     "name": "inner_r",
+     "pivot": [
+      4,
+      4,
+      0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "rest": 6,
+     "share": 1,
+     "glide": 4,
+     "parent": -1
+    },
+    {
+     "name": "outer_r",
+     "pivot": [
+      4,
+      28,
+      0
+     ],
+     "axis": [
+      1,
+      0,
+      0
+     ],
+     "rest": 0,
+     "share": 0.7,
+     "glide": -4,
+     "parent": 3
+    }
+   ],
+   "quads": [
+    {
+     "part": 0,
+     "cell": "bird_body",
+     "corners": [
+      [
+       22,
+       -16,
+       0
+      ],
+      [
+       22,
+       16,
+       0
+      ],
+      [
+       -30,
+       16,
+       0
+      ],
+      [
+       -30,
+       -16,
+       0
+      ]
+     ],
+     "uv": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "part": 1,
+     "cell": "bird_wing",
+     "corners": [
+      [
+       12,
+       -4,
+       0
+      ],
+      [
+       12,
+       -28,
+       0
+      ],
+      [
+       -12,
+       -28,
+       0
+      ],
+      [
+       -10,
+       -4,
+       0
+      ]
+     ],
+     "uv": [
+      [
+       0,
+       0
+      ],
+      [
+       0.46,
+       0
+      ],
+      [
+       0.46,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "part": 2,
+     "cell": "bird_wing",
+     "corners": [
+      [
+       12,
+       -28,
+       0
+      ],
+      [
+       6,
+       -50,
+       0
+      ],
+      [
+       -6,
+       -50,
+       0
+      ],
+      [
+       -12,
+       -28,
+       0
+      ]
+     ],
+     "uv": [
+      [
+       0.46,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0.46,
+       1
+      ]
+     ]
+    },
+    {
+     "part": 3,
+     "cell": "bird_wing",
+     "corners": [
+      [
+       12,
+       4,
+       0
+      ],
+      [
+       12,
+       28,
+       0
+      ],
+      [
+       -12,
+       28,
+       0
+      ],
+      [
+       -10,
+       4,
+       0
+      ]
+     ],
+     "uv": [
+      [
+       0,
+       0
+      ],
+      [
+       0.46,
+       0
+      ],
+      [
+       0.46,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    },
+    {
+     "part": 4,
+     "cell": "bird_wing",
+     "corners": [
+      [
+       12,
+       28,
+       0
+      ],
+      [
+       6,
+       50,
+       0
+      ],
+      [
+       -6,
+       50,
+       0
+      ],
+      [
+       -12,
+       28,
+       0
+      ]
+     ],
+     "uv": [
+      [
+       0.46,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0.46,
+       1
+      ]
+     ]
+    }
+   ]
+  },
+  "dragonfly": {
+   "length": 100,
+   "parts": [
+    {
+     "name": "body",
+     "pivot": [
+      0,
+      0,
+      0
+     ],
+     "axis": [
+      0,
+      0,
+      0
+     ],
+     "rest": 0,
+     "share": 0,
+     "glide": 0,
+     "parent": -1
+    }
+   ],
+   "quads": [
+    {
+     "part": 0,
+     "cell": "dragonfly",
+     "corners": [
+      [
+       50,
+       -55,
+       0
+      ],
+      [
+       50,
+       55,
+       0
+      ],
+      [
+       -50,
+       55,
+       0
+      ],
+      [
+       -50,
+       -55,
+       0
+      ]
+     ],
+     "uv": [
+      [
+       0,
+       0
+      ],
+      [
+       1,
+       0
+      ],
+      [
+       1,
+       1
+      ],
+      [
+       0,
+       1
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

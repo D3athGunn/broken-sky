@@ -1,0 +1,36 @@
+# The light lane's frame-rate measure, AFTER: Tools/Tests/perf_busy.txt with the light of this branch (light.json and
+# Config). Written by Tools/Light/make_perf.py; read its head for the line that runs it.
+0.45  BSLight
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+3.0   BSTeleport -138050 51200 1400 129
+5.5   BSLook 129 -10
+11.9  BSCombatStatus
+12.0  BSPerf 8
+20.5  BSPerfCount
+20.6  BSCombatStatus
+20.7  BSAIStats 1
+21.0  shot light_perf_after_1_square
+22.0  BSTeleport -60000 34500 3200 -12
+23.0  BSLook -12 -5
+23.5  BSMount
+25.0  BSDrive 1 0 0 17
+27.0  BSPerf 12
+39.5  BSPerfCount
+39.6  BSCombatStatus
+39.8  shot light_perf_after_2_riding
+40.5  BSDismount
+42.0  BSTeleport 36000 -7000 5200 -41
+44.0  BSLook -41 -6
+50.0  BSPerf 8
+58.5  BSPerfCount
+58.6  BSCombatStatus
+59.0  shot light_perf_after_3_lantern_wood
+60.0  BSDev place gate_court
+63.0  BSAIRideThrough pl_west_gate pl_gate_street 30
+70.0  BSPerf 8
+78.5  BSPerfCount
+78.6  BSCombatStatus
+78.7  BSAIStats 1
+79.5  shot light_perf_after_4_riders
+82.0  quit

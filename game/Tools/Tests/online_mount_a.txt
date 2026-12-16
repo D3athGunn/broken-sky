@@ -1,0 +1,143 @@
+# Online, the last kinds of quest (task online-a-001, lane light): A Mount of Your Own, through the server. The FIRST
+# client's script (Saelis, mage); the second is online_mount_b.txt (Vaenor, knight). The scripts meet where one waits
+# for the other. Played by Tools/Online/run_online.ps1 (a server and two clients), with windows or without:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_mount -Port 7813 -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_mount -Port 7813 -Headless -Lag 200 -Loss 5
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_mount -Port 7813        (two windows, under the GPU lock)
+# The choice of a mount is a request (quest.mount): at the paddock's gate a mount of its list, or the quest's grass held
+# out to an animal of the paddock, which eats and is his. The server makes it in his own book by the single-player
+# rules (Quests/BSQuestThings.cpp: ServeMount), and his own state brings the mount to his client: H calls it. The lap's
+# posts the server counts as it sees him pass them in the saddle (WatchRide). His client lights the gate of light at
+# the next post from his book.
+#  1. With no quest the choice is refused. Saelis takes the quest from Oswin in the paddock.
+#  2. He cuts the four tufts of sweetgrass. Asked from the meadow, the choice and the offer are refused (too far), and
+#     so is a mount the paddock has not.
+#  3. F at the white stag: he holds the grass out (a second offer while it eats: refused). It eats; the stag is his,
+#     and the grass is gone from his bag. Vaenor takes the riding horse from Oswin's own window meanwhile: each has his own.
+#  4. On foot at the first gate nothing counts (the hint says to call the mount), and a post asked for by the F key's
+#     request is refused. The mount bar's button calls the stag (the same call as H; a key sent through Slate does not
+#     reach a client with no window); he rides the five gates round the Barley Field and home: six counts.
+#  5. He hands the quest in to Oswin. Afterwards F at the war boar makes it his mount in the stag's place.
+#  6. (paddock-fence-001, 11 Dec 2026) The paddock's gate after the quest: it is the paddock's own gate of the level,
+#     at the fence's south-west corner (until then a leaf of its own by the stalls). His client finds it there, F at it
+#     opens the list, and the server, which looks for the same gate, gives him the riding horse.
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 3
+20.40 BSNetGive quest q_supper_round
+# ---- 1. before the quest; the quest from Oswin
+21.00 BSNetPlace -122625 48125 ground -90
+21.30 BSNetPlaceOther -122400 48100 ground -135
+22.50 BSLook -90 -10
+23.00 BSNetAsk quest.mount 1 n:feed n:paddock_white_stag
+23.30 BSNetAsk quest.mount 1 n:choose n:WhiteStag
+24.50 BSNetRequests m_before quest.refused_NotWanted_Saelis=2 quest.mount_done_Saelis=0
+25.00 BSNpcTalk oswin
+26.50 BSUIExpect quest open
+27.00 BSQuestYes
+28.00 BSNetSee m_taken who=Saelis quests=q_a_mount_of_your_own:a:0:-,q_supper_round:d:2:- qlog=q_a_mount_of_your_own
+28.10 BSNetSeeWait m_taken
+28.50 BSNpcBye
+29.00 BSNetShot online_mount_01_the_quest_from_oswin
+# ---- 2. the grass; the choice asked for from the meadow
+30.00 BSNetPlace -121120 43800 ground 0
+31.00 BSLook 0 -25
+31.50 BSUITarget none
+32.00 BSQuestUse
+33.00 BSNetPlace -120420 44500 ground 0
+34.00 BSQuestUse
+35.00 BSNetPlace -120820 43000 ground 0
+36.00 BSQuestUse
+37.00 BSNetPlace -112720 44600 ground 0
+38.00 BSQuestUse
+39.50 BSQuestExpectItem it_sweetgrass_bundle 4
+39.60 BSNetSee m_grass who=Saelis quests=q_a_mount_of_your_own:a:1:o1.4,q_supper_round:d:2:-
+39.70 BSNetSeeWait m_grass
+# (A meeting before Vaenor's snapshot mb_grass: Saelis only asks the server from here to the next meeting.)
+39.80 BSNetStartTogether 2
+40.00 BSNetAsk quest.mount 1 n:feed n:paddock_white_stag
+40.30 BSNetAsk quest.mount 1 n:choose n:WhiteStag
+40.60 BSNetAsk quest.mount 1 n:choose n:NoSuchBeast
+# (the red line of the refusal on his screen, for the films' frame of a refused cheat)
+41.00 BSNetShot online_mount_01b_cheats_refused
+42.00 BSNetRequests m_far quest.refused_TooFar_Saelis=2 quest.refused_NotInStable_Saelis=1 quest.mount_done_Saelis=0
+# ---- 3. the grass held out to the white stag
+43.00 BSNetStartTogether 2
+44.00 BSNetPlace -123170 48529 ground -85
+45.00 BSLook -85 -15
+45.50 BSUITarget none
+46.00 BSQuestUse
+46.30 BSNetAsk quest.mount 1 n:feed n:paddock_white_stag
+46.80 BSNetShot online_mount_02_the_stag_eats
+50.00 BSNetRequests m_fed quest.mount_fed_Saelis=1 quest.refused_Busy_Saelis=1
+50.20 BSUIExpect chathas.takes_the_sweetgrass yes
+50.30 BSQuestExpectMount WhiteStag
+50.40 BSQuestExpectItem it_sweetgrass_bundle 0
+50.50 BSNetSee m_stag who=Saelis quests=q_a_mount_of_your_own:a:2:o1.4+o2.1,q_supper_round:d:2:-
+50.60 BSNetSeeWait m_stag
+# ---- 4. the lap: on foot at the first gate, then in the saddle
+51.00 BSNetPlace -116624 48900 ground -90
+53.00 BSNetRequests m_foot quest.mount_ride_Saelis=0
+53.10 BSUIExpect chathas.call_your_mount yes
+53.30 BSNetAsk quest.use 1 0 n:ob_ride_post
+54.00 BSNetPlace -119601 49035 ground -7
+55.00 BSLook -7 -4
+55.50 BSUIMount
+58.50 BSNetSee m_riding who=Saelis mount=WhiteStag riding=1
+58.60 BSNetSeeWait m_riding
+58.80 BSNetRequests m_post quest.refused_NotWanted_Saelis=3 quest.use_done_Saelis=4
+59.00 BSQuestWalkXY -116624 48664 100 40
+66.50 BSNetRequests m_gate1 quest.mount_ride_Saelis=1
+66.70 BSNetShot online_mount_03_through_the_first_gate
+67.00 BSQuestWalkXY -97453 43847 100 40
+89.00 BSNetRequests m_gate2 quest.mount_ride_Saelis=2
+89.50 BSQuestWalkXY -97739 25877 100 40
+109.00 BSNetRequests m_gate3 quest.mount_ride_Saelis=3
+109.50 BSQuestWalkXY -116910 19868 100 40
+131.00 BSNetRequests m_gate4 quest.mount_ride_Saelis=4
+131.50 BSQuestWalkXY -131789 36464 100 40
+154.00 BSNetRequests m_gate5 quest.mount_ride_Saelis=5
+154.50 BSQuestWalkXY -116624 48664 100 40
+177.00 BSNetRequests m_home quest.mount_ride_Saelis=6
+177.20 BSNetSee m_lap who=Saelis quests=q_a_mount_of_your_own:r:3:o1.4+o2.1+o3.5+o4.1,q_supper_round:d:2:-
+177.30 BSNetSeeWait m_lap
+177.50 BSNetShot online_mount_04_the_lap_ridden
+178.00 BSUIMount
+# ---- 5. the hand-in; another animal of the paddock after the quest
+180.00 BSNetStartTogether 2
+180.50 BSNetPlace -122625 48125 ground -90
+181.50 BSLook -90 -10
+182.00 BSNpcTalk oswin
+183.50 BSUIExpect quest open
+184.00 BSQuestYes
+185.00 BSNetSee m_done who=Saelis quests=q_a_mount_of_your_own:d:3:o1.4+o2.1+o3.5+o4.1,q_supper_round:d:2:- qlog=none
+185.10 BSNetSeeWait m_done
+185.50 BSNpcBye
+# (paddock-fence-001) Beside Oswin with the quest handed in, a choice asked for by the request alone is refused: his
+# window offers the list only while the quest's step is open, and the gate is 18 m from here.
+185.60 BSNetAsk quest.mount 1 n:choose n:RidingHorse
+186.00 BSNetPlace -122353 48508 ground -115
+187.00 BSLook -115 -15
+187.50 BSUITarget none
+188.00 BSQuestUse
+190.00 BSNetRequests m_boar quest.mount_chosen_Saelis=1 quest.refused_TooFar_Saelis=3 quest.mount_at_person_Saelis=0 quest.mount_at_gate_Saelis=0
+190.20 BSUIExpect chathas.War_Boar_is_yours yes
+190.30 BSQuestExpectMount WarBoar
+190.50 BSNetShot online_mount_05_the_boar_after_the_quest
+191.00 BSNetStartTogether 2
+# ---- 6. the paddock's own gate after the quest (he stands still until Vaenor's last snapshot is written)
+202.00 BSNetPlace -124250 48500 ground 180
+203.00 BSLook 180 -10
+203.30 BSUITarget none
+203.50 BSQuestExpectBody ob_paddock_gate 1 level=SM_Dawnglade_FenceGate
+203.60 BSQuestExpectThingAt ob_paddock_gate 1 -124418 48511 30
+203.70 BSQuestExpectNothingAt -122750 47500 400 SM_PaddockGate
+204.00 BSQuestUse
+205.00 BSQuestExpectMountChoice 1
+205.30 BSQuestChoose 1
+207.50 BSNetRequests m_gate quest.mount_chosen_Saelis=2 quest.mount_at_gate_Saelis=1 quest.mount_at_gate_model_Saelis=1 quest.mount_at_person_Saelis=0
+207.70 BSQuestExpectMount RidingHorse
+210.00 quit

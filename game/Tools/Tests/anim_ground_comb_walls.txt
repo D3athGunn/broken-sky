@@ -1,0 +1,59 @@
+# Read: six BSGroundNose lines, each yes (the body stands 0 to 2 cm in the wall); the pictures anim_ground_comb_walls_<mount>.
+1.00 BSGroundLog 1
+1.40 BSGroundSlab 0 1500 0 0 90 0 400 800
+1.60 BSBody light_elf m None
+2.00 BSSwayCam 90 620 130 110
+2.10 BSTeleport -600 1500 100 0
+2.70 BSMount RidingHorse
+4.70 BSDrive 0.45 0 0 2.4
+7.30 shot anim_ground_comb_walls_ridinghorse
+7.60 BSGroundNose
+7.65 BSWhere
+7.70 BSStop
+7.90 BSDismount
+10.50 BSSwayCam 90 620 130 110
+10.60 BSTeleport -600 1500 100 0
+11.20 BSMount WhiteStag
+13.20 BSDrive 0.45 0 0 2.4
+15.80 shot anim_ground_comb_walls_whitestag
+16.10 BSGroundNose
+16.15 BSWhere
+16.20 BSStop
+16.40 BSDismount
+19.00 BSSwayCam 90 620 130 110
+19.10 BSTeleport -600 1500 100 0
+19.70 BSMount WarBoar
+21.70 BSDrive 0.45 0 0 2.4
+24.30 shot anim_ground_comb_walls_warboar
+24.60 BSGroundNose
+24.65 BSWhere
+24.70 BSStop
+24.90 BSDismount
+27.50 BSSwayCam 90 620 130 110
+27.60 BSTeleport -600 1500 100 0
+28.20 BSMount Wyrmling
+30.20 BSDrive 0.45 0 0 2.4
+32.80 shot anim_ground_comb_walls_wyrmling
+33.10 BSGroundNose
+33.15 BSWhere
+33.20 BSStop
+33.40 BSDismount
+36.00 BSSwayCam 90 620 130 110
+36.10 BSTeleport -600 1500 100 0
+36.70 BSMount DuskLizard
+38.70 BSDrive 0.45 0 0 2.4
+41.30 shot anim_ground_comb_walls_dusklizard
+41.60 BSGroundNose
+41.65 BSWhere
+41.70 BSStop
+41.90 BSDismount
+44.50 BSSwayCam 90 620 130 110
+44.60 BSTeleport -600 1500 100 0
+45.20 BSMount RiftStrider
+47.20 BSDrive 0.45 0 0 2.4
+49.80 shot anim_ground_comb_walls_riftstrider
+50.10 BSGroundNose
+50.15 BSWhere
+50.20 BSStop
+50.40 BSDismount
+52.40 quit

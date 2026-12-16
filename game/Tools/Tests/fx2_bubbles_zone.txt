@@ -1,0 +1,192 @@
+0.5 BSUIScale 1.0
+1.0 BSUIDebug 0
+1.6 BSAIZoom -2
+2.0 BSUICuts start 0 0
+3.0 BSNpcGoto alder 380
+4.6 BSUITarget Alder_Cobb
+5.0 BSUIBubble "Apples from the valley, bread from the mill. Both fresh this morning."
+6.3 BSUIBubble "Take a loaf for the road. Riders get hungry by Rimside."
+8.2 BSNpcGoto bolka 380
+9.8 BSUITarget Bolka_Softhammer
+10.2 BSUIBubble "Softhammer is the name. The hammer is not soft. I am told I am."
+12.1 BSNpcGoto bram 380
+13.7 BSUITarget Bram_Tolliver
+14.1 BSUIBubble "Hear it! One lamb, white ear, still missing! The shepherd is not sleeping and neither is the lamb!"
+15.4 BSUIBubble "Hear it! New banners hang in the Bannerhouse! Sign under one or raise your own!"
+17.3 BSNpcGoto burrok 380
+18.9 BSUITarget Burrok_Stonesitter
+19.3 BSUIBubble "No passage today. Ships are loading. Come back when the sky has more room."
+21.2 BSNpcGoto corin 380
+22.8 BSUITarget Corin
+23.2 BSUIBubble "The Reeve's hand. I add our count: more cutters, fewer stones. Tell Captain Vaenor the beacon is dark."
+23.9 shot fx2_bubbles_01_corin
+25.4 BSNpcGoto dursh 380
+27.0 BSUITarget Dursh_Hillcarrier
+27.4 BSUIBubble "Hah. Tell Wenna tomorrow's flour is already ground. Fair trade."
+29.3 BSNpcGoto edda 380
+30.9 BSUITarget Edda_Quince
+31.3 BSUIBubble "Sit down. You are bleeding on the Yard."
+33.2 BSNpcGoto eloren 380
+34.8 BSUITarget Eloren
+35.2 BSUIBubble "Highcrown's gate is just ahead. The guards are friendlier than they look."
+37.1 BSNpcGoto gate_guard 380
+38.7 BSUITarget Highcrown_Gate_Guard
+39.1 BSUIBubble "The Wallwalk is up the stair to your left."
+41.0 BSNpcGoto haathek 380
+42.6 BSUITarget Haathek
+43.0 BSUIBubble "Stand straight. A shield is a wall, and walls do not slouch."
+44.9 BSNpcGoto hegga 380
+46.5 BSUITarget Hegga_Roadmender
+46.9 BSUIBubble "Walk your mount through the gate. The cobbles are older than both of us."
+48.8 BSNpcGoto hesta 380
+50.4 BSUITarget Hesta_Marlow
+50.8 BSUIBubble "Mind the furrows. The boars dug those and I am still cross."
+52.7 BSNpcGoto hobrek 380
+54.3 BSUITarget Hobrek_Twice-Fed
+54.7 BSUIBubble "A new neighbour! Hobrek. My inn, my stew, and the sixth chair by the door is yours whenever it is empty."
+56.6 BSNpcGoto hulma 380
+58.2 BSUITarget Hulma_Breadsharer
+58.6 BSUIBubble "Sit with me. My knees have opinions about standing."
+59.9 BSUIBubble "I remember this square as mud. Good mud, mind."
+61.8 BSNpcGoto ilyra 380
+63.4 BSUITarget Ilyra
+63.8 BSUIBubble "At last. Now find me three things in the glass: the beacon on Kestrel Watch, the Great Fall and the Spire."
+65.7 BSNpcGoto ithren 380
+67.3 BSUITarget Ithren
+67.7 BSUIBubble "On foot? It is a long way to the Skysteps. Oswin's stable is behind you."
+69.6 BSNpcGoto jhaveth 380
+71.2 BSUITarget Old_Jhaveth
+71.6 BSUIBubble "So now there is a village with five kinds of chair, and one more. Sit a while. The road will still be there."
+72.3 shot fx2_bubbles_02_jhaveth
+73.2 BSUIBubble "Highcrown never moved, and its river still runs off the edge. The elves say the spire did not lose a tile."
+73.9 shot fx2_bubbles_03_jhaveth
+75.4 BSNpcGoto kazrith 380
+77.0 BSUITarget Kazrith
+77.4 BSUIBubble "Charms, and shards that still hum. Touch nothing that glows without asking."
+79.3 BSNpcGoto kessith 380
+80.9 BSUITarget Kessith
+81.3 BSUIBubble "The stream brings fish from the hills and coins from the fountain. I keep both."
+83.2 BSNpcGoto kiiren 380
+84.8 BSUITarget Kiiren
+85.2 BSUIBubble "The wyrmling likes its chin scratched. Do not tell Oswin I told you."
+87.1 BSNpcGoto lissane 380
+88.7 BSUITarget Lissane
+89.1 BSUIBubble "Welcome to the Blue Roof. The tea is from the high terraces. The view is free."
+91.0 BSNpcGoto maelith 380
+92.6 BSUITarget Maelith
+93.0 BSUIBubble "You came up the Skysteps? On foot? How wonderful."
+94.9 BSNpcGoto maera 380
+96.5 BSUITarget Maera
+96.9 BSUIBubble "If it is about the boars, speak to Hesta. If it is about the sky, get in line."
+98.8 BSNpcGoto naethis 380
+100.4 BSUITarget Naethis
+100.8 BSUIBubble "Listen. You can hear the Fall from this landing when the wind is right."
+102.7 BSNpcGoto nell 380
+104.3 BSUITarget Nell_Oakes
+104.7 BSUIBubble "Wipe your boots. Hobrek will not say it, so I will."
+106.0 BSUIBubble "Swept this step three times today. Three."
+107.9 BSNpcGoto orelle 380
+109.5 BSUITarget Orelle
+109.9 BSUIBubble "Blue is Highcrown's colour. On you, perhaps green."
+111.8 BSNpcGoto orimel 380
+113.4 BSUITarget Orimel
+113.8 BSUIBubble "A frame for Saelis? Ash and sailcloth, light as a loaf. Do not lean on it. It is only strong when it is flying."
+114.5 shot fx2_bubbles_04_orimel
+116.0 BSNpcGoto ossenka 380
+117.6 BSUITarget Ossenka
+118.0 BSUIBubble "Ossenka. Biscuits, draughts, lamp oil, bags. Forget something, and you will remember me."
+119.9 BSNpcGoto oswin 380
+121.5 BSUITarget Oswin
+121.9 BSUIBubble "Fancied a change? They do not mind. They gossip, but they do not mind."
+123.8 BSNpcGoto road_warden 380
+125.4 BSUITarget Road_Warden
+125.8 BSUIBubble "Beacon is still burning. Thanks to you."
+127.1 BSUIBubble "Mind the shelf past Rimside."
+129.0 BSNpcGoto rugan 380
+130.6 BSUITarget Rugan_Latewalker
+131.0 BSUIBubble "Rimside Camp. Tea is hot, the shelf is that way, do not mix them up."
+132.3 BSUIBubble "I walk the rim late. Somebody has to hear what moves down there."
+134.2 BSNpcGoto saavi 380
+135.8 BSUITarget Saavi
+136.2 BSUIBubble "You are limping. Sit. This will sting, then it will not."
+137.5 BSUIBubble "Rimside tea is mostly ginger. It works on everything."
+139.4 BSNpcGoto saelis 380
+141.0 BSUITarget Saelis
+141.4 BSUIBubble "Arms through the straps. Off the Practice Step, open the wing at once, and land in Gate Court."
+143.3 BSNpcGoto saevan 380
+144.9 BSUITarget Saevan
+145.3 BSUIBubble "These beds were turnips once. Now, lilies. Progress."
+147.2 BSNpcGoto shevra 380
+148.8 BSUITarget Shevra
+149.2 BSUIBubble "I went up the crag at night to count them. Nine, and a foreman. They count well too. Hence the arm."
+149.9 shot fx2_bubbles_05_shevra
+151.4 BSNpcGoto sylric 380
+153.0 BSUITarget Sylric
+153.4 BSUIBubble "From the Wallwalk you can see your whole road. Go and look."
+155.3 BSNpcGoto tamsin 380
+156.9 BSUITarget Tamsin_Dray
+157.3 BSUIBubble "Tea and biscuits, mostly. The cart is small and the prices are smaller."
+158.6 BSUIBubble "Riders still stop. Riders still want tea."
+160.5 BSNpcGoto thiira 380
+162.1 BSUITarget Thiira
+162.5 BSUIBubble "The stream is cold. The sun is warm. I move between them."
+164.4 BSNpcGoto tirenne 380
+166.0 BSUITarget Tirenne
+166.4 BSUIBubble "Breathe out, then loose. The arrow does the rest."
+168.3 BSNpcGoto tobin 380
+169.9 BSUITarget Tobin_Weir
+170.3 BSUIBubble "Wenna's stew? Set it on the sack there. The wheel does not stop for supper and neither do I."
+172.2 BSNpcGoto uumek 380
+173.8 BSUITarget Uumek
+174.2 BSUIBubble "Count them for me? I get to eight and start again."
+176.1 BSNpcGoto vaenor 380
+177.7 BSUITarget Vaenor
+178.1 BSUIBubble "The city is yours to walk as far as Gate Street. The spire is closed. Do not try the stairs."
+180.0 BSNpcGoto vessaly 380
+181.6 BSUITarget Vessaly
+182.0 BSUIBubble "Hear the word of Highcrown! The beacon on Kestrel Watch is dark. The Watch asks for steady hands!"
+183.3 BSUIBubble "Hear the word of Highcrown! A skyship loads at the High Mooring! No passage is offered today!"
+184.0 shot fx2_bubbles_06_vessaly
+185.5 BSNpcGoto vethaan 380
+187.1 BSUITarget Vethaan
+187.5 BSUIBubble "The pass is open, and now so is the tower. Go up and look, if you like stairs."
+189.4 BSNpcGoto vorzen 380
+191.0 BSUITarget Vorzen
+191.4 BSUIBubble "The rune is already in the stone. You only ask it to move."
+193.3 BSNpcGoto vosha 380
+194.9 BSUITarget Vosha_Lampbearer
+195.3 BSUIBubble "Honeycake for the climb? You will thank me at lamp four."
+197.2 BSNpcGoto wenna 380
+198.8 BSUITarget Wenna_Pike
+199.2 BSUIBubble "If you are not carrying a basket, you are in my way, love."
+201.1 BSNpcGoto wystan 380
+202.7 BSUITarget Old_Wystan_Rudge
+203.1 BSUIBubble "Six lamps and more steps than I care to say. I stopped counting the year my knee went."
+205.0 BSNpcGoto yrvane 380
+206.6 BSUITarget Yrvane
+207.0 BSUIBubble "Yrvane. I keep the ledger of every guild on the Riftway. Ready for a banner? You sign here."
+208.9 BSNpcGoto ysren 380
+210.5 BSUITarget Ysren
+210.9 BSUIBubble "I am Ilyra's apprentice. I grind lenses and I do not like heights. It is a difficult trade."
+212.8 BSNpcGoto zhaari 380
+214.4 BSUITarget Zhaari
+214.8 BSUIBubble "Pears from the terraces, cheese from the valley, both carried up those steps. You are welcome."
+216.7 BSNpcGoto zhuren 380
+218.3 BSUITarget Zhuren
+218.7 BSUIBubble "I came to ask Highcrown a question on behalf of my people. The answer is taking its time."
+220.6 BSNpcGoto zorna 380
+222.2 BSUITarget Zorna_Fencejumper
+222.6 BSUIBubble "You watched my hands. Watch my feet."
+# The longest lines nobody owns, over the last person.
+224.5 BSUIBubble "Six in the paddock and all six are curious. The horse is steady. The white stag is proud and quick on a turn. The boar goes through what it cannot go around. The wyrmling runs warm, the dusk lizard runs quiet, and the rift strider was a hillside before it was a mount. Offer the grass and see who comes."
+225.2 shot fx2_bubbles_07_a_shared_line
+226.1 BSUIBubble "Up you get. Take the lap: out through the Riftway Gate, round the First Milestone, back along the meadow fence. Do not let it eat the fence."
+226.8 shot fx2_bubbles_08_a_shared_line
+227.7 BSUIBubble "Lanterns of the Steps helps new folk up the Skysteps. join us, bring a taper"
+229.0 BSUIBubble "ride the Riftway until it stops being flat, then climb until you stop wanting to"
+230.3 BSUIBubble "RIFTWAY RIDERS RECRUITING. RACES EVERY HOUR, GATE TO RIMSIDE"
+231.6 BSUIBubble "So, the new one. Come back with a level behind you and I will show you something worth knowing."
+232.9 BSUIBubble "Honest Scales, the traders' guild. Fair weights, fair prices, guild discount at Market Row."
+234.2 BSUIBubble "Five Hands is recruiting. All five peoples, all levels, one fountain. Sign at the Bannerhouse."
+236.0 BSUICuts expect 0 2
+237.0 quit

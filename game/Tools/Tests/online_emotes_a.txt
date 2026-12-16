@@ -1,0 +1,48 @@
+2.00 EnableCheats
+3.00 BSNetWatch 1 700 160 26
+32.00 BSNetWatch 0
+32.05 BSNetWatchOther 1 700 160 26
+32.20 BSNetPlace -60000 34500 ground 180
+32.40 BSNetPlaceOther -59700 34900 ground 180
+33.00 BSLook 180 -12
+36.00 BSNetSee a_standing who=Saelis emote=none riding=0 mode=walking
+37.00 BSLoadingPress X 1
+37.30 BSEmoteExpect wheel open
+37.40 BSEmoteWheelPoint dance
+37.60 BSEmoteExpect hover dance
+37.80 BSLoadingPress X 0
+37.90 BSEmoteWheelPoint off
+38.00 BSEmoteExpect wheel closed
+39.50 BSNetSee a_dancing who=Saelis emote=dance mode=walking
+39.60 BSEmoteExpect phase loop
+39.80 BSNetShot online_emotes_a_01_dancing
+44.50 BSNetSee a_still_dancing who=Saelis emote=dance
+44.60 BSEmoteExpect rounds_over 1
+44.80 BSNetShot online_emotes_a_02_still_dancing
+46.00 BSDrive 1 0 0 1.5
+46.40 BSEmoteExpect phase none
+47.60 BSNetSee a_walked_out who=Saelis emote=none
+47.80 BSNetShot online_emotes_a_03_walked_out_of_it
+50.00 BSEmote wave
+51.00 BSNetSee a_waving who=Saelis emote=wave
+51.20 BSNetShot online_emotes_a_04_waving
+54.50 BSNetSee a_waved who=Saelis emote=none
+56.00 BSMount RidingHorse
+59.00 BSNetSee a_on_horse who=Saelis riding=1 emote=none
+59.50 BSEmote dance
+59.70 BSEmoteExpect refusal riding
+60.00 BSEmoteAskServer dance
+61.50 BSEmoteExpect refusals_over 1
+61.60 BSEmoteExpect refusal riding
+61.80 BSNetSee a_refused_on_horse who=Saelis riding=1 emote=none
+62.00 BSNetShot online_emotes_a_05_refused_on_the_horse
+63.00 BSDismount
+66.50 BSNetSee a_on_foot_again who=Saelis riding=0 emote=none
+67.50 BSEmote dance
+67.50 BSEmote none
+69.00 BSNetSee a_cancelled_at_once who=Saelis emote=none
+69.10 BSEmoteExpect phase none
+70.00 BSNetSee a_the_other who=Vaenor emote=none
+71.00 BSNetGuard a_act who=Saelis refused=0
+72.00 BSNetWatch 1 700 160 26
+94.00 quit

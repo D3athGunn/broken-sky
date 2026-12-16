@@ -1,0 +1,583 @@
+# Then: python Tools/Heroes/make_hang_test.py --check, and --sheets
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+1.00 BSTeleport -3000 -3000 100 180
+# ---- HumanMan
+2.00 BSBody human m
+2.60 BSWorn it_fieldhands_gloves 1
+2.65 BSWorn it_fieldhands_trousers 1
+2.70 BSWorn it_fieldhands_boots 1
+2.75 BSGear cl_knight 0
+3.05 BSWorn it_fieldhands_shirt 0
+3.08 BSWorn it_frostbloom_breastplate 0
+3.11 BSSwayCam 90 300 120 105
+4.01 BSWornStatus
+4.06 shot armour_hang_HumanMan_knight_bare
+4.21 BSWorn it_frostbloom_breastplate 0
+4.24 BSWorn it_fieldhands_shirt 1
+4.29 BSSwayCam 90 300 120 105
+5.19 BSWornStatus
+5.24 shot armour_hang_HumanMan_knight_ord2
+5.39 BSWorn it_fieldhands_shirt 0
+5.42 BSWorn it_frostbloom_breastplate 1
+5.47 BSSwayCam 90 300 120 105
+6.37 BSWornStatus
+6.42 shot armour_hang_HumanMan_knight_uni3
+6.57 BSGear cl_mage 0
+6.87 BSWorn it_fieldhands_shirt 0
+6.90 BSWorn it_frostbloom_breastplate 0
+6.93 BSSwayCam 90 300 120 105
+7.83 shot armour_hang_HumanMan_mage_bare
+7.98 BSWorn it_frostbloom_breastplate 0
+8.01 BSWorn it_fieldhands_shirt 1
+8.06 BSSwayCam 90 300 120 105
+8.96 shot armour_hang_HumanMan_mage_ord2
+9.11 BSWorn it_fieldhands_shirt 0
+9.14 BSWorn it_frostbloom_breastplate 1
+9.19 BSSwayCam 90 300 120 105
+10.09 shot armour_hang_HumanMan_mage_uni3
+10.24 BSGear cl_archer 0
+10.54 BSWorn it_fieldhands_shirt 0
+10.57 BSWorn it_frostbloom_breastplate 0
+10.60 BSSwayCam 150 300 120 105
+11.50 shot armour_hang_HumanMan_archer_bare
+11.65 BSWorn it_frostbloom_breastplate 0
+11.68 BSWorn it_fieldhands_shirt 1
+11.73 BSSwayCam 150 300 120 105
+12.63 shot armour_hang_HumanMan_archer_ord2
+12.78 BSWorn it_fieldhands_shirt 0
+12.81 BSWorn it_frostbloom_breastplate 1
+12.86 BSSwayCam 150 300 120 105
+13.76 shot armour_hang_HumanMan_archer_uni3
+13.91 BSWorn it_frostbloom_breastplate 0
+# ---- HumanWoman
+13.96 BSBody human f
+14.56 BSWorn it_fieldhands_gloves 1
+14.61 BSWorn it_fieldhands_trousers 1
+14.66 BSWorn it_fieldhands_boots 1
+14.71 BSGear cl_knight 0
+15.01 BSWorn it_fieldhands_shirt 0
+15.04 BSWorn it_frostbloom_breastplate 0
+15.07 BSSwayCam 90 300 120 105
+15.97 BSWornStatus
+16.02 shot armour_hang_HumanWoman_knight_bare
+16.17 BSWorn it_frostbloom_breastplate 0
+16.20 BSWorn it_fieldhands_shirt 1
+16.25 BSSwayCam 90 300 120 105
+17.15 BSWornStatus
+17.20 shot armour_hang_HumanWoman_knight_ord2
+17.35 BSWorn it_fieldhands_shirt 0
+17.38 BSWorn it_frostbloom_breastplate 1
+17.43 BSSwayCam 90 300 120 105
+18.33 BSWornStatus
+18.38 shot armour_hang_HumanWoman_knight_uni3
+18.53 BSGear cl_mage 0
+18.83 BSWorn it_fieldhands_shirt 0
+18.86 BSWorn it_frostbloom_breastplate 0
+18.89 BSSwayCam 90 300 120 105
+19.79 shot armour_hang_HumanWoman_mage_bare
+19.94 BSWorn it_frostbloom_breastplate 0
+19.97 BSWorn it_fieldhands_shirt 1
+20.02 BSSwayCam 90 300 120 105
+20.92 shot armour_hang_HumanWoman_mage_ord2
+21.07 BSWorn it_fieldhands_shirt 0
+21.10 BSWorn it_frostbloom_breastplate 1
+21.15 BSSwayCam 90 300 120 105
+22.05 shot armour_hang_HumanWoman_mage_uni3
+22.20 BSGear cl_archer 0
+22.50 BSWorn it_fieldhands_shirt 0
+22.53 BSWorn it_frostbloom_breastplate 0
+22.56 BSSwayCam 150 300 120 105
+23.46 shot armour_hang_HumanWoman_archer_bare
+23.61 BSWorn it_frostbloom_breastplate 0
+23.64 BSWorn it_fieldhands_shirt 1
+23.69 BSSwayCam 150 300 120 105
+24.59 shot armour_hang_HumanWoman_archer_ord2
+24.74 BSWorn it_fieldhands_shirt 0
+24.77 BSWorn it_frostbloom_breastplate 1
+24.82 BSSwayCam 150 300 120 105
+25.72 shot armour_hang_HumanWoman_archer_uni3
+25.87 BSWorn it_frostbloom_breastplate 0
+# ---- LightElfMan
+25.92 BSBody light_elf m
+26.52 BSWorn it_fieldhands_gloves 1
+26.57 BSWorn it_fieldhands_trousers 1
+26.62 BSWorn it_fieldhands_boots 1
+26.67 BSGear cl_knight 0
+26.97 BSWorn it_fieldhands_shirt 0
+27.00 BSWorn it_frostbloom_breastplate 0
+27.03 BSSwayCam 90 300 120 105
+27.93 BSWornStatus
+27.98 shot armour_hang_LightElfMan_knight_bare
+28.13 BSWorn it_frostbloom_breastplate 0
+28.16 BSWorn it_fieldhands_shirt 1
+28.21 BSSwayCam 90 300 120 105
+29.11 BSWornStatus
+29.16 shot armour_hang_LightElfMan_knight_ord2
+29.31 BSWorn it_fieldhands_shirt 0
+29.34 BSWorn it_frostbloom_breastplate 1
+29.39 BSSwayCam 90 300 120 105
+30.29 BSWornStatus
+30.34 shot armour_hang_LightElfMan_knight_uni3
+30.49 BSGear cl_mage 0
+30.79 BSWorn it_fieldhands_shirt 0
+30.82 BSWorn it_frostbloom_breastplate 0
+30.85 BSSwayCam 90 300 120 105
+31.75 shot armour_hang_LightElfMan_mage_bare
+31.90 BSWorn it_frostbloom_breastplate 0
+31.93 BSWorn it_fieldhands_shirt 1
+31.98 BSSwayCam 90 300 120 105
+32.88 shot armour_hang_LightElfMan_mage_ord2
+33.03 BSWorn it_fieldhands_shirt 0
+33.06 BSWorn it_frostbloom_breastplate 1
+33.11 BSSwayCam 90 300 120 105
+34.01 shot armour_hang_LightElfMan_mage_uni3
+34.16 BSGear cl_archer 0
+34.46 BSWorn it_fieldhands_shirt 0
+34.49 BSWorn it_frostbloom_breastplate 0
+34.52 BSSwayCam 150 300 120 105
+35.42 shot armour_hang_LightElfMan_archer_bare
+35.57 BSWorn it_frostbloom_breastplate 0
+35.60 BSWorn it_fieldhands_shirt 1
+35.65 BSSwayCam 150 300 120 105
+36.55 shot armour_hang_LightElfMan_archer_ord2
+36.70 BSWorn it_fieldhands_shirt 0
+36.73 BSWorn it_frostbloom_breastplate 1
+36.78 BSSwayCam 150 300 120 105
+37.68 shot armour_hang_LightElfMan_archer_uni3
+37.83 BSWorn it_frostbloom_breastplate 0
+# ---- LightElfWoman
+37.88 BSBody light_elf f
+38.48 BSWorn it_fieldhands_gloves 1
+38.53 BSWorn it_fieldhands_trousers 1
+38.58 BSWorn it_fieldhands_boots 1
+38.63 BSGear cl_knight 0
+38.93 BSWorn it_fieldhands_shirt 0
+38.96 BSWorn it_frostbloom_breastplate 0
+38.99 BSSwayCam 90 300 120 105
+39.89 BSWornStatus
+39.94 shot armour_hang_LightElfWoman_knight_bare
+40.09 BSWorn it_frostbloom_breastplate 0
+40.12 BSWorn it_fieldhands_shirt 1
+40.17 BSSwayCam 90 300 120 105
+41.07 BSWornStatus
+41.12 shot armour_hang_LightElfWoman_knight_ord2
+41.27 BSWorn it_fieldhands_shirt 0
+41.30 BSWorn it_frostbloom_breastplate 1
+41.35 BSSwayCam 90 300 120 105
+42.25 BSWornStatus
+42.30 shot armour_hang_LightElfWoman_knight_uni3
+42.45 BSGear cl_mage 0
+42.75 BSWorn it_fieldhands_shirt 0
+42.78 BSWorn it_frostbloom_breastplate 0
+42.81 BSSwayCam 90 300 120 105
+43.71 shot armour_hang_LightElfWoman_mage_bare
+43.86 BSWorn it_frostbloom_breastplate 0
+43.89 BSWorn it_fieldhands_shirt 1
+43.94 BSSwayCam 90 300 120 105
+44.84 shot armour_hang_LightElfWoman_mage_ord2
+44.99 BSWorn it_fieldhands_shirt 0
+45.02 BSWorn it_frostbloom_breastplate 1
+45.07 BSSwayCam 90 300 120 105
+45.97 shot armour_hang_LightElfWoman_mage_uni3
+46.12 BSGear cl_archer 0
+46.42 BSWorn it_fieldhands_shirt 0
+46.45 BSWorn it_frostbloom_breastplate 0
+46.48 BSSwayCam 150 300 120 105
+47.38 shot armour_hang_LightElfWoman_archer_bare
+47.53 BSWorn it_frostbloom_breastplate 0
+47.56 BSWorn it_fieldhands_shirt 1
+47.61 BSSwayCam 150 300 120 105
+48.51 shot armour_hang_LightElfWoman_archer_ord2
+48.66 BSWorn it_fieldhands_shirt 0
+48.69 BSWorn it_frostbloom_breastplate 1
+48.74 BSSwayCam 150 300 120 105
+49.64 shot armour_hang_LightElfWoman_archer_uni3
+49.79 BSWorn it_frostbloom_breastplate 0
+# ---- DarkElfMan
+49.84 BSBody dark_elf m
+50.44 BSWorn it_fieldhands_gloves 1
+50.49 BSWorn it_fieldhands_trousers 1
+50.54 BSWorn it_fieldhands_boots 1
+50.59 BSGear cl_knight 0
+50.89 BSWorn it_fieldhands_shirt 0
+50.92 BSWorn it_frostbloom_breastplate 0
+50.95 BSSwayCam 90 300 120 105
+51.85 BSWornStatus
+51.90 shot armour_hang_DarkElfMan_knight_bare
+52.05 BSWorn it_frostbloom_breastplate 0
+52.08 BSWorn it_fieldhands_shirt 1
+52.13 BSSwayCam 90 300 120 105
+53.03 BSWornStatus
+53.08 shot armour_hang_DarkElfMan_knight_ord2
+53.23 BSWorn it_fieldhands_shirt 0
+53.26 BSWorn it_frostbloom_breastplate 1
+53.31 BSSwayCam 90 300 120 105
+54.21 BSWornStatus
+54.26 shot armour_hang_DarkElfMan_knight_uni3
+54.41 BSGear cl_mage 0
+54.71 BSWorn it_fieldhands_shirt 0
+54.74 BSWorn it_frostbloom_breastplate 0
+54.77 BSSwayCam 90 300 120 105
+55.67 shot armour_hang_DarkElfMan_mage_bare
+55.82 BSWorn it_frostbloom_breastplate 0
+55.85 BSWorn it_fieldhands_shirt 1
+55.90 BSSwayCam 90 300 120 105
+56.80 shot armour_hang_DarkElfMan_mage_ord2
+56.95 BSWorn it_fieldhands_shirt 0
+56.98 BSWorn it_frostbloom_breastplate 1
+57.03 BSSwayCam 90 300 120 105
+57.93 shot armour_hang_DarkElfMan_mage_uni3
+58.08 BSGear cl_archer 0
+58.38 BSWorn it_fieldhands_shirt 0
+58.41 BSWorn it_frostbloom_breastplate 0
+58.44 BSSwayCam 150 300 120 105
+59.34 shot armour_hang_DarkElfMan_archer_bare
+59.49 BSWorn it_frostbloom_breastplate 0
+59.52 BSWorn it_fieldhands_shirt 1
+59.57 BSSwayCam 150 300 120 105
+60.47 shot armour_hang_DarkElfMan_archer_ord2
+60.62 BSWorn it_fieldhands_shirt 0
+60.65 BSWorn it_frostbloom_breastplate 1
+60.70 BSSwayCam 150 300 120 105
+61.60 shot armour_hang_DarkElfMan_archer_uni3
+61.75 BSWorn it_frostbloom_breastplate 0
+# ---- DarkElfWoman
+61.80 BSBody dark_elf f
+62.40 BSWorn it_fieldhands_gloves 1
+62.45 BSWorn it_fieldhands_trousers 1
+62.50 BSWorn it_fieldhands_boots 1
+62.55 BSGear cl_knight 0
+62.85 BSWorn it_fieldhands_shirt 0
+62.88 BSWorn it_frostbloom_breastplate 0
+62.91 BSSwayCam 90 300 120 105
+63.81 BSWornStatus
+63.86 shot armour_hang_DarkElfWoman_knight_bare
+64.01 BSWorn it_frostbloom_breastplate 0
+64.04 BSWorn it_fieldhands_shirt 1
+64.09 BSSwayCam 90 300 120 105
+64.99 BSWornStatus
+65.04 shot armour_hang_DarkElfWoman_knight_ord2
+65.19 BSWorn it_fieldhands_shirt 0
+65.22 BSWorn it_frostbloom_breastplate 1
+65.27 BSSwayCam 90 300 120 105
+66.17 BSWornStatus
+66.22 shot armour_hang_DarkElfWoman_knight_uni3
+66.37 BSGear cl_mage 0
+66.67 BSWorn it_fieldhands_shirt 0
+66.70 BSWorn it_frostbloom_breastplate 0
+66.73 BSSwayCam 90 300 120 105
+67.63 shot armour_hang_DarkElfWoman_mage_bare
+67.78 BSWorn it_frostbloom_breastplate 0
+67.81 BSWorn it_fieldhands_shirt 1
+67.86 BSSwayCam 90 300 120 105
+68.76 shot armour_hang_DarkElfWoman_mage_ord2
+68.91 BSWorn it_fieldhands_shirt 0
+68.94 BSWorn it_frostbloom_breastplate 1
+68.99 BSSwayCam 90 300 120 105
+69.89 shot armour_hang_DarkElfWoman_mage_uni3
+70.04 BSGear cl_archer 0
+70.34 BSWorn it_fieldhands_shirt 0
+70.37 BSWorn it_frostbloom_breastplate 0
+70.40 BSSwayCam 150 300 120 105
+71.30 shot armour_hang_DarkElfWoman_archer_bare
+71.45 BSWorn it_frostbloom_breastplate 0
+71.48 BSWorn it_fieldhands_shirt 1
+71.53 BSSwayCam 150 300 120 105
+72.43 shot armour_hang_DarkElfWoman_archer_ord2
+72.58 BSWorn it_fieldhands_shirt 0
+72.61 BSWorn it_frostbloom_breastplate 1
+72.66 BSSwayCam 150 300 120 105
+73.56 shot armour_hang_DarkElfWoman_archer_uni3
+73.71 BSWorn it_frostbloom_breastplate 0
+# ---- OrcMan
+73.76 BSBody orc m
+74.36 BSWorn it_fieldhands_gloves 1
+74.41 BSWorn it_fieldhands_trousers 1
+74.46 BSWorn it_fieldhands_boots 1
+74.51 BSGear cl_knight 0
+74.81 BSWorn it_fieldhands_shirt 0
+74.84 BSWorn it_frostbloom_breastplate 0
+74.87 BSSwayCam 90 300 120 105
+75.77 BSWornStatus
+75.82 shot armour_hang_OrcMan_knight_bare
+75.97 BSWorn it_frostbloom_breastplate 0
+76.00 BSWorn it_fieldhands_shirt 1
+76.05 BSSwayCam 90 300 120 105
+76.95 BSWornStatus
+77.00 shot armour_hang_OrcMan_knight_ord2
+77.15 BSWorn it_fieldhands_shirt 0
+77.18 BSWorn it_frostbloom_breastplate 1
+77.23 BSSwayCam 90 300 120 105
+78.13 BSWornStatus
+78.18 shot armour_hang_OrcMan_knight_uni3
+78.33 BSGear cl_mage 0
+78.63 BSWorn it_fieldhands_shirt 0
+78.66 BSWorn it_frostbloom_breastplate 0
+78.69 BSSwayCam 90 300 120 105
+79.59 shot armour_hang_OrcMan_mage_bare
+79.74 BSWorn it_frostbloom_breastplate 0
+79.77 BSWorn it_fieldhands_shirt 1
+79.82 BSSwayCam 90 300 120 105
+80.72 shot armour_hang_OrcMan_mage_ord2
+80.87 BSWorn it_fieldhands_shirt 0
+80.90 BSWorn it_frostbloom_breastplate 1
+80.95 BSSwayCam 90 300 120 105
+81.85 shot armour_hang_OrcMan_mage_uni3
+82.00 BSGear cl_archer 0
+82.30 BSWorn it_fieldhands_shirt 0
+82.33 BSWorn it_frostbloom_breastplate 0
+82.36 BSSwayCam 150 300 120 105
+83.26 shot armour_hang_OrcMan_archer_bare
+83.41 BSWorn it_frostbloom_breastplate 0
+83.44 BSWorn it_fieldhands_shirt 1
+83.49 BSSwayCam 150 300 120 105
+84.39 shot armour_hang_OrcMan_archer_ord2
+84.54 BSWorn it_fieldhands_shirt 0
+84.57 BSWorn it_frostbloom_breastplate 1
+84.62 BSSwayCam 150 300 120 105
+85.52 shot armour_hang_OrcMan_archer_uni3
+85.67 BSWorn it_frostbloom_breastplate 0
+# ---- OrcWoman
+85.72 BSBody orc f
+86.32 BSWorn it_fieldhands_gloves 1
+86.37 BSWorn it_fieldhands_trousers 1
+86.42 BSWorn it_fieldhands_boots 1
+86.47 BSGear cl_knight 0
+86.77 BSWorn it_fieldhands_shirt 0
+86.80 BSWorn it_frostbloom_breastplate 0
+86.83 BSSwayCam 90 300 120 105
+87.73 BSWornStatus
+87.78 shot armour_hang_OrcWoman_knight_bare
+87.93 BSWorn it_frostbloom_breastplate 0
+87.96 BSWorn it_fieldhands_shirt 1
+88.01 BSSwayCam 90 300 120 105
+88.91 BSWornStatus
+88.96 shot armour_hang_OrcWoman_knight_ord2
+89.11 BSWorn it_fieldhands_shirt 0
+89.14 BSWorn it_frostbloom_breastplate 1
+89.19 BSSwayCam 90 300 120 105
+90.09 BSWornStatus
+90.14 shot armour_hang_OrcWoman_knight_uni3
+90.29 BSGear cl_mage 0
+90.59 BSWorn it_fieldhands_shirt 0
+90.62 BSWorn it_frostbloom_breastplate 0
+90.65 BSSwayCam 90 300 120 105
+91.55 shot armour_hang_OrcWoman_mage_bare
+91.70 BSWorn it_frostbloom_breastplate 0
+91.73 BSWorn it_fieldhands_shirt 1
+91.78 BSSwayCam 90 300 120 105
+92.68 shot armour_hang_OrcWoman_mage_ord2
+92.83 BSWorn it_fieldhands_shirt 0
+92.86 BSWorn it_frostbloom_breastplate 1
+92.91 BSSwayCam 90 300 120 105
+93.81 shot armour_hang_OrcWoman_mage_uni3
+93.96 BSGear cl_archer 0
+94.26 BSWorn it_fieldhands_shirt 0
+94.29 BSWorn it_frostbloom_breastplate 0
+94.32 BSSwayCam 150 300 120 105
+95.22 shot armour_hang_OrcWoman_archer_bare
+95.37 BSWorn it_frostbloom_breastplate 0
+95.40 BSWorn it_fieldhands_shirt 1
+95.45 BSSwayCam 150 300 120 105
+96.35 shot armour_hang_OrcWoman_archer_ord2
+96.50 BSWorn it_fieldhands_shirt 0
+96.53 BSWorn it_frostbloom_breastplate 1
+96.58 BSSwayCam 150 300 120 105
+97.48 shot armour_hang_OrcWoman_archer_uni3
+97.63 BSWorn it_frostbloom_breastplate 0
+# ---- DraconidMan
+97.68 BSBody draconid m
+98.28 BSWorn it_fieldhands_gloves 1
+98.33 BSWorn it_fieldhands_trousers 1
+98.38 BSWorn it_fieldhands_boots 1
+98.43 BSGear cl_knight 0
+98.73 BSWorn it_fieldhands_shirt 0
+98.76 BSWorn it_frostbloom_breastplate 0
+98.79 BSSwayCam 90 300 120 105
+99.69 BSWornStatus
+99.74 shot armour_hang_DraconidMan_knight_bare
+99.89 BSWorn it_frostbloom_breastplate 0
+99.92 BSWorn it_fieldhands_shirt 1
+99.97 BSSwayCam 90 300 120 105
+100.87 BSWornStatus
+100.92 shot armour_hang_DraconidMan_knight_ord2
+101.07 BSWorn it_fieldhands_shirt 0
+101.10 BSWorn it_frostbloom_breastplate 1
+101.15 BSSwayCam 90 300 120 105
+102.05 BSWornStatus
+102.10 shot armour_hang_DraconidMan_knight_uni3
+102.25 BSGear cl_mage 0
+102.55 BSWorn it_fieldhands_shirt 0
+102.58 BSWorn it_frostbloom_breastplate 0
+102.61 BSSwayCam 90 300 120 105
+103.51 shot armour_hang_DraconidMan_mage_bare
+103.66 BSWorn it_frostbloom_breastplate 0
+103.69 BSWorn it_fieldhands_shirt 1
+103.74 BSSwayCam 90 300 120 105
+104.64 shot armour_hang_DraconidMan_mage_ord2
+104.79 BSWorn it_fieldhands_shirt 0
+104.82 BSWorn it_frostbloom_breastplate 1
+104.87 BSSwayCam 90 300 120 105
+105.77 shot armour_hang_DraconidMan_mage_uni3
+105.92 BSGear cl_archer 0
+106.22 BSWorn it_fieldhands_shirt 0
+106.25 BSWorn it_frostbloom_breastplate 0
+106.28 BSSwayCam 150 300 120 105
+107.18 shot armour_hang_DraconidMan_archer_bare
+107.33 BSWorn it_frostbloom_breastplate 0
+107.36 BSWorn it_fieldhands_shirt 1
+107.41 BSSwayCam 150 300 120 105
+108.31 shot armour_hang_DraconidMan_archer_ord2
+108.46 BSWorn it_fieldhands_shirt 0
+108.49 BSWorn it_frostbloom_breastplate 1
+108.54 BSSwayCam 150 300 120 105
+109.44 shot armour_hang_DraconidMan_archer_uni3
+109.59 BSWorn it_frostbloom_breastplate 0
+# ---- DraconidWoman
+109.64 BSBody draconid f
+110.24 BSWorn it_fieldhands_gloves 1
+110.29 BSWorn it_fieldhands_trousers 1
+110.34 BSWorn it_fieldhands_boots 1
+110.39 BSGear cl_knight 0
+110.69 BSWorn it_fieldhands_shirt 0
+110.72 BSWorn it_frostbloom_breastplate 0
+110.75 BSSwayCam 90 300 120 105
+111.65 BSWornStatus
+111.70 shot armour_hang_DraconidWoman_knight_bare
+111.85 BSWorn it_frostbloom_breastplate 0
+111.88 BSWorn it_fieldhands_shirt 1
+111.93 BSSwayCam 90 300 120 105
+112.83 BSWornStatus
+112.88 shot armour_hang_DraconidWoman_knight_ord2
+113.03 BSWorn it_fieldhands_shirt 0
+113.06 BSWorn it_frostbloom_breastplate 1
+113.11 BSSwayCam 90 300 120 105
+114.01 BSWornStatus
+114.06 shot armour_hang_DraconidWoman_knight_uni3
+114.21 BSGear cl_mage 0
+114.51 BSWorn it_fieldhands_shirt 0
+114.54 BSWorn it_frostbloom_breastplate 0
+114.57 BSSwayCam 90 300 120 105
+115.47 shot armour_hang_DraconidWoman_mage_bare
+115.62 BSWorn it_frostbloom_breastplate 0
+115.65 BSWorn it_fieldhands_shirt 1
+115.70 BSSwayCam 90 300 120 105
+116.60 shot armour_hang_DraconidWoman_mage_ord2
+116.75 BSWorn it_fieldhands_shirt 0
+116.78 BSWorn it_frostbloom_breastplate 1
+116.83 BSSwayCam 90 300 120 105
+117.73 shot armour_hang_DraconidWoman_mage_uni3
+117.88 BSGear cl_archer 0
+118.18 BSWorn it_fieldhands_shirt 0
+118.21 BSWorn it_frostbloom_breastplate 0
+118.24 BSSwayCam 150 300 120 105
+119.14 shot armour_hang_DraconidWoman_archer_bare
+119.29 BSWorn it_frostbloom_breastplate 0
+119.32 BSWorn it_fieldhands_shirt 1
+119.37 BSSwayCam 150 300 120 105
+120.27 shot armour_hang_DraconidWoman_archer_ord2
+120.42 BSWorn it_fieldhands_shirt 0
+120.45 BSWorn it_frostbloom_breastplate 1
+120.50 BSSwayCam 150 300 120 105
+121.40 shot armour_hang_DraconidWoman_archer_uni3
+121.55 BSWorn it_frostbloom_breastplate 0
+# ---- WarPigMan
+121.60 BSBody warpig m
+122.20 BSWorn it_fieldhands_gloves 1
+122.25 BSWorn it_fieldhands_trousers 1
+122.30 BSWorn it_fieldhands_boots 1
+122.35 BSGear cl_knight 0
+122.65 BSWorn it_fieldhands_shirt 0
+122.68 BSWorn it_frostbloom_breastplate 0
+122.71 BSSwayCam 90 300 120 105
+123.61 BSWornStatus
+123.66 shot armour_hang_WarPigMan_knight_bare
+123.81 BSWorn it_frostbloom_breastplate 0
+123.84 BSWorn it_fieldhands_shirt 1
+123.89 BSSwayCam 90 300 120 105
+124.79 BSWornStatus
+124.84 shot armour_hang_WarPigMan_knight_ord2
+124.99 BSWorn it_fieldhands_shirt 0
+125.02 BSWorn it_frostbloom_breastplate 1
+125.07 BSSwayCam 90 300 120 105
+125.97 BSWornStatus
+126.02 shot armour_hang_WarPigMan_knight_uni3
+126.17 BSGear cl_mage 0
+126.47 BSWorn it_fieldhands_shirt 0
+126.50 BSWorn it_frostbloom_breastplate 0
+126.53 BSSwayCam 90 300 120 105
+127.43 shot armour_hang_WarPigMan_mage_bare
+127.58 BSWorn it_frostbloom_breastplate 0
+127.61 BSWorn it_fieldhands_shirt 1
+127.66 BSSwayCam 90 300 120 105
+128.56 shot armour_hang_WarPigMan_mage_ord2
+128.71 BSWorn it_fieldhands_shirt 0
+128.74 BSWorn it_frostbloom_breastplate 1
+128.79 BSSwayCam 90 300 120 105
+129.69 shot armour_hang_WarPigMan_mage_uni3
+129.84 BSGear cl_archer 0
+130.14 BSWorn it_fieldhands_shirt 0
+130.17 BSWorn it_frostbloom_breastplate 0
+130.20 BSSwayCam 150 300 120 105
+131.10 shot armour_hang_WarPigMan_archer_bare
+131.25 BSWorn it_frostbloom_breastplate 0
+131.28 BSWorn it_fieldhands_shirt 1
+131.33 BSSwayCam 150 300 120 105
+132.23 shot armour_hang_WarPigMan_archer_ord2
+132.38 BSWorn it_fieldhands_shirt 0
+132.41 BSWorn it_frostbloom_breastplate 1
+132.46 BSSwayCam 150 300 120 105
+133.36 shot armour_hang_WarPigMan_archer_uni3
+133.51 BSWorn it_frostbloom_breastplate 0
+# ---- WarPigWoman
+133.56 BSBody warpig f
+134.16 BSWorn it_fieldhands_gloves 1
+134.21 BSWorn it_fieldhands_trousers 1
+134.26 BSWorn it_fieldhands_boots 1
+134.31 BSGear cl_knight 0
+134.61 BSWorn it_fieldhands_shirt 0
+134.64 BSWorn it_frostbloom_breastplate 0
+134.67 BSSwayCam 90 300 120 105
+135.57 BSWornStatus
+135.62 shot armour_hang_WarPigWoman_knight_bare
+135.77 BSWorn it_frostbloom_breastplate 0
+135.80 BSWorn it_fieldhands_shirt 1
+135.85 BSSwayCam 90 300 120 105
+136.75 BSWornStatus
+136.80 shot armour_hang_WarPigWoman_knight_ord2
+136.95 BSWorn it_fieldhands_shirt 0
+136.98 BSWorn it_frostbloom_breastplate 1
+137.03 BSSwayCam 90 300 120 105
+137.93 BSWornStatus
+137.98 shot armour_hang_WarPigWoman_knight_uni3
+138.13 BSGear cl_mage 0
+138.43 BSWorn it_fieldhands_shirt 0
+138.46 BSWorn it_frostbloom_breastplate 0
+138.49 BSSwayCam 90 300 120 105
+139.39 shot armour_hang_WarPigWoman_mage_bare
+139.54 BSWorn it_frostbloom_breastplate 0
+139.57 BSWorn it_fieldhands_shirt 1
+139.62 BSSwayCam 90 300 120 105
+140.52 shot armour_hang_WarPigWoman_mage_ord2
+140.67 BSWorn it_fieldhands_shirt 0
+140.70 BSWorn it_frostbloom_breastplate 1
+140.75 BSSwayCam 90 300 120 105
+141.65 shot armour_hang_WarPigWoman_mage_uni3
+141.80 BSGear cl_archer 0
+142.10 BSWorn it_fieldhands_shirt 0
+142.13 BSWorn it_frostbloom_breastplate 0
+142.16 BSSwayCam 150 300 120 105
+143.06 shot armour_hang_WarPigWoman_archer_bare
+143.21 BSWorn it_frostbloom_breastplate 0
+143.24 BSWorn it_fieldhands_shirt 1
+143.29 BSSwayCam 150 300 120 105
+144.19 shot armour_hang_WarPigWoman_archer_ord2
+144.34 BSWorn it_fieldhands_shirt 0
+144.37 BSWorn it_frostbloom_breastplate 1
+144.42 BSSwayCam 150 300 120 105
+145.32 shot armour_hang_WarPigWoman_archer_uni3
+145.47 BSWorn it_frostbloom_breastplate 0
+145.52 BSGear class 0
+146.32 BSSwayCam 0 0 0 0
+146.72 quit

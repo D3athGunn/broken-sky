@@ -1,0 +1,7 @@
+# Online: the piece that leaves the hand in the death fall (pig-fall-003, lane gear). The SECOND client's script
+# (Vaenor, a War Pig man, archer): online_drop_a.txt says what the test is and drives this client (BSNetOther).
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+24.00 BSNetStartTogether 2
+27.00 quit

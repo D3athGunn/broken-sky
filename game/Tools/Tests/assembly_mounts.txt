@@ -1,0 +1,196 @@
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+# light_elf m on the RidingHorse
+1.30 BSTeleport 0 -2500 110 0
+1.40 BSBody light_elf m
+1.50 BSGear cl_knight 0
+1.80 BSMount RidingHorse
+5.00 BSWhere
+5.50 BSCombatWatch player 720 90 -6
+5.90 shot assembly_mounts_01_RidingHorse_light_elf_m_1_side
+6.40 BSCombatWatch player 720 0 -6
+6.80 shot assembly_mounts_01_RidingHorse_light_elf_m_2_behind
+7.10 BSDismount
+8.70 BSWhere
+# light_elf f on the WhiteStag
+9.30 BSTeleport 0 -2500 110 0
+9.40 BSBody light_elf f
+9.50 BSGear cl_knight 0
+9.80 BSMount WhiteStag
+13.00 BSWhere
+13.50 BSCombatWatch player 720 90 -6
+13.90 shot assembly_mounts_02_WhiteStag_light_elf_f_1_side
+14.40 BSCombatWatch player 720 0 -6
+14.80 shot assembly_mounts_02_WhiteStag_light_elf_f_2_behind
+15.10 BSDismount
+16.70 BSWhere
+# human m on the WarBoar
+17.30 BSTeleport 0 -2500 110 0
+17.40 BSBody human m
+17.50 BSGear cl_knight 0
+17.80 BSMount WarBoar
+21.00 BSWhere
+21.50 BSCombatWatch player 720 90 -6
+21.90 shot assembly_mounts_03_WarBoar_human_m_1_side
+22.40 BSCombatWatch player 720 0 -6
+22.80 shot assembly_mounts_03_WarBoar_human_m_2_behind
+23.10 BSDismount
+24.70 BSWhere
+# human f on the Wyrmling
+25.30 BSTeleport 0 -2500 110 0
+25.40 BSBody human f
+25.50 BSGear cl_knight 0
+25.80 BSMount Wyrmling
+29.00 BSWhere
+29.50 BSCombatWatch player 720 90 -6
+29.90 shot assembly_mounts_04_Wyrmling_human_f_1_side
+30.40 BSCombatWatch player 720 0 -6
+30.80 shot assembly_mounts_04_Wyrmling_human_f_2_behind
+31.10 BSDismount
+32.70 BSWhere
+# orc m on the DuskLizard
+33.30 BSTeleport 0 -2500 110 0
+33.40 BSBody orc m
+33.50 BSGear cl_knight 0
+33.80 BSMount DuskLizard
+37.00 BSWhere
+37.50 BSCombatWatch player 720 90 -6
+37.90 shot assembly_mounts_05_DuskLizard_orc_m_1_side
+38.40 BSCombatWatch player 720 0 -6
+38.80 shot assembly_mounts_05_DuskLizard_orc_m_2_behind
+39.10 BSDismount
+40.70 BSWhere
+# orc f on the RiftStrider
+41.30 BSTeleport 0 -2500 110 0
+41.40 BSBody orc f
+41.50 BSGear cl_knight 0
+41.80 BSMount RiftStrider
+45.00 BSWhere
+45.50 BSCombatWatch player 720 90 -6
+45.90 shot assembly_mounts_06_RiftStrider_orc_f_1_side
+46.40 BSCombatWatch player 720 0 -6
+46.80 shot assembly_mounts_06_RiftStrider_orc_f_2_behind
+47.10 BSDismount
+48.70 BSWhere
+# dark_elf m on the RidingHorse
+49.30 BSTeleport 0 -2500 110 0
+49.40 BSBody dark_elf m
+49.50 BSGear cl_knight 0
+49.80 BSMount RidingHorse
+53.00 BSWhere
+53.50 BSCombatWatch player 720 90 -6
+53.90 shot assembly_mounts_07_RidingHorse_dark_elf_m_1_side
+54.40 BSCombatWatch player 720 0 -6
+54.80 shot assembly_mounts_07_RidingHorse_dark_elf_m_2_behind
+55.10 BSDismount
+56.70 BSWhere
+# dark_elf f on the WhiteStag
+57.30 BSTeleport 0 -2500 110 0
+57.40 BSBody dark_elf f
+57.50 BSGear cl_knight 0
+57.80 BSMount WhiteStag
+61.00 BSWhere
+61.50 BSCombatWatch player 720 90 -6
+61.90 shot assembly_mounts_08_WhiteStag_dark_elf_f_1_side
+62.40 BSCombatWatch player 720 0 -6
+62.80 shot assembly_mounts_08_WhiteStag_dark_elf_f_2_behind
+63.10 BSDismount
+64.70 BSWhere
+# draconid m on the WarBoar
+65.30 BSTeleport 0 -2500 110 0
+65.40 BSBody draconid m
+65.50 BSGear cl_knight 0
+65.80 BSMount WarBoar
+69.00 BSWhere
+69.50 BSCombatWatch player 720 90 -6
+69.90 shot assembly_mounts_09_WarBoar_draconid_m_1_side
+70.40 BSCombatWatch player 720 0 -6
+70.80 shot assembly_mounts_09_WarBoar_draconid_m_2_behind
+71.10 BSDismount
+72.70 BSWhere
+# draconid f on the Wyrmling
+73.30 BSTeleport 0 -2500 110 0
+73.40 BSBody draconid f
+73.50 BSGear cl_knight 0
+73.80 BSMount Wyrmling
+77.00 BSWhere
+77.50 BSCombatWatch player 720 90 -6
+77.90 shot assembly_mounts_10_Wyrmling_draconid_f_1_side
+78.40 BSCombatWatch player 720 0 -6
+78.80 shot assembly_mounts_10_Wyrmling_draconid_f_2_behind
+79.10 BSDismount
+80.70 BSWhere
+# draconid m on the RidingHorse
+81.30 BSTeleport 0 -2500 110 0
+81.40 BSBody draconid m
+81.50 BSGear it_watchmans_sword 0
+81.80 BSMount RidingHorse
+85.00 BSWhere
+85.50 BSCombatWatch player 720 0 -6
+85.90 shot assembly_mounts_11_RidingHorse_draconid_m_tail_on_saddle_2_behind
+86.40 BSCombatWatch player 720 90 -6
+86.80 shot assembly_mounts_11_RidingHorse_draconid_m_tail_on_saddle_1_side
+87.10 BSDismount
+88.70 BSWhere
+# draconid f on the WhiteStag
+89.30 BSTeleport 0 -2500 110 0
+89.40 BSBody draconid f
+89.50 BSGear it_watchmans_sword 0
+89.80 BSMount WhiteStag
+93.00 BSWhere
+93.50 BSCombatWatch player 720 0 -6
+93.90 shot assembly_mounts_12_WhiteStag_draconid_f_tail_on_saddle_2_behind
+94.40 BSCombatWatch player 720 90 -6
+94.80 shot assembly_mounts_12_WhiteStag_draconid_f_tail_on_saddle_1_side
+95.10 BSDismount
+96.70 BSWhere
+# draconid m on the WarBoar
+97.30 BSTeleport 0 -2500 110 0
+97.40 BSBody draconid m
+97.50 BSGear it_watchmans_sword 0
+97.80 BSMount WarBoar
+101.00 BSWhere
+101.50 BSCombatWatch player 720 0 -6
+101.90 shot assembly_mounts_13_WarBoar_draconid_m_tail_on_saddle_2_behind
+102.40 BSCombatWatch player 720 90 -6
+102.80 shot assembly_mounts_13_WarBoar_draconid_m_tail_on_saddle_1_side
+103.10 BSDismount
+104.70 BSWhere
+# draconid f on the Wyrmling
+105.30 BSTeleport 0 -2500 110 0
+105.40 BSBody draconid f
+105.50 BSGear it_watchmans_sword 0
+105.80 BSMount Wyrmling
+109.00 BSWhere
+109.50 BSCombatWatch player 720 0 -6
+109.90 shot assembly_mounts_14_Wyrmling_draconid_f_tail_on_saddle_2_behind
+110.40 BSCombatWatch player 720 90 -6
+110.80 shot assembly_mounts_14_Wyrmling_draconid_f_tail_on_saddle_1_side
+111.10 BSDismount
+112.70 BSWhere
+# draconid m on the DuskLizard
+113.30 BSTeleport 0 -2500 110 0
+113.40 BSBody draconid m
+113.50 BSGear it_watchmans_sword 0
+113.80 BSMount DuskLizard
+117.00 BSWhere
+117.50 BSCombatWatch player 720 0 -6
+117.90 shot assembly_mounts_15_DuskLizard_draconid_m_tail_on_saddle_2_behind
+118.40 BSCombatWatch player 720 90 -6
+118.80 shot assembly_mounts_15_DuskLizard_draconid_m_tail_on_saddle_1_side
+119.10 BSDismount
+120.70 BSWhere
+# draconid f on the RiftStrider
+121.30 BSTeleport 0 -2500 110 0
+121.40 BSBody draconid f
+121.50 BSGear it_watchmans_sword 0
+121.80 BSMount RiftStrider
+125.00 BSWhere
+125.50 BSCombatWatch player 720 0 -6
+125.90 shot assembly_mounts_16_RiftStrider_draconid_f_tail_on_saddle_2_behind
+126.40 BSCombatWatch player 720 90 -6
+126.80 shot assembly_mounts_16_RiftStrider_draconid_f_tail_on_saddle_1_side
+127.10 BSDismount
+128.70 BSWhere
+129.70 quit

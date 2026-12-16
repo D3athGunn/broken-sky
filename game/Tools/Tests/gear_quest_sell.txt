@@ -1,0 +1,110 @@
+# Read: every BSBagExpect line ends in yes and every BSVendorSell in Done; no Error line.
+# Run: python Tools/run_batch.py --name gear_quest_sell --test gear_quest_sell --timeout 300 --keep 'BSBagExpect|BSVendorSell|rror'
+1.00 BSTeleport 3000 -3000 100 180
+1.50 BSCombatClass cl_knight
+# A test's hero starts with an empty purse.
+2.00 BSBagExpect silver 0
+# Vinewrought Sabre: price 36, a trader gives 18
+2.50 BSBagGive it_vinewrought_sabre 1
+2.60 BSBagExpect sells.it_vinewrought_sabre 18
+2.70 BSVendorSell npc_quillane it_vinewrought_sabre 1 Done
+2.80 BSBagExpect count.it_vinewrought_sabre 0
+2.80 BSBagExpect silver 18
+# Frostbloom Staff: price 264, a trader gives 132
+3.00 BSBagGive it_frostbloom_staff 1
+3.10 BSBagExpect sells.it_frostbloom_staff 132
+3.20 BSVendorSell npc_quillane it_frostbloom_staff 1 Done
+3.30 BSBagExpect count.it_frostbloom_staff 0
+3.30 BSBagExpect silver 150
+# Spiralwind Staff: price 216, a trader gives 108
+3.50 BSBagGive it_spiralwind_staff 1
+3.60 BSBagExpect sells.it_spiralwind_staff 108
+3.70 BSVendorSell npc_quillane it_spiralwind_staff 1 Done
+3.80 BSBagExpect count.it_spiralwind_staff 0
+3.80 BSBagExpect silver 258
+# Gilded Lion Blade: price 120, a trader gives 60
+4.00 BSBagGive it_gilded_lion_blade 1
+4.10 BSBagExpect sells.it_gilded_lion_blade 60
+4.20 BSVendorSell npc_quillane it_gilded_lion_blade 1 Done
+4.30 BSBagExpect count.it_gilded_lion_blade 0
+4.30 BSBagExpect silver 318
+# Whitestag Bow: price 120, a trader gives 60
+4.50 BSBagGive it_whitestag_bow 1
+4.60 BSBagExpect sells.it_whitestag_bow 60
+4.70 BSVendorSell npc_quillane it_whitestag_bow 1 Done
+4.80 BSBagExpect count.it_whitestag_bow 0
+4.80 BSBagExpect silver 378
+# Hummingbird Daggers: price 120, a trader gives 60
+5.00 BSBagGive it_hummingbird_daggers 1
+5.10 BSBagExpect sells.it_hummingbird_daggers 60
+5.20 BSVendorSell npc_quillane it_hummingbird_daggers 1 Done
+5.30 BSBagExpect count.it_hummingbird_daggers 0
+5.30 BSBagExpect silver 438
+# Hourglass Lyre Staff: price 240, a trader gives 120
+5.50 BSBagGive it_hourglass_lyre_staff 1
+5.60 BSBagExpect sells.it_hourglass_lyre_staff 120
+5.70 BSVendorSell npc_quillane it_hourglass_lyre_staff 1 Done
+5.80 BSBagExpect count.it_hourglass_lyre_staff 0
+5.80 BSBagExpect silver 558
+# Thorned Eclipse Staff: price 324, a trader gives 162
+6.00 BSBagGive it_thorned_eclipse_staff 1
+6.10 BSBagExpect sells.it_thorned_eclipse_staff 162
+6.20 BSVendorSell npc_quillane it_thorned_eclipse_staff 1 Done
+6.30 BSBagExpect count.it_thorned_eclipse_staff 0
+6.30 BSBagExpect silver 720
+# Emberwing Blade: price 108, a trader gives 54
+6.50 BSBagGive it_emberwing_blade 1
+6.60 BSBagExpect sells.it_emberwing_blade 54
+6.70 BSVendorSell npc_quillane it_emberwing_blade 1 Done
+6.80 BSBagExpect count.it_emberwing_blade 0
+6.80 BSBagExpect silver 774
+# Shardglass Bow: price 96, a trader gives 48
+7.00 BSBagGive it_shardglass_bow 1
+7.10 BSBagExpect sells.it_shardglass_bow 48
+7.20 BSVendorSell npc_quillane it_shardglass_bow 1 Done
+7.30 BSBagExpect count.it_shardglass_bow 0
+7.30 BSBagExpect silver 822
+# Emberwing Knives: price 102, a trader gives 51
+7.50 BSBagGive it_emberwing_knives 1
+7.60 BSBagExpect sells.it_emberwing_knives 51
+7.70 BSVendorSell npc_quillane it_emberwing_knives 1 Done
+7.80 BSBagExpect count.it_emberwing_knives 0
+7.80 BSBagExpect silver 873
+# Dawnsun Staff: price 96, a trader gives 48
+8.00 BSBagGive it_dawnsun_staff 1
+8.10 BSBagExpect sells.it_dawnsun_staff 48
+8.20 BSVendorSell npc_quillane it_dawnsun_staff 1 Done
+8.30 BSBagExpect count.it_dawnsun_staff 0
+8.30 BSBagExpect silver 921
+# Cradled Orb Staff: price 120, a trader gives 60
+8.50 BSBagGive it_cradled_orb_staff 1
+8.60 BSBagExpect sells.it_cradled_orb_staff 60
+8.70 BSVendorSell npc_quillane it_cradled_orb_staff 1 Done
+8.80 BSBagExpect count.it_cradled_orb_staff 0
+8.80 BSBagExpect silver 981
+# Tuskring Shield: price 40, a trader gives 20
+9.00 BSBagGive it_tuskring_shield 1
+9.10 BSBagExpect sells.it_tuskring_shield 20
+9.20 BSVendorSell npc_quillane it_tuskring_shield 1 Done
+9.30 BSBagExpect count.it_tuskring_shield 0
+9.30 BSBagExpect silver 1001
+# Nightvane Shield: price 48, a trader gives 24
+9.50 BSBagGive it_nightvane_shield 1
+9.60 BSBagExpect sells.it_nightvane_shield 24
+9.70 BSVendorSell npc_quillane it_nightvane_shield 1 Done
+9.80 BSBagExpect count.it_nightvane_shield 0
+9.80 BSBagExpect silver 1025
+# Shattered Sky Shield: price 100, a trader gives 50
+10.00 BSBagGive it_shattered_sky_shield 1
+10.10 BSBagExpect sells.it_shattered_sky_shield 50
+10.20 BSVendorSell npc_quillane it_shattered_sky_shield 1 Done
+10.30 BSBagExpect count.it_shattered_sky_shield 0
+10.30 BSBagExpect silver 1075
+# Eaglewall Shield: price 104, a trader gives 52
+10.50 BSBagGive it_eaglewall_shield 1
+10.60 BSBagExpect sells.it_eaglewall_shield 52
+10.70 BSVendorSell npc_quillane it_eaglewall_shield 1 Done
+10.80 BSBagExpect count.it_eaglewall_shield 0
+10.80 BSBagExpect silver 1127
+# 13 weapons and 4 shields: 1127 silver in all.
+11.00 quit

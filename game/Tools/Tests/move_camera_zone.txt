@@ -1,0 +1,108 @@
+# people: the left button looks (his face, standing and seated), a right click still uses a thing (the bench: he sits)
+0.5 BSCamLog 1
+1.0 BSQuestLog 1
+3.0 BSQuestSeatGoto bench_1 200
+3.2 BSCamWheel 2
+3.4 BSWhere
+
+# 1. Standing before the bench: a left drag of 180 degrees, he keeps his heading, the camera looks at his face.
+4.0 BSCamMark
+4.1 BSCamPress left
+4.3 BSCamDrag 180 0 1.0
+5.7 BSCamExpect press world
+5.7 BSCamExpect heading_kept 1
+5.7 BSCamExpect offset_near 180 8
+5.8 shot cam_zone_01_face_at_the_fountain
+6.2 BSCamRelease left
+6.4 BSCamMark
+9.5 BSCamExpect heading_kept 1
+9.5 BSCamExpect camera_kept 1
+
+# 2. The camera back to behind his shoulder, the bench in the picture; a right click on it seats him, and the click
+#    has not turned him to the camera.
+9.7 BSCamPress left
+9.9 BSCamDrag -150 0 0.8
+10.9 BSCamRelease left
+11.1 BSCamMark
+11.2 BSCamPressSeat right bench_1_a
+11.3 BSCamRelease right
+11.6 BSCamExpect press world
+11.6 BSCamExpect steered 0
+15.4 BSQuestExpectSeated bench_1
+15.5 shot cam_zone_02_right_click_seated_him
+#    Seated, the camera goes round him (from before him to behind him) and he stays as he sat.
+15.7 BSCamPress left
+15.9 BSCamDrag 150 0 0.8
+16.9 BSQuestExpectSeated bench_1
+16.9 BSCamExpect offset_near 0 10
+17.0 shot cam_zone_03_seated_from_behind
+17.3 BSCamRelease left
+17.5 BSDrive 1 0 0 0.3
+19.4 BSQuestExpectSeated none
+#    Back to the spot before the bench, his back to it, the square's people before him, the camera behind him.
+19.45 BSTeleport -138542 51232 1295 90
+19.5 BSCamBehind -12
+
+# 3. A left click selects the body under the pointer; a drag that begins on it selects nothing.
+19.6 BSCamUntarget
+19.7 BSCamExpect target none
+19.8 BSCamPressBody left
+19.9 BSCamRelease left
+20.3 BSCamExpect target any
+20.4 shot cam_zone_04_click_selects
+20.6 BSCamUntarget
+20.8 BSCamPressBody left
+20.9 BSCamDrag 40 0 0.4
+21.6 BSCamRelease left
+22.0 BSCamExpect target none
+22.1 BSCamPress left
+22.2 BSCamDrag -40 0 0.3
+22.8 BSCamRelease left
+
+# 4. He runs (away from the bench), the camera at his side: he runs on his own way.
+22.9 BSCamBehind -12
+23.0 BSCamMark
+23.1 BSDrive 1 0 0 1.6
+23.3 BSCamPress left
+23.5 BSCamDrag 90 0 0.5
+24.3 BSCamExpect offset_near 90 8
+24.3 BSCamExpect runs_own_way 4
+24.4 shot cam_zone_05_side_running
+24.8 BSCamRelease left
+25.4 BSWhere
+
+#    A name plate: a click on it selects its unit; a drag that begins on it turns the camera and selects nothing.
+25.6 BSCamUntarget
+25.8 BSCamPressPlate left
+25.9 BSCamRelease left
+26.3 BSCamExpect press world
+26.3 BSCamExpect target any
+26.5 BSCamUntarget
+26.6 BSCamMark
+26.7 BSCamPressPlate left
+26.8 BSCamDrag 40 0 0.4
+27.5 BSCamExpect camera_moved 35
+27.6 BSCamRelease left
+28.0 BSCamExpect target none
+
+# 5. On the horse: the left drag to his face; the right button wheels the horse to the camera's heading at its rate.
+29 BSMount
+30.9 BSCamBehind -10
+31 BSCamMark
+31.1 BSCamPress left
+31.3 BSCamDrag 180 0 1.0
+32.7 BSCamExpect heading_kept 1
+32.7 BSCamExpect offset_near 180 8
+32.8 shot cam_zone_06_saddle_face
+33.2 BSCamRelease left
+33.4 BSCamMark
+33.5 BSCamPress right
+35.4 BSCamExpect steered 1
+35.4 BSCamExpect steer_seconds 0.9 1.7
+35.4 BSCamExpect steer_rate_own 3
+35.4 BSCamExpect peak_turn_under 240
+35.4 BSCamExpect heading_at_camera 3
+35.5 BSCamRelease right
+36 BSDismount
+37.6 BSCamStatus
+38 quit

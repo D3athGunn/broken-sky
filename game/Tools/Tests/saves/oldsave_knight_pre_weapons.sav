@@ -1,0 +1,108 @@
+BSSAVE 1 0ee008f4 1671
+{
+	"game": "World of Oldcraft: The Broken Sky",
+	"saved_utc": "2026-12-03T12:23:49.627Z",
+	"why": "the action bar changed",
+	"summary":
+	{
+		"name": "Saelis",
+		"race": "light_elf",
+		"female": false,
+		"class": "cl_knight",
+		"level": 4,
+		"place": "The Riftway",
+		"level_name": "/Game/BrokenSky/Maps/L_Dev",
+		"seconds_played": 11
+	},
+	"sections":
+	{
+		"hero":
+		{
+			"version": 1,
+			"data":
+			{
+				"name": "Saelis",
+				"race": "light_elf",
+				"female": false,
+				"class": "cl_knight",
+				"level": 4,
+				"guild": "",
+				"level_name": "/Game/BrokenSky/Maps/L_Dev",
+				"x": 0,
+				"y": 0,
+				"z": 2,
+				"yaw": 0,
+				"place": "The Riftway",
+				"placed_by": "where he stands",
+				"seconds_played": 11
+			}
+		},
+		"combat":
+		{
+			"version": 1,
+			"data":
+			{
+				"xp": 0,
+				"health": 1,
+				"learned": [
+					"sk_ringing_blow",
+					"sk_stand_fast"
+				],
+				"silver": 0,
+				"bag_slots": 20,
+				"bag": [
+					{
+						"slot": 0,
+						"item": "it_minor_mending_draught",
+						"count": 2
+					}
+				],
+				"waiting": [],
+				"worn":
+				{
+					"main_hand": "it_millwrights_blade",
+					"off_hand": "it_roadwardens_shield"
+				}
+			}
+		},
+		"ui_help":
+		{
+			"version": 1,
+			"data":
+			{
+				"seen": []
+			}
+		},
+		"actionbar":
+		{
+			"version": 1,
+			"data":
+			{
+				"custom": false
+			}
+		},
+		"quests":
+		{
+			"version": 2,
+			"data":
+			{
+				"quests": [],
+				"order": [],
+				"titles": [],
+				"unlocks": [],
+				"used": [],
+				"used_by":
+				{
+				},
+				"mount": ""
+			}
+		},
+		"test":
+		{
+			"version": 1,
+			"data":
+			{
+			}
+		}
+	}
+}

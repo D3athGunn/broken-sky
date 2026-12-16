@@ -1,0 +1,18 @@
+# FBSWorldSignals::ShownMeshChanged (Source/BrokenSky/Core/BSWorldSignals.h); the lanterns' lights look at the zone again
+# Read: the BSLanterns line before the lamp is lit says "SM_SkystepsLamp_Lit 0", the line after it "SM_SkystepsLamp_Lit 1"
+0.5   BSAIClear
+0.6   BSUIShow all 0
+0.7   ShowFlag.LightFunctions 0
+0.8   BSGraphicsPreset 3
+1.0   BSQuestStart Q_lamps_on_the_skysteps
+2.0   BSQuestGoto ob_skysteps_lamp 1 260 0
+4.0   BSDev time dusk
+7.0   BSLanterns 0
+7.2   BSLanternsExpect shining:SM_SkystepsLamp_Lit 0
+7.5   shot lanterns_quest_lamp_1_dark
+8.0   BSQuestUseAt ob_skysteps_lamp 1
+8.5   BSLanterns 0
+10.0  shot lanterns_quest_lamp_2_lit
+10.5  BSLanternsExpect shining:SM_SkystepsLamp_Lit 1
+11.0  BSDev time own
+12.0  quit

@@ -1,0 +1,82 @@
+# Online: the admin panel's endless stamina on the server (devpanel-001; lane online, 9 Dec 2026). The FIRST client's
+# script (Saelis).
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_stamina
+# In two windows only: a gallop is Shift held, and a client without a window takes no key (BSGallopKey: "the player's
+# keys show Shift up"), so with -Headless no gallop begins and the test fails (run st167: only the switch's way to the
+# server and back can be seen there).
+# The game's only stamina is a mount's gallop charge (BSMountSettings: a gallop spends it over GallopSeconds 10, and it
+# fills over GallopRecoverSeconds 10). In online play the server keeps its own count and ends a gallop when that is spent.
+# The panel's switch (BSDev stamina 1, the Hero page's button) sits on his own mount component; his client tells the
+# server (UBSNetHeroComponent::ServerGallopEndless), which keeps its count full where test tools are allowed, and says so
+# back. Only then does his client keep its own bar full (UBSMountComponent::SetGallopEndlessFromServer).
+# 1. The switch on, on foot: the server counts it taken (dev.stamina_on), nothing refused. On a riding horse he gallops
+#    in a circle on the open grass east of the Split Rock (the panel's own test's place) for 25 s, two and a half times
+#    a charge: his client's charge is full all the way, the server's own count is full after 24 s of it (its guard line,
+#    gallop_charge_pct, and gallop_endless=1), he still gallops, and all three machines see him galloping at the end
+#    (the server's count would have ended it after 10 s). One gallop taken by the server in all.
+# 2. The switch off: the server's count drains again (about half after 5 s of gallop, gallop_endless=0), the gallop
+#    ends by itself in about 10 s, before Shift is let go, and all three machines see it end.
+# The refusal (a server without test tools) is checked by refuse_tests.ps1, which asks for it too.
+# What a pass needs: run_online.ps1's PASS. With windows, look at the pictures: the full bar after 25 s of gallop, and
+# the bar spent with the switch off.
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+3.1 BSNetPeopleWait stamina_bodies_a
+3.2 BSNetStartTogether 2
+4.0 BSNetPlace -91000 -2500 ground 0
+4.2 BSNetPlaceOther -84000 1500 ground 180
+5.0 BSLook 0 -12
+6.0 BSDev stamina 1
+7.0 BSDevExpect stamina 1
+7.5 BSNetRequests s_on dev.stamina_on_Saelis=1 dev.stamina_off_Saelis=0 dev.stamina_refused_Saelis=0
+8.0 BSMount RidingHorse
+11.0 BSNetSee s_on_horse who=Saelis riding=1 mount=RidingHorse gallop=0
+11.2 BSGallopLog 1
+11.3 BSGallopExpect charge 0.99 1.01
+11.5 BSDrive 1 0 0.124 1
+12.0 BSGallopKey down
+12.0 BSDrive 1 0 0.248 25.5
+12.8 BSNetSee s_galloping who=Saelis riding=1 gallop=1
+17.0 BSGallopExpect charge 0.99 1.01
+17.1 BSGallopExpect state galloping 0
+24.0 BSGallopExpect charge 0.99 1.01
+24.1 BSGallopExpect state galloping 0
+31.0 BSGallopExpect charge 0.99 1.01
+31.1 BSGallopExpect state galloping 0
+36.0 BSNetGuard s_full who=Saelis gallop_charge_pct_over=98 gallop_endless=1
+36.3 BSNetSee s_still_galloping who=Saelis riding=1 gallop=1
+36.4 BSGallopExpect charge 0.99 1.01
+36.5 BSGallopStatus endless_25s
+36.6 BSWhere
+36.8 BSNetShot online_stamina_01_full_after_25s
+37.0 BSGallopKey up
+37.5 BSDrive 1 0 0.124 2
+38.0 BSGallopExpect state ready 0
+38.1 BSGallopExpect lasted 24.0 26.0
+38.2 BSGallopExpect charge 0.99 1.01
+40.0 BSNetSee s_gallop_stopped who=Saelis riding=1 gallop=0
+40.2 BSNetRequests s_one_gallop mount.gallop_taken_Saelis=1 dev.stamina_refused_Saelis=0
+# 2. Off: a gallop spends its charge as before.
+41.0 BSDev stamina 0
+41.5 BSDevExpect stamina 0
+42.0 BSNetRequests s_off dev.stamina_on_Saelis=1 dev.stamina_off_Saelis=1 dev.stamina_refused_Saelis=0
+42.5 BSGallopExpect charge 0.99 1.01
+# (Shift is let go about half a second after the charge is spent and before it is back at the floor: with Shift held, a
+# spent gallop begins again by itself at the floor, a tenth of a charge, a second later. The gallop must have ended
+# before the key is let go: recovering at 53.4, and a gallop the switch still kept going would last 10.6 s, over 10.3.)
+43.0 BSGallopKey down
+43.0 BSDrive 1 0 0.248 12
+43.8 BSNetSee s_galloping_off who=Saelis riding=1 gallop=1
+48.0 BSGallopExpect state galloping 0
+48.1 BSGallopExpect charge 0.40 0.60
+48.2 BSNetGuard s_half who=Saelis gallop_charge_pct_over=35 gallop_charge_pct_under=65 gallop_endless=0
+53.3 BSNetShot online_stamina_02_spent_switch_off
+53.4 BSGallopExpect state recovering 0
+53.5 BSGallopExpect charge 0.0 0.08
+53.6 BSGallopKey up
+53.7 BSGallopExpect lasted 9.0 10.3
+53.8 BSGallopStatus spent_off
+55.0 BSNetSee s_spent who=Saelis riding=1 gallop=0
+57.5 BSNetRequests s_two_gallops mount.gallop_taken_Saelis=2 dev.stamina_refused_Saelis=0
+58.0 BSNetStartTogether 2
+59.0 quit

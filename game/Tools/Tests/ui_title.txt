@@ -1,0 +1,56 @@
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/ui_title.txt -Width 1920 -Height 1080 -Extra '-BSTitle'
+#! -Extra -BSTitle
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+2.0 BSUIState
+2.4 shot ui_title_01_title
+# New hero: the page with the ten bodies, the five classes and the name.
+3.2 BSUIClick title.login 0.5 0.194
+4.2 BSUIState
+4.4 shot ui_title_02_new_hero
+# An orc woman (the fourth race, the second row), an Archer (the second class), and a name typed in.
+5.2 BSUIClick create.panel 0.575 0.2337
+5.8 BSUIClick create.panel 0.5 0.448
+6.4 BSUIType Ilyra
+7.4 BSUIState
+7.6 shot ui_title_03_orc_archer
+# Enter the world by its button.
+8.4 BSUIClick select.enter 0.5 0.5
+9.4 BSUIState
+9.6 shot ui_title_04_first_hero_in_the_world
+10.4 BSUIKey C
+11.3 shot ui_title_05_first_hero_character
+12.1 BSUIKey C
+# The title again, and a second hero: a draconid man, a Mender. A name that will not do is refused first.
+12.5 BSUITitle 1
+12.7 BSUIKey Enter
+# The cross in the window's corner goes back to the title; Enter opens the page again.
+12.9 BSUIClick create.panel 0.941 0.031
+13.0 BSUIState
+13.1 BSUIKey Enter
+13.7 BSUIClick create.panel 0.725 0.147
+14.2 BSUIClick create.panel 0.5 0.578
+14.6 BSUIType X
+14.9 BSUIKey Enter
+15.5 BSUIState
+15.7 shot ui_title_06_name_too_short
+16.4 BSUIKey BackSpace
+16.6 BSUIType Corin
+17.4 BSUIState
+17.6 shot ui_title_07_draconid_mender
+18.4 BSUIKey Enter
+19.4 BSUIState
+19.6 shot ui_title_08_second_hero_in_the_world
+20.4 BSUIKey C
+21.3 shot ui_title_09_second_hero_character
+22.1 BSUIKey C
+# The settings from the title go back to the title, not to the menu.
+22.5 BSUITitle 1
+23.1 BSUIClick title.login 0.5 0.586
+24.0 BSUIState
+24.2 shot ui_title_10_settings_over_the_title
+25.0 BSUIKey Escape
+25.6 BSUIState
+26.0 BSUITitle 0
+26.6 BSUIState
+27.0 quit

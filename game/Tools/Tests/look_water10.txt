@@ -1,0 +1,50 @@
+# Slow water and its banks, round 10 of the look, part 2: the river above the Great Fall, the Falls Bridge, the mill stream. Written by Tools/Look/make_look10_water_files.py; no checks: the pictures are the result (Saved/Tests/<name>_*.png).
+# Run: cp Tools/Look/tests/look_water10*.txt Tools/Tests/ ; python Tools/run_batch.py --name water10 --test look_water10 --zone --timeout 600 --keep "^BSPerf|^BSWhere"
+# One BSPerf line, at the boom from the east bank.
+# 01_the_boom_from_the_east_bank: the village's stop 14 of job 13: a flat pale band then; now the boom's logs part the water
+6.0  BSTeleport 76245 -13554 16819 134
+9.4  BSLook 134.0 -7.0
+13.0  BSWhere
+13.4  shot look_water10_01_the_boom_from_the_east_bank
+14.0  BSPerf 5
+# 02_the_booms_board: the village's stop 13: the bank and its waterline on the right
+20.0  BSTeleport 75786 -13235 16777 71
+23.4  BSLook 71.0 0.0
+27.0  BSWhere
+27.4  shot look_water10_02_the_booms_board
+# 03_a_swimmer_at_the_boom: the village's stop 15, from the water
+28.0  BSTeleport 74400 -13387 16578 86
+31.4  BSLook 86.0 1.0
+35.0  BSWhere
+35.4  shot look_water10_03_a_swimmer_at_the_boom
+# 04_the_shallows_from_the_bank: looking down at the bank: the wet edge, the bed through the shallows, the fringe that comes and goes, deep water beyond
+36.0  BSTeleport 75595 -14771 16791 172
+39.4  BSLook 171.7 -28.0
+43.0  BSWhere
+43.4  shot look_water10_04_the_shallows_from_the_bank
+# 05_the_lip_above_the_great_fall: the broken line of white water where the river goes over
+44.0  BSTeleport 76195 -10734 16770 142
+47.4  BSLook 142.1 -8.0
+51.0  BSWhere
+51.4  shot look_water10_05_the_lip_above_the_great_fall
+# 06_the_falls_bridge_piers: the piers in the water: a bow wave, a wake; the old ford's riffles under the middle arch
+52.0  BSTeleport 74389 -34599 16878 -131
+55.4  BSLook -130.8 -6.0
+59.0  BSWhere
+59.4  shot look_water10_06_the_falls_bridge_piers
+# 07_the_river_from_the_falls_bridge: from the deck, downstream: 270 m of slow river to the boom and the lip; the far water against the sky
+60.0  BSTeleport 72727 -36709 17573 86
+63.4  BSLook 86.2 -10.0
+67.0  BSWhere
+67.4  shot look_water10_07_the_river_from_the_falls_bridge
+# 08_the_mill_streams_bridge: the photo lane's still 05: the stream under the small bridge, from the water
+68.0  BSTeleport -133099 51298 1181 48
+71.4  BSLook 47.8 -4.0
+75.0  BSWhere
+75.4  shot look_water10_08_the_mill_streams_bridge
+# 09_the_pool_under_the_great_fall: part 1's stop 03 again: the boil and the rings are the stream's own material and must be as part 1 left them
+76.0  BSTeleport 68081 -3319 -8983 -46
+79.4  BSLook -45.8 4.0
+83.0  BSWhere
+83.4  shot look_water10_09_the_pool_under_the_great_fall
+84.5  quit

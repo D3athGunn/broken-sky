@@ -1,0 +1,6 @@
+# These small, path-independent FBX examples are distributed with the guide.
+# All other FBX models follow the repository LFS rule.
+characters/hero-anim/export/A_Hero_Glide*.fbx -filter -diff -merge -text
+characters/hero-anim/export/A_Hero_Swim*.fbx -filter -diff -merge -text
+mounts/*/anim/export/*.fbx -filter -diff -merge -text
+mounts/driftstone/export/SK_Driftstone.fbx -filter -diff -merge -text

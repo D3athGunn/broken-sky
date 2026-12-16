@@ -1,0 +1,61 @@
+# What is about to happen and what is in reach: a boar's Tusk Rush as a warning on the target's frame and on
+# its name plate (the way of combat_rush.txt, with the boar as the target); the F prompt over the action bar
+# beside a person and beside a thing; the hint at the pointer; and the choice of a mount at the paddock gate
+# (the way of quests_things.txt): six rows since the Rift Strider came into the stable on 20 Nov, all of them in
+# the stable; the sixth is taken, then the White Stag.
+# About 40 seconds of game time; pictures are Saved/Tests/ui_reach_*.png.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/ui_reach.txt -Width 1920 -Height 1080
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSCombatLog 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 215 -24
+1.6 BSCombatClass cl_knight
+# A furrow boar 15 m ahead, taken as the target; walking up to it brings its rush on. The tell lasts 0.8 s
+# and begins 1.4 to 1.8 s into the walk: three looks across it.
+2.0 BSCombatSpawn cr_furrow_boar 1500 0
+2.6 BSCombatTargetNearest cr_furrow_boar 3000
+3.0 BSDrive 1 0 0 1.6
+4.55 BSUIState
+4.7 shot ui_reach_01_tell_a
+4.85 BSUIState
+5.0 shot ui_reach_01_tell_b
+5.15 BSUIState
+5.3 shot ui_reach_01_tell_c
+6.4 BSCombatStatus
+6.6 BSCombatClear
+6.7 BSCombatEscape
+6.8 BSCombatHealth 125
+# Beside a person: F would talk to her; the pointer on her says what a right click would do.
+7.2 BSNpcStart dawnglade
+7.4 BSNpcClass cl_knight
+7.6 BSNpcGoto hegga 280
+9.0 BSUIState
+9.2 shot ui_reach_02_prompt_person
+9.9 BSUIHover screen 0.5 0.40
+10.9 BSUIState
+11.1 shot ui_reach_03_hint_at_the_pointer
+11.6 BSUIHover off 0 0
+# The paddock gate: a thing a quest wants. F opens the choice of a mount.
+12.0 BSNpcStartAt dawnglade -111000 43000 0 0 0.6
+12.4 BSQuestStart a_mount_of_your_own
+12.6 BSQuestCount a_mount_of_your_own o1 4
+13.0 BSQuestGoto ob_paddock_gate 1 150
+14.4 BSUIState
+14.6 shot ui_reach_04_prompt_thing
+15.4 BSUIKey F
+16.4 BSUIState
+16.6 shot ui_reach_05_mount_choice
+# Six rows, 60 design pixels apart from 128 in a window 620 high: their middles are at 0.252, 0.348, 0.445, 0.542,
+# 0.639 and 0.735 of its height. The sixth, the Rift Strider, is taken: the window closes.
+17.5 BSUIClick mount 0.5 0.735
+18.1 BSQuestExpectMount RiftStrider
+18.3 shot ui_reach_06_the_sixth_row_taken
+# The choice is made once: the gate is no thing to use any more, and F there talks to Oswin, who reminds the hero
+# of the lap. Escape closes his window.
+18.8 BSQuestUse
+19.6 BSUIState
+19.8 shot ui_reach_07_oswin_after_the_choice
+20.6 BSUIKey Escape
+21.2 BSUIState
+21.6 quit

@@ -1,0 +1,591 @@
+# The sweep (light-007, step 4) at squeeze. Round the forge and one lantern of each kind, the hero standing a little beyond the
+# light's reach, the camera turned through six yaws; at each: two pictures 0.3 s apart with every light on, then one
+# with point lights and Niagara off. The clouds' shadows are off, so nothing but the lights changes.
+# By day at the forge and two lantern places (the lanterns are off by day), at dusk everywhere.
+# python Tools/Light/fire_sweep.py run <build> l7_sweep_squeeze
+0.3    BSUIScale 1.0
+0.5    BSUIShow all 0
+0.8    BSCombatClass cl_knight
+0.9    BSBody human m cl_knight
+1.2    BSAIClear
+1.4    BSGraphicsPreset 3
+1.7    fx.EnableNiagaraLightRendering
+1.8    r.Streaming.PoolSize
+1.9    r.Shadow.Virtual.MaxPhysicalPages
+2.0    r.LumenScene.SurfaceCache.AtlasSize
+2.1    D3D12.ResidencyDebugBudgetMB
+2.2    r.Streaming.PoolSize 150
+2.3    r.Shadow.Virtual.MaxPhysicalPages 1024
+2.4    r.LumenScene.SurfaceCache.AtlasSize 1024
+2.5    D3D12.ResidencyDebugBudgetMB 2200
+2.6    r.Streaming.PoolSize
+2.7    r.Shadow.Virtual.MaxPhysicalPages
+2.8    r.LumenScene.SurfaceCache.AtlasSize
+2.9    D3D12.ResidencyDebugBudgetMB
+3.1    ShowFlag.LightFunctions 0
+3.6    BSDev time own
+4.0    BSDev goto -139850 56374 0
+8.5    BSWhere
+8.6    BSLanterns 0
+8.9    BSLook 0 -12
+9.7    shot l7w_day_forge_y000_a
+10.0   shot l7w_day_forge_y000_b
+10.2   ShowFlag.PointLights 0
+10.3   ShowFlag.Niagara 0
+11.8   shot l7w_day_forge_y000_off
+12.0   ShowFlag.Niagara 2
+12.1   ShowFlag.PointLights 2
+12.4   BSLook 60 -12
+13.2   shot l7w_day_forge_y060_a
+13.5   shot l7w_day_forge_y060_b
+13.7   ShowFlag.PointLights 0
+13.8   ShowFlag.Niagara 0
+15.3   shot l7w_day_forge_y060_off
+15.5   ShowFlag.Niagara 2
+15.6   ShowFlag.PointLights 2
+15.9   BSLook 120 -12
+16.7   shot l7w_day_forge_y120_a
+17.0   shot l7w_day_forge_y120_b
+17.2   ShowFlag.PointLights 0
+17.3   ShowFlag.Niagara 0
+18.8   shot l7w_day_forge_y120_off
+19.0   ShowFlag.Niagara 2
+19.1   ShowFlag.PointLights 2
+19.4   BSLook 180 -12
+20.2   shot l7w_day_forge_y180_a
+20.5   shot l7w_day_forge_y180_b
+20.7   ShowFlag.PointLights 0
+20.8   ShowFlag.Niagara 0
+22.3   shot l7w_day_forge_y180_off
+22.5   ShowFlag.Niagara 2
+22.6   ShowFlag.PointLights 2
+22.9   BSLook 240 -12
+23.7   shot l7w_day_forge_y240_a
+24.0   shot l7w_day_forge_y240_b
+24.2   ShowFlag.PointLights 0
+24.3   ShowFlag.Niagara 0
+25.8   shot l7w_day_forge_y240_off
+26.0   ShowFlag.Niagara 2
+26.1   ShowFlag.PointLights 2
+26.4   BSLook 300 -12
+27.2   shot l7w_day_forge_y300_a
+27.5   shot l7w_day_forge_y300_b
+27.7   ShowFlag.PointLights 0
+27.8   ShowFlag.Niagara 0
+29.3   shot l7w_day_forge_y300_off
+29.5   ShowFlag.Niagara 2
+29.6   ShowFlag.PointLights 2
+30.0   BSDev goto -136600 52800 0
+34.5   BSWhere
+34.6   BSLanterns 0
+34.9   BSLook 0 -12
+35.7   shot l7w_day_square_lamp_y000_a
+36.0   shot l7w_day_square_lamp_y000_b
+36.2   ShowFlag.PointLights 0
+36.3   ShowFlag.Niagara 0
+37.8   shot l7w_day_square_lamp_y000_off
+38.0   ShowFlag.Niagara 2
+38.1   ShowFlag.PointLights 2
+38.4   BSLook 60 -12
+39.2   shot l7w_day_square_lamp_y060_a
+39.5   shot l7w_day_square_lamp_y060_b
+39.7   ShowFlag.PointLights 0
+39.8   ShowFlag.Niagara 0
+41.3   shot l7w_day_square_lamp_y060_off
+41.5   ShowFlag.Niagara 2
+41.6   ShowFlag.PointLights 2
+41.9   BSLook 120 -12
+42.7   shot l7w_day_square_lamp_y120_a
+43.0   shot l7w_day_square_lamp_y120_b
+43.2   ShowFlag.PointLights 0
+43.3   ShowFlag.Niagara 0
+44.8   shot l7w_day_square_lamp_y120_off
+45.0   ShowFlag.Niagara 2
+45.1   ShowFlag.PointLights 2
+45.4   BSLook 180 -12
+46.2   shot l7w_day_square_lamp_y180_a
+46.5   shot l7w_day_square_lamp_y180_b
+46.7   ShowFlag.PointLights 0
+46.8   ShowFlag.Niagara 0
+48.3   shot l7w_day_square_lamp_y180_off
+48.5   ShowFlag.Niagara 2
+48.6   ShowFlag.PointLights 2
+48.9   BSLook 240 -12
+49.7   shot l7w_day_square_lamp_y240_a
+50.0   shot l7w_day_square_lamp_y240_b
+50.2   ShowFlag.PointLights 0
+50.3   ShowFlag.Niagara 0
+51.8   shot l7w_day_square_lamp_y240_off
+52.0   ShowFlag.Niagara 2
+52.1   ShowFlag.PointLights 2
+52.4   BSLook 300 -12
+53.2   shot l7w_day_square_lamp_y300_a
+53.5   shot l7w_day_square_lamp_y300_b
+53.7   ShowFlag.PointLights 0
+53.8   ShowFlag.Niagara 0
+55.3   shot l7w_day_square_lamp_y300_off
+55.5   ShowFlag.Niagara 2
+55.6   ShowFlag.PointLights 2
+56.0   BSDev goto 88300 -37600 0 top 17700
+67.0   BSWhere
+67.1   BSLanterns 0
+67.4   BSLook 0 -12
+68.2   shot l7w_day_highcrown_court_y000_a
+68.5   shot l7w_day_highcrown_court_y000_b
+68.7   ShowFlag.PointLights 0
+68.8   ShowFlag.Niagara 0
+70.3   shot l7w_day_highcrown_court_y000_off
+70.5   ShowFlag.Niagara 2
+70.6   ShowFlag.PointLights 2
+70.9   BSLook 60 -12
+71.7   shot l7w_day_highcrown_court_y060_a
+72.0   shot l7w_day_highcrown_court_y060_b
+72.2   ShowFlag.PointLights 0
+72.3   ShowFlag.Niagara 0
+73.8   shot l7w_day_highcrown_court_y060_off
+74.0   ShowFlag.Niagara 2
+74.1   ShowFlag.PointLights 2
+74.4   BSLook 120 -12
+75.2   shot l7w_day_highcrown_court_y120_a
+75.5   shot l7w_day_highcrown_court_y120_b
+75.7   ShowFlag.PointLights 0
+75.8   ShowFlag.Niagara 0
+77.3   shot l7w_day_highcrown_court_y120_off
+77.5   ShowFlag.Niagara 2
+77.6   ShowFlag.PointLights 2
+77.9   BSLook 180 -12
+78.7   shot l7w_day_highcrown_court_y180_a
+79.0   shot l7w_day_highcrown_court_y180_b
+79.2   ShowFlag.PointLights 0
+79.3   ShowFlag.Niagara 0
+80.8   shot l7w_day_highcrown_court_y180_off
+81.0   ShowFlag.Niagara 2
+81.1   ShowFlag.PointLights 2
+81.4   BSLook 240 -12
+82.2   shot l7w_day_highcrown_court_y240_a
+82.5   shot l7w_day_highcrown_court_y240_b
+82.7   ShowFlag.PointLights 0
+82.8   ShowFlag.Niagara 0
+84.3   shot l7w_day_highcrown_court_y240_off
+84.5   ShowFlag.Niagara 2
+84.6   ShowFlag.PointLights 2
+84.9   BSLook 300 -12
+85.7   shot l7w_day_highcrown_court_y300_a
+86.0   shot l7w_day_highcrown_court_y300_b
+86.2   ShowFlag.PointLights 0
+86.3   ShowFlag.Niagara 0
+87.8   shot l7w_day_highcrown_court_y300_off
+88.0   ShowFlag.Niagara 2
+88.1   ShowFlag.PointLights 2
+88.6   BSDev time dusk
+89.0   BSDev goto -139850 56374 0
+93.5   BSWhere
+93.6   BSLanterns 0
+93.9   BSLook 0 -12
+94.7   shot l7w_dusk_forge_y000_a
+95.0   shot l7w_dusk_forge_y000_b
+95.2   ShowFlag.PointLights 0
+95.3   ShowFlag.Niagara 0
+96.8   shot l7w_dusk_forge_y000_off
+97.0   ShowFlag.Niagara 2
+97.1   ShowFlag.PointLights 2
+97.4   BSLook 60 -12
+98.2   shot l7w_dusk_forge_y060_a
+98.5   shot l7w_dusk_forge_y060_b
+98.7   ShowFlag.PointLights 0
+98.8   ShowFlag.Niagara 0
+100.3  shot l7w_dusk_forge_y060_off
+100.5  ShowFlag.Niagara 2
+100.6  ShowFlag.PointLights 2
+100.9  BSLook 120 -12
+101.7  shot l7w_dusk_forge_y120_a
+102.0  shot l7w_dusk_forge_y120_b
+102.2  ShowFlag.PointLights 0
+102.3  ShowFlag.Niagara 0
+103.8  shot l7w_dusk_forge_y120_off
+104.0  ShowFlag.Niagara 2
+104.1  ShowFlag.PointLights 2
+104.4  BSLook 180 -12
+105.2  shot l7w_dusk_forge_y180_a
+105.5  shot l7w_dusk_forge_y180_b
+105.7  ShowFlag.PointLights 0
+105.8  ShowFlag.Niagara 0
+107.3  shot l7w_dusk_forge_y180_off
+107.5  ShowFlag.Niagara 2
+107.6  ShowFlag.PointLights 2
+107.9  BSLook 240 -12
+108.7  shot l7w_dusk_forge_y240_a
+109.0  shot l7w_dusk_forge_y240_b
+109.2  ShowFlag.PointLights 0
+109.3  ShowFlag.Niagara 0
+110.8  shot l7w_dusk_forge_y240_off
+111.0  ShowFlag.Niagara 2
+111.1  ShowFlag.PointLights 2
+111.4  BSLook 300 -12
+112.2  shot l7w_dusk_forge_y300_a
+112.5  shot l7w_dusk_forge_y300_b
+112.7  ShowFlag.PointLights 0
+112.8  ShowFlag.Niagara 0
+114.3  shot l7w_dusk_forge_y300_off
+114.5  ShowFlag.Niagara 2
+114.6  ShowFlag.PointLights 2
+115.0  BSDev goto -136600 52800 0
+119.5  BSWhere
+119.6  BSLanterns 0
+119.9  BSLook 0 -12
+120.7  shot l7w_dusk_square_lamp_y000_a
+121.0  shot l7w_dusk_square_lamp_y000_b
+121.2  ShowFlag.PointLights 0
+121.3  ShowFlag.Niagara 0
+122.8  shot l7w_dusk_square_lamp_y000_off
+123.0  ShowFlag.Niagara 2
+123.1  ShowFlag.PointLights 2
+123.4  BSLook 60 -12
+124.2  shot l7w_dusk_square_lamp_y060_a
+124.5  shot l7w_dusk_square_lamp_y060_b
+124.7  ShowFlag.PointLights 0
+124.8  ShowFlag.Niagara 0
+126.3  shot l7w_dusk_square_lamp_y060_off
+126.5  ShowFlag.Niagara 2
+126.6  ShowFlag.PointLights 2
+126.9  BSLook 120 -12
+127.7  shot l7w_dusk_square_lamp_y120_a
+128.0  shot l7w_dusk_square_lamp_y120_b
+128.2  ShowFlag.PointLights 0
+128.3  ShowFlag.Niagara 0
+129.8  shot l7w_dusk_square_lamp_y120_off
+130.0  ShowFlag.Niagara 2
+130.1  ShowFlag.PointLights 2
+130.4  BSLook 180 -12
+131.2  shot l7w_dusk_square_lamp_y180_a
+131.5  shot l7w_dusk_square_lamp_y180_b
+131.7  ShowFlag.PointLights 0
+131.8  ShowFlag.Niagara 0
+133.3  shot l7w_dusk_square_lamp_y180_off
+133.5  ShowFlag.Niagara 2
+133.6  ShowFlag.PointLights 2
+133.9  BSLook 240 -12
+134.7  shot l7w_dusk_square_lamp_y240_a
+135.0  shot l7w_dusk_square_lamp_y240_b
+135.2  ShowFlag.PointLights 0
+135.3  ShowFlag.Niagara 0
+136.8  shot l7w_dusk_square_lamp_y240_off
+137.0  ShowFlag.Niagara 2
+137.1  ShowFlag.PointLights 2
+137.4  BSLook 300 -12
+138.2  shot l7w_dusk_square_lamp_y300_a
+138.5  shot l7w_dusk_square_lamp_y300_b
+138.7  ShowFlag.PointLights 0
+138.8  ShowFlag.Niagara 0
+140.3  shot l7w_dusk_square_lamp_y300_off
+140.5  ShowFlag.Niagara 2
+140.6  ShowFlag.PointLights 2
+141.0  BSDev goto -141000 48100 0
+145.5  BSWhere
+145.6  BSLanterns 0
+145.9  BSLook 0 -12
+146.7  shot l7w_dusk_ground_lantern_y000_a
+147.0  shot l7w_dusk_ground_lantern_y000_b
+147.2  ShowFlag.PointLights 0
+147.3  ShowFlag.Niagara 0
+148.8  shot l7w_dusk_ground_lantern_y000_off
+149.0  ShowFlag.Niagara 2
+149.1  ShowFlag.PointLights 2
+149.4  BSLook 60 -12
+150.2  shot l7w_dusk_ground_lantern_y060_a
+150.5  shot l7w_dusk_ground_lantern_y060_b
+150.7  ShowFlag.PointLights 0
+150.8  ShowFlag.Niagara 0
+152.3  shot l7w_dusk_ground_lantern_y060_off
+152.5  ShowFlag.Niagara 2
+152.6  ShowFlag.PointLights 2
+152.9  BSLook 120 -12
+153.7  shot l7w_dusk_ground_lantern_y120_a
+154.0  shot l7w_dusk_ground_lantern_y120_b
+154.2  ShowFlag.PointLights 0
+154.3  ShowFlag.Niagara 0
+155.8  shot l7w_dusk_ground_lantern_y120_off
+156.0  ShowFlag.Niagara 2
+156.1  ShowFlag.PointLights 2
+156.4  BSLook 180 -12
+157.2  shot l7w_dusk_ground_lantern_y180_a
+157.5  shot l7w_dusk_ground_lantern_y180_b
+157.7  ShowFlag.PointLights 0
+157.8  ShowFlag.Niagara 0
+159.3  shot l7w_dusk_ground_lantern_y180_off
+159.5  ShowFlag.Niagara 2
+159.6  ShowFlag.PointLights 2
+159.9  BSLook 240 -12
+160.7  shot l7w_dusk_ground_lantern_y240_a
+161.0  shot l7w_dusk_ground_lantern_y240_b
+161.2  ShowFlag.PointLights 0
+161.3  ShowFlag.Niagara 0
+162.8  shot l7w_dusk_ground_lantern_y240_off
+163.0  ShowFlag.Niagara 2
+163.1  ShowFlag.PointLights 2
+163.4  BSLook 300 -12
+164.2  shot l7w_dusk_ground_lantern_y300_a
+164.5  shot l7w_dusk_ground_lantern_y300_b
+164.7  ShowFlag.PointLights 0
+164.8  ShowFlag.Niagara 0
+166.3  shot l7w_dusk_ground_lantern_y300_off
+166.5  ShowFlag.Niagara 2
+166.6  ShowFlag.PointLights 2
+167.0  BSDev goto -152200 57000 0
+171.5  BSWhere
+171.6  BSLanterns 0
+171.9  BSLook 0 -12
+172.7  shot l7w_dusk_valley_gate_y000_a
+173.0  shot l7w_dusk_valley_gate_y000_b
+173.2  ShowFlag.PointLights 0
+173.3  ShowFlag.Niagara 0
+174.8  shot l7w_dusk_valley_gate_y000_off
+175.0  ShowFlag.Niagara 2
+175.1  ShowFlag.PointLights 2
+175.4  BSLook 60 -12
+176.2  shot l7w_dusk_valley_gate_y060_a
+176.5  shot l7w_dusk_valley_gate_y060_b
+176.7  ShowFlag.PointLights 0
+176.8  ShowFlag.Niagara 0
+178.3  shot l7w_dusk_valley_gate_y060_off
+178.5  ShowFlag.Niagara 2
+178.6  ShowFlag.PointLights 2
+178.9  BSLook 120 -12
+179.7  shot l7w_dusk_valley_gate_y120_a
+180.0  shot l7w_dusk_valley_gate_y120_b
+180.2  ShowFlag.PointLights 0
+180.3  ShowFlag.Niagara 0
+181.8  shot l7w_dusk_valley_gate_y120_off
+182.0  ShowFlag.Niagara 2
+182.1  ShowFlag.PointLights 2
+182.4  BSLook 180 -12
+183.2  shot l7w_dusk_valley_gate_y180_a
+183.5  shot l7w_dusk_valley_gate_y180_b
+183.7  ShowFlag.PointLights 0
+183.8  ShowFlag.Niagara 0
+185.3  shot l7w_dusk_valley_gate_y180_off
+185.5  ShowFlag.Niagara 2
+185.6  ShowFlag.PointLights 2
+185.9  BSLook 240 -12
+186.7  shot l7w_dusk_valley_gate_y240_a
+187.0  shot l7w_dusk_valley_gate_y240_b
+187.2  ShowFlag.PointLights 0
+187.3  ShowFlag.Niagara 0
+188.8  shot l7w_dusk_valley_gate_y240_off
+189.0  ShowFlag.Niagara 2
+189.1  ShowFlag.PointLights 2
+189.4  BSLook 300 -12
+190.2  shot l7w_dusk_valley_gate_y300_a
+190.5  shot l7w_dusk_valley_gate_y300_b
+190.7  ShowFlag.PointLights 0
+190.8  ShowFlag.Niagara 0
+192.3  shot l7w_dusk_valley_gate_y300_off
+192.5  ShowFlag.Niagara 2
+192.6  ShowFlag.PointLights 2
+193.0  BSDev goto -125300 50300 0
+197.5  BSWhere
+197.6  BSLanterns 0
+197.9  BSLook 0 -12
+198.7  shot l7w_dusk_riftway_gate_y000_a
+199.0  shot l7w_dusk_riftway_gate_y000_b
+199.2  ShowFlag.PointLights 0
+199.3  ShowFlag.Niagara 0
+200.8  shot l7w_dusk_riftway_gate_y000_off
+201.0  ShowFlag.Niagara 2
+201.1  ShowFlag.PointLights 2
+201.4  BSLook 60 -12
+202.2  shot l7w_dusk_riftway_gate_y060_a
+202.5  shot l7w_dusk_riftway_gate_y060_b
+202.7  ShowFlag.PointLights 0
+202.8  ShowFlag.Niagara 0
+204.3  shot l7w_dusk_riftway_gate_y060_off
+204.5  ShowFlag.Niagara 2
+204.6  ShowFlag.PointLights 2
+204.9  BSLook 120 -12
+205.7  shot l7w_dusk_riftway_gate_y120_a
+206.0  shot l7w_dusk_riftway_gate_y120_b
+206.2  ShowFlag.PointLights 0
+206.3  ShowFlag.Niagara 0
+207.8  shot l7w_dusk_riftway_gate_y120_off
+208.0  ShowFlag.Niagara 2
+208.1  ShowFlag.PointLights 2
+208.4  BSLook 180 -12
+209.2  shot l7w_dusk_riftway_gate_y180_a
+209.5  shot l7w_dusk_riftway_gate_y180_b
+209.7  ShowFlag.PointLights 0
+209.8  ShowFlag.Niagara 0
+211.3  shot l7w_dusk_riftway_gate_y180_off
+211.5  ShowFlag.Niagara 2
+211.6  ShowFlag.PointLights 2
+211.9  BSLook 240 -12
+212.7  shot l7w_dusk_riftway_gate_y240_a
+213.0  shot l7w_dusk_riftway_gate_y240_b
+213.2  ShowFlag.PointLights 0
+213.3  ShowFlag.Niagara 0
+214.8  shot l7w_dusk_riftway_gate_y240_off
+215.0  ShowFlag.Niagara 2
+215.1  ShowFlag.PointLights 2
+215.4  BSLook 300 -12
+216.2  shot l7w_dusk_riftway_gate_y300_a
+216.5  shot l7w_dusk_riftway_gate_y300_b
+216.7  ShowFlag.PointLights 0
+216.8  ShowFlag.Niagara 0
+218.3  shot l7w_dusk_riftway_gate_y300_off
+218.5  ShowFlag.Niagara 2
+218.6  ShowFlag.PointLights 2
+219.0  BSDev goto -123000 48400 0
+223.5  BSWhere
+223.6  BSLanterns 0
+223.9  BSLook 0 -12
+224.7  shot l7w_dusk_stable_y000_a
+225.0  shot l7w_dusk_stable_y000_b
+225.2  ShowFlag.PointLights 0
+225.3  ShowFlag.Niagara 0
+226.8  shot l7w_dusk_stable_y000_off
+227.0  ShowFlag.Niagara 2
+227.1  ShowFlag.PointLights 2
+227.4  BSLook 60 -12
+228.2  shot l7w_dusk_stable_y060_a
+228.5  shot l7w_dusk_stable_y060_b
+228.7  ShowFlag.PointLights 0
+228.8  ShowFlag.Niagara 0
+230.3  shot l7w_dusk_stable_y060_off
+230.5  ShowFlag.Niagara 2
+230.6  ShowFlag.PointLights 2
+230.9  BSLook 120 -12
+231.7  shot l7w_dusk_stable_y120_a
+232.0  shot l7w_dusk_stable_y120_b
+232.2  ShowFlag.PointLights 0
+232.3  ShowFlag.Niagara 0
+233.8  shot l7w_dusk_stable_y120_off
+234.0  ShowFlag.Niagara 2
+234.1  ShowFlag.PointLights 2
+234.4  BSLook 180 -12
+235.2  shot l7w_dusk_stable_y180_a
+235.5  shot l7w_dusk_stable_y180_b
+235.7  ShowFlag.PointLights 0
+235.8  ShowFlag.Niagara 0
+237.3  shot l7w_dusk_stable_y180_off
+237.5  ShowFlag.Niagara 2
+237.6  ShowFlag.PointLights 2
+237.9  BSLook 240 -12
+238.7  shot l7w_dusk_stable_y240_a
+239.0  shot l7w_dusk_stable_y240_b
+239.2  ShowFlag.PointLights 0
+239.3  ShowFlag.Niagara 0
+240.8  shot l7w_dusk_stable_y240_off
+241.0  ShowFlag.Niagara 2
+241.1  ShowFlag.PointLights 2
+241.4  BSLook 300 -12
+242.2  shot l7w_dusk_stable_y300_a
+242.5  shot l7w_dusk_stable_y300_b
+242.7  ShowFlag.PointLights 0
+242.8  ShowFlag.Niagara 0
+244.3  shot l7w_dusk_stable_y300_off
+244.5  ShowFlag.Niagara 2
+244.6  ShowFlag.PointLights 2
+245.0  BSDev goto 10900 -55900 0
+256.0  BSWhere
+256.1  BSLanterns 0
+256.4  BSLook 0 -12
+257.2  shot l7w_dusk_sheafton_lamp_y000_a
+257.5  shot l7w_dusk_sheafton_lamp_y000_b
+257.7  ShowFlag.PointLights 0
+257.8  ShowFlag.Niagara 0
+259.3  shot l7w_dusk_sheafton_lamp_y000_off
+259.5  ShowFlag.Niagara 2
+259.6  ShowFlag.PointLights 2
+259.9  BSLook 60 -12
+260.7  shot l7w_dusk_sheafton_lamp_y060_a
+261.0  shot l7w_dusk_sheafton_lamp_y060_b
+261.2  ShowFlag.PointLights 0
+261.3  ShowFlag.Niagara 0
+262.8  shot l7w_dusk_sheafton_lamp_y060_off
+263.0  ShowFlag.Niagara 2
+263.1  ShowFlag.PointLights 2
+263.4  BSLook 120 -12
+264.2  shot l7w_dusk_sheafton_lamp_y120_a
+264.5  shot l7w_dusk_sheafton_lamp_y120_b
+264.7  ShowFlag.PointLights 0
+264.8  ShowFlag.Niagara 0
+266.3  shot l7w_dusk_sheafton_lamp_y120_off
+266.5  ShowFlag.Niagara 2
+266.6  ShowFlag.PointLights 2
+266.9  BSLook 180 -12
+267.7  shot l7w_dusk_sheafton_lamp_y180_a
+268.0  shot l7w_dusk_sheafton_lamp_y180_b
+268.2  ShowFlag.PointLights 0
+268.3  ShowFlag.Niagara 0
+269.8  shot l7w_dusk_sheafton_lamp_y180_off
+270.0  ShowFlag.Niagara 2
+270.1  ShowFlag.PointLights 2
+270.4  BSLook 240 -12
+271.2  shot l7w_dusk_sheafton_lamp_y240_a
+271.5  shot l7w_dusk_sheafton_lamp_y240_b
+271.7  ShowFlag.PointLights 0
+271.8  ShowFlag.Niagara 0
+273.3  shot l7w_dusk_sheafton_lamp_y240_off
+273.5  ShowFlag.Niagara 2
+273.6  ShowFlag.PointLights 2
+273.9  BSLook 300 -12
+274.7  shot l7w_dusk_sheafton_lamp_y300_a
+275.0  shot l7w_dusk_sheafton_lamp_y300_b
+275.2  ShowFlag.PointLights 0
+275.3  ShowFlag.Niagara 0
+276.8  shot l7w_dusk_sheafton_lamp_y300_off
+277.0  ShowFlag.Niagara 2
+277.1  ShowFlag.PointLights 2
+277.5  BSDev goto 88300 -37600 0 top 17700
+288.5  BSWhere
+288.6  BSLanterns 0
+288.9  BSLook 0 -12
+289.7  shot l7w_dusk_highcrown_court_y000_a
+290.0  shot l7w_dusk_highcrown_court_y000_b
+290.2  ShowFlag.PointLights 0
+290.3  ShowFlag.Niagara 0
+291.8  shot l7w_dusk_highcrown_court_y000_off
+292.0  ShowFlag.Niagara 2
+292.1  ShowFlag.PointLights 2
+292.4  BSLook 60 -12
+293.2  shot l7w_dusk_highcrown_court_y060_a
+293.5  shot l7w_dusk_highcrown_court_y060_b
+293.7  ShowFlag.PointLights 0
+293.8  ShowFlag.Niagara 0
+295.3  shot l7w_dusk_highcrown_court_y060_off
+295.5  ShowFlag.Niagara 2
+295.6  ShowFlag.PointLights 2
+295.9  BSLook 120 -12
+296.7  shot l7w_dusk_highcrown_court_y120_a
+297.0  shot l7w_dusk_highcrown_court_y120_b
+297.2  ShowFlag.PointLights 0
+297.3  ShowFlag.Niagara 0
+298.8  shot l7w_dusk_highcrown_court_y120_off
+299.0  ShowFlag.Niagara 2
+299.1  ShowFlag.PointLights 2
+299.4  BSLook 180 -12
+300.2  shot l7w_dusk_highcrown_court_y180_a
+300.5  shot l7w_dusk_highcrown_court_y180_b
+300.7  ShowFlag.PointLights 0
+300.8  ShowFlag.Niagara 0
+302.3  shot l7w_dusk_highcrown_court_y180_off
+302.5  ShowFlag.Niagara 2
+302.6  ShowFlag.PointLights 2
+302.9  BSLook 240 -12
+303.7  shot l7w_dusk_highcrown_court_y240_a
+304.0  shot l7w_dusk_highcrown_court_y240_b
+304.2  ShowFlag.PointLights 0
+304.3  ShowFlag.Niagara 0
+305.8  shot l7w_dusk_highcrown_court_y240_off
+306.0  ShowFlag.Niagara 2
+306.1  ShowFlag.PointLights 2
+306.4  BSLook 300 -12
+307.2  shot l7w_dusk_highcrown_court_y300_a
+307.5  shot l7w_dusk_highcrown_court_y300_b
+307.7  ShowFlag.PointLights 0
+307.8  ShowFlag.Niagara 0
+309.3  shot l7w_dusk_highcrown_court_y300_off
+309.5  ShowFlag.Niagara 2
+309.6  ShowFlag.PointLights 2
+309.9  BSDev time own
+310.9  BSLight
+311.4  quit

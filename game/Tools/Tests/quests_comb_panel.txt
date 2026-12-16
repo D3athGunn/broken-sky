@@ -1,0 +1,375 @@
+1.2 BSUIScale 1.0
+1.4 BSNpcLog 1
+1.6 BSQuestLog 1
+1.8 BSCombatLog 1
+2.2 BSAIZoom -2
+# ---- 1. the_reeves_welcome: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+3.2 BSQuestReset
+3.5 BSQuestFresh
+3.8 BSQuestStart furrows_and_tusks
+4.1 BSQuestCount furrows_and_tusks o1 2
+4.6 BSDev quest q_the_reeves_welcome key
+13.6 BSQuestExpect the_reeves_welcome active
+13.8 BSQuestExpectShown the_reeves_welcome active
+14.0 BSQuestExpect furrows_and_tusks active
+14.2 BSQuestExpectCount furrows_and_tusks o1 2
+14.4 BSQuestObjects 0
+14.6 BSBagItems
+14.8 BSUIState
+15.1 shot quests_comb_panel_01_the_reeves_welcome_key
+15.6 BSDev quest q_the_reeves_welcome ready
+24.6 BSQuestExpect the_reeves_welcome ready
+24.8 BSQuestExpectShown the_reeves_welcome ready
+25.0 BSQuestExpectCount furrows_and_tusks o1 2
+25.3 BSNpcTalk maera
+26.5 BSQuestYes
+27.3 BSQuestExpect the_reeves_welcome done
+27.5 BSQuestObjects 0
+27.7 BSBagItems
+# ---- 2. know_your_neighbours: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+28.7 BSQuestReset
+29.0 BSQuestFresh
+29.3 BSQuestStart furrows_and_tusks
+29.6 BSQuestCount furrows_and_tusks o1 2
+30.1 BSDev quest q_know_your_neighbours key
+39.1 BSQuestExpect know_your_neighbours active
+39.3 BSQuestExpectShown know_your_neighbours active
+39.5 BSQuestExpect furrows_and_tusks active
+39.7 BSQuestExpectCount furrows_and_tusks o1 2
+39.9 BSQuestObjects 0
+40.1 BSBagItems
+40.3 BSUIState
+40.6 shot quests_comb_panel_02_know_your_neighbours_key
+41.1 BSDev quest q_know_your_neighbours ready
+50.1 BSQuestExpect know_your_neighbours ready
+50.3 BSQuestExpectShown know_your_neighbours ready
+50.5 BSQuestExpectCount furrows_and_tusks o1 2
+50.8 BSNpcTalk maera
+52.0 BSQuestYes
+52.8 BSQuestExpect know_your_neighbours done
+53.0 BSQuestObjects 0
+53.2 BSBagItems
+# ---- 3. furrows_and_tusks: Key step and Ready from a new hero's quests, what_the_sky_dropped in its middle
+54.2 BSQuestReset
+54.5 BSQuestFresh
+54.8 BSQuestStart what_the_sky_dropped
+55.1 BSQuestCount what_the_sky_dropped o1 2
+55.6 BSDev quest q_furrows_and_tusks key
+64.6 BSQuestExpect furrows_and_tusks active
+64.8 BSQuestExpectShown furrows_and_tusks active
+65.0 BSQuestExpect what_the_sky_dropped active
+65.2 BSQuestExpectCount what_the_sky_dropped o1 2
+65.4 BSQuestObjects 0
+65.6 BSBagItems
+65.8 BSUIState
+66.1 shot quests_comb_panel_03_furrows_and_tusks_key
+66.6 BSDev quest q_furrows_and_tusks ready
+75.6 BSQuestExpect furrows_and_tusks ready
+75.8 BSQuestExpectShown furrows_and_tusks ready
+76.0 BSQuestExpectCount what_the_sky_dropped o1 2
+76.3 BSNpcTalk hesta
+77.5 BSQuestYes
+78.3 BSQuestExpect furrows_and_tusks done
+78.5 BSQuestObjects 0
+78.7 BSBagItems
+# ---- 4. what_the_sky_dropped: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+79.7 BSQuestReset
+80.0 BSQuestFresh
+80.3 BSQuestStart furrows_and_tusks
+80.6 BSQuestCount furrows_and_tusks o1 2
+81.1 BSDev quest q_what_the_sky_dropped key
+90.1 BSQuestExpect what_the_sky_dropped active
+90.3 BSQuestExpectShown what_the_sky_dropped active
+90.5 BSQuestExpect furrows_and_tusks active
+90.7 BSQuestExpectCount furrows_and_tusks o1 2
+90.9 BSQuestObjects 0
+91.1 BSBagItems
+91.3 BSUIState
+91.6 shot quests_comb_panel_04_what_the_sky_dropped_key
+92.1 BSDev quest q_what_the_sky_dropped ready
+101.1 BSQuestExpect what_the_sky_dropped ready
+101.3 BSQuestExpectShown what_the_sky_dropped ready
+101.5 BSQuestExpectCount furrows_and_tusks o1 2
+101.8 BSNpcTalk kazrith
+103.0 BSQuestYes
+103.8 BSQuestExpect what_the_sky_dropped done
+104.0 BSQuestObjects 0
+104.2 BSBagItems
+# ---- 5. supper_round: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+105.2 BSQuestReset
+105.5 BSQuestFresh
+105.8 BSQuestStart furrows_and_tusks
+106.1 BSQuestCount furrows_and_tusks o1 2
+106.6 BSDev quest q_supper_round key
+115.6 BSQuestExpect supper_round active
+115.8 BSQuestExpectShown supper_round active
+116.0 BSQuestExpect furrows_and_tusks active
+116.2 BSQuestExpectCount furrows_and_tusks o1 2
+116.4 BSQuestObjects 0
+116.6 BSBagItems
+116.8 BSUIState
+117.1 shot quests_comb_panel_05_supper_round_key
+117.6 BSDev quest q_supper_round ready
+126.6 BSQuestExpect supper_round ready
+126.8 BSQuestExpectShown supper_round ready
+127.0 BSQuestExpectCount furrows_and_tusks o1 2
+127.3 BSNpcTalk oswin
+128.5 BSQuestYes
+129.3 BSQuestExpect supper_round done
+129.5 BSQuestObjects 0
+129.7 BSBagItems
+# ---- 6. the_sixth_chair: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+130.7 BSQuestReset
+131.0 BSQuestFresh
+131.3 BSQuestStart furrows_and_tusks
+131.6 BSQuestCount furrows_and_tusks o1 2
+132.1 BSDev quest q_the_sixth_chair key
+141.1 BSQuestExpect the_sixth_chair active
+141.3 BSQuestExpectShown the_sixth_chair active
+141.5 BSQuestExpect furrows_and_tusks active
+141.7 BSQuestExpectCount furrows_and_tusks o1 2
+141.9 BSQuestObjects 0
+142.1 BSBagItems
+142.3 BSUIState
+142.6 shot quests_comb_panel_06_the_sixth_chair_key
+143.1 BSDev quest q_the_sixth_chair ready
+152.1 BSQuestExpect the_sixth_chair ready
+152.3 BSQuestExpectShown the_sixth_chair ready
+152.5 BSQuestExpectCount furrows_and_tusks o1 2
+152.8 BSNpcTalk hobrek
+154.0 BSQuestYes
+154.8 BSQuestExpect the_sixth_chair done
+155.0 BSQuestObjects 0
+155.2 BSBagItems
+# ---- 7. home_before_dark: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+156.2 BSQuestReset
+156.5 BSQuestFresh
+156.8 BSQuestStart furrows_and_tusks
+157.1 BSQuestCount furrows_and_tusks o1 2
+157.6 BSDev quest q_home_before_dark key
+166.6 BSQuestExpect home_before_dark active
+166.8 BSQuestExpectShown home_before_dark active
+167.0 BSQuestExpect furrows_and_tusks active
+167.2 BSQuestExpectCount furrows_and_tusks o1 2
+167.4 BSQuestObjects 0
+167.6 BSBagItems
+167.8 BSUIState
+168.1 shot quests_comb_panel_07_home_before_dark_key
+168.6 BSDev quest q_home_before_dark ready
+177.6 BSQuestExpect home_before_dark ready
+177.8 BSQuestExpectShown home_before_dark ready
+178.0 BSQuestExpectCount furrows_and_tusks o1 2
+178.3 BSNpcTalk uumek
+179.5 BSQuestYes
+180.3 BSQuestExpect home_before_dark done
+180.5 BSQuestObjects 0
+180.7 BSBagItems
+# ---- 8. a_banner_to_stand_under: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+181.7 BSQuestReset
+182.0 BSQuestFresh
+182.3 BSQuestStart furrows_and_tusks
+182.6 BSQuestCount furrows_and_tusks o1 2
+183.1 BSDev quest q_a_banner_to_stand_under key
+192.1 BSQuestExpect a_banner_to_stand_under active
+192.3 BSQuestExpectShown a_banner_to_stand_under active
+192.5 BSQuestExpect furrows_and_tusks active
+192.7 BSQuestExpectCount furrows_and_tusks o1 2
+192.9 BSQuestObjects 0
+193.1 BSBagItems
+193.3 BSUIState
+193.6 shot quests_comb_panel_08_a_banner_to_stand_under_key
+194.1 BSDev quest q_a_banner_to_stand_under ready
+203.1 BSQuestExpect a_banner_to_stand_under ready
+203.3 BSQuestExpectShown a_banner_to_stand_under ready
+203.5 BSQuestExpectCount furrows_and_tusks o1 2
+203.8 BSNpcTalk yrvane
+205.0 BSQuestYes
+205.8 BSQuestExpect a_banner_to_stand_under done
+206.0 BSQuestObjects 0
+206.2 BSBagItems
+# ---- 9. a_mount_of_your_own: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+207.2 BSQuestReset
+207.5 BSQuestFresh
+207.8 BSQuestStart furrows_and_tusks
+208.1 BSQuestCount furrows_and_tusks o1 2
+208.6 BSDev quest q_a_mount_of_your_own key
+217.6 BSQuestExpect a_mount_of_your_own active
+217.8 BSQuestExpectShown a_mount_of_your_own active
+218.0 BSQuestExpect furrows_and_tusks active
+218.2 BSQuestExpectCount furrows_and_tusks o1 2
+218.4 BSQuestObjects 0
+218.6 BSBagItems
+218.8 BSUIState
+219.1 shot quests_comb_panel_09_a_mount_of_your_own_key
+219.6 BSDev quest q_a_mount_of_your_own ready
+228.6 BSQuestExpect a_mount_of_your_own ready
+228.8 BSQuestExpectShown a_mount_of_your_own ready
+229.0 BSQuestExpectCount furrows_and_tusks o1 2
+229.3 BSNpcTalk oswin
+230.5 BSQuestYes
+231.3 BSQuestExpect a_mount_of_your_own done
+231.5 BSQuestObjects 0
+231.7 BSBagItems
+# ---- 10. word_for_highcrown: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+232.7 BSQuestReset
+233.0 BSQuestFresh
+233.3 BSQuestStart furrows_and_tusks
+233.6 BSQuestCount furrows_and_tusks o1 2
+234.1 BSDev quest q_word_for_highcrown key
+243.1 BSQuestExpect word_for_highcrown active
+243.3 BSQuestExpectShown word_for_highcrown active
+243.5 BSQuestExpect furrows_and_tusks active
+243.7 BSQuestExpectCount furrows_and_tusks o1 2
+243.9 BSQuestObjects 0
+244.1 BSBagItems
+244.3 BSUIState
+244.6 shot quests_comb_panel_10_word_for_highcrown_key
+245.1 BSDev quest q_word_for_highcrown ready
+254.1 BSQuestExpect word_for_highcrown ready
+254.3 BSQuestExpectShown word_for_highcrown ready
+254.5 BSQuestExpectCount furrows_and_tusks o1 2
+254.8 BSNpcTalk vaenor
+256.0 BSQuestYes
+256.8 BSQuestExpect word_for_highcrown done
+257.0 BSQuestObjects 0
+257.2 BSBagItems
+# ---- 11. thin_the_rim: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+258.2 BSQuestReset
+258.5 BSQuestFresh
+258.8 BSQuestStart furrows_and_tusks
+259.1 BSQuestCount furrows_and_tusks o1 2
+259.6 BSDev quest q_thin_the_rim key
+268.6 BSQuestExpect thin_the_rim active
+268.8 BSQuestExpectShown thin_the_rim active
+269.0 BSQuestExpect furrows_and_tusks active
+269.2 BSQuestExpectCount furrows_and_tusks o1 2
+269.4 BSQuestObjects 0
+269.6 BSBagItems
+269.8 BSUIState
+270.1 shot quests_comb_panel_11_thin_the_rim_key
+270.6 BSDev quest q_thin_the_rim ready
+279.6 BSQuestExpect thin_the_rim ready
+279.8 BSQuestExpectShown thin_the_rim ready
+280.0 BSQuestExpectCount furrows_and_tusks o1 2
+280.3 BSNpcTalk rugan
+281.5 BSQuestYes
+282.3 BSQuestExpect thin_the_rim done
+282.5 BSQuestObjects 0
+282.7 BSBagItems
+# ---- 12. the_long_look: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+283.7 BSQuestReset
+284.0 BSQuestFresh
+284.3 BSQuestStart furrows_and_tusks
+284.6 BSQuestCount furrows_and_tusks o1 2
+285.1 BSDev quest q_the_long_look key
+294.1 BSQuestExpect the_long_look active
+294.3 BSQuestExpectShown the_long_look active
+294.5 BSQuestExpect furrows_and_tusks active
+294.7 BSQuestExpectCount furrows_and_tusks o1 2
+294.9 BSQuestObjects 0
+295.1 BSBagItems
+295.3 BSUIState
+295.6 shot quests_comb_panel_12_the_long_look_key
+296.1 BSDev quest q_the_long_look ready
+305.1 BSQuestExpect the_long_look ready
+305.3 BSQuestExpectShown the_long_look ready
+305.5 BSQuestExpectCount furrows_and_tusks o1 2
+305.8 BSNpcTalk ilyra
+307.0 BSQuestYes
+307.8 BSQuestExpect the_long_look done
+308.0 BSQuestObjects 0
+308.2 BSBagItems
+# ---- 13. the_dark_beacon: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+309.2 BSQuestReset
+309.5 BSQuestFresh
+309.8 BSQuestStart furrows_and_tusks
+310.1 BSQuestCount furrows_and_tusks o1 2
+310.6 BSDev quest q_the_dark_beacon key
+319.6 BSQuestExpect the_dark_beacon active
+319.8 BSQuestExpectShown the_dark_beacon active
+320.0 BSQuestExpect furrows_and_tusks active
+320.2 BSQuestExpectCount furrows_and_tusks o1 2
+320.4 BSQuestObjects 0
+320.6 BSBagItems
+320.8 BSUIState
+321.1 shot quests_comb_panel_13_the_dark_beacon_key
+321.6 BSDev quest q_the_dark_beacon ready
+330.6 BSQuestExpect the_dark_beacon ready
+330.8 BSQuestExpectShown the_dark_beacon ready
+331.0 BSQuestExpectCount furrows_and_tusks o1 2
+331.3 BSNpcTalk corin
+332.5 BSQuestYes
+333.3 BSQuestExpect the_dark_beacon done
+333.5 BSQuestObjects 0
+333.7 BSBagItems
+# ---- 14. lamps_on_the_skysteps: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+334.7 BSQuestReset
+335.0 BSQuestFresh
+335.3 BSQuestStart furrows_and_tusks
+335.6 BSQuestCount furrows_and_tusks o1 2
+336.1 BSDev quest q_lamps_on_the_skysteps key
+345.1 BSQuestExpect lamps_on_the_skysteps active
+345.3 BSQuestExpectShown lamps_on_the_skysteps active
+345.5 BSQuestExpect furrows_and_tusks active
+345.7 BSQuestExpectCount furrows_and_tusks o1 2
+345.9 BSQuestObjects 0
+346.1 BSBagItems
+346.3 BSUIState
+346.6 shot quests_comb_panel_14_lamps_on_the_skysteps_key
+347.1 BSDev quest q_lamps_on_the_skysteps ready
+356.1 BSQuestExpect lamps_on_the_skysteps ready
+356.3 BSQuestExpectShown lamps_on_the_skysteps ready
+356.5 BSQuestExpectCount furrows_and_tusks o1 2
+356.8 BSNpcTalk eloren
+358.0 BSQuestYes
+358.8 BSQuestExpect lamps_on_the_skysteps done
+359.0 BSQuestObjects 0
+359.2 BSBagItems
+# ---- 15. first_wind: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+360.2 BSQuestReset
+360.5 BSQuestFresh
+360.8 BSQuestStart furrows_and_tusks
+361.1 BSQuestCount furrows_and_tusks o1 2
+361.6 BSDev quest q_first_wind key
+370.6 BSQuestExpect first_wind active
+370.8 BSQuestExpectShown first_wind active
+371.0 BSQuestExpect furrows_and_tusks active
+371.2 BSQuestExpectCount furrows_and_tusks o1 2
+371.4 BSQuestObjects 0
+371.6 BSBagItems
+371.8 BSUIState
+372.1 shot quests_comb_panel_15_first_wind_key
+372.6 BSDev quest q_first_wind ready
+381.6 BSQuestExpect first_wind ready
+381.8 BSQuestExpectShown first_wind ready
+382.0 BSQuestExpectCount furrows_and_tusks o1 2
+382.3 BSNpcTalk saelis
+383.5 BSQuestYes
+384.3 BSQuestExpect first_wind done
+384.5 BSQuestObjects 0
+384.7 BSBagItems
+# ---- 16. the_glide_home: Key step and Ready from a new hero's quests, furrows_and_tusks in its middle
+385.7 BSQuestReset
+386.0 BSQuestFresh
+386.3 BSQuestStart furrows_and_tusks
+386.6 BSQuestCount furrows_and_tusks o1 2
+387.1 BSDev quest q_the_glide_home key
+396.1 BSQuestExpect the_glide_home active
+396.3 BSQuestExpectShown the_glide_home active
+396.5 BSQuestExpect furrows_and_tusks active
+396.7 BSQuestExpectCount furrows_and_tusks o1 2
+396.9 BSQuestObjects 0
+397.1 BSBagItems
+397.3 BSUIState
+397.6 shot quests_comb_panel_16_the_glide_home_key
+398.1 BSDev quest q_the_glide_home ready
+407.1 BSQuestExpect the_glide_home ready
+407.3 BSQuestExpectShown the_glide_home ready
+407.5 BSQuestExpectCount furrows_and_tusks o1 2
+407.8 BSNpcTalk maera
+409.0 BSQuestYes
+409.8 BSQuestExpect the_glide_home done
+410.0 BSQuestObjects 0
+410.2 BSBagItems
+410.8 BSQuestStatus 1
+411.2 quit

@@ -1,0 +1,32 @@
+# icons-001: four quests taken: their marks on the minimap, on the map and in the list on the right.
+0.40 BSAIClear
+0.50 BSUIScale 1.0
+0.60 BSUIOwnPlate 0
+0.65 BSUIHelpForget 0
+0.70 BSDev time own
+0.90 BSCombatLevel 8
+1.00 BSQuestDone the_reeves_welcome
+2.00 BSQuestStart supper_round
+2.20 BSQuestStart furrows_and_tusks
+2.40 BSQuestStart what_the_sky_dropped
+2.60 BSQuestStart know_your_neighbours
+3.00 BSNpcGoto wenna 700
+8.00 BSUIMarks
+8.10 BSUIGoalCheck 0
+8.50 shot ic_hud_quests
+9.00 BSQuestCount supper_round o1 1
+10.00 BSUIGoalCheck 0
+10.50 shot ic_hud_one_served
+11.00 BSQuestFinish furrows_and_tusks
+12.00 shot ic_hud_one_ready
+12.40 BSUIMinimap 1
+13.00 shot ic_hud_zoom1
+13.40 BSUIMinimap 2
+14.00 shot ic_hud_zoom2
+14.40 BSUIMinimap 0
+15.00 BSUIKey M
+16.50 shot ic_map_whole
+17.00 BSUIKey Escape
+18.00 BSNpcGoto ossenka 900
+22.00 shot ic_hud_market
+23.00 quit

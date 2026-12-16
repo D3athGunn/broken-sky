@@ -1,0 +1,35 @@
+# Online, stage 3, part 3: mixed aiming's own path to the server, in windows (task online-003; skills-001's rules). The
+# FIRST client's script (Saelis, a mender); the second (online_aim_b.txt, Vaenor, a knight) only stands there.
+# heroes: Saelis,light_elf,m,cl_mender | Vaenor,orc,m,cl_knight
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aim
+# Windows only: the aim is worked out from the pointer on the screen (UBSCombatSubsystem::AimPlayerSkill), and a run
+# without a window has no screen (online_skills sets the aim by hand there). The test puts the pointer where a
+# player's mouse would be (BSCombatPointer) and presses the key (BSCombatUse); nothing else is given.
+# With mixed aiming on: the pointer on the ground 10 m ahead, Quiet Ground is laid there, on the server and in both
+# windows. Then the pointer on the hurt knight, with nobody chosen: Mending Light heals him.
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+3.00 BSNetWatch 0
+21.00 BSNetPlace -60000 34500 ground 180
+21.30 BSNetPlaceOther -60500 34900 ground 0
+22.00 BSLook 180 -25
+22.20 BSNetWatchOther 1 900 200 -60
+24.00 BSNetGive made 4
+26.00 BSCombatAim mixed
+26.20 BSNetSee a_start who=Saelis level=4 circles=0
+28.20 BSCombatPointer ahead 1000
+28.40 BSCombatUse 3
+30.40 BSNetSee a_circle who=Saelis circles=1 circle_x_over=-61040 circle_x_under=-60960 circle_y_over=34460 circle_y_under=34540
+30.60 BSNetShot online_aim_01_circle
+30.80 BSNetRequests a_circle_server combat.aim_taken=1 combat.aim_refused=0 combat.aim_left_out=0
+33.00 BSNetHurt other 60
+34.20 BSNetSee a_hurt who=Vaenor hp_under=75 combat=1
+35.00 BSCombatPointer unit
+35.20 BSCombatUse 2
+36.20 BSNetSee a_healing who=Saelis casting=sk_mending_light target=none
+38.00 BSNetSee a_healed who=Vaenor hp_over=99 combat=1
+38.20 BSNetShot online_aim_02_healed
+38.40 BSNetRequests a_heal_server combat.aim_taken=2 combat.aim_refused=0
+40.40 BSCombatPointer none
+40.60 BSCombatAim classic
+62.00 quit

@@ -1,0 +1,17 @@
+# The graphics settings are saved and loaded, part 3 of 3: the defaults part 2 put back were saved; a new start has
+# them: Epic, the engine's own resolution scale, no cap, V-sync off.
+# Run: see settings_saved_1.txt.
+#! -Extra -BSUserSettings
+0.5  BSUIScale 1.0
+3.0  BSGraphics
+3.2  BSGraphicsExpect preset 3
+3.3  BSGraphicsExpect shading 3
+3.4  BSGraphicsExpect landscape 3
+3.5  BSGraphicsExpect scale 0
+3.6  BSGraphicsExpect cap 0
+3.7  BSGraphicsExpect vsync 0
+3.8  BSCVarExpect r.ViewDistanceScale 1.0
+3.9  BSCVarExpect r.ScreenPercentage 0
+4.0  BSCVarExpect t.MaxFPS 0
+4.1  BSCVarExpect r.VSync 0
+5.0  quit

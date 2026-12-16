@@ -1,0 +1,17 @@
+# Read: five BSGear lines, each piece followed by its item in brackets:
+1.0  BSTeleport -3000 -3000 100 180
+1.1  BSLook 30 -8
+1.5  BSCombatClass cl_knight
+2.5  BSGear
+3.0  BSCombatClass cl_archer
+4.0  BSGear
+4.5  BSCombatClass cl_mage
+5.5  BSGear
+6.0  BSCombatClass cl_mender
+7.0  BSGear
+7.5  BSCombatClass cl_skirmisher
+8.5  BSGear
+9.0  BSGear unarmed
+9.5  BSGear class 1
+10.5  shot gear_items_skirmisher_drawn
+11.0  quit

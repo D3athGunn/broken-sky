@@ -1,0 +1,121 @@
+# Read:
+0.5   BSUIScale 1.0
+0.6   BSUIDebug 1
+0.7   BSPhotoOff
+0.8   BSUIShow all 1
+1.0   BSDev time own
+1.5   BSCombatClass cl_mage
+1.6   BSBody human m cl_mage
+1.8   BSQuestStart know_your_neighbours
+# The game's own rule for the ten landmarks of Tools/Map/landmarks.json (their world points, as written there):
+# python Tools/Map/check_landmarks.py --game-log Saved/Rounds/l4_map_zone.log holds its pixels against these.
+1.81  BSUIMapPoint -138500 51750
+1.82  BSUIMapPoint -138155.3 48626.6
+1.83  BSUIMapPoint -144775.4 54000
+1.84  BSUIMapPoint -153000 47500
+1.85  BSUIMapPoint -141413.7 41789.6
+1.86  BSUIMapPoint -123000 46975
+1.87  BSUIMapPoint -132038.9 52460.7
+1.88  BSUIMapPoint 1500 23500
+1.89  BSUIMapPoint 84000 -37250
+1.90  BSUIMapPoint -118975.6 20700.5
+2.0   BSDev goto -142300 55900 -150
+6.0   BSLook -150 -12
+6.4   BSWhere
+6.5   BSUIMinimap 2
+7.0   BSUIMarks
+7.3   shot l4_map_zone_01_bannerhouse_as_build_3_3_started
+7.6   BSUIMinimap 0
+8.1   BSUIMarks
+8.2   BSUIExpectMark Orelle within 100
+8.3   BSUIExpectMark Yrvane within 100
+8.5   shot l4_map_zone_02_bannerhouse_now
+8.8   BSQuestStart supper_round
+# --- 1b. The stable's gateway, on the track outside the paddock; Oswin stands in the paddock.
+9.0   BSDev goto -124325 49425 -45
+13.0  BSLook -45 -12
+13.4  BSWhere
+13.5  BSUIMinimap 2
+14.0  BSUIMarks
+14.3  shot l4_map_zone_03_stable_as_build_3_3_started
+14.6  BSUIMinimap 0
+15.1  BSUIMarks
+15.2  BSUIExpectMark Oswin within 100
+15.5  shot l4_map_zone_04_stable_now
+15.8  BSQuestStart word_for_highcrown
+# --- 1c. Highcrown's West Gate, 30 m out on the road; Vaenor stands at the gate (he takes "Word for Highcrown" in).
+16.0  BSDev goto 82400 -38000 -10
+20.0  BSLook -10 -8
+20.4  BSWhere
+20.5  BSUIMinimap 2
+21.0  BSUIMarks
+21.3  shot l4_map_zone_05_west_gate_as_build_3_3_started
+21.6  BSUIMinimap 0
+22.1  BSUIMarks
+22.2  BSUIExpectMark Vaenor within 100
+22.5  shot l4_map_zone_06_west_gate_now
+# --- 2. "Supper Round" from Dawnglade's square.
+23.0  BSDev goto -137500 52500 180
+27.0  BSLook 180 -12
+27.4  BSWhere
+28.6  BSUIMarks
+28.7  BSUIExpectMarks supper_round 3
+28.8  BSUIExpectMark Tobin quest supper_round
+28.9  BSUIExpectMark Dursh quest supper_round
+29.0  BSUIExpectMark Oswin quest supper_round
+# The minimap at its widest, so that all three are inside its disc: each drawn as far away as it is.
+29.2  BSUIMinimap 3
+29.7  BSUIMarks
+29.8  BSUIExpectMark Tobin within 100
+29.9  BSUIExpectMark Dursh within 100
+30.0  BSUIExpectMark Oswin within 100
+30.3  shot l4_map_zone_07_supper_minimap_widest
+30.6  BSUIMinimap 0
+31.1  shot l4_map_zone_08_supper_minimap_now
+# The map: the three marks; a click on each pins its note.
+31.6  BSUIKey M
+32.8  BSUIState
+33.0  shot l4_map_zone_09_supper_map
+33.4  BSUIMapClick Tobin
+33.5  BSUIExpectMark Tobin pinned supper_round
+34.2  shot l4_map_zone_10_note_tobin
+34.6  BSUIMapClick Dursh
+34.7  BSUIExpectMark Dursh pinned supper_round
+35.4  shot l4_map_zone_11_note_dursh
+35.8  BSUIMapClick Oswin
+35.9  BSUIExpectMark Oswin pinned supper_round
+36.6  shot l4_map_zone_12_note_oswin
+36.9  BSUIMapClick Oswin
+# Tobin's supper served: his mark goes, Dursh's and Oswin's stay.
+37.4  BSQuestCount supper_round o1 1
+38.4  BSUIMarks
+38.5  BSUIExpectMark Tobin gone supper_round
+38.6  BSUIExpectMarks supper_round 2
+38.8  BSUIMapClick Dursh
+38.9  BSUIExpectMark Dursh pinned supper_round
+39.6  shot l4_map_zone_13_tobin_served
+# The same clicks at the interface's scale 1.3 (they go through Slate): the window is larger, the click still lands on the mark.
+40.0  BSUIScale 1.3
+40.8  BSUIMapClick Oswin
+40.9  BSUIExpectMark Oswin pinned supper_round
+41.6  shot l4_map_zone_14_note_oswin_scale_1_3
+42.0  BSUIMapClick Dursh
+42.1  BSUIExpectMark Dursh pinned supper_round
+42.8  shot l4_map_zone_15_note_dursh_scale_1_3
+43.2  BSUIScale 1.0
+# --- 3. A ground to gather in, near the map's west edge: "What the Sky Dropped" at the West Field (its middle is 118
+# design pixels from the picture's left edge). The ground is a soft circle as large as the place; each shard that is
+# wanted has a pin of its own with the quest's note; the pinned note is whole at the edge, at the scale 1.0 and at 1.3.
+43.4  BSUIMapClick Dursh
+43.6  BSQuestStart what_the_sky_dropped
+44.6  BSUIMarks
+44.7  BSUIExpectMark West_Field quest what_the_sky_dropped
+44.8  BSUIMapClick West_Field
+44.9  BSUIExpectMark West_Field pinned what_the_sky_dropped
+45.6  shot l4_map_zone_16_ground_at_the_edge
+46.0  BSUIScale 1.3
+46.8  BSUIExpectMark West_Field pinned what_the_sky_dropped
+47.0  shot l4_map_zone_17_ground_at_the_edge_scale_1_3
+47.4  BSUIScale 1.0
+47.8  BSUIKey Escape
+48.4  quit

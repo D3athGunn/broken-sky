@@ -1,0 +1,47 @@
+# Read: no BSPhotoPose error; the BSMount line.
+# Run: python Tools/run_batch.py --name poses --test gear_poses --zone --timeout 300 --keep "BSPhotoPose|BSMount|BSBody|rror"
+0.5 BSUIScale 1.0
+0.6 BSUIShow all 0
+0.7 BSAIOnline 0
+# ---- the mage at Highcrown's gate (pl4)
+1.0 BSAITeleportXY 81500 -37250
+1.1 BSCombatClass cl_mage
+1.2 BSBody draconid m cl_mage
+1.3 BSGear None 1
+2.0 BSAIFace -150
+2.2 BSPhotoCamLooking 10 2 450 40 0
+4.5 BSPhotoPose Cast 0.6
+6.0 shot gear_poses_1_mage_cast_0_6_before
+6.4 BSPhotoOff
+7.0 BSAIFace -150
+7.2 BSPhotoCamLooking 10 2 450 40 0
+9.5 BSPhotoPose Channel 1.0
+11.5 shot gear_poses_2_mage_channel_1_0_after
+11.9 BSPhotoOff
+# ---- the archer at Kestrel Watch (pl3)
+12.5 BSAITeleportXY 1500 22000
+12.6 BSCombatClass cl_archer
+12.7 BSBody orc f cl_archer
+12.8 BSGear None 1
+14.0 BSAIFace 10
+14.2 BSPhotoCamLooking -40 2 600 45 0
+14.3 BSPhotoHeroLook -3000 21000 6800
+17.0 BSPhotoPose Look 1.0
+18.6 shot gear_poses_3_archer_look_before
+19.0 BSPhotoOff
+19.5 BSAIFace 10
+19.7 BSPhotoCamLooking -40 2 600 45 0
+19.8 BSPhotoHeroLook -3000 21000 6800
+22.5 BSPhotoFreezeIn 1.0
+24.0 shot gear_poses_4_archer_head_turned_after
+24.4 BSPhotoOff
+24.5 BSPhotoHeroLook 0 0 0
+# ---- point 5: BSMount right after a teleport (h4)
+25.0 BSCombatClass cl_mage
+25.1 BSBody draconid m cl_mage
+25.8 BSAITeleportXY -60000 34500
+25.9 BSAIFace -13.8
+26.5 BSMount WhiteStag
+29.5 BSUIShow all 1
+30.0 shot gear_poses_5_mounted_after_teleport
+31.0 quit

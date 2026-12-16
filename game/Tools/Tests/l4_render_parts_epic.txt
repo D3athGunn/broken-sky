@@ -1,0 +1,44 @@
+# What light-004's parts cost the render thread at Epic (lane light, task light-004, 3 Dec 2026). On a quiet machine
+# light-4 took 1 to 2 ms more of the render thread than ai-1 (main before light-004) in perf_five_epic's places, with
+# 1 to 3 % more draws. Here one part at a time is switched off in one run, each window 6 s, at the Long Look (the
+# steadiest view: nobody moves) and at Dawnglade's square: as it is, the water's reflections off, the Single Layer
+# Water off, the figures' mark off, as it is again.
+#   python Tools/Light/perf_builds.py --rounds 1 --test l4_render_parts_epic --windows "look: as it is,look: no water reflections,look: no SLW,look: no mark,look: as it is again,square: as it is,square: no water reflections,square: no SLW,square: no mark,square: as it is again" light-4
+0.2   BSGraphicsPreset 3
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+# --- 1. The Long Look: the photo camera of the shot vp3_long_look_day (as perf_five_epic's place 5).
+2.0   BSDev goto -89700 -45300 0
+6.5   BSPhotoCamOver -89300 -45300 220 0 0 0 50
+6.6   BSPhotoLookAt 100000 -41000 22000 0.5 0.5
+6.7   BSDev time own
+12.0  BSPerf 6
+19.0  r.Water.SingleLayer.Reflection 0
+20.0  BSPerf 6
+27.0  r.Water.SingleLayer.Reflection 1
+27.1  r.Water.SingleLayer 0
+28.0  BSPerf 6
+35.0  r.Water.SingleLayer 1
+35.1  bs.Light.Figures 0
+36.0  BSPerf 6
+43.0  bs.Light.Figures 1
+44.0  BSPerf 6
+51.0  shot l4_render_parts_look
+51.5  BSPhotoOff
+# --- 2. Dawnglade's square, looking at the fountain and the people round it (as perf_five_epic's place 1).
+52.0  BSTeleport -138050 51200 1400 129
+54.5  BSLook 129 -10
+60.0  BSPerf 6
+67.0  r.Water.SingleLayer.Reflection 0
+68.0  BSPerf 6
+75.0  r.Water.SingleLayer.Reflection 1
+75.1  r.Water.SingleLayer 0
+76.0  BSPerf 6
+83.0  r.Water.SingleLayer 1
+83.1  bs.Light.Figures 0
+84.0  BSPerf 6
+91.0  bs.Light.Figures 1
+92.0  BSPerf 6
+99.0  shot l4_render_parts_square
+99.5  BSGraphicsReset
+100.5 quit

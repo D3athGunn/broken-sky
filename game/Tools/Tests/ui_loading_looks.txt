@@ -1,0 +1,46 @@
+# The loading screen as a person sees it, once with each of its stills (the comb, 22 Nov 2026): each still with a line
+# of the world's words and the name of a place over the plate, as Enter the World, Continue, a far move and standing
+# again name where the hero is taken (BSLoadingPlace stands for the move here). The stills are the folder's eight, in
+# their order (Content/BrokenSky/Data/Loading); each place is one the still shows or stands near; the two longest
+# names of the zone are among them (Lamplighters' Camp, The Wyrmling Shelf). The last one has no place (the game's
+# start names none). Run at 1920 x 1080, 2560 x 1440 and 3840 x 2160: text that does not fit, a plate off the
+# picture, a blurred logo or still shows in the pictures Saved/Tests/ui_loading_looks_*.png.
+# Run: python Tools/UI/comb_batch.py --name looks ui_loading_looks
+#      python Tools/UI/comb_batch.py --name looks2560 --size 2560x1440 ui_loading_looks   (and 3840x2160)
+1.0 BSUIScale 1.0
+1.5 BSLoadingExpect stills 8
+1.6 BSLoadingExpect clock settings
+2.0 BSLoadingShow 1 3 1.3
+2.1 BSLoadingPlace West_Gate Highcrown
+3.1 shot ui_loading_looks_01_west_gate
+5.2 BSLoadingShow 2 4 1.3
+5.3 BSLoadingPlace Gate_Court Highcrown
+6.3 shot ui_loading_looks_02_gate_court
+8.4 BSLoadingShow 3 5 1.3
+8.5 BSLoadingPlace The_Long_Look The_Riftway
+9.5 shot ui_loading_looks_03_the_long_look
+11.6 BSLoadingShow 4 6 1.3
+11.7 BSLoadingPlace Dawnglade_Square Dawnglade
+12.7 shot ui_loading_looks_04_dawnglade_square
+14.8 BSLoadingShow 5 7 1.3
+14.9 BSLoadingPlace The_Lantern_Wood The_Skysteps
+15.9 shot ui_loading_looks_05_the_lantern_wood
+18.0 BSLoadingShow 6 8 1.3
+18.1 BSLoadingPlace The_Falls_Bridge The_Skysteps
+19.1 shot ui_loading_looks_06_the_falls_bridge
+21.2 BSLoadingShow 7 9 1.3
+21.3 BSLoadingPlace The_Wyrmling_Shelf The_Riftway
+22.3 shot ui_loading_looks_07_the_wyrmling_shelf
+24.4 BSLoadingShow 8 10 1.3
+24.5 BSLoadingPlace Lamplighters'_Camp The_Skysteps
+25.5 shot ui_loading_looks_08_lamplighters_camp
+# A screen is up 2.35 s on the clock (0.35 coming, 1.3 whole, 0.7 going): the next one is asked for 3.2 s later
+# (one asked for while another is up is not shown).
+27.6 BSLoadingShow 1 2 1.3
+28.7 shot ui_loading_looks_09_no_place_the_games_start
+30.8 BSLoadingExpect place.1 West_Gate
+30.9 BSLoadingExpect place.8 Lamplighters'_Camp
+31.0 BSLoadingExpect place.9 none
+31.1 BSLoadingExpect covers 9
+31.2 BSLoadingExpect up no
+31.7 quit

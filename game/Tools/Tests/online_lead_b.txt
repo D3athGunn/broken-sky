@@ -1,0 +1,63 @@
+# Online, stage 3, part 3: the animals a hero leads home. The SECOND client's script (Vaenor, knight); the first is
+# online_lead_a.txt (what the test does, and how to run it). He takes The Tame Hind too and sees his own hind, never
+# Saelis's, and none once he gives the quest up. Beside Saelis in the ambush he has neither the wolves nor the lamb, and
+# his Shield Toll (every foe within 4.5 m of him; a hero made at level 12 knows it) starts and hurts none of them.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive made 12
+26.50 BSLook -135 -12
+27.00 BSNpcTalk npc_orvenne
+28.50 BSUIExpect quest open
+29.00 BSQuestYes
+# (Both heroes have taken The Tame Hind, each in his own book, before Saelis's snapshot that has both their lines.)
+30.50 BSQuestExpect q_the_tame_hind active
+30.80 BSNetStartTogether 2
+34.00 BSNetStartTogether 2
+36.50 BSLook -30 -15
+43.00 BSQuestExpectAnimals cr_tame_hind 1
+44.00 BSNetStartTogether 2
+48.50 BSNetStartTogether 2
+50.00 BSQuestExpectAnimals cr_tame_hind 1
+50.20 BSNetShot online_lead_02_vaenor_sees_his_own
+51.00 BSQuestAbandon the_tame_hind
+52.50 BSQuestExpectAnimals cr_tame_hind 0
+53.00 BSNetStartTogether 2
+# (The test word's own limits, while nothing else happens here: a wait for a unit there is none of gives up at its
+# time; a second word while it waits is refused and leaves that wait as it is; slot 0 is refused. None uses a skill.)
+# (And the meeting after such a word is held until it is over. Both scripts meet first, so the word's 20 s begin when
+# Saelis's script has 0.3 s of its own to go to the next meeting (66.6): all come to it while the wait still runs, and
+# both go on only when it gives up. The second word waits 0 s: had it taken the first one's place, it would have given up
+# at once. The words, the checks and the meetings go to the server in this order, over one reliable channel.)
+59.90 BSNetStartTogether 2
+60.00 BSNetSkillNear 6 No_Such_Unit 10 20
+60.20 BSNetSkillNear 6 No_Such_Unit 10 0
+61.00 BSNetRequests l_near_twice net.test_skill_near_refused_word_Vaenor=1 net.test_skill_near_gave_up_Vaenor=0 net.test_skill_near_used_Vaenor=0 net.together_held=0
+61.20 BSNetStartTogether 2
+61.30 BSNetRequests l_near_held net.together_held=1 net.test_skill_near_gave_up_Vaenor=1 net.test_skill_near_used_Vaenor=0
+61.40 BSNetSkillNear 0 No_Such_Unit 10 4
+61.50 BSNetSkillNear 6junk No_Such_Unit 10 4
+61.55 BSNetSkillNear 6x No_Such_Unit 10 4
+61.70 BSNetRequests l_near_limits net.test_skill_near_refused_word_Vaenor=4 net.test_skill_near_gave_up_Vaenor=1 net.test_skill_near_used_Vaenor=0 net.test_skill_near_refused_Vaenor=0
+91.00 BSLook 20 -12
+97.60 BSNetStartTogether 2
+97.70 BSQuestExpectAnimals cr_grey_wolf 0
+97.80 BSQuestExpectAnimals cr_lost_lamb 0
+98.00 BSNetShot online_lead_04_vaenor_sees_none
+# (Shield Toll, at the moment a wolf of Saelis's (another hero's own: "theirs") stands within 2.5 m of Vaenor on the
+# server, within 8 s: the pack takes turns, one bites and the others circle, so a key at a fixed second may find none
+# in its 4.5 m (run l128lag). The server uses his slot as his key's request would, with the same counts. The meeting
+# after it goes on only when that use is over, so neither script reads the counts or kills a wolf before it.)
+99.20 BSNetSkillNear 6 Grey_Wolf 250 8 theirs
+99.30 BSNetStartTogether 2
+# (The server's own counts: his Toll started and reached the ring's release, where combat picks what it strikes; in the
+# list its blows were queued for there was no unit that is one hero's own, and a wolf within its radius by combat's own
+# measure was left out of it; and no blow or skill of his has hurt such a unit, then or by the end of the run.)
+105.00 BSNetRequests l_toll_near net.test_skill_near_used_Vaenor=1 net.test_skill_near_refused_Vaenor=0 net.test_skill_near_gave_up_Vaenor=1 net.test_skill_near_refused_word_Vaenor=4
+105.10 BSNetRequests l_toll combat.started_sk_shield_toll_Vaenor=1 combat.ring_released_sk_shield_toll_Vaenor=1 combat.ring_left_out_sk_shield_toll_Grey_Wolf_Vaenor_over=0 combat.ring_picked_own_Vaenor=0 combat.hit_own_Vaenor=0
+# (His Toll again, by his own key this time: a ring released through the player's numbered request, combat.skill, to
+# the ring's release; the wolves are gone by now. Two Tolls in all, one used by the test's word.)
+125.00 BSCombatUse 6
+176.00 BSNetRequests l_toll_end combat.started_sk_shield_toll_Vaenor=2 combat.ring_released_sk_shield_toll_Vaenor=2 net.test_skill_near_used_Vaenor=1 combat.ring_picked_own_Vaenor=0 combat.hit_own_Vaenor=0
+180.00 quit

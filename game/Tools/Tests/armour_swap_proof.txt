@@ -1,0 +1,95 @@
+# armour-swap-light-001: the proof's AFTER pictures. Written by game/Tools/Items/make_swap_proof.py: do not edit by hand.
+# Run: python Tools/run_batch.py --name armour_swap_proof --test armour_swap_proof --zone --timeout 420 --keep "BSGear|BSUIState|BSQuest|rror" --last 40
+#! -Extra -BSSaveSlot=Test_armour_swap_proof
+1.00 BSUIScale 1.0
+1.10 BSUIHelpForget 0
+1.20 BSAIOnline 0
+1.30 BSQuestReset
+1.60 BSCombatClass cl_knight
+2.00 BSCombatLevel 6
+2.20 BSBagMoneySet 200
+# ---- 1. a start set: a new Knight, from the front and from behind, and his character window
+2.40 BSDev goto -60000 34500 180
+3.60 BSLook 180 -6
+4.00 BSGear
+4.20 BSCombatWatch player 330 0 -3
+6.20 shot armour_swap_proof_start_knight_front
+7.20 BSCombatWatch player 330 155 -3
+8.70 shot armour_swap_proof_start_knight_back
+9.70 BSCombatWatchOff
+10.10 BSUIWindow character 1
+11.60 BSUIExpect sheetworn main_hand,off_hand,hands,back,neck,belt,trinket,chest,legs,feet,ring
+11.70 shot armour_swap_proof_start_knight_window
+12.70 BSUIWindow character 0
+# ---- 2. the traders' shelves: Orelle in Dawnglade, Quillane at Highcrown's Gate Court; first page and last
+13.10 BSNpcGoto orelle 280
+19.10 BSNpcTalk orelle
+20.60 BSUIState
+21.00 shot armour_swap_proof_shelf_orelle
+22.00 BSUIWheel vendor 0.5 0.4 -30
+23.00 BSUIState
+23.40 shot armour_swap_proof_shelf_orelle_end
+24.40 BSUIKey Escape
+24.80 BSNpcBye 0
+25.20 BSNpcGoto quillane 280
+31.20 BSNpcTalk quillane
+32.70 BSUIState
+33.10 shot armour_swap_proof_shelf_quillane
+34.10 BSUIWheel vendor 0.5 0.4 -30
+35.10 BSUIState
+35.50 shot armour_swap_proof_shelf_quillane_end
+36.50 BSUIKey Escape
+36.90 BSNpcBye 0
+# ---- 3. a quest reward: the hand-in windows of Home Before Dark and Thin the Rim
+37.30 BSQuestStart q_home_before_dark
+37.60 BSQuestFinish q_home_before_dark
+37.90 BSQuestShow q_home_before_dark handin
+38.80 BSUIState
+39.20 shot armour_swap_proof_reward_home_before_dark
+40.20 BSQuestComplete 1
+40.80 BSQuestStart q_thin_the_rim
+41.10 BSQuestFinish q_thin_the_rim
+41.40 BSQuestShow q_thin_the_rim handin
+42.30 BSUIState
+42.70 shot armour_swap_proof_reward_thin_the_rim
+43.70 BSQuestComplete 1
+44.30 BSQuestReset
+# ---- 4. the character window's hardest case: the longest name in every place, the ring's row and the trinket's
+#         (the right column) taken off by a right click on the row itself
+44.70 BSBagGive it_shattered_sky_shield 1
+44.75 BSBagUse it_shattered_sky_shield
+44.90 BSBagGive it_roadwardens_gauntlets 1
+44.95 BSBagUse it_roadwardens_gauntlets
+45.10 BSBagGive it_charcoal_cloak 1
+45.15 BSBagUse it_charcoal_cloak
+45.30 BSBagGive it_spireglass_pendant 1
+45.35 BSBagUse it_spireglass_pendant
+45.50 BSBagGive it_bruggas_ironbound_belt 1
+45.55 BSBagUse it_bruggas_ironbound_belt
+45.70 BSBagGive it_peddlers_lucky_knot 1
+45.75 BSBagUse it_peddlers_lucky_knot
+45.90 BSBagGive it_bonesetters_coat 1
+45.95 BSBagUse it_bonesetters_coat
+46.10 BSBagGive it_roadwardens_leggings 1
+46.15 BSBagUse it_roadwardens_leggings
+46.30 BSBagGive it_frostbloom_sabatons 1
+46.35 BSBagUse it_frostbloom_sabatons
+46.50 BSBagGive it_wyrmling_scale_ring 1
+46.55 BSBagUse it_wyrmling_scale_ring
+46.70 BSUIExpect worn.ring it_wyrmling_scale_ring
+46.80 BSUIExpect worn.chest it_bonesetters_coat
+46.90 BSUIWindow character 1
+48.40 BSUIExpect sheetworn main_hand,off_hand,hands,back,neck,belt,trinket,chest,legs,feet,ring
+48.50 shot armour_swap_proof_window_longest_names
+49.50 BSUIRightClick character 0.542 0.617
+49.90 BSUIExpect worn.ring none
+50.00 BSUIRightClick character 0.542 0.365
+50.40 BSUIExpect worn.trinket none
+50.50 BSUIRightClick character 0.542 0.554
+50.90 BSUIExpect worn.feet none
+51.00 BSUIExpect worn.legs it_roadwardens_leggings
+51.10 shot armour_swap_proof_window_three_off
+52.10 BSUIWindow character 0
+52.50 BSSaveWipe
+52.70 BSSaveSlot none
+53.10 quit

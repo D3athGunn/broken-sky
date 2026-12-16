@@ -1,0 +1,202 @@
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSAudioMute music 1
+0.80 BSCombatLog 1
+0.90 BSTeleport -3000 -3000 100 0
+1.00 BSCombatClass cl_knight
+1.10 BSCombatHealth 999
+1.50 BSAudioReset
+2.00 BSCombatSpawn cr_driftstone 700 0
+3.00 BSCombatTargetNearest cr_driftstone 3000
+3.20 BSCombatKillTarget 0
+5.00 BSAudioExpect creature.death.driftstone 1 1
+5.20 BSCombatClear
+5.40 BSCombatSpawn cr_greater_driftstone 800 0
+6.40 BSCombatTargetNearest cr_greater_driftstone 3000
+6.60 BSCombatKillTarget 0
+8.40 BSAudioExpect creature.death.greatstone 1 1
+8.60 BSCombatClear
+8.80 BSCombatSpawn cr_rimcutter_chiseler 700 0
+9.80 BSCombatTargetNearest cr_rimcutter_chiseler 3000
+10.00 BSCombatKillTarget 0
+11.60 BSAudioExpect creature.death.chiseler 1 1
+11.80 BSCombatClear
+12.00 BSCombatSpawn cr_rimcutter_lookout 700 0
+13.00 BSCombatTargetNearest cr_rimcutter_lookout 3000
+13.20 BSCombatKillTarget 0
+14.80 BSAudioExpect creature.death.lookout 1 1
+15.00 BSCombatClear
+15.20 BSCombatSpawn cr_foreman_brugga 700 0
+16.20 BSCombatTargetNearest cr_foreman_brugga 3000
+16.40 BSCombatKillTarget 0
+18.20 BSAudioExpect creature.death.brugga 1 1
+18.30 BSAudioExpect out.unknown 0 0
+18.35 BSAudioExpect out.missing 0 0
+18.40 BSCombatClear
+# ---- Falling Shard
+18.60 BSCombatClass cl_mage
+19.00 BSLook 0 17
+19.50 BSSlomo 0.1
+19.60 BSVfxPlay sk_falling_shard swing 900 3
+19.95 shot gear_polish2_small_shard_1
+20.00 shot gear_polish2_small_shard_2
+20.05 shot gear_polish2_small_shard_3
+20.10 shot gear_polish2_small_shard_4
+20.15 shot gear_polish2_small_shard_5
+20.20 shot gear_polish2_small_shard_6
+20.25 shot gear_polish2_small_shard_7
+20.30 shot gear_polish2_small_shard_8
+20.40 BSSlomo 1
+# ---- the guard, a small and a tall shield
+23.00 BSCombatClass cl_knight
+23.20 BSCombatLevel 4
+23.30 BSCombatHealth 999
+23.40 BSTeleport -3000 -3000 100 0
+23.50 BSBagGive it_tuskring_shield 1
+23.60 BSBagUse it_tuskring_shield Done
+23.70 BSBagExpect worn.off_hand it_tuskring_shield
+23.80 BSVfxNiagara 1
+23.90 BSGear None 1
+25.70 BSSwayCam 20 300 110 95
+26.10 BSCombatUse 4
+26.20 shot gear_polish2_small_guard_small_niagara_1_raise
+26.80 shot gear_polish2_small_guard_small_niagara_2_front
+27.20 BSSwayCam 300 300 110 95
+27.70 shot gear_polish2_small_guard_small_niagara_3_left
+27.90 BSVfxPlay state_guard impact 200 1
+28.00 shot gear_polish2_small_guard_small_niagara_4_struck
+30.40 BSBagTake it_tuskring_shield 1
+30.70 BSCombatClear
+31.00 BSCombatClass cl_knight
+31.20 BSCombatLevel 4
+31.30 BSCombatHealth 999
+31.40 BSTeleport -3000 -3000 100 0
+31.50 BSBagGive it_tuskring_shield 1
+31.60 BSBagUse it_tuskring_shield Done
+31.70 BSBagExpect worn.off_hand it_tuskring_shield
+31.80 BSVfxNiagara 0
+31.90 BSGear None 1
+33.70 BSSwayCam 20 300 110 95
+34.10 BSCombatUse 4
+34.20 shot gear_polish2_small_guard_small_flat_1_raise
+34.80 shot gear_polish2_small_guard_small_flat_2_front
+35.20 BSSwayCam 300 300 110 95
+35.70 shot gear_polish2_small_guard_small_flat_3_left
+35.90 BSVfxPlay state_guard impact 200 1
+36.00 shot gear_polish2_small_guard_small_flat_4_struck
+38.40 BSBagTake it_tuskring_shield 1
+38.70 BSCombatClear
+39.00 BSCombatClass cl_knight
+39.20 BSCombatLevel 4
+39.30 BSCombatHealth 999
+39.40 BSTeleport -3000 -3000 100 0
+39.50 BSBagGive it_eaglewall_shield 1
+39.60 BSBagUse it_eaglewall_shield Done
+39.70 BSBagExpect worn.off_hand it_eaglewall_shield
+39.80 BSVfxNiagara 1
+39.90 BSGear None 1
+41.70 BSSwayCam 20 300 110 95
+42.10 BSCombatUse 4
+42.20 shot gear_polish2_small_guard_tall_niagara_1_raise
+42.80 shot gear_polish2_small_guard_tall_niagara_2_front
+43.20 BSSwayCam 300 300 110 95
+43.70 shot gear_polish2_small_guard_tall_niagara_3_left
+43.90 BSVfxPlay state_guard impact 200 1
+44.00 shot gear_polish2_small_guard_tall_niagara_4_struck
+46.40 BSBagTake it_eaglewall_shield 1
+46.70 BSCombatClear
+47.00 BSCombatClass cl_knight
+47.20 BSCombatLevel 4
+47.30 BSCombatHealth 999
+47.40 BSTeleport -3000 -3000 100 0
+47.50 BSBagGive it_eaglewall_shield 1
+47.60 BSBagUse it_eaglewall_shield Done
+47.70 BSBagExpect worn.off_hand it_eaglewall_shield
+47.80 BSVfxNiagara 0
+47.90 BSGear None 1
+49.70 BSSwayCam 20 300 110 95
+50.10 BSCombatUse 4
+50.20 shot gear_polish2_small_guard_tall_flat_1_raise
+50.80 shot gear_polish2_small_guard_tall_flat_2_front
+51.20 BSSwayCam 300 300 110 95
+51.70 shot gear_polish2_small_guard_tall_flat_3_left
+51.90 BSVfxPlay state_guard impact 200 1
+52.00 shot gear_polish2_small_guard_tall_flat_4_struck
+52.40 BSBagTake it_eaglewall_shield 1
+52.70 BSCombatClear
+53.00 BSVfxNiagara 1
+# ---- the wolf's bite
+53.50 BSCombatClass cl_mage
+53.70 BSTeleport 0 -2500 110 0
+53.90 BSCombatHealth 99999
+54.10 BSCombatSpawn cr_grey_wolf 500 0
+55.30 BSCombatTargetNearest cr_grey_wolf 3000
+55.40 BSFeetWatch cr_grey_wolf 330 90 40 0
+57.55 BSSlomo 0.12
+57.60 shot gear_polish2_small_bite_01
+57.67 shot gear_polish2_small_bite_02
+57.74 shot gear_polish2_small_bite_03
+57.81 shot gear_polish2_small_bite_04
+57.88 shot gear_polish2_small_bite_05
+57.95 shot gear_polish2_small_bite_06
+58.02 shot gear_polish2_small_bite_07
+58.09 shot gear_polish2_small_bite_08
+58.16 shot gear_polish2_small_bite_09
+58.23 shot gear_polish2_small_bite_10
+58.30 shot gear_polish2_small_bite_11
+58.37 shot gear_polish2_small_bite_12
+58.44 shot gear_polish2_small_bite_13
+58.51 shot gear_polish2_small_bite_14
+58.58 shot gear_polish2_small_bite_15
+58.65 shot gear_polish2_small_bite_16
+58.72 shot gear_polish2_small_bite_17
+58.79 shot gear_polish2_small_bite_18
+58.86 shot gear_polish2_small_bite_19
+58.93 shot gear_polish2_small_bite_20
+59.00 shot gear_polish2_small_bite_21
+59.07 shot gear_polish2_small_bite_22
+59.14 shot gear_polish2_small_bite_23
+59.21 shot gear_polish2_small_bite_24
+59.28 shot gear_polish2_small_bite_25
+59.35 shot gear_polish2_small_bite_26
+59.42 shot gear_polish2_small_bite_27
+59.49 shot gear_polish2_small_bite_28
+59.56 shot gear_polish2_small_bite_29
+59.63 shot gear_polish2_small_bite_30
+59.70 shot gear_polish2_small_bite_31
+59.77 shot gear_polish2_small_bite_32
+59.84 shot gear_polish2_small_bite_33
+59.91 shot gear_polish2_small_bite_34
+59.98 shot gear_polish2_small_bite_35
+60.05 shot gear_polish2_small_bite_36
+60.12 shot gear_polish2_small_bite_37
+60.19 shot gear_polish2_small_bite_38
+60.26 shot gear_polish2_small_bite_39
+60.33 shot gear_polish2_small_bite_40
+60.40 BSSlomo 1
+60.90 BSFeetWatchOff
+# ---- a real blocked blow
+61.50 BSCombatClear
+61.70 BSCombatClass cl_knight
+61.80 BSCombatLevel 4
+61.90 BSCombatHealth 99999
+62.00 BSTeleport -3000 -3000 100 0
+62.10 BSBagGive it_eaglewall_shield 1
+62.20 BSBagUse it_eaglewall_shield Done
+62.30 BSBagExpect worn.off_hand it_eaglewall_shield
+62.40 BSVfxNiagara 0
+62.50 BSVfxLog 1
+62.55 BSAudioReset
+62.60 BSCombatSpawn cr_furrow_boar 300 0
+66.60 BSCombatHealth 99999
+66.90 BSAudioExpect player.skill.guard-block 0 0
+67.00 BSCombatUse 4
+70.00 BSCombatHealth 99999
+73.15 BSAudioExpect player.skill.guard-block 3 3
+73.50 BSCombatHealth 99999
+76.40 BSAudioExpect player.skill.guard-block 3 3
+76.50 BSVfxLog 0
+76.60 BSVfxNiagara 1
+76.70 BSBagTake it_eaglewall_shield 1
+76.90 BSCombatClear
+77.50 quit

@@ -1,0 +1,141 @@
+# The towns' public places (AI players, piece E3), on the zone: Gate Court, the market row, Dawnglade's square and
+# its inn, first as the design's routines alone left them (the towns' life off), then with the towns' life on, from
+# the same dice. Pictures from fixed cameras over the player (the player's hero stands under the eye): the market row
+# from the square's south-east, the square from its south (the fountain's hands, the view kept clear), the inn's front
+# from the square's north, Gate Court from inside the gate (the fountain, the great stair) and from its east towards the
+# gate (the benches, the party at the gate). "After" at three moments, 150 s of the crowd's day apart, each counted.
+# TEST COMMANDS a player does not have: BSAITownLife, BSAIFastForward, BSAITown, the cameras, the teleports.
+# L_Zone is built on the machine and is not in Git. About 290 seconds of game time.
+# Run: python Tools/run_batch.py --name town --test aiplayers_town --zone --timeout 900 --keep "BSAITown|BSAIExpect|AI town|BSAIStats online|BSAIStats per|BSPerf|rror" --last 160
+# Expect, in the second half only (the first half is the "before" and checks nothing): at each of the three moments
+# four lines "BSAIExpectTown after_mN_...: yes" for the place in the picture (its least less one in it, no more than its
+# most, someone sitting where it has seats, someone in talk, someone crossing), "BSAIExpectClearView: yes" at the square,
+# "BSAIExpectCrowd after_mN: yes" at each moment (no two of one look within 15 m at a named place). No error lines.
+# The cost, in each half at the square: BSAIStats over 20 s as in play, then over 8 s with all eighty held at full
+# simulation (BSAILevel full, the load test's way: eighty bodies near).
+2.0 BSAIChatLog 0
+# ---- before: the design's routines alone
+3.0 BSAIWatchOff
+3.1 BSAITownLife 0
+3.5 BSAITeleportXY -137500 52500
+3.7 BSAIFace -21
+4.0 BSAIFastForward 600
+12.0 BSAITown before
+13.0 BSAITeleportXY -136700 52400
+13.2 BSAILookFrom -136700 52400 420 -136450 55600 80
+17.0 BSAITown before_market_row
+17.5 shot aiplayers_town_before_market_row
+18.0 BSAITeleportXY -137800 55000
+18.2 BSAILookFrom -137800 55000 520 -138400 50800 120
+22.0 BSAITown before_square
+22.5 shot aiplayers_town_before_square
+23.0 BSAITeleportXY -137900 50800
+23.2 BSAILookFrom -137900 50800 380 -138500 47600 200
+27.0 BSAITown before_inn
+27.5 shot aiplayers_town_before_inn
+28.0 BSAIWatchOff
+28.2 BSAITeleportXY -137500 52500
+28.4 BSAIFace -21
+28.6 BSLook -21 -8
+30.0 BSAIStats 1
+50.0 BSAIStats 1
+50.2 BSPerf 8
+59.0 BSAILevel full
+66.0 BSAIStats 1
+74.0 BSAIStats 1
+74.2 BSAILevel auto
+80.0 BSAITeleportXY 86000 -37600
+80.2 BSAILookFrom 86000 -37600 500 89800 -38600 150
+95.0 BSAITown before_gate_court
+95.5 shot aiplayers_town_before_gate_court_from_the_gate
+96.0 BSAITeleportXY 90600 -38900
+96.2 BSAILookFrom 90600 -38900 650 85800 -37300 100
+101.0 BSAITown before_gate_court_west
+101.5 shot aiplayers_town_before_gate_court_to_the_gate
+# ---- after: the towns' life on, the same dice
+105.0 BSAIWatchOff
+105.1 BSAITownLife 1
+105.5 BSAITeleportXY -137500 52500
+105.7 BSAIFace -21
+106.0 BSAIFastForward 600
+114.0 BSAITown after_m1
+114.2 BSAIExpectCrowd after_m1
+115.0 BSAITeleportXY -136700 52400
+115.2 BSAILookFrom -136700 52400 420 -136450 55600 80
+119.0 BSAIExpectTown after_m1_market_row
+119.5 shot aiplayers_town_after_m1_market_row
+120.0 BSAITeleportXY -137800 55000
+120.2 BSAILookFrom -137800 55000 520 -138400 50800 120
+124.0 BSAIExpectTown after_m1_square
+124.2 BSAIExpectClearView
+124.5 shot aiplayers_town_after_m1_square
+125.0 BSAITeleportXY -137900 50800
+125.2 BSAILookFrom -137900 50800 380 -138500 47600 200
+129.0 BSAIExpectTown after_m1_inn
+129.5 shot aiplayers_town_after_m1_inn
+130.0 BSAIWatchOff
+130.2 BSAITeleportXY -137500 52500
+130.4 BSAIFace -21
+130.6 BSLook -21 -8
+132.0 BSAIStats 1
+152.0 BSAIStats 1
+152.2 BSPerf 8
+161.0 BSAILevel full
+168.0 BSAIStats 1
+176.0 BSAIStats 1
+176.2 BSAILevel auto
+182.0 BSAITeleportXY 86000 -37600
+182.2 BSAILookFrom 86000 -37600 500 89800 -38600 150
+197.0 BSAIExpectTown after_m1_gate_court
+197.5 shot aiplayers_town_after_m1_gate_court_from_the_gate
+198.0 BSAITeleportXY 90600 -38900
+198.2 BSAILookFrom 90600 -38900 650 85800 -37300 100
+203.0 BSAIExpectTown after_m1_gate_court_west
+203.5 shot aiplayers_town_after_m1_gate_court_to_the_gate
+# moment 2: 150 s of the crowd's day later
+204.0 BSAIFastForward 150
+211.8 BSAIExpectCrowd after_m2
+212.0 BSAIExpectTown after_m2_gate_court_west
+212.5 shot aiplayers_town_after_m2_gate_court_to_the_gate
+213.0 BSAITeleportXY 86000 -37600
+213.2 BSAILookFrom 86000 -37600 500 89800 -38600 150
+218.0 BSAIExpectTown after_m2_gate_court
+218.5 shot aiplayers_town_after_m2_gate_court_from_the_gate
+219.0 BSAITeleportXY -136700 52400
+219.2 BSAILookFrom -136700 52400 420 -136450 55600 80
+234.0 BSAIExpectTown after_m2_market_row
+234.5 shot aiplayers_town_after_m2_market_row
+235.0 BSAITeleportXY -137800 55000
+235.2 BSAILookFrom -137800 55000 520 -138400 50800 120
+239.0 BSAIExpectTown after_m2_square
+239.2 BSAIExpectClearView
+239.5 shot aiplayers_town_after_m2_square
+240.0 BSAITeleportXY -137900 50800
+240.2 BSAILookFrom -137900 50800 380 -138500 47600 200
+244.0 BSAIExpectTown after_m2_inn
+244.5 shot aiplayers_town_after_m2_inn
+# moment 3: 150 s later again
+245.0 BSAIFastForward 150
+252.8 BSAIExpectCrowd after_m3
+253.0 BSAIExpectTown after_m3_inn
+253.5 shot aiplayers_town_after_m3_inn
+254.0 BSAITeleportXY -137800 55000
+254.2 BSAILookFrom -137800 55000 520 -138400 50800 120
+258.0 BSAIExpectTown after_m3_square
+258.2 BSAIExpectClearView
+258.5 shot aiplayers_town_after_m3_square
+259.0 BSAITeleportXY -136700 52400
+259.2 BSAILookFrom -136700 52400 420 -136450 55600 80
+263.0 BSAIExpectTown after_m3_market_row
+263.5 shot aiplayers_town_after_m3_market_row
+264.0 BSAITeleportXY 86000 -37600
+264.2 BSAILookFrom 86000 -37600 500 89800 -38600 150
+279.0 BSAIExpectTown after_m3_gate_court
+279.5 shot aiplayers_town_after_m3_gate_court_from_the_gate
+280.0 BSAITeleportXY 90600 -38900
+280.2 BSAILookFrom 90600 -38900 650 85800 -37300 100
+285.0 BSAIExpectTown after_m3_gate_court_west
+285.5 shot aiplayers_town_after_m3_gate_court_to_the_gate
+286.0 BSAITown after_at_the_end
+287.0 BSAIWatchOff
+288.0 quit

@@ -1,0 +1,34 @@
+# Online, the group as the player sees it: the THIRD client's script (Linneth, knight; it draws nothing). What is tested,
+# and how to run it, is in online_group_ui_a.txt. She hears nothing of the group, asks to be let in, stands far away and
+# is put out.
+2.00 EnableCheats
+2.50 BSNetStartTogether 3
+3.00 BSNetWatch 0
+8.00 BSNetPlace -60330 34620 ground 0
+20.00 BSNetStartTogether 3
+32.00 BSNetStartTogether 3
+42.00 BSNetStartTogether 3
+42.40 BSUIGroupExpect dots 0
+50.00 BSNetStartTogether 3
+50.20 BSUIGroupExpect noline Follow_me_to_the_mill
+50.40 BSUIGroupExpect noline Wait_for_me,_I_am
+51.00 BSPartyDo join Saelis
+54.00 BSUIGroupExpect line You_ask_Saelis
+60.00 BSNetStartTogether 3
+60.20 BSUIGroupExpect frames 2
+60.40 BSUIGroupExpect dots 2
+61.00 BSNetPlace -143927 54058 ground 180
+70.00 BSNetStartTogether 3
+71.00 BSUIGroupExpect dots 2
+81.00 BSNetStartTogether 3
+81.20 BSUIGroupExpect frames 0
+81.40 BSUIGroupExpect line You_have_been_removed
+82.00 BSNetPlace -60330 33320 ground 0
+88.00 BSPartyDo invite Vaenor
+92.00 BSNetStartTogether 3
+94.00 BSUIGroupExpect frames 1
+97.00 BSUIGroupExpect ask join:Saelis
+97.50 BSPartyDo answer yes
+100.00 BSNetStartTogether 3
+100.20 BSUIGroupExpect frames 2
+102.00 quit

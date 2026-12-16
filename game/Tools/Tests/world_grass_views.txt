@@ -1,0 +1,110 @@
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+0.75 BSMeadowGrass
+0.80 BSPhotoOff
+1.00 BS.MeadowGrass 1
+1.10 BSDev goto 68700 -36300 0
+5.20 BSWhere
+5.50 BSPhotoCamOver 69200 -36300 350 0 0 0 50
+5.60 BSPhotoLookAt 84000 -37250 18200 0.5 0.5
+5.70 BSDev time own
+8.70 BSMeadowGrassExpect 5000
+8.75 BSMeadowGrassExpect 15 75800 -38600 8
+8.80 BSMeadowGrassExpect 15 76500 -35800 8
+8.90 shot world_grass_gate_bridge_on
+9.30 BS.MeadowGrass 0
+10.90 BSMeadowGrassExpect none
+11.10 shot world_grass_gate_bridge_off
+# ---- pl_west_gate_day: Highcrown's West Gate from the bridge's end (build 3.1's shot of the same name)
+11.50 BSPhotoOff
+11.70 BS.MeadowGrass 1
+11.80 BSDev goto 78000 -37250 0
+21.90 BSWhere
+22.20 BSPhotoCamOver 78500 -37250 450 0 0 0 50
+22.30 BSPhotoLookAt 84000 -37250 18300 0.5 0.5
+22.40 BSDev time own
+25.40 BSMeadowGrassExpect 5000
+25.60 shot world_grass_pl_west_gate_day_on
+26.00 BS.MeadowGrass 0
+27.60 BSMeadowGrassExpect none
+27.80 shot world_grass_pl_west_gate_day_off
+# ---- l8_castle_from_road: the castle from the road below, at the bridge's end (build 3.1's shot)
+28.20 BSPhotoOff
+28.40 ShowFlag.LightFunctions 0
+28.50 BSCombatWatchOff
+28.70 BS.MeadowGrass 1
+28.80 BSDev goto 78500 -37250 0
+38.90 BSWhere
+39.20 BSPhotoCamOver 78500 -37250 450 0 0 0 60
+39.30 BSPhotoLookAt 84000 -37250 18300 0.5 0.5
+39.40 BSDev time own
+42.40 BSMeadowGrassExpect 5000
+42.60 shot world_grass_l8_castle_from_road_on
+43.00 BS.MeadowGrass 0
+44.60 BSMeadowGrassExpect none
+44.80 shot world_grass_l8_castle_from_road_off
+45.20 ShowFlag.LightFunctions 2
+# ---- l5_square_above: Dawnglade's square from 26 m up (build 3.1's shot)
+45.30 BSPhotoOff
+45.50 ShowFlag.LightFunctions 0
+45.60 BSCombatWatchOff
+45.80 BS.MeadowGrass 1
+45.90 BSDev goto -138500 55200 0
+50.00 BSWhere
+50.30 BSPhotoCamOver -138500 55200 2600 0 0 0 60
+50.40 BSPhotoLookAtOver -138500 51400 0 0.5 0.5
+50.50 BSDev time own
+53.50 BSMeadowGrassExpect 5000
+53.55 BSMeadowGrassExpect 15 -141000 53100 6
+53.70 shot world_grass_l5_square_above_on
+54.10 BS.MeadowGrass 0
+55.70 BSMeadowGrassExpect none
+55.90 shot world_grass_l5_square_above_off
+56.30 ShowFlag.LightFunctions 2
+# ---- pl_five_hands_fountain_day: the Five Hands Fountain in Dawnglade Square (build 3.1's shot)
+56.40 BSPhotoOff
+56.60 BS.MeadowGrass 1
+56.70 BSDev goto -135600 50300 0
+60.80 BSWhere
+61.10 BSPhotoCamOver -136000 50500 600 0 0 0 50
+61.20 BSPhotoLookAtOver -138500 51750 250 0.5 0.5
+61.30 BSDev time own
+64.30 BSMeadowGrassExpect 5000
+64.35 BSMeadowGrassExpect 15 -141000 53100 6
+64.50 shot world_grass_pl_five_hands_fountain_day_on
+64.90 BS.MeadowGrass 0
+66.50 BSMeadowGrassExpect none
+66.70 shot world_grass_pl_five_hands_fountain_day_off
+# ---- vp1_dawnglade_square_day: viewpoint 1, Dawnglade Square (build 3.1's shot)
+67.10 BSPhotoOff
+67.30 BS.MeadowGrass 1
+67.40 BSDev goto -140900 54200 0
+71.50 BSWhere
+71.80 BSPhotoCamOver -140200 53600 450 0 0 0 50
+71.90 BSPhotoLookAt -136000 50000 2500 0.5 0.5
+72.00 BSDev time own
+75.00 BSMeadowGrassExpect 5000
+75.05 BSMeadowGrassExpect 15 -136100 49600 5
+75.20 shot world_grass_vp1_dawnglade_square_day_on
+75.60 BS.MeadowGrass 0
+77.20 BSMeadowGrassExpect none
+77.40 shot world_grass_vp1_dawnglade_square_day_off
+# ---- village_street: a village street at eye height, as lane light's camera 10
+77.80 BSPhotoOff
+78.00 BS.MeadowGrass 1
+78.10 BSDev goto -136700 52300 0
+82.20 BSWhere
+82.50 BSPhotoCamOver -136300 52350 170 0 0 0 55
+82.60 BSPhotoLookAtOver -132600 52800 220 0.5 0.5
+82.70 BSDev time own
+85.70 BSMeadowGrassExpect 5000
+85.75 BSMeadowGrassExpect 15 -133800 53700 5
+85.90 shot world_grass_village_street_on
+86.30 BS.MeadowGrass 0
+87.90 BSMeadowGrassExpect none
+88.10 shot world_grass_village_street_off
+88.50 BS.MeadowGrass 1
+89.00 BSMeadowGrass
+89.50 quit

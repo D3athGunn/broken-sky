@@ -1,0 +1,44 @@
+#! -Extra -BSSaveSlot=Test_demon_stones_look
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSSaveWipe
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 10
+1.5 BSDemonList
+
+# ---- the Long Look's (1)
+2.0 BSDemonGo stone1 9 0
+8.0 BSDemonGo stone1 9 0
+8.5 BSDev time noon
+10.0 shot demon_look_stone1
+10.5 BSPerf 5
+
+# ---- the meadow's (2)
+17.0 BSDemonGo stone2 9 0
+23.0 BSDemonGo stone2 9 0
+23.5 BSDev time noon
+25.0 shot demon_look_stone2
+25.5 BSPerf 5
+
+# ---- the Barley Field's (3)
+32.0 BSDemonGo stone3 9 0
+38.0 BSDemonGo stone3 9 0
+38.5 BSDev time noon
+40.0 shot demon_look_stone3
+40.5 BSPerf 5
+
+# ---- Hewnwood's (4)
+47.0 BSTeleport -34380 3992 3096 -10.9
+53.0 BSTeleport -34380 3992 3096 -10.9
+53.5 BSDev time noon
+55.0 shot demon_look_stone4
+55.5 BSPerf 5
+
+# ---- Rimside's (5)
+62.0 BSTeleport -67128 46645 1811 76.8
+68.0 BSTeleport -67128 46645 1811 76.8
+68.5 BSDev time noon
+70.0 shot demon_look_stone5
+70.5 BSPerf 5
+77.0 BSDemonList
+78.0 quit

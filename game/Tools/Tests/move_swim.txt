@@ -1,0 +1,171 @@
+# Pictures: move_swim_*.png (stand-ins until the swim's clips are in: he stands in the water to his chest at rest
+
+1.0 BSSwimPool 6000 -6000 1500 170
+1.1 BSSwimRamp 7700 -6000 180 230 14 600
+1.2 BSSwimStream -9000 6000 -1000 6000 600 170 80 1
+1.25 BSSwimPool -6000 -6000 4000 170
+1.3 BSSwimLog 1
+1.4 BSSwimExpect deep_at 6000,-6000
+1.4 BSSwimExpect dry_at 0,0
+1.5 BSSwimDeepBetween 3000 -6000 9000 -6000
+1.5 BSSwimDeepBetween 3000 -3000 9000 -3000
+
+# 1. Wading in down the ramp: dry, then slower the deeper, then afloat at his swim line.
+2.0 BSTeleport 7650 -6000 320 180
+2.1 BSLook 100 -10
+3.0 BSSwimStatus
+3.0 BSSwimExpect in_water 0
+3.0 BSSwimExpect line_near 120
+3.1 shot move_swim_01_dry_on_the_ramp
+3.5 BSDrive 1 0 0 0.9
+4.6 BSLook 100 -10
+4.7 BSSwimStatus
+4.7 BSSwimExpect wading 1
+4.7 BSSwimExpect swimming 0
+4.8 shot move_swim_02_wading
+5.0 BSDrive 1 0 0 0.25
+5.6 BSSwimStatus
+5.7 BSLook 100 -10
+5.8 shot move_swim_03_wading_deeper
+6.0 BSDrive 1 0 0 2.0
+6.6 BSLook 100 -10
+6.62 shot move_swim_04_going_afloat
+8.3 BSSwimExpect swimming 1
+8.3 BSSwimExpect entry waded
+8.4 BSSwimStatus
+8.4 BSAnim
+
+# 2. At the surface: still, forward, backwards, sideways, a turn.
+10.0 BSLook 100 -10
+10.1 BSSwimExpect speed_under 20
+10.1 BSSwimExpect depth_over 100
+10.2 shot move_swim_05_treading
+10.5 BSDrive 1 0 0 3
+12.5 BSSwimExpect speed_near 360
+12.5 BSWhere
+12.6 BSLook 100 -10
+12.62 shot move_swim_06_stroke_from_the_side
+13.0 shot move_swim_07_stroke_from_behind
+14.0 BSDrive -1 0 0 2.5
+16.0 BSSwimExpect speed_near 180
+16.5 BSDrive 0 1 0 2.5
+18.5 BSSwimExpect speed_near 270
+19.0 BSDrive 1 0 1 2.5
+21.0 BSSwimStatus
+21.8 BSSwimExpect swimming 1
+
+# 3. The camera stays over the water: look up from the surface.
+22.0 BSLook 200 35
+22.8 BSSwimStatus
+22.8 BSSwimExpect camera_over 20
+22.9 shot move_swim_08_look_held_over_the_water
+23.0 BSLook 0 -12
+
+# 4. Out: swim to the ramp, stand where the bed comes up, walk out dry.
+23.5 BSTeleport 6500 -6000 142 0
+24.0 BSSwimExpect swimming 1
+24.0 BSDrive 1 0 0 6
+25.6 BSLook 80 -10
+25.62 shot move_swim_09_standing_up_on_the_ramp
+30.5 BSSwimStatus
+30.5 BSSwimExpect ended stood
+30.5 BSSwimExpect in_water 0
+30.6 BSWhere
+30.7 shot move_swim_10_out_and_dry
+
+# 5. Out of the air: a fall of 6 m into the middle of the pool; he goes under and comes up.
+31.0 BSTeleport 6000 -6000 862 0
+31.05 BSLook 90 -5
+31.6 BSSlomo 0.2
+31.75 shot move_swim_11_falling_in
+31.9 shot move_swim_12_under
+32.05 shot move_swim_13_coming_up
+32.6 shot move_swim_14_up
+32.7 BSSlomo 1
+34.0 BSSwimExpect swimming 1
+34.0 BSSwimExpect entry fell
+34.1 BSSwimStatus
+
+# 6. Out of the air into the shallows: a landing on the bed, no swim.
+35.0 BSTeleport 7230 -6000 500 180
+37.0 BSSwimExpect swimming 0
+37.0 BSSwimExpect wading 1
+37.1 BSSwimStatus
+37.1 BSWhere
+
+# 7. A rider: the horse wades, and at the deep it leaves him and he swims; afloat no mount comes.
+38.0 BSTeleport 7650 -6000 320 180
+39.0 BSMount RidingHorse
+41.5 BSSwimExpect mounted 1
+41.6 BSDrive 1 0 0 0.6
+42.6 BSLook 100 -10
+42.7 BSSwimStatus
+42.8 shot move_swim_15_the_horse_wades
+43.0 BSDrive 1 0 0 3
+46.5 BSSwimExpect mounted 0
+46.5 BSSwimExpect swimming 1
+46.5 BSSwimExpect entry mount
+46.6 BSMount RidingHorse
+46.8 BSSwimExpect mounted 0
+46.9 BSLook 100 -10
+47.0 shot move_swim_16_the_mount_left_he_swims
+
+# 8. A glide that ends on the water: put 10 m over the wide pool's west side, the wing opened in the fall, a dive
+#    onto the water. (The commands stand well apart: on a busy machine several of one frame would find him still
+#    afloat. The wide pool: a glide needs 30 m and more to come down.)
+47.2 BSGlideGrant 1
+47.6 BSTeleport -9500 -6000 1262 0
+48.3 BSGlideBegin
+48.4 BSDrive 1 0 0 3.5
+48.9 BSGlideExpect gliding 1
+49.0 BSLook 60 -10
+49.1 shot move_swim_17_gliding_low_over_the_pool
+56.0 BSGlideExpect ended water
+56.0 BSSwimExpect swimming 1
+56.0 BSSwimExpect entry glided
+56.1 BSSwimStatus
+56.2 shot move_swim_18_afloat_after_the_glide
+
+# 9. Other bodies: the swim line goes by the body.
+57.0 BSBody human f
+57.5 BSSwimStatus
+57.5 BSSwimExpect line_near 103
+57.5 BSSwimExpect swimming 1
+57.6 BSLook 60 -8
+57.7 shot move_swim_19_human_woman_afloat
+58.0 BSBody orc m
+58.5 BSSwimStatus
+58.5 BSSwimExpect line_near 125
+58.6 BSLook 60 -8
+58.7 shot move_swim_20_orc_man_afloat
+59.0 BSBody draconid m
+59.5 BSSwimStatus
+59.5 BSSwimExpect line_near 116.5
+59.6 BSLook 60 -8
+59.7 shot move_swim_21_draconid_man_afloat
+60.0 BSBody light_elf m
+60.5 BSSwimStatus
+
+# 10. The stream: the current carries a swimmer; he is told 60 m above the lip, and held 25 m above it.
+61.0 BSTeleport -7150 6000 142 0
+61.2 BSLook 0 -15
+63.5 BSSwimStatus
+63.5 BSSwimExpect swimming 1
+63.6 BSDrive 1 0 0 14
+66.0 BSSwimStatus
+77.0 BSSwimStatus
+77.0 BSSwimExpect held 1
+77.0 BSSwimExpect lip_over 24
+77.0 BSSwimExpect lip_under 26
+77.0 BSSwimExpect speed_under 40
+77.2 shot move_swim_22_held_above_the_lip
+# still, he stays at the line
+80.0 BSSwimExpect lip_over 24
+80.0 BSSwimExpect lip_under 26
+# to the side, where this test's water ends without a bank: the swim ends there
+80.5 BSDrive 0 1 0 4
+85.0 BSSwimExpect ended nowater
+85.0 BSSwimExpect swimming 0
+85.1 BSWhere
+85.2 BSSwimStatus
+86.0 quit

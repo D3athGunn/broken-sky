@@ -1,0 +1,84 @@
+# Read: `script ran to its end: True`, twelve BSPerf lines a start.
+0.2   BSGraphicsPreset 3
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+1.2   ShowFlag.LightFunctions 0
+1.5   BSDev time own
+3.0   BSTeleport 85530 -37300 17800 -39
+11.0  BSLook -39 -6
+11.5  BSLanterns 0
+14.0  BSPerf 8
+22.5  BSPerfCount
+22.6  shot perf_l8_01
+# window 2: the same at dusk
+23.0  BSDev time dusk
+27.0  BSLanterns 0
+29.0  BSPerf 8
+37.5  BSPerfCount
+37.6  shot perf_l8_02
+# window 3: Epic, the great stair from Gate Street, by day
+38.0  BSDev time own
+38.3  BSTeleport 89900 -38800 17800 -13
+44.0  BSLook -13 -4
+47.0  BSPerf 8
+55.5  BSPerfCount
+55.6  shot perf_l8_03
+# window 4: the same at dusk
+56.0  BSDev time dusk
+60.0  BSLanterns 0
+62.0  BSPerf 8
+70.5  BSPerfCount
+70.6  shot perf_l8_04
+# window 5: Epic, the river from its west bank, where it ended in the distance (by day)
+71.0  BSDev time own
+71.3  BSTeleport 71565 -48368 17800 -50
+79.0  BSLook -50 -8
+82.0  BSPerf 8
+90.5  BSPerfCount
+90.6  shot perf_l8_05
+# window 6: Epic, the water under the Falls Bridge
+91.0  BSTeleport 71521 -41591 17300 92
+98.0  BSLook 92 -14
+101.0 BSPerf 8
+109.5 BSPerfCount
+109.6 shot perf_l8_06
+# --- the same six at Low
+110.0 BSGraphicsPreset 0
+110.5 BSGraphics
+111.0 BSTeleport 85530 -37300 17800 -39
+119.0 BSLook -39 -6
+119.5 BSLanterns 0
+122.0 BSPerf 8
+130.5 BSPerfCount
+130.6 shot perf_l8_07
+131.0 BSDev time dusk
+135.0 BSLanterns 0
+137.0 BSPerf 8
+145.5 BSPerfCount
+145.6 shot perf_l8_08
+146.0 BSDev time own
+146.3 BSTeleport 89900 -38800 17800 -13
+152.0 BSLook -13 -4
+155.0 BSPerf 8
+163.5 BSPerfCount
+163.6 shot perf_l8_09
+164.0 BSDev time dusk
+168.0 BSLanterns 0
+170.0 BSPerf 8
+178.5 BSPerfCount
+178.6 shot perf_l8_10
+179.0 BSDev time own
+179.3 BSTeleport 71565 -48368 17800 -50
+187.0 BSLook -50 -8
+190.0 BSPerf 8
+198.5 BSPerfCount
+198.6 shot perf_l8_11
+199.0 BSTeleport 71521 -41591 17300 92
+206.0 BSLook 92 -14
+209.0 BSPerf 8
+217.5 BSPerfCount
+217.6 shot perf_l8_12
+218.0 BSGraphicsPreset 3
+218.5 ShowFlag.LightFunctions 2
+219.0 quit

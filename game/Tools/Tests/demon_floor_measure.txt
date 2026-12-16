@@ -1,0 +1,87 @@
+# Run: python Tools/run_batch.py --name floor --test demon_floor_measure --zone --timeout 600 --size 1600x900 --keep "BSDemonFloorLook|BSDemonExpect|Demon: the"
+#! -Extra -BSSaveSlot=Test_demon_floor_measure
+0.50 BSUIScale 1.0
+0.70 BSUIHelpForget 0
+0.90 BSSaveWipe
+1.10 BSCombatClass cl_knight
+1.30 BSCombatLevel 10
+2.10 BSDemonWait 0 0 120
+3.10 BSDemonGo arena
+8.00 BSUIShow all 0
+8.20 BSDemonExpect phase absent
+8.30 BSDemonExpect floor 7
+8.50 BSPhotoCam -107650 -106300 57800 280.6 -90.0 0 60
+9.80 BSDemonFloorLook bare
+11.60 shot floor_top_a_bare
+12.00 BSDemonFloorLook try old 0.95 0.35
+13.80 shot floor_top_b_old
+14.20 BSDemonFloorLook mask old
+16.00 shot floor_top_c_maskold
+16.40 BSDemonFloorLook try old 0.317 0.117
+18.20 shot floor_top_d_third_old
+18.60 BSDemonFloorLook try new 0.10 0.037
+20.40 shot floor_top_j_new_10
+20.80 BSDemonFloorLook try new 0.12 0.044
+22.60 shot floor_top_k_new_12
+23.00 BSDemonFloorLook try new 0.14 0.052
+24.80 shot floor_top_l_new_14
+25.20 BSDemonFloorLook try new 0.17 0.063
+27.00 shot floor_top_m_new_17
+27.40 BSDemonFloorLook own
+29.20 shot floor_top_g_new
+29.60 BSDemonFloorLook mask new
+31.40 shot floor_top_h_masknew
+31.80 BSDemonFloorLook bare
+33.60 shot floor_top_i_bare
+34.00 BSDemonFloorLook own
+34.30 BSPhotoCam -107650 -106300 52000 280.6 -90.0 0 60
+35.60 BSDemonFloorLook bare
+37.40 shot floor_low_a_bare
+37.80 BSDemonFloorLook try old 0.95 0.35
+39.60 shot floor_low_b_old
+40.00 BSDemonFloorLook mask old
+41.80 shot floor_low_c_maskold
+42.20 BSDemonFloorLook try old 0.317 0.117
+44.00 shot floor_low_d_third_old
+44.40 BSDemonFloorLook try new 0.10 0.037
+46.20 shot floor_low_j_new_10
+46.60 BSDemonFloorLook try new 0.12 0.044
+48.40 shot floor_low_k_new_12
+48.80 BSDemonFloorLook try new 0.14 0.052
+50.60 shot floor_low_l_new_14
+51.00 BSDemonFloorLook try new 0.17 0.063
+52.80 shot floor_low_m_new_17
+53.20 BSDemonFloorLook own
+55.00 shot floor_low_g_new
+55.40 BSDemonFloorLook mask new
+57.20 shot floor_low_h_masknew
+57.60 BSDemonFloorLook bare
+59.40 shot floor_low_i_bare
+59.80 BSDemonFloorLook own
+60.10 BSPhotoCam -107997 -104453 49650 280.6 -14.0 0 70
+61.40 BSDemonFloorLook bare
+63.20 shot floor_hero_a_bare
+63.60 BSDemonFloorLook try old 0.95 0.35
+65.40 shot floor_hero_b_old
+65.80 BSDemonFloorLook mask old
+67.60 shot floor_hero_c_maskold
+68.00 BSDemonFloorLook try old 0.317 0.117
+69.80 shot floor_hero_d_third_old
+70.20 BSDemonFloorLook try new 0.10 0.037
+72.00 shot floor_hero_j_new_10
+72.40 BSDemonFloorLook try new 0.12 0.044
+74.20 shot floor_hero_k_new_12
+74.60 BSDemonFloorLook try new 0.14 0.052
+76.40 shot floor_hero_l_new_14
+76.80 BSDemonFloorLook try new 0.17 0.063
+78.60 shot floor_hero_m_new_17
+79.00 BSDemonFloorLook own
+80.80 shot floor_hero_g_new
+81.20 BSDemonFloorLook mask new
+83.00 shot floor_hero_h_masknew
+83.40 BSDemonFloorLook bare
+85.20 shot floor_hero_i_bare
+85.60 BSDemonFloorLook own
+85.90 BSPhotoOff
+86.20 BSDemonExpect floor 7
+86.50 quit

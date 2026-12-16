@@ -1,0 +1,78 @@
+# fx-003: what the beacon's eye costs. One run on the lit beacon switches the whole eye off and on (BSBeaconEyeShow: its
+0.3    BSUIScale 1.0
+0.5    BSUIShow all 0
+0.6    BSUIOwnPlate 0
+0.8    BSCombatClass cl_knight
+0.9    BSBody human m cl_knight
+1.2    BSAIClear
+1.4    BSGraphicsPreset 0
+2.1    BSCombatClear
+2.2    BSDev time own
+2.4    BSQuestStart the_dark_beacon
+2.8    BSQuestCount the_dark_beacon o1 6
+3.2    BSQuestCount the_dark_beacon o2 1
+3.6    BSQuestGive it_beacon_lens 1
+4.0    BSTeleport 1340 23489 7850 0
+16.0   BSQuestExpectReach ob_beacon_brazier 1
+16.3   BSLook 0 5
+16.8   BSQuestUse
+23.0   BSQuestExpectFire ob_beacon_brazier 1
+23.2   BSPhotoCam 2300 24300 9160 225 0 0 50
+23.3   BSPhotoLookAt 1500 23500 9162 0.5 0.5
+24.0   shot fx3c_view
+26.0   BSGraphicsPreset 0
+# ---- Low: on, off, six times
+29.0   BSBeaconEyeShow 1
+31.0   BSPerf 4
+35.6   BSBeaconEyeShow 0
+37.6   BSPerf 4
+42.2   BSBeaconEyeShow 1
+44.2   BSPerf 4
+48.8   BSBeaconEyeShow 0
+50.8   BSPerf 4
+55.4   BSBeaconEyeShow 1
+57.4   BSPerf 4
+62.0   BSBeaconEyeShow 0
+64.0   BSPerf 4
+68.6   BSBeaconEyeShow 1
+70.6   BSPerf 4
+75.2   BSBeaconEyeShow 0
+77.2   BSPerf 4
+81.8   BSBeaconEyeShow 1
+83.8   BSPerf 4
+88.4   BSBeaconEyeShow 0
+90.4   BSPerf 4
+95.0   BSBeaconEyeShow 1
+97.0   BSPerf 4
+101.6   BSBeaconEyeShow 0
+103.6   BSPerf 4
+108.2   BSGraphicsPreset 3
+# ---- Epic: on, off, six times
+111.2   BSBeaconEyeShow 1
+113.2   BSPerf 4
+117.8   BSBeaconEyeShow 0
+119.8   BSPerf 4
+124.4   BSBeaconEyeShow 1
+126.4   BSPerf 4
+131.0   BSBeaconEyeShow 0
+133.0   BSPerf 4
+137.6   BSBeaconEyeShow 1
+139.6   BSPerf 4
+144.2   BSBeaconEyeShow 0
+146.2   BSPerf 4
+150.8   BSBeaconEyeShow 1
+152.8   BSPerf 4
+157.4   BSBeaconEyeShow 0
+159.4   BSPerf 4
+164.0   BSBeaconEyeShow 1
+166.0   BSPerf 4
+170.6   BSBeaconEyeShow 0
+172.6   BSPerf 4
+177.2   BSBeaconEyeShow 1
+179.2   BSPerf 4
+183.8   BSBeaconEyeShow 0
+185.8   BSPerf 4
+190.4   BSBeaconEyeShow 1
+190.7   BSGraphicsPreset 3
+191.0   BSPhotoOff
+191.3   quit

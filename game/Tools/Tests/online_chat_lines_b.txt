@@ -1,0 +1,61 @@
+# Online piece M (lane gear, 12 Dec 2026): the SECOND client's script (Vaenor, knight) of online_chat_lines; the first
+# is online_chat_lines_a.txt (Saelis, mage), whose head says what is tested and how it is run. The meetings
+# (BSNetStartTogether) are the same in both scripts.
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+20.40 BSNetGive quest q_the_reeves_welcome
+21.00 BSNetPlace -143990 54175 ground -90
+# ---- 1. Saelis's four refusals: told only to him
+24.00 BSNetStartTogether 2
+28.40 BSNetSent m_b_none chat.say=0 heard.chat.refused_no_such_name=0 heard.chat.refused_whisper_self=0 heard.chat.refused_no_party=0 heard.chat.refused_no_guild=0 heard.chat.whisper=0 heard.chat.party=0 heard.chat.guild=0
+# ---- 2. the whisper, and his answer with /r (to who whispered last)
+30.00 BSNetStartTogether 2
+32.50 BSUISay "/r Heard you."
+34.00 BSNetChatSeen m_w_got 1 whisper Saelis A quiet word, friend.
+34.20 BSNetChatSeen m_w_own 1 whisper Vaenor Heard you.
+34.40 BSUIExpect chathas.To_Saelis yes
+34.60 BSUIExpect chathas.Saelis_whispers yes
+35.00 BSNetShot online_chat_lines_02_whisper
+# ---- 3. the party: he accepts, speaks, leaves; his Party line refused after
+38.00 BSNetStartTogether 2
+40.00 BSUISay "/accept"
+42.00 BSPartyExpect members 2
+43.50 BSUISay "/p Lead on."
+45.00 BSNetChatSeen m_p_got 1 party Saelis To the camp, then.
+45.20 BSNetChatSeen m_p_own 1 party Vaenor Lead on.
+46.00 BSNetStartTogether 2
+46.50 BSUISay "/leave"
+48.50 BSPartyExpect members 0
+49.50 BSUISay "/p me neither"
+# ---- 4. the guild book: his Guild line refused before he joins, heard by both after
+52.00 BSNetStartTogether 2
+53.00 BSNpcTalk yrvane
+54.50 BSUIExpect quest open
+55.00 BSQuestYes
+60.00 BSNetStartTogether 2
+61.00 BSUISay "/g let me in"
+62.40 BSNetChatSeen m_e_person 1 emote Saelis Saelis bows.
+62.50 BSNetChatSeen m_g_not_here 0 guild Saelis The Regulars greet you.
+63.00 BSNetAsk quest.guild 1 0 n:join t:Sixth_Chair_Regulars
+64.50 BSQuestExpectGuildOf Vaenor Sixth_Chair_Regulars
+66.00 BSNetStartTogether 2
+66.50 BSUISay "/g Now I am one of you."
+68.50 BSNetChatSeen m_g_both_here 1 guild Vaenor Now I am one of you.
+68.70 BSNetSent m_g_heard heard.chat.refused_no_guild=1 heard.chat.guild=1
+# ---- 5. emotes near, then far
+70.00 BSNetStartTogether 2
+70.20 BSNetPlace -60500 34900 ground 0
+73.50 BSUISay "/bow"
+76.00 BSNetChatSeen m_e_jig_here 1 emote Saelis Saelis dances a little jig.
+76.20 BSNetChatSeen m_e_wave_at 1 emote Saelis Saelis waves at you.
+76.40 BSNetChatSeen m_e_bow_own 1 emote Vaenor You bow.
+76.80 BSNetShot online_chat_lines_05_emotes
+78.00 BSNetStartTogether 2
+78.20 BSNetPlace -60500 38900 ground 0
+82.00 BSNetChatSeen m_e_far_not_here 0 emote Saelis Saelis sighs.
+# (From this client's last BSNetSent, at 68.70: the jig, the wave at him and his own bow. Saelis's bow came before it.)
+82.40 BSNetSent m_b_end heard.chat.bad_line=0 heard.chat.own_wrong=0 heard.chat.emote=3
+86.00 BSNetStartTogether 2
+88.00 quit

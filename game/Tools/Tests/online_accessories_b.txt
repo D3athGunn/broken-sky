@@ -1,0 +1,60 @@
+# Online piece K (lane gear, 12 Dec 2026): the accessories' effects on a server. The SECOND client's script (Vaenor,
+# knight, who wears no accessory); the first is online_accessories_a.txt, whose head says what the test is. Vaenor rides
+# beside Saelis at the riding horse's own speed, hands in the same quest for its own 55 experience, and kills a boar of
+# his own, wounded, with nothing given back.
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 7
+22.00 BSNetPlace -84000 1500 ground 180
+22.30 BSLook 180 -12
+25.50 BSNetSee k_b_ready who=Vaenor level=7 dead=0 riding=0
+25.60 BSNetSeeWait k_b_ready
+# ---- 1. the mount at its own speed
+26.00 BSNetStartTogether 2
+27.00 BSMount RidingHorse
+30.00 BSNetSee k_b_horse who=Vaenor riding=1 mount=RidingHorse gallop=0
+30.50 BSDrive 1 0 0.248 8
+35.00 BSNetSee k_b_plain who=Vaenor riding=1 gallop=0 speed_over=1100 speed_under=1200
+39.50 BSNetGuard k_b_ride who=Vaenor refused=0
+40.00 BSDismount
+44.00 BSNetStartTogether 2
+# ---- 3. the quest without the locket
+70.00 BSNetStartTogether 2
+71.00 BSNetPlace -153150 57150 ground -34
+72.00 BSLook -34 -12
+73.00 BSNpcTalk hegga
+74.50 BSUIExpect quest open
+75.00 BSQuestYes
+77.00 BSNetSee k_b_taken who=Vaenor quests=q_the_reeves_welcome:a:0:-
+77.10 BSNetSeeWait k_b_taken
+78.00 BSNetPlace -137683 52214 ground 140
+79.00 BSLook 140 -12
+80.00 BSNpcTalk maera
+82.50 BSUIExpect quest open
+83.00 BSQuestYes
+85.00 BSNetSee k_b_handed_in who=Vaenor quests=q_the_reeves_welcome:d:1:o1.1
+85.10 BSNetSeeWait k_b_handed_in
+85.50 BSQuestNo
+86.00 BSNetRequests k_b_xp quest.experience_given_Vaenor=55 combat.kill_heal_given_Vaenor=0
+87.00 BSNetStartTogether 2
+# ---- 4. beside Saelis while she fights, so that his client sees her (a hero far off is not sent to it)
+89.00 BSNetPlace -59700 34900 ground 180
+90.00 BSLook 180 -12
+120.50 BSNetStartTogether 2
+# ---- his own kill, wounded and without the girdle, while Saelis still wears hers: nothing comes back to him
+121.00 BSNetPlace -60000 26500 ground 180
+121.50 BSLook 180 -12
+122.00 BSNetSpawn cr_furrow_boar 200 0
+124.00 BSCombatTargetNearest cr_furrow_boar 1000
+124.20 BSNetHurt self 200
+124.50 BSCombatUse 1
+127.00 BSCombatUse 1
+129.50 BSCombatUse 1
+132.00 BSCombatUse 1
+# (still short of his greatest health, so a heal would have shown: the kill came after the hurt)
+134.50 BSNetSee k_b_killed who=Vaenor dead=0 hp_under=283
+134.70 BSNetRequests k_b_heal combat.kills_Vaenor=1 combat.kill_heal_given_Vaenor=0
+135.00 BSNetStartTogether 2
+140.00 BSNetStartTogether 2
+143.00 quit

@@ -1,0 +1,15 @@
+# The Shade Lizard alone through the creature comb (BSCombatCombKinds cr_shade_lizard), with the effects' log on:
+# aeef7b30 gave its Lunge (ab_lunge) the layers of Tusk Rush, so its tell, its leap and its landing show
+# ("Effects N: tell of ab_lunge by Shade Lizard", "rush of ab_lunge", "impact of ab_lunge"). Before it (the d2 batch
+# of 22 Nov 2026, 18:54 UTC) the lizard began its Lunge, leapt and struck with no effects line for ab_lunge.
+# About 60 seconds on L_Dev.
+# Run: python Tools/run_batch.py --name lizard --test combat_comb_lizard --timeout 420 --keep "Lunge|ab_lunge|BSCombatCombKinds"
+# Read: "BSCombatCombKinds: done, N yes and 0 NO over 1 kinds"; the Lunge begun, and "Effects ...: tell of ab_lunge".
+1.0 BSCombatLog 1
+1.0 BSVfxLog 1
+1.0 BSAudioLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 200 -18
+1.4 BSAIZoom -2
+2.0 BSCombatClass cl_knight
+3.0 BSCombatCombKinds cr_shade_lizard combat_comb_lizard 1

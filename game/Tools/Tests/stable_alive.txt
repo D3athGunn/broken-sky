@@ -1,0 +1,28 @@
+# The stable's animals are alive (task ai-001, point 5, 2 Dec 2026): the six mounts of Oswin's paddock and the three
+# horses of his stalls, which were static props. Each is watched for a minute: it must change the way it stands
+# (standing, head down, head up), move its head to both sides, and never move as one with another.
+# What to keep: the BSStableWatch lines (each ends "yes"), BSStableExpect, the BSStable lines.
+# TEST COMMANDS a player does not have: BSTeleport and BSStableGoto (he is put there).
+# About 80 seconds of game time, 8 pictures (Saved/Tests/stable_alive_*.png).
+# Run (PowerShell): python Tools/run_batch.py --name stable --test stable_alive --zone --timeout 400 --keep "BSStable|Stable: "
+0.5 BSUIScale 1.0
+# The hero stands in the paddock, where all nine see him (an animal nobody is near keeps the way it stands).
+2.0 BSTeleport -122900 47950 1500 -100
+4.5 BSStable
+4.7 BSStableExpect 9 6 7
+5.0 BSStableWatch 60
+5.5 BSLook -100 -4
+6.5 shot stable_alive_01_the_stalls_from_the_paddock
+7.0 BSStableGoto stall_2 380 28
+9.5 shot stable_alive_02_stall_2
+16.0 shot stable_alive_03_stall_2_later
+17.0 BSStableGoto stall_5 380 -28
+19.5 shot stable_alive_04_stall_5
+27.0 shot stable_alive_05_stall_5_later
+28.0 BSTeleport -122900 48560 1500 -110
+30.5 BSLook -110 -10
+31.5 shot stable_alive_06_the_paddock
+45.0 shot stable_alive_07_the_paddock_later
+60.0 shot stable_alive_08_the_paddock_later_still
+66.5 BSStable
+68.0 quit

@@ -1,0 +1,99 @@
+0.5 BSCamLog 1
+0.6 BSCameraLog 1
+0.7 BSCameraProbe 1
+1.0 BSTeleport 6000 6000 110 -115
+1.2 BSLook -115 -14
+6.0 BSCameraRemote 0
+6.5 BSCamExpect mode_rule 0 0
+# 1: the left button. 314 counts are sent; of those that arrive (276 on 22 Nov) all but the first twelve turn: 46.2 degrees.
+8.0 BSCamMark
+15.0 BSCamExpect camera_moved 40
+15.0 BSCamExpect heading_kept 0.5
+15.1 BSCamStatus
+15.5 BSLook -115 -14
+# 2: the right button. The same turn, and he comes round with the camera.
+16.0 BSCamMark
+23.0 BSCamExpect camera_moved 40
+23.0 BSCamExpect steered 1
+23.0 BSCamExpect heading_at_camera 3
+23.1 BSCamStatus
+23.4 BSTeleport 6000 6000 110 -115
+23.6 BSLook -115 -14
+# 3: a click turns nothing.
+24.0 BSCamMark
+30.0 BSCamExpect camera_kept 0.05
+30.0 BSCamExpect heading_kept 0.5
+30.1 BSCamStatus
+# 4: two quick strokes, 40 counts and 214 sent: what arrives beyond each stroke's first twelve turns (35.2 degrees on 22 Nov).
+32.0 BSCamMark
+39.0 BSCamExpect camera_moved 30
+39.0 BSCamExpect heading_kept 0.5
+39.1 BSCamStatus
+39.5 BSLook -115 -14
+# 5: the middle button is not the camera's: nothing turns.
+40.0 BSCamMark
+47.0 BSCamExpect camera_kept 0.05
+47.0 BSCamExpect heading_kept 0.5
+47.1 BSCamStatus
+# 6: a double click of the middle button: the same.
+48.0 BSCamMark
+55.0 BSCamExpect camera_kept 0.05
+55.0 BSCamExpect heading_kept 0.5
+55.1 BSCamStatus
+# 7: the window loses the foreground in mid-drag: the game itself hands it to the desktop, 2.5 s after the mark.
+56.0 BSCamMark
+58.5 BSCamLoseWindow
+# The driver waits 0.3 s, moves the mouse 100 counts more with the button still down, and lets go: by 61.5.
+60.4 BSCamExpect hold_forgotten 1
+60.4 BSCamExpect took_mouse 0
+60.5 BSCamStatus
+60.6 BSCamMark
+# The fresh press and its drag of 214 counts: from about 61.5 to 64.5.
+72.0 BSCamExpect camera_moved 30
+72.0 BSCamExpect heading_kept 0.5
+72.1 BSCamStatus
+# 8: the chat's line takes the keyboard in mid-drag (as Enter does there), the window stays in front: the hold is
+# forgotten at once. The driver presses about 0.5 s after the mark and drags until it reads BSUIChatOpen in the log.
+74.0 BSLook -115 -14
+74.5 BSCamMark
+77.0 BSUIChatOpen
+# The driver waits 0.3 s, moves the mouse 100 counts more with the button still down, and lets go: by about 78.5.
+79.0 BSCamExpect hold_forgotten 1
+79.0 BSCamExpect took_mouse 0
+79.1 BSCamStatus
+79.3 BSUIChatClose
+79.6 BSCamMark
+# The fresh press, at that mark, and its drag of 214 counts: by about 81.5.
+85.5 BSCamExpect camera_moved 30
+85.5 BSCamExpect heading_kept 0.5
+85.6 BSCamStatus
+# 9: the picture loses the mouse in mid-drag, the button still down and the window in front (Slate lets the capture
+# go): the hold is forgotten after three frames. The same driver, until it reads BSCamLoseCapture.
+86.0 BSLook -115 -14
+86.5 BSCamMark
+89.0 BSCamLoseCapture
+91.0 BSCamExpect hold_forgotten 1
+91.0 BSCamExpect took_mouse 0
+91.1 BSCamStatus
+91.6 BSCamMark
+97.5 BSCamExpect camera_moved 30
+97.5 BSCamExpect heading_kept 0.5
+97.6 BSCamStatus
+# 10: the picture loses the capture at the start of the world's tick right after the press, before the camera has
+# seen the hold and before the watch has once seen the picture hold the mouse (BSCamLoseCaptureAtPress, armed before
+# the mark): a hold of the camera's with no mouse at all is forgotten after three frames, like stage 9's.
+98.0 BSLook -115 -14
+98.3 BSCamLoseCaptureAtPress
+98.5 BSCamMark
+# The driver presses, reads the cheat's line, waits 0.3 s, moves 100 counts more and lets go: by about 100.5.
+102.5 BSCamExpect hold_forgotten 1
+102.5 BSCamExpect took_mouse 0
+102.6 BSCamStatus
+103.0 BSCamMark
+# The fresh press and its drag of 214 counts.
+109.0 BSCamExpect camera_moved 30
+109.0 BSCamExpect heading_kept 0.5
+109.1 BSCamStatus
+109.5 BSCameraProbe 0
+109.7 BSCameraRemote -1
+110 quit

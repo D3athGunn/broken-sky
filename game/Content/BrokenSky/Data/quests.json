@@ -1,0 +1,2993 @@
+{
+ "status": "designed, not in the game yet",
+ "about": "Sixteen quests: ten given in Dawnglade, six beyond it. A quest is offered by its giver once its prerequisites are met, runs its steps in order (objectives inside a step in any order when any_order is true, otherwise top to bottom), and is turned in at turn_in.",
+ "hour_of_play": [
+  {
+   "minutes": "0 to 5",
+   "viewpoint": 1,
+   "beat": "Arrival at the Valley Gate. Hegga sends the hero to Reeve Maera at the fountain; AI players greet, chat and dance in the square.",
+   "quests": [
+    "q_the_reeves_welcome"
+   ]
+  },
+  {
+   "minutes": "5 to 12",
+   "viewpoint": 1,
+   "beat": "The village: the inn and Old Jhaveth's tale, the market, the trainer, the Bannerhouse and a guild.",
+   "quests": [
+    "q_know_your_neighbours",
+    "q_the_sixth_chair",
+    "q_a_banner_to_stand_under"
+   ]
+  },
+  {
+   "minutes": "12 to 25",
+   "viewpoint": 1,
+   "beat": "The fields: boars in the barley, sky shards among the Driftstones, a lamb to lead home, three suppers to carry.",
+   "quests": [
+    "q_furrows_and_tusks",
+    "q_what_the_sky_dropped",
+    "q_home_before_dark",
+    "q_supper_round"
+   ]
+  },
+  {
+   "minutes": "25 to 30",
+   "viewpoint": 1,
+   "beat": "Oswin's stable: sweetgrass, the choice of six mounts, the practice lap. Maera hands over her letter.",
+   "quests": [
+    "q_a_mount_of_your_own",
+    "q_word_for_highcrown"
+   ]
+  },
+  {
+   "minutes": "30 to 36",
+   "viewpoint": 3,
+   "beat": "The first ride: up the trail behind the mill to the Long Look. Through Ilyra's spyglass: the dark beacon, the Great Fall, the spire.",
+   "quests": [
+    "q_the_long_look"
+   ]
+  },
+  {
+   "minutes": "36 to 42",
+   "viewpoint": 2,
+   "beat": "Out through the Riftway Gate. An AI rider offers a race to Rimside Camp. Wyrmlings on the shelf.",
+   "quests": [
+    "q_thin_the_rim"
+   ]
+  },
+  {
+   "minutes": "42 to 50",
+   "viewpoint": 4,
+   "beat": "Kestrel Pass: the whole way ahead opens. The fight for the crag, alone or in an AI party, and the beacon lit.",
+   "quests": [
+    "q_the_dark_beacon"
+   ]
+  },
+  {
+   "minutes": "50 to 56",
+   "viewpoint": 5,
+   "beat": "Lamplighters' Camp, then the climb: six lamps through the Lantern Wood, the white stag by the third.",
+   "quests": [
+    "q_lamps_on_the_skysteps"
+   ]
+  },
+  {
+   "minutes": "56 to 62",
+   "viewpoint": 6,
+   "beat": "The Falls Bridge and the West Gate. The letter delivered, Gate Street, Saelis on the wall, the practice glide.",
+   "quests": [
+    "q_word_for_highcrown",
+    "q_first_wind"
+   ]
+  },
+  {
+   "minutes": "62 to 66",
+   "viewpoint": 7,
+   "beat": "The Leap. The glide over the rift and the Riftway to the Landing Green; Maera, the title, the village's welcome.",
+   "quests": [
+    "q_the_glide_home"
+   ]
+  }
+ ],
+ "quests": [
+  {
+   "id": "q_the_reeves_welcome",
+   "title": "The Reeve's Welcome",
+   "region": "dawnglade",
+   "order": 1,
+   "level": 1,
+   "kinds": [
+    "talk"
+   ],
+   "giver": "npc_hegga",
+   "offer": "Hegga calls out as the hero comes through the Valley Gate; the quest window opens when the player talks to her.",
+   "prerequisites": {},
+   "turn_in": "npc_maera",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_maera"
+       },
+       "count": 1,
+       "tracker": "Speak with Reeve Maera at the Five Hands Fountain",
+       "where": "pl_five_hands_fountain"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 55,
+    "silver": 5,
+    "items": [
+     {
+      "item": "it_reeves_badge",
+      "count": 1
+     },
+     {
+      "item": "it_millwheel_loaf",
+      "count": 2
+     }
+    ]
+   },
+   "text": {
+    "offer": "You came up the valley road, so you are either lost or new. New is better. Reeve Maera keeps the roll of everyone who settles here, and she likes to see a face before she writes a name. She is by the Five Hands Fountain in the square. Follow the road.",
+    "progress": "The fountain is straight ahead. You can see Highcrown over the roofs from there, on a clear day.",
+    "completion": "Another one for the roll. Good. Dawnglade was a mill and four houses before the sky broke. Now five peoples draw water from one fountain, and most days it works. You are welcome here.",
+    "log": "Hegga at the Valley Gate sent you to Reeve Maera, who keeps the village roll at the Five Hands Fountain."
+   },
+   "leads_to": [
+    "q_know_your_neighbours",
+    "q_furrows_and_tusks",
+    "q_what_the_sky_dropped",
+    "q_the_sixth_chair",
+    "q_home_before_dark",
+    "q_a_banner_to_stand_under"
+   ],
+   "viewpoint": 1
+  },
+  {
+   "id": "q_know_your_neighbours",
+   "title": "Know Your Neighbours",
+   "region": "dawnglade",
+   "order": 2,
+   "level": 1,
+   "kinds": [
+    "talk",
+    "explore"
+   ],
+   "giver": "npc_maera",
+   "prerequisites": {
+    "quests_done": [
+     "q_the_reeves_welcome"
+    ]
+   },
+   "turn_in": "npc_maera",
+   "steps": [
+    {
+     "id": "s1",
+     "any_order": true,
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_hobrek"
+       },
+       "count": 1,
+       "tracker": "Greet Hobrek at the Sixth Chair",
+       "where": "pl_sixth_chair",
+       "say": "A new neighbour! Hobrek. My inn, my stew, and the sixth chair by the door is yours whenever it is empty."
+      },
+      {
+       "id": "o2",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_ossenka"
+       },
+       "count": 1,
+       "tracker": "Greet Ossenka on Market Row",
+       "where": "pl_market_row",
+       "say": "Ossenka. Biscuits, draughts, lamp oil, bags. Forget something, and you will remember me."
+      },
+      {
+       "id": "o3",
+       "type": "talk",
+       "target": {
+        "kind": "npc_role",
+        "id": "class_trainer"
+       },
+       "count": 1,
+       "tracker": "Greet your trainer in the Yard",
+       "where": "pl_the_yard",
+       "say": "So, the new one. Come back with a level behind you and I will show you something worth knowing.",
+       "note": "Met by the trainer of the player's own class. The four others answer with lines: npc_trainer_other_class."
+      },
+      {
+       "id": "o4",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_yrvane"
+       },
+       "count": 1,
+       "tracker": "Greet Yrvane at the Bannerhouse",
+       "where": "pl_bannerhouse",
+       "say": "Yrvane. I keep the ledger of every guild on the Riftway. Ready for a banner? You sign here."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 75,
+    "silver": 5,
+    "items": [
+     {
+      "item": "it_neighbours_ring",
+      "count": 1
+     },
+     {
+      "item": "it_travellers_pack",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "offer": "Before you go chasing boars, learn who feeds you, who arms you and who writes your name down. Hobrek keeps the Sixth Chair. Ossenka sells what you forgot to pack. Your trainer waits in the Yard, and Yrvane keeps the ledger at the Bannerhouse. Say hello to all four, then come back.",
+    "progress": "Four doors, four hellos. The village is small. You will manage.",
+    "completion": "Now they know your face, and that counts for more here than coin. Take this pack. You will fill it soon enough.",
+    "log": "Reeve Maera wants you to meet the people who keep Dawnglade running: the innkeeper, the goods seller, your trainer and the keeper of the guild ledger."
+   },
+   "leads_to": [
+    "q_supper_round",
+    "q_word_for_highcrown"
+   ]
+  },
+  {
+   "id": "q_furrows_and_tusks",
+   "title": "Furrows and Tusks",
+   "region": "dawnglade",
+   "order": 3,
+   "level": 1,
+   "kinds": [
+    "kill"
+   ],
+   "giver": "npc_hesta",
+   "prerequisites": {
+    "quests_done": [
+     "q_the_reeves_welcome"
+    ]
+   },
+   "turn_in": "npc_hesta",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "kill",
+       "target": {
+        "kind": "creature",
+        "id": "cr_furrow_boar"
+       },
+       "count": 6,
+       "tracker": "Drive off Furrow Boars in the Barley Field ({n}/6)",
+       "where": "pl_barley_field",
+       "also_counts": [
+        "cr_grandmother_tusk"
+       ]
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 120,
+    "silver": 8,
+    "items": [
+     {
+      "item": "it_tusk_toggle",
+      "count": 1
+     },
+     {
+      "item": "it_minor_mending_draught",
+      "count": 3
+     }
+    ]
+   },
+   "text": {
+    "offer": "See those furrows? I did not plough them. The boars came down off the plain when the sky broke, and they have been turning my field ever since. Six fewer would give the field a chance. Mind the big ones. They paw the ground before they rush, so step aside when you see it.",
+    "progress": "Still hear them grunting out there. The barley is counting on you.",
+    "completion": "Quieter already. I can hear the wind over the furrows again. Take these draughts. I keep them for the days the boars win, and today they did not.",
+    "log": "Boars are rooting up Hesta Marlow's barley, north of the Riftway. She wants six of them gone."
+   },
+   "leads_to": []
+  },
+  {
+   "id": "q_what_the_sky_dropped",
+   "title": "What the Sky Dropped",
+   "region": "dawnglade",
+   "order": 4,
+   "level": 2,
+   "kinds": [
+    "collect"
+   ],
+   "giver": "npc_kazrith",
+   "prerequisites": {
+    "quests_done": [
+     "q_the_reeves_welcome"
+    ]
+   },
+   "turn_in": "npc_kazrith",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "collect",
+       "target": {
+        "kind": "object",
+        "id": "ob_sky_shard"
+       },
+       "count": 5,
+       "tracker": "Collect Sky Shards in the West Field and the South Field ({n}/5)",
+       "where": "pl_west_field",
+       "item": "it_sky_shard",
+       "note": "Shards lie in the West Field and the South Field. A Driftstone circles most of them."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 110,
+    "silver": 6,
+    "items": [
+     {
+      "item": "it_shard_charm",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "offer": "When a floating rock loses a runestone, the pieces come down somewhere. Lately somewhere is the fields west and south of here. The shards still hold a little lift, and I can set them in charms before it fades. Bring me five.",
+    "progress": "Five shards. They glow teal and they hum. Hard to miss.",
+    "completion": "Good colour, clean breaks. These fell this week. Here is a charm from the last batch. Wear it and your feet may feel a little lighter.",
+    "log": "Kazrith on Market Row sets fallen runestone shards into charms. He wants five from the stubble fields west and south of the village."
+   },
+   "leads_to": []
+  },
+  {
+   "id": "q_supper_round",
+   "title": "Supper Round",
+   "region": "dawnglade",
+   "order": 5,
+   "level": 1,
+   "kinds": [
+    "deliver"
+   ],
+   "giver": "npc_wenna",
+   "prerequisites": {
+    "quests_done": [
+     "q_know_your_neighbours"
+    ]
+   },
+   "turn_in": "npc_oswin",
+   "on_accept": {
+    "give_items": [
+     {
+      "item": "it_supper_basket",
+      "count": 3
+     }
+    ]
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "any_order": true,
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "deliver",
+       "target": {
+        "kind": "npc",
+        "id": "npc_tobin"
+       },
+       "count": 1,
+       "tracker": "Bring supper to Tobin at the Old Wheel",
+       "where": "pl_old_wheel",
+       "item": "it_supper_basket",
+       "say": "Wenna's stew? Set it on the sack there. The wheel does not stop for supper and neither do I."
+      },
+      {
+       "id": "o2",
+       "type": "deliver",
+       "target": {
+        "kind": "npc",
+        "id": "npc_dursh"
+       },
+       "count": 1,
+       "tracker": "Bring supper to Dursh at the Tall Sails",
+       "where": "pl_tall_sails",
+       "item": "it_supper_basket",
+       "say": "Hah. Tell Wenna tomorrow's flour is already ground. Fair trade."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o3",
+       "type": "deliver",
+       "target": {
+        "kind": "npc",
+        "id": "npc_oswin"
+       },
+       "count": 1,
+       "tracker": "Bring supper to Oswin at his stable (last)",
+       "where": "pl_oswins_stable",
+       "item": "it_supper_basket"
+      }
+     ],
+     "shown_from_start": true
+    }
+   ],
+   "rewards": {
+    "xp": 110,
+    "silver": 5,
+    "items": [
+     {
+      "item": "it_kitchen_cord",
+      "count": 1
+     },
+     {
+      "item": "it_sixth_chair_stew",
+      "count": 2
+     }
+    ]
+   },
+   "text": {
+    "offer": "Three suppers, three sets of busy hands, and I cannot leave the stew. Tobin is at the Old Wheel, Dursh is up at the windmill, and Oswin has not left his stable since the foals came. Take a basket to each while it is hot. Oswin last. He talks.",
+    "progress": "Baskets do not carry themselves, love.",
+    "completion": "Is that Wenna's stew? You have done me a kindness. Sit a moment. You walked here, I take it. Everyone walks here once.",
+    "log": "Wenna Pike, the cook at the Sixth Chair, has three suppers to send out: to the water mill, the windmill and the stable."
+   },
+   "leads_to": [
+    "q_a_mount_of_your_own"
+   ]
+  },
+  {
+   "id": "q_the_sixth_chair",
+   "title": "The Sixth Chair",
+   "region": "dawnglade",
+   "order": 6,
+   "level": 1,
+   "kinds": [
+    "interact",
+    "listen"
+   ],
+   "giver": "npc_hobrek",
+   "prerequisites": {
+    "quests_done": [
+     "q_the_reeves_welcome"
+    ]
+   },
+   "turn_in": "npc_hobrek",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "interact",
+       "target": {
+        "kind": "object",
+        "id": "ob_sixth_chair"
+       },
+       "count": 1,
+       "tracker": "Sit in the sixth chair at the inn",
+       "where": "pl_sixth_chair"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "listen",
+       "target": {
+        "kind": "scene",
+        "id": "sc_sixth_chair_tale"
+       },
+       "count": 1,
+       "tracker": "Stay in the sixth chair at the inn and hear Old Jhaveth's tale to its end",
+       "where": "pl_sixth_chair",
+       "note": "Jhaveth speaks the six lines of the scene, about 45 seconds. Standing up early pauses it."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 70,
+    "silver": 0,
+    "items": [
+     {
+      "item": "it_sixth_chair_ring",
+      "count": 1
+     },
+     {
+      "item": "it_glade_cider",
+      "count": 2
+     }
+    ]
+   },
+   "text": {
+    "offer": "House custom. Five chairs stand inside by the hearth, one carved by each people that built this village. The sixth was carved by nobody, and it is for whoever walked in last. Today that is you. Sit, and let Old Jhaveth tell you how the sky broke. The cider is on the house.",
+    "progress": "The chair is by the door. It does not bite. Jhaveth might.",
+    "completion": "Now you have sat where everyone here once sat. Come back when the road has worn you down. The chair will be taken, but there is always a bench.",
+    "log": "Hobrek's inn keeps a sixth chair by the door for the newest arrival. Sit in it and hear Old Jhaveth's tale of the broken sky."
+   },
+   "leads_to": []
+  },
+  {
+   "id": "q_home_before_dark",
+   "title": "Home Before Dark",
+   "region": "dawnglade",
+   "order": 7,
+   "level": 2,
+   "kinds": [
+    "escort"
+   ],
+   "giver": "npc_uumek",
+   "prerequisites": {
+    "quests_done": [
+     "q_the_reeves_welcome"
+    ]
+   },
+   "turn_in": "npc_uumek",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "interact",
+       "target": {
+        "kind": "creature",
+        "id": "cr_lost_lamb"
+       },
+       "count": 1,
+       "tracker": "Find the lost lamb at the edge of the Low Wood",
+       "where": "pl_low_wood_edge"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "escort",
+       "target": {
+        "kind": "creature",
+        "id": "cr_lost_lamb"
+       },
+       "count": 1,
+       "tracker": "Bring the lamb home before dark. Wolves are about; keep them off it.",
+       "where": "pl_pasture",
+       "note": "The lamb follows at walking pace. It stops to graze if the player is more than 40 m ahead or mounted, and bleats. Driftstones in the South Field attack it if led through them. If it dies it reappears at the wood and the step restarts. Wolves (wolf-001): three ambushes of two Grey Wolves at the quest's level, early, in the middle and near the end of the way, each from its own lair (\"ambushes\"). One comes out when the lamb is within near_lair_cm of its lair or within near_home_cm of the pasture, whichever is first, and only after the one before it is over. They go for the lamb; a wolf the hero strikes turns on the hero. Once one is within 25 m the lamb stops, shies and bleats inside a few metres of that spot, and follows again when both are dead; it is not home while an ambush is out. Wolves cannot kill it: it never falls below a tenth of its health.",
+       "ambushes": [
+        {
+         "id": "a1",
+         "creature": "cr_grey_wolf",
+         "count": 2,
+         "level": 2,
+         "lair_cm": [
+          -133500,
+          95000
+         ],
+         "radius_cm": 400,
+         "near_lair_cm": 4500,
+         "near_home_cm": 29000,
+         "say": "Wolves! Two of them, out of the wood. Keep them off the lamb.",
+         "note": "early: from the edge of the Low Wood, east of where the lamb is found; about 50 m into the way"
+        },
+        {
+         "id": "a2",
+         "creature": "cr_grey_wolf",
+         "count": 2,
+         "level": 2,
+         "lair_cm": [
+          -131500,
+          86500
+         ],
+         "radius_cm": 400,
+         "near_lair_cm": 4500,
+         "near_home_cm": 19000,
+         "say": "More wolves, from the thicket by the field.",
+         "note": "in the middle: from the thicket at the east end of the South Field"
+        },
+        {
+         "id": "a3",
+         "creature": "cr_grey_wolf",
+         "count": 2,
+         "level": 2,
+         "lair_cm": [
+          -132500,
+          76000
+         ],
+         "radius_cm": 400,
+         "near_lair_cm": 4500,
+         "near_home_cm": 9000,
+         "say": "Wolves again. The pasture is close.",
+         "note": "near the end: from the dark copse north of the South Field, 90 m before the pasture"
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 100,
+    "silver": 6,
+    "items": [
+     {
+      "item": "it_dawnglade_cloak",
+      "count": 1
+     }
+    ]
+   },
+   "on_complete": {
+    "world_change": "lamb_home",
+    "note": "Bram the crier stops calling for the lost lamb once it is home."
+   },
+   "text": {
+    "offer": "Eight sheep went out this morning, and one lamb with a white ear. Eight came back. She will be at the edge of the Low Wood, where the clover is. She follows anyone who walks slowly and does not shout. Bring her home, and keep her clear of the driftstones in the south field. And there are wolves about this year. Keep them off her.",
+    "progress": "White ear, loud voice. You will hear her before you see her.",
+    "completion": "There she is. Not a scratch, and no thanks from her either. That is sheep. You have mine.",
+    "log": "Uumek the shepherd has lost a lamb with one white ear. She is at the edge of the Low Wood, south of the fields. Wolves are about."
+   },
+   "leads_to": []
+  },
+  {
+   "id": "q_a_banner_to_stand_under",
+   "title": "A Banner to Stand Under",
+   "region": "dawnglade",
+   "order": 8,
+   "level": 1,
+   "kinds": [
+    "guild"
+   ],
+   "giver": "npc_yrvane",
+   "prerequisites": {
+    "quests_done": [
+     "q_the_reeves_welcome"
+    ]
+   },
+   "turn_in": "npc_yrvane",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "guild",
+       "target": {
+        "kind": "object",
+        "id": "ob_guild_ledger"
+       },
+       "count": 1,
+       "tracker": "Join a guild or found your own at the Bannerhouse ledger",
+       "where": "pl_bannerhouse",
+       "note": "Met by joining one of the ten guilds in the ledger, by accepting an AI player's guild invitation, or by founding a guild (a name of 3 to 24 letters and spaces, a banner colour, an emblem)."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 80,
+    "silver": 0,
+    "items": [
+     {
+      "item": "it_guild_emblem",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "offer": "Nobody holds the Riftway alone. Every company that rides it hangs a banner in this hall and signs my ledger. You may sign under a banner that is already here, or raise your own. Founding costs nothing but a name, and I will refuse a rude one.",
+    "progress": "The ledger is open on the desk. Read the mottos before you sign. Some of them are warnings.",
+    "completion": "Signed and dried. Here is your guild's emblem. Keep it in your pack: it says whose banner you stand under.",
+    "log": "Yrvane keeps the guild ledger at the Bannerhouse. Join one of the guilds that ride the Riftway, or found your own."
+   },
+   "leads_to": []
+  },
+  {
+   "id": "q_a_mount_of_your_own",
+   "title": "A Mount of Your Own",
+   "region": "dawnglade",
+   "order": 9,
+   "level": 3,
+   "kinds": [
+    "collect",
+    "choose",
+    "ride"
+   ],
+   "giver": "npc_oswin",
+   "prerequisites": {
+    "quests_done": [
+     "q_supper_round"
+    ],
+    "min_level": 3
+   },
+   "turn_in": "npc_oswin",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "collect",
+       "target": {
+        "kind": "object",
+        "id": "ob_sweetgrass"
+       },
+       "count": 4,
+       "tracker": "Cut sweetgrass between Oswin's stable and Sweetgrass Meadow ({n}/4)",
+       "where": "pl_sweetgrass_meadow",
+       "item": "it_sweetgrass_bundle"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "choose_mount",
+       "target": {
+        "kind": "object",
+        "id": "ob_paddock_gate"
+       },
+       "count": 1,
+       "tracker": "Talk to Oswin at his paddock and choose your mount",
+       "where": "pl_oswins_stable",
+       "choices": [
+        "mount_riding_horse",
+        "mount_white_stag",
+        "mount_war_boar",
+        "mount_wyrmling",
+        "mount_dusk_lizard",
+        "mount_rift_strider"
+       ],
+       "say": "Six in the paddock and all six are curious. The horse is steady. The white stag is proud and quick on a turn. The boar goes through what it cannot go around. The wyrmling runs warm, the dusk lizard runs quiet, and the rift strider was a hillside before it was a mount. Offer the grass and see who comes."
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "objectives": [
+      {
+       "id": "o3",
+       "type": "ride",
+       "target": {
+        "kind": "object",
+        "id": "ob_ride_post"
+       },
+       "count": 5,
+       "tracker": "Ride through the gates round the Barley Field ({n}/5)",
+       "say": "Up you get. Out through the gate on the road and east along the Riftway, then north and round the Barley Field, and home past the edge of the village. Every gate in its turn. Do not let it eat the barley.",
+       "note": "Five gates in order, mounted: east on the Riftway, north past the field's east end, west along its north side, south by Dawnglade's edge. A gate out of turn does not count. Dismounting does not fail the lap: the count is kept."
+      },
+      {
+       "id": "o4",
+       "type": "ride",
+       "target": {
+        "kind": "object",
+        "id": "ob_lap_finish"
+       },
+       "count": 1,
+       "tracker": "Ride back through the first gate, by Oswin's stable",
+       "note": "The finish is the first gate's place, by the stable: the loop closes where it began."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 150,
+    "silver": 0,
+    "items": [
+     {
+      "item": "it_stirrup_charm",
+      "count": 1
+     },
+     {
+      "item": "it_oswins_whistle",
+      "count": 1
+     }
+    ],
+    "unlock": [
+     "riding",
+     "the chosen mount"
+    ],
+    "note": "After this quest the paddock gate changes the player's mount to any of the six, free, as often as they like."
+   },
+   "text": {
+    "offer": "Highcrown is a long walk and a short ride. Mind, I will not hand a mount to someone the herd has not smelled first. Cut four bundles of sweetgrass from the meadow past the barley and bring them here. Then we will see who takes to you.",
+    "progress": "Sweetgrass, four bundles. The meadow is north of the road, where the wild horses graze. They will not mind.",
+    "completion": "Sat it like you were born to it, near enough. It is yours. Blow the whistle and it comes. The Riftway starts at that gate, and it only goes one place worth going. If you want to see it all first, the lad behind the mill knows a ledge.",
+    "log": "Oswin the stable master will give you your first mount once the herd knows your smell. He wants sweetgrass from the meadow first."
+   },
+   "leads_to": [
+    "q_word_for_highcrown",
+    "q_the_long_look"
+   ]
+  },
+  {
+   "id": "q_word_for_highcrown",
+   "title": "Word for Highcrown",
+   "region": "dawnglade",
+   "order": 10,
+   "level": 4,
+   "kinds": [
+    "deliver",
+    "explore"
+   ],
+   "giver": "npc_maera",
+   "prerequisites": {
+    "quests_done": [
+     "q_know_your_neighbours",
+     "q_a_mount_of_your_own"
+    ]
+   },
+   "turn_in": "npc_vaenor",
+   "on_accept": {
+    "give_items": [
+     {
+      "item": "it_reeves_letter",
+      "count": 1
+     }
+    ]
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_corin"
+       },
+       "count": 1,
+       "tracker": "Show the letter to Sergeant Corin at the Watch's Post",
+       "where": "pl_watch_post",
+       "say": "The Reeve's hand. I add our count: more cutters, fewer stones. Tell Captain Vaenor the beacon is dark."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "deliver",
+       "target": {
+        "kind": "npc",
+        "id": "npc_vaenor"
+       },
+       "count": 1,
+       "tracker": "Deliver the letter to Captain Vaenor at Highcrown's West Gate",
+       "where": "pl_west_gate",
+       "item": "it_reeves_letter"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 250,
+    "silver": 20,
+    "items": [
+     {
+      "item": "it_roadwardens_cloak",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "offer": "You have a mount now, so you are the fastest pair of hands I have. This letter is for Captain Vaenor at Highcrown's West Gate. It says what has been falling on our fields, and who has been cutting stones out of the rim. Stop at Kestrel Watch on the way and let Sergeant Corin add his count. Keep the rift on your right and you cannot get lost.",
+    "progress": "The letter will not ride itself up the Skysteps.",
+    "completion": "From Dawnglade, with the Watch's seal beside the Reeve's. You rode the whole Riftway and climbed the Skysteps for this. Highcrown thanks you. I will have an answer for the Reeve before you leave, and there is a faster way home than the one you came by. Speak with Saelis on the west wall.",
+    "log": "Reeve Maera's letter must reach Captain Vaenor at Highcrown's West Gate, by way of Sergeant Corin at the Watch's Post. The Riftway leaves Dawnglade by the stable."
+   },
+   "leads_to": [
+    "q_first_wind"
+   ],
+   "note": "The spine of the journey: it stays in the tracker from Dawnglade to the gate."
+  },
+  {
+   "id": "q_thin_the_rim",
+   "title": "Thin the Rim",
+   "region": "riftway",
+   "order": 11,
+   "level": 4,
+   "kinds": [
+    "kill"
+   ],
+   "giver": "npc_rugan",
+   "prerequisites": {
+    "min_level": 3
+   },
+   "turn_in": "npc_rugan",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "kill",
+       "target": {
+        "kind": "creature",
+        "id": "cr_cliff_wyrmling"
+       },
+       "count": 6,
+       "tracker": "Drive off Cliff Wyrmlings on the Wyrmling Shelf ({n}/6)",
+       "where": "pl_wyrmling_shelf",
+       "also_counts": [
+        "cr_old_brasscrest"
+       ]
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 180,
+    "silver": 10,
+    "items": [
+     {
+      "item": "it_vinewrought_sabre",
+      "count": 1
+     },
+     {
+      "item": "it_tuskring_shield",
+      "count": 1
+     },
+     {
+      "item": "it_rimside_tea",
+      "count": 2
+     },
+     {
+      "item": "it_wyrmscale_gloves",
+      "count": 1
+     }
+    ],
+    "class_note": "Each weapon here is made for one class: a hero gets only his own class's (weapons-001)."
+   },
+   "text": {
+    "offer": "Wyrmlings nest on the shelf below the road, and they have learned that riders carry food. Two carts this week. Thin them out, six will do, and they will remember to stay on their side of the rim. Watch the tail. When it lifts, it is coming around.",
+    "progress": "They are still down there. I can hear them arguing.",
+    "completion": "That will keep the road quiet for a while. They are not bad neighbours when they are afraid of you. Take these, and ride on.",
+    "log": "Rugan Latewalker at Rimside Camp wants six Cliff Wyrmlings cleared from the shelf between the road and the rift."
+   },
+   "leads_to": [],
+   "viewpoint": 2
+  },
+  {
+   "id": "q_the_long_look",
+   "title": "The Long Look",
+   "region": "riftway",
+   "order": 12,
+   "level": 4,
+   "kinds": [
+    "deliver",
+    "explore"
+   ],
+   "giver": "npc_ysren",
+   "prerequisites": {
+    "quests_done": [
+     "q_a_mount_of_your_own"
+    ]
+   },
+   "turn_in": "npc_ilyra",
+   "on_accept": {
+    "give_items": [
+     {
+      "item": "it_lens_crate",
+      "count": 1
+     }
+    ]
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "deliver",
+       "target": {
+        "kind": "npc",
+        "id": "npc_ilyra"
+       },
+       "count": 1,
+       "tracker": "Carry the crate of lenses to Ilyra at the Long Look",
+       "where": "pl_long_look",
+       "item": "it_lens_crate",
+       "say": "At last. Now find me three things in the glass: the beacon on Kestrel Watch, the Great Fall and the Spire."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "interact",
+       "target": {
+        "kind": "object",
+        "id": "ob_spyglass"
+       },
+       "count": 3,
+       "tracker": "Find three sights through Ilyra's spyglass at the Long Look ({n}/3)",
+       "where": "pl_long_look",
+       "sights": [
+        {
+         "id": "beacon",
+         "looks_at": "pl_kestrel_watch",
+         "text": "Kestrel Watch. The beacon is dark, and there are tents at the foot of the tower."
+        },
+        {
+         "id": "fall",
+         "looks_at": "pl_great_fall",
+         "text": "The Great Fall. The Crownwater runs off the plateau's edge and drops into the rift."
+        },
+        {
+         "id": "spire",
+         "looks_at": "pl_the_spire",
+         "text": "Highcrown. The spire, the blue roofs under it, a skyship at the High Mooring."
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 200,
+    "silver": 0,
+    "items": [
+     {
+      "item": "it_ilyras_spare_lens",
+      "count": 1
+     },
+     {
+      "item": "it_roadwardens_gauntlets",
+      "count": 1
+     }
+    ],
+    "title": "t_of_the_long_look"
+   },
+   "text": {
+    "offer": "My teacher Ilyra watches the floating rocks from a ledge on the western spur. She calls it the Long Look. She has been waiting two days for these lenses, and I have been waiting two days for my nerve. The path starts at this stile and climbs north along the hills. It is a long way on foot and a short one in the saddle. Would you take the crate up? She will let you use the glass. I am told it is worth the climb.",
+    "progress": "Careful with that crate. Everything in it took a month to grind.",
+    "completion": "A dark beacon and tents under the tower. That will be the Rimcutters, prying runestones out of the cliff to sell. Every stone they take lets a little more land go. Tell Sergeant Corin what you saw. And keep this lens. From here you have seen the whole road you still have to ride.",
+    "log": "Ysren, behind the Old Wheel, needs a crate of lenses carried up to his teacher Ilyra on the ledge called the Long Look. The trail starts at the stile beside him and climbs north along the hills."
+   },
+   "leads_to": [
+    "q_the_dark_beacon"
+   ],
+   "viewpoint": 3
+  },
+  {
+   "id": "q_the_dark_beacon",
+   "title": "The Dark Beacon",
+   "region": "riftway",
+   "order": 13,
+   "level": 6,
+   "kinds": [
+    "kill",
+    "collect",
+    "interact"
+   ],
+   "giver": "npc_corin",
+   "prerequisites": {
+    "min_level": 5
+   },
+   "turn_in": "npc_corin",
+   "steps": [
+    {
+     "id": "s1",
+     "any_order": true,
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "kill",
+       "target": {
+        "kind": "creature",
+        "id": "cr_rimcutter_chiseler"
+       },
+       "count": 6,
+       "tracker": "Drive the Rimcutters off the Crag ({n}/6)",
+       "where": "pl_kestrel_crag",
+       "also_counts": [
+        "cr_rimcutter_lookout"
+       ]
+      },
+      {
+       "id": "o2",
+       "type": "collect",
+       "target": {
+        "kind": "creature",
+        "id": "cr_foreman_brugga"
+       },
+       "count": 1,
+       "tracker": "Take the Beacon Lens from Foreman Brugga on the Crag",
+       "where": "pl_kestrel_crag",
+       "item": "it_beacon_lens"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o3",
+       "type": "interact",
+       "target": {
+        "kind": "object",
+        "id": "ob_beacon_brazier"
+       },
+       "count": 1,
+       "tracker": "Set the lens and light the beacon on top of Kestrel Watch",
+       "where": "pl_kestrel_watch",
+       "item": "it_beacon_lens"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 350,
+    "silver": 25,
+    "title": "t_friend_of_the_watch",
+    "items": [
+     {
+      "item": "it_emberwing_blade",
+      "count": 1
+     },
+     {
+      "item": "it_shardglass_bow",
+      "count": 1
+     },
+     {
+      "item": "it_emberwing_knives",
+      "count": 1
+     },
+     {
+      "item": "it_cradled_orb_staff",
+      "count": 1
+     },
+     {
+      "item": "it_dawnsun_staff",
+      "count": 1
+     },
+     {
+      "item": "it_nightvane_gauntlets",
+      "count": 1
+     }
+    ],
+    "class_note": "Each weapon here is made for one class: a hero gets only his own class's (weapons-001)."
+   },
+   "on_complete": {
+    "world_change": "beacon_lit",
+    "note": "The beacon stays lit for the rest of the game. The criers in Dawnglade and Highcrown change their announcement, and wardens greet the player differently."
+   },
+   "text": {
+    "offer": "Kestrel Watch has had a beacon since before my grandmother wore this coat. Three nights ago the Rimcutters took the tower for a camp and the lens for scrap. Without the beacon, Highcrown cannot see that the road is held. Clear six of them off the crag, take the lens back from their foreman, a brute called Brugga, and light the beacon. I would go myself, but somebody has to hold the pass.",
+    "progress": "The beacon is still dark. So the cutters are still comfortable.",
+    "completion": "There it is. Look at that. They will see it from the wall at Highcrown and from the mill in Dawnglade. You did the Watch's work today. The road ahead is clear to the Skysteps. Old Wystan keeps the lamps at the foot of the climb.",
+    "log": "Rimcutters hold the crag of Kestrel Watch and have taken the beacon's lens. Sergeant Corin wants them cleared, the lens recovered from Foreman Brugga, and the beacon lit."
+   },
+   "leads_to": [
+    "q_lamps_on_the_skysteps"
+   ],
+   "viewpoint": 4,
+   "note": "Meant to be hard alone at level 6 and comfortable with two. AI players form parties for it at the Watch's Post and invite the player."
+  },
+  {
+   "id": "q_lamps_on_the_skysteps",
+   "title": "Lamps on the Skysteps",
+   "region": "skysteps",
+   "order": 14,
+   "level": 6,
+   "kinds": [
+    "interact",
+    "explore"
+   ],
+   "giver": "npc_wystan",
+   "prerequisites": {
+    "min_level": 4
+   },
+   "turn_in": "npc_eloren",
+   "on_accept": {
+    "give_items": [
+     {
+      "item": "it_lamplighters_taper",
+      "count": 1
+     }
+    ]
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "interact",
+       "target": {
+        "kind": "object",
+        "id": "ob_skysteps_lamp"
+       },
+       "count": 6,
+       "tracker": "Light the lamps along the Skysteps ({n}/6)",
+       "where": "pl_skysteps",
+       "item": "it_lamplighters_taper"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "deliver",
+       "target": {
+        "kind": "npc",
+        "id": "npc_eloren"
+       },
+       "count": 1,
+       "tracker": "Give the taper to Eloren at the Falls Bridge",
+       "where": "pl_falls_bridge",
+       "item": "it_lamplighters_taper"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 220,
+    "silver": 10,
+    "items": [
+     {
+      "item": "it_nightvane_shield",
+      "count": 1
+     },
+     {
+      "item": "it_lamplighters_lantern",
+      "count": 1
+     },
+     {
+      "item": "it_nightvane_cuirass",
+      "count": 1
+     }
+    ],
+    "title": "t_lamplighter",
+    "class_note": "The shield here is made for the knight: any other class gets the rest of the reward (shields-001)."
+   },
+   "text": {
+    "offer": "Six lamps between here and the bridge, and my knees have counted every step between them for forty years. Take the taper. Light each lamp as you climb, and give the taper to Eloren at the bridge when you reach the top. Do not rush it. The wood is worth looking at, and so is what comes after.",
+    "progress": "The lamps are still dark up the steps. I can count them from down here, you know.",
+    "completion": "All six, and I watched each one come up through the trees. Wystan will sleep well. You are standing on the Falls Bridge. Look downstream, then go and knock on Highcrown's gate.",
+    "log": "Old Wystan Rudge can no longer climb the Skysteps. Light the six lamps on the way up and hand his taper to Eloren at the Falls Bridge."
+   },
+   "leads_to": [],
+   "viewpoint": 5,
+   "note": "The quest that leads up the Skysteps. Its turn-in is the arrival at viewpoint 6."
+  },
+  {
+   "id": "q_first_wind",
+   "title": "First Wind",
+   "region": "highcrown",
+   "order": 15,
+   "level": 7,
+   "kinds": [
+    "talk",
+    "glide"
+   ],
+   "giver": "npc_saelis",
+   "prerequisites": {
+    "quests_done": [
+     "q_word_for_highcrown"
+    ]
+   },
+   "turn_in": "npc_saelis",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_orimel"
+       },
+       "count": 1,
+       "tracker": "Fetch a Glider Frame from Orimel at the Open Wing",
+       "where": "pl_open_wing",
+       "gives": "it_glider_frame",
+       "say": "A frame for Saelis? Ash and sailcloth, light as a loaf. Do not lean on it. It is only strong when it is flying."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "deliver",
+       "target": {
+        "kind": "npc",
+        "id": "npc_saelis"
+       },
+       "count": 1,
+       "tracker": "Bring the frame to Saelis on the Wallwalk",
+       "where": "pl_the_leap",
+       "item": "it_glider_frame",
+       "say": "Arms through the straps. Jump from the Leap, where the west parapet stands open, and open the wing at once. You will cross the river higher than you think: turn, and circle down into the ring on Fledgling Green."
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "objectives": [
+      {
+       "id": "o3",
+       "type": "glide",
+       "target": {
+        "kind": "object",
+        "id": "ob_glide_ring"
+       },
+       "count": 1,
+       "tracker": "Glide from the Leap across the river to Fledgling Green",
+       "where": "pl_fledgling_green",
+       "note": "Coming down from the air onto the ground inside the ring of light on Fledgling Green counts: gliding, with the wing closed over the ring, or falling without the glider; the ring is the one drawn, with a little grace at its edge. Walking in does not count. A landing elsewhere: the player walks back over the Falls Bridge and up to the Leap and tries again. From the wall the hero is high over the ring and must turn to come down: a turn costs no height, so only the length flown brings him down (lap-001)."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 250,
+    "silver": 0,
+    "items": [
+     {
+      "item": "it_frostbloom_staff",
+      "count": 1
+     },
+     {
+      "item": "it_spiralwind_staff",
+      "count": 1
+     },
+     {
+      "item": "it_shattered_sky_shield",
+      "count": 1
+     },
+     {
+      "item": "it_sailcloth_glider",
+      "count": 1
+     },
+     {
+      "item": "it_frostbloom_breastplate",
+      "count": 1
+     }
+    ],
+    "unlock": [
+     "gliding"
+    ],
+    "class_note": "Each weapon here is made for one class: a hero gets only his own class's (weapons-001)."
+   },
+   "text": {
+    "offer": "Vaenor sent you. Good. Everyone who climbs the Skysteps asks the same thing at the top: is there a quicker way down? There is. First you need a frame. Orimel builds them on Gate Street, under the sign of the open wing. Bring one back and I will fit the sail myself.",
+    "progress": "Off the Leap and over the river to Fledgling Green. Still high over the ring? Circle down onto it.",
+    "completion": "Down on the green and on your feet. You fly better than you think. The glider is yours. Anything high enough is a road for you now.",
+    "log": "Saelis teaches gliding on Highcrown's west wall. She needs a frame from Orimel the sailmaker, then a practice glide from the Leap across the river to Fledgling Green."
+   },
+   "leads_to": [
+    "q_the_glide_home"
+   ],
+   "viewpoint": 6
+  },
+  {
+   "id": "q_the_glide_home",
+   "title": "The Glide Home",
+   "region": "highcrown",
+   "order": 16,
+   "level": 8,
+   "kinds": [
+    "glide",
+    "deliver"
+   ],
+   "giver": "npc_saelis",
+   "prerequisites": {
+    "quests_done": [
+     "q_first_wind"
+    ]
+   },
+   "turn_in": "npc_maera",
+   "on_accept": {
+    "give_items": [
+     {
+      "item": "it_highcrowns_answer",
+      "count": 1
+     }
+    ]
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "interact",
+       "target": {
+        "kind": "object",
+        "id": "ob_leap_mark"
+       },
+       "count": 1,
+       "tracker": "Jump from the Leap on Highcrown's wall",
+       "where": "pl_the_leap"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "glide",
+       "target": {
+        "kind": "object",
+        "id": "ob_landing_ring"
+       },
+       "count": 1,
+       "tracker": "Glide to the Landing Green in Dawnglade",
+       "where": "pl_landing_green",
+       "note": "Landing within 150 m of the ring counts. A player who lands short walks or rides the rest: the objective then reads 'Reach Dawnglade'. Falling into the rift returns the player to the Leap."
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "objectives": [
+      {
+       "id": "o3",
+       "type": "deliver",
+       "target": {
+        "kind": "npc",
+        "id": "npc_maera"
+       },
+       "count": 1,
+       "tracker": "Bring Highcrown's Answer to Reeve Maera at the Five Hands Fountain",
+       "where": "pl_five_hands_fountain",
+       "item": "it_highcrowns_answer"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 400,
+    "silver": 30,
+    "items": [
+     {
+      "item": "it_gilded_lion_blade",
+      "count": 1
+     },
+     {
+      "item": "it_whitestag_bow",
+      "count": 1
+     },
+     {
+      "item": "it_hummingbird_daggers",
+      "count": 1
+     },
+     {
+      "item": "it_thorned_eclipse_staff",
+      "count": 1
+     },
+     {
+      "item": "it_hourglass_lyre_staff",
+      "count": 1
+     },
+     {
+      "item": "it_eaglewall_shield",
+      "count": 1
+     },
+     {
+      "item": "it_dawnsun_breastplate",
+      "count": 1
+     }
+    ],
+    "title": "t_the_windborne",
+    "class_note": "Each weapon here is made for one class: a hero gets only his own class's (weapons-001)."
+   },
+   "on_complete": {
+    "world_change": "player_flew_home",
+    "note": "Bram Tolliver cries the news, villagers and AI players in the square greet the player by the title for the rest of the session."
+   },
+   "text": {
+    "offer": "Captain Vaenor's answer for your Reeve is sealed and ready. The road would take you the rest of the day. The Leap will have you there before the wax is cold. Jump from the mark, keep the rift on your left this time, and follow the Riftway down. Steer for Dawnglade's windmill, and land on the green by the stable, this side of the stream. I will watch you all the way.",
+    "progress": "The Reeve's answer will not glide itself home. Jump from the mark when you are ready.",
+    "completion": "You came by the sky? I was watching the road, and you dropped onto the green by Oswin's stable. Give it here. Highcrown is sending wardens for the rim and lens grinders for the Watch. Half the village saw you land. I think you had better get used to the name they are already calling you.",
+    "log": "Saelis gave you Captain Vaenor's sealed answer for Reeve Maera. Jump from the Leap on the west wall and glide home to Dawnglade."
+   },
+   "leads_to": [],
+   "viewpoint": 7
+  },
+  {
+   "id": "q_a_hunters_share",
+   "title": "A Hunter's Share",
+   "source": "max",
+   "region": "riftway",
+   "order": 30,
+   "level": 3,
+   "kinds": [
+    "collect"
+   ],
+   "giver": "npc_corran",
+   "prerequisites": {},
+   "turn_in": "npc_corran",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "collect",
+       "target": {
+        "kind": "creature",
+        "id": "cr_grey_wolf"
+       },
+       "count": 5,
+       "tracker": "Wolf pelts from the wolves at the Long Meadow's edge ({n}/5)",
+       "where": "pl_long_meadow",
+       "item": "it_wolf_pelt",
+       "drop": 1.0
+      },
+      {
+       "id": "o2",
+       "type": "collect",
+       "target": {
+        "kind": "creature",
+        "id": "cr_grey_wolf"
+       },
+       "count": 5,
+       "tracker": "Wolf meat ({n}/5)",
+       "where": "pl_long_meadow",
+       "item": "it_wolf_meat",
+       "drop": 1.0
+      },
+      {
+       "id": "o3",
+       "type": "collect",
+       "target": {
+        "kind": "creature",
+        "id": "cr_furrow_boar"
+       },
+       "count": 5,
+       "tracker": "Boar hides from the Furrow Boars of the Roadside Scrub ({n}/5)",
+       "where": "pl_roadside_scrub",
+       "item": "it_bristle_hide",
+       "drop": 1.0,
+       "also_counts": [
+        "cr_grandmother_tusk"
+       ]
+      },
+      {
+       "id": "o4",
+       "type": "collect",
+       "target": {
+        "kind": "creature",
+        "id": "cr_furrow_boar"
+       },
+       "count": 5,
+       "tracker": "Boar meat ({n}/5)",
+       "where": "pl_roadside_scrub",
+       "item": "it_boar_meat",
+       "drop": 1.0,
+       "also_counts": [
+        "cr_grandmother_tusk"
+       ]
+      }
+     ],
+     "any_order": true
+    }
+   ],
+   "rewards": {
+    "xp": 180,
+    "silver": 18,
+    "items": [
+     {
+      "item": "it_hunters_pie",
+      "count": 3
+     }
+    ]
+   },
+   "text": {
+    "offer": "Two hunters' work and one hunter, and he has a bad knee. Help me. Five wolves from the edge of the Long Meadow, west of here, and five boars from the scrub down by the road. Bring me the pelt and the meat of every one. The wolves will argue. The boars will argue louder.",
+    "progress": "Five of each, pelt and meat. My knee and I are counting.",
+    "completion": "Five and five, pelt and meat. That is a winter's work in an afternoon. Here: silver, and three of my pies. Wolf and boar, baked slow with wild onion. One fills you to the ears and keeps you going for a good while after.",
+    "log": "Corran Brackwell, a hunter with a bad knee, keeps a hide at the south edge of Sawpit Wood. He wants the pelts and meat of five wolves from the Long Meadow's edge and of five boars from the Roadside Scrub."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 4, the hunter in the woods (2 Dec 2026). Every kill of a wolf or a boar while the quest wants it gives its pelt or hide and its meat (\"drop\": 1.0, UBSQuestSubsystem::NoteQuestDrops); the wolves' and boars' own loot still drops as before, and a pelt it brings counts instead. Reward by the economy: 180 experience (three notices' worth at level 3), 18 silver and three Hunter's Pies."
+  },
+  {
+   "id": "q_winter_pelts",
+   "title": "Pelts for the Fellers",
+   "source": "max",
+   "region": "riftway",
+   "order": 31,
+   "level": 4,
+   "kinds": [
+    "collect"
+   ],
+   "giver": "npc_edwy",
+   "prerequisites": {},
+   "turn_in": "npc_edwy",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "collect",
+       "target": {
+        "kind": "creature",
+        "id": "cr_grey_wolf"
+       },
+       "count": 10,
+       "tracker": "Bring thick pelts from the wolves and stags of Stag Rise ({n}/10)",
+       "where": "pl_stag_rise",
+       "item": "it_thick_pelt",
+       "drop": 1.0,
+       "also_counts": [
+        "cr_dapple_stag"
+       ]
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 190,
+    "silver": 15,
+    "items": [
+     {
+      "item": "it_road_biscuit",
+      "count": 3
+     }
+    ]
+   },
+   "text": {
+    "offer": "Winter comes early at the wood's edge, and the fellers work in it from dawn to dark. Ten good pelts would make coats for the whole crew. The wolves north of Stag Rise have thick ones, and the stags on the Rise have the rest. Ten, any mix. The wolves bite back. The stags only run.",
+    "progress": "Ten pelts, any mix. The crew is still working in their shirts.",
+    "completion": "Ten. That is a coat for every feller and one for the toolsmith, who will say he does not need it. Here, for your trouble.",
+    "log": "Edwy Fellmore wants ten thick pelts from the wolves and stags of Stag Rise, east of Hewnwood, to make winter coats for the fellers."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. Kill ten creatures of these kinds and bring their pelts: each kill of a wolf or a stag gives a Thick Pelt while the quest wants it (\"drop\": 1.0)."
+  },
+  {
+   "id": "q_gone_for_a_log",
+   "title": "Gone for a Log",
+   "source": "max",
+   "region": "riftway",
+   "order": 32,
+   "level": 3,
+   "kinds": [
+    "talk"
+   ],
+   "giver": "npc_mirren",
+   "prerequisites": {},
+   "turn_in": "npc_mirren",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_jory"
+       },
+       "count": 1,
+       "tracker": "Find Jory Ashby in Sawpit Wood",
+       "where": "pl_sawpit_wood",
+       "area": true,
+       "say": "Mmh? Oh. Hello. I found a log. A good log. Then I found a jug. Also a good jug. Tell Mirren the log is... somewhere. I will fetch it. In a bit. When the grass stops moving."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 90,
+    "silver": 6
+   },
+   "text": {
+    "offer": "My Jory went into Sawpit Wood this morning for one birch log. One. It is past noon, and the saw has stood idle since breakfast. He is not lost; he has walked that wood for thirty years. But would you look for him? West of the green, among the birches.",
+    "progress": "No sign of him? He is big, and he snores. Listen for the snoring.",
+    "completion": "Asleep in the grass, with a jug. And the log is still in the wood. Fine. Let him lie there and rest. The log will keep, and so will he. Thank you for looking.",
+    "log": "Mirren Ashby's husband Jory went into Sawpit Wood, west of Hewnwood, for a birch log this morning and has not come back."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. Design goal: someone lost in the wood is found lying drunk in the grass; the answer is \"Fine, let him lie there and rest.\" The objective's place is shown as a rough area (\"area\") where the game draws areas."
+  },
+  {
+   "id": "q_charcoal_for_the_forge",
+   "title": "Charcoal for the Forge",
+   "source": "max",
+   "region": "riftway",
+   "order": 33,
+   "level": 3,
+   "kinds": [
+    "deliver"
+   ],
+   "giver": "npc_kyvash",
+   "prerequisites": {},
+   "turn_in": "npc_bolka",
+   "on_accept": {
+    "give_items": [
+     {
+      "item": "it_charcoal_sack",
+      "count": 1
+     }
+    ]
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "deliver",
+       "target": {
+        "kind": "npc",
+        "id": "npc_bolka"
+       },
+       "count": 1,
+       "tracker": "Bring the sack of charcoal to Bolka Softhammer's forge in Dawnglade",
+       "where": "pl_softhammers_forge",
+       "item": "it_charcoal_sack"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 120,
+    "silver": 7
+   },
+   "text": {
+    "offer": "Softhammer's forge in Dawnglade goes through a sack of charcoal a week, and the cart is not going down until the new moon. Will you carry one? It is heavy and it is black. Do not hug it.",
+    "progress": "The forge is in Dawnglade, west along the Riftway. Bolka is the one hitting things.",
+    "completion": "Kyvash's charcoal. Good. His burns hot and even, and he never once says a word about it. Here, for your legs.",
+    "log": "Kyvash, Hewnwood's charcoal burner, has a sack of charcoal for Bolka Softhammer's forge in Dawnglade."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. A delivery: the sack is given at the offer and handed in to Bolka, who rewards."
+  },
+  {
+   "id": "q_bark_for_the_roofs",
+   "title": "Bark for the Roofs",
+   "source": "max",
+   "region": "riftway",
+   "order": 34,
+   "level": 3,
+   "kinds": [
+    "collect"
+   ],
+   "giver": "npc_brakka",
+   "prerequisites": {},
+   "turn_in": "npc_brakka",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "collect",
+       "target": {
+        "kind": "object",
+        "id": "ob_fallen_birch"
+       },
+       "count": 6,
+       "tracker": "Peel bark from fallen birches in Sawpit Wood ({n}/6)",
+       "where": "pl_sawpit_wood",
+       "item": "it_birch_bark"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 120,
+    "silver": 7,
+    "items": [
+     {
+      "item": "it_millwheel_loaf",
+      "count": 2
+     }
+    ]
+   },
+   "text": {
+    "offer": "Six of our roofs leak, and the fellers sleep under all six. Birch bark under the shingles keeps the rain out. Fallen birches lie all over Sawpit Wood, west of the green. Peel me six good sheets. Leave the standing trees alone; they are not ours yet.",
+    "progress": "Six sheets of bark. The roofs still drip on the fellers. They have stopped complaining, which is worse.",
+    "completion": "Good sheets, and not a standing tree touched. The fellers will sleep dry tonight. Here. You have earned a dry night too.",
+    "log": "Brakka Twosaws, Hewnwood's woodwarden, wants six sheets of birch bark from the fallen birches in Sawpit Wood to mend the roofs."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. Gathering: six fallen birches stand in Sawpit Wood while the quest wants them."
+  },
+  {
+   "id": "q_the_tame_hind",
+   "title": "The Tame Hind",
+   "source": "max",
+   "region": "riftway",
+   "order": 35,
+   "level": 3,
+   "kinds": [
+    "escort"
+   ],
+   "giver": "npc_orvenne",
+   "prerequisites": {},
+   "turn_in": "npc_orvenne",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "interact",
+       "target": {
+        "kind": "creature",
+        "id": "cr_tame_hind"
+       },
+       "count": 1,
+       "tracker": "Find Moss, Orvenne's tame hind, among the stags of Stag Rise",
+       "where": "pl_stag_rise"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "escort",
+       "target": {
+        "kind": "creature",
+        "id": "cr_tame_hind"
+       },
+       "count": 1,
+       "tracker": "Lead Moss home to Hewnwood",
+       "where": "pl_hewnwood",
+       "note": "Moss follows at walking pace, as the lost lamb does; she is home inside Hewnwood's radius."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 120,
+    "silver": 7
+   },
+   "text": {
+    "offer": "Moss has slept by the runestone every night since she was a fawn. Today she heard the stags on the Rise and went to look. She will not come back on her own; she thinks she is one of them now. Walk out to Stag Rise and bring her home. Slowly. She follows a quiet step.",
+    "progress": "Moss still among the stags? She is the small one with the white throat, the one the stags ignore.",
+    "completion": "There you are, Moss. Lie down. No, by the stone. There. She will sulk for a day and forget by morning. Thank you.",
+    "log": "Orvenne, Keeper of Hewnwood's runestone, has a tame hind named Moss who ran off to join the stags on Stag Rise, east of the hamlet."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. A small escort, the way Home Before Dark leads the lamb, with no ambush."
+  },
+  {
+   "id": "q_hides_for_the_harness",
+   "title": "Hides for the Harness",
+   "source": "max",
+   "region": "riftway",
+   "order": 36,
+   "level": 5,
+   "kinds": [
+    "collect"
+   ],
+   "giver": "npc_pell",
+   "prerequisites": {},
+   "turn_in": "npc_pell",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "collect",
+       "target": {
+        "kind": "creature",
+        "id": "cr_dapple_stag"
+       },
+       "count": 10,
+       "tracker": "Bring deer hides from the stags and hinds of the Lantern Wood ({n}/10)",
+       "where": "pl_lantern_wood",
+       "item": "it_deer_hide",
+       "drop": 1.0,
+       "also_counts": [
+        "cr_pale_hind"
+       ]
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 225,
+    "silver": 18,
+    "items": [
+     {
+      "item": "it_skystep_honeycake",
+      "count": 2
+     }
+    ]
+   },
+   "text": {
+    "offer": "The plough harness gave out at the end of the last furrow, and the barn's old leather is more patch than hide. Ten deer hides would make a new harness and mend the old. The stags and hinds keep to the west side of the Lantern Wood. They run. You will have to be quicker than they are, or quieter.",
+    "progress": "Ten hides. The horse is enjoying the rest more than I am.",
+    "completion": "Ten good hides. That is a harness, two collars and a new strap for the gate, if the tanner is quick. Here. The furrows thank you, in their way.",
+    "log": "Pell Furrowby, Sheafton's ploughman, needs ten deer hides from the stags and hinds at the Lantern Wood's west edge for a new harness."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. Kill ten creatures of these kinds and bring their hides: each kill of a stag or a hind gives a Deer Hide while the quest wants it (\"drop\": 1.0)."
+  },
+  {
+   "id": "q_an_early_riser",
+   "title": "An Early Riser",
+   "source": "max",
+   "region": "riftway",
+   "order": 37,
+   "level": 5,
+   "kinds": [
+    "talk"
+   ],
+   "giver": "npc_dobbek",
+   "prerequisites": {},
+   "turn_in": "npc_dobbek",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_grubbek"
+       },
+       "count": 1,
+       "tracker": "Find Grubbek Earlyriser in Oatfield Copse",
+       "where": "pl_oatfield_copse",
+       "area": true,
+       "say": "Hnn? Is it morning? It is always morning somewhere. Tell Dobbek I got up early. Very early. Then I lay down again. The jug said to."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 135,
+    "silver": 10
+   },
+   "text": {
+    "offer": "My brother Grubbek went to Oatfield Copse at dawn to cut hazel for the fence. We are Earlyrisers. It is in the name. But it is afternoon, and there is no hazel, and there is no Grubbek. The copse is west of the fields. Would you see what became of him?",
+    "progress": "Nothing yet? He looks like me, but lying down.",
+    "completion": "Asleep. In the grass. With a jug. At noon. Fine. Let him lie there and rest. Somebody in this family should. Here, for the walk.",
+    "log": "Dobbek Earlyriser's brother Grubbek went to Oatfield Copse, west of Sheafton's fields, at dawn to cut hazel and has not come back."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. Design goal: someone lost in the wood is found lying drunk in the grass; the answer is \"Fine, let him lie there and rest.\""
+  },
+  {
+   "id": "q_flour_for_the_gate",
+   "title": "Flour for the Gate Court",
+   "source": "max",
+   "region": "riftway",
+   "order": 38,
+   "level": 5,
+   "kinds": [
+    "deliver"
+   ],
+   "giver": "npc_hollis",
+   "prerequisites": {},
+   "turn_in": "npc_zhaari",
+   "on_accept": {
+    "give_items": [
+     {
+      "item": "it_sheafton_flour",
+      "count": 1
+     }
+    ]
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "deliver",
+       "target": {
+        "kind": "npc",
+        "id": "npc_zhaari"
+       },
+       "count": 1,
+       "tracker": "Bring the sack of flour to Zhaari in Highcrown's Gate Court",
+       "where": "pl_gate_court",
+       "item": "it_sheafton_flour"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 180,
+    "silver": 10
+   },
+   "text": {
+    "offer": "Zhaari in Highcrown's Gate Court buys our flour, and she pays when it arrives, not before. One sack is ground and waiting. Up the Skysteps, over the Falls Bridge, in at the west gate. Keep it dry. Wet flour is paste, and paste she does not buy.",
+    "progress": "The Gate Court is just inside Highcrown's west gate. Zhaari is the one counting everything.",
+    "completion": "Sheafton flour, and dry. Hollis grinds it finer than anyone below the city. Tell him it arrived. And this is for the one who carried it.",
+    "log": "Hollis Grist, Sheafton's miller, has a sack of flour for Zhaari, the provisioner in Highcrown's Gate Court."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. A delivery: the sack is given at the offer and handed in to Zhaari, who rewards."
+  },
+  {
+   "id": "q_mushrooms_for_the_pot",
+   "title": "Mushrooms for the Pot",
+   "source": "max",
+   "region": "riftway",
+   "order": 39,
+   "level": 5,
+   "kinds": [
+    "collect"
+   ],
+   "giver": "npc_saarith",
+   "prerequisites": {},
+   "turn_in": "npc_saarith",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "collect",
+       "target": {
+        "kind": "object",
+        "id": "ob_copse_mushroom"
+       },
+       "count": 8,
+       "tracker": "Pick brown mushrooms in Oatfield Copse ({n}/8)",
+       "where": "pl_oatfield_copse",
+       "item": "it_copse_mushroom"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 180,
+    "silver": 10,
+    "items": [
+     {
+      "item": "it_skystep_honeycake",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "offer": "My garden grows everything but mushrooms, and I have tried. They come up by themselves in Oatfield Copse, under the hazels, where nobody planted them and nobody waters them. Pick me eight. The brown ones with pale gills. Not the red ones. Nobody eats the red ones twice.",
+    "progress": "Eight brown mushrooms. Not red. I only say it again because people forget.",
+    "completion": "Eight, and every one of them brown. The pot will be full tonight. Take a honeycake. It is the only thing in my kitchen that did not grow in dirt.",
+    "log": "Saarith, Sheafton's gardener, wants eight brown mushrooms from Oatfield Copse, west of the fields."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. Gathering: eight mushrooms stand in Oatfield Copse while the quest wants them."
+  },
+  {
+   "id": "q_clover_wanders",
+   "title": "Clover Wanders",
+   "source": "max",
+   "region": "riftway",
+   "order": 40,
+   "level": 5,
+   "kinds": [
+    "escort"
+   ],
+   "giver": "npc_orla",
+   "prerequisites": {},
+   "turn_in": "npc_orla",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "interact",
+       "target": {
+        "kind": "creature",
+        "id": "cr_clover"
+       },
+       "count": 1,
+       "tracker": "Find Clover, Sheafton's old cart horse, at the edge of Oatfield Copse",
+       "where": "pl_oatfield_copse"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "escort",
+       "target": {
+        "kind": "creature",
+        "id": "cr_clover"
+       },
+       "count": 1,
+       "tracker": "Lead Clover home to Sheafton",
+       "where": "pl_sheafton",
+       "note": "Clover follows at walking pace, as the lost lamb does; she is home inside Sheafton's radius."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 180,
+    "silver": 10
+   },
+   "text": {
+    "offer": "Clover pulls our cart, and she is older than my apron. Once a season she remembers being young and walks off west to the copse to eat grass she could eat here. Then she forgets the way back. Lead her home. Walk. She will not be hurried, and she will not follow anyone who runs.",
+    "progress": "Clover is by the copse, eating something. That is how you will know her.",
+    "completion": "Home, and in a mood about it. Thank you. She will be young again next season, and I will be older, and we will do this again.",
+    "log": "Clover, Sheafton's old cart horse, has wandered off to Oatfield Copse, west of the fields. Orla Hayward wants her led home."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. A small escort, the way Home Before Dark leads the lamb, with no ambush."
+  },
+  {
+   "id": "q_the_drove_road",
+   "title": "The Drove Road",
+   "source": "max",
+   "region": "riftway",
+   "order": 41,
+   "level": 6,
+   "kinds": [
+    "collect"
+   ],
+   "giver": "npc_hesk",
+   "prerequisites": {},
+   "turn_in": "npc_hesk",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "collect",
+       "target": {
+        "kind": "creature",
+        "id": "cr_grey_wolf"
+       },
+       "count": 10,
+       "tracker": "Bring hides from the wolves and lizards of the wood by the Rope Bridge ({n}/10)",
+       "where": "pl_lantern_wood",
+       "item": "it_wild_hide",
+       "drop": 1.0,
+       "also_counts": [
+        "cr_shade_lizard"
+       ]
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 300,
+    "silver": 20,
+    "items": [
+     {
+      "item": "it_fleecefold_cheese",
+      "count": 2
+     }
+    ]
+   },
+   "text": {
+    "offer": "I drive the flock over the Rope Bridge to market, and at the far end the Lantern Wood comes down to the road. Wolves in it, and the striped lizards, and every one of them thinks a sheep is supper. Thin them out. Ten hides will tell me you did, and the tanner will tell me what they are worth.",
+    "progress": "Ten hides from the wood by the bridge. The flock goes to market in three days, ready or not.",
+    "completion": "Ten. The road will be quieter for a season, and that is all a drover asks. Here. The tanner was generous, and I am passing it on.",
+    "log": "Hesk Longwalk, Fleecefold's drover, wants the wolves and shade lizards of the Lantern Wood thinned where it meets the Rope Bridge, and ten hides as proof."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. Kill ten creatures of these kinds and bring their hides: each kill of a wolf or a shade lizard gives a Wild Hide while the quest wants it (\"drop\": 1.0)."
+  },
+  {
+   "id": "q_where_is_vaarik",
+   "title": "Where Is Vaarik?",
+   "source": "max",
+   "region": "riftway",
+   "order": 42,
+   "level": 6,
+   "kinds": [
+    "talk"
+   ],
+   "giver": "npc_bettany",
+   "prerequisites": {},
+   "turn_in": "npc_bettany",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_vaarik"
+       },
+       "count": 1,
+       "tracker": "Find Vaarik at Lambswool Copse",
+       "where": "pl_lambswool_copse",
+       "area": true,
+       "say": "Forty-one. Forty-two. Hm? Ah. I am counting. Not the ewes. They went home. I am counting the leaves. Forty-three. Tell Bettany the count is going well."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 180,
+    "silver": 12
+   },
+   "text": {
+    "offer": "Vaarik took the cider jug and went to count the ewes grazing by Lambswool Copse. That was yesterday. The ewes came home by themselves this morning, every one of them, counted or not. He did not. The copse is north-west, along the path to the Rope Bridge. Would you look in on him?",
+    "progress": "Not found him yet? He is a draconid with a crook. If the crook is standing up, so is he.",
+    "completion": "Counting leaves. With the cider jug, I suppose. Fine. Let him lie there and rest. The ewes have managed without him. Here, for your trouble.",
+    "log": "Vaarik, a shepherd of Fleecefold, went to count the ewes at Lambswool Copse yesterday. The ewes came back. He did not."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. Design goal: someone lost in the wood is found lying drunk in the grass; the answer is \"Fine, let him lie there and rest.\""
+  },
+  {
+   "id": "q_cheese_for_the_dreamer",
+   "title": "Cheese for the Dreamer",
+   "source": "max",
+   "region": "riftway",
+   "order": 43,
+   "level": 6,
+   "kinds": [
+    "deliver"
+   ],
+   "giver": "npc_gorra",
+   "prerequisites": {},
+   "turn_in": "npc_dabney",
+   "on_accept": {
+    "give_items": [
+     {
+      "item": "it_cheese_wheel",
+      "count": 1
+     }
+    ]
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "deliver",
+       "target": {
+        "kind": "npc",
+        "id": "npc_dabney"
+       },
+       "count": 1,
+       "tracker": "Bring the cheese to the man under the Falls Bridge",
+       "where": "pl_falls_bridge",
+       "item": "it_cheese_wheel"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 240,
+    "silver": 12
+   },
+   "text": {
+    "offer": "The drovers say there is a man under the Falls Bridge who lives on flowers and river water. Nobody lives on flowers. Take him a wheel of cheese. And do not let him pay you in flowers.",
+    "progress": "The Falls Bridge, the dry arch under its east end. Follow the smell of flowers.",
+    "completion": "Whoa. Cheese, bro. It's like the moon, but you can eat it. Tell the cheese lady she's the best. Here, coins. I found them in the river. The river doesn't need them.",
+    "log": "Gorra Milkwell, Fleecefold's dairywoman, has heard that a man under the Falls Bridge eats nothing but flowers, and is sending him a wheel of cheese."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. A delivery to Dabney Driftwell (dreamer-001), who hands it in and rewards."
+  },
+  {
+   "id": "q_blue_for_the_dye",
+   "title": "Blue for the Dye Pot",
+   "source": "max",
+   "region": "riftway",
+   "order": 44,
+   "level": 6,
+   "kinds": [
+    "collect"
+   ],
+   "giver": "npc_ennareth",
+   "prerequisites": {},
+   "turn_in": "npc_ennareth",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "collect",
+       "target": {
+        "kind": "object",
+        "id": "ob_bluecap"
+       },
+       "count": 6,
+       "tracker": "Pick bluecaps on the green east of Fleecefold ({n}/6)",
+       "where": "pl_fleecefold",
+       "item": "it_bluecap"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 240,
+    "silver": 12,
+    "items": [
+     {
+      "item": "it_fleecefold_cheese",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "offer": "Fleecefold's wool sells for its blue, and the blue comes from bluecaps. They grow on the green east of the hamlet, toward the wood. Pick six, the whole head. The sheep eat the rest, so do not be slow about it.",
+    "progress": "Six bluecaps. Look for blue. It is the only thing out there that is.",
+    "completion": "Six, and full heads. That is a pot of blue, and a pot of blue is a hundred skeins. Look at my hands. I will never be clean again, and I do not mind. Here.",
+    "log": "Ennareth, Fleecefold's wool dyer, needs six bluecaps from the green east of the hamlet for the dye pot."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. Gathering: six bluecaps stand on the green while the quest wants them."
+  },
+  {
+   "id": "q_the_unshorn_ewe",
+   "title": "The Unshorn Ewe",
+   "source": "max",
+   "region": "riftway",
+   "order": 45,
+   "level": 6,
+   "kinds": [
+    "escort"
+   ],
+   "giver": "npc_neddy",
+   "prerequisites": {},
+   "turn_in": "npc_neddy",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "interact",
+       "target": {
+        "kind": "creature",
+        "id": "cr_bramble_ewe"
+       },
+       "count": 1,
+       "tracker": "Find Bramble the ewe in Burrwood, east of Fleecefold",
+       "where": "pl_burrwood"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "escort",
+       "target": {
+        "kind": "creature",
+        "id": "cr_bramble_ewe"
+       },
+       "count": 1,
+       "tracker": "Lead Bramble home to Fleecefold",
+       "where": "pl_fleecefold",
+       "note": "Bramble follows at walking pace, as the lost lamb does; she is home inside Fleecefold's radius."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 240,
+    "silver": 12
+   },
+   "text": {
+    "offer": "Forty ewes shorn, and one ran. Bramble. She runs every year, into Burrwood east of the green, and every year she comes back with half the wood in her fleece. Bring her home before she collects the other half.",
+    "progress": "Bramble is the one in the wood that looks like a bush with legs.",
+    "completion": "Look at her. Burrs, twigs, a whole fern. She will take an hour to shear and complain the entire time. Thank you. Here.",
+    "log": "Neddy Shearer's ewe Bramble ran into Burrwood, east of Fleecefold, rather than be shorn. He wants her back home."
+   },
+   "leads_to": [],
+   "note": "polish-001 (lane gear, 6 Dec 2026): quests-002 part 5, the hamlets' small quests. A small escort, the way Home Before Dark leads the lamb, with no ambush."
+  },
+  {
+   "id": "q_five_will_do",
+   "title": "Five Will Do",
+   "region": "skysteps",
+   "order": 17,
+   "level": 6,
+   "kinds": [
+    "collect"
+   ],
+   "giver": "npc_dabney",
+   "prerequisites": {
+    "min_level": 5
+   },
+   "turn_in": "npc_dabney",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "collect",
+       "target": {
+        "kind": "object",
+        "id": "ob_dreambloom"
+       },
+       "count": 5,
+       "tracker": "Pick dreambloom by the Falls Bridge ({n}/5)",
+       "where": "pl_falls_bridge",
+       "item": "it_dreambloom",
+       "note": "Five glowing pink flowers in four patches on the east bank, north and south of the bridge; each grows back after 45 s."
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 150,
+    "items": [
+     {
+      "item": "it_dreamers_draught",
+      "count": 3
+     },
+     {
+      "item": "it_roadwardens_boots",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "offer": "Heyyy, bro. C'mere. You got anything tasty on you? I could really use a buzz right now. No? Okay, okay, listen. Round here, in the grass by the bridge, there's these pink flowers. Dreambloom. They glow, bro. They hum a little. Bring me ten. No, five. Five will do. Five's a good number. Nice shape.",
+    "progress": "Any luck, bro? Pink, glowy, kind of sings at you. Five. Or ten. No, five. I said five, right? Five.",
+    "completion": "Whoa. Whoaaa. Look at them, bro, all glowy and friendly. You're the best. Here, have some of my draught, three good swigs. Makes you twice the hero for a while, and the sky goes all wobbly. Totally safe. Mostly. Come back for more, ten silver a swig.",
+    "log": "Dabney Driftwell lies under the Falls Bridge and wants dreambloom, the glowing pink flowers that grow by the bridge. He asked for ten, then five. Five will do."
+   },
+   "on_complete": {
+    "world_change": "dreamer_fed",
+    "note": "Dabney greets the player as his best friend, and sells his draught (npcs.json sells_after)."
+   },
+   "leads_to": [],
+   "note": "dreamer-001: a comic side quest under the Falls Bridge. The reward is three charges of the Dreamer's Draught (items.json it_dreamers_draught, design/draughts.json); after it Dabney sells the draught at 10 silver a charge."
+  },
+  {
+   "id": "q_tibbets_chores",
+   "title": "A Few Small Chores",
+   "source": "max",
+   "region": "riftway",
+   "order": 17,
+   "level": 3,
+   "kinds": [
+    "collect",
+    "interact"
+   ],
+   "giver": "npc_granny_tibbet",
+   "prerequisites": {},
+   "turn_in": "npc_granny_tibbet",
+   "offer_shows": "first_step",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "collect",
+       "target": {
+        "kind": "object",
+        "id": "ob_granny_potato"
+       },
+       "count": 5,
+       "tracker": "Dig up potatoes in the garden behind Granny Tibbet's cottage ({n}/5)",
+       "where": "pl_tibbets_croft",
+       "item": "it_croft_potato"
+      },
+      {
+       "id": "o2",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_granny_tibbet"
+       },
+       "count": 1,
+       "tracker": "Tell Granny Tibbet the potatoes are dug",
+       "where": "pl_tibbets_croft",
+       "say": "Five potatoes. Lovely, dearie. Now, while you're up, the strawberries next to the potatoes want picking. Five of them. Mind you don't squash them, they're for my jam."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o3",
+       "type": "collect",
+       "target": {
+        "kind": "object",
+        "id": "ob_granny_strawberry"
+       },
+       "count": 5,
+       "tracker": "Pick strawberries in Granny Tibbet's garden ({n}/5)",
+       "where": "pl_tibbets_croft",
+       "item": "it_croft_strawberry"
+      },
+      {
+       "id": "o4",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_granny_tibbet"
+       },
+       "count": 1,
+       "tracker": "Tell Granny Tibbet the strawberries are picked",
+       "where": "pl_tibbets_croft",
+       "say": "Oh, look at them. Now the weeds, dearie. They grow faster than I can bend. Pull ten of them out of the patch. Ten. I'll be counting."
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "objectives": [
+      {
+       "id": "o5",
+       "type": "collect",
+       "target": {
+        "kind": "object",
+        "id": "ob_granny_weed"
+       },
+       "count": 10,
+       "tracker": "Pull weeds in Granny Tibbet's garden ({n}/10)",
+       "where": "pl_tibbets_croft"
+      },
+      {
+       "id": "o6",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_granny_tibbet"
+       },
+       "count": 1,
+       "tracker": "Tell Granny Tibbet the weeds are pulled",
+       "where": "pl_tibbets_croft",
+       "say": "Ten, was it? Good. Then the pigs, dearie. They haven't eaten since this morning and they've been telling me so all day. Their feed is in the pails behind the house. One pail a pig, and there are five pigs."
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "objectives": [
+      {
+       "id": "o7",
+       "type": "collect",
+       "target": {
+        "kind": "object",
+        "id": "ob_granny_pig_feed"
+       },
+       "count": 5,
+       "tracker": "Take pails of pig feed from behind Granny Tibbet's cottage ({n}/5)",
+       "where": "pl_tibbets_croft",
+       "item": "it_pig_feed"
+      },
+      {
+       "id": "o8",
+       "type": "interact",
+       "target": {
+        "kind": "object",
+        "id": "ob_granny_pig"
+       },
+       "count": 5,
+       "tracker": "Feed the pigs in Granny Tibbet's pen ({n}/5)",
+       "where": "pl_tibbets_croft",
+       "item": "it_pig_feed",
+       "item_each": true
+      },
+      {
+       "id": "o9",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_granny_tibbet"
+       },
+       "count": 1,
+       "tracker": "Tell Granny Tibbet the pigs are fed",
+       "where": "pl_tibbets_croft",
+       "say": "Hear that? Quiet at last. One more little thing, dearie, and then you can rest. The tubs behind the house haven't been washed since the spring. Five of them. There's water in the barrel."
+      }
+     ]
+    },
+    {
+     "id": "s5",
+     "objectives": [
+      {
+       "id": "o10",
+       "type": "interact",
+       "target": {
+        "kind": "object",
+        "id": "ob_granny_tub"
+       },
+       "count": 5,
+       "tracker": "Wash the tubs behind Granny Tibbet's cottage ({n}/5)",
+       "where": "pl_tibbets_croft"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 0,
+    "silver": 0,
+    "items": [
+     {
+      "item": "it_tibbets_loaf",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "offer": "Come here, dearie, let me look at you. Good strong arms. I'm old, you know, my knees creak like that gate and I can hardly get to the end of the garden. Help an old woman with the croft, would you? Start with the potatoes behind the house. Five will do. For now.",
+    "progress": "Still at it, dearie? Take your time. Not too much of it.",
+    "completion": "All done? Bless you, dearie. Here, take this loaf. Sorry, that's all I have. And I saw you pocket a potato, so one loaf it is.",
+    "log": "Granny Tibbet keeps a croft by the Riftway and can hardly walk, she says. She has a few small chores for a strong pair of arms."
+   },
+   "leads_to": [],
+   "note": "quests-002: the granny quest. One quest; each chore opens when she is talked to again. The reward is one loaf and nothing else."
+  },
+  {
+   "id": "q_barking_dog",
+   "title": "The Barking Dog",
+   "source": "max",
+   "region": "riftway",
+   "order": 18,
+   "level": 3,
+   "kinds": [
+    "give"
+   ],
+   "giver": "npc_colm_briarley",
+   "prerequisites": {},
+   "turn_in": "npc_colm_briarley",
+   "lies_until_ready": [
+    "npc_colm_briarley"
+   ],
+   "rests_once_taken": [
+    "wood_dog"
+   ],
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "give",
+       "target": {
+        "kind": "npc",
+        "id": "npc_colm_briarley"
+       },
+       "count": 1,
+       "heals": true,
+       "tracker": "Give Colm Briarley something that heals (food, a drink or a potion)",
+       "where": "pl_briarley_wood"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 130,
+    "silver": 0,
+    "items": [
+     {
+      "item": "it_treasure_map",
+      "count": 1
+     }
+    ]
+   },
+   "text": {
+    "offer": "Burr, you good dog. You found someone. ... Don't mind me, I'm only lying here because a tree came down the wrong way and took my leg with it. Two days now. Have you anything that heals? Bread, a drink, a potion. I'm not choosy today.",
+    "progress": "Still here. Still not choosy. Anything that heals will do.",
+    "completion": "Ah. That's better. I can stand. Look at that, I'm standing. Here, take this. I found it in a hollow oak last spring and never had the legs to go and look. It's only fair you have them now.",
+    "log": "A dog barked by the Riftway and led you into a wood, where its master, Colm Briarley, lies with a hurt leg. He needs something that heals."
+   },
+   "leads_to": [
+    "q_treasure_hunt"
+   ],
+   "note": "quests-002: the dog quest. The dog Burr (the stable's animal wood_dog, a row of DefaultGame.ini) leads the hero from the Riftway along its trail to Colm; Colm lies until given anything that heals (the window lists what the bag holds), then stands, thanks the hero and gives the Treasure Map."
+  },
+  {
+   "id": "q_treasure_hunt",
+   "title": "Treasure Hunt",
+   "source": "max",
+   "region": "riftway",
+   "order": 19,
+   "level": 4,
+   "kinds": [
+    "interact"
+   ],
+   "prerequisites": {
+    "quests_done": [
+     "q_barking_dog"
+    ]
+   },
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "interact",
+       "target": {
+        "kind": "object",
+        "id": "ob_treasure_mound"
+       },
+       "count": 1,
+       "area": true,
+       "tracker": "Find the place where the treasure is buried",
+       "where": "pl_treasure_area"
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "interact",
+       "target": {
+        "kind": "object",
+        "id": "ob_treasure_chest"
+       },
+       "count": 1,
+       "tracker": "Open the chest and take what is in it",
+       "where": "pl_split_rock"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 200,
+    "silver": 20,
+    "items": [
+     {
+      "item": "it_rimside_sabre",
+      "count": 1
+     },
+     {
+      "item": "it_willow_bow",
+      "count": 1
+     },
+     {
+      "item": "it_rippled_daggers",
+      "count": 1
+     },
+     {
+      "item": "it_ringed_ember_staff",
+      "count": 1
+     },
+     {
+      "item": "it_birch_crescent_staff",
+      "count": 1
+     },
+     {
+      "item": "it_wyrmling_scale_ring",
+      "count": 1
+     },
+     {
+      "item": "it_road_biscuit",
+      "count": 3
+     }
+    ]
+   },
+   "text": {
+    "completion": "Under the earth, a chest, and in it someone's savings. They never came back for them. Their loss.",
+    "log": "Colm Briarley's map: a cross on the open grass west of the Long Meadow, and a sketch of a split rock with an arrow at its foot. Open the map (right click it in the bag) to look again."
+   },
+   "leads_to": [],
+   "note": "quests-002: the treasure hunt. No giver: opening the Treasure Map starts it. The big map shows a rough area (pl_treasure_area); the mound shows its marker within 5 m; F digs it up (no animation): the mound goes and the chest stands in its place; its loot window's Take all ends the quest. The weapon is the one made for the hero's class.",
+   "started_by_item": "it_treasure_map"
+  },
+  {
+   "id": "q_ten_silver_a_go",
+   "title": "Ten Silver a Go",
+   "source": "max",
+   "region": "highcrown",
+   "order": 19,
+   "level": 7,
+   "kinds": [
+    "talk",
+    "choose"
+   ],
+   "giver": "npc_hobb_coyle",
+   "prerequisites": {},
+   "turn_in": "npc_hobb_coyle",
+   "offer_shows": "first_step",
+   "steps": [
+    {
+     "id": "s1",
+     "objectives": [
+      {
+       "id": "o1",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_tam_quickley"
+       },
+       "count": 1,
+       "tracker": "Tell Tam Quickley you know he cheats",
+       "where": "pl_gate_court",
+       "say": "Cheat? Me? This is an honest business, friend! Honest! Is that the watch over there? ...Excuse me, I have somewhere to be."
+      }
+     ]
+    },
+    {
+     "id": "s2",
+     "objectives": [
+      {
+       "id": "o2",
+       "type": "choose",
+       "target": {
+        "kind": "npc",
+        "id": "npc_tam_quickley"
+       },
+       "count": 1,
+       "tracker": "Catch Tam Quickley north of the fountain and tell him he is going to the watch",
+       "where": "pl_gate_court",
+       "ask": "The watch? No, no, no. Don't hand me to the watch. Let me breathe... Look, there's sixty-five silver in this purse: all my winnings, honestly earned. Well. Earned. Take the lot and we never met. What do you say?",
+       "options": [
+        {
+         "id": "bribe",
+         "label": "Take his 65 silver",
+         "silver": 65,
+         "say": "Pleasure doing business. I'll be getting back to my table, then. Never seen you before in my life."
+        },
+        {
+         "id": "watch",
+         "label": "Call the watch",
+         "say": "Oh, come on. Watch? Watch! Nobody's coming, are they. ...Oh. He is."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "s3",
+     "only_if": "bribe",
+     "objectives": [
+      {
+       "id": "o3",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_hobb_coyle"
+       },
+       "count": 1,
+       "tracker": "Tell Hobb Coyle that Tam Quickley got away",
+       "where": "pl_gate_court"
+      }
+     ]
+    },
+    {
+     "id": "s4",
+     "only_if": "watch",
+     "objectives": [
+      {
+       "id": "o4",
+       "type": "talk",
+       "target": {
+        "kind": "npc",
+        "id": "npc_hobb_coyle"
+       },
+       "count": 1,
+       "tracker": "Tell Hobb Coyle the watch has Tam Quickley",
+       "where": "pl_gate_court"
+      }
+     ]
+    }
+   ],
+   "rewards": {
+    "xp": 220,
+    "silver": 0,
+    "items": []
+   },
+   "endings": {
+    "bribe": {
+     "completion": "Gone? With all of it? ...Of course he is. He went off with ours the same way. Well, you tried, and that's more than the watch ever did. Here, have a pear. It's all we've got left after him.",
+     "rewards": {
+      "xp": 220,
+      "silver": 0,
+      "items": [
+       {
+        "item": "it_terrace_pear",
+        "count": 1
+       }
+      ]
+     }
+    },
+    "watch": {
+     "completion": "The watch has him? Ha! Did you see his face? Here: every silver he took off you at that table, and twenty more from the three of us. And a honeycake. Gorza wanted to keep it. Gorza can wait.",
+     "rewards": {
+      "xp": 220,
+      "silver": 20,
+      "refund": "shell_game",
+      "items": [
+       {
+        "item": "it_skystep_honeycake",
+        "count": 1
+       }
+      ]
+     }
+    }
+   },
+   "text": {
+    "offer": "Psst. You. Yes, you, with the purse. See the fellow with the cups? Tam Quickley. Ten silver a go, and nobody ever wins. Not me, not Ilvaine, not Gorza, and Gorza can count. He cheats, we know he cheats, but he's quick, and he talks faster than the watch can listen. Go and tell him you know. Loudly. See what he does.",
+    "progress": "Well? Has he run yet? He always runs.",
+    "completion": "Back already? Well. Thank you for trying.",
+    "log": "Hobb Coyle, Ilvaine and Gorza Lightpurse lost their silver at Tam Quickley's shell game in Gate Court. They want someone to tell him to his face that he cheats."
+   },
+   "leads_to": [],
+   "note": "quests-002: the swindler quest. The shell game is Tam Quickley's own (10 silver a round, always lost; BSQuestSwindle.cpp); this quest is the three's. Accused, he runs off across Gate Court and stands panting; caught, he offers the game's first choice: take his 65 silver (he walks back to his table and is never talked to again; the three give food only) or call the watch (the watchman walks over and holds him; the three pay back every silver the hero lost at the table, 20 more and a healing food). The silver lost is counted from the first round, before the quest is taken."
+  }
+ ],
+ "titles": [
+  {
+   "id": "t_of_the_long_look",
+   "name": "of the Long Look",
+   "shown_as": "{name} of the Long Look",
+   "from": "q_the_long_look"
+  },
+  {
+   "id": "t_friend_of_the_watch",
+   "name": "Friend of the Watch",
+   "shown_as": "{name}, Friend of the Watch",
+   "from": "q_the_dark_beacon"
+  },
+  {
+   "id": "t_lamplighter",
+   "name": "Lamplighter",
+   "shown_as": "Lamplighter {name}",
+   "from": "q_lamps_on_the_skysteps"
+  },
+  {
+   "id": "t_the_windborne",
+   "name": "the Windborne",
+   "shown_as": "{name} the Windborne",
+   "from": "q_the_glide_home"
+  },
+  {
+   "id": "t_of_dawnglade",
+   "name": "of Dawnglade",
+   "shown_as": "{name} of Dawnglade",
+   "from": "all ten Dawnglade quests done"
+  }
+ ]
+}

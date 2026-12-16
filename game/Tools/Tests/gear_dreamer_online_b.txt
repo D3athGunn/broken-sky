@@ -1,0 +1,22 @@
+# dreamer-001 online: the second client of Tools/Online/run_online.ps1 -Test gear_dreamer_online. Vaenor is put 4 m
+# from Saelis by the first client's script, which also sets this window's camera on Saelis. Saelis drinks at 30 s of
+# his script and again at 55 s, so his head swims from his 30 s to his 80 s. The two scripts do not keep time with each
+# other (this one has been 2 s ahead and 17 s behind: it starts when its game has loaded), so this one looks from its
+# 48 s to its 54 s, which holds from 11 s ahead to 25 s behind: Saelis sways on this machine (the server's notice),
+# while this hero's own screen stays still, his own head clear, he has no blessing and his damage is his own. At its
+# 110 s all is over on the first (its blessings end at its 83 s; it stays to its 150 s): nothing sways here any more.
+2.0 EnableCheats
+3.0 BSNetWatch 0
+48.0 BSBagExpect hazing.other 1
+48.2 BSBagExpect swaying.other 1
+48.4 BSBagExpect screen 0
+48.6 BSBagExpect hazing 0
+48.8 BSBagExpect swaying 0
+49.0 BSRuneExpect count 0
+49.2 BSBagExpect dmgx 1.0
+54.0 BSBagExpect swaying.other 1
+54.2 BSBagExpect screen 0
+110.0 BSBagExpect hazing.other 0
+110.2 BSBagExpect swaying.other 0
+110.4 BSBagExpect screen 0
+112.0 quit

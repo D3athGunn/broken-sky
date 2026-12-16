@@ -1,0 +1,548 @@
+#include "BSAccountTitle.h"
+#include "BSUISubsystem.h"
+#include "BSNetAccount.h"
+#include "BSNetCall.h"
+#include "BSText.h"
+
+namespace
+{
+	const TCHAR* AccountRefusal(const FString& Why)
+	{
+		if (Why == TEXT("login_refused")) return BSLOC("Check your email and password.");
+		if (Why == TEXT("email_invalid")) return BSLOC("Enter a valid email address.");
+		if (Why == TEXT("password_invalid")) return BSLOC("Use 8 to 128 characters.");
+		if (Why == TEXT("email_unconfirmed")) return BSLOC("Confirm your email with the code.");
+		if (Why == TEXT("code_invalid")) return BSLOC("Check the latest code or request another.");
+		if (Why == TEXT("mail_failed")) return BSLOC("Could not send mail. Try again.");
+		if (Why == TEXT("session_unknown")) return BSLOC("Session ended. Log in again.");
+		if (Why == TEXT("realm_full")) return BSLOC("Realm full. Try again later.");
+		if (Why == TEXT("realm_down") || Why == TEXT("realm_unknown")) return BSLOC("Realm offline. Try again later.");
+		if (Why == TEXT("hero_online")) return BSLOC("This hero is already in the world.");
+		if (Why == TEXT("hero_unknown")) return BSLOC("Hero not found. Refresh the list.");
+		if (Why == TEXT("name_taken")) return BSLOC("That name is taken.");
+		if (Why == TEXT("name_short") || Why == TEXT("name_long")) return BSLOC("Use 3 to 12 letters.");
+		if (Why == TEXT("name_letters")) return BSLOC("Use letters from one alphabet.");
+		if (Why == TEXT("name_refused")) return BSLOC("Choose another name.");
+		if (Why == TEXT("too_many_heroes")) return BSLOC("Hero limit reached on this realm.");
+		if (Why == TEXT("identity_refused")) return BSLOC("Change your hero and try again.");
+		if (Why == TEXT("bad_request")) return BSLOC("Request failed. Try again.");
+		return BSLOC("Cannot reach the service. Try again.");
+	}
+
+	void ForgetTitleField(FString& Value)
+	{
+		if (!Value.IsEmpty())
+		{
+			FMemory::Memzero(Value.GetCharArray().GetData(), Value.Len() * sizeof(TCHAR));
+		}
+		Value.Empty();
+	}
+
+	bool ReadTitleHero(const FJsonObject& Row, FBSAccountHero& Hero)
+	{
+		FString Race, Sex, ClassId;
+		if (!Row.TryGetNumberField(TEXT("id"), Hero.Id) || Hero.Id <= 0 ||
+			!Row.TryGetStringField(TEXT("name"), Hero.Choice.Name) || Hero.Choice.Name.IsEmpty() ||
+			!Row.TryGetStringField(TEXT("race"), Race) || !Row.TryGetStringField(TEXT("sex"), Sex) ||
+			!Row.TryGetStringField(TEXT("class"), ClassId) || !Row.TryGetNumberField(TEXT("level"), Hero.Level) ||
+			!Row.TryGetBoolField(TEXT("online"), Hero.bOnline) || Race.IsEmpty() || Race.Len() > 64 ||
+			ClassId.IsEmpty() || ClassId.Len() > 64 || (Sex != TEXT("male") && Sex != TEXT("female")))
+		{
+			return false;
+		}
+		Hero.Choice.RaceId = FName(*Race);
+		Hero.Choice.bFemale = Sex == TEXT("female");
+		Hero.Choice.ClassId = FName(*ClassId);
+		// The current roster contract gives race, sex and class. If a service also sends the starting look,
+		// only the four known places can be previewed. The local slot is never its source.
+		const TSharedPtr<FJsonObject>* Look = nullptr;
+		const TArray<TSharedPtr<FJsonValue>>* Pieces = nullptr;
+		if (Row.TryGetObjectField(TEXT("look"), Look) && Look->IsValid() &&
+			(*Look)->TryGetArrayField(TEXT("pieces"), Pieces) && Pieces->Num() == 4)
+		{
+			for (const TSharedPtr<FJsonValue>& Piece : *Pieces)
+			{
+				FString Id;
+				if (!Piece.IsValid() || !Piece->TryGetString(Id) || Id.Len() > 64) return false;
+				Hero.Choice.StartPieces.Add(FName(*Id));
+			}
+		}
+		return true;
+	}
+}
+
+FString FBSAccountTitle::Message(double Now) const
+{
+	if (RetryAt > Now)
+	{
+		return BSFMT("Too many tries. Wait {Seconds} s.", { TEXT("Seconds"), FMath::CeilToInt(RetryAt - Now) });
+	}
+	if (bBusy) return BSLOC("Connecting...");
+	if (bChecking || CheckAt > 0.) return BSLOC("Checking name...");
+	return Notice;
+}
+
+void UBSUISubsystem::ClearTitleSecrets()
+{
+	ForgetTitleField(Model.TitlePassword);
+	ForgetTitleField(Model.Account.Code);
+}
+
+void UBSUISubsystem::StartAccountTitle()
+{
+	UBSNetAccount* Account = UBSNetAccount::Get(this);
+	if (Account && Account->HasService() && !Model.bTitleLoggedIn)
+	{
+		Model.TitleAccount.Empty();
+		Model.bTitleAccountUntouched = false;
+		Model.Account.DefaultChoice = Model.TitleChoice;
+		AccountPage(EBSAccountPage::Login);
+		if (Account->IsLoggedIn())
+		{
+			CallAccount(EBSAccountCall::Realms);
+		}
+	}
+}
+
+void UBSUISubsystem::AccountPage(EBSAccountPage Page)
+{
+	++AccountRequest;
+	FBSAccountTitle& A = Model.Account;
+	if (Page != EBSAccountPage::Confirm)
+	{
+		ClearTitleSecrets();
+	}
+	if (A.Page == EBSAccountPage::Heroes || Page == EBSAccountPage::Heroes)
+	{
+		Model.TitleChoice = A.DefaultChoice;
+	}
+	if (Page == EBSAccountPage::Login || Page == EBSAccountPage::Local)
+	{
+		const double RetryAt = A.RetryAt;
+		const FBSUIHeroChoice DefaultChoice = A.DefaultChoice;
+		A = FBSAccountTitle();
+		A.DefaultChoice = DefaultChoice;
+		if (Page == EBSAccountPage::Login) A.RetryAt = RetryAt;
+	}
+	A.Page = Page;
+	A.Notice.Empty();
+	A.bJoining = A.bBusy = A.bError = A.bChecking = A.bFree = false;
+	A.CheckAt = 0.;
+	Model.TitlePage = 0;
+	Model.TitleField = A.TwoFields() && !A.HasCode() && !Model.TitleAccount.IsEmpty() ? 1 : 0;
+	if (Model.bTitleLoggedIn != (Page == EBSAccountPage::Heroes))
+	{
+		Model.TitleChanged = Model.Now;
+	}
+	Model.bTitleLoggedIn = Page == EBSAccountPage::Heroes;
+}
+
+void UBSUISubsystem::SetTitleName(const FString& Name)
+{
+	FBSAccountTitle& A = Model.Account;
+	if (A.Active())
+	{
+		if (A.bBusy || Model.TitlePage != 1 || Name == Model.TitleChoice.Name)
+		{
+			return;
+		}
+		++AccountRequest; // An older answer cannot approve a different spelling.
+		A.bFree = A.bChecking = A.bError = false;
+		A.Notice.Empty();
+		A.CheckAt = Name.IsEmpty() ? 0. : Model.Now + 0.35;
+	}
+	Model.TitleChoice.Name = Name;
+	Model.bTitleNameUntouched = false;
+}
+
+void UBSUISubsystem::AccountAction(EBSAccountAction Action, int32 Row)
+{
+	using Page = EBSAccountPage;
+	using Call = EBSAccountCall;
+	using Act = EBSAccountAction;
+	FBSAccountTitle& A = Model.Account;
+	UBSNetAccount* Net = UBSNetAccount::Get(this);
+	if (!Model.bTitle || !A.Active() || !Net || A.bBusy || Model.bSettingsOpen)
+	{
+		return;
+	}
+	PlaySound(TEXT("click"));
+	if (Action == Act::Back)
+	{
+		if (Model.TitlePage == 1)
+		{
+			SetTitlePage(0);
+		}
+		else if (A.Page == Page::Heroes && A.Realms.Num() > 1)
+		{
+			AccountPage(Page::Realms);
+			CallAccount(Call::Realms);
+		}
+		else
+		{
+			Net->Logout();
+			AccountPage(Page::Login);
+		}
+		return;
+	}
+	if (Action == Act::Solo && A.Page == Page::Login)
+	{
+		Net->Logout();
+		AccountPage(Page::Local);
+		Model.TitleAccount.Empty();
+		TitleLogin();
+		return;
+	}
+	if (Action == Act::Register || Action == Act::Forgot)
+	{
+		AccountPage(Action == Act::Register ? Page::Register : Page::Forgot);
+		return;
+	}
+	if (Action == Act::Move)
+	{
+		if (A.Page == Page::Realms && A.Realms.Num())
+		{
+			A.Realm = FMath::Clamp(A.Realm + Row, 0, A.Realms.Num() - 1);
+			return;
+		}
+		if (A.Page != Page::Heroes || A.Heroes.IsEmpty() || Model.TitlePage != 0) return;
+		Row = FMath::Clamp(A.Selected + Row, 0, A.Heroes.Num() - 1);
+		Action = Act::Choose;
+	}
+	if (A.Page == Page::Heroes && Action == Act::Choose && A.Heroes.IsValidIndex(Row))
+	{
+		A.Selected = Row;
+		Model.TitleChoice = A.Heroes[Row].Choice;
+		A.Notice.Empty();
+		return;
+	}
+	if (Model.Now < A.RetryAt) return;
+	if (Action == Act::Refresh || A.Page == Page::Retry)
+	{
+		CallAccount(A.Page == Page::Heroes ? Call::Heroes : Call::Realms);
+		return;
+	}
+	if (A.Page == Page::Realms)
+	{
+		if (Action == Act::Submit) Row = A.Realm;
+		if (A.Realms.IsValidIndex(Row))
+		{
+			A.Realm = Row;
+			CallAccount(Call::Heroes);
+		}
+		return;
+	}
+	if (A.Page == Page::Heroes)
+	{
+		if (Model.TitlePage == 1)
+		{
+			if (A.bFree) CallAccount(Call::Create);
+			else if (!A.bChecking && !Model.TitleChoice.Name.IsEmpty()) CallAccount(Call::Name);
+		}
+		else if (Action == Act::NewHero || A.Heroes.IsEmpty())
+		{
+			if (A.CanCreate()) SetTitlePage(1);
+		}
+		else if (A.Heroes.IsValidIndex(A.Selected))
+		{
+			CallAccount(Call::Enter);
+		}
+		return;
+	}
+	Model.TitleAccount.TrimStartAndEndInline();
+	if (Action == Act::Resend && A.HasCode())
+	{
+		ForgetTitleField(A.Code);
+		CallAccount(A.Page == Page::Confirm ? Call::Resend : Call::RequestReset);
+		return;
+	}
+	if (A.HasCode() && A.Code.Len() != 6)
+	{
+		A.Notice = BSLOC("Enter all six digits.");
+		A.bError = true;
+		Model.TitleField = 0;
+		return;
+	}
+	switch (A.Page)
+	{
+	case Page::Register: CallAccount(Call::Register); break;
+	case Page::Confirm: CallAccount(Call::Confirm); break;
+	case Page::Forgot: CallAccount(Call::RequestReset); break;
+	case Page::Reset: CallAccount(Call::Reset); break;
+	case Page::Login: CallAccount(Call::Login); break;
+	default: break;
+	}
+}
+
+void UBSUISubsystem::CallAccount(EBSAccountCall Call)
+{
+	using Op = EBSAccountCall;
+	FBSAccountTitle& A = Model.Account;
+	UBSNetAccount* Net = UBSNetAccount::Get(this);
+	if (!Net || A.bBusy || !A.Active()) return;
+	A.bChecking = Call == Op::Name;
+	A.bBusy = !A.bChecking;
+	A.CheckAt = 0.;
+	A.bError = false;
+	A.Notice.Empty();
+	const TWeakObjectPtr<UBSUISubsystem> Weak(this);
+	const auto Current = [Weak, Serial = ++AccountRequest]()
+	{
+		const UBSUISubsystem* UI = Weak.Get();
+		return UI && UI->AccountRequest == Serial && UI->Model.bTitle && UI->Model.Account.Active();
+	};
+	auto Done = [Weak, Current, Call](const FBSNetAnswer& Answer)
+	{
+		if (UBSUISubsystem* UI = Weak.Get(); UI && Current())
+		{
+			UI->AccountReply(Call, Answer);
+		}
+	};
+	if (Call == Op::Enter)
+	{
+		Net->Enter(A.Heroes[A.Selected].Id, MoveTemp(Done), Current);
+		return;
+	}
+	const TSharedRef<FJsonObject> Body = MakeShared<FJsonObject>();
+	const TCHAR* Route = nullptr;
+	switch (Call)
+	{
+	case Op::Login:
+		Body->SetStringField(TEXT("kind"), TEXT("email"));
+		Route = TEXT("/login");
+		break;
+	case Op::Register: Route = TEXT("/register"); break;
+	case Op::Confirm: Route = TEXT("/confirm"); break;
+	case Op::RequestReset: Route = TEXT("/reset/request"); break;
+	case Op::Reset: Route = TEXT("/reset"); break;
+	case Op::Resend: Route = TEXT("/resend"); break;
+	case Op::Realms: Route = TEXT("/realms"); break;
+	case Op::Heroes: Route = TEXT("/heroes"); break;
+	case Op::Name: Route = TEXT("/name"); break;
+	case Op::Create: Route = TEXT("/heroes/create"); break;
+	default: return;
+	}
+	if (Call == Op::Name || Call == Op::Create || Call == Op::Heroes)
+	{
+		Body->SetNumberField(TEXT("realm"), A.Realms[A.Realm].Id);
+		if (Call != Op::Heroes)
+		{
+			Body->SetStringField(TEXT("name"), Model.TitleChoice.Name);
+		}
+		if (Call == Op::Create)
+		{
+			const FBSUIHeroChoice& Choice = Model.TitleChoice;
+			const TSharedRef<FJsonObject> Identity = MakeShared<FJsonObject>();
+			Identity->SetStringField(TEXT("race"), Choice.RaceId.ToString());
+			Identity->SetStringField(TEXT("sex"), Choice.bFemale ? TEXT("female") : TEXT("male"));
+			Identity->SetStringField(TEXT("class"), Choice.ClassId.ToString());
+			const TSharedRef<FJsonObject> Look = MakeShared<FJsonObject>();
+			TArray<TSharedPtr<FJsonValue>> Pieces;
+			for (FName Piece : Choice.StartPieces)
+			{
+				Pieces.Add(MakeShared<FJsonValueString>(Piece.ToString()));
+			}
+			Look->SetArrayField(TEXT("pieces"), Pieces);
+			Identity->SetObjectField(TEXT("look"), Look);
+			Body->SetObjectField(TEXT("identity"), Identity);
+		}
+	}
+	else if (Call != Op::Realms)
+	{
+		Body->SetStringField(TEXT("email"), Model.TitleAccount);
+		if (Call != Op::Resend && Call != Op::RequestReset)
+		{
+			Body->SetStringField(TEXT("password"), Model.TitlePassword);
+		}
+		if (Call == Op::Confirm || Call == Op::Reset)
+		{
+			Body->SetStringField(TEXT("code"), A.Code);
+			ForgetTitleField(A.Code);
+		}
+	}
+	Net->Ask(Route, Body, MoveTemp(Done), Current);
+}
+
+void UBSUISubsystem::AccountReply(EBSAccountCall Call, const FBSNetAnswer& Answer)
+{
+	using Page = EBSAccountPage;
+	using Op = EBSAccountCall;
+	FBSAccountTitle& A = Model.Account;
+	UBSNetAccount* Net = UBSNetAccount::Get(this);
+	A.bBusy = A.bChecking = false;
+	if (!Net) return;
+	auto Refused = [&](const FString& Why)
+	{
+		if (Why == TEXT("session_unknown"))
+		{
+			Net->Logout();
+			AccountPage(Page::Login);
+		}
+		else if ((Call == Op::Realms || Call == Op::Heroes) && !A.IsList())
+		{
+			AccountPage(Page::Retry);
+		}
+		else if (Call == Op::Login && Why == TEXT("email_unconfirmed"))
+		{
+			AccountPage(Page::Confirm);
+		}
+		else if (Call == Op::Login || Call == Op::Register || Call == Op::Reset)
+		{
+			ClearTitleSecrets();
+			Model.TitleField = Why == TEXT("email_invalid") || A.HasCode() ? 0 : 1;
+		}
+		if (Call == Op::Name || (Call == Op::Create && Why.StartsWith(TEXT("name_"))))
+		{
+			A.bFree = false;
+		}
+		if (Why == TEXT("too_fast"))
+		{
+			const int64 Seconds = FMath::Clamp<int64>(Answer.Int(TEXT("retry_after")), 0, 86400);
+			A.RetryAt = Model.Now + Seconds;
+			A.Notice = Seconds ? BSLOC("Try again.") : BSLOC("Wait a moment before you ask again.");
+		}
+		else
+		{
+			A.Notice = AccountRefusal(Why);
+		}
+		A.bError = Why != TEXT("email_unconfirmed");
+	};
+	if (!Answer.bOk || !Answer.Body.IsValid())
+	{
+		Refused(Answer.Why);
+		return;
+	}
+	switch (Call)
+	{
+	case Op::Login:
+	case Op::Confirm:
+		ClearTitleSecrets();
+		if (!Net->IsLoggedIn())
+		{
+			AccountPage(Page::Login);
+			Refused(TEXT("bad_request"));
+			return;
+		}
+		Model.TitleAccount.Empty();
+		CallAccount(Op::Realms);
+		break;
+	case Op::Register:
+	case Op::RequestReset:
+	case Op::Resend:
+		AccountPage(Call == Op::RequestReset ? Page::Reset : Page::Confirm);
+		A.Notice = BSLOC("Check your mail for the next step.");
+		break;
+	case Op::Reset:
+		AccountPage(Page::Login);
+		A.Notice = BSLOC("Password changed. Log in again.");
+		break;
+	case Op::Realms:
+	case Op::Heroes:
+	{
+		const bool bRealms = Call == Op::Realms;
+		const TArray<TSharedPtr<FJsonValue>>* Rows = nullptr;
+		if (!Answer.Body->TryGetArrayField(bRealms ? TEXT("realms") : TEXT("heroes"), Rows))
+		{
+			Refused(TEXT("bad_request"));
+			return;
+		}
+		TArray<FBSRealmRow> Realms;
+		TArray<FBSAccountHero> Heroes;
+		for (const TSharedPtr<FJsonValue>& Value : *Rows)
+		{
+			const TSharedPtr<FJsonObject>* Row = nullptr;
+			if (!Value.IsValid() || !Value->TryGetObject(Row) || !Row->IsValid()) continue;
+			if (bRealms)
+			{
+				FBSRealmRow Realm;
+				if ((*Row)->TryGetNumberField(TEXT("id"), Realm.Id) && (*Row)->TryGetStringField(TEXT("name"), Realm.Name)
+					&& (*Row)->TryGetBoolField(TEXT("up"), Realm.bUp) && (*Row)->TryGetNumberField(TEXT("players"), Realm.Players)
+					&& (*Row)->TryGetNumberField(TEXT("limit"), Realm.Limit) && (*Row)->TryGetNumberField(TEXT("my_heroes"), Realm.Mine))
+				{
+					Realms.Add(MoveTemp(Realm));
+				}
+			}
+			else
+			{
+				FBSAccountHero Hero;
+				if (ReadTitleHero(**Row, Hero) && GetClassOrder().Contains(Hero.Choice.ClassId))
+				{
+					if (Hero.Choice.StartPieces.Num()) RepairStartPieces(Hero.Choice);
+					Heroes.Add(MoveTemp(Hero));
+				}
+			}
+		}
+		if (Realms.Num() + Heroes.Num() != Rows->Num())
+		{
+			Refused(TEXT("bad_request"));
+			return;
+		}
+		if (bRealms)
+		{
+			if (Realms.IsEmpty())
+			{
+				Refused(TEXT("realm_down"));
+				return;
+			}
+			A.Realms = MoveTemp(Realms);
+			A.Realm = 0;
+			if (A.Realms.Num() == 1)
+			{
+				CallAccount(Op::Heroes);
+			}
+			else
+			{
+				AccountPage(Page::Realms);
+			}
+		}
+		else
+		{
+			const int64 Was = A.Heroes.IsValidIndex(A.Selected) ? A.Heroes[A.Selected].Id : 0;
+			AccountPage(Page::Heroes);
+			A.Heroes = MoveTemp(Heroes);
+			A.Most = static_cast<int32>(Answer.Int(TEXT("most")));
+			A.Selected = A.Heroes.IndexOfByPredicate([Was](const FBSAccountHero& Hero) { return Hero.Id == Was; });
+			if (!A.Heroes.IsEmpty())
+			{
+				A.Selected = FMath::Max(0, A.Selected);
+				Model.TitleChoice = A.Heroes[A.Selected].Choice;
+			}
+			const FBSRealmRow& Realm = A.Realms[A.Realm];
+			if (!Realm.bUp) Refused(TEXT("realm_down"));
+			else if (Realm.Players >= Realm.Limit) Refused(TEXT("realm_full"));
+			else if (!A.CanCreate()) Refused(TEXT("too_many_heroes"));
+		}
+		break;
+	}
+	case Op::Name:
+		Answer.Body->TryGetBoolField(TEXT("free"), A.bFree);
+		A.Notice = A.bFree ? BSLOC("Name available.") : BSLOC("That name is taken.");
+		A.bError = !A.bFree;
+		break;
+	case Op::Create:
+	{
+		const TSharedPtr<FJsonObject>* Row = nullptr;
+		FBSAccountHero Hero;
+		if (!Answer.Body->TryGetObjectField(TEXT("hero"), Row) || !Row->IsValid() || !ReadTitleHero(**Row, Hero))
+		{
+			Refused(TEXT("bad_request"));
+			return;
+		}
+		// Once the name is reserved, retry entry from the roster, never repeat creation.
+		Hero.Choice.StartPieces = Model.TitleChoice.StartPieces;
+		AccountPage(Page::Heroes);
+		A.Selected = A.Heroes.Add(MoveTemp(Hero));
+		Model.TitleChoice = A.Heroes[A.Selected].Choice;
+		CallAccount(Op::Enter);
+		break;
+	}
+	case Op::Enter:
+		if (Answer.Text(TEXT("ticket")).IsEmpty() || Answer.Text(TEXT("address")).IsEmpty())
+		{
+			Refused(TEXT("bad_request"));
+			return;
+		}
+		A.bJoining = A.bBusy = true; // UBSNetAccount travels now. The existing connection window handles BSJoin.
+		break;
+	}
+}

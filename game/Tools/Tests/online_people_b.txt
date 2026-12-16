@@ -1,0 +1,36 @@
+# Online, stage 3, part 3, third piece: the people on every machine (task online-003). The SECOND client's script
+# (Vaenor, knight); the first is online_people_a.txt, which says what the test does. He stands in the yard of Dawnglade
+# from the start, 116 m from the first hero at the market, and checks the bodies his own window has there: Haathek's,
+# and not Ossenka's. His part comes after the first client's: the server makes him level 2; the server and both clients
+# write the people again (the same fingerprint of their places as at the market: nobody moved); he talks to Haathek, the
+# knights' trainer, with the talk key (the game's own choice of whom it talks to), and his window opens the trainer's lessons,
+# while the first client's window opens none (no lessons, no wares, no quest's window). A click on the first lesson in
+# that window asks the server, which checks his place by the trainer's and his class and level: he learns Ringing Blow, on the
+# server and in his window; the first hero's bag is as he left it. The window's close button closes it.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+21.30 BSNetPlace -146500 59200 ground 145
+22.50 BSLook 145 -12
+26.30 BSNetPeopleHere p_b_yard body:npc_haathek=1 body:npc_ossenka=0 near_over=2
+45.90 BSNetStartTogether 2
+46.00 BSNetGive level 2
+48.00 BSNetSee p_b_level who=Vaenor level=2 taught=none
+48.10 BSNetSeeWait p_b_level
+48.50 BSNetPeople p_yard away=0 riders=3 riders_off=0 bodies_over=2 bodies_off=0 floorless=0 missing=0 noground_near=0 far=0
+49.00 BSNpcKey
+50.00 BSUIExpect trainer open
+50.10 BSNetOther BSUIExpect trainer closed
+50.15 BSNetOther BSUIExpect vendor closed
+50.20 BSNetOther BSUIExpect quest closed
+50.30 BSUIExpect known.sk_ringing_blow 0
+50.50 BSNetShot online_people_03_trainer
+51.00 BSUIClick trainer 0.5 0.532
+53.00 BSNetSee p_b_learned who=Vaenor level=2 taught=sk_ringing_blow
+53.10 BSNetSeeWait p_b_learned
+53.20 BSUIExpect known.sk_ringing_blow 1
+53.30 BSNetOther BSUIExpect has.it_road_biscuit 2
+53.50 BSUIClick trainer 0.736 0.926
+54.00 BSUIExpect trainer closed
+86.00 quit

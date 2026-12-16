@@ -1,0 +1,604 @@
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+# RidingHorse_light_elf_m
+1.30 BSTeleport 0 -2500 110 0
+1.40 BSBody light_elf m
+1.50 BSGear cl_knight 0
+1.80 BSMount RidingHorse
+3.90 BSRiderFit 0
+4.40 BSRiderFitCheck off_RidingHorse_light_elf_m
+4.50 BSRiderFit 1
+5.00 BSRiderFitCheck on_RidingHorse_light_elf_m
+5.10 BSDismount
+# RidingHorse_light_elf_f
+6.80 BSTeleport 0 -2500 110 0
+6.90 BSBody light_elf f
+7.00 BSGear cl_knight 0
+7.30 BSMount RidingHorse
+9.40 BSRiderFit 0
+9.90 BSRiderFitCheck off_RidingHorse_light_elf_f
+10.00 BSRiderFit 1
+10.50 BSRiderFitCheck on_RidingHorse_light_elf_f
+10.60 BSDismount
+# RidingHorse_human_m
+12.30 BSTeleport 0 -2500 110 0
+12.40 BSBody human m
+12.50 BSGear cl_knight 0
+12.80 BSMount RidingHorse
+14.90 BSRiderFit 0
+15.40 BSRiderFitCheck off_RidingHorse_human_m
+15.50 BSRiderFit 1
+16.00 BSRiderFitCheck on_RidingHorse_human_m
+16.10 BSDismount
+# RidingHorse_human_f
+17.80 BSTeleport 0 -2500 110 0
+17.90 BSBody human f
+18.00 BSGear cl_knight 0
+18.30 BSMount RidingHorse
+20.40 BSRiderFit 0
+20.90 BSRiderFitCheck off_RidingHorse_human_f
+21.00 BSRiderFit 1
+21.50 BSRiderFitCheck on_RidingHorse_human_f
+21.60 BSDismount
+# RidingHorse_orc_m
+23.30 BSTeleport 0 -2500 110 0
+23.40 BSBody orc m
+23.50 BSGear cl_knight 0
+23.80 BSMount RidingHorse
+25.90 BSRiderFit 0
+26.40 BSRiderFitCheck off_RidingHorse_orc_m
+26.50 BSRiderFit 1
+27.00 BSRiderFitCheck on_RidingHorse_orc_m
+27.10 BSDismount
+# RidingHorse_orc_f
+28.80 BSTeleport 0 -2500 110 0
+28.90 BSBody orc f
+29.00 BSGear cl_knight 0
+29.30 BSMount RidingHorse
+31.40 BSRiderFit 0
+31.90 BSRiderFitCheck off_RidingHorse_orc_f
+32.00 BSRiderFit 1
+32.50 BSRiderFitCheck on_RidingHorse_orc_f
+32.60 BSDismount
+# RidingHorse_dark_elf_m
+34.30 BSTeleport 0 -2500 110 0
+34.40 BSBody dark_elf m
+34.50 BSGear cl_knight 0
+34.80 BSMount RidingHorse
+36.90 BSRiderFit 0
+37.40 BSRiderFitCheck off_RidingHorse_dark_elf_m
+37.50 BSRiderFit 1
+38.00 BSRiderFitCheck on_RidingHorse_dark_elf_m
+38.10 BSDismount
+# RidingHorse_dark_elf_f
+39.80 BSTeleport 0 -2500 110 0
+39.90 BSBody dark_elf f
+40.00 BSGear cl_knight 0
+40.30 BSMount RidingHorse
+42.40 BSRiderFit 0
+42.90 BSRiderFitCheck off_RidingHorse_dark_elf_f
+43.00 BSRiderFit 1
+43.50 BSRiderFitCheck on_RidingHorse_dark_elf_f
+43.60 BSDismount
+# RidingHorse_draconid_m
+45.30 BSTeleport 0 -2500 110 0
+45.40 BSBody draconid m
+45.50 BSGear cl_knight 0
+45.80 BSMount RidingHorse
+47.90 BSRiderFit 0
+48.40 BSRiderFitCheck off_RidingHorse_draconid_m
+48.50 BSRiderFit 1
+49.00 BSRiderFitCheck on_RidingHorse_draconid_m
+49.10 BSDismount
+# RidingHorse_draconid_f
+50.80 BSTeleport 0 -2500 110 0
+50.90 BSBody draconid f
+51.00 BSGear cl_knight 0
+51.30 BSMount RidingHorse
+53.40 BSRiderFit 0
+53.90 BSRiderFitCheck off_RidingHorse_draconid_f
+54.00 BSRiderFit 1
+54.50 BSRiderFitCheck on_RidingHorse_draconid_f
+54.60 BSDismount
+# WhiteStag_light_elf_m
+56.30 BSTeleport 0 -2500 110 0
+56.40 BSBody light_elf m
+56.50 BSGear cl_knight 0
+56.80 BSMount WhiteStag
+58.90 BSRiderFit 0
+59.40 BSRiderFitCheck off_WhiteStag_light_elf_m
+59.50 BSRiderFit 1
+60.00 BSRiderFitCheck on_WhiteStag_light_elf_m
+60.10 BSDismount
+# WhiteStag_light_elf_f
+61.80 BSTeleport 0 -2500 110 0
+61.90 BSBody light_elf f
+62.00 BSGear cl_knight 0
+62.30 BSMount WhiteStag
+64.40 BSRiderFit 0
+64.90 BSRiderFitCheck off_WhiteStag_light_elf_f
+65.00 BSRiderFit 1
+65.50 BSRiderFitCheck on_WhiteStag_light_elf_f
+65.60 BSDismount
+# WhiteStag_human_m
+67.30 BSTeleport 0 -2500 110 0
+67.40 BSBody human m
+67.50 BSGear cl_knight 0
+67.80 BSMount WhiteStag
+69.90 BSRiderFit 0
+70.40 BSRiderFitCheck off_WhiteStag_human_m
+70.50 BSRiderFit 1
+71.00 BSRiderFitCheck on_WhiteStag_human_m
+71.10 BSDismount
+# WhiteStag_human_f
+72.80 BSTeleport 0 -2500 110 0
+72.90 BSBody human f
+73.00 BSGear cl_knight 0
+73.30 BSMount WhiteStag
+75.40 BSRiderFit 0
+75.90 BSRiderFitCheck off_WhiteStag_human_f
+76.00 BSRiderFit 1
+76.50 BSRiderFitCheck on_WhiteStag_human_f
+76.60 BSDismount
+# WhiteStag_orc_m
+78.30 BSTeleport 0 -2500 110 0
+78.40 BSBody orc m
+78.50 BSGear cl_knight 0
+78.80 BSMount WhiteStag
+80.90 BSRiderFit 0
+81.40 BSRiderFitCheck off_WhiteStag_orc_m
+81.50 BSRiderFit 1
+82.00 BSRiderFitCheck on_WhiteStag_orc_m
+82.10 BSDismount
+# WhiteStag_orc_f
+83.80 BSTeleport 0 -2500 110 0
+83.90 BSBody orc f
+84.00 BSGear cl_knight 0
+84.30 BSMount WhiteStag
+86.40 BSRiderFit 0
+86.90 BSRiderFitCheck off_WhiteStag_orc_f
+87.00 BSRiderFit 1
+87.50 BSRiderFitCheck on_WhiteStag_orc_f
+87.60 BSDismount
+# WhiteStag_dark_elf_m
+89.30 BSTeleport 0 -2500 110 0
+89.40 BSBody dark_elf m
+89.50 BSGear cl_knight 0
+89.80 BSMount WhiteStag
+91.90 BSRiderFit 0
+92.40 BSRiderFitCheck off_WhiteStag_dark_elf_m
+92.50 BSRiderFit 1
+93.00 BSRiderFitCheck on_WhiteStag_dark_elf_m
+93.10 BSDismount
+# WhiteStag_dark_elf_f
+94.80 BSTeleport 0 -2500 110 0
+94.90 BSBody dark_elf f
+95.00 BSGear cl_knight 0
+95.30 BSMount WhiteStag
+97.40 BSRiderFit 0
+97.90 BSRiderFitCheck off_WhiteStag_dark_elf_f
+98.00 BSRiderFit 1
+98.50 BSRiderFitCheck on_WhiteStag_dark_elf_f
+98.60 BSDismount
+# WhiteStag_draconid_m
+100.30 BSTeleport 0 -2500 110 0
+100.40 BSBody draconid m
+100.50 BSGear cl_knight 0
+100.80 BSMount WhiteStag
+102.90 BSRiderFit 0
+103.40 BSRiderFitCheck off_WhiteStag_draconid_m
+103.50 BSRiderFit 1
+104.00 BSRiderFitCheck on_WhiteStag_draconid_m
+104.10 BSDismount
+# WhiteStag_draconid_f
+105.80 BSTeleport 0 -2500 110 0
+105.90 BSBody draconid f
+106.00 BSGear cl_knight 0
+106.30 BSMount WhiteStag
+108.40 BSRiderFit 0
+108.90 BSRiderFitCheck off_WhiteStag_draconid_f
+109.00 BSRiderFit 1
+109.50 BSRiderFitCheck on_WhiteStag_draconid_f
+109.60 BSDismount
+# WarBoar_light_elf_m
+111.30 BSTeleport 0 -2500 110 0
+111.40 BSBody light_elf m
+111.50 BSGear cl_knight 0
+111.80 BSMount WarBoar
+113.90 BSRiderFit 0
+114.40 BSRiderFitCheck off_WarBoar_light_elf_m
+114.50 BSRiderFit 1
+115.00 BSRiderFitCheck on_WarBoar_light_elf_m
+115.10 BSDismount
+# WarBoar_light_elf_f
+116.80 BSTeleport 0 -2500 110 0
+116.90 BSBody light_elf f
+117.00 BSGear cl_knight 0
+117.30 BSMount WarBoar
+119.40 BSRiderFit 0
+119.90 BSRiderFitCheck off_WarBoar_light_elf_f
+120.00 BSRiderFit 1
+120.50 BSRiderFitCheck on_WarBoar_light_elf_f
+120.60 BSDismount
+# WarBoar_human_m
+122.30 BSTeleport 0 -2500 110 0
+122.40 BSBody human m
+122.50 BSGear cl_knight 0
+122.80 BSMount WarBoar
+124.90 BSRiderFit 0
+125.40 BSRiderFitCheck off_WarBoar_human_m
+125.50 BSRiderFit 1
+126.00 BSRiderFitCheck on_WarBoar_human_m
+126.10 BSDismount
+# WarBoar_human_f
+127.80 BSTeleport 0 -2500 110 0
+127.90 BSBody human f
+128.00 BSGear cl_knight 0
+128.30 BSMount WarBoar
+130.40 BSRiderFit 0
+130.90 BSRiderFitCheck off_WarBoar_human_f
+131.00 BSRiderFit 1
+131.50 BSRiderFitCheck on_WarBoar_human_f
+131.60 BSDismount
+# WarBoar_orc_m
+133.30 BSTeleport 0 -2500 110 0
+133.40 BSBody orc m
+133.50 BSGear cl_knight 0
+133.80 BSMount WarBoar
+135.90 BSRiderFit 0
+136.40 BSRiderFitCheck off_WarBoar_orc_m
+136.50 BSRiderFit 1
+137.00 BSRiderFitCheck on_WarBoar_orc_m
+137.10 BSDismount
+# WarBoar_orc_f
+138.80 BSTeleport 0 -2500 110 0
+138.90 BSBody orc f
+139.00 BSGear cl_knight 0
+139.30 BSMount WarBoar
+141.40 BSRiderFit 0
+141.90 BSRiderFitCheck off_WarBoar_orc_f
+142.00 BSRiderFit 1
+142.50 BSRiderFitCheck on_WarBoar_orc_f
+142.60 BSDismount
+# WarBoar_dark_elf_m
+144.30 BSTeleport 0 -2500 110 0
+144.40 BSBody dark_elf m
+144.50 BSGear cl_knight 0
+144.80 BSMount WarBoar
+146.90 BSRiderFit 0
+147.40 BSRiderFitCheck off_WarBoar_dark_elf_m
+147.50 BSRiderFit 1
+148.00 BSRiderFitCheck on_WarBoar_dark_elf_m
+148.10 BSDismount
+# WarBoar_dark_elf_f
+149.80 BSTeleport 0 -2500 110 0
+149.90 BSBody dark_elf f
+150.00 BSGear cl_knight 0
+150.30 BSMount WarBoar
+152.40 BSRiderFit 0
+152.90 BSRiderFitCheck off_WarBoar_dark_elf_f
+153.00 BSRiderFit 1
+153.50 BSRiderFitCheck on_WarBoar_dark_elf_f
+153.60 BSDismount
+# WarBoar_draconid_m
+155.30 BSTeleport 0 -2500 110 0
+155.40 BSBody draconid m
+155.50 BSGear cl_knight 0
+155.80 BSMount WarBoar
+157.90 BSRiderFit 0
+158.40 BSRiderFitCheck off_WarBoar_draconid_m
+158.50 BSRiderFit 1
+159.00 BSRiderFitCheck on_WarBoar_draconid_m
+159.10 BSDismount
+# WarBoar_draconid_f
+160.80 BSTeleport 0 -2500 110 0
+160.90 BSBody draconid f
+161.00 BSGear cl_knight 0
+161.30 BSMount WarBoar
+163.40 BSRiderFit 0
+163.90 BSRiderFitCheck off_WarBoar_draconid_f
+164.00 BSRiderFit 1
+164.50 BSRiderFitCheck on_WarBoar_draconid_f
+164.60 BSDismount
+# Wyrmling_light_elf_m
+166.30 BSTeleport 0 -2500 110 0
+166.40 BSBody light_elf m
+166.50 BSGear cl_knight 0
+166.80 BSMount Wyrmling
+168.90 BSRiderFit 0
+169.40 BSRiderFitCheck off_Wyrmling_light_elf_m
+169.50 BSRiderFit 1
+170.00 BSRiderFitCheck on_Wyrmling_light_elf_m
+170.10 BSDismount
+# Wyrmling_light_elf_f
+171.80 BSTeleport 0 -2500 110 0
+171.90 BSBody light_elf f
+172.00 BSGear cl_knight 0
+172.30 BSMount Wyrmling
+174.40 BSRiderFit 0
+174.90 BSRiderFitCheck off_Wyrmling_light_elf_f
+175.00 BSRiderFit 1
+175.50 BSRiderFitCheck on_Wyrmling_light_elf_f
+175.60 BSDismount
+# Wyrmling_human_m
+177.30 BSTeleport 0 -2500 110 0
+177.40 BSBody human m
+177.50 BSGear cl_knight 0
+177.80 BSMount Wyrmling
+179.90 BSRiderFit 0
+180.40 BSRiderFitCheck off_Wyrmling_human_m
+180.50 BSRiderFit 1
+181.00 BSRiderFitCheck on_Wyrmling_human_m
+181.10 BSDismount
+# Wyrmling_human_f
+182.80 BSTeleport 0 -2500 110 0
+182.90 BSBody human f
+183.00 BSGear cl_knight 0
+183.30 BSMount Wyrmling
+185.40 BSRiderFit 0
+185.90 BSRiderFitCheck off_Wyrmling_human_f
+186.00 BSRiderFit 1
+186.50 BSRiderFitCheck on_Wyrmling_human_f
+186.60 BSDismount
+# Wyrmling_orc_m
+188.30 BSTeleport 0 -2500 110 0
+188.40 BSBody orc m
+188.50 BSGear cl_knight 0
+188.80 BSMount Wyrmling
+190.90 BSRiderFit 0
+191.40 BSRiderFitCheck off_Wyrmling_orc_m
+191.50 BSRiderFit 1
+192.00 BSRiderFitCheck on_Wyrmling_orc_m
+192.10 BSDismount
+# Wyrmling_orc_f
+193.80 BSTeleport 0 -2500 110 0
+193.90 BSBody orc f
+194.00 BSGear cl_knight 0
+194.30 BSMount Wyrmling
+196.40 BSRiderFit 0
+196.90 BSRiderFitCheck off_Wyrmling_orc_f
+197.00 BSRiderFit 1
+197.50 BSRiderFitCheck on_Wyrmling_orc_f
+197.60 BSDismount
+# Wyrmling_dark_elf_m
+199.30 BSTeleport 0 -2500 110 0
+199.40 BSBody dark_elf m
+199.50 BSGear cl_knight 0
+199.80 BSMount Wyrmling
+201.90 BSRiderFit 0
+202.40 BSRiderFitCheck off_Wyrmling_dark_elf_m
+202.50 BSRiderFit 1
+203.00 BSRiderFitCheck on_Wyrmling_dark_elf_m
+203.10 BSDismount
+# Wyrmling_dark_elf_f
+204.80 BSTeleport 0 -2500 110 0
+204.90 BSBody dark_elf f
+205.00 BSGear cl_knight 0
+205.30 BSMount Wyrmling
+207.40 BSRiderFit 0
+207.90 BSRiderFitCheck off_Wyrmling_dark_elf_f
+208.00 BSRiderFit 1
+208.50 BSRiderFitCheck on_Wyrmling_dark_elf_f
+208.60 BSDismount
+# Wyrmling_draconid_m
+210.30 BSTeleport 0 -2500 110 0
+210.40 BSBody draconid m
+210.50 BSGear cl_knight 0
+210.80 BSMount Wyrmling
+212.90 BSRiderFit 0
+213.40 BSRiderFitCheck off_Wyrmling_draconid_m
+213.50 BSRiderFit 1
+214.00 BSRiderFitCheck on_Wyrmling_draconid_m
+214.10 BSDismount
+# Wyrmling_draconid_f
+215.80 BSTeleport 0 -2500 110 0
+215.90 BSBody draconid f
+216.00 BSGear cl_knight 0
+216.30 BSMount Wyrmling
+218.40 BSRiderFit 0
+218.90 BSRiderFitCheck off_Wyrmling_draconid_f
+219.00 BSRiderFit 1
+219.50 BSRiderFitCheck on_Wyrmling_draconid_f
+219.60 BSDismount
+# DuskLizard_light_elf_m
+221.30 BSTeleport 0 -2500 110 0
+221.40 BSBody light_elf m
+221.50 BSGear cl_knight 0
+221.80 BSMount DuskLizard
+223.90 BSRiderFit 0
+224.40 BSRiderFitCheck off_DuskLizard_light_elf_m
+224.50 BSRiderFit 1
+225.00 BSRiderFitCheck on_DuskLizard_light_elf_m
+225.10 BSDismount
+# DuskLizard_light_elf_f
+226.80 BSTeleport 0 -2500 110 0
+226.90 BSBody light_elf f
+227.00 BSGear cl_knight 0
+227.30 BSMount DuskLizard
+229.40 BSRiderFit 0
+229.90 BSRiderFitCheck off_DuskLizard_light_elf_f
+230.00 BSRiderFit 1
+230.50 BSRiderFitCheck on_DuskLizard_light_elf_f
+230.60 BSDismount
+# DuskLizard_human_m
+232.30 BSTeleport 0 -2500 110 0
+232.40 BSBody human m
+232.50 BSGear cl_knight 0
+232.80 BSMount DuskLizard
+234.90 BSRiderFit 0
+235.40 BSRiderFitCheck off_DuskLizard_human_m
+235.50 BSRiderFit 1
+236.00 BSRiderFitCheck on_DuskLizard_human_m
+236.10 BSDismount
+# DuskLizard_human_f
+237.80 BSTeleport 0 -2500 110 0
+237.90 BSBody human f
+238.00 BSGear cl_knight 0
+238.30 BSMount DuskLizard
+240.40 BSRiderFit 0
+240.90 BSRiderFitCheck off_DuskLizard_human_f
+241.00 BSRiderFit 1
+241.50 BSRiderFitCheck on_DuskLizard_human_f
+241.60 BSDismount
+# DuskLizard_orc_m
+243.30 BSTeleport 0 -2500 110 0
+243.40 BSBody orc m
+243.50 BSGear cl_knight 0
+243.80 BSMount DuskLizard
+245.90 BSRiderFit 0
+246.40 BSRiderFitCheck off_DuskLizard_orc_m
+246.50 BSRiderFit 1
+247.00 BSRiderFitCheck on_DuskLizard_orc_m
+247.10 BSDismount
+# DuskLizard_orc_f
+248.80 BSTeleport 0 -2500 110 0
+248.90 BSBody orc f
+249.00 BSGear cl_knight 0
+249.30 BSMount DuskLizard
+251.40 BSRiderFit 0
+251.90 BSRiderFitCheck off_DuskLizard_orc_f
+252.00 BSRiderFit 1
+252.50 BSRiderFitCheck on_DuskLizard_orc_f
+252.60 BSDismount
+# DuskLizard_dark_elf_m
+254.30 BSTeleport 0 -2500 110 0
+254.40 BSBody dark_elf m
+254.50 BSGear cl_knight 0
+254.80 BSMount DuskLizard
+256.90 BSRiderFit 0
+257.40 BSRiderFitCheck off_DuskLizard_dark_elf_m
+257.50 BSRiderFit 1
+258.00 BSRiderFitCheck on_DuskLizard_dark_elf_m
+258.10 BSDismount
+# DuskLizard_dark_elf_f
+259.80 BSTeleport 0 -2500 110 0
+259.90 BSBody dark_elf f
+260.00 BSGear cl_knight 0
+260.30 BSMount DuskLizard
+262.40 BSRiderFit 0
+262.90 BSRiderFitCheck off_DuskLizard_dark_elf_f
+263.00 BSRiderFit 1
+263.50 BSRiderFitCheck on_DuskLizard_dark_elf_f
+263.60 BSDismount
+# DuskLizard_draconid_m
+265.30 BSTeleport 0 -2500 110 0
+265.40 BSBody draconid m
+265.50 BSGear cl_knight 0
+265.80 BSMount DuskLizard
+267.90 BSRiderFit 0
+268.40 BSRiderFitCheck off_DuskLizard_draconid_m
+268.50 BSRiderFit 1
+269.00 BSRiderFitCheck on_DuskLizard_draconid_m
+269.10 BSDismount
+# DuskLizard_draconid_f
+270.80 BSTeleport 0 -2500 110 0
+270.90 BSBody draconid f
+271.00 BSGear cl_knight 0
+271.30 BSMount DuskLizard
+273.40 BSRiderFit 0
+273.90 BSRiderFitCheck off_DuskLizard_draconid_f
+274.00 BSRiderFit 1
+274.50 BSRiderFitCheck on_DuskLizard_draconid_f
+274.60 BSDismount
+# RiftStrider_light_elf_m
+276.30 BSTeleport 0 -2500 110 0
+276.40 BSBody light_elf m
+276.50 BSGear cl_knight 0
+276.80 BSMount RiftStrider
+278.90 BSRiderFit 0
+279.40 BSRiderFitCheck off_RiftStrider_light_elf_m
+279.50 BSRiderFit 1
+280.00 BSRiderFitCheck on_RiftStrider_light_elf_m
+280.10 BSDismount
+# RiftStrider_light_elf_f
+281.80 BSTeleport 0 -2500 110 0
+281.90 BSBody light_elf f
+282.00 BSGear cl_knight 0
+282.30 BSMount RiftStrider
+284.40 BSRiderFit 0
+284.90 BSRiderFitCheck off_RiftStrider_light_elf_f
+285.00 BSRiderFit 1
+285.50 BSRiderFitCheck on_RiftStrider_light_elf_f
+285.60 BSDismount
+# RiftStrider_human_m
+287.30 BSTeleport 0 -2500 110 0
+287.40 BSBody human m
+287.50 BSGear cl_knight 0
+287.80 BSMount RiftStrider
+289.90 BSRiderFit 0
+290.40 BSRiderFitCheck off_RiftStrider_human_m
+290.50 BSRiderFit 1
+291.00 BSRiderFitCheck on_RiftStrider_human_m
+291.10 BSDismount
+# RiftStrider_human_f
+292.80 BSTeleport 0 -2500 110 0
+292.90 BSBody human f
+293.00 BSGear cl_knight 0
+293.30 BSMount RiftStrider
+295.40 BSRiderFit 0
+295.90 BSRiderFitCheck off_RiftStrider_human_f
+296.00 BSRiderFit 1
+296.50 BSRiderFitCheck on_RiftStrider_human_f
+296.60 BSDismount
+# RiftStrider_orc_m
+298.30 BSTeleport 0 -2500 110 0
+298.40 BSBody orc m
+298.50 BSGear cl_knight 0
+298.80 BSMount RiftStrider
+300.90 BSRiderFit 0
+301.40 BSRiderFitCheck off_RiftStrider_orc_m
+301.50 BSRiderFit 1
+302.00 BSRiderFitCheck on_RiftStrider_orc_m
+302.10 BSDismount
+# RiftStrider_orc_f
+303.80 BSTeleport 0 -2500 110 0
+303.90 BSBody orc f
+304.00 BSGear cl_knight 0
+304.30 BSMount RiftStrider
+306.40 BSRiderFit 0
+306.90 BSRiderFitCheck off_RiftStrider_orc_f
+307.00 BSRiderFit 1
+307.50 BSRiderFitCheck on_RiftStrider_orc_f
+307.60 BSDismount
+# RiftStrider_dark_elf_m
+309.30 BSTeleport 0 -2500 110 0
+309.40 BSBody dark_elf m
+309.50 BSGear cl_knight 0
+309.80 BSMount RiftStrider
+311.90 BSRiderFit 0
+312.40 BSRiderFitCheck off_RiftStrider_dark_elf_m
+312.50 BSRiderFit 1
+313.00 BSRiderFitCheck on_RiftStrider_dark_elf_m
+313.10 BSDismount
+# RiftStrider_dark_elf_f
+314.80 BSTeleport 0 -2500 110 0
+314.90 BSBody dark_elf f
+315.00 BSGear cl_knight 0
+315.30 BSMount RiftStrider
+317.40 BSRiderFit 0
+317.90 BSRiderFitCheck off_RiftStrider_dark_elf_f
+318.00 BSRiderFit 1
+318.50 BSRiderFitCheck on_RiftStrider_dark_elf_f
+318.60 BSDismount
+# RiftStrider_draconid_m
+320.30 BSTeleport 0 -2500 110 0
+320.40 BSBody draconid m
+320.50 BSGear cl_knight 0
+320.80 BSMount RiftStrider
+322.90 BSRiderFit 0
+323.40 BSRiderFitCheck off_RiftStrider_draconid_m
+323.50 BSRiderFit 1
+324.00 BSRiderFitCheck on_RiftStrider_draconid_m
+324.10 BSDismount
+# RiftStrider_draconid_f
+325.80 BSTeleport 0 -2500 110 0
+325.90 BSBody draconid f
+326.00 BSGear cl_knight 0
+326.30 BSMount RiftStrider
+328.40 BSRiderFit 0
+328.90 BSRiderFitCheck off_RiftStrider_draconid_f
+329.00 BSRiderFit 1
+329.50 BSRiderFitCheck on_RiftStrider_draconid_f
+329.60 BSDismount
+331.30 quit

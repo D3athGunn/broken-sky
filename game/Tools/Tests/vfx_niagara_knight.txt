@@ -1,0 +1,173 @@
+# The Niagara effects of the knight's skills, seen at their moments (written by Tools/VFX/make_look_test.py).
+# Each skill as in the capture list's shot: the Riftway road, the same boars, the camera behind the hero.
+# What to keep: BSVfxNiagara lines, Effects: Niagara lines, every Error. Pictures: Saved/Tests/vfx_niagara_knight_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name vfxlook --test vfx_niagara_knight --zone --timeout 900 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSDev goto -60000 34500 180
+3.90 BSVfxNiagara -1
+# hew
+4.00 BSSlomo 1
+4.10 BSCombatWatchOff
+4.20 BSCombatEscape
+4.30 BSCombatClear
+4.40 BSCombatClass cl_knight
+4.50 BSBody human m cl_knight
+4.60 BSCombatLevel 10
+4.70 BSCombatBranch a
+4.80 BSCombatHealth 999
+5.00 BSDev goto -60000 34500 180
+7.00 BSStop
+7.10 BSCombatSpawn cr_furrow_boar 250 0
+8.10 BSCombatTargetNearest cr_furrow_boar 3000
+8.20 BSCombatFaceTarget
+8.50 BSLook 165 -14
+8.90 BSSlomo 0.1
+8.92 BSCombatUse 1
+9.020 shot vfx_niagara_knight_1_hew_01_010
+9.120 shot vfx_niagara_knight_1_hew_02_020
+9.220 shot vfx_niagara_knight_1_hew_03_030
+9.320 shot vfx_niagara_knight_1_hew_04_040
+9.470 shot vfx_niagara_knight_1_hew_05_055
+9.720 shot vfx_niagara_knight_1_hew_06_080
+9.80 BSSlomo 1
+10.10 BSVfxNiagara -1
+# shield_rush
+10.20 BSSlomo 1
+10.30 BSCombatWatchOff
+10.40 BSCombatEscape
+10.50 BSCombatClear
+10.60 BSCombatClass cl_knight
+10.70 BSBody human m cl_knight
+10.80 BSCombatLevel 10
+10.90 BSCombatBranch a
+11.00 BSCombatHealth 999
+11.20 BSDev goto -60000 34500 180
+13.20 BSStop
+13.30 BSCombatSpawn cr_furrow_boar 900 0
+14.30 BSCombatTargetNearest cr_furrow_boar 3000
+14.40 BSCombatFaceTarget
+14.70 BSLook 165 -14
+15.10 BSSlomo 0.1
+15.12 BSCombatUse 2
+15.170 shot vfx_niagara_knight_2_shield_rush_01_005
+15.270 shot vfx_niagara_knight_2_shield_rush_02_015
+15.370 shot vfx_niagara_knight_2_shield_rush_03_025
+15.470 shot vfx_niagara_knight_2_shield_rush_04_035
+15.620 shot vfx_niagara_knight_2_shield_rush_05_050
+15.920 shot vfx_niagara_knight_2_shield_rush_06_080
+16.320 shot vfx_niagara_knight_2_shield_rush_07_120
+16.40 BSSlomo 1
+16.70 BSVfxNiagara -1
+# ringing_blow
+16.80 BSSlomo 1
+16.90 BSCombatWatchOff
+17.00 BSCombatEscape
+17.10 BSCombatClear
+17.20 BSCombatClass cl_knight
+17.30 BSBody human m cl_knight
+17.40 BSCombatLevel 10
+17.50 BSCombatBranch a
+17.60 BSCombatHealth 999
+17.80 BSDev goto -60000 34500 180
+19.80 BSStop
+19.90 BSCombatSpawn cr_furrow_boar 250 0
+20.90 BSCombatTargetNearest cr_furrow_boar 3000
+21.00 BSCombatFaceTarget
+21.30 BSLook 165 -14
+21.70 BSSlomo 0.1
+21.72 BSCombatUse 3
+22.020 shot vfx_niagara_knight_3_ringing_blow_01_030
+22.270 shot vfx_niagara_knight_3_ringing_blow_02_055
+22.400 shot vfx_niagara_knight_3_ringing_blow_03_068
+22.520 shot vfx_niagara_knight_3_ringing_blow_04_080
+22.670 shot vfx_niagara_knight_3_ringing_blow_05_095
+23.020 shot vfx_niagara_knight_3_ringing_blow_06_130
+23.720 shot vfx_niagara_knight_3_ringing_blow_07_200
+23.80 BSSlomo 1
+24.10 BSVfxNiagara -1
+# stand_fast
+24.20 BSSlomo 1
+24.30 BSCombatWatchOff
+24.40 BSCombatEscape
+24.50 BSCombatClear
+24.60 BSCombatClass cl_knight
+24.70 BSBody human m cl_knight
+24.80 BSCombatLevel 10
+24.90 BSCombatBranch a
+25.00 BSCombatHealth 999
+25.20 BSDev goto -60000 34500 180
+27.20 BSStop
+27.30 BSCombatSpawn cr_furrow_boar 250 0
+28.30 BSCombatTargetNearest cr_furrow_boar 3000
+28.40 BSCombatFaceTarget
+28.70 BSLook 165 -14
+29.10 BSSlomo 0.1
+29.12 BSCombatUse 4
+29.200 shot vfx_niagara_knight_4_stand_fast_01_008
+29.370 shot vfx_niagara_knight_4_stand_fast_02_025
+29.720 shot vfx_niagara_knight_4_stand_fast_03_060
+30.620 shot vfx_niagara_knight_4_stand_fast_04_150
+32.120 shot vfx_niagara_knight_4_stand_fast_05_300
+35.220 shot vfx_niagara_knight_4_stand_fast_06_610
+35.30 BSSlomo 1
+35.60 BSVfxNiagara -1
+# wide_sweep
+35.70 BSSlomo 1
+35.80 BSCombatWatchOff
+35.90 BSCombatEscape
+36.00 BSCombatClear
+36.10 BSCombatClass cl_knight
+36.20 BSBody human m cl_knight
+36.30 BSCombatLevel 10
+36.40 BSCombatBranch a
+36.50 BSCombatHealth 999
+36.70 BSDev goto -60000 34500 180
+38.70 BSStop
+38.80 BSCombatSpawn cr_furrow_boar 250 -150
+38.90 BSCombatSpawn cr_furrow_boar 300 0
+39.00 BSCombatSpawn cr_furrow_boar 250 150
+40.00 BSCombatTargetNearest cr_furrow_boar 3000
+40.10 BSCombatFaceTarget
+40.40 BSLook 165 -14
+40.80 BSSlomo 0.1
+40.82 BSCombatUse 5
+40.920 shot vfx_niagara_knight_5_wide_sweep_01_010
+41.020 shot vfx_niagara_knight_5_wide_sweep_02_020
+41.120 shot vfx_niagara_knight_5_wide_sweep_03_030
+41.270 shot vfx_niagara_knight_5_wide_sweep_04_045
+41.520 shot vfx_niagara_knight_5_wide_sweep_05_070
+41.60 BSSlomo 1
+41.90 BSVfxNiagara -1
+# shield_toll
+42.00 BSSlomo 1
+42.10 BSCombatWatchOff
+42.20 BSCombatEscape
+42.30 BSCombatClear
+42.40 BSCombatClass cl_knight
+42.50 BSBody human m cl_knight
+42.60 BSCombatLevel 10
+42.70 BSCombatBranch a
+42.80 BSCombatHealth 999
+43.00 BSDev goto -60000 34500 180
+45.00 BSStop
+45.10 BSCombatSpawn cr_furrow_boar 300 -200
+45.20 BSCombatSpawn cr_furrow_boar 350 0
+45.30 BSCombatSpawn cr_furrow_boar 300 200
+46.30 BSCombatTargetNearest cr_furrow_boar 3000
+46.40 BSCombatFaceTarget
+46.70 BSLook 165 -14
+47.10 BSSlomo 0.1
+47.12 BSCombatUse 6
+47.220 shot vfx_niagara_knight_6_shield_toll_01_010
+47.320 shot vfx_niagara_knight_6_shield_toll_02_020
+47.420 shot vfx_niagara_knight_6_shield_toll_03_030
+47.520 shot vfx_niagara_knight_6_shield_toll_04_040
+47.620 shot vfx_niagara_knight_6_shield_toll_05_050
+47.770 shot vfx_niagara_knight_6_shield_toll_06_065
+48.020 shot vfx_niagara_knight_6_shield_toll_07_090
+48.10 BSSlomo 1
+48.40 BSVfxNiagara -1
+48.90 quit

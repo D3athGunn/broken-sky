@@ -1,0 +1,86 @@
+# Prepare with python game/Tools/Items/bag_legacy.py before the run. Slot numbers in the commands start at zero.
+#! -Extra -BSSaveSlot=Test_AstraGear6
+#! -Extra -RenderOffscreen
+0.35 BSUIScale 1
+0.60 BSAIClear
+0.70 BSSaveSlot Test_AstraPackLegacy
+1.00 BSSaveLoad
+4.25 BSSaveExpect class cl_knight
+4.30 BSBagExpect slots 48
+4.35 BSBagExpect worn.main_hand it_watchmans_sword
+4.40 BSBagExpect slot.31 it_boar_tusk*7
+4.50 BSBagMove 31 47
+4.65 BSSaveNow
+5.65 BSSaveLoad
+8.85 BSBagExpect slots 48
+8.90 BSBagExpect slot.47 it_boar_tusk*7
+8.95 BSBagExpect worn.off_hand it_watchmans_shield
+9.15 BSAIClear
+9.25 BSUIKey F1
+9.90 BSDevClick Weapons
+10.60 BSDevClick Legendary
+11.10 BSBagExpect used 5
+11.15 BSBagExpect count.it_ashhorn_sword 1
+11.20 BSBagExpect count.it_ashhorn_bow 0
+11.24 BSDevClick Common 1
+11.27 BSBagExpect used 29
+11.28 BSBagExpect count.it_watchmans_sword 1
+11.30 BSDevClick Rare
+11.90 BSBagExpect used 48
+11.95 BSBagExpect count.it_sunburst_blade 1
+11.97 BSBagExpect count.it_ashhorn_sword 0
+12.00 BSBagExpect waiting 0
+12.15 BSDevClick Fill the bag
+13.70 BSBagExpect used 48
+13.75 BSBagExpect slots 48
+13.80 BSBagExpect count.it_watchmans_shield 1
+13.85 BSBagExpect count.it_ashhorn_sword 1
+13.90 BSBagExpect count.it_ashhorn_knives 0
+13.95 BSBagExpect waiting 0
+14.20 shot gear6_f1
+14.60 BSUIKey F1
+15.20 BSUIWindow bag 1
+15.35 BSUIWindow character 1
+16.00 BSUIExpect part.bag32 shown
+16.10 BSUIHover character 0.30 0.377
+17.05 shot gear6_equipped
+17.35 BSUIHover bag32 0.099 0.182
+18.30 shot gear6_bag
+18.50 BSUIHover off
+18.65 BSUIWindow bag 0
+18.75 BSUIWindow character 0
+18.80 BSBagUse it_watchmans_sword Done
+18.83 BSBagExpect worn.main_hand it_watchmans_sword
+18.85 BSBagExpect count.it_watchmans_sword 0
+18.90 BSBagExpect used 48
+18.95 BSBagExpect waiting 0
+19.00 BSDev record level 6
+20.25 BSQuestReset
+20.75 BSQuestGoto ob_highcrown_notice_board 1 220 0
+25.25 BSQuestUse
+26.80 shot gear6_board
+27.05 BSUIKey Escape
+27.80 BSDev record role 1
+28.90 BSDev record kit legendary
+29.00 BSBagExpect used 5
+29.10 BSBagExpect count.it_ashhorn_bow 1
+29.20 BSBagExpect count.it_ashhorn_sword 0
+29.35 BSDev record role 2
+30.45 BSDev record kit legendary
+30.55 BSBagExpect used 7
+30.65 BSBagExpect count.it_ashhorn_staff 1
+30.85 BSDev record role 3
+31.95 BSDev record kit legendary
+32.05 BSBagExpect used 7
+32.15 BSBagExpect count.it_ashhorn_rod 1
+32.30 BSDev record role 4
+33.45 BSDev record kit legendary
+33.55 BSBagExpect used 5
+33.65 BSBagExpect count.it_ashhorn_knives 1
+33.70 BSBagExpect waiting 0
+34.00 BSSaveLoad
+37.20 BSSaveExpect class cl_knight
+37.30 BSBagExpect slot.47 it_boar_tusk*7
+37.40 BSBagExpect worn.main_hand it_watchmans_sword
+37.50 BSBagExpect slots 48
+38.00 quit

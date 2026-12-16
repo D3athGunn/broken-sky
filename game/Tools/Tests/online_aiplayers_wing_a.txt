@@ -1,0 +1,56 @@
+# Online, piece N, the wing (lane fx, 12 Dec 2026): the AI players glide home on the server, and every client sees it.
+# The FIRST client of Tools/Online/run_online.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_wing -Port 7864 -Headless  (no window: a dry run)
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_aiplayers_wing -Port 7864            (two windows: the GPU lock)
+# The server runs the crowd as its own (bOnServer, the line "# server:" below; off by default). BSAINetRide glide 4
+# (Source/BrokenSky/AIPlayers/BSAIPlayerRideOnline.cpp) sends four AI players off the Leap one after another, six seconds
+# apart: the crowd's own glide home, on the server. No player's request does it.
+# What a pass needs:
+#   - both heroes stand at the Leap: both clients show each of the four jump and the wing open, at the server's place (see
+#     jump1 to jump4, count leap: each one's wing once);
+#   - this hero goes to the green where the line ends and sees them come down the line and land (see home1 to home4);
+#   - so does the other hero: both have them anew from the server in the air, under the open wing as they come into sight;
+#   - down1 to down4: each at the same place on every machine that has him near, no longer under the wing;
+#   - count landed: each landed once here, no glide ended in another way, and no wing is left open;
+#   - the crowd's calls on a player's own hero are refused by the server and change nothing of him (refused);
+#   - whoever is here at the end is dressed and at his height (BSAINetSee).
+# online_aiplayers_wing_check.py holds the three logs against each other, glider by glider.
+# The times are the control run's of 12 Dec: the four opened the wing about 3, 9, 15 and 21 s after "glide 4" and were down 115,
+# 121, 128 and 134 s after it, 34 m from the line's end. A moment after that each goes on with his day, in the saddle too.
+# server: -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bOnServer=True -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:Population=80
+3.0 BSNetWatch 0
+# The two scripts wait for each other at three meetings (as in online_aiplayers_ride): at the start, at the Leap, and at the green
+# before the first glider is near. In two windows the second machine takes longer to load the places it comes to.
+23.0 BSNetStartTogether 2
+24.0 BSNetPlace 82064 -42826 20652 174.2
+30.5 BSNetStartTogether 2
+31.0 BSAINetRide refused
+32.0 BSAINetRide count before
+34.0 BSAINetRide glide 4
+# The server asks for each look itself, at its moment: that glider is in the air within 45 m of this hero (air=n), or has been
+# down for a second and a half (down=n). Asked by the clock, 5 s after the jump, he was out of the second hero's sight (12 Dec).
+34.1 BSAINetRide see jump1 air=1
+34.2 BSAINetRide see jump2 air=2
+34.3 BSAINetRide see jump3 air=3
+34.4 BSAINetRide see jump4 air=4
+38.2 BSAINetRide watch 800 120 wing
+38.8 BSNetShot online_aiplayers_wing_1_the_leap
+64.0 BSAINetRide count leap
+66.0 BSAINetRide unwatch
+67.0 BSNetPlace -125500 48800 ground 35
+120.0 BSNetStartTogether 2
+# The four come down about 114, 120, 126 and 133 s after "glide 4".
+121.0 BSAINetRide see home1 air=1
+121.1 BSAINetRide see down1 down=1
+121.2 BSAINetRide see home2 air=2
+121.3 BSAINetRide see down2 down=2
+121.4 BSAINetRide see home3 air=3
+121.5 BSAINetRide see down3 down=3
+121.6 BSAINetRide see home4 air=4
+121.7 BSAINetRide see down4 down=4
+# One picture here, when the first glider has come into sight (a picture can make a machine stand still for seconds).
+121.8 BSAINetRide watch 900 120 wing online_aiplayers_wing_2_over_the_green
+178.0 BSAINetRide count landed
+180.0 BSAINetSee last near=100 server=all named=all dressed=all tall=all wearing=all
+182.0 BSNetSee end
+186.0 quit

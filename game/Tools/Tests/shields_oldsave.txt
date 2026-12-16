@@ -1,0 +1,25 @@
+# First: python Tools/Gear/make_shield_tests.py --saves (puts Test_shields_old, _bag and _lost in Saved/SaveGames).
+# Read: each BSBagExpect and BSSaveExpect ends in yes; the BSGear lines name SM_Shield_Common_1 (none for the bag's).
+# Run: python Tools/run_batch.py --name shields_oldsave --test shields_oldsave --timeout 300 --keep 'BSBagExpect|BSVendor|BSQuestExpect|BSQuestComplete|BSGear gear|BSWeaponCrowd|swapped|carries his|rror'
+1.00 BSSaveSlot Test_shields_old
+1.20 BSSaveLoad
+3.20 BSBagExpect worn.off_hand it_watchmans_shield
+3.20 BSBagExpect count.it_roadwardens_shield 0
+3.20 BSSaveExpect class cl_knight
+3.30 BSGear
+# ---- The old shield in his bag and his other hand empty: the bag's becomes the start shield; the hand stays empty.
+3.80 BSSaveSlot Test_shields_bag
+4.00 BSSaveLoad
+6.00 BSBagExpect worn.off_hand none
+6.00 BSBagExpect count.it_watchmans_shield 1
+6.00 BSBagExpect count.it_roadwardens_shield 0
+6.00 BSBagExpect count.it_minor_mending_draught 2
+6.00 BSBagExpect used 2
+6.10 BSGear
+# ---- A shield the design never had in his hand: he carries his class's start shield.
+6.60 BSSaveSlot Test_shields_lost
+6.80 BSSaveLoad
+8.80 BSBagExpect worn.off_hand it_watchmans_shield
+8.90 BSGear
+9.10 BSSaveSlot none
+9.60 quit

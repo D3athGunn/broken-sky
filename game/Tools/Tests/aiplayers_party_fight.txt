@@ -1,0 +1,64 @@
+# The player's party fights (combat piece D), on the test level: a level 6 knight with an AI mender and an AI archer
+# in his party against a camp of three Rimcutter chiselers and a lookout. The knight is played by the test's player
+# (BSCombatBot); the two members play themselves.
+# TEST'S HANDS, a player has none of these: BSAIPartyOf (puts an AI player of a class beside the player and into his
+# party at a level; a player invites with /invite or says yes to a whispered invite, and takes people at their own
+# level), BSCombatClass, BSCombatLevel, BSCombatHealth, BSCombatCamp, BSCombatBot, BSTeleport, BSLook, BSAIZoom, BSAISpawn.
+# What to read: the six "BSAIExpectPartyFight" lines (2 members; each dealt damage; the mender's heals landed on
+# someone below full health; nobody idle for more than 3 s while the player was in combat with something left to
+# fight; a member's health fell and rose); the "BSAIPartyFight" line of each member; "BSUIState: party" at eleven moments
+# (the frames' numbers: health falling and rising); "turns from ... on ..." (whom a creature fights);
+# "BSCombatExpectKills 4", "BSCombatExpectDead 0: yes". Pictures from the player's camera: the members swing, shoot
+# and cast, weapons in their hands; the party frames under the player's show their health.
+# About 75 seconds of game time, 9 pictures (Saved/Tests/aiplayers_party_fight_*.png).
+# Run: python Tools/run_batch.py --name party --test aiplayers_party_fight --timeout 600 --keep "BSAIExpectPartyFight|BSAIPartyFight|BSAIPartyOf|BSUIState: party|turns from|AI fight|BSCombatExpect|BSCombatBot:|rror" --last 60
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 6
+1.5 BSTeleport 3000 -3000 100 180
+1.8 BSAISpawn 30
+2.0 BSLook 180 -14
+2.0 BSAIZoom -4
+3.0 BSAIPartyOf cl_mender 6
+3.2 BSAIPartyOf cl_archer 6
+6.0 BSAIPartyFight 1
+6.2 BSUIState
+6.6 shot aiplayers_party_fight_01_the_party_before_the_fight
+7.0 BSCombatCamp cr_rimcutter_chiseler 3 500 1900
+7.2 BSCombatCamp cr_rimcutter_lookout 1 300 2300
+9.0 BSCombatStatus
+9.4 shot aiplayers_party_fight_02_the_camp
+10.0 BSCombatBot cr_rimcutter_chiseler 4 0 30 0
+12.0 BSUIState
+12.4 shot aiplayers_party_fight_03_the_fight_begins
+# (TEST'S HAND, 13 Dec 2026: he is down to 150 of his 250 health. The camp dies within nine seconds now, and in a run where
+# nobody came under 90% of his health the mender had nobody to mend: the line about her heals said NO with nothing wrong.)
+13.0 BSCombatHealth 150
+# The player's camera turned back to the two behind him (the archer and the mender stand at their range).
+14.0 BSLook 0 -8
+14.2 BSUIState
+14.6 shot aiplayers_party_fight_04_the_two_behind_him
+16.6 BSUIState
+17.0 shot aiplayers_party_fight_05_the_two_behind_him
+19.0 BSLook 180 -14
+19.2 BSUIState
+19.6 shot aiplayers_party_fight_06_the_fight_goes_on
+22.0 BSAIPartyFight 0
+22.2 BSUIState
+22.4 BSLook 0 -8
+22.8 shot aiplayers_party_fight_07_the_two_again
+25.0 BSUIState
+28.0 BSUIState
+33.0 BSUIState
+33.4 shot aiplayers_party_fight_08_later
+45.0 BSUIState
+68.0 BSCombatStatus
+68.4 BSUIState
+68.8 shot aiplayers_party_fight_09_after_the_fight
+70.0 BSAIPartyFight 0
+70.2 BSAIExpectPartyFight 2 3.0 -1
+70.4 BSCombatExpectKills 4
+70.6 BSCombatExpectDead 0
+70.8 BSAIStats 0
+72.0 quit

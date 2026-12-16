@@ -1,0 +1,72 @@
+# Read: every BSSwayExpect line ends in yes (a NO is an error line too). The draconid has no cloak and no hair on bones:
+1.0 BSSwayLog 1
+1.2 BSBody draconid m
+1.6 BSGear cl_knight 1
+1.8 BSSwayCam 90 430 110 100
+2.2 BSSwayMark
+2.8 BSSwayStatus
+2.9 BSSwayExpect tail live 1 1
+3.0 BSSwayExpect cloak live 0 0
+3.1 BSSwayExpect hair live 0 0
+3.2 shot anim_sway_tail_01_stand_side
+# ---- a run, from his right side
+3.5 BSSwayMark
+3.6 BSDrive 1 0 0 3.0
+5.5 BSSlomo 0.1
+5.52 shot anim_sway_tail_02_run_side
+5.60 shot anim_sway_tail_03_run_side
+5.66 BSSwayStatus
+5.67 BSSwayExpect tail lag_max 2 40
+5.70 BSSlomo 1
+# ---- the stop: the drive ends at 6.6
+6.56 BSSlomo 0.1
+6.66 shot anim_sway_tail_04_stop_006
+6.80 shot anim_sway_tail_05_stop_020
+7.00 shot anim_sway_tail_06_stop_040
+7.30 shot anim_sway_tail_07_stop_070
+7.40 BSSlomo 1
+9.0 BSSwayStatus
+9.1 BSSwayExpect tail rest 0 1.5
+9.2 BSSwayExpect tail deep_max 0 10
+9.3 shot anim_sway_tail_08_rest_side
+# ---- a run in a turn, from behind and above: the tail swings to the outside of the turn
+10.0 BSSwayCam 180 430 190 100
+10.2 BSSwayMark
+10.3 BSDrive 1 0 1 3.0
+12.0 BSSlomo 0.1
+12.02 shot anim_sway_tail_09_turn_behind
+12.10 shot anim_sway_tail_10_turn_behind
+12.16 BSSwayStatus
+12.20 BSSlomo 1
+14.95 BSSwayExpect tail rest 0 1.5
+# ---- a jump at a run, from the side
+15.0 BSSwayCam 90 430 110 100
+15.2 BSSwayMark
+15.3 BSDrive 1 0 0 3.0
+16.5 BSJump
+16.75 BSSlomo 0.1
+16.92 shot anim_sway_tail_11_jump_top
+17.25 shot anim_sway_tail_12_jump_landed
+17.30 BSSlomo 1
+19.5 BSSwayExpect tail deep_max 0 10
+19.6 BSSwayExpect tail rest 0 1.5
+# ---- back at the level's start; into the saddle (the tail is carried to his right there), a ride, a stop
+20.6 BSTeleport 0 0 100 0
+21.0 BSSwayMark
+21.2 BSMount RidingHorse
+24.0 BSSwayExpect tail offset_max 0 40
+24.2 BSSwayMark
+24.3 BSDrive 1 0 0 5.0
+27.5 BSSlomo 0.1
+27.52 shot anim_sway_tail_13_ride_side
+27.56 BSSwayCam 180 520 230 120
+27.62 shot anim_sway_tail_14_ride_behind
+27.66 BSSwayStatus
+27.70 BSSlomo 1
+32.5 BSSwayStatus
+32.6 BSSwayExpect tail rest 0 1.5
+32.7 BSSwayExpect tail deep_max 0 10
+32.8 shot anim_sway_tail_15_ride_rest
+33.2 BSDismount
+35.8 BSSwayCam 0 0 0 0
+36.3 quit

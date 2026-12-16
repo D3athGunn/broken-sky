@@ -1,0 +1,36 @@
+# Online, stage 3, part 3, fourth piece: the quests through the server. The SECOND client's script (Vaenor, knight); the
+# first is online_quests_a.txt (what the test does, and how to run it). While Saelis carries supper, the server marks The
+# Reeve's Welcome handed in in his book (a test's gift), and at the barley field he talks to Hesta with the game's own
+# talk and takes her boar quest: the offer opens in his window, not in Saelis's. The fights are directed by the first script.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+22.50 BSLook 0 -12
+# (He stands by Maera, and asks to hand in a quest that is not in his book.)
+47.00 BSNetAsk quest.turnin 1 n:q_the_reeves_welcome n:npc_maera
+# (Saelis's snapshots q_supper and q_kept, which have his line too, are written everywhere before he is placed and
+# given his quest.)
+67.70 BSNetStartTogether 2
+68.50 BSNetPlace -122450 35150 ground 150
+69.00 BSLook 150 -12
+69.20 BSNetGive quest q_the_reeves_welcome
+73.50 BSNpcTalk hesta
+75.00 BSUIExpect quest open
+75.10 BSNetOther BSUIExpect quest closed
+75.30 BSNetShot online_quests_07_vaenors_offer
+# (Saelis's snapshot q_tobin, which has his line too, is taken and written everywhere before he takes the quest.)
+75.50 BSNetStartTogether 2
+76.00 BSQuestYes
+# (Both heroes' quest changes are in each one's book before either snapshot after them: this, and Saelis's giving up of
+# The Supper Round.)
+77.30 BSQuestExpect furrows_and_tusks active
+77.40 BSNetStartTogether 2
+78.00 BSNetSee q_b_accepted who=Vaenor quests=q_furrows_and_tusks:a:0:-,q_the_reeves_welcome:d:1:- qlog=q_furrows_and_tusks
+78.10 BSNetSeeWait q_b_accepted
+78.20 BSQuestExpect furrows_and_tusks active
+78.50 BSNetRequests q_b_answers quest.accept_done_Vaenor=1 quest.refused_Vaenor=1
+# (He lets go of the dead boar before the first script takes him away: the server would keep it as his target.)
+129.70 BSNetStartTogether 2
+129.80 BSCombatEscape
+166.00 quit

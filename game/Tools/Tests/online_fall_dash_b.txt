@@ -1,0 +1,10 @@
+# Online: the fall's credit across a dash that ends in the air (lane online). The SECOND client's script
+# (online_fall_dash_a.txt says what the test is): the archer stands on the road and watches; the first script's
+# BSNetShot takes both windows' pictures.
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+3.1 BSNetPeopleWait falldash_bodies_b
+3.2 BSNetStartTogether 2
+4.0 BSLook 180 -12
+17.2 BSNetStartTogether 2
+18.0 quit

@@ -1,0 +1,185 @@
+#! -Extra -BSSaveSlot=Test_demon_stones
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSSaveWipe
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 10
+1.5 BSDemonList
+1.6 BSDemonExpect placed 7
+1.7 BSDemonExpect stones 0
+1.8 BSDemonExpect runes 1,0.99,1
+1.9 BSDemonExpect runes 5,0.99,1
+
+# ---- 1. The pentagram, dark
+2.0 BSDemonGo pentagram 9 200
+8.0 BSDemonGo pentagram 9 200
+9.0 BSDemonExpect fires 0
+9.1 BSDemonExpect ready 0
+9.2 BSDemonExpect prompt none
+9.25 BSDemonExpect grass 3
+9.3 BSDemonExpect clear 50
+9.35 BSDemonExpect seated 3,3
+9.36 BSDemonExpect stonereach 262.5,367.8
+9.37 BSDemonExpect stonereach 357.5,302.9
+9.38 BSDemonExpect gap 270,4.97,138.3
+9.39 BSDemonExpect gap 0,4.7,167.2
+9.4 BSDemonGo pentagram 7.5 200
+9.5 BSPhotoCam -83057 -8649 4113 20 -31 0 60
+10.8 shot demon_s01_pentagram_dark
+11.0 BSPhotoOff
+11.1 BSDemonGo pentagram 6 200
+12.0 BSDemonExpect prompt ?
+12.2 BSDemonUse
+12.5 BSDemonExpect riddle 1
+13.0 shot demon_s02_question_marks
+13.5 BSDemonCloseRiddle
+13.6 BSDemonExpect riddle 0
+14.0 BSDemonGo centre
+15.0 BSDemonExpect prompt ?
+15.2 BSDemonSummon
+15.6 BSDemonExpect riddle 1
+15.7 BSDemonExpect tripping 0
+15.8 BSDemonExpect arrivals 0
+# the big map at the pentagram (the hero at its middle)
+16.0 BSDemonCloseRiddle
+16.4 BSUIKey M
+17.4 shot demon_m6_pentagram_whole
+17.6 BSUIWheel map 0.3055 0.4921 4
+18.6 shot demon_m6_pentagram_near
+18.8 BSUIKey M
+
+# ---- 2. Three stones out of order, before he comes back: Hewnwood's (4)
+19.0 BSDemonGo stone4 2.6 -25
+25.0 BSDemonGo stone4 2.6 -25
+25.9 BSDemonExpect riddle 0
+26.0 BSDemonExpect runes 4,0.99,1
+26.1 BSDemonExpect prompt Press
+26.2 BSUILookAtHero 25 -8
+27.0 shot demon_s03_stone_before
+27.5 BSDemonPress 2
+27.9 BSDemonExpect refused far
+28.0 BSDemonExpect stones 0
+28.2 BSDemonUse
+28.3 BSDemonExpect runes 4,0.99,1
+28.6 BSDemonExpect stones 1
+30.1 BSDemonExpect prompt none
+30.2 BSDemonExpect omen 0
+30.5 shot demon_s04_stone_after
+30.6 BSDemonExpect runes 4,0,0.02
+30.8 BSUIKey M
+31.8 shot demon_m4_hewnwood_whole
+32.0 BSUIWheel map 0.4202 0.5348 4
+33.0 shot demon_m4_hewnwood_near
+33.2 BSUIKey M
+# ---- the meadow's (2)
+34.0 BSDemonGo stone2 4.0 240
+40.0 BSDemonGo stone2 4.0 240
+40.6 BSDemonExpect prompt none
+40.7 BSDemonGo stone2 3.75 240
+41.3 BSDemonExpect prompt Press
+41.4 BSDemonGo stone2 3.15
+42.0 BSDemonExpect prompt none
+42.1 BSDemonGo stone2 2.9
+42.7 BSDemonExpect prompt Press
+42.9 BSDemonUse
+43.0 BSDemonExpect runes 2,0.99,1
+43.3 BSDemonExpect stones 2
+44.6 BSDemonExpect runes 1,0.99,1
+44.8 BSUIKey M
+45.3 BSDemonExpect runes 2,0,0.02
+45.8 shot demon_m2_meadow_whole
+46 BSUIWheel map 0.1756 0.5020 4
+47 shot demon_m2_meadow_near
+47.2 BSUIKey M
+47.3 BSDemonExpect runes 4,0,0.02
+# ---- Rimside's (5)
+47.4 BSDemonGo stone5 2.3
+53.4 BSDemonGo stone5 2.3
+54.4 BSDemonExpect prompt Press
+54.6 BSDemonUse
+54.7 BSDemonExpect runes 5,0.99,1
+55 BSDemonExpect stones 3
+56.6 BSUIKey M
+57.0 BSDemonExpect runes 5,0,0.02
+57.6 shot demon_m5_rimside_whole
+57.8 BSUIWheel map 0.3401 0.6907 4
+58.8 shot demon_m5_rimside_near
+59 BSUIKey M
+
+# ---- 3. Back at the pentagram: three fires burn
+59.4 BSDemonGo pentagram 9 200
+65.4 BSDemonGo pentagram 9 200
+66.9 BSDemonExpect fires 3
+67 BSDemonExpect ready 0
+67.1 BSDemonGo pentagram 7.5 200
+67.2 BSPhotoCam -83057 -8649 4113 20 -31 0 60
+68.2 BSDemonTips s05
+68.4 shot demon_s05_pentagram_three_fires
+68.6 BSPhotoOff
+68.9 BSDemonGo centre
+69.9 BSDemonExpect prompt ?
+
+# ---- 4. The last two: the Long Look's (1), then the Barley Field's (3), the fifth
+70.4 BSDemonGo stone1 2.3
+76.4 BSDemonGo stone1 2.3
+77.4 BSDemonExpect prompt Press
+77.6 BSDemonUse
+77.7 BSDemonExpect runes 1,0.99,1
+78 BSDemonExpect stones 4
+78.1 BSDemonExpect omen 0
+78.4 BSUIKey M
+79.4 shot demon_m1_longlook_whole
+79.6 BSUIWheel map 0.3491 0.3831 4
+80.0 BSDemonExpect runes 1,0,0.02
+80.6 shot demon_m1_longlook_near
+80.8 BSUIKey M
+81.4 BSDemonGo stone3 2.6 -25
+87.4 BSDemonGo stone3 2.6 -25
+88.4 BSDemonExpect prompt Press
+88.5 BSUILookAtHero 25 -8
+88.6 BSDemonUse
+88.7 BSDemonExpect runes 3,0.99,1
+89 BSDemonExpect stones 5
+90.0 BSDemonExpect omen 1
+90.2 shot demon_s06_the_red_notice
+91.0 BSDemonExpect runes 3,0,0.02
+96.4 BSDemonExpect omen 0
+96.6 BSUIKey M
+97.6 shot demon_m3_barley_whole
+97.8 BSUIWheel map 0.2558 0.5877 4
+98.8 shot demon_m3_barley_near
+99 BSUIKey M
+
+# ---- 5. The pentagram ready: five fires and its glow
+99.4 BSDemonGo pentagram 9 200
+105.4 BSDemonGo pentagram 9 200
+106.9 BSDemonExpect fires 5
+107 BSDemonExpect ready 1
+107.1 BSDemonGo pentagram 7.5 200
+107.2 BSPhotoCam -83057 -8649 4113 20 -31 0 60
+108.2 BSDemonTips s07
+108.4 shot demon_s07_pentagram_five_fires
+108.7 BSPhotoCam -81647 -8136 4913 -90 -89.9 0 60
+109.7 BSDemonTips s08
+109.9 shot demon_s08_pentagram_from_above
+110.2 BSPhotoOff
+110.4 BSDemonGo pentagram 6 200
+111.4 BSDemonExpect prompt ?
+111.9 BSDemonGo centre
+112.9 BSDemonExpect prompt ???
+113 BSUILookAtHero 180 -14
+113.9 shot demon_s09_pentagram_centre
+
+# ---- 6. The save keeps his dark stones
+114.4 BSSaveNow
+114.9 BSDemonSet 0 0 0
+115 BSDemonExpect stones 0
+115.4 BSSaveLoad
+129.4 BSDemonExpect stones 5
+129.5 BSDemonExpect rewarded 0
+129.6 BSDemonExpect runes 1,0,0.02
+129.7 BSDemonExpect runes 3,0,0.02
+129.9 BSDemonList
+130.0 BSAudioExpect player.demon.stone 5 5
+130.1 BSAudioExpect ai.demon.stone 0 0
+130.4 quit

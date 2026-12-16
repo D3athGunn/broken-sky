@@ -1,0 +1,5653 @@
+{
+ "what": "Which Niagara system plays for which moment of which row of effects.json. Written by game/Tools/VFX/make_table.py from the fx_<class>.py files; never edited by hand.",
+ "units": "seconds, centimetres, degrees",
+ "colour_rule": "ground-001: one colour for a skill. Each row's family, the states its skill lays, and the parts that use it with the hues of their light (a hue belongs to a family within 22 degrees; white, grey and matter have no colour). The game reads family and gives.",
+ "families": {
+  "blue": {
+   "hue": 217,
+   "colour": "#3f74c8",
+   "what": "steel blue: the Knight"
+  },
+  "gold": {
+   "hue": 42,
+   "colour": "#f0b429",
+   "what": "gold: the Archer, and the Mender's light"
+  },
+  "teal": {
+   "hue": 176,
+   "colour": "#12c4b8",
+   "what": "rune teal: the Mage"
+  },
+  "violet": {
+   "hue": 256,
+   "colour": "#5b2fd0",
+   "what": "violet: the Skirmisher"
+  },
+  "green": {
+   "hue": 75,
+   "colour": "#9fd84a",
+   "what": "a living yellow-green: hardiness"
+  },
+  "mud": {
+   "hue": 29,
+   "colour": "#7a5a3c",
+   "what": "wet earth"
+  },
+  "ember": {
+   "hue": 17,
+   "colour": "#ff5a1c",
+   "what": "fire: red to orange"
+  },
+  "white": {
+   "hue": null,
+   "colour": "#ffffff",
+   "what": "no colour of its own: white light only"
+  }
+ },
+ "colours": [
+  {
+   "row": "ab_call_the_crew",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "a shout that calls the crew: gold rings, no blow",
+   "parts": [
+    {
+     "moment": "swing",
+     "system": "Creatures/NS_CallTheCrew_Done",
+     "at": "source.feet",
+     "hues": [
+      42
+     ],
+     "ground": true
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_CallTheCrew_Shout",
+     "at": "source.head",
+     "hues": [
+      42
+     ]
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_CallTheCrew_Tell",
+     "at": "source.feet",
+     "hues": [
+      42
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "ab_demon_fireball",
+   "family": "ember",
+   "hue": 17,
+   "colour": "#ff5a1c",
+   "why": "the demon's fireball: red fire, its warning the creatures' red",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Demon/NS_DemonFireball_Hit",
+     "at": "target.struck",
+     "hues": [
+      5,
+      12,
+      16
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Demon/NS_DemonFireball_Scorch",
+     "at": "target.feet",
+     "hues": [
+      5
+     ],
+     "ground": true
+    },
+    {
+     "moment": "release",
+     "system": "Demon/NS_DemonFireball_Land",
+     "at": "target.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    },
+    {
+     "moment": "release",
+     "system": "Demon/NS_DemonFireball_Release",
+     "at": "source.socket:FireballHand",
+     "hues": [
+      16
+     ]
+    },
+    {
+     "moment": "tell",
+     "system": "Demon/NS_DemonFireball_Mark",
+     "at": "target.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    },
+    {
+     "moment": "travel",
+     "system": "Demon/NS_DemonFireball_Ball",
+     "at": "mover.body",
+     "hues": [
+      5,
+      12,
+      16,
+      19
+     ]
+    }
+   ]
+  },
+  {
+   "row": "ab_demon_stomp",
+   "family": "ember",
+   "hue": 17,
+   "colour": "#ff5a1c",
+   "why": "the demon's burning stamp: red fire and lava, its warning the creatures' red",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Demon/NS_DemonStomp_Hit",
+     "at": "target.struck",
+     "hues": [
+      5,
+      12,
+      16
+     ]
+    },
+    {
+     "moment": "release",
+     "system": "Demon/NS_DemonStomp_Swing",
+     "at": "source.socket:RightFoot",
+     "hues": [
+      5,
+      12,
+      16
+     ],
+     "ground": true
+    },
+    {
+     "moment": "tell",
+     "system": "Demon/NS_DemonStomp_Tell",
+     "at": "source.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "ab_ember_spit",
+   "family": "ember",
+   "hue": 17,
+   "colour": "#ff5a1c",
+   "why": "fire: an ember spat in an arc",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Creatures/NS_EmberSpit_Hit",
+     "at": "target.struck",
+     "hues": [
+      27,
+      33
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Creatures/NS_EmberSpit_Scorch",
+     "at": "target.feet",
+     "hues": [
+      12
+     ],
+     "ground": true
+    },
+    {
+     "moment": "release",
+     "system": "Creatures/NS_EmberSpit_Land",
+     "at": "target.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    },
+    {
+     "moment": "release",
+     "system": "Creatures/NS_EmberSpit_Release",
+     "at": "source.front",
+     "hues": [
+      27,
+      33
+     ]
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_EmberSpit_Mark",
+     "at": "target.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_EmberSpit_Tell",
+     "at": "source.front",
+     "hues": [
+      27,
+      33
+     ]
+    },
+    {
+     "moment": "travel",
+     "system": "Creatures/NS_EmberSpit_Ember",
+     "at": "mover.body",
+     "hues": [
+      27,
+      33
+     ]
+    }
+   ]
+  },
+  {
+   "row": "ab_lookouts_shot",
+   "family": "ember",
+   "hue": 17,
+   "colour": "#ff5a1c",
+   "why": "a creature's blow: the warning red and the orange sparks of the ember family",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Creatures/NS_LookoutShot_Hit",
+     "at": "target.struck",
+     "hues": [
+      27
+     ]
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_LookoutShot_Glint",
+     "at": "source.body",
+     "hues": []
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_LookoutShot_Mark",
+     "at": "target.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    },
+    {
+     "moment": "travel",
+     "system": "Creatures/NS_LookoutShot_Bolt",
+     "at": "mover.body",
+     "hues": [
+      28
+     ]
+    }
+   ]
+  },
+  {
+   "row": "ab_lunge",
+   "family": "ember",
+   "hue": 17,
+   "colour": "#ff5a1c",
+   "why": "a creature's blow: the warning red and the orange sparks of the ember family",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Creatures/NS_TuskRush_Hit",
+     "at": "target.struck",
+     "hues": [
+      27
+     ]
+    },
+    {
+     "moment": "rush",
+     "system": "Creatures/NS_TuskRush_Rush",
+     "at": "source.body",
+     "hues": []
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_TuskRush_Tell",
+     "at": "source.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "ab_pick_swing",
+   "family": "ember",
+   "hue": 17,
+   "colour": "#ff5a1c",
+   "why": "a creature's blow: the warning red and the orange sparks of the ember family",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Creatures/NS_PickSwing_Hit",
+     "at": "target.struck",
+     "hues": [
+      34
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Creatures/NS_PickSwing_Swing",
+     "at": "source.feet",
+     "hues": [
+      27
+     ],
+     "ground": true
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_PickSwing_Tell",
+     "at": "source.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "ab_shard_toss",
+   "family": "teal",
+   "hue": 176,
+   "colour": "#12c4b8",
+   "why": "a glowing shard of runestone: teal, its warning too",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Creatures/NS_ShardToss_Hit",
+     "at": "target.struck",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "release",
+     "system": "Creatures/NS_ShardToss_Land",
+     "at": "target.feet",
+     "hues": [
+      176
+     ],
+     "ground": true
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_ShardToss_Mark",
+     "at": "target.feet",
+     "hues": [
+      176
+     ],
+     "ground": true
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_ShardToss_Tell",
+     "at": "source.body",
+     "hues": [
+      176
+     ]
+    },
+    {
+     "moment": "travel",
+     "system": "Creatures/NS_ShardToss_Stone",
+     "at": "mover.body",
+     "hues": [
+      175,
+      176
+     ]
+    }
+   ]
+  },
+  {
+   "row": "ab_shoulder_flare",
+   "family": "teal",
+   "hue": 176,
+   "colour": "#12c4b8",
+   "why": "runestone light from the Cragback's shoulders: teal, its warning too",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Creatures/NS_ShoulderFlare_Hit",
+     "at": "target.struck",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Creatures/NS_ShoulderFlare_Burst",
+     "at": "source.feet",
+     "hues": [
+      175,
+      176
+     ],
+     "ground": true
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_ShoulderFlare_Glow",
+     "at": "source.body",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_ShoulderFlare_Tell",
+     "at": "source.feet",
+     "hues": [
+      176
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "ab_sledge_swing",
+   "family": "ember",
+   "hue": 17,
+   "colour": "#ff5a1c",
+   "why": "a creature's blow: the warning red and the orange sparks of the ember family",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Creatures/NS_SledgeSwing_Hit",
+     "at": "target.struck",
+     "hues": [
+      27
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Creatures/NS_SledgeSwing_Swing",
+     "at": "source.feet",
+     "hues": [
+      12,
+      27
+     ],
+     "ground": true
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_SledgeSwing_Tell",
+     "at": "source.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "ab_stone_stamp",
+   "family": "ember",
+   "hue": 17,
+   "colour": "#ff5a1c",
+   "why": "a creature's blow: the warning red and the orange sparks of the ember family",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Creatures/NS_StoneStamp_Hit",
+     "at": "target.struck",
+     "hues": [
+      27
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Creatures/NS_StoneStamp_Swing",
+     "at": "source.feet",
+     "hues": [
+      12
+     ],
+     "ground": true
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_StoneStamp_Tell",
+     "at": "source.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "ab_tail_sweep",
+   "family": "ember",
+   "hue": 17,
+   "colour": "#ff5a1c",
+   "why": "a creature's blow: the warning red and the orange sparks of the ember family",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Creatures/NS_TailSweep_Hit",
+     "at": "target.struck",
+     "hues": [
+      27
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Creatures/NS_TailSweep_Swing",
+     "at": "source.feet",
+     "hues": [],
+     "ground": true
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_TailSweep_Tell",
+     "at": "source.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "ab_tusk_rush",
+   "family": "ember",
+   "hue": 17,
+   "colour": "#ff5a1c",
+   "why": "a creature's blow: the warning red and the orange sparks of the ember family",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Creatures/NS_TuskRush_Hit",
+     "at": "target.struck",
+     "hues": [
+      27
+     ]
+    },
+    {
+     "moment": "rush",
+     "system": "Creatures/NS_TuskRush_Rush",
+     "at": "source.body",
+     "hues": []
+    },
+    {
+     "moment": "tell",
+     "system": "Creatures/NS_TuskRush_Tell",
+     "at": "source.feet",
+     "hues": [
+      7
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "crit",
+   "family": "white",
+   "hue": null,
+   "colour": "#ffffff",
+   "why": "the critical hit takes the colour of the skill that struck; by itself it is white",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Hits/NS_Crit_Hit",
+     "at": "target.struck",
+     "hues": []
+    },
+    {
+     "moment": "impact",
+     "system": "Hits/NS_Crit_Hit_Blue",
+     "at": "target.struck",
+     "hues": [
+      217,
+      218
+     ],
+     "tint": "blue"
+    },
+    {
+     "moment": "impact",
+     "system": "Hits/NS_Crit_Hit_Ember",
+     "at": "target.struck",
+     "hues": [
+      17,
+      27
+     ],
+     "tint": "ember"
+    },
+    {
+     "moment": "impact",
+     "system": "Hits/NS_Crit_Hit_Gold",
+     "at": "target.struck",
+     "hues": [
+      40,
+      42
+     ],
+     "tint": "gold"
+    },
+    {
+     "moment": "impact",
+     "system": "Hits/NS_Crit_Hit_Teal",
+     "at": "target.struck",
+     "hues": [
+      175
+     ],
+     "tint": "teal"
+    },
+    {
+     "moment": "impact",
+     "system": "Hits/NS_Crit_Hit_Violet",
+     "at": "target.struck",
+     "hues": [
+      253,
+      256
+     ],
+     "tint": "violet"
+    }
+   ]
+  },
+  {
+   "row": "rc_coiled_lash",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the draconid's gold scales (its icon and its hit were gold already)",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Races/NS_CoiledLash_Hit",
+     "at": "target.struck",
+     "hues": [
+      41
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Races/NS_CoiledLash_Arc",
+     "at": "source.body",
+     "hues": [
+      38,
+      41
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Races/NS_CoiledLash_Dust",
+     "at": "source.feet",
+     "hues": [],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "rc_firm_stance",
+   "family": "blue",
+   "hue": 217,
+   "colour": "#3f74c8",
+   "why": "the human's sky blue; the guard it lays is blue as well",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Races/NS_FirmStance_Plant",
+     "at": "source.feet",
+     "hues": [
+      209,
+      210
+     ],
+     "ground": true
+    }
+   ],
+   "gives": [
+    "state_guard"
+   ]
+  },
+  {
+   "row": "rc_long_stride",
+   "family": "blue",
+   "hue": 217,
+   "colour": "#3f74c8",
+   "why": "the light elf's blue-white: silver light on a deep blue",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Races/NS_LongStride_Lift",
+     "at": "source.feet",
+     "hues": [
+      218
+     ],
+     "ground": true
+    },
+    {
+     "moment": "rush",
+     "system": "Races/NS_LongStride_Streak",
+     "at": "source.body",
+     "hues": [
+      218
+     ]
+    }
+   ]
+  },
+  {
+   "row": "rc_mud_coat",
+   "family": "mud",
+   "hue": 29,
+   "colour": "#7a5a3c",
+   "why": "wet earth: the War Pig's coat is mud, and so is the shell it lays",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Races/NS_MudCoat_Coat",
+     "at": "source.body",
+     "hues": [
+      25,
+      29
+     ]
+    },
+    {
+     "moment": "begin",
+     "system": "Races/NS_MudCoat_Splash",
+     "at": "source.feet",
+     "hues": [
+      25
+     ],
+     "ground": true
+    }
+   ],
+   "gives": [
+    "state_ward"
+   ]
+  },
+  {
+   "row": "rc_sharp_hour",
+   "family": "violet",
+   "hue": 256,
+   "colour": "#5b2fd0",
+   "why": "the dark elf's violet runes",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Races/NS_SharpHour_Edge",
+     "at": "source.main_tip",
+     "hues": [
+      259,
+      263
+     ]
+    },
+    {
+     "moment": "begin",
+     "system": "Races/NS_SharpHour_Flare",
+     "at": "source.main_tip",
+     "hues": [
+      259,
+      263
+     ]
+    },
+    {
+     "moment": "begin",
+     "system": "Races/NS_SharpHour_Grip",
+     "at": "source.main_grip",
+     "hues": [
+      263
+     ]
+    }
+   ]
+  },
+  {
+   "row": "rc_shrug_it_off",
+   "family": "green",
+   "hue": 75,
+   "colour": "#9fd84a",
+   "why": "the orc's green-gold: hardiness, a living colour",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Races/NS_ShrugItOff_Breath",
+     "at": "source.body",
+     "hues": [
+      66,
+      67,
+      73,
+      82
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_anchor_shot",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Archer's gold: pale gold light, feathers and wind",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Archer/NS_AnchorShot_Hit",
+     "at": "target.struck",
+     "hues": [
+      35
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Archer/NS_AnchorShot_Peg",
+     "at": "target.feet",
+     "hues": [
+      35
+     ],
+     "ground": true
+    },
+    {
+     "moment": "release",
+     "system": "Archer/NS_AnchorShot_Loose",
+     "at": "source.main_grip",
+     "hues": [
+      42
+     ]
+    },
+    {
+     "moment": "travel",
+     "system": "Archer/NS_AnchorShot_Arrow",
+     "at": "mover.body",
+     "hues": []
+    }
+   ],
+   "gives": [
+    "state_root"
+   ]
+  },
+  {
+   "row": "sk_dawn_spark",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Mender's gold: dawn light, and the class's healing colour",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Mender/NS_DawnSpark_Impact",
+     "at": "target.struck",
+     "hues": [
+      41
+     ]
+    },
+    {
+     "moment": "release",
+     "system": "Mender/NS_DawnSpark_Release",
+     "at": "source.main_top",
+     "hues": [
+      41
+     ]
+    },
+    {
+     "moment": "travel",
+     "system": "Mender/NS_DawnSpark_Bolt",
+     "at": "mover.body",
+     "hues": [
+      41
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_drawn_shot",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Archer's gold: pale gold light, feathers and wind",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Archer/NS_DrawnShot_Draw",
+     "at": "source.main_grip",
+     "hues": [
+      42
+     ]
+    },
+    {
+     "moment": "cast",
+     "system": "Archer/NS_DrawnShot_Wind",
+     "at": "source.feet",
+     "hues": [
+      42
+     ],
+     "ground": true
+    },
+    {
+     "moment": "impact",
+     "system": "Archer/NS_DrawnShot_Ground",
+     "at": "target.feet",
+     "hues": [],
+     "ground": true
+    },
+    {
+     "moment": "impact",
+     "system": "Archer/NS_DrawnShot_Hit",
+     "at": "target.struck",
+     "hues": [
+      35,
+      42
+     ]
+    },
+    {
+     "moment": "release",
+     "system": "Archer/NS_DrawnShot_Kick",
+     "at": "source.feet",
+     "hues": [
+      42
+     ],
+     "ground": true
+    },
+    {
+     "moment": "release",
+     "system": "Archer/NS_DrawnShot_Loose",
+     "at": "source.main_grip",
+     "hues": [
+      42
+     ]
+    },
+    {
+     "moment": "travel",
+     "system": "Archer/NS_DrawnShot_Arrow",
+     "at": "mover.body",
+     "hues": [
+      42,
+      45
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_falling_shard",
+   "family": "teal",
+   "hue": 176,
+   "colour": "#12c4b8",
+   "why": "the Mage's rune teal: runes and runestone glow teal",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Mage/NS_Mage_Flick",
+     "at": "source.main_top",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Mage/NS_FallingShard_Hit",
+     "at": "target.struck",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Mage/NS_FallingShard_Fall",
+     "at": "target.feet",
+     "hues": [
+      175,
+      176,
+      189
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "sk_first_light",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Mender's gold: dawn light, and the class's healing colour",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Mender/NS_FirstLight_Disc",
+     "at": "source.feet",
+     "hues": [
+      38,
+      41
+     ],
+     "ground": true
+    },
+    {
+     "moment": "cast",
+     "system": "Mender/NS_FirstLight_Gather",
+     "at": "source.main_top",
+     "hues": [
+      41,
+      46
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Mender/NS_FirstLight_Touch",
+     "at": "target.body",
+     "hues": [
+      41,
+      46
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Mender/NS_FirstLight_Wave",
+     "at": "source.feet",
+     "hues": [
+      38,
+      41,
+      46
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "sk_glimmer",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Mender's gold: dawn light, and the class's healing colour",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Mender/NS_Glimmer_Flick",
+     "at": "source.main_top",
+     "hues": [
+      41
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Mender/NS_Glimmer_Heal",
+     "at": "target.body",
+     "hues": [
+      41,
+      46
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_hew",
+   "family": "blue",
+   "hue": 217,
+   "colour": "#3f74c8",
+   "why": "the Knight's steel blue: steel, and force that rings like a bell",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Knight/NS_Hew_Hit",
+     "at": "target.struck",
+     "hues": [
+      217,
+      218
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Knight/NS_Hew_Arc",
+     "at": "source.body",
+     "hues": [
+      217
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Knight/NS_Hew_Trail",
+     "at": "source.main_tip",
+     "hues": []
+    }
+   ]
+  },
+  {
+   "row": "sk_high_volley",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Archer's gold: pale gold light, feathers and wind",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Archer/NS_HighVolley_Draw",
+     "at": "source.main_grip",
+     "hues": [
+      42
+     ]
+    },
+    {
+     "moment": "cast",
+     "system": "Archer/NS_HighVolley_Wind",
+     "at": "source.feet",
+     "hues": [],
+     "ground": true
+    },
+    {
+     "moment": "ground",
+     "system": "Archer/NS_HighVolley_Rain",
+     "at": "target.feet",
+     "hues": [
+      35,
+      45
+     ],
+     "ground": true
+    },
+    {
+     "moment": "impact",
+     "system": "Archer/NS_HighVolley_Hit",
+     "at": "target.struck",
+     "hues": []
+    },
+    {
+     "moment": "swing",
+     "system": "Archer/NS_HighVolley_Kick",
+     "at": "source.feet",
+     "hues": [],
+     "ground": true
+    },
+    {
+     "moment": "swing",
+     "system": "Archer/NS_HighVolley_Loose",
+     "at": "source.main_grip",
+     "hues": [
+      42
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_leap_back",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Archer's gold: pale gold light, feathers and wind",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Archer/NS_LeapBack_Kick",
+     "at": "source.feet",
+     "hues": [
+      42
+     ],
+     "ground": true
+    },
+    {
+     "moment": "rush",
+     "system": "Archer/NS_LeapBack_Trail",
+     "at": "source.body",
+     "hues": []
+    }
+   ]
+  },
+  {
+   "row": "sk_low_cut",
+   "family": "violet",
+   "hue": 256,
+   "colour": "#5b2fd0",
+   "why": "the Skirmisher's violet: quick blades in the half-light",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Skirmisher/NS_LowCut_Hit",
+     "at": "target.feet",
+     "hues": [
+      253,
+      260
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Skirmisher/NS_LowCut_Arc",
+     "at": "source.body",
+     "hues": [
+      256
+     ]
+    }
+   ],
+   "gives": [
+    "state_slow"
+   ]
+  },
+  {
+   "row": "sk_mending_light",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Mender's gold: dawn light, and the class's healing colour",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Mender/NS_MendingLight_Circle",
+     "at": "source.feet",
+     "hues": [
+      41,
+      46
+     ],
+     "ground": true
+    },
+    {
+     "moment": "cast",
+     "system": "Mender/NS_MendingLight_Gather",
+     "at": "source.main_top",
+     "hues": [
+      41,
+      46
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Mender/NS_MendingLight_Heal",
+     "at": "target.feet",
+     "hues": [
+      41,
+      46
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "sk_quick_shot",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Archer's gold: pale gold light, feathers and wind",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Archer/NS_QuickShot_Hit",
+     "at": "target.struck",
+     "hues": [
+      35,
+      42
+     ]
+    },
+    {
+     "moment": "release",
+     "system": "Archer/NS_QuickShot_Loose",
+     "at": "source.main_grip",
+     "hues": []
+    },
+    {
+     "moment": "travel",
+     "system": "Archer/NS_QuickShot_Arrow",
+     "at": "mover.body",
+     "hues": [
+      34
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_quiet_ground",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Mender's gold: dawn light, and the class's healing colour",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Mender/NS_Mender_Flick",
+     "at": "source.main_top",
+     "hues": [
+      41
+     ]
+    },
+    {
+     "moment": "ground",
+     "system": "Mender/NS_QuietGround_Circle",
+     "at": "target.feet",
+     "hues": [
+      41,
+      46
+     ],
+     "ground": true
+    },
+    {
+     "moment": "impact",
+     "system": "Mender/NS_QuietGround_Tick",
+     "at": "target.feet",
+     "hues": [
+      41,
+      46
+     ],
+     "ground": true
+    }
+   ],
+   "gives": [
+    "state_slow"
+   ]
+  },
+  {
+   "row": "sk_ringing_blow",
+   "family": "blue",
+   "hue": 217,
+   "colour": "#3f74c8",
+   "why": "the Knight's steel blue: steel, and force that rings like a bell",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Knight/NS_RingingBlow_Charge",
+     "at": "source.main_tip",
+     "hues": [
+      217
+     ]
+    },
+    {
+     "moment": "cast",
+     "system": "Knight/NS_RingingBlow_Gather",
+     "at": "source.feet",
+     "hues": [
+      217
+     ],
+     "ground": true
+    },
+    {
+     "moment": "impact",
+     "system": "Knight/NS_RingingBlow_Ground",
+     "at": "target.feet",
+     "hues": [
+      217,
+      218
+     ],
+     "ground": true
+    },
+    {
+     "moment": "impact",
+     "system": "Knight/NS_RingingBlow_Hit",
+     "at": "target.struck",
+     "hues": [
+      217,
+      218
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Knight/NS_RingingBlow_Arc",
+     "at": "source.body",
+     "hues": [
+      217,
+      218
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_rune_bolt",
+   "family": "teal",
+   "hue": 176,
+   "colour": "#12c4b8",
+   "why": "the Mage's rune teal: runes and runestone glow teal",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Mage/NS_RuneBolt_Circle",
+     "at": "source.feet",
+     "hues": [
+      175,
+      176
+     ],
+     "ground": true
+    },
+    {
+     "moment": "cast",
+     "system": "Mage/NS_RuneBolt_Gather",
+     "at": "source.main_top",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Mage/NS_RuneBolt_Impact",
+     "at": "target.struck",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "release",
+     "system": "Mage/NS_RuneBolt_Release",
+     "at": "source.main_top",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "travel",
+     "system": "Mage/NS_RuneBolt_Bolt",
+     "at": "mover.body",
+     "hues": [
+      175,
+      176
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_rune_ring",
+   "family": "teal",
+   "hue": 176,
+   "colour": "#12c4b8",
+   "why": "the Mage's rune teal: runes and runestone glow teal",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Mage/NS_Mage_Flick",
+     "at": "source.main_top",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Mage/NS_RuneRing_Hit",
+     "at": "target.struck",
+     "hues": [
+      175
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Mage/NS_RuneRing_Burst",
+     "at": "source.feet",
+     "hues": [
+      175,
+      176
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "sk_rune_step",
+   "family": "teal",
+   "hue": 176,
+   "colour": "#12c4b8",
+   "why": "the Mage's rune teal: runes and runestone glow teal",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Mage/NS_RuneStep_Arrive",
+     "at": "source.feet",
+     "hues": [
+      175,
+      176
+     ],
+     "ground": true
+    },
+    {
+     "moment": "rush",
+     "system": "Mage/NS_RuneStep_Break",
+     "at": "source.feet",
+     "hues": [
+      175,
+      176
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "sk_shard_lance",
+   "family": "teal",
+   "hue": 176,
+   "colour": "#12c4b8",
+   "why": "the Mage's rune teal: runes and runestone glow teal",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Mage/NS_ShardLance_Circle",
+     "at": "source.feet",
+     "hues": [
+      175,
+      176
+     ],
+     "ground": true
+    },
+    {
+     "moment": "cast",
+     "system": "Mage/NS_ShardLance_Form",
+     "at": "source.main_top",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Mage/NS_ShardLance_Hit",
+     "at": "target.struck",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Mage/NS_ShardLance_Bar",
+     "at": "source.body",
+     "hues": [
+      175
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Mage/NS_ShardLance_Loose",
+     "at": "source.main_top",
+     "hues": [
+      175,
+      176
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_shield_rush",
+   "family": "blue",
+   "hue": 217,
+   "colour": "#3f74c8",
+   "why": "the Knight's steel blue: steel, and force that rings like a bell",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Knight/NS_Knight_Kick",
+     "at": "source.feet",
+     "hues": [
+      217
+     ],
+     "ground": true
+    },
+    {
+     "moment": "impact",
+     "system": "Knight/NS_ShieldRush_Ground",
+     "at": "target.feet",
+     "hues": [
+      217,
+      218
+     ],
+     "ground": true
+    },
+    {
+     "moment": "impact",
+     "system": "Knight/NS_ShieldRush_Hit",
+     "at": "target.struck",
+     "hues": [
+      217,
+      218
+     ]
+    },
+    {
+     "moment": "rush",
+     "system": "Knight/NS_ShieldRush_Dust",
+     "at": "source.feet",
+     "hues": []
+    },
+    {
+     "moment": "rush",
+     "system": "Knight/NS_ShieldRush_Rush",
+     "at": "source.off_face",
+     "hues": [
+      217,
+      218
+     ]
+    }
+   ],
+   "gives": [
+    "state_stun"
+   ]
+  },
+  {
+   "row": "sk_shield_toll",
+   "family": "blue",
+   "hue": 217,
+   "colour": "#3f74c8",
+   "why": "the Knight's steel blue: steel, and force that rings like a bell",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Knight/NS_ShieldToll_Raise",
+     "at": "source.main_tip",
+     "hues": [
+      217
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Knight/NS_ShieldToll_Hit",
+     "at": "target.struck",
+     "hues": [
+      217
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Knight/NS_ShieldToll_Ring",
+     "at": "source.feet",
+     "hues": [
+      217
+     ],
+     "ground": true
+    },
+    {
+     "moment": "swing",
+     "system": "Knight/NS_ShieldToll_Strike",
+     "at": "source.off_face",
+     "hues": [
+      217,
+      218
+     ]
+    }
+   ],
+   "gives": [
+    "state_slow"
+   ]
+  },
+  {
+   "row": "sk_six_cuts",
+   "family": "violet",
+   "hue": 256,
+   "colour": "#5b2fd0",
+   "why": "the Skirmisher's violet: quick blades in the half-light",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Skirmisher/NS_SixCuts_Stance",
+     "at": "source.feet",
+     "hues": [
+      256,
+      260
+     ],
+     "ground": true
+    },
+    {
+     "moment": "impact",
+     "system": "Skirmisher/NS_SixCuts_Hit",
+     "at": "target.struck",
+     "hues": [
+      253,
+      256
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_slip_step",
+   "family": "violet",
+   "hue": 256,
+   "colour": "#5b2fd0",
+   "why": "the Skirmisher's violet: quick blades in the half-light",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Skirmisher/NS_SlipStep_Kick",
+     "at": "source.feet",
+     "hues": [
+      256
+     ],
+     "ground": true
+    },
+    {
+     "moment": "impact",
+     "system": "Skirmisher/NS_SlipStep_Line",
+     "at": "target.struck",
+     "hues": [
+      253,
+      256
+     ]
+    },
+    {
+     "moment": "rush",
+     "system": "Skirmisher/NS_SlipStep_Blur",
+     "at": "source.body",
+     "hues": [
+      256
+     ]
+    }
+   ],
+   "gives": [
+    "state_guard"
+   ]
+  },
+  {
+   "row": "sk_splitting_volley",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Archer's gold: pale gold light, feathers and wind",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Archer/NS_Volley_Hit",
+     "at": "target.struck",
+     "hues": []
+    },
+    {
+     "moment": "release",
+     "system": "Archer/NS_Volley_Loose",
+     "at": "source.main_grip",
+     "hues": [
+      42
+     ]
+    },
+    {
+     "moment": "travel",
+     "system": "Archer/NS_Volley_Arrow",
+     "at": "mover.body",
+     "hues": [
+      34
+     ]
+    }
+   ],
+   "gives": [
+    "state_slow"
+   ]
+  },
+  {
+   "row": "sk_stand_fast",
+   "family": "blue",
+   "hue": 217,
+   "colour": "#3f74c8",
+   "why": "the Knight's steel blue: steel, and force that rings like a bell",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Knight/NS_StandFast_Raise",
+     "at": "source.feet",
+     "hues": [
+      217
+     ],
+     "ground": true
+    }
+   ],
+   "gives": [
+    "state_guard"
+   ]
+  },
+  {
+   "row": "sk_stonehold",
+   "family": "teal",
+   "hue": 176,
+   "colour": "#12c4b8",
+   "why": "the Mage's rune teal: runes and runestone glow teal",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Mage/NS_Mage_Flick",
+     "at": "source.main_top",
+     "hues": [
+      175,
+      176
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Mage/NS_Stonehold_Rise",
+     "at": "target.feet",
+     "hues": [
+      175,
+      176
+     ],
+     "ground": true
+    }
+   ],
+   "gives": [
+    "state_root"
+   ]
+  },
+  {
+   "row": "sk_thrown_pair",
+   "family": "violet",
+   "hue": 256,
+   "colour": "#5b2fd0",
+   "why": "the Skirmisher's violet: quick blades in the half-light",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Skirmisher/NS_ThrownPair_Hit",
+     "at": "target.struck",
+     "hues": [
+      253,
+      256
+     ]
+    },
+    {
+     "moment": "release",
+     "system": "Skirmisher/NS_ThrownPair_Throw",
+     "at": "source.front",
+     "hues": [
+      256,
+      260
+     ]
+    },
+    {
+     "moment": "travel",
+     "system": "Skirmisher/NS_ThrownPair_Knife",
+     "at": "mover.body",
+     "hues": [
+      256
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_turning_blades",
+   "family": "violet",
+   "hue": 256,
+   "colour": "#5b2fd0",
+   "why": "the Skirmisher's violet: quick blades in the half-light",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Skirmisher/NS_TurningBlades_Hit",
+     "at": "target.struck",
+     "hues": [
+      253,
+      256
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Skirmisher/NS_TurningBlades_Arcs",
+     "at": "source.body",
+     "hues": [
+      253,
+      256
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Skirmisher/NS_TurningBlades_Dust",
+     "at": "source.feet",
+     "hues": [
+      256
+     ],
+     "ground": true
+    }
+   ]
+  },
+  {
+   "row": "sk_twin_cut",
+   "family": "violet",
+   "hue": 256,
+   "colour": "#5b2fd0",
+   "why": "the Skirmisher's violet: quick blades in the half-light",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Skirmisher/NS_TwinCut_Hit",
+     "at": "target.struck",
+     "hues": [
+      253,
+      256
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Skirmisher/NS_TwinCut_Arcs",
+     "at": "source.body",
+     "hues": [
+      256
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Skirmisher/NS_TwinCut_TrailMain",
+     "at": "source.main_tip",
+     "hues": [
+      256
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Skirmisher/NS_TwinCut_TrailOff",
+     "at": "source.off_tip",
+     "hues": [
+      256
+     ]
+    }
+   ]
+  },
+  {
+   "row": "sk_warding_glow",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "the Mender's gold: dawn light, and the class's healing colour",
+   "parts": [
+    {
+     "moment": "begin",
+     "system": "Mender/NS_Mender_Flick",
+     "at": "source.main_top",
+     "hues": [
+      41
+     ]
+    }
+   ],
+   "gives": [
+    "state_ward"
+   ]
+  },
+  {
+   "row": "sk_wide_sweep",
+   "family": "blue",
+   "hue": 217,
+   "colour": "#3f74c8",
+   "why": "the Knight's steel blue: steel, and force that rings like a bell",
+   "parts": [
+    {
+     "moment": "impact",
+     "system": "Knight/NS_WideSweep_Hit",
+     "at": "target.struck",
+     "hues": [
+      217,
+      218
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Knight/NS_WideSweep_Arc",
+     "at": "source.body",
+     "hues": [
+      217
+     ]
+    },
+    {
+     "moment": "swing",
+     "system": "Knight/NS_WideSweep_Dust",
+     "at": "source.feet",
+     "hues": [],
+     "ground": true
+    },
+    {
+     "moment": "swing",
+     "system": "Knight/NS_WideSweep_Trail",
+     "at": "source.main_tip",
+     "hues": []
+    }
+   ]
+  },
+  {
+   "row": "state_guard",
+   "family": "blue",
+   "hue": 217,
+   "colour": "#3f74c8",
+   "why": "a wall of force before the shield: the Knight's Stand Fast and the human's Firm Stance lay it, both blue",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Knight/NS_State_Guard",
+     "at": "source.front",
+     "hues": [
+      217
+     ]
+    },
+    {
+     "moment": "cast",
+     "system": "Knight/NS_State_GuardRing",
+     "at": "source.feet",
+     "hues": [
+      217
+     ],
+     "ground": true
+    },
+    {
+     "moment": "impact",
+     "system": "Knight/NS_State_GuardHit",
+     "at": "source.front",
+     "hues": [
+      217,
+      218
+     ]
+    },
+    {
+     "moment": "cast",
+     "system": "Skirmisher/NS_State_GuardSlip",
+     "at": "source.front",
+     "hues": [
+      256
+     ],
+     "tint": "violet"
+    },
+    {
+     "moment": "cast",
+     "system": "Skirmisher/NS_State_GuardSlipRing",
+     "at": "source.feet",
+     "hues": [
+      256
+     ],
+     "ground": true,
+     "tint": "violet"
+    },
+    {
+     "moment": "impact",
+     "system": "Skirmisher/NS_State_GuardSlipHit",
+     "at": "source.front",
+     "hues": [
+      253,
+      256
+     ],
+     "tint": "violet"
+    }
+   ]
+  },
+  {
+   "row": "state_root",
+   "family": "teal",
+   "hue": 176,
+   "colour": "#12c4b8",
+   "why": "runestone holds the feet: the Mage's Stonehold lays it (the Archer's Anchor Shot has its own, gold: fx_archer.py)",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Mage/NS_State_Root",
+     "at": "source.feet",
+     "hues": [
+      175,
+      176
+     ],
+     "ground": true
+    },
+    {
+     "moment": "release",
+     "system": "Mage/NS_State_RootBreak",
+     "at": "source.feet",
+     "hues": [
+      175
+     ],
+     "ground": true
+    },
+    {
+     "moment": "cast",
+     "system": "Archer/NS_State_RootPin",
+     "at": "source.feet",
+     "hues": [
+      42
+     ],
+     "ground": true,
+     "tint": "gold"
+    },
+    {
+     "moment": "release",
+     "system": "Archer/NS_State_RootPinBreak",
+     "at": "source.feet",
+     "hues": [],
+     "ground": true,
+     "tint": "gold"
+    }
+   ]
+  },
+  {
+   "row": "state_slow",
+   "family": "violet",
+   "hue": 256,
+   "colour": "#5b2fd0",
+   "why": "a pool that drags at the feet: the Skirmisher's Low Cut lays it (the Knight's Shield Toll has its own, blue: fx_knight.py)",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Skirmisher/NS_State_Slow",
+     "at": "source.feet",
+     "hues": [
+      256
+     ],
+     "ground": true
+    },
+    {
+     "moment": "cast",
+     "system": "Knight/NS_State_SlowToll",
+     "at": "source.feet",
+     "hues": [
+      217
+     ],
+     "ground": true,
+     "tint": "blue"
+    },
+    {
+     "moment": "cast",
+     "system": "Archer/NS_State_SlowGold",
+     "at": "source.feet",
+     "hues": [
+      35,
+      45
+     ],
+     "ground": true,
+     "tint": "gold"
+    }
+   ]
+  },
+  {
+   "row": "state_stun",
+   "family": "blue",
+   "hue": 217,
+   "colour": "#3f74c8",
+   "why": "stars round a rung head: only the Knight's Shield Rush lays it",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Knight/NS_State_Stun",
+     "at": "source.head",
+     "hues": [
+      218
+     ]
+    }
+   ]
+  },
+  {
+   "row": "state_ward",
+   "family": "gold",
+   "hue": 42,
+   "colour": "#f0b429",
+   "why": "a shell of dawn light: the Mender's Warding Glow lays it (the War Pig's Mud Coat has its own, of mud: fx_races.py)",
+   "parts": [
+    {
+     "moment": "cast",
+     "system": "Mender/NS_State_Ward",
+     "at": "source.body",
+     "hues": [
+      41
+     ]
+    },
+    {
+     "moment": "impact",
+     "system": "Mender/NS_State_WardHit",
+     "at": "source.body",
+     "hues": [
+      41
+     ]
+    },
+    {
+     "moment": "release",
+     "system": "Mender/NS_State_WardBreak",
+     "at": "source.body",
+     "hues": [
+      41
+     ]
+    },
+    {
+     "moment": "cast",
+     "system": "Races/NS_State_WardMud",
+     "at": "source.body",
+     "hues": [
+      25,
+      29
+     ],
+     "tint": "mud"
+    },
+    {
+     "moment": "impact",
+     "system": "Races/NS_State_WardMudHit",
+     "at": "source.body",
+     "hues": [
+      25,
+      29
+     ],
+     "tint": "mud"
+    },
+    {
+     "moment": "release",
+     "system": "Races/NS_State_WardMudBreak",
+     "at": "source.body",
+     "hues": [
+      25
+     ],
+     "tint": "mud"
+    }
+   ]
+  }
+ ],
+ "entries": [
+  {
+   "row": "ab_call_the_crew",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_CallTheCrew_Done.NS_CallTheCrew_Done",
+   "at": "source.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     750.0,
+     750.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.5,
+   "lift": 3
+  },
+  {
+   "row": "ab_call_the_crew",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_CallTheCrew_Shout.NS_CallTheCrew_Shout",
+   "at": "source.head",
+   "face": "none",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.05
+  },
+  {
+   "row": "ab_call_the_crew",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_CallTheCrew_Tell.NS_CallTheCrew_Tell",
+   "at": "source.feet",
+   "face": "none",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     350.0,
+     350.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.2,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "ab_demon_fireball",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Demon/NS_DemonFireball_Hit.NS_DemonFireball_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.35
+  },
+  {
+   "row": "ab_demon_fireball",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Demon/NS_DemonFireball_Scorch.NS_DemonFireball_Scorch",
+   "at": "target.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     110.0,
+     110.0,
+     23.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     88.0,
+     88.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.85,
+   "lift": 2
+  },
+  {
+   "row": "ab_demon_fireball",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Demon/NS_DemonFireball_Land.NS_DemonFireball_Land",
+   "at": "target.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     130.0,
+     130.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.0,
+   "lift": 3
+  },
+  {
+   "row": "ab_demon_fireball",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Demon/NS_DemonFireball_Release.NS_DemonFireball_Release",
+   "at": "source.socket:FireballHand",
+   "face": "blow",
+   "seconds": 1.28
+  },
+  {
+   "row": "ab_demon_fireball",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Demon/NS_DemonFireball_Mark.NS_DemonFireball_Mark",
+   "at": "target.feet",
+   "face": "none",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     130.0,
+     130.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "ab_demon_fireball",
+   "moment": "travel",
+   "system": "/Game/BrokenSky/VFX/Skills/Demon/NS_DemonFireball_Ball.NS_DemonFireball_Ball",
+   "at": "mover.body",
+   "face": "mover",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.0
+  },
+  {
+   "row": "ab_demon_stomp",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Demon/NS_DemonStomp_Hit.NS_DemonStomp_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.28
+  },
+  {
+   "row": "ab_demon_stomp",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Demon/NS_DemonStomp_Swing.NS_DemonStomp_Swing",
+   "at": "source.socket:RightFoot",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     900.0,
+     900.0,
+     0.0,
+     1,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.05,
+   "lift": 3
+  },
+  {
+   "row": "ab_demon_stomp",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Demon/NS_DemonStomp_Tell.NS_DemonStomp_Tell",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     858.0,
+     858.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     815.0,
+     815.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "ab_ember_spit",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_EmberSpit_Hit.NS_EmberSpit_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "ab_ember_spit",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_EmberSpit_Scorch.NS_EmberSpit_Scorch",
+   "at": "target.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     90.0,
+     90.0,
+     23.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.65,
+   "lift": 2
+  },
+  {
+   "row": "ab_ember_spit",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_EmberSpit_Land.NS_EmberSpit_Land",
+   "at": "target.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     130.0,
+     130.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.45,
+   "lift": 3
+  },
+  {
+   "row": "ab_ember_spit",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_EmberSpit_Release.NS_EmberSpit_Release",
+   "at": "source.front",
+   "face": "blow",
+   "seconds": 0.3
+  },
+  {
+   "row": "ab_ember_spit",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_EmberSpit_Mark.NS_EmberSpit_Mark",
+   "at": "target.feet",
+   "face": "none",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     130.0,
+     130.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "ab_ember_spit",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_EmberSpit_Tell.NS_EmberSpit_Tell",
+   "at": "source.front",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.1
+  },
+  {
+   "row": "ab_ember_spit",
+   "moment": "travel",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_EmberSpit_Ember.NS_EmberSpit_Ember",
+   "at": "mover.body",
+   "face": "mover",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.0
+  },
+  {
+   "row": "ab_lookouts_shot",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_LookoutShot_Hit.NS_LookoutShot_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "ab_lookouts_shot",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_LookoutShot_Glint.NS_LookoutShot_Glint",
+   "at": "source.body",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.1,
+   "fade_in": 0.1
+  },
+  {
+   "row": "ab_lookouts_shot",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_LookoutShot_Mark.NS_LookoutShot_Mark",
+   "at": "target.feet",
+   "face": "none",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     130.0,
+     130.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     123.5,
+     123.5,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "ab_lookouts_shot",
+   "moment": "travel",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_LookoutShot_Bolt.NS_LookoutShot_Bolt",
+   "at": "mover.body",
+   "face": "mover",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.0
+  },
+  {
+   "row": "ab_lunge",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_TuskRush_Hit.NS_TuskRush_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "ab_lunge",
+   "moment": "rush",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_TuskRush_Rush.NS_TuskRush_Rush",
+   "at": "source.body",
+   "face": "actor",
+   "follow": true,
+   "fade": 0.3,
+   "fade_in": 0.05
+  },
+  {
+   "row": "ab_lunge",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_TuskRush_Tell.NS_TuskRush_Tell",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     400.0,
+     0.0,
+     400.0,
+     80.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "drain": 0.55,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "ab_pick_swing",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_PickSwing_Hit.NS_PickSwing_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "ab_pick_swing",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_PickSwing_Swing.NS_PickSwing_Swing",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     315.0,
+     315.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.7,
+   "lift": 3
+  },
+  {
+   "row": "ab_pick_swing",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_PickSwing_Tell.NS_PickSwing_Tell",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     300.0,
+     300.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "ab_shard_toss",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_ShardToss_Hit.NS_ShardToss_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "ab_shard_toss",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_ShardToss_Land.NS_ShardToss_Land",
+   "at": "target.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     130.0,
+     130.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.55,
+   "lift": 3
+  },
+  {
+   "row": "ab_shard_toss",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_ShardToss_Mark.NS_ShardToss_Mark",
+   "at": "target.feet",
+   "face": "none",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     130.0,
+     130.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "ab_shard_toss",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_ShardToss_Tell.NS_ShardToss_Tell",
+   "at": "source.body",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "drain": 0.4,
+   "fade_in": 0.12
+  },
+  {
+   "row": "ab_shard_toss",
+   "moment": "travel",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_ShardToss_Stone.NS_ShardToss_Stone",
+   "at": "mover.body",
+   "face": "mover",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.0
+  },
+  {
+   "row": "ab_shoulder_flare",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_ShoulderFlare_Hit.NS_ShoulderFlare_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "ab_shoulder_flare",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_ShoulderFlare_Burst.NS_ShoulderFlare_Burst",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     850.0,
+     850.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     800.0,
+     800.0,
+     0.0,
+     1,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.75,
+   "lift": 3
+  },
+  {
+   "row": "ab_shoulder_flare",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_ShoulderFlare_Glow.NS_ShoulderFlare_Glow",
+   "at": "source.body",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.15
+  },
+  {
+   "row": "ab_shoulder_flare",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_ShoulderFlare_Tell.NS_ShoulderFlare_Tell",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     800.0,
+     800.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     800.0,
+     800.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     760.0,
+     760.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.15,
+   "lift": 3
+  },
+  {
+   "row": "ab_sledge_swing",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_SledgeSwing_Hit.NS_SledgeSwing_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "ab_sledge_swing",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_SledgeSwing_Swing.NS_SledgeSwing_Swing",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     371.0,
+     371.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     120.0,
+     0.0,
+     220.0,
+     220.0,
+     14.0,
+     0,
+     0.0
+    ],
+    [
+     120.0,
+     0.0,
+     260.0,
+     260.0,
+     0.0,
+     1,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.65,
+   "lift": 3
+  },
+  {
+   "row": "ab_sledge_swing",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_SledgeSwing_Tell.NS_SledgeSwing_Tell",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     350.0,
+     350.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "ab_stone_stamp",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_StoneStamp_Hit.NS_StoneStamp_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "ab_stone_stamp",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_StoneStamp_Swing.NS_StoneStamp_Swing",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     70.0,
+     30.0,
+     200.0,
+     200.0,
+     31.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     550.0,
+     550.0,
+     0.0,
+     1,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.85,
+   "lift": 3
+  },
+  {
+   "row": "ab_stone_stamp",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_StoneStamp_Tell.NS_StoneStamp_Tell",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     400.0,
+     400.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     380.0,
+     380.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "ab_tail_sweep",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_TailSweep_Hit.NS_TailSweep_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "ab_tail_sweep",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_TailSweep_Swing.NS_TailSweep_Swing",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     336.0,
+     336.0,
+     180.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.8,
+   "lift": 3
+  },
+  {
+   "row": "ab_tail_sweep",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_TailSweep_Tell.NS_TailSweep_Tell",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     300.0,
+     300.0,
+     180.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "ab_tusk_rush",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_TuskRush_Hit.NS_TuskRush_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "ab_tusk_rush",
+   "moment": "rush",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_TuskRush_Rush.NS_TuskRush_Rush",
+   "at": "source.body",
+   "face": "actor",
+   "follow": true,
+   "fade": 0.3,
+   "fade_in": 0.05
+  },
+  {
+   "row": "ab_tusk_rush",
+   "moment": "tell",
+   "system": "/Game/BrokenSky/VFX/Skills/Creatures/NS_TuskRush_Tell.NS_TuskRush_Tell",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     400.0,
+     0.0,
+     400.0,
+     80.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "drain": 0.55,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "aim_ground",
+   "moment": "ground",
+   "system": "/Game/BrokenSky/VFX/Skills/Aim/NS_Aim_Ground.NS_Aim_Ground",
+   "at": "target.feet",
+   "face": "none",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.1,
+   "lift": 3
+  },
+  {
+   "row": "aim_soft",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Aim/NS_Aim_Soft.NS_Aim_Soft",
+   "at": "source.feet",
+   "face": "none",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     85.0,
+     85.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.1,
+   "lift": 2
+  },
+  {
+   "row": "crit",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Hits/NS_Crit_Hit.NS_Crit_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1,
+   "far_scale": 0.8
+  },
+  {
+   "row": "crit",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Hits/NS_Crit_Hit_Blue.NS_Crit_Hit_Blue",
+   "at": "target.struck",
+   "face": "blow",
+   "tint": "blue",
+   "seconds": 1.1,
+   "far_scale": 0.8
+  },
+  {
+   "row": "crit",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Hits/NS_Crit_Hit_Ember.NS_Crit_Hit_Ember",
+   "at": "target.struck",
+   "face": "blow",
+   "tint": "ember",
+   "seconds": 1.1,
+   "far_scale": 0.8
+  },
+  {
+   "row": "crit",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Hits/NS_Crit_Hit_Gold.NS_Crit_Hit_Gold",
+   "at": "target.struck",
+   "face": "blow",
+   "tint": "gold",
+   "seconds": 1.1,
+   "far_scale": 0.8
+  },
+  {
+   "row": "crit",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Hits/NS_Crit_Hit_Teal.NS_Crit_Hit_Teal",
+   "at": "target.struck",
+   "face": "blow",
+   "tint": "teal",
+   "seconds": 1.1,
+   "far_scale": 0.8
+  },
+  {
+   "row": "crit",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Hits/NS_Crit_Hit_Violet.NS_Crit_Hit_Violet",
+   "at": "target.struck",
+   "face": "blow",
+   "tint": "violet",
+   "seconds": 1.1,
+   "far_scale": 0.8
+  },
+  {
+   "row": "level_up_column",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_LevelUp_Column.NS_LevelUp_Column",
+   "at": "target.feet",
+   "face": "none",
+   "follow": true,
+   "ground": true,
+   "strength_scales": false,
+   "seconds": 3.35
+  },
+  {
+   "row": "place_beacon",
+   "moment": "stand",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_FireLight.NS_FireLight",
+   "at": "source.body",
+   "face": "blow",
+   "placed_only": true,
+   "strength_scales": false,
+   "fade": 0.8,
+   "fade_in": 0.8,
+   "scale": 2.4
+  },
+  {
+   "row": "place_beacon",
+   "moment": "stand",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_Fire_Beacon.NS_Fire_Beacon",
+   "at": "source.body",
+   "face": "blow",
+   "ahead": 4.0,
+   "keep_far": true,
+   "strength_scales": false,
+   "fade": 0.8,
+   "fade_in": 0.8
+  },
+  {
+   "row": "place_brazier",
+   "moment": "stand",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_Fire_Brazier.NS_Fire_Brazier",
+   "at": "source.body",
+   "face": "blow",
+   "ahead": 4.0,
+   "strength_scales": false,
+   "fade": 0.8,
+   "fade_in": 0.8
+  },
+  {
+   "row": "place_campfire",
+   "moment": "stand",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_Fire.NS_Fire",
+   "at": "source.body",
+   "face": "blow",
+   "ahead": 4.0,
+   "strength_scales": false,
+   "fade": 0.8,
+   "fade_in": 0.8
+  },
+  {
+   "row": "place_campfire",
+   "moment": "stand",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_FireLight.NS_FireLight",
+   "at": "source.body",
+   "face": "blow",
+   "placed_only": true,
+   "strength_scales": false,
+   "fade": 0.8,
+   "fade_in": 0.8
+  },
+  {
+   "row": "place_forge",
+   "moment": "stand",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_FireLight.NS_FireLight",
+   "at": "source.body",
+   "face": "blow",
+   "placed_only": true,
+   "strength_scales": false,
+   "fade": 0.8,
+   "fade_in": 0.8,
+   "scale": 0.5
+  },
+  {
+   "row": "place_forge",
+   "moment": "stand",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_Fire_Forge.NS_Fire_Forge",
+   "at": "source.body",
+   "face": "blow",
+   "ahead": 4.0,
+   "strength_scales": false,
+   "fade": 0.8,
+   "fade_in": 0.8
+  },
+  {
+   "row": "place_fountain_five_hands",
+   "moment": "stand",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_Fountain_Basin.NS_Fountain_Basin",
+   "at": "source.body",
+   "face": "blow",
+   "strength_scales": false,
+   "fade": 0.8,
+   "fade_in": 0.8
+  },
+  {
+   "row": "place_fountain_five_hands",
+   "moment": "stand",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_Fountain_Spout.NS_Fountain_Spout",
+   "at": "source.body",
+   "face": "blow",
+   "offset": [
+    106.0,
+    0.0,
+    238.0
+   ],
+   "turns": [
+    25.0,
+    112.0,
+    206.0,
+    291.0
+   ],
+   "strength_scales": false,
+   "fade": 0.8,
+   "fade_in": 0.8
+  },
+  {
+   "row": "place_fountain_five_hands",
+   "moment": "stand",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_Fountain_Thread.NS_Fountain_Thread",
+   "at": "source.body",
+   "face": "blow",
+   "offset": [
+    82.0,
+    0.0,
+    346.0
+   ],
+   "turns": [
+    36.0,
+    108.0,
+    180.0,
+    252.0,
+    324.0
+   ],
+   "hide": "SM_Dawnglade_FountainSpill",
+   "strength_scales": false,
+   "fade": 0.8,
+   "fade_in": 0.8
+  },
+  {
+   "row": "rc_coiled_lash",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_CoiledLash_Hit.NS_CoiledLash_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "rc_coiled_lash",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_CoiledLash_Arc.NS_CoiledLash_Arc",
+   "at": "source.body",
+   "face": "actor",
+   "when": -0.14,
+   "seconds": 0.6
+  },
+  {
+   "row": "rc_coiled_lash",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_CoiledLash_Dust.NS_CoiledLash_Dust",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     350.0,
+     350.0,
+     0.0,
+     1,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "when": -0.1,
+   "seconds": 0.89,
+   "lift": 2
+  },
+  {
+   "row": "rc_firm_stance",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_FirmStance_Plant.NS_FirmStance_Plant",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     260.0,
+     260.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     224.0,
+     224.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.85,
+   "lift": 2
+  },
+  {
+   "row": "rc_long_stride",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_LongStride_Lift.NS_LongStride_Lift",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     96.0,
+     96.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.15,
+   "lift": 2
+  },
+  {
+   "row": "rc_long_stride",
+   "moment": "rush",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_LongStride_Streak.NS_LongStride_Streak",
+   "at": "source.body",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.2,
+   "fade_in": 0.12
+  },
+  {
+   "row": "rc_mud_coat",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_MudCoat_Coat.NS_MudCoat_Coat",
+   "at": "source.body",
+   "face": "none",
+   "follow": true,
+   "strength_scales": false,
+   "when": 0.1,
+   "seconds": 0.8
+  },
+  {
+   "row": "rc_mud_coat",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_MudCoat_Splash.NS_MudCoat_Splash",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     170.0,
+     170.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     100.0,
+     100.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.65,
+   "lift": 2
+  },
+  {
+   "row": "rc_sharp_hour",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_SharpHour_Edge.NS_SharpHour_Edge",
+   "at": "source.main_tip",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "seconds": 8.75
+  },
+  {
+   "row": "rc_sharp_hour",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_SharpHour_Flare.NS_SharpHour_Flare",
+   "at": "source.main_tip",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "when": 0.15,
+   "seconds": 0.65
+  },
+  {
+   "row": "rc_sharp_hour",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_SharpHour_Grip.NS_SharpHour_Grip",
+   "at": "source.main_grip",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "when": 0.05,
+   "seconds": 0.65
+  },
+  {
+   "row": "rc_shrug_it_off",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_ShrugItOff_Breath.NS_ShrugItOff_Breath",
+   "at": "source.body",
+   "face": "actor",
+   "offset": [
+    0.0,
+    0.0,
+    45.0
+   ],
+   "follow": true,
+   "strength_scales": false,
+   "seconds": 1.15
+  },
+  {
+   "row": "rune_blessing",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_RuneBlessing_Blue.NS_RuneBlessing_Blue",
+   "at": "target.feet",
+   "face": "none",
+   "tint": "blue",
+   "follow": true,
+   "strength_scales": false,
+   "seconds": 1.85
+  },
+  {
+   "row": "rune_blessing",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_RuneBlessing_Ember.NS_RuneBlessing_Ember",
+   "at": "target.feet",
+   "face": "none",
+   "tint": "ember",
+   "follow": true,
+   "strength_scales": false,
+   "seconds": 1.85
+  },
+  {
+   "row": "rune_blessing",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_RuneBlessing_Green.NS_RuneBlessing_Green",
+   "at": "target.feet",
+   "face": "none",
+   "tint": "green",
+   "follow": true,
+   "strength_scales": false,
+   "seconds": 1.85
+  },
+  {
+   "row": "rune_blessing",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/World/NS_RuneBlessing_Teal.NS_RuneBlessing_Teal",
+   "at": "target.feet",
+   "face": "none",
+   "tint": "teal",
+   "follow": true,
+   "strength_scales": false,
+   "seconds": 1.85
+  },
+  {
+   "row": "sk_anchor_shot",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_AnchorShot_Hit.NS_AnchorShot_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1,
+   "far_scale": 1.0
+  },
+  {
+   "row": "sk_anchor_shot",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_AnchorShot_Peg.NS_AnchorShot_Peg",
+   "at": "target.feet",
+   "face": "blow",
+   "ground": true,
+   "pictures": [
+    [
+     45.0,
+     0.0,
+     72.5,
+     72.5,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 2.41,
+   "lift": 2,
+   "far_scale": 0.6
+  },
+  {
+   "row": "sk_anchor_shot",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_AnchorShot_Loose.NS_AnchorShot_Loose",
+   "at": "source.main_grip",
+   "face": "blow",
+   "seconds": 0.29
+  },
+  {
+   "row": "sk_anchor_shot",
+   "moment": "travel",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_AnchorShot_Arrow.NS_AnchorShot_Arrow",
+   "at": "mover.body",
+   "face": "mover",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.08,
+   "fade_in": 0.0
+  },
+  {
+   "row": "sk_dawn_spark",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_DawnSpark_Impact.NS_DawnSpark_Impact",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1,
+   "far_scale": 1.0
+  },
+  {
+   "row": "sk_dawn_spark",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_DawnSpark_Release.NS_DawnSpark_Release",
+   "at": "source.main_top",
+   "face": "blow",
+   "seconds": 0.4
+  },
+  {
+   "row": "sk_dawn_spark",
+   "moment": "travel",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_DawnSpark_Bolt.NS_DawnSpark_Bolt",
+   "at": "mover.body",
+   "face": "mover",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.0
+  },
+  {
+   "row": "sk_drawn_shot",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_DrawnShot_Draw.NS_DrawnShot_Draw",
+   "at": "source.main_grip",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.9
+  },
+  {
+   "row": "sk_drawn_shot",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_DrawnShot_Wind.NS_DrawnShot_Wind",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     105.0,
+     105.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.3,
+   "fade_in": 0.12,
+   "lift": 2
+  },
+  {
+   "row": "sk_drawn_shot",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_DrawnShot_Ground.NS_DrawnShot_Ground",
+   "at": "target.feet",
+   "face": "blow",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     250.0,
+     250.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     130.0,
+     50.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     200.0,
+     200.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.05,
+   "lift": 2,
+   "far_scale": 0.6
+  },
+  {
+   "row": "sk_drawn_shot",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_DrawnShot_Hit.NS_DrawnShot_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 0.9,
+   "far_scale": 0.7
+  },
+  {
+   "row": "sk_drawn_shot",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_DrawnShot_Kick.NS_DrawnShot_Kick",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     140.0,
+     140.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     112.0,
+     112.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.95,
+   "lift": 2
+  },
+  {
+   "row": "sk_drawn_shot",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_DrawnShot_Loose.NS_DrawnShot_Loose",
+   "at": "source.main_grip",
+   "face": "blow",
+   "seconds": 1.28
+  },
+  {
+   "row": "sk_drawn_shot",
+   "moment": "travel",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_DrawnShot_Arrow.NS_DrawnShot_Arrow",
+   "at": "mover.body",
+   "face": "mover",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.08,
+   "fade_in": 0.0
+  },
+  {
+   "row": "sk_falling_shard",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_Mage_Flick.NS_Mage_Flick",
+   "at": "source.main_top",
+   "face": "blow",
+   "seconds": 0.5
+  },
+  {
+   "row": "sk_falling_shard",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_FallingShard_Hit.NS_FallingShard_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.28
+  },
+  {
+   "row": "sk_falling_shard",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_FallingShard_Fall.NS_FallingShard_Fall",
+   "at": "target.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     294.0,
+     294.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     372.0,
+     372.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     350.0,
+     350.0,
+     37.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "when": -0.36,
+   "seconds": 2.31,
+   "lift": 3
+  },
+  {
+   "row": "sk_first_light",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_FirstLight_Disc.NS_FirstLight_Disc",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     157.5,
+     157.5,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     147.0,
+     147.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     178.5,
+     178.5,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.2,
+   "lift": 3
+  },
+  {
+   "row": "sk_first_light",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_FirstLight_Gather.NS_FirstLight_Gather",
+   "at": "source.main_top",
+   "face": "blow",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.1,
+   "fade_in": 0.3
+  },
+  {
+   "row": "sk_first_light",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_FirstLight_Touch.NS_FirstLight_Touch",
+   "at": "target.body",
+   "face": "none",
+   "seconds": 1.28
+  },
+  {
+   "row": "sk_first_light",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_FirstLight_Wave.NS_FirstLight_Wave",
+   "at": "source.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     600.0,
+     600.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     769.0,
+     769.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     260.0,
+     260.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     615.0,
+     615.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "when": -0.02,
+   "seconds": 1.07,
+   "lift": 3
+  },
+  {
+   "row": "sk_glimmer",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_Glimmer_Flick.NS_Glimmer_Flick",
+   "at": "source.main_top",
+   "face": "blow",
+   "seconds": 0.45
+  },
+  {
+   "row": "sk_glimmer",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_Glimmer_Heal.NS_Glimmer_Heal",
+   "at": "target.body",
+   "face": "none",
+   "seconds": 1.1,
+   "far_scale": 0.8
+  },
+  {
+   "row": "sk_hew",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_Hew_Hit.NS_Hew_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "sk_hew",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_Hew_Arc.NS_Hew_Arc",
+   "at": "source.body",
+   "face": "actor",
+   "when": -0.06,
+   "seconds": 0.37
+  },
+  {
+   "row": "sk_hew",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_Hew_Trail.NS_Hew_Trail",
+   "at": "source.main_tip",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "when": -0.04,
+   "seconds": 0.41
+  },
+  {
+   "row": "sk_high_volley",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_HighVolley_Draw.NS_HighVolley_Draw",
+   "at": "source.main_grip",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.5
+  },
+  {
+   "row": "sk_high_volley",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_HighVolley_Wind.NS_HighVolley_Wind",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "strength_scales": false,
+   "fade": 0.3,
+   "fade_in": 0.12,
+   "lift": 2
+  },
+  {
+   "row": "sk_high_volley",
+   "moment": "ground",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_HighVolley_Rain.NS_HighVolley_Rain",
+   "at": "target.feet",
+   "face": "blow",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1.25
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.6,
+   "fade_in": 0.3,
+   "lift": 3
+  },
+  {
+   "row": "sk_high_volley",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_HighVolley_Hit.NS_HighVolley_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.28,
+   "far_scale": 1.0
+  },
+  {
+   "row": "sk_high_volley",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_HighVolley_Kick.NS_HighVolley_Kick",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     130.0,
+     130.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     104.0,
+     104.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "when": -0.02,
+   "seconds": 1.07,
+   "lift": 2
+  },
+  {
+   "row": "sk_high_volley",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_HighVolley_Loose.NS_HighVolley_Loose",
+   "at": "source.main_grip",
+   "face": "actor",
+   "when": -0.02,
+   "seconds": 1.28
+  },
+  {
+   "row": "sk_leap_back",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_LeapBack_Kick.NS_LeapBack_Kick",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     230.0,
+     230.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     85.0,
+     85.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.5,
+   "lift": 2
+  },
+  {
+   "row": "sk_leap_back",
+   "moment": "rush",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_LeapBack_Trail.NS_LeapBack_Trail",
+   "at": "source.body",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.2,
+   "fade_in": 0.12
+  },
+  {
+   "row": "sk_low_cut",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_LowCut_Hit.NS_LowCut_Hit",
+   "at": "target.feet",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "sk_low_cut",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_LowCut_Arc.NS_LowCut_Arc",
+   "at": "source.body",
+   "face": "actor",
+   "when": -0.06,
+   "seconds": 0.7
+  },
+  {
+   "row": "sk_mending_light",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_MendingLight_Circle.NS_MendingLight_Circle",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     130.0,
+     130.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     120.0,
+     120.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     75.0,
+     75.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.4,
+   "fade_in": 0.3,
+   "lift": 3
+  },
+  {
+   "row": "sk_mending_light",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_MendingLight_Gather.NS_MendingLight_Gather",
+   "at": "source.main_top",
+   "face": "blow",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.3
+  },
+  {
+   "row": "sk_mending_light",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_MendingLight_Heal.NS_MendingLight_Heal",
+   "at": "target.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     154.0,
+     154.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.65,
+   "lift": 2
+  },
+  {
+   "row": "sk_quick_shot",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_QuickShot_Hit.NS_QuickShot_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1,
+   "far_scale": 1.2
+  },
+  {
+   "row": "sk_quick_shot",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_QuickShot_Loose.NS_QuickShot_Loose",
+   "at": "source.main_grip",
+   "face": "blow",
+   "seconds": 0.17
+  },
+  {
+   "row": "sk_quick_shot",
+   "moment": "travel",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_QuickShot_Arrow.NS_QuickShot_Arrow",
+   "at": "mover.body",
+   "face": "mover",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.08,
+   "fade_in": 0.0
+  },
+  {
+   "row": "sk_quiet_ground",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_Mender_Flick.NS_Mender_Flick",
+   "at": "source.main_top",
+   "face": "blow",
+   "seconds": 0.6
+  },
+  {
+   "row": "sk_quiet_ground",
+   "moment": "ground",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_QuietGround_Circle.NS_QuietGround_Circle",
+   "at": "target.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1.0
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0,
+     0.95
+    ],
+    [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0,
+     1.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.8,
+   "fade_in": 0.5,
+   "lift": 3
+  },
+  {
+   "row": "sk_quiet_ground",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_QuietGround_Tick.NS_QuietGround_Tick",
+   "at": "target.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     180.0,
+     180.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     80.0,
+     80.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.85,
+   "lift": 2
+  },
+  {
+   "row": "sk_ringing_blow",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_RingingBlow_Charge.NS_RingingBlow_Charge",
+   "at": "source.main_tip",
+   "face": "blow",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.1,
+   "fade_in": 0.15
+  },
+  {
+   "row": "sk_ringing_blow",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_RingingBlow_Gather.NS_RingingBlow_Gather",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     230.0,
+     230.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.1,
+   "lift": 2
+  },
+  {
+   "row": "sk_ringing_blow",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_RingingBlow_Ground.NS_RingingBlow_Ground",
+   "at": "target.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     170.0,
+     170.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     165.0,
+     165.0,
+     23.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     340.0,
+     340.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     300.0,
+     300.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     95.0,
+     95.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     272.0,
+     272.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.75,
+   "lift": 2
+  },
+  {
+   "row": "sk_ringing_blow",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_RingingBlow_Hit.NS_RingingBlow_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.15
+  },
+  {
+   "row": "sk_ringing_blow",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_RingingBlow_Arc.NS_RingingBlow_Arc",
+   "at": "source.body",
+   "face": "actor",
+   "when": -0.22,
+   "seconds": 1.48
+  },
+  {
+   "row": "sk_rune_bolt",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_RuneBolt_Circle.NS_RuneBolt_Circle",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     135.0,
+     135.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     165.0,
+     165.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.35,
+   "fade_in": 0.12,
+   "lift": 3
+  },
+  {
+   "row": "sk_rune_bolt",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_RuneBolt_Gather.NS_RuneBolt_Gather",
+   "at": "source.main_top",
+   "face": "blow",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.3
+  },
+  {
+   "row": "sk_rune_bolt",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_RuneBolt_Impact.NS_RuneBolt_Impact",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "sk_rune_bolt",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_RuneBolt_Release.NS_RuneBolt_Release",
+   "at": "source.main_top",
+   "face": "blow",
+   "seconds": 0.41
+  },
+  {
+   "row": "sk_rune_bolt",
+   "moment": "travel",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_RuneBolt_Bolt.NS_RuneBolt_Bolt",
+   "at": "mover.body",
+   "face": "mover",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.12,
+   "fade_in": 0.0
+  },
+  {
+   "row": "sk_rune_ring",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_Mage_Flick.NS_Mage_Flick",
+   "at": "source.main_top",
+   "face": "blow",
+   "seconds": 0.5
+  },
+  {
+   "row": "sk_rune_ring",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_RuneRing_Hit.NS_RuneRing_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.28
+  },
+  {
+   "row": "sk_rune_ring",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_RuneRing_Burst.NS_RuneRing_Burst",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     520.0,
+     520.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     540.0,
+     540.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     500.0,
+     500.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     280.0,
+     280.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     432.0,
+     432.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "when": -0.1,
+   "seconds": 1.15,
+   "lift": 3
+  },
+  {
+   "row": "sk_rune_step",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_RuneStep_Arrive.NS_RuneStep_Arrive",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     -500.0,
+     0.0,
+     500.0,
+     25.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     -1000.0,
+     0.0,
+     143.0,
+     143.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "when": 0.1,
+   "seconds": 1.25,
+   "lift": 3
+  },
+  {
+   "row": "sk_rune_step",
+   "moment": "rush",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_RuneStep_Break.NS_RuneStep_Break",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "strength_scales": false,
+   "fade": 0.1,
+   "drain": 0.6,
+   "fade_in": 0.12,
+   "lift": 3
+  },
+  {
+   "row": "sk_shard_lance",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_ShardLance_Circle.NS_ShardLance_Circle",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     125.0,
+     125.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     360.0,
+     0.0,
+     300.0,
+     128.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.25,
+   "fade_in": 0.3,
+   "lift": 3
+  },
+  {
+   "row": "sk_shard_lance",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_ShardLance_Form.NS_ShardLance_Form",
+   "at": "source.main_top",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.06,
+   "fade_in": 0.85
+  },
+  {
+   "row": "sk_shard_lance",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_ShardLance_Hit.NS_ShardLance_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.28,
+   "far_scale": 0.8
+  },
+  {
+   "row": "sk_shard_lance",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_ShardLance_Bar.NS_ShardLance_Bar",
+   "at": "source.body",
+   "face": "actor",
+   "when": -0.01,
+   "seconds": 1.28
+  },
+  {
+   "row": "sk_shard_lance",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_ShardLance_Loose.NS_ShardLance_Loose",
+   "at": "source.main_top",
+   "face": "actor",
+   "when": -0.02,
+   "seconds": 1.28
+  },
+  {
+   "row": "sk_shield_rush",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_Knight_Kick.NS_Knight_Kick",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     120.0,
+     120.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     126.0,
+     126.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.85,
+   "lift": 2
+  },
+  {
+   "row": "sk_shield_rush",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_ShieldRush_Ground.NS_ShieldRush_Ground",
+   "at": "target.feet",
+   "face": "blow",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     240.0,
+     240.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     100.0,
+     100.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     125.0,
+     125.0,
+     37.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.05,
+   "lift": 2
+  },
+  {
+   "row": "sk_shield_rush",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_ShieldRush_Hit.NS_ShieldRush_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "sk_shield_rush",
+   "moment": "rush",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_ShieldRush_Dust.NS_ShieldRush_Dust",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.25,
+   "fade_in": 0.08
+  },
+  {
+   "row": "sk_shield_rush",
+   "moment": "rush",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_ShieldRush_Rush.NS_ShieldRush_Rush",
+   "at": "source.off_face",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.25,
+   "fade_in": 0.08
+  },
+  {
+   "row": "sk_shield_toll",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_ShieldToll_Raise.NS_ShieldToll_Raise",
+   "at": "source.main_tip",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "seconds": 0.29
+  },
+  {
+   "row": "sk_shield_toll",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_ShieldToll_Hit.NS_ShieldToll_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.28
+  },
+  {
+   "row": "sk_shield_toll",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_ShieldToll_Ring.NS_ShieldToll_Ring",
+   "at": "source.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     450.0,
+     450.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     430.0,
+     430.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     360.0,
+     360.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 1.05,
+   "lift": 2
+  },
+  {
+   "row": "sk_shield_toll",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_ShieldToll_Strike.NS_ShieldToll_Strike",
+   "at": "source.off_face",
+   "face": "actor",
+   "when": -0.02,
+   "seconds": 1.28
+  },
+  {
+   "row": "sk_six_cuts",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_SixCuts_Stance.NS_SixCuts_Stance",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     115.0,
+     115.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.2,
+   "fade_in": 0.12,
+   "lift": 2
+  },
+  {
+   "row": "sk_six_cuts",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_SixCuts_Hit.NS_SixCuts_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.28,
+   "roll_step": 75
+  },
+  {
+   "row": "sk_slip_step",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_SlipStep_Kick.NS_SlipStep_Kick",
+   "at": "source.feet",
+   "face": "blow",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     110.0,
+     110.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     90.0,
+     90.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.65,
+   "lift": 2
+  },
+  {
+   "row": "sk_slip_step",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_SlipStep_Line.NS_SlipStep_Line",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "sk_slip_step",
+   "moment": "rush",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_SlipStep_Blur.NS_SlipStep_Blur",
+   "at": "source.body",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.15,
+   "fade_in": 0.12
+  },
+  {
+   "row": "sk_splitting_volley",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_Volley_Hit.NS_Volley_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1,
+   "far_scale": 1.2
+  },
+  {
+   "row": "sk_splitting_volley",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_Volley_Loose.NS_Volley_Loose",
+   "at": "source.main_grip",
+   "face": "blow",
+   "seconds": 0.31
+  },
+  {
+   "row": "sk_splitting_volley",
+   "moment": "travel",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_Volley_Arrow.NS_Volley_Arrow",
+   "at": "mover.body",
+   "face": "mover",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.08,
+   "fade_in": 0.0
+  },
+  {
+   "row": "sk_stand_fast",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_StandFast_Raise.NS_StandFast_Raise",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     210.0,
+     210.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     198.0,
+     198.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "seconds": 0.85,
+   "lift": 2
+  },
+  {
+   "row": "sk_stonehold",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_Mage_Flick.NS_Mage_Flick",
+   "at": "source.main_top",
+   "face": "blow",
+   "seconds": 0.5
+  },
+  {
+   "row": "sk_stonehold",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_Stonehold_Rise.NS_Stonehold_Rise",
+   "at": "target.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     230.0,
+     230.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     252.0,
+     252.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "when": -0.08,
+   "seconds": 1.05,
+   "lift": 2
+  },
+  {
+   "row": "sk_thrown_pair",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_ThrownPair_Hit.NS_ThrownPair_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1,
+   "roll_step": 70
+  },
+  {
+   "row": "sk_thrown_pair",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_ThrownPair_Throw.NS_ThrownPair_Throw",
+   "at": "source.front",
+   "face": "blow",
+   "offset": [
+    15.0,
+    0.0,
+    30.0
+   ],
+   "strength_scales": false,
+   "seconds": 0.4
+  },
+  {
+   "row": "sk_thrown_pair",
+   "moment": "travel",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_ThrownPair_Knife.NS_ThrownPair_Knife",
+   "at": "mover.body",
+   "face": "mover",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.06,
+   "fade_in": 0.0
+  },
+  {
+   "row": "sk_turning_blades",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_TurningBlades_Hit.NS_TurningBlades_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.28,
+   "roll_step": 75
+  },
+  {
+   "row": "sk_turning_blades",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_TurningBlades_Arcs.NS_TurningBlades_Arcs",
+   "at": "source.body",
+   "face": "actor",
+   "when": -0.1,
+   "seconds": 0.57
+  },
+  {
+   "row": "sk_turning_blades",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_TurningBlades_Dust.NS_TurningBlades_Dust",
+   "at": "source.feet",
+   "face": "none",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     300.0,
+     300.0,
+     0.0,
+     1,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     385.0,
+     385.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     240.0,
+     240.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "when": -0.02,
+   "seconds": 1.07,
+   "lift": 2
+  },
+  {
+   "row": "sk_twin_cut",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_TwinCut_Hit.NS_TwinCut_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1,
+   "roll_step": 70
+  },
+  {
+   "row": "sk_twin_cut",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_TwinCut_Arcs.NS_TwinCut_Arcs",
+   "at": "source.body",
+   "face": "actor",
+   "when": -0.06,
+   "seconds": 0.42
+  },
+  {
+   "row": "sk_twin_cut",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_TwinCut_TrailMain.NS_TwinCut_TrailMain",
+   "at": "source.main_tip",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "when": -0.04,
+   "seconds": 0.43
+  },
+  {
+   "row": "sk_twin_cut",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_TwinCut_TrailOff.NS_TwinCut_TrailOff",
+   "at": "source.off_tip",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "when": 0.15,
+   "seconds": 0.43
+  },
+  {
+   "row": "sk_warding_glow",
+   "moment": "begin",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_Mender_Flick.NS_Mender_Flick",
+   "at": "source.main_top",
+   "face": "blow",
+   "seconds": 0.6
+  },
+  {
+   "row": "sk_wide_sweep",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_WideSweep_Hit.NS_WideSweep_Hit",
+   "at": "target.struck",
+   "face": "blow",
+   "seconds": 1.1
+  },
+  {
+   "row": "sk_wide_sweep",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_WideSweep_Arc.NS_WideSweep_Arc",
+   "at": "source.body",
+   "face": "actor",
+   "when": -0.07,
+   "seconds": 0.41
+  },
+  {
+   "row": "sk_wide_sweep",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_WideSweep_Dust.NS_WideSweep_Dust",
+   "at": "source.feet",
+   "face": "actor",
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     300.0,
+     300.0,
+     0.0,
+     1,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "when": -0.02,
+   "seconds": 0.75,
+   "lift": 2
+  },
+  {
+   "row": "sk_wide_sweep",
+   "moment": "swing",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_WideSweep_Trail.NS_WideSweep_Trail",
+   "at": "source.main_tip",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "when": -0.04,
+   "seconds": 0.45
+  },
+  {
+   "row": "state_guard",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_State_Guard.NS_State_Guard",
+   "at": "source.front",
+   "face": "actor",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.3,
+   "fade_in": 0.15
+  },
+  {
+   "row": "state_guard",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_State_GuardRing.NS_State_GuardRing",
+   "at": "source.feet",
+   "face": "actor",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     120.0,
+     120.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.3,
+   "fade_in": 0.15,
+   "lift": 2
+  },
+  {
+   "row": "state_guard",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_State_GuardSlip.NS_State_GuardSlip",
+   "at": "source.front",
+   "face": "actor",
+   "tint": "violet",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.3,
+   "fade_in": 0.15
+  },
+  {
+   "row": "state_guard",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_State_GuardSlipRing.NS_State_GuardSlipRing",
+   "at": "source.feet",
+   "face": "actor",
+   "tint": "violet",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     120.0,
+     120.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.3,
+   "fade_in": 0.15,
+   "lift": 2
+  },
+  {
+   "row": "state_guard",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_State_GuardHit.NS_State_GuardHit",
+   "at": "source.front",
+   "face": "actor",
+   "strength_scales": false,
+   "seconds": 1.1
+  },
+  {
+   "row": "state_guard",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_State_GuardSlipHit.NS_State_GuardSlipHit",
+   "at": "source.front",
+   "face": "actor",
+   "tint": "violet",
+   "strength_scales": false,
+   "seconds": 1.1
+  },
+  {
+   "row": "state_root",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_State_RootPin.NS_State_RootPin",
+   "at": "source.feet",
+   "face": "none",
+   "tint": "gold",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     145.0,
+     145.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.3,
+   "fade_in": 0.16,
+   "lift": 1
+  },
+  {
+   "row": "state_root",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_State_Root.NS_State_Root",
+   "at": "source.feet",
+   "face": "none",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     145.0,
+     145.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.3,
+   "fade_in": 0.16,
+   "lift": 1
+  },
+  {
+   "row": "state_root",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_State_RootPinBreak.NS_State_RootPinBreak",
+   "at": "source.feet",
+   "face": "none",
+   "tint": "gold",
+   "ground": true,
+   "strength_scales": false,
+   "seconds": 1.05,
+   "lift": 2
+  },
+  {
+   "row": "state_root",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Mage/NS_State_RootBreak.NS_State_RootBreak",
+   "at": "source.feet",
+   "face": "none",
+   "ground": true,
+   "strength_scales": false,
+   "seconds": 1.05,
+   "lift": 2
+  },
+  {
+   "row": "state_slow",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Archer/NS_State_SlowGold.NS_State_SlowGold",
+   "at": "source.feet",
+   "face": "none",
+   "tint": "gold",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     105.0,
+     105.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     95.0,
+     95.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     100.0,
+     100.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.4,
+   "fade_in": 0.12,
+   "lift": 2
+  },
+  {
+   "row": "state_slow",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_State_SlowToll.NS_State_SlowToll",
+   "at": "source.feet",
+   "face": "none",
+   "tint": "blue",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     105.0,
+     105.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     95.0,
+     95.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.4,
+   "fade_in": 0.12,
+   "lift": 2
+  },
+  {
+   "row": "state_slow",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Skirmisher/NS_State_Slow.NS_State_Slow",
+   "at": "source.feet",
+   "face": "none",
+   "follow": true,
+   "ground": true,
+   "pictures": [
+    [
+     0.0,
+     0.0,
+     105.0,
+     105.0,
+     0.0,
+     0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0,
+     95.0,
+     95.0,
+     0.0,
+     0,
+     0.0
+    ]
+   ],
+   "strength_scales": false,
+   "fade": 0.4,
+   "fade_in": 0.12,
+   "lift": 2
+  },
+  {
+   "row": "state_stun",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Knight/NS_State_Stun.NS_State_Stun",
+   "at": "source.head",
+   "face": "none",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.25,
+   "fade_in": 0.15
+  },
+  {
+   "row": "state_ward",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_State_Ward.NS_State_Ward",
+   "at": "source.body",
+   "face": "none",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.3,
+   "fade_in": 0.2
+  },
+  {
+   "row": "state_ward",
+   "moment": "cast",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_State_WardMud.NS_State_WardMud",
+   "at": "source.body",
+   "face": "none",
+   "tint": "mud",
+   "follow": true,
+   "strength_scales": false,
+   "fade": 0.3,
+   "fade_in": 0.2
+  },
+  {
+   "row": "state_ward",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_State_WardHit.NS_State_WardHit",
+   "at": "source.body",
+   "face": "none",
+   "strength_scales": false,
+   "seconds": 0.35
+  },
+  {
+   "row": "state_ward",
+   "moment": "impact",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_State_WardMudHit.NS_State_WardMudHit",
+   "at": "source.body",
+   "face": "none",
+   "tint": "mud",
+   "strength_scales": false,
+   "seconds": 0.65
+  },
+  {
+   "row": "state_ward",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Mender/NS_State_WardBreak.NS_State_WardBreak",
+   "at": "source.body",
+   "face": "none",
+   "strength_scales": false,
+   "seconds": 0.9
+  },
+  {
+   "row": "state_ward",
+   "moment": "release",
+   "system": "/Game/BrokenSky/VFX/Skills/Races/NS_State_WardMudBreak.NS_State_WardMudBreak",
+   "at": "source.body",
+   "face": "none",
+   "tint": "mud",
+   "strength_scales": false,
+   "seconds": 0.9
+  }
+ ]
+}

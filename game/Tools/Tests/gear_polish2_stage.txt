@@ -1,0 +1,36 @@
+# Pictures: Saved/Tests/gear_polish2_stage_*.png, each 0.15 s after a click (the old look, whole) and 1.6 s after (the new one).
+# Run: python Tools/run_batch.py --name p2stage --test gear_polish2_stage --zone --timeout 600 --keep "BSUIExpect|the stage|rror"
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_polish2_stage
+0.5 BSUIScale 1.0
+1.0 BSSaveWipe
+4.0 BSUIType Lantern
+4.4 BSUIKey Enter
+6.5 BSUIClick create.panel 0.5 0.4072
+8.5 BSUIExpect stagelooks 0
+# The Mender, a human man.
+9.0 BSUIClick create.panel 0.5 0.5783
+9.1 BSUIExpect stagewaiting yes
+9.15 shot gear_polish2_stage_01_mender_at_once
+10.6 shot gear_polish2_stage_02_mender
+# An orc woman.
+11.0 BSUIClick create.panel 0.575 0.246
+11.1 BSUIExpect stagewaiting yes
+11.15 shot gear_polish2_stage_03_orc_at_once
+12.6 shot gear_polish2_stage_04_orc
+# A light elf woman.
+13.0 BSUIClick create.panel 0.125 0.246
+14.6 shot gear_polish2_stage_05_light_elf
+# A dark elf man.
+15.0 BSUIClick create.panel 0.275 0.147
+16.6 shot gear_polish2_stage_06_dark_elf
+# A draconid man.
+17.0 BSUIClick create.panel 0.725 0.147
+18.6 shot gear_polish2_stage_07_draconid
+# A human woman.
+19.0 BSUIClick create.panel 0.425 0.246
+20.6 shot gear_polish2_stage_08_human
+21.0 BSUIExpect stagelooks 6
+21.1 BSUIExpect stagestreamed 6
+21.2 BSUIExpect stagewaiting no
+21.5 quit

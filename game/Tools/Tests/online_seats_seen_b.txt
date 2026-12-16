@@ -1,0 +1,76 @@
+# Online piece I (lane light, 12 Dec 2026): a hero on a seat, seen by every player. The SECOND client's script
+# (Vaenor): his window watches Saelis sit and stand in the Sixth Chair. What it is and how it runs:
+# online_seats_seen_a.txt. Each BSSeatExpectSeen waits up to its seconds for this machine to show Saelis so, then writes
+# yes, or NO as an error. -1.0: the lift Saelis's own machine gives his body on the chair (BSSeatExpectOwnLift there).
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+23.00 BSNetStartTogether 2
+23.30 BSNetWatch 1 420 110 155
+23.40 BSSeatRememberRest Saelis
+# ---- 1. Saelis sits: seen sitting down, on the chair's point and at its height
+# (looked at every frame: the clip of sitting down plays to its end, then the loop)
+23.50 BSSeatExpectSitDown Saelis 12
+26.00 BSSeatExpectSeen Saelis ob_sixth_chair down 10 -1.0
+31.00 BSNetStartTogether 2
+33.50 BSNetStartTogether 2
+# (the same moment as before piece I, for the picture of before: this window alone shows him standing at the chair)
+33.55 bs.OldWay.SeatsSeen 1
+33.80 BSSeatExpectSeen Saelis none stop 10
+34.50 BSNetStartTogether 2
+36.50 BSNetStartTogether 2
+36.55 bs.OldWay.SeatsSeen 0
+37.00 BSSeatExpectSeen Saelis ob_sixth_chair loop 10 -1.0
+39.00 BSNetStartTogether 2
+# ---- 2. he stands: seen rising, then on his feet
+39.60 BSSeatExpectClip Saelis SitSeatUp 12
+42.00 BSSeatExpectSeen Saelis none rise 10
+45.00 BSNetStartTogether 2
+47.50 BSNetStartTogether 2
+# ---- 3. put out of sight: Saelis's hero gone from this machine; brought back while he sits: seen seated at once
+47.60 BSNetWatch 0
+49.00 BSSeatExpectSeen Saelis gone none 15
+56.50 BSNetStartTogether 2
+67.00 BSNetStartTogether 2
+67.50 BSNetWatch 1 420 110 155
+68.00 BSSeatExpectSeen Saelis ob_sixth_chair loop 10 -1.0
+72.50 BSNetStartTogether 2
+75.00 BSNetStartTogether 2
+75.10 BSSeatExpectClip Saelis SitSeatUp 12
+77.00 BSSeatExpectSeen Saelis none rise 10
+# (his hero is a new one here since he came back: measured again, and the same as the first)
+77.50 BSSeatRememberRest Saelis
+80.00 BSNetStartTogether 2
+# ---- 4. a mount takes him off the seat: ended at once, and his body at its rest when he is off the horse
+# (he sits down 2.5 s from here: looked at every frame again)
+80.50 BSSeatExpectSitDown Saelis 15
+89.00 BSNetStartTogether 2
+89.50 BSSeatExpectSeen Saelis ob_sixth_chair down 10 -1.0
+91.00 BSNetStartTogether 2
+# (looked at every frame from before the mount)
+91.05 BSSeatExpectTaken Saelis seated 3
+92.00 BSSeatExpectSeen Saelis mounted stop 10
+96.00 BSNetStartTogether 2
+97.50 BSNetStartTogether 2
+101.00 BSNetStartTogether 2
+101.10 BSSeatExpectSeen Saelis none stop 10
+105.50 BSNetStartTogether 2
+# ---- 5. a mount while he is still sitting down: the showing ends, and no seat clip plays on him in the saddle, looked at
+#       every frame from the clip's start past the moment it would have gone over into the loop
+107.00 BSNetStartTogether 2
+107.10 BSSeatExpectClip Saelis SitSeatDown 12
+107.30 BSSeatExpectTaken Saelis sitting_down 3
+107.50 BSSeatExpectSeen Saelis mounted stop 10
+114.00 BSNetStartTogether 2
+118.00 BSNetStartTogether 2
+118.10 BSSeatExpectSeen Saelis none stop 10
+121.00 BSNetStartTogether 2
+# ---- 6. a fight begins while he is still sitting down: seen getting up, and on his feet after the fight
+123.00 BSNetStartTogether 2
+123.10 BSSeatExpectClip Saelis SitSeatDown 12
+123.30 BSSeatExpectClip Saelis SitSeatUp 12
+126.00 BSSeatExpectSeen Saelis none rise 10
+136.00 BSNetStartTogether 2
+136.10 BSSeatExpectSeen Saelis none rise 10
+139.00 BSNetStartTogether 2
+142.00 quit

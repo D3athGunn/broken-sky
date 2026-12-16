@@ -1,0 +1,68 @@
+# People, smoke test: Dawnglade's people are fitted onto the test floor. The hero comes up behind the Reeve and she
+# turns round to him; he talks to her three ways (a left click for the target frame, a right click, the F key),
+# walks away and gets a farewell; a trainer of another class says so; the herald cries, a vendor barks, two people
+# talk to each other, a vendor answers a purchase. About 62 seconds of game time. Pictures: Saved/Tests/npcs_smoke_*.png.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/npcs_smoke.txt -Width 1920 -Height 1080
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSAIChatLog 1
+1.2 BSNpcStart dawnglade
+# Ten metres in front of the Reeve: the square's people from her side.
+1.6 BSNpcGoto maera 1000
+1.8 BSAIZoom -2
+3.0 BSNpcStatus 1
+3.2 BSWhere
+3.4 shot npcs_smoke_01_square_from_10m
+# Nine metres behind her: her back. Then walk up: she turns round to him inside 4.2 m.
+4.4 BSNpcGoto maera -900
+5.6 shot npcs_smoke_02_maera_from_behind
+6.6 BSNpcWalkTo maera 260
+9.0 BSLook 70 -16
+10.2 BSNpcStatus 0
+10.4 BSWhere
+10.6 shot npcs_smoke_03_maera_turned_round
+# A left click on her: the target frame. A right click: the exchange, a greeting in the chat and as a bubble.
+11.6 BSNpcClick maera left
+12.4 BSUIState
+12.6 shot npcs_smoke_04_maera_target
+13.6 BSNpcClick maera right
+14.6 shot npcs_smoke_05_maera_greeting
+# Again at once: no second greeting. Escape ends it without a word.
+15.6 BSNpcKey
+16.2 BSNpcBye 0
+# The F key after a while: another greeting (none comes twice before the rest were said).
+22.8 BSNpcKey
+23.8 shot npcs_smoke_06_maera_second_greeting
+# Walk away backwards: she calls a farewell after him at 7 m.
+24.8 BSDrive -1 0 0 2.6
+28.0 BSNpcStatus 0
+28.2 shot npcs_smoke_07_farewell
+# Off the happy path: a right click on her from too far (the red line), a name nobody has.
+29.2 BSNpcClick maera right
+29.6 shot npcs_smoke_08_too_far
+30.4 BSNpcTalk nobody_of_that_name
+# The yard: a knight greets the knights' trainer and is sent away by the archers'.
+31.0 BSNpcClass cl_knight
+31.2 BSNpcGoto haathek 280
+31.4 BSLook 215 -16
+32.2 BSNpcTalk haathek
+33.4 shot npcs_smoke_09_own_trainer
+34.4 BSNpcGoto tirenne 280
+34.6 BSLook 5 -16
+35.4 BSNpcTalk tirenne
+36.6 shot npcs_smoke_10_other_trainer
+# The square: the herald cries, a vendor barks, two people talk to each other and turn to each other for it.
+38.0 BSNpcGoto bram 500
+38.2 BSLook 215 -16
+39.0 BSNpcSay bram cry
+40.2 shot npcs_smoke_11_cry
+41.5 BSNpcGoto ossenka 600
+41.7 BSLook 95 -16
+42.5 BSNpcSay ossenka bark
+43.0 BSNpcTalkScene tk_market_scales
+45.0 shot npcs_smoke_12_talk_line_1
+54.0 shot npcs_smoke_13_talk_line_3
+59.0 BSNpcReact purchase
+60.0 BSNpcStatus 0
+60.4 BSAIChatDump 0
+61.0 quit

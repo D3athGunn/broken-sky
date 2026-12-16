@@ -1,0 +1,25 @@
+# Online: a hero who stands still where another player's window finds no floor (lane online). The SECOND client of
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_hold -Headless
+# Its window finds no floor under the first client's hero (heard.proxy_held_no_floor: looks that found none while the
+# server had him standing), and never leaves him falling there (heard.proxy_held_left_falling). At 15 it moves him 150 cm
+# aside and 140 cm down by itself, falling, and must put him right (heard.proxy_held_mode_set and _put_right). Each count
+# is of the time since the BSNetSent before it.
+3.0 BSNetStartTogether 2
+3.5 BSNetWatch 1 700 160 26
+# (The two scripts meet again: the first client's hero is on the block now. o196c, 12 Dec 2026.)
+12.9 BSNetStartTogether 2
+14.0 BSNetSent hold_floor heard.proxy_held_no_floor_over=0 heard.proxy_held_left_falling=0
+15.0 BSNetShove 150 0 -140
+17.0 BSNetSent hold_shove heard.proxy_held_mode_set_over=0 heard.proxy_held_put_right_over=0 heard.proxy_held_left_falling=0
+21.5 BSNetSent hold_rest heard.proxy_held_mode_set=0 heard.proxy_held_put_right=0 heard.proxy_held_left_falling=0
+32.0 BSNetSent hold_off_end heard.proxy_held_left_falling=0
+40.0 BSNetSent hold_alone_floor heard.proxy_held_left_falling=0
+41.0 BSNetShove 150 0 -140
+43.0 BSNetSent hold_alone_shove heard.proxy_held_mode_set_over=0 heard.proxy_held_put_right_over=0 heard.proxy_held_left_falling=0
+# (From 47 to 57 this hero is 480 m away, and this window has no copy of the other; at 57 he comes back beside him, who
+# stands on a block this window does not have, and this window makes its copy of him anew: it gives the copy the
+# server's mode by itself, since the engine's tick does nothing for him while his floor is not known here. Exactly
+# once: only a copy that never had a way of moving is given one, so the count proves the copy is new.)
+46.5 BSNetSent hold_fresh_mark heard.proxy_held_left_falling=0
+62.0 BSNetSent hold_fresh_made heard.proxy_held_mode_made=1 heard.proxy_held_left_falling=0
+68.0 quit

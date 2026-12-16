@@ -1,0 +1,177 @@
+# demon-001 online: "the server runs all of it" (stage 1's rule). Two heroes join one server: this one (Saelis, a
+# Mage) and the second (Vaenor, a Knight, demon_online_b.txt). The FIRST client's script.
+#  1. The server puts Saelis before the Long Look's stone: "Press", F only asks (demon.press); the server checks him, puts
+#     its runes out for him alone and tells his client (one stone, its runes dark here). What a cheater could send: the
+#     Rimside's stone, 9 km off (refused, far), and the summoning from the stone (refused, not ready); he keeps one stone.
+#  2. His five stones set by a test's word to the server (demon.test: the other four lie kilometres apart; the rule is
+#     proven above); the summoning sent from the stone now (refused, far). The server puts both heroes at the forest
+#     pentagram; F in its middle: the screen goes dark, the loading screen, and the server puts him in the arena, the
+#     same place on all three machines; the demon kneels there as the server tells (picture). Vaenor's script waits
+#     for that phase, then he goes in too (put in the middle by this script).
+#  3. The server's dedicated clock: he rises half a second after the first hero's client says its screen is gone
+#     (demon.seen; no later than 8 s after the arrival), fights 9.5 s after that word and is his own 11.1 s after it
+#     (picture). Saelis
+#     casts at him: the server's fight. Then the server kills him by a test's word: both clients show his death; the
+#     choice's window opens for both (Vaenor chooses the necklace there); Saelis chooses his class's weapon, the Ashhorn
+#     Staff, and the server gives it (in his bag here).
+#  4. The way back opens: put in the middle, "Return", F: back at the forest pentagram (the same on all three
+#     machines). Then the server refuses him the pentagram (rewarded) and a second choice (nothing owed).
+#  5. The server's reach on the stone's bearing (demon-stones-001): refused 4.7 m before the face, taken 5.2 m out on its
+#     widest side and 4.3 m before the face.
+#  6. The server's copy of a moved stone (Hewnwood's, 2 m east): refused from where only its first spot would take it,
+#     taken from where only its new spot does.
+# Played by the FIRST client of Tools/Online/run_online.ps1, never by run_game.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test demon_online -Port 7793
+# What a pass needs: run_online.ps1's PASS (no error line in the three logs: every BSDemonExpect is a PASS, the
+# pictures there) and the BSNetSee lines the same on the three machines.
+2.0 EnableCheats
+3.0 BSNetWatch 0
+
+# ---- 1. The Long Look's stone: the server puts its runes out for him
+# (Saelis 2.3 m before its middle, Vaenor 3.9 m behind it to one side: both clear of the stone at three times its first
+# size, demon-stones-001.)
+21.0 BSNetPlace -63568 -38738 ground 14.4
+# (Vaenor beside him at the stone, so that both machines see Saelis there: 360 m off, at the pentagram, the server sent
+# Vaenor's client nothing of him. He goes to the pentagram as Saelis does.)
+21.2 BSNetPlaceOther -63117 -38364 ground 200
+28.0 BSNetSee at_the_longlook_stone who=Saelis x_over=-64200 x_under=-62800 y_over=-39400 y_under=-38000
+28.2 BSDemonExpect stones 0
+28.3 BSDemonExpect runes 1,0.99,1
+28.4 BSDemonExpect prompt Press
+28.6 BSNetShot demon_online_1_longlook_stone
+29.0 BSDemonUse
+31.0 BSDemonExpect stones 1
+31.2 BSDemonExpect prompt none
+# (The runes darken as his hand is on the stone, AN: up to a second after the press, then over 1.2 s.)
+31.45 BSDemonExpect runes 1,0,0.02
+31.5 BSNetAsk demon.press 1 n:demon_stone_rimside
+33.5 BSDemonExpect refused far
+33.6 BSDemonExpect stones 1
+33.8 BSNetAsk demon.summon 1
+35.8 BSDemonExpect refused notready
+35.9 BSDemonExpect arrivals 0
+
+# ---- 2. Five stones; the summoning refused from afar, then taken in the pentagram's middle
+36.5 BSDemonSet 31 0 0
+38.5 BSDemonExpect stones 5
+38.7 BSNetAsk demon.summon 1
+40.7 BSDemonExpect refused far
+40.8 BSDemonExpect arrivals 0
+41.0 BSNetPlace -81647 -8136 ground 300
+41.2 BSNetPlaceOther -81497 -7986 ground 300
+47.0 BSNetSee at_the_pentagram who=Saelis x_over=-82047 x_under=-81247 y_over=-8536 y_under=-7736
+47.2 BSDemonExpect prompt ???
+47.3 BSDemonExpect ready 1
+47.4 BSDemonExpect fires 5
+47.6 BSNetShot demon_online_2_pentagram
+48.0 BSDemonUse
+# (No "tripping 1" here: the online runner turns the loading screen off, and a local server's word comes within a
+# frame, so the trip is over before the next line. demon_fight.txt checks the trip with the loading screen.)
+48.5 BSDemonWait 1 0 60
+48.8 BSDemonExpect where arena
+48.9 BSDemonExpect inarena 1
+49.0 BSDemonExpect arrivals 1
+49.2 BSDemonExpect body 1
+# (The line of both heroes first, Vaenor still standing where he was put, and before the picture: taken 0.2 s after he
+# was put in the middle, this client's copy of him was still gliding there, 64 cm off the server's place with 60
+# allowed; taken after the picture, whose frame lasts 2.4 s, the line and his move left this client in one frame and
+# the clients wrote their lines after the move, 122 and 212 cm off.)
+49.22 BSNetSee in_the_arena who=Saelis x_over=-110000 x_under=-106000 y_over=-107000 y_under=-102000
+49.25 BSNetShot demon_online_3_arena_kneeling
+# (He rises half a second after this client's word that its screen is gone, 8 s after the arrival at the latest. The script
+# waits for it: a line at a fixed time passed only while the long frame of the picture above held it back.)
+50.0 BSDemonWaitPhase rising 8
+# (Vaenor in the middle only now: with 200 ms of delay the clients write the line above 0.34 s after it is asked for, and
+# he was moved 0.28 s after it.)
+50.6 BSNetPlaceOther -81647 -8136 ground 300
+
+# ---- 3. He rises on the server's clock; Saelis casts at him; the server kills him; the reward
+52.5 BSDemonExpect phase rising
+60.5 BSDemonExpect blade 1
+61.5 BSDemonExpect phase fighting
+61.7 BSCombatTargetNearest cr_demon 6000
+61.8 BSCombatFaceTarget
+62 BSCombatUse 1
+64.5 BSCombatUse 1
+65 BSNetShot demon_online_4_fight
+67 BSCombatUse 1
+69 BSDemonHealth 0
+69.6 BSDemonExpect phase dying
+# The floor fades from the server's moment of his death (demon-001-fix-2): the big pentagram over 3 s, the five small
+# ones 1 s later. No picture until it is over: a picture holds the game for a long frame, and the fade would go on
+# unseen meanwhile (the check allows no more than 0.5 s of it).
+74.2 BSDemonExpect floorfade 0,3,1,4
+74.3 BSNetShot demon_online_5_death
+75.5 BSDemonExpect choice 1
+75.6 BSDemonExpect owed 1
+75.8 BSNetShot demon_online_6_choice
+76 BSDemonChoose 0
+78 BSDemonExpect item it_ashhorn_staff,1
+78.1 BSDemonExpect rewarded 1
+78.2 BSDemonExpect owed 0
+78.3 BSDemonExpect choice 0
+78.5 BSDemonExpect phase gone
+78.6 BSDemonExpect portal 1
+78.7 BSDemonExpect floor 0
+
+# ---- 4. The way back; then the server refuses him
+79 BSNetPlace -107650 -106300 ground 100
+79.2 BSNetPlaceOther -107850 -106200 ground 100
+82 BSDemonExpect prompt Return
+82.2 BSNetShot demon_online_7_way_back
+82.5 BSDemonUse
+82.8 BSDemonWait 1 1 60
+83 BSDemonExpect where pentagram
+83.1 BSDemonExpect inarena 0
+83.2 BSDemonExpect returns 1
+83.3 BSNetSee back_at_the_pentagram who=Saelis x_over=-83847 x_under=-80847 y_over=-9498 y_under=-6398
+83.5 BSDemonExpect prompt none
+83.7 BSNetAsk demon.summon 1
+85.7 BSDemonExpect refused rewarded
+85.8 BSDemonExpect arrivals 1
+86 BSDemonChoose 1
+88 BSDemonExpect refused nothingowed
+88.1 BSDemonExpect item it_ashhorn_heart,0
+88.5 BSNetShot demon_online_8_back
+
+# ---- 5. The server's reach follows the stone's edge on the hero's bearing (demon-stones-001: the stones three times
+# bigger). His stones cleared by a test's word; the server takes a far client's press up to 1.5 m outside the stone's
+# reach, measured to its nearest edge: before the carved face the reach is 3.03 m, on the widest side (240 degrees from
+# the face) 3.88 m. Asked as a cheater could (demon.press), each after his own client has him where the server put him
+# (stand): 4.7 m before the face, refused (far: 1.67 m outside); 5.2 m out at 240 degrees, taken (1.32 m outside; no reach
+# the same on every side does both); cleared again, 4.3 m before the face, taken (the first stone's 2.6 + 1.5 m refused it).
+89.0 BSDemonSet 0 1 0
+90.0 BSNetPlace -63800 -38798 ground 14.4
+93.0 BSDemonExpect stones 0
+93.1 BSDemonExpect stand stone1,4.7,0,40
+93.2 BSNetAsk demon.press 1 n:demon_stone_longlook
+95.2 BSDemonExpect refused far,new
+95.3 BSDemonExpect stones 0
+95.5 BSNetPlace -63205 -38180 ground 254.4
+98.4 BSDemonExpect stand stone1,5.2,240,40
+98.5 BSNetAsk demon.press 1 n:demon_stone_longlook
+100.5 BSDemonExpect stones 1
+100.7 BSDemonSet 0 1 0
+101.5 BSNetPlace -63761 -38788 ground 14.4
+104.5 BSDemonExpect stones 0
+104.6 BSDemonExpect stand stone1,4.3,0,40
+104.7 BSNetAsk demon.press 1 n:demon_stone_longlook
+106.7 BSDemonExpect stones 1
+
+# ---- 6. The server's copy of a stone that moved (demon-stones-001: Hewnwood's, 2.0 m east of its first spot). 4.3 m
+# west of its first spot (6.3 m from where it stands now, on its face's side): refused, far, where the first spot would
+# have taken it; then 5.0 m east of where it stands (on its back's side, 7.0 m from the first spot): taken, where the
+# first spot would have refused it. (Each far move twice, 6 s apart: the second puts him on the ground streamed in by then.)
+107.0 BSDemonSet 0 1 0
+107.5 BSNetPlace -33926 3822 ground 0
+113.5 BSNetPlace -33926 3822 ground 0
+116.5 BSDemonExpect stones 0
+116.6 BSDemonExpect stand stone4,6.3,10.9,40
+116.7 BSNetAsk demon.press 1 n:demon_stone_hewnwood
+118.7 BSDemonExpect refused far,new
+118.8 BSDemonExpect stones 0
+119.0 BSNetPlace -32796 3822 ground 180
+122.0 BSDemonExpect stand stone4,5.0,190.9,40
+122.1 BSNetAsk demon.press 1 n:demon_stone_hewnwood
+124.1 BSDemonExpect stones 1
+125 quit

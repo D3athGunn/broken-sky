@@ -1,0 +1,23 @@
+# Run: python Tools/run_batch.py --name people_bodies --test gear_people_bodies --zone --timeout 300 --keep "BSNpcGoto|BSNpcStatus bodies|BSNpcStatus   npc_(corran|gate_guard|haathek|tirenne|zorna) |BSBodies:|FAULT|rror" --last 60
+# Read: Corran's line says mesh SK_ArcherHumanM (their own), the guard's SK_LightElfF (their own), Haathek's
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+8.00 BSNpcGoto npc_corran 260
+10.00 BSNpcStatus 0
+10.20 shot gear_people_bodies_1_corran
+11.00 BSNpcGoto npc_gate_guard 260
+13.00 BSNpcStatus 0
+13.20 shot gear_people_bodies_2_gate_guard
+14.00 BSNpcGoto npc_haathek 260
+16.00 BSNpcStatus 0
+16.20 shot gear_people_bodies_3_haathek
+17.00 BSNpcGoto npc_tirenne 260
+19.00 BSNpcStatus 0
+19.20 shot gear_people_bodies_4_tirenne
+20.00 BSNpcGoto npc_zorna 260
+22.00 BSNpcStatus 0
+22.20 shot gear_people_bodies_5_zorna
+23.00 BSAIPopulation
+23.50 BSAIGather
+27.00 BSBodies
+28.00 quit

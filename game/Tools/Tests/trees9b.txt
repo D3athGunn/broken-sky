@@ -1,0 +1,26 @@
+# Round 9B (the trees, 22 Nov 2026; lane flora, agents/reports/TREES.md): the frame rate and one still at three places
+# where trees fill the view, the hero standing, the camera level so that the crowns are whole. Run it BEFORE and AFTER
+# the import: python Tools/run_batch.py --name trees9b --test trees9b --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+# Pictures: Saved/Tests/trees9b_01_meadow.png, _02_lantern_wood.png, _03_riftway.png. About 70 s of game time.
+0.5 BSUIShow all 0
+# ---- 01 the open meadow (Sweetgrass Meadow, the player's eye's place 04): the lone trees and the groves
+2.50 BSCombatClear
+2.90 BSAITeleportXY -99000 38500
+3.50 BSLook -50.0 -3.0
+10.00 BSWhere
+10.30 shot trees9b_01_meadow
+11.00 BSPerf 6
+# ---- 02 Lantern Wood's path (the player's eye's place 07): the firs on both sides
+18.50 BSAITeleportXY 40375 -9725
+19.10 BSLook -27.1 4.0
+27.00 BSWhere
+27.30 shot trees9b_02_lantern_wood
+28.00 BSPerf 6
+# ---- 03 the Riftway past Sweetgrass Meadow (the player's eye's ride m1): the road's groups and the blossom stands
+35.50 BSAITeleportXY -108500 46625
+36.10 BSLook -14.0 -3.0
+44.00 BSWhere
+44.30 shot trees9b_03_riftway
+45.00 BSPerf 6
+52.50 BSWhere
+53.50 quit

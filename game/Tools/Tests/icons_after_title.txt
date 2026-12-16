@@ -1,0 +1,20 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_icons_after_title
+# hero-screen-001, part 2 (the rich quest and world icons): the after of build 3.1's ui_04, the first moment in
+# Dawnglade from New Hero with Hegga's "!" and the minimap, with build 3.1's own steps from the capture's run 'title'
+# (Tools/Capture/make_shots.py).
+#   python Tools/run_batch.py --name icons_after_title --test icons_after_title --size 1920x1080 --zone --timeout 240
+0.40 BSAIClear
+0.50 BSUIScale 1.0
+1.00 BSSaveWipe
+5.80 BSUIType Lantern
+6.40 BSUIKey Enter
+9.80 BSUIClick create.panel 0.5 0.4072
+11.30 BSUIClick create.panel 0.425 0.147
+12.30 BSUIClick create.panel 0.5 0.3831
+13.30 BSUIType Auven
+16.70 BSUIClick select.enter 0.5 0.5
+22.20 BSUIState
+22.60 shot icons_ui_04_entered_the_world__screen
+23.80 shot icons_ui_04_entered_the_world__later
+24.60 quit

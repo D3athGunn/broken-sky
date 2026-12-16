@@ -1,0 +1,30 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui_title_restart
+# armour-swap-001, the judge's read 3: the saved hero on the title of the game's start, game 2 of 2 (after
+# ui_title_restart_a, on its slot). Written by Tools/Heroes/make_title_tests.py: change that.
+# Run both, a then b (one window each, about 30 s): python Tools/run_batch.py --name ui_title_restart_a --test ui_title_restart_a
+#      --size 1920x1080 --timeout 300 --keep "new hero|BSSaveNow|BSBagUnequip|rror" --last 30; the same with _b
+#      (--keep "BSUIState: the body|behind the title|BSWornStatus|BSWornParts|BSUIClick|rror")
+# Then: python Tools/Heroes/make_title_tests.py --check-restart Saved/Rounds/ui_title_restart_a.log Saved/Rounds/ui_title_restart_b.log
+0.00 BSUIDebug 1
+0.10 BSUIScale 1.0
+0.60 BSUIType Lantern
+6.00 BSUIKey Enter
+# [start] the title of the game's start: Moda as her file says, her feet bare
+9.40 BSUIState
+10.40 BSWornStatus
+10.60 BSWornParts 3 3
+10.90 shot ui_title_restart_01_her_own_at_the_start
+# [made] New Hero: a hero being made stands there, the next set on show
+11.30 BSUIClick create.panel 0.5 0.4072
+12.30 BSUIClick create.panel 0.9 0.754
+12.80 BSUIState
+# [back] Back: her own again, as at the start
+13.00 BSUIClick select.back 0.5 0.5
+13.80 BSUIState
+14.00 BSWornStatus
+14.20 BSWornParts 3 3
+14.50 shot ui_title_restart_02_back_her_own
+14.90 BSSaveWipe
+15.10 BSSaveSlot none
+15.50 quit

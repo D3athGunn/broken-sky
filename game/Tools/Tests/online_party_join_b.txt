@@ -1,0 +1,21 @@
+# Online, piece Z: the SECOND client's script (Vaenor) of online_party_join (online_party_join_a.txt says what is tested). He
+# sees the two AI players of Saelis's party, and then has one of them in his own.
+2.0 EnableCheats
+2.2 BSUIDebug 1
+3.0 BSNetWatch 0
+20.0 BSNetPlace -138210 51300 ground 30
+31.0 BSNetStartTogether 3
+36.0 BSAINetParty units 2
+37.0 BSNetStartTogether 3
+37.8 BSAINetParty units 2 dead
+38.4 BSNetStartTogether 3
+41.0 BSNetStartTogether 3
+41.2 BSAINetParty units 0
+41.5 BSAINetParty again 1
+42.5 BSAINetParty in 1
+43.0 BSPartyExpect members 2
+43.2 BSPartyExpect leader Vaenor
+43.5 BSAINetParty units 1 again
+47.0 BSNetSent j_b_heard heard.party.bad_notice=0 party.invite=1
+48.0 BSNetStartTogether 3
+58.0 quit

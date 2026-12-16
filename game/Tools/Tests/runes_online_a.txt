@@ -1,0 +1,66 @@
+# runes-001 online: "the server gives and times the blessing" (stage 1's rule). Two heroes join one server. The server
+# puts this one (Saelis) before the rune stone in the meadow east of Stag Rise; F on his client only asks (the request
+# runes.touch); the server checks him, gives the blessing of Vigour, times it, and tells his client; the other client
+# sees the stone flare. Then what a cheater could send: the same stone again at once (it rests for him), a stone across
+# the zone (too far), a request without a stone sent three times; the server refuses each (five refusals in all) and he
+# keeps his one blessing. Meanwhile the second hero, put beside him at the same stone, touches it while it rests for
+# Saelis: the rest is each hero's own, so the server blesses him too, the stone flares here a second time, and F again
+# here is still refused (the stone rests for each hero who touched it, not only for the last). Struck
+# dead by the server, Saelis keeps his blessing. The server's own time is sped up 700 s: the blessings end there, and
+# the clients are told. (The two scripts do not keep time with each other: the second waits until this one's touch has
+# flared there before it touches, and this one waits at 37.95 s until the second's touch has flared here before F again,
+# with BSRuneWaitFlares.)
+# Played by the FIRST client of Tools/Online/run_online.ps1, never by run_game.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test runes_online -Port 7787
+# What a pass needs: run_online.ps1's PASS (no error line in the three logs: every BSRuneExpect is a PASS, the pictures
+# there) and the BSNetSee lines the same on the three machines.
+2.0 EnableCheats
+3.0 BSNetWatch 0
+21.0 BSNetPlace -26278 -3521 ground -107
+21.2 BSNetPlaceOther -26442 -3528 ground -67
+22.0 BSNetWatchOther 2 620 150 50
+27.0 BSNetSee at_the_stone who=Saelis x_over=-26700 x_under=-25900 y_over=-3900 y_under=-3100
+27.2 BSRuneExpect prompt 1
+27.4 BSRuneExpect count 0
+27.6 BSLook 25 -8
+28.0 BSNetShot runes_online_1_at_the_stone
+28.5 BSNpcKey
+# (The stone flares as his hand is on it, AN: up to about 0.9 s after the press.)
+29.8 BSRuneExpect glow rune_stag_meadow,1
+30.0 BSRuneExpect count 1
+30.1 BSRuneExpect has vigour
+30.2 BSRuneExpect left vigour,590,600
+30.3 BSRuneExpect effect vigour
+30.4 BSRuneExpect row 1
+30.6 BSNetShot runes_online_2_blessed
+# ---- what a cheater could send: the server refuses each
+31.5 BSNpcKey
+33.0 BSRuneExpect refused resting,1
+33.2 BSRuneExpect count 1
+33.5 BSRuneTouch rune_east_wood
+35.0 BSRuneExpect refused far,2
+35.2 BSRuneExpect count 1
+35.5 BSNetAsk runes.touch 3
+37.5 BSRuneExpect refused nostone,5
+37.7 BSRuneExpect count 1
+37.9 BSRuneExpect left vigour,580,600
+# (the second hero's touch is seen here first, its flare the second, so that a server that remembered only the last
+# toucher could not pass: the stone still rests for this one after the other's touch, a new refusal; the judge's third read)
+37.95 BSRuneWaitFlares 2 20
+38.0 BSRuneExpect flares 2
+38.1 BSNpcKey
+38.6 BSRuneExpect refused resting,6
+# ---- death keeps it
+38.9 BSNetHurt self 100000
+41.0 BSRuneExpect dead 1
+41.2 BSRuneExpect count 1
+41.4 BSNetShot runes_online_3_dead_still_blessed
+41.6 BSRuneExpect flares 2
+# (still two: the refused touch flared nothing)
+# ---- the server's time runs out
+42.0 BSRuneSkip 700
+44.5 BSRuneExpect count 0
+44.7 BSRuneExpect row 0
+45.0 BSNetShot runes_online_4_ended
+45.5 BSNetRequests end
+47.0 quit

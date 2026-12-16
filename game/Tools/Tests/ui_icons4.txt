@@ -1,0 +1,40 @@
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+1.0 BSCombatClass cl_knight
+1.1 BSCombatLevel 3
+1.3 BSBagGive it_rimcutter_chisel 1
+1.4 BSBagGive it_lizard_tail 3
+1.5 BSBagGive it_cragbacks_runestone 1
+1.6 BSBagGive it_stolen_runestone 2
+1.7 BSBagGive it_driftstone_core 4
+1.8 BSBagGive it_sky_shard 1
+1.9 BSBagGive it_wyrmling_scale 2
+2.0 BSBagGive it_whetstone 1
+2.2 BSUIWindow bag 1
+3.0 BSUIExpect has.it_rimcutter_chisel 1
+3.0 BSUIExpect has.it_lizard_tail 3
+3.0 BSUIExpect has.it_cragbacks_runestone 1
+3.0 BSUIExpect has.it_stolen_runestone 2
+3.0 BSUIExpect has.it_driftstone_core 4
+3.05 BSUIExpect toastclear yes
+3.1 BSUIState
+3.3 shot ui_icons4_1_bag
+# Row 1, left to right: the chisel, the tail, Cragback's Runestone, the Stolen Runestone, the core.
+4.2 BSUIHover bag 0.150 0.272
+5.2 BSUIState
+5.4 shot ui_icons4_2_chisel
+5.6 BSUIHover bag 0.325 0.272
+6.6 BSUIState
+6.8 shot ui_icons4_3_tail
+7.0 BSUIHover bag 0.850 0.272
+8.0 BSUIState
+8.2 shot ui_icons4_4_core
+8.4 BSUIHover bag 0.500 0.272
+9.4 BSUIState
+9.6 shot ui_icons4_5_cragback
+9.8 BSUIHover bag 0.675 0.272
+10.8 BSUIState
+11.0 shot ui_icons4_6_stolen
+11.2 BSUIHover off
+11.6 BSUIKey Escape
+12.0 quit

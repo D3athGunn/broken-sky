@@ -1,0 +1,95 @@
+# Kestrel Watch's stair (round 6): walked from the ground to the brazier's deck, then jumped at and dropped from.
+# Written by Tools/Village/make_test_r5.py from Tools/Village/dawnglade_layout.json ('tower').
+# A. THE WALK. The Rimcutters' camp at the tower's foot is cleared for this test only (BSCombatClear at 1.6 and 2.6 s,
+#   as quests_zone_beacon_path.txt's part A); the quest's camp is unchanged. The hero runs leg by leg to each turn
+#   (BSQuestWalkXY: a player's key held towards the point; the clock waits for him; 'yes' or an Error 'NO').
+#   PASS: 11 lines 'BSQuestWalkXY: yes'; every BSWhere falling=0; legs 1 to 8 each higher than the one before;
+#   legs 9 to 11 z = 7770 to 7810 (the landing, the gangway, the deck: ground 6500 + 1196 + 94).
+# B. TWO JUMPS against the rails (the rails' collision stands 1.4 m over the walk; a jump lifts the feet 1.02 m):
+#   J1 at the gangway's outer end, running at its end rail: BSWhere z = 7770 to 7810, falling=0.
+#   J2 at the turn between flights 4 and 5, running outwards at the outer rail: BSWhere z within 40 of the value
+#   in its comment, falling=0.
+# C. FOUR DROPS from 1 m over the walk, just outside a rail: each BSWhere z = 6579 to 6609 (the crag's
+#   top, 65.0 m, + 94), falling=0, within 2 m of where he was let go. A z far under that is a fall through the world.
+# Run: python Tools/run_batch.py --name village_stair --test zone_village_stair --zone --timeout 400 --keep "^BSWhere|BSQuestWalkXY|BSTest"
+0.5   BSUIScale 1.0
+1.0   BSCombatLog 1
+1.6   BSCombatClear
+2.6   BSCombatClear
+3.0   BSTeleport 1316 22686 6790 20
+5.0   BSLook 20 -12
+5.6   BSWhere
+# leg 1: to x=1904 y=22901, the stair 128 cm over the tower's foot there (BSWhere z about 6729)
+6.0   BSQuestWalkXY 1904 22901 40 12
+18.5  BSWhere
+# leg 2: to x=2141 y=23187, the stair 280 cm over the tower's foot there (BSWhere z about 6881)
+18.9  BSQuestWalkXY 2141 23187 40 12
+31.4  BSWhere
+31.6  shot zone_village_stair_02_after_leg_2
+# leg 3: to x=2202 y=23549, the stair 433 cm over the tower's foot there (BSWhere z about 7034)
+32.1  BSQuestWalkXY 2202 23549 40 12
+44.6  BSWhere
+# leg 4: to x=2076 y=23889, the stair 586 cm over the tower's foot there (BSWhere z about 7187)
+45.0  BSQuestWalkXY 2076 23889 40 12
+57.5  BSWhere
+# leg 5: to x=1801 y=24116, the stair 738 cm over the tower's foot there (BSWhere z about 7339)
+57.9  BSQuestWalkXY 1801 24116 40 12
+70.4  BSWhere
+70.6  shot zone_village_stair_05_after_leg_5
+# leg 6: to x=1453 y=24175, the stair 891 cm over the tower's foot there (BSWhere z about 7492)
+71.1  BSQuestWalkXY 1453 24175 40 12
+83.6  BSWhere
+# leg 7: to x=1127 y=24053, the stair 1043 cm over the tower's foot there (BSWhere z about 7644)
+84.0  BSQuestWalkXY 1127 24053 40 12
+96.5  BSWhere
+# leg 8: to x=907 y=23789, the stair 1196 cm over the tower's foot there (BSWhere z about 7797)
+96.9  BSQuestWalkXY 907 23789 40 12
+109.4 BSWhere
+109.6 shot zone_village_stair_08_after_leg_8
+# leg 9: to x=834 y=23415, the stair 1196 cm over the tower's foot there (BSWhere z about 7790)
+110.1 BSQuestWalkXY 834 23415 40 12
+122.6 BSWhere
+122.8 shot zone_village_stair_09_after_leg_9
+# leg 10: to x=1141 y=23475, the stair 1196 cm over the tower's foot there (BSWhere z about 7790)
+123.3 BSQuestWalkXY 1141 23475 40 12
+135.8 BSWhere
+# leg 11: to x=1340 y=23489, the stair 1196 cm over the tower's foot there (BSWhere z about 7790)
+136.2 BSQuestWalkXY 1340 23489 40 12
+148.7 BSWhere
+148.9 shot zone_village_stair_11_after_leg_11
+149.4 BSQuestRound stair_jumps
+# J1: on the gangway 0.45 m from its end rail, running at it and jumping
+149.9 BSTeleport 812 23452 7820 -176
+151.5 BSLook -176 -10
+151.9 BSDrive 1 0 0 1.2
+152.2 BSJump
+154.1 BSWhere
+154.3 shot zone_village_stair_12_jump_at_the_gangways_end
+# J2: at the turn between flights 4 and 5 (BSWhere z about 7186), running outwards at the outer rail and jumping
+154.9 BSTeleport 2076 23889 7216 34
+156.5 BSLook 34 -10
+156.9 BSDrive 1 0 0 1.0
+157.2 BSJump
+159.1 BSWhere
+159.3 shot zone_village_stair_13_jump_at_a_turns_rail
+# drop_beside_the_gangway: let go 1 m over the walk there, outside the rail: he must land on the crag (z 6579 to 6609)
+159.9 BSTeleport 862 23310 7890 -163
+160.1 BSLook 17 -20
+163.5 BSWhere
+163.7 shot zone_village_stair_14_drop_beside_the_gangway
+# drop_beyond_the_gangways_end: let go 1 m over the walk there, outside the rail: he must land on the crag (z 6579 to 6609)
+164.2 BSTeleport 682 23443 7890 -176
+164.4 BSLook 4 -20
+167.8 BSWhere
+168.0 shot zone_village_stair_15_drop_beyond_the_gangways_end
+# drop_beside_the_landing: let go 1 m over the walk there, outside the rail: he must land on the crag (z 6579 to 6609)
+168.5 BSTeleport 742 23647 7890 169
+168.7 BSLook 349 -20
+172.1 BSWhere
+172.3 shot zone_village_stair_16_drop_beside_the_landing
+# drop_beside_flight_5: let go 1 m over the walk there, outside the rail: he must land on the crag (z 6579 to 6609)
+172.8 BSTeleport 2027 24104 7356 49
+173.0 BSLook 229 -20
+176.4 BSWhere
+176.6 shot zone_village_stair_17_drop_beside_flight_5
+177.6 quit

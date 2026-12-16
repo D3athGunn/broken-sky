@@ -1,0 +1,39 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui_zone_title
+6.0 BSUIScale 1.0
+6.1 BSUIDebug 1
+6.4 BSSaveWipe
+7.4 BSUIState
+7.5 BSUIExpect titlebody new
+7.55 BSUIExpect facescamera no
+7.6 shot ui_zone_title_1_01_nobody_saved
+# Build 3.1: the title opens on the login; Enter logs in (any name will do), then the hero list's buttons.
+7.8 BSUIKey Enter
+8.4 BSUIClick create.panel 0.5 0.4072
+9.2 BSUIClick create.panel 0.275 0.147
+9.6 BSUIClick create.panel 0.5 0.6434
+10.0 BSUIType Vaenor
+10.8 BSUIClick select.enter 0.5 0.5
+13.0 BSUIState
+13.1 BSUIExpect onland yes
+13.2 shot ui_zone_title_1_02_in_the_world
+14.0 BSUITitle 1
+15.0 BSUIState
+15.1 BSUIExpect titlebody saved
+15.2 BSUIExpect body dark_elf_man_cl_skirmisher
+15.4 shot ui_zone_title_1_03_the_saved_hero_behind_the_title
+16.2 BSUIClick create.panel 0.5 0.4072
+17.0 BSUIClick create.panel 0.575 0.147
+17.6 BSUIExpect titlebody new
+17.7 BSUIExpect body orc_man_cl_skirmisher
+# The one being made faces the camera, and nobody at the gate stands between them (21 Nov).
+17.75 BSUIExpect facescamera yes
+17.8 BSUIExpect between 0
+17.85 BSUIState
+17.9 shot ui_zone_title_1_04_another_being_made
+18.7 BSUIClick select.back 0.5 0.5
+19.5 BSUIState
+19.6 BSUIExpect titlebody saved
+19.7 BSUIExpect body dark_elf_man_cl_skirmisher
+19.75 BSUIExpect facescamera no
+20.2 quit

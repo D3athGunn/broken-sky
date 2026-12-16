@@ -1,0 +1,22 @@
+# Read: "Glide ended: ... landed", the effects' "comes down at ... cm/s on grass" line and what it made, the pictures.
+1.0 BSVfxLog 1
+1.2 BSGlideLog 1
+2.0 BSGlideGrant 1
+3.0 BSTeleport -103000 36250 4300 0
+3.05 BSLook 0 -24
+3.3 BSGlideBegin
+3.5 BSGlideTo -97000 36250 2530
+3.6 BSVfxWorld 1
+6.0 BSGlideStatus
+7.4 BSGlideEnd
+8.1 shot vfx_glide_01_landing_1
+8.4 shot vfx_glide_01_landing_2
+8.7 shot vfx_glide_01_landing_3
+9.0 shot vfx_glide_01_landing_4
+9.3 shot vfx_glide_01_landing_5
+9.8 shot vfx_glide_01_landing_6
+12.0 BSGlideStatus
+12.2 BSGlideExpect ended closed
+12.4 BSVfxWorld
+12.6 BSGlideLog 0
+13.0 quit

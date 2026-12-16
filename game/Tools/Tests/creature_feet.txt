@@ -1,0 +1,440 @@
+# Read: 'BSFeetLow <kind> rest' (cm over the floor per quarter), 'BSFeetTrack' (the walk's least and most),
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+# cr_furrow_boar: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+1.30 BSTeleport 0 -2500 110 0
+1.60 BSCombatSpawn cr_furrow_boar 4000 0
+4.10 BSFeetStance cr_furrow_boar Idle
+4.20 BSFeetWatch cr_furrow_boar 168 90 3.4 0
+5.70 BSFeetLow cr_furrow_boar rest
+5.80 shot feet_01_cr_furrow_boar_1_rest_left
+6.30 BSFeetWatch cr_furrow_boar 92 90 3.4 56
+6.80 shot feet_01_cr_furrow_boar_2_rest_fore
+7.30 BSFeetWatch cr_furrow_boar 92 90 3.4 -56
+7.80 shot feet_01_cr_furrow_boar_3_rest_hind
+8.30 BSFeetWatch cr_furrow_boar 168 270 3.4 0
+8.80 shot feet_01_cr_furrow_boar_4_rest_right
+9.30 BSFeetStance cr_furrow_boar Graze
+9.40 BSFeetWatch cr_furrow_boar 168 90 3.4 0
+11.60 BSFeetLow cr_furrow_boar graze
+11.70 shot feet_01_cr_furrow_boar_5_graze_left
+12.20 BSCombatFollow cr_furrow_boar 1
+12.30 BSTeleport 3500 -2500 110 180
+12.40 BSFeetWatch cr_furrow_boar 168 90 3.4 0
+12.50 BSFeetTrack cr_furrow_boar 4
+12.60 BSDrive 0.3 0 0 5
+14.20 shot feet_01_cr_furrow_boar_6_walk_a
+14.70 BSFeetLow cr_furrow_boar walk
+14.80 shot feet_01_cr_furrow_boar_7_walk_b
+17.40 BSStop
+17.50 BSCombatFollow cr_furrow_boar 0
+17.60 BSFeetWatchOff
+17.70 BSCombatClear
+# cr_furrowling: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+18.30 BSTeleport 0 -2500 110 0
+18.60 BSCombatSpawn cr_furrowling 4000 0
+21.10 BSFeetStance cr_furrowling Idle
+21.20 BSFeetWatch cr_furrowling 90 90 1.8 0
+22.70 BSFeetLow cr_furrowling rest
+22.80 shot feet_02_cr_furrowling_1_rest_left
+23.30 BSFeetWatch cr_furrowling 50 90 1.8 30
+23.80 shot feet_02_cr_furrowling_2_rest_fore
+24.30 BSFeetWatch cr_furrowling 50 90 1.8 -30
+24.80 shot feet_02_cr_furrowling_3_rest_hind
+25.30 BSFeetWatch cr_furrowling 90 270 1.8 0
+25.80 shot feet_02_cr_furrowling_4_rest_right
+26.30 BSFeetStance cr_furrowling Graze
+26.40 BSFeetWatch cr_furrowling 90 90 1.8 0
+28.60 BSFeetLow cr_furrowling graze
+28.70 shot feet_02_cr_furrowling_5_graze_left
+29.20 BSCombatFollow cr_furrowling 1
+29.30 BSTeleport 3500 -2500 110 180
+29.40 BSFeetWatch cr_furrowling 90 90 1.8 0
+29.50 BSFeetTrack cr_furrowling 4
+29.60 BSDrive 0.3 0 0 5
+31.20 shot feet_02_cr_furrowling_6_walk_a
+31.70 BSFeetLow cr_furrowling walk
+31.80 shot feet_02_cr_furrowling_7_walk_b
+34.40 BSStop
+34.50 BSCombatFollow cr_furrowling 0
+34.60 BSFeetWatchOff
+34.70 BSCombatClear
+# cr_grandmother_tusk: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+35.30 BSTeleport 0 -2500 110 0
+35.60 BSCombatSpawn cr_grandmother_tusk 4000 0
+38.10 BSFeetStance cr_grandmother_tusk Idle
+38.20 BSFeetWatch cr_grandmother_tusk 210 90 4.2 0
+39.70 BSFeetLow cr_grandmother_tusk rest
+39.80 shot feet_03_cr_grandmother_tusk_1_rest_left
+40.30 BSFeetWatch cr_grandmother_tusk 116 90 4.2 70
+40.80 shot feet_03_cr_grandmother_tusk_2_rest_fore
+41.30 BSFeetWatch cr_grandmother_tusk 116 90 4.2 -70
+41.80 shot feet_03_cr_grandmother_tusk_3_rest_hind
+42.30 BSFeetWatch cr_grandmother_tusk 210 270 4.2 0
+42.80 shot feet_03_cr_grandmother_tusk_4_rest_right
+43.30 BSFeetStance cr_grandmother_tusk Graze
+43.40 BSFeetWatch cr_grandmother_tusk 210 90 4.2 0
+45.60 BSFeetLow cr_grandmother_tusk graze
+45.70 shot feet_03_cr_grandmother_tusk_5_graze_left
+46.20 BSCombatFollow cr_grandmother_tusk 1
+46.30 BSTeleport 3500 -2500 110 180
+46.40 BSFeetWatch cr_grandmother_tusk 210 90 4.2 0
+46.50 BSFeetTrack cr_grandmother_tusk 4
+46.60 BSDrive 0.3 0 0 5
+48.20 shot feet_03_cr_grandmother_tusk_6_walk_a
+48.70 BSFeetLow cr_grandmother_tusk walk
+48.80 shot feet_03_cr_grandmother_tusk_7_walk_b
+51.40 BSStop
+51.50 BSCombatFollow cr_grandmother_tusk 0
+51.60 BSFeetWatchOff
+51.70 BSCombatClear
+# cr_glade_sheep: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+52.30 BSTeleport 0 -2500 110 0
+52.60 BSCombatSpawn cr_glade_sheep 4000 0
+55.10 BSFeetStance cr_glade_sheep Idle
+55.20 BSFeetWatch cr_glade_sheep 126 90 2.5 0
+56.70 BSFeetLow cr_glade_sheep rest
+56.80 shot feet_04_cr_glade_sheep_1_rest_left
+57.30 BSFeetWatch cr_glade_sheep 69 90 2.5 42
+57.80 shot feet_04_cr_glade_sheep_2_rest_fore
+58.30 BSFeetWatch cr_glade_sheep 69 90 2.5 -42
+58.80 shot feet_04_cr_glade_sheep_3_rest_hind
+59.30 BSFeetWatch cr_glade_sheep 126 270 2.5 0
+59.80 shot feet_04_cr_glade_sheep_4_rest_right
+60.30 BSFeetStance cr_glade_sheep Graze
+60.40 BSFeetWatch cr_glade_sheep 126 90 2.5 0
+62.60 BSFeetLow cr_glade_sheep graze
+62.70 shot feet_04_cr_glade_sheep_5_graze_left
+63.20 BSCombatFollow cr_glade_sheep 1
+63.30 BSTeleport 3500 -2500 110 180
+63.40 BSFeetWatch cr_glade_sheep 126 90 2.5 0
+63.50 BSFeetTrack cr_glade_sheep 4
+63.60 BSDrive 0.3 0 0 5
+65.20 shot feet_04_cr_glade_sheep_6_walk_a
+65.70 BSFeetLow cr_glade_sheep walk
+65.80 shot feet_04_cr_glade_sheep_7_walk_b
+68.40 BSStop
+68.50 BSCombatFollow cr_glade_sheep 0
+68.60 BSFeetWatchOff
+68.70 BSCombatClear
+# cr_lost_lamb: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+69.30 BSTeleport 0 -2500 110 0
+69.60 BSCombatSpawn cr_lost_lamb 4000 0
+72.10 BSFeetStance cr_lost_lamb Idle
+72.20 BSFeetWatch cr_lost_lamb 78 90 1.6 0
+73.70 BSFeetLow cr_lost_lamb rest
+73.80 shot feet_05_cr_lost_lamb_1_rest_left
+74.30 BSFeetWatch cr_lost_lamb 43 90 1.6 26
+74.80 shot feet_05_cr_lost_lamb_2_rest_fore
+75.30 BSFeetWatch cr_lost_lamb 43 90 1.6 -26
+75.80 shot feet_05_cr_lost_lamb_3_rest_hind
+76.30 BSFeetWatch cr_lost_lamb 78 270 1.6 0
+76.80 shot feet_05_cr_lost_lamb_4_rest_right
+77.30 BSFeetStance cr_lost_lamb Graze
+77.40 BSFeetWatch cr_lost_lamb 78 90 1.6 0
+79.60 BSFeetLow cr_lost_lamb graze
+79.70 shot feet_05_cr_lost_lamb_5_graze_left
+80.20 BSCombatFollow cr_lost_lamb 1
+80.30 BSTeleport 3500 -2500 110 180
+80.40 BSFeetWatch cr_lost_lamb 78 90 1.6 0
+80.50 BSFeetTrack cr_lost_lamb 4
+80.60 BSDrive 0.3 0 0 5
+82.20 shot feet_05_cr_lost_lamb_6_walk_a
+82.70 BSFeetLow cr_lost_lamb walk
+82.80 shot feet_05_cr_lost_lamb_7_walk_b
+85.40 BSStop
+85.50 BSCombatFollow cr_lost_lamb 0
+85.60 BSFeetWatchOff
+85.70 BSCombatClear
+# cr_meadow_horse: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+86.30 BSTeleport 0 -2500 110 0
+86.60 BSCombatSpawn cr_meadow_horse 4000 0
+89.10 BSFeetStance cr_meadow_horse Idle
+89.20 BSFeetWatch cr_meadow_horse 264 90 5.3 0
+90.70 BSFeetLow cr_meadow_horse rest
+90.80 shot feet_06_cr_meadow_horse_1_rest_left
+91.30 BSFeetWatch cr_meadow_horse 145 90 5.3 88
+91.80 shot feet_06_cr_meadow_horse_2_rest_fore
+92.30 BSFeetWatch cr_meadow_horse 145 90 5.3 -88
+92.80 shot feet_06_cr_meadow_horse_3_rest_hind
+93.30 BSFeetWatch cr_meadow_horse 264 270 5.3 0
+93.80 shot feet_06_cr_meadow_horse_4_rest_right
+94.30 BSFeetStance cr_meadow_horse Graze
+94.40 BSFeetWatch cr_meadow_horse 264 90 5.3 0
+96.60 BSFeetLow cr_meadow_horse graze
+96.70 shot feet_06_cr_meadow_horse_5_graze_left
+97.20 BSCombatFollow cr_meadow_horse 1
+97.30 BSTeleport 3500 -2500 110 180
+97.40 BSFeetWatch cr_meadow_horse 264 90 5.3 0
+97.50 BSFeetTrack cr_meadow_horse 4
+97.60 BSDrive 0.3 0 0 5
+99.20 shot feet_06_cr_meadow_horse_6_walk_a
+99.70 BSFeetLow cr_meadow_horse walk
+99.80 shot feet_06_cr_meadow_horse_7_walk_b
+102.40 BSStop
+102.50 BSCombatFollow cr_meadow_horse 0
+102.60 BSFeetWatchOff
+102.70 BSCombatClear
+# cr_dapple_stag: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+103.30 BSTeleport 0 -2500 110 0
+103.60 BSCombatSpawn cr_dapple_stag 4000 0
+106.10 BSFeetStance cr_dapple_stag Idle
+106.20 BSFeetWatch cr_dapple_stag 288 90 5.8 0
+107.70 BSFeetLow cr_dapple_stag rest
+107.80 shot feet_07_cr_dapple_stag_1_rest_left
+108.30 BSFeetWatch cr_dapple_stag 158 90 5.8 96
+108.80 shot feet_07_cr_dapple_stag_2_rest_fore
+109.30 BSFeetWatch cr_dapple_stag 158 90 5.8 -96
+109.80 shot feet_07_cr_dapple_stag_3_rest_hind
+110.30 BSFeetWatch cr_dapple_stag 288 270 5.8 0
+110.80 shot feet_07_cr_dapple_stag_4_rest_right
+111.30 BSFeetStance cr_dapple_stag Graze
+111.40 BSFeetWatch cr_dapple_stag 288 90 5.8 0
+113.60 BSFeetLow cr_dapple_stag graze
+113.70 shot feet_07_cr_dapple_stag_5_graze_left
+114.20 BSCombatFollow cr_dapple_stag 1
+114.30 BSTeleport 3500 -2500 110 180
+114.40 BSFeetWatch cr_dapple_stag 288 90 5.8 0
+114.50 BSFeetTrack cr_dapple_stag 4
+114.60 BSDrive 0.3 0 0 5
+116.20 shot feet_07_cr_dapple_stag_6_walk_a
+116.70 BSFeetLow cr_dapple_stag walk
+116.80 shot feet_07_cr_dapple_stag_7_walk_b
+119.40 BSStop
+119.50 BSCombatFollow cr_dapple_stag 0
+119.60 BSFeetWatchOff
+119.70 BSCombatClear
+# cr_pale_hind: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+120.30 BSTeleport 0 -2500 110 0
+120.60 BSCombatSpawn cr_pale_hind 4000 0
+123.10 BSFeetStance cr_pale_hind Idle
+123.20 BSFeetWatch cr_pale_hind 204 90 4.1 0
+124.70 BSFeetLow cr_pale_hind rest
+124.80 shot feet_08_cr_pale_hind_1_rest_left
+125.30 BSFeetWatch cr_pale_hind 112 90 4.1 68
+125.80 shot feet_08_cr_pale_hind_2_rest_fore
+126.30 BSFeetWatch cr_pale_hind 112 90 4.1 -68
+126.80 shot feet_08_cr_pale_hind_3_rest_hind
+127.30 BSFeetWatch cr_pale_hind 204 270 4.1 0
+127.80 shot feet_08_cr_pale_hind_4_rest_right
+128.30 BSFeetStance cr_pale_hind Graze
+128.40 BSFeetWatch cr_pale_hind 204 90 4.1 0
+130.60 BSFeetLow cr_pale_hind graze
+130.70 shot feet_08_cr_pale_hind_5_graze_left
+131.20 BSCombatFollow cr_pale_hind 1
+131.30 BSTeleport 3500 -2500 110 180
+131.40 BSFeetWatch cr_pale_hind 204 90 4.1 0
+131.50 BSFeetTrack cr_pale_hind 4
+131.60 BSDrive 0.3 0 0 5
+133.20 shot feet_08_cr_pale_hind_6_walk_a
+133.70 BSFeetLow cr_pale_hind walk
+133.80 shot feet_08_cr_pale_hind_7_walk_b
+136.40 BSStop
+136.50 BSCombatFollow cr_pale_hind 0
+136.60 BSFeetWatchOff
+136.70 BSCombatClear
+# cr_wild_white_stag: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+137.30 BSTeleport 0 -2500 110 0
+137.60 BSCombatSpawn cr_wild_white_stag 4000 0
+140.10 BSFeetStance cr_wild_white_stag Idle
+140.20 BSFeetWatch cr_wild_white_stag 288 90 5.8 0
+141.70 BSFeetLow cr_wild_white_stag rest
+141.80 shot feet_09_cr_wild_white_stag_1_rest_left
+142.30 BSFeetWatch cr_wild_white_stag 158 90 5.8 96
+142.80 shot feet_09_cr_wild_white_stag_2_rest_fore
+143.30 BSFeetWatch cr_wild_white_stag 158 90 5.8 -96
+143.80 shot feet_09_cr_wild_white_stag_3_rest_hind
+144.30 BSFeetWatch cr_wild_white_stag 288 270 5.8 0
+144.80 shot feet_09_cr_wild_white_stag_4_rest_right
+145.30 BSFeetStance cr_wild_white_stag Graze
+145.40 BSFeetWatch cr_wild_white_stag 288 90 5.8 0
+147.60 BSFeetLow cr_wild_white_stag graze
+147.70 shot feet_09_cr_wild_white_stag_5_graze_left
+148.20 BSCombatFollow cr_wild_white_stag 1
+148.30 BSTeleport 3500 -2500 110 180
+148.40 BSFeetWatch cr_wild_white_stag 288 90 5.8 0
+148.50 BSFeetTrack cr_wild_white_stag 4
+148.60 BSDrive 0.3 0 0 5
+150.20 shot feet_09_cr_wild_white_stag_6_walk_a
+150.70 BSFeetLow cr_wild_white_stag walk
+150.80 shot feet_09_cr_wild_white_stag_7_walk_b
+153.40 BSStop
+153.50 BSCombatFollow cr_wild_white_stag 0
+153.60 BSFeetWatchOff
+153.70 BSCombatClear
+# cr_cliff_wyrmling: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+154.30 BSTeleport 0 -2500 110 0
+154.60 BSCombatSpawn cr_cliff_wyrmling 4000 0
+157.10 BSFeetStance cr_cliff_wyrmling Idle
+157.20 BSFeetWatch cr_cliff_wyrmling 240 90 4.8 0
+158.70 BSFeetLow cr_cliff_wyrmling rest
+158.80 shot feet_10_cr_cliff_wyrmling_1_rest_left
+159.30 BSFeetWatch cr_cliff_wyrmling 132 90 4.8 80
+159.80 shot feet_10_cr_cliff_wyrmling_2_rest_fore
+160.30 BSFeetWatch cr_cliff_wyrmling 132 90 4.8 -80
+160.80 shot feet_10_cr_cliff_wyrmling_3_rest_hind
+161.30 BSFeetWatch cr_cliff_wyrmling 240 270 4.8 0
+161.80 shot feet_10_cr_cliff_wyrmling_4_rest_right
+162.30 BSFeetStance cr_cliff_wyrmling Graze
+162.40 BSFeetWatch cr_cliff_wyrmling 240 90 4.8 0
+164.60 BSFeetLow cr_cliff_wyrmling graze
+164.70 shot feet_10_cr_cliff_wyrmling_5_graze_left
+165.20 BSCombatFollow cr_cliff_wyrmling 1
+165.30 BSTeleport 3500 -2500 110 180
+165.40 BSFeetWatch cr_cliff_wyrmling 240 90 4.8 0
+165.50 BSFeetTrack cr_cliff_wyrmling 4
+165.60 BSDrive 0.3 0 0 5
+167.20 shot feet_10_cr_cliff_wyrmling_6_walk_a
+167.70 BSFeetLow cr_cliff_wyrmling walk
+167.80 shot feet_10_cr_cliff_wyrmling_7_walk_b
+170.40 BSStop
+170.50 BSCombatFollow cr_cliff_wyrmling 0
+170.60 BSFeetWatchOff
+170.70 BSCombatClear
+# cr_old_brasscrest: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+171.30 BSTeleport 0 -2500 110 0
+171.60 BSCombatSpawn cr_old_brasscrest 4000 0
+174.10 BSFeetStance cr_old_brasscrest Idle
+174.20 BSFeetWatch cr_old_brasscrest 312 90 6.2 0
+175.70 BSFeetLow cr_old_brasscrest rest
+175.80 shot feet_11_cr_old_brasscrest_1_rest_left
+176.30 BSFeetWatch cr_old_brasscrest 172 90 6.2 104
+176.80 shot feet_11_cr_old_brasscrest_2_rest_fore
+177.30 BSFeetWatch cr_old_brasscrest 172 90 6.2 -104
+177.80 shot feet_11_cr_old_brasscrest_3_rest_hind
+178.30 BSFeetWatch cr_old_brasscrest 312 270 6.2 0
+178.80 shot feet_11_cr_old_brasscrest_4_rest_right
+179.30 BSFeetStance cr_old_brasscrest Graze
+179.40 BSFeetWatch cr_old_brasscrest 312 90 6.2 0
+181.60 BSFeetLow cr_old_brasscrest graze
+181.70 shot feet_11_cr_old_brasscrest_5_graze_left
+182.20 BSCombatFollow cr_old_brasscrest 1
+182.30 BSTeleport 3500 -2500 110 180
+182.40 BSFeetWatch cr_old_brasscrest 312 90 6.2 0
+182.50 BSFeetTrack cr_old_brasscrest 4
+182.60 BSDrive 0.3 0 0 5
+184.20 shot feet_11_cr_old_brasscrest_6_walk_a
+184.70 BSFeetLow cr_old_brasscrest walk
+184.80 shot feet_11_cr_old_brasscrest_7_walk_b
+187.40 BSStop
+187.50 BSCombatFollow cr_old_brasscrest 0
+187.60 BSFeetWatchOff
+187.70 BSCombatClear
+# cr_shade_lizard: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+188.30 BSTeleport 0 -2500 110 0
+188.60 BSCombatSpawn cr_shade_lizard 4000 0
+191.10 BSFeetStance cr_shade_lizard Idle
+191.20 BSFeetWatch cr_shade_lizard 240 90 4.8 0
+192.70 BSFeetLow cr_shade_lizard rest
+192.80 shot feet_12_cr_shade_lizard_1_rest_left
+193.30 BSFeetWatch cr_shade_lizard 132 90 4.8 80
+193.80 shot feet_12_cr_shade_lizard_2_rest_fore
+194.30 BSFeetWatch cr_shade_lizard 132 90 4.8 -80
+194.80 shot feet_12_cr_shade_lizard_3_rest_hind
+195.30 BSFeetWatch cr_shade_lizard 240 270 4.8 0
+195.80 shot feet_12_cr_shade_lizard_4_rest_right
+196.30 BSFeetStance cr_shade_lizard Graze
+196.40 BSFeetWatch cr_shade_lizard 240 90 4.8 0
+198.60 BSFeetLow cr_shade_lizard graze
+198.70 shot feet_12_cr_shade_lizard_5_graze_left
+199.20 BSCombatFollow cr_shade_lizard 1
+199.30 BSTeleport 3500 -2500 110 180
+199.40 BSFeetWatch cr_shade_lizard 240 90 4.8 0
+199.50 BSFeetTrack cr_shade_lizard 4
+199.60 BSDrive 0.3 0 0 5
+201.20 shot feet_12_cr_shade_lizard_6_walk_a
+201.70 BSFeetLow cr_shade_lizard walk
+201.80 shot feet_12_cr_shade_lizard_7_walk_b
+204.40 BSStop
+204.50 BSCombatFollow cr_shade_lizard 0
+204.60 BSFeetWatchOff
+204.70 BSCombatClear
+# cr_wild_rift_strider: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+205.30 BSTeleport 0 -2500 110 0
+205.60 BSCombatSpawn cr_wild_rift_strider 4000 0
+208.10 BSFeetStance cr_wild_rift_strider Idle
+208.20 BSFeetWatch cr_wild_rift_strider 294 90 5.9 0
+209.70 BSFeetLow cr_wild_rift_strider rest
+209.80 shot feet_13_cr_wild_rift_strider_1_rest_left
+210.30 BSFeetWatch cr_wild_rift_strider 162 90 5.9 98
+210.80 shot feet_13_cr_wild_rift_strider_2_rest_fore
+211.30 BSFeetWatch cr_wild_rift_strider 162 90 5.9 -98
+211.80 shot feet_13_cr_wild_rift_strider_3_rest_hind
+212.30 BSFeetWatch cr_wild_rift_strider 294 270 5.9 0
+212.80 shot feet_13_cr_wild_rift_strider_4_rest_right
+213.30 BSFeetStance cr_wild_rift_strider Graze
+213.40 BSFeetWatch cr_wild_rift_strider 294 90 5.9 0
+215.60 BSFeetLow cr_wild_rift_strider graze
+215.70 shot feet_13_cr_wild_rift_strider_5_graze_left
+216.20 BSCombatFollow cr_wild_rift_strider 1
+216.30 BSTeleport 3500 -2500 110 180
+216.40 BSFeetWatch cr_wild_rift_strider 294 90 5.9 0
+216.50 BSFeetTrack cr_wild_rift_strider 4
+216.60 BSDrive 0.3 0 0 5
+218.20 shot feet_13_cr_wild_rift_strider_6_walk_a
+218.70 BSFeetLow cr_wild_rift_strider walk
+218.80 shot feet_13_cr_wild_rift_strider_7_walk_b
+221.40 BSStop
+221.50 BSCombatFollow cr_wild_rift_strider 0
+221.60 BSFeetWatchOff
+221.70 BSCombatClear
+# cr_cragback: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+222.30 BSTeleport 0 -2500 110 0
+222.60 BSCombatSpawn cr_cragback 4000 0
+225.10 BSFeetStance cr_cragback Idle
+225.20 BSFeetWatch cr_cragback 408 90 8.2 0
+226.70 BSFeetLow cr_cragback rest
+226.80 shot feet_14_cr_cragback_1_rest_left
+227.30 BSFeetWatch cr_cragback 224 90 8.2 136
+227.80 shot feet_14_cr_cragback_2_rest_fore
+228.30 BSFeetWatch cr_cragback 224 90 8.2 -136
+228.80 shot feet_14_cr_cragback_3_rest_hind
+229.30 BSFeetWatch cr_cragback 408 270 8.2 0
+229.80 shot feet_14_cr_cragback_4_rest_right
+230.30 BSFeetStance cr_cragback Graze
+230.40 BSFeetWatch cr_cragback 408 90 8.2 0
+232.60 BSFeetLow cr_cragback graze
+232.70 shot feet_14_cr_cragback_5_graze_left
+233.20 BSCombatFollow cr_cragback 1
+233.30 BSTeleport 3500 -2500 110 180
+233.40 BSFeetWatch cr_cragback 408 90 8.2 0
+233.50 BSFeetTrack cr_cragback 4
+233.60 BSDrive 0.3 0 0 5
+235.20 shot feet_14_cr_cragback_6_walk_a
+235.70 BSFeetLow cr_cragback walk
+235.80 shot feet_14_cr_cragback_7_walk_b
+238.40 BSStop
+238.50 BSCombatFollow cr_cragback 0
+238.60 BSFeetWatchOff
+238.70 BSCombatClear
+# cr_grey_wolf: made 40 m before the hero; at rest (stance Idle), grazing, then walking after the hero
+239.30 BSTeleport 0 -2500 110 0
+239.60 BSCombatSpawn cr_grey_wolf 4000 0
+242.10 BSFeetStance cr_grey_wolf Idle
+242.20 BSFeetWatch cr_grey_wolf 168 90 3.4 0
+243.70 BSFeetLow cr_grey_wolf rest
+243.80 shot feet_15_cr_grey_wolf_1_rest_left
+244.30 BSFeetWatch cr_grey_wolf 92 90 3.4 56
+244.80 shot feet_15_cr_grey_wolf_2_rest_fore
+245.30 BSFeetWatch cr_grey_wolf 92 90 3.4 -56
+245.80 shot feet_15_cr_grey_wolf_3_rest_hind
+246.30 BSFeetWatch cr_grey_wolf 168 270 3.4 0
+246.80 shot feet_15_cr_grey_wolf_4_rest_right
+247.30 BSFeetStance cr_grey_wolf Graze
+247.40 BSFeetWatch cr_grey_wolf 168 90 3.4 0
+249.60 BSFeetLow cr_grey_wolf graze
+249.70 shot feet_15_cr_grey_wolf_5_graze_left
+250.20 BSCombatFollow cr_grey_wolf 1
+250.30 BSTeleport 3500 -2500 110 180
+250.40 BSFeetWatch cr_grey_wolf 168 90 3.4 0
+250.50 BSFeetTrack cr_grey_wolf 4
+250.60 BSDrive 0.3 0 0 5
+252.20 shot feet_15_cr_grey_wolf_6_walk_a
+252.70 BSFeetLow cr_grey_wolf walk
+252.80 shot feet_15_cr_grey_wolf_7_walk_b
+255.40 BSStop
+255.50 BSCombatFollow cr_grey_wolf 0
+255.60 BSFeetWatchOff
+255.70 BSCombatClear
+256.70 quit

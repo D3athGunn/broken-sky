@@ -1,0 +1,349 @@
+# The other things with a name over them (task hud-001, point 3: "The same for every other object with a marker: quest
+# objects, mailboxes, signposts and the like. List any that were off"). Written by
+# Tools/Quests/make_board_marker_test.py from design/places.json: do not edit it by hand.
+# Every point of every thing that is not a notice board is visited once. BSThingMarkers says how far the name's point
+# hangs off the middle of the thing's own body (its mesh, its stand-in, or the stable's animal), how high over its
+# top, and how far the game moved it from the design's point. BSThingMarkersReport lists every thing that was off:
+# an Error line if there is one.
+# TEST COMMANDS a player does not have: the hero put somewhere, his level set.
+# Pictures Saved/Tests/hud_thing_markers_*.png (the first point of each thing). About 360 seconds of game time.
+# Run: python Tools/run_batch.py --name things --test hud_thing_markers --zone --timeout 900 --last 90 --keep "BSThingMarkers|nobody could stand|no ground under"
+0.5 BSUIScale 1.0
+0.6 BSUIHelpForget 0
+0.8 BSAIOnline 0
+1.0 BSCombatLevel 8
+# ---- ob_rock_shard (sky shard), 8 point(s)
+2.0 BSQuestGoto ob_rock_shard 1 600 0
+5.0 BSThingMarkers
+5.2 shot hud_thing_markers_rock_shard
+5.8 BSQuestGoto ob_rock_shard 2 600 0
+8.0 BSThingMarkers
+8.2 BSQuestGoto ob_rock_shard 3 600 0
+10.4 BSThingMarkers
+10.6 BSQuestGoto ob_rock_shard 4 600 0
+12.8 BSThingMarkers
+13.0 BSQuestGoto ob_rock_shard 5 600 0
+15.2 BSThingMarkers
+15.4 BSQuestGoto ob_rock_shard 6 600 0
+17.6 BSThingMarkers
+17.8 BSQuestGoto ob_rock_shard 7 600 0
+20.0 BSThingMarkers
+20.2 BSQuestGoto ob_rock_shard 8 600 0
+22.4 BSThingMarkers
+# ---- ob_guild_ledger (guild ledger), 1 point(s)
+22.6 BSQuestGoto ob_guild_ledger 1 600 0
+25.6 BSThingMarkers
+25.8 shot hud_thing_markers_guild_ledger
+# ---- ob_sixth_chair (the sixth chair), 1 point(s)
+26.4 BSQuestGoto ob_sixth_chair 1 600 0
+29.4 BSThingMarkers
+29.6 shot hud_thing_markers_sixth_chair
+# ---- ob_fountain_bowl (fountain basin), 1 point(s)
+30.2 BSQuestGoto ob_fountain_bowl 1 600 0
+33.2 BSThingMarkers
+33.4 shot hud_thing_markers_fountain_bowl
+# ---- ob_sky_shard (sky shard), 8 point(s)
+34.0 BSQuestGoto ob_sky_shard 1 600 0
+37.0 BSThingMarkers
+37.2 shot hud_thing_markers_sky_shard
+37.8 BSQuestGoto ob_sky_shard 2 600 0
+40.0 BSThingMarkers
+40.2 BSQuestGoto ob_sky_shard 3 600 0
+42.4 BSThingMarkers
+42.6 BSQuestGoto ob_sky_shard 4 600 0
+44.8 BSThingMarkers
+45.0 BSQuestGoto ob_sky_shard 5 600 0
+47.2 BSThingMarkers
+47.4 BSQuestGoto ob_sky_shard 6 600 0
+49.6 BSThingMarkers
+49.8 BSQuestGoto ob_sky_shard 7 600 0
+52.0 BSThingMarkers
+52.2 BSQuestGoto ob_sky_shard 8 600 0
+54.4 BSThingMarkers
+# ---- ob_sweetgrass (sweetgrass), 13 point(s)
+54.6 BSQuestGoto ob_sweetgrass 1 600 0
+57.6 BSThingMarkers
+57.8 shot hud_thing_markers_sweetgrass
+58.4 BSQuestGoto ob_sweetgrass 2 600 0
+60.6 BSThingMarkers
+60.8 BSQuestGoto ob_sweetgrass 3 600 0
+63.0 BSThingMarkers
+63.2 BSQuestGoto ob_sweetgrass 4 600 0
+65.4 BSThingMarkers
+65.6 BSQuestGoto ob_sweetgrass 5 600 0
+67.8 BSThingMarkers
+68.0 BSQuestGoto ob_sweetgrass 6 600 0
+70.2 BSThingMarkers
+70.4 BSQuestGoto ob_sweetgrass 7 600 0
+72.6 BSThingMarkers
+72.8 BSQuestGoto ob_sweetgrass 8 600 0
+75.0 BSThingMarkers
+75.2 BSQuestGoto ob_sweetgrass 9 600 0
+77.4 BSThingMarkers
+77.6 BSQuestGoto ob_sweetgrass 10 600 0
+79.8 BSThingMarkers
+80.0 BSQuestGoto ob_sweetgrass 11 600 0
+82.2 BSThingMarkers
+82.4 BSQuestGoto ob_sweetgrass 12 600 0
+84.6 BSThingMarkers
+84.8 BSQuestGoto ob_sweetgrass 13 600 0
+87.0 BSThingMarkers
+# ---- ob_paddock_gate (paddock gate), 1 point(s)
+87.2 BSQuestGoto ob_paddock_gate 1 600 0
+90.2 BSThingMarkers
+90.4 shot hud_thing_markers_paddock_gate
+# ---- ob_ride_post (lap post), 5 point(s)
+91.0 BSQuestDone supper_round
+91.3 BSQuestStart a_mount_of_your_own
+91.6 BSQuestCount a_mount_of_your_own o1 4
+91.9 BSQuestCount a_mount_of_your_own o2 1
+92.2 BSQuestGoto ob_ride_post 1 600 0
+95.2 BSThingMarkers
+95.4 shot hud_thing_markers_ride_post
+96.0 BSQuestGoto ob_ride_post 2 600 0
+98.2 BSThingMarkers
+98.4 BSQuestGoto ob_ride_post 3 600 0
+100.6 BSThingMarkers
+100.8 BSQuestGoto ob_ride_post 4 600 0
+103.0 BSThingMarkers
+103.2 BSQuestGoto ob_ride_post 5 600 0
+105.4 BSThingMarkers
+# ---- ob_lap_finish (finish post), 1 point(s)
+105.6 BSQuestCount a_mount_of_your_own o3 5
+105.9 BSQuestGoto ob_lap_finish 1 600 0
+108.9 BSThingMarkers
+109.1 shot hud_thing_markers_lap_finish
+# ---- ob_training_dummy (practice dummy), 5 point(s)
+109.7 BSQuestGoto ob_training_dummy 1 600 0
+112.7 BSThingMarkers
+112.9 shot hud_thing_markers_training_dummy
+113.5 BSQuestGoto ob_training_dummy 2 600 0
+115.7 BSThingMarkers
+115.9 BSQuestGoto ob_training_dummy 3 600 0
+118.1 BSThingMarkers
+118.3 BSQuestGoto ob_training_dummy 4 600 0
+120.5 BSThingMarkers
+120.7 BSQuestGoto ob_training_dummy 5 600 0
+122.9 BSThingMarkers
+# ---- ob_spyglass (Ilyra's spyglass), 1 point(s)
+123.1 BSQuestGoto ob_spyglass 1 600 0
+126.1 BSThingMarkers
+126.3 shot hud_thing_markers_spyglass
+# ---- ob_beacon_brazier (beacon brazier), 1 point(s)
+126.9 BSQuestGoto ob_beacon_brazier 1 600 0
+129.9 BSThingMarkers
+130.1 shot hud_thing_markers_beacon_brazier
+# ---- ob_skysteps_lamp (Skysteps lamp), 6 point(s)
+130.7 BSQuestGoto ob_skysteps_lamp 1 600 0
+133.7 BSThingMarkers
+133.9 shot hud_thing_markers_skysteps_lamp
+134.5 BSQuestGoto ob_skysteps_lamp 2 600 0
+136.7 BSThingMarkers
+136.9 BSQuestGoto ob_skysteps_lamp 3 600 0
+139.1 BSThingMarkers
+139.3 BSQuestGoto ob_skysteps_lamp 4 600 0
+141.5 BSThingMarkers
+141.7 BSQuestGoto ob_skysteps_lamp 5 600 0
+143.9 BSThingMarkers
+144.1 BSQuestGoto ob_skysteps_lamp 6 600 0
+146.3 BSThingMarkers
+# ---- ob_glide_ring (wind ring), 3 point(s)
+146.5 BSQuestDone word_for_highcrown
+146.8 BSQuestStart first_wind
+147.1 BSQuestCount first_wind o1 1
+147.4 BSQuestCount first_wind o2 1
+147.7 BSQuestGoto ob_glide_ring 1 600 0
+150.7 BSThingMarkers
+150.9 shot hud_thing_markers_glide_ring
+151.5 BSQuestGoto ob_glide_ring 2 600 0
+153.7 BSThingMarkers
+153.9 BSQuestGoto ob_glide_ring 3 600 0
+156.1 BSThingMarkers
+# ---- ob_leap_mark (the Leap's mark), 1 point(s)
+156.3 BSQuestGoto ob_leap_mark 1 600 0
+159.3 BSThingMarkers
+159.5 shot hud_thing_markers_leap_mark
+# ---- ob_landing_ring (landing ring), 1 point(s)
+160.1 BSQuestGoto ob_landing_ring 1 600 0
+163.1 BSThingMarkers
+163.3 shot hud_thing_markers_landing_ring
+# ---- ob_camp_fire (camp fire), 3 point(s)
+163.9 BSQuestGoto ob_camp_fire 1 600 0
+166.9 BSThingMarkers
+167.1 shot hud_thing_markers_camp_fire
+167.7 BSQuestGoto ob_camp_fire 2 600 0
+169.9 BSThingMarkers
+170.1 BSQuestGoto ob_camp_fire 3 600 0
+172.3 BSThingMarkers
+# ---- ob_fallen_birch (fallen birch), 6 point(s)
+172.5 BSQuestStart bark_for_the_roofs
+172.8 BSQuestGoto ob_fallen_birch 1 600 0
+175.8 BSThingMarkers
+176.0 shot hud_thing_markers_fallen_birch
+176.6 BSQuestGoto ob_fallen_birch 2 600 0
+178.8 BSThingMarkers
+179.0 BSQuestGoto ob_fallen_birch 3 600 0
+181.2 BSThingMarkers
+181.4 BSQuestGoto ob_fallen_birch 4 600 0
+183.6 BSThingMarkers
+183.8 BSQuestGoto ob_fallen_birch 5 600 0
+186.0 BSThingMarkers
+186.2 BSQuestGoto ob_fallen_birch 6 600 0
+188.4 BSThingMarkers
+# ---- ob_copse_mushroom (brown mushroom), 8 point(s)
+188.6 BSQuestStart mushrooms_for_the_pot
+188.9 BSQuestGoto ob_copse_mushroom 1 600 0
+191.9 BSThingMarkers
+192.1 shot hud_thing_markers_copse_mushroom
+192.7 BSQuestGoto ob_copse_mushroom 2 600 0
+194.9 BSThingMarkers
+195.1 BSQuestGoto ob_copse_mushroom 3 600 0
+197.3 BSThingMarkers
+197.5 BSQuestGoto ob_copse_mushroom 4 600 0
+199.7 BSThingMarkers
+199.9 BSQuestGoto ob_copse_mushroom 5 600 0
+202.1 BSThingMarkers
+202.3 BSQuestGoto ob_copse_mushroom 6 600 0
+204.5 BSThingMarkers
+204.7 BSQuestGoto ob_copse_mushroom 7 600 0
+206.9 BSThingMarkers
+207.1 BSQuestGoto ob_copse_mushroom 8 600 0
+209.3 BSThingMarkers
+# ---- ob_bluecap (bluecap), 6 point(s)
+209.5 BSQuestStart blue_for_the_dye
+209.8 BSQuestGoto ob_bluecap 1 600 0
+212.8 BSThingMarkers
+213.0 shot hud_thing_markers_bluecap
+213.6 BSQuestGoto ob_bluecap 2 600 0
+215.8 BSThingMarkers
+216.0 BSQuestGoto ob_bluecap 3 600 0
+218.2 BSThingMarkers
+218.4 BSQuestGoto ob_bluecap 4 600 0
+220.6 BSThingMarkers
+220.8 BSQuestGoto ob_bluecap 5 600 0
+223.0 BSThingMarkers
+223.2 BSQuestGoto ob_bluecap 6 600 0
+225.4 BSThingMarkers
+# ---- ob_dreambloom (dreambloom), 5 point(s)
+225.6 BSQuestGoto ob_dreambloom 1 600 0
+228.6 BSThingMarkers
+228.8 shot hud_thing_markers_dreambloom
+229.4 BSQuestGoto ob_dreambloom 2 600 0
+231.6 BSThingMarkers
+231.8 BSQuestGoto ob_dreambloom 3 600 0
+234.0 BSThingMarkers
+234.2 BSQuestGoto ob_dreambloom 4 600 0
+236.4 BSThingMarkers
+236.6 BSQuestGoto ob_dreambloom 5 600 0
+238.8 BSThingMarkers
+# ---- ob_granny_potato (potato plant), 8 point(s)
+239.0 BSQuestGoto ob_granny_potato 1 600 0
+242.0 BSThingMarkers
+242.2 shot hud_thing_markers_granny_potato
+242.8 BSQuestGoto ob_granny_potato 2 600 0
+245.0 BSThingMarkers
+245.2 BSQuestGoto ob_granny_potato 3 600 0
+247.4 BSThingMarkers
+247.6 BSQuestGoto ob_granny_potato 4 600 0
+249.8 BSThingMarkers
+250.0 BSQuestGoto ob_granny_potato 5 600 0
+252.2 BSThingMarkers
+252.4 BSQuestGoto ob_granny_potato 6 600 0
+254.6 BSThingMarkers
+254.8 BSQuestGoto ob_granny_potato 7 600 0
+257.0 BSThingMarkers
+257.2 BSQuestGoto ob_granny_potato 8 600 0
+259.4 BSThingMarkers
+# ---- ob_granny_strawberry (strawberry plant), 7 point(s)
+259.6 BSQuestGoto ob_granny_strawberry 1 600 0
+262.6 BSThingMarkers
+262.8 shot hud_thing_markers_granny_strawberry
+263.4 BSQuestGoto ob_granny_strawberry 2 600 0
+265.6 BSThingMarkers
+265.8 BSQuestGoto ob_granny_strawberry 3 600 0
+268.0 BSThingMarkers
+268.2 BSQuestGoto ob_granny_strawberry 4 600 0
+270.4 BSThingMarkers
+270.6 BSQuestGoto ob_granny_strawberry 5 600 0
+272.8 BSThingMarkers
+273.0 BSQuestGoto ob_granny_strawberry 6 600 0
+275.2 BSThingMarkers
+275.4 BSQuestGoto ob_granny_strawberry 7 600 0
+277.6 BSThingMarkers
+# ---- ob_granny_weed (weeds), 12 point(s)
+277.8 BSQuestGoto ob_granny_weed 1 600 0
+280.8 BSThingMarkers
+281.0 shot hud_thing_markers_granny_weed
+281.6 BSQuestGoto ob_granny_weed 2 600 0
+283.8 BSThingMarkers
+284.0 BSQuestGoto ob_granny_weed 3 600 0
+286.2 BSThingMarkers
+286.4 BSQuestGoto ob_granny_weed 4 600 0
+288.6 BSThingMarkers
+288.8 BSQuestGoto ob_granny_weed 5 600 0
+291.0 BSThingMarkers
+291.2 BSQuestGoto ob_granny_weed 6 600 0
+293.4 BSThingMarkers
+293.6 BSQuestGoto ob_granny_weed 7 600 0
+295.8 BSThingMarkers
+296.0 BSQuestGoto ob_granny_weed 8 600 0
+298.2 BSThingMarkers
+298.4 BSQuestGoto ob_granny_weed 9 600 0
+300.6 BSThingMarkers
+300.8 BSQuestGoto ob_granny_weed 10 600 0
+303.0 BSThingMarkers
+303.2 BSQuestGoto ob_granny_weed 11 600 0
+305.4 BSThingMarkers
+305.6 BSQuestGoto ob_granny_weed 12 600 0
+307.8 BSThingMarkers
+# ---- ob_granny_pig_feed (pig feed), 6 point(s)
+308.0 BSQuestGoto ob_granny_pig_feed 1 600 0
+311.0 BSThingMarkers
+311.2 shot hud_thing_markers_granny_pig_feed
+311.8 BSQuestGoto ob_granny_pig_feed 2 600 0
+314.0 BSThingMarkers
+314.2 BSQuestGoto ob_granny_pig_feed 3 600 0
+316.4 BSThingMarkers
+316.6 BSQuestGoto ob_granny_pig_feed 4 600 0
+318.8 BSThingMarkers
+319.0 BSQuestGoto ob_granny_pig_feed 5 600 0
+321.2 BSThingMarkers
+321.4 BSQuestGoto ob_granny_pig_feed 6 600 0
+323.6 BSThingMarkers
+# ---- ob_granny_tub (wash tub), 5 point(s)
+323.8 BSQuestGoto ob_granny_tub 1 600 0
+326.8 BSThingMarkers
+327.0 shot hud_thing_markers_granny_tub
+327.6 BSQuestGoto ob_granny_tub 2 600 0
+329.8 BSThingMarkers
+330.0 BSQuestGoto ob_granny_tub 3 600 0
+332.2 BSThingMarkers
+332.4 BSQuestGoto ob_granny_tub 4 600 0
+334.6 BSThingMarkers
+334.8 BSQuestGoto ob_granny_tub 5 600 0
+337.0 BSThingMarkers
+# ---- ob_granny_pig (pig), 5 point(s)
+337.2 BSQuestGoto ob_granny_pig 1 600 0
+340.2 BSThingMarkers
+340.4 shot hud_thing_markers_granny_pig
+341.0 BSQuestGoto ob_granny_pig 2 600 0
+343.2 BSThingMarkers
+343.4 BSQuestGoto ob_granny_pig 3 600 0
+345.6 BSThingMarkers
+345.8 BSQuestGoto ob_granny_pig 4 600 0
+348.0 BSThingMarkers
+348.2 BSQuestGoto ob_granny_pig 5 600 0
+350.4 BSThingMarkers
+# ---- ob_treasure_mound (mound of fresh earth), 1 point(s)
+350.6 BSQuestDone barking_dog
+350.9 BSQuestStart treasure_hunt
+351.2 BSQuestGoto ob_treasure_mound 1 600 0
+354.2 BSThingMarkers
+354.4 shot hud_thing_markers_treasure_mound
+# ---- ob_treasure_chest (buried chest), 1 point(s)
+355.0 BSQuestCount treasure_hunt o1 1
+355.3 BSQuestGoto ob_treasure_chest 1 600 0
+358.3 BSThingMarkers
+358.5 shot hud_thing_markers_treasure_chest
+359.1 BSThingMarkersReport
+359.7 quit

@@ -1,0 +1,68 @@
+# Combat, the Meadow Horse (a passive creature on a mount's body, with nothing to fight with): one horse
+# grazes, lifts its head when the hero comes within 8 m on foot, runs 25 m off when it is shot, stands wary,
+# grazes again, runs on when it is shot again; a second one is shot dead at close range and lies there; a third
+# is shot near the floor's edge and stops there. About 55 seconds. Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_horse.txt
+1.0 BSCombatLog 1
+1.0 BSCombatDebug 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 215 -24
+1.6 BSCombatClass cl_archer
+1.7 BSCombatLevel 10
+2.0 BSCombatSpawn cr_meadow_horse 1000 0
+4.0 BSCombatStatus
+4.2 shot combat_horse_01_grazing
+# On foot it is watched from 8 m.
+4.4 BSDrive 1 0 0 0.6
+6.0 BSCombatStatus
+6.2 shot combat_horse_02_watching
+# Shot once: it runs.
+6.4 BSCombatTab 0
+6.6 BSCombatUse 1
+6.7 BSCombatAuto 0
+7.9 BSCombatStatus
+8.0 shot combat_horse_03_running
+12.0 BSCombatStatus
+12.2 shot combat_horse_04_wary
+19.5 BSCombatStatus
+# Shot again where it stands, which is the far side already: it runs on.
+19.6 BSCombatFaceTarget
+19.7 BSDrive 1 0 0 1.5
+21.5 BSCombatFaceTarget
+21.6 BSCombatUse 1
+21.7 BSCombatAuto 0
+23.0 BSCombatStatus
+27.5 BSCombatStatus
+
+# ---- A second one, shot until it falls.
+28.0 BSCombatClear
+28.2 BSCombatSpawn cr_meadow_horse 500 200
+29.5 BSCombatTab 0
+29.6 BSCombatFaceTarget
+29.7 BSCombatUse 1
+30.7 BSCombatFaceTarget
+30.8 BSCombatUse 1
+31.8 BSCombatFaceTarget
+31.9 BSCombatUse 1
+32.9 BSCombatFaceTarget
+33.0 BSCombatUse 1
+34.0 BSCombatFaceTarget
+34.1 BSCombatUse 1
+36.0 BSCombatStatus
+# Up to the body for a look.
+36.2 BSCombatFaceTarget
+36.3 BSDrive 1 0 0 3.2
+40.0 BSCombatStatus
+40.2 shot combat_horse_05_dead
+
+# ---- A third, 12 m from the floor's west edge: its run would take it over, and it stops at the edge.
+41.0 BSCombatClear
+41.2 BSTeleport -8200 -3000 100 180
+41.4 BSLook 200 -20
+41.6 BSCombatSpawn cr_meadow_horse 600 0
+43.0 BSCombatTab 0
+43.1 BSCombatFaceTarget
+43.2 BSCombatUse 1
+43.3 BSCombatAuto 0
+48.5 BSCombatStatus
+48.7 shot combat_horse_06_stopped_at_the_edge
+49.5 quit

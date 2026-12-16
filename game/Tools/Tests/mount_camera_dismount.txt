@@ -1,0 +1,100 @@
+# tenth: the same camera, the hero as large and as placed in all three; 11 the view kept after the still ride.
+0.50 BSUIShow player 1
+1.00 BSTeleport -3000 -8000 110 0
+2.00 BSCamBehind -12
+2.10 BSCamPlace mark 1 on_foot
+4.50 shot mount_camera_dismount_00_on_foot
+# ---- ride 1
+5.00 BSTeleport -3000 -8000 110 0
+6.00 BSMount RidingHorse
+8.00 BSCamPlace differ 5 riding_1
+12.00 BSDrive 0.3 0 0 1.5
+14.00 BSDismount
+15.50 BSCamBehind -12
+15.60 BSCamPlace expect_open 1 ride_1
+18.40 shot mount_camera_dismount_01_after_ride_1
+# ---- ride 2
+19.00 BSTeleport -3000 -8000 110 0
+20.00 BSMount RidingHorse
+22.00 BSCamPlace differ 5 riding_2
+26.00 BSDrive 0.3 0 0 1.5
+28.00 BSDismount
+29.50 BSCamBehind -12
+29.60 BSCamPlace expect_open 1 ride_2
+# ---- ride 3
+33.00 BSTeleport -3000 -8000 110 0
+34.00 BSMount RidingHorse
+36.00 BSCamPlace differ 5 riding_3
+40.00 BSDrive 0.3 0 0 1.5
+42.00 BSDismount
+43.50 BSCamBehind -12
+43.60 BSCamPlace expect_open 1 ride_3
+# ---- ride 4
+47.00 BSTeleport -3000 -8000 110 0
+48.00 BSMount RidingHorse
+50.00 BSCamPlace differ 5 riding_4
+54.00 BSDrive 0.3 0 0 1.5
+56.00 BSDismount
+57.50 BSCamBehind -12
+57.60 BSCamPlace expect_open 1 ride_4
+# ---- ride 5
+61.00 BSTeleport -3000 -8000 110 0
+62.00 BSMount RidingHorse
+64.00 BSCamPlace differ 5 riding_5
+68.00 BSDrive 0.3 0 0 1.5
+70.00 BSDismount
+71.50 BSCamBehind -12
+71.60 BSCamPlace expect_open 1 ride_5
+# ---- ride 6
+75.00 BSTeleport -3000 -8000 110 0
+76.00 BSMount RidingHorse
+78.00 BSCamPlace differ 5 riding_6
+82.00 BSDrive 0.3 0 0 1.5
+84.00 BSDismount
+85.50 BSCamBehind -12
+85.60 BSCamPlace expect_open 1 ride_6
+# ---- ride 7
+89.00 BSTeleport -3000 -8000 110 0
+90.00 BSMount RidingHorse
+92.00 BSCamPlace differ 5 riding_7
+96.00 BSDrive 0.3 0 0 1.5
+98.00 BSDismount
+99.50 BSCamBehind -12
+99.60 BSCamPlace expect_open 1 ride_7
+# ---- ride 8
+103.00 BSTeleport -3000 -8000 110 0
+104.00 BSMount RidingHorse
+106.00 BSCamPlace differ 5 riding_8
+110.00 BSDrive 0.3 0 0 1.5
+112.00 BSDismount
+113.50 BSCamBehind -12
+113.60 BSCamPlace expect_open 1 ride_8
+# ---- ride 9
+117.00 BSTeleport -3000 -8000 110 0
+118.00 BSMount RidingHorse
+120.00 BSCamPlace differ 5 riding_9
+124.00 BSDrive 0.3 0 0 1.5
+126.00 BSDismount
+127.50 BSCamBehind -12
+127.60 BSCamPlace expect_open 1 ride_9
+# ---- ride 10
+131.00 BSTeleport -3000 -8000 110 0
+132.00 BSMount RidingHorse
+134.00 BSCamPlace differ 5 riding_10
+138.00 BSDrive 0.3 0 0 1.5
+140.00 BSDismount
+141.50 BSCamBehind -12
+141.60 BSCamPlace expect_open 1 ride_10
+144.40 shot mount_camera_dismount_10_after_ride_10
+145.50 BSCamPlace results 20 ten_rides
+# ---- a view that is not the default, kept through a mount and a dismount with no step taken
+146.00 BSTeleport -3000 -8000 110 0
+147.00 BSCamBehind -25 30
+147.10 BSCamPlace mark 1 turned_on_foot
+150.00 BSMount RidingHorse
+153.00 BSDismount
+154.60 BSCamPlace expect_open 1 turned_after_a_still_ride
+157.40 shot mount_camera_dismount_11_turned_view_kept
+163.00 BSCamPlace results 1 turned_view
+163.50 BSWhere
+164.00 quit

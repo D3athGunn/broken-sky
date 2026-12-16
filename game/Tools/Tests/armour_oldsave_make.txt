@@ -1,0 +1,94 @@
+# armour-swap-light-001, L2: two old saves, made on the game of 8 Dec 2026 BEFORE the swap (main at 732cae14c: its code
+# and its data, bs.NewHeroes off as every player's game was). Each hero has every one of that day's worn items (the
+# Fieldhand's Gloves, the Wyrmscale Bracers, the Roadwarden's Cloak, the Guild Tabard, the Dawnglade Tabard) in a worn
+# place or in the bag, and a counted purse. The two files are kept as game/Tools/Tests/saves/oldsave_mage_pre_armour.sav
+# and oldsave_knight_pre_armour.sav; game/Tools/Items/armour_oldsave.py puts them in place for the test armour_oldsave,
+# which reads them on the game after the swap.
+# THIS TEST NO LONGER RUNS on the game after the swap (three of the five items left it): it is kept as the record of how
+# the two saves were made.
+#   the mage (60 silver):    wears the bracers (wrists) and the Dawnglade Tabard; her hands and back are bare; one of each
+#                            of the five in the bag; no Guild Emblem.
+#   the knight (137 silver): wears the gloves, the bracers, the cloak, the Guild Tabard and a pendant; one of each of the
+#                            five in the bag, and the Guild Emblem too.
+# TEST COMMANDS a player does not have: BSCombatClass, BSCombatLevel, BSNpcGoto, BSBag*, BSSaveSlot, BSSaveNow.
+# L_Zone is built on the machine and is not in Git. About 40 seconds of game time.
+# Run: python Tools/run_batch.py --name armour_oldsave_make --test armour_oldsave_make --zone --timeout 420 --keep "BSBagExpect|BSSaveNow|BSSaveExpect|BSBagUse|rror" --last 60
+#! -Extra -BSSaveSlot=Test_armour_old_mage
+1.00 BSUIScale 1.0
+1.10 BSUIHelpForget 0
+1.20 BSAIOnline 0
+1.40 BSCombatClass cl_mage
+1.70 BSCombatLevel 5
+2.00 BSNpcGoto orelle 280
+# ---- the mage
+8.00 BSBagMoneySet 60
+8.10 BSBagGive it_fieldhands_gloves 1
+8.20 BSBagGive it_wyrmscale_bracers 2
+8.30 BSBagGive it_roadwardens_cloak 1
+8.40 BSBagGive it_guild_tabard 1
+8.50 BSBagGive it_dawnglade_tabard 2
+8.60 BSBagGive it_road_biscuit 3
+9.00 BSBagUse it_wyrmscale_bracers Done
+9.40 BSBagUse it_dawnglade_tabard Done
+9.80 BSBagExpect worn.wrists it_wyrmscale_bracers
+9.85 BSBagExpect worn.tabard it_dawnglade_tabard
+9.90 BSBagExpect worn.hands none
+9.95 BSBagExpect worn.back none
+10.00 BSBagExpect worn.chest none
+10.05 BSBagExpect count.it_fieldhands_gloves 1
+10.10 BSBagExpect count.it_wyrmscale_bracers 1
+10.15 BSBagExpect count.it_roadwardens_cloak 1
+10.20 BSBagExpect count.it_guild_tabard 1
+10.25 BSBagExpect count.it_dawnglade_tabard 1
+10.30 BSBagExpect count.it_guild_emblem 0
+10.35 BSBagExpect silver 60
+10.50 BSGear
+10.60 BSBagItems
+11.00 BSSaveNow
+11.50 BSSaveExpect class cl_mage
+12.00 BSUIWindow character 1
+12.30 BSUIWindow bag 1
+14.00 shot armour_oldsave_make_mage
+15.00 BSUIWindow bag 0
+15.20 BSUIWindow character 0
+# ---- the knight, on a slot of his own
+16.00 BSSaveSlot Test_armour_old_knight
+16.20 BSCombatClass cl_knight
+16.60 BSCombatLevel 6
+17.00 BSBagUnequip tabard Done
+17.30 BSBagTake it_dawnglade_tabard 1
+17.50 BSBagMoneySet 137
+17.60 BSBagGive it_fieldhands_gloves 1
+17.70 BSBagGive it_roadwardens_cloak 1
+17.80 BSBagGive it_guild_tabard 1
+17.90 BSBagGive it_guild_emblem 1
+18.00 BSBagGive it_glowstone_pendant 1
+18.10 BSBagGive it_minor_mending_draught 2
+18.40 BSBagUse it_fieldhands_gloves Done
+18.80 BSBagUse it_roadwardens_cloak Done
+19.20 BSBagUse it_guild_tabard Done
+19.60 BSBagUse it_glowstone_pendant Done
+20.00 BSBagExpect worn.hands it_fieldhands_gloves
+20.05 BSBagExpect worn.wrists it_wyrmscale_bracers
+20.10 BSBagExpect worn.back it_roadwardens_cloak
+20.15 BSBagExpect worn.tabard it_guild_tabard
+20.20 BSBagExpect worn.neck it_glowstone_pendant
+20.25 BSBagExpect worn.chest none
+20.30 BSBagExpect count.it_fieldhands_gloves 1
+20.35 BSBagExpect count.it_wyrmscale_bracers 1
+20.40 BSBagExpect count.it_roadwardens_cloak 1
+20.45 BSBagExpect count.it_guild_tabard 1
+20.50 BSBagExpect count.it_dawnglade_tabard 1
+20.55 BSBagExpect count.it_guild_emblem 1
+20.60 BSBagExpect silver 137
+20.80 BSGear
+20.90 BSBagItems
+21.30 BSSaveNow
+21.80 BSSaveExpect class cl_knight
+22.30 BSUIWindow character 1
+22.60 BSUIWindow bag 1
+24.30 shot armour_oldsave_make_knight
+25.30 BSUIWindow bag 0
+25.50 BSUIWindow character 0
+26.00 BSSaveSlot none
+26.50 quit

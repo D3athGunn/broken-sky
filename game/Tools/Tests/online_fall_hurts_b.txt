@@ -1,0 +1,9 @@
+# Online: a fall that hurts. The SECOND client's script (Vaenor, knight): he stands 4 m from Saelis and watches; every
+# BSNetSee of online_fall_hurts_a.txt is checked in his window too.
+2.0 EnableCheats
+3.0 BSNetStartTogether 2
+3.1 BSNetPeopleWait fallhurts_bodies_b
+3.2 BSNetStartTogether 2
+5.0 BSLook -90 -8
+50.0 BSNetStartTogether 2
+52.0 quit

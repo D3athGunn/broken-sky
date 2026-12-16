@@ -1,0 +1,80 @@
+# Online, the last kinds of quest (task online-a-001, lane light): A Mount of Your Own. The SECOND client's script
+# (Vaenor, knight); the first is online_mount_a.txt, which says what the test does. Vaenor's choice is refused before he
+# has the quest. He takes it too (his grass is the test's gift), watches Saelis's stag eat, and takes the riding horse
+# from Oswin's own window ("Choose your mount"; since paddock-fence-001, 11 Dec 2026: until then at the paddock gate's
+# leaf by the stalls, which is gone): his own mount, not Saelis's. An offer after his choice is refused. He watches the
+# first gate.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 3
+20.40 BSNetGive quest q_supper_round
+22.50 BSLook -135 -10
+24.00 BSNetAsk quest.mount 1 n:choose n:RidingHorse
+25.50 BSNetRequests mb_before quest.refused_NotWanted_Vaenor=1 quest.mount_done_Vaenor=0
+30.00 BSNpcTalk oswin
+31.50 BSUIExpect quest open
+32.00 BSQuestYes
+# (His own book only here: Saelis is put from tuft to tuft meanwhile, and a snapshot has every hero's line.)
+33.00 BSQuestExpect q_a_mount_of_your_own active
+33.50 BSNpcBye
+34.00 BSNetGive it_sweetgrass_bundle 4
+34.50 BSNetGive count q_a_mount_of_your_own o1 4
+36.00 BSQuestExpectCount q_a_mount_of_your_own o1 4
+# (paddock-fence-001, 11 Dec 2026) In the quest, at the paddock's own gate: F opens the list there. He leaves it with
+# nothing chosen: his choice is made from Oswin's window in part 3.
+36.20 BSNetPlace -124250 48500 ground 180
+37.00 BSLook 180 -10
+37.20 BSUITarget none
+37.30 BSQuestExpectBody ob_paddock_gate 1 level=SM_Dawnglade_FenceGate
+37.40 BSQuestExpectReach ob_paddock_gate 1
+37.50 BSQuestUse
+38.30 BSQuestExpectMountChoice 1
+38.50 BSQuestLeaveChoice
+38.80 BSQuestExpectMountChoice 0
+39.00 BSQuestExpectCount q_a_mount_of_your_own o2 0
+39.80 BSNetStartTogether 2
+40.00 BSNetSee mb_grass who=Vaenor quests=q_a_mount_of_your_own:a:1:o1.4,q_supper_round:d:2:- qlog=q_a_mount_of_your_own
+40.10 BSNetSeeWait mb_grass
+43.00 BSNetStartTogether 2
+# ---- 3. he watches the stag eat; then the choice from Oswin's window: the riding horse
+# (A height, not "ground": the gate's arch stands over that spot, and "ground" put him on its top, 5.8 m up.)
+43.50 BSNetPlace -122750 47350 1400 113
+44.50 BSLook 113 -10
+48.00 BSNetShot online_mount_02_vaenor_sees_the_stag_eat
+# (paddock-fence-001, 11 Dec 2026: the paddock gate is the paddock's own gate of the level, at the fence's south-west
+# corner, 17 m from here; his client finds it there, and nothing of the quests stands at the old place beside him.
+# His choice is made from Oswin's own window, 2.9 m from Oswin (the talk reaches 4.5 m): the server gives a choice at
+# the gate or beside the quest's person. Saelis takes his at the gate after the quest, online_mount_a's part 6.)
+49.00 BSQuestExpectBody ob_paddock_gate 1 level=SM_Dawnglade_FenceGate
+49.20 BSQuestExpectThingAt ob_paddock_gate 1 -124418 48511 30
+49.40 BSQuestExpectNothingAt -122750 47500 400 SM_PaddockGate
+49.50 BSNetPlace -122700 47600 ground 75
+50.40 BSLook 75 -10
+50.60 BSUITarget none
+50.70 BSQuestObjects 0
+51.00 BSNpcTalk oswin
+52.00 BSUIState
+52.20 BSQuestYes
+52.80 BSQuestExpectMountChoice 1
+53.00 BSQuestChoose 1
+55.00 BSNetRequests mb_horse quest.mount_chosen_Vaenor=1 quest.mount_at_person_Vaenor=1 quest.mount_at_gate_Vaenor=0
+55.20 BSQuestExpectMount RidingHorse
+55.30 BSUIExpect chathas.Riding_Horse_is_yours yes
+55.50 BSQuestExpectCount q_a_mount_of_your_own o2 1
+55.70 BSNetAsk quest.mount 1 n:feed n:paddock_wyrmling
+# ---- 4. he watches the first gate (on foot: nothing of his counts there); put there before Saelis's snapshot m_riding
+56.20 BSNetPlace -116300 49500 ground -130
+57.00 BSNetRequests mb_after quest.refused_NotWanted_Vaenor=2
+57.50 BSLook -130 -8
+64.50 BSNetShot online_mount_03_vaenor_sees_the_first_gate
+70.00 BSNetRequests mb_gate quest.mount_ride_Vaenor=0
+180.00 BSNetStartTogether 2
+191.00 BSNetStartTogether 2
+191.50 BSQuestExpectMount RidingHorse
+# (His book on every machine, after the last meeting, when Saelis stands still with her boar chosen.)
+191.60 BSNetSee mb_horse_see who=Vaenor quests=q_a_mount_of_your_own:a:2:o1.4+o2.1,q_supper_round:d:2:-
+191.70 BSNetSeeWait mb_horse_see
+# (Saelis's part 6 at the gate runs from 202 to 210: he stands and waits.)
+210.00 quit

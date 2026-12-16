@@ -1,0 +1,502 @@
+# Read: every BSBagExpect ends in yes; each BSGear line names the weapon's own mesh SM_<Kind>_<Rarity>_<N> with its item
+# Run: python Tools/run_batch.py --name weapons --test gear_weapons --timeout 900 --keep 'BSGear gear|BSBagExpect|wielded and not seen|NO SUCH|rror'
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+# cl_knight: 18 weapons
+1.00 BSTeleport 0 -2500 110 0
+1.10 BSCombatClass cl_knight
+1.50 BSCombatWatch player 430 135 -3
+# it_watchmans_sword: SM_Sword_Common_1, tier 1
+1.70 BSBagGive it_watchmans_sword 1
+1.80 BSBagUse it_watchmans_sword Done
+1.90 BSBagExpect worn.main_hand it_watchmans_sword
+2.10 BSGear None 1
+4.60 BSGear
+4.70 shot gear_weapons_knight_01_watchmans_sword
+5.10 BSGear None 0
+7.50 BSGear
+7.60 BSCombatWatch player 430 20 -3
+8.00 shot gear_weapons_knight_01_watchmans_sword_stowed_behind
+8.50 BSCombatWatch player 430 90 -3
+8.90 shot gear_weapons_knight_01_watchmans_sword_stowed_side
+9.10 BSCombatWatch player 430 135 -3
+9.20 BSGear None 1
+# it_drovers_sword: SM_Sword_Common_2, tier 1
+11.30 BSBagGive it_drovers_sword 1
+11.40 BSBagUse it_drovers_sword Done
+11.50 BSBagExpect worn.main_hand it_drovers_sword
+11.60 BSBagTake it_watchmans_sword 1
+12.20 BSGear
+12.30 shot gear_weapons_knight_02_drovers_sword
+# it_woodsmans_cleaver: SM_Sword_Common_3, tier 1
+12.70 BSBagGive it_woodsmans_cleaver 1
+12.80 BSBagUse it_woodsmans_cleaver Done
+12.90 BSBagExpect worn.main_hand it_woodsmans_cleaver
+13.00 BSBagTake it_drovers_sword 1
+13.60 BSGear
+13.70 shot gear_weapons_knight_03_woodsmans_cleaver
+# it_roadwardens_sword: SM_Sword_Common_4, tier 1
+14.10 BSBagGive it_roadwardens_sword 1
+14.20 BSBagUse it_roadwardens_sword Done
+14.30 BSBagExpect worn.main_hand it_roadwardens_sword
+14.40 BSBagTake it_woodsmans_cleaver 1
+15.00 BSGear
+15.10 shot gear_weapons_knight_04_roadwardens_sword
+# it_rimside_sabre: SM_Sword_Common_5, tier 1
+15.50 BSBagGive it_rimside_sabre 1
+15.60 BSBagUse it_rimside_sabre Done
+15.70 BSBagExpect worn.main_hand it_rimside_sabre
+15.80 BSBagTake it_roadwardens_sword 1
+16.40 BSGear
+16.50 shot gear_weapons_knight_05_rimside_sabre
+# it_leafblade_sword: SM_Sword_Common_6, tier 1
+16.90 BSBagGive it_leafblade_sword 1
+17.00 BSBagUse it_leafblade_sword Done
+17.10 BSBagExpect worn.main_hand it_leafblade_sword
+17.20 BSBagTake it_rimside_sabre 1
+17.80 BSGear
+17.90 shot gear_weapons_knight_06_leafblade_sword
+# it_smiths_sword: SM_Sword_Common_7, tier 1
+18.30 BSBagGive it_smiths_sword 1
+18.40 BSBagUse it_smiths_sword Done
+18.50 BSBagExpect worn.main_hand it_smiths_sword
+18.60 BSBagTake it_leafblade_sword 1
+19.20 BSGear
+19.30 shot gear_weapons_knight_07_smiths_sword
+# it_pale_crescent_sword: SM_Sword_Magic_1, tier 2
+19.70 BSBagGive it_pale_crescent_sword 1
+19.80 BSBagUse it_pale_crescent_sword Done
+19.90 BSBagExpect worn.main_hand it_pale_crescent_sword
+20.00 BSBagTake it_smiths_sword 1
+20.60 BSGear
+20.70 shot gear_weapons_knight_08_pale_crescent_sword
+# it_sunburst_blade: SM_Sword_Magic_2, tier 2
+21.10 BSBagGive it_sunburst_blade 1
+21.20 BSBagUse it_sunburst_blade Done
+21.30 BSBagExpect worn.main_hand it_sunburst_blade
+21.40 BSBagTake it_pale_crescent_sword 1
+22.00 BSGear
+22.10 shot gear_weapons_knight_09_sunburst_blade
+# it_cloudguard_blade: SM_Sword_Magic_3, tier 2
+22.50 BSBagGive it_cloudguard_blade 1
+22.60 BSBagUse it_cloudguard_blade Done
+22.70 BSBagExpect worn.main_hand it_cloudguard_blade
+22.80 BSBagTake it_sunburst_blade 1
+23.40 BSGear
+23.50 shot gear_weapons_knight_10_cloudguard_blade
+# it_vinewrought_sabre: SM_Sword_Magic_4, tier 2
+23.90 BSBagGive it_vinewrought_sabre 1
+24.00 BSBagUse it_vinewrought_sabre Done
+24.10 BSBagExpect worn.main_hand it_vinewrought_sabre
+24.20 BSBagTake it_cloudguard_blade 1
+24.80 BSGear
+24.90 shot gear_weapons_knight_11_vinewrought_sabre
+# it_runering_sword: SM_Sword_Magic_5, tier 2
+25.30 BSBagGive it_runering_sword 1
+25.40 BSBagUse it_runering_sword Done
+25.50 BSBagExpect worn.main_hand it_runering_sword
+25.60 BSBagTake it_vinewrought_sabre 1
+26.20 BSGear
+26.30 shot gear_weapons_knight_12_runering_sword
+# it_wyrmblood_blade: SM_Sword_Unique_1, tier 3
+26.70 BSBagGive it_wyrmblood_blade 1
+26.80 BSBagUse it_wyrmblood_blade Done
+26.90 BSBagExpect worn.main_hand it_wyrmblood_blade
+27.00 BSBagTake it_runering_sword 1
+27.60 BSGear
+27.70 shot gear_weapons_knight_13_wyrmblood_blade
+# it_gilded_lion_blade: SM_Sword_Unique_2, tier 3
+28.10 BSBagGive it_gilded_lion_blade 1
+28.20 BSBagUse it_gilded_lion_blade Done
+28.30 BSBagExpect worn.main_hand it_gilded_lion_blade
+28.40 BSBagTake it_wyrmblood_blade 1
+29.00 BSGear
+29.10 shot gear_weapons_knight_14_gilded_lion_blade
+# it_duskpinion_sword: SM_Sword_Unique_3, tier 3
+29.50 BSBagGive it_duskpinion_sword 1
+29.60 BSBagUse it_duskpinion_sword Done
+29.70 BSBagExpect worn.main_hand it_duskpinion_sword
+29.80 BSBagTake it_gilded_lion_blade 1
+30.40 BSGear
+30.50 shot gear_weapons_knight_15_duskpinion_sword
+# it_bonecoral_blade: SM_Sword_Unique_4, tier 3
+30.90 BSBagGive it_bonecoral_blade 1
+31.00 BSBagUse it_bonecoral_blade Done
+31.10 BSBagExpect worn.main_hand it_bonecoral_blade
+31.20 BSBagTake it_duskpinion_sword 1
+31.80 BSGear
+31.90 shot gear_weapons_knight_16_bonecoral_blade
+# it_emberwing_blade: SM_Sword_Unique_5, tier 3
+32.30 BSBagGive it_emberwing_blade 1
+32.40 BSBagUse it_emberwing_blade Done
+32.50 BSBagExpect worn.main_hand it_emberwing_blade
+32.60 BSBagTake it_bonecoral_blade 1
+33.20 BSGear
+33.30 shot gear_weapons_knight_17_emberwing_blade
+33.70 BSGear None 0
+36.10 BSGear
+36.20 BSCombatWatch player 430 20 -3
+36.60 shot gear_weapons_knight_17_emberwing_blade_stowed_behind
+37.10 BSCombatWatch player 430 90 -3
+37.50 shot gear_weapons_knight_17_emberwing_blade_stowed_side
+37.70 BSCombatWatch player 430 135 -3
+37.80 BSGear None 1
+# it_ashhorn_sword: SM_Sword_Boss, tier 5
+39.90 BSBagGive it_ashhorn_sword 1
+40.00 BSBagUse it_ashhorn_sword Done
+40.10 BSBagExpect worn.main_hand it_ashhorn_sword
+40.20 BSBagTake it_emberwing_blade 1
+40.80 BSGear
+40.90 shot gear_weapons_knight_18_ashhorn_sword
+41.30 BSCombatWatchOff
+# cl_archer: 11 weapons
+41.90 BSTeleport 0 -2500 110 0
+42.00 BSCombatClass cl_archer
+42.40 BSCombatWatch player 430 135 -3
+# it_ashwood_bow: SM_Bow_Common_1, tier 1
+42.60 BSBagGive it_ashwood_bow 1
+42.70 BSBagUse it_ashwood_bow Done
+42.80 BSBagExpect worn.main_hand it_ashwood_bow
+43.00 BSGear None 1
+45.50 BSGear
+45.60 shot gear_weapons_archer_01_ashwood_bow
+46.00 BSGear None 0
+48.40 BSGear
+48.50 BSCombatWatch player 430 20 -3
+48.90 shot gear_weapons_archer_01_ashwood_bow_stowed_behind
+49.40 BSCombatWatch player 430 90 -3
+49.80 shot gear_weapons_archer_01_ashwood_bow_stowed_side
+50.00 BSCombatWatch player 430 135 -3
+50.10 BSGear None 1
+# it_painted_bow: SM_Bow_Common_2, tier 1
+52.20 BSBagGive it_painted_bow 1
+52.30 BSBagUse it_painted_bow Done
+52.40 BSBagExpect worn.main_hand it_painted_bow
+52.50 BSBagTake it_ashwood_bow 1
+53.10 BSGear
+53.20 shot gear_weapons_archer_02_painted_bow
+# it_hunters_bow: SM_Bow_Common_3, tier 1
+53.60 BSBagGive it_hunters_bow 1
+53.70 BSBagUse it_hunters_bow Done
+53.80 BSBagExpect worn.main_hand it_hunters_bow
+53.90 BSBagTake it_painted_bow 1
+54.50 BSGear
+54.60 shot gear_weapons_archer_03_hunters_bow
+# it_hornback_bow: SM_Bow_Common_4, tier 1
+55.00 BSBagGive it_hornback_bow 1
+55.10 BSBagUse it_hornback_bow Done
+55.20 BSBagExpect worn.main_hand it_hornback_bow
+55.30 BSBagTake it_hunters_bow 1
+55.90 BSGear
+56.00 shot gear_weapons_archer_04_hornback_bow
+# it_willow_bow: SM_Bow_Common_5, tier 1
+56.40 BSBagGive it_willow_bow 1
+56.50 BSBagUse it_willow_bow Done
+56.60 BSBagExpect worn.main_hand it_willow_bow
+56.70 BSBagTake it_hornback_bow 1
+57.30 BSGear
+57.40 shot gear_weapons_archer_05_willow_bow
+# it_coilsnake_bow: SM_Bow_Unique_1, tier 3
+57.80 BSBagGive it_coilsnake_bow 1
+57.90 BSBagUse it_coilsnake_bow Done
+58.00 BSBagExpect worn.main_hand it_coilsnake_bow
+58.10 BSBagTake it_willow_bow 1
+58.70 BSGear
+58.80 shot gear_weapons_archer_06_coilsnake_bow
+# it_shardglass_bow: SM_Bow_Unique_2, tier 3
+59.20 BSBagGive it_shardglass_bow 1
+59.30 BSBagUse it_shardglass_bow Done
+59.40 BSBagExpect worn.main_hand it_shardglass_bow
+59.50 BSBagTake it_coilsnake_bow 1
+60.10 BSGear
+60.20 shot gear_weapons_archer_07_shardglass_bow
+60.60 BSGear None 0
+63.00 BSGear
+63.10 BSCombatWatch player 430 20 -3
+63.50 shot gear_weapons_archer_07_shardglass_bow_stowed_behind
+64.00 BSCombatWatch player 430 90 -3
+64.40 shot gear_weapons_archer_07_shardglass_bow_stowed_side
+64.60 BSCombatWatch player 430 135 -3
+64.70 BSGear None 1
+# it_livebough_bow: SM_Bow_Unique_3, tier 3
+66.80 BSBagGive it_livebough_bow 1
+66.90 BSBagUse it_livebough_bow Done
+67.00 BSBagExpect worn.main_hand it_livebough_bow
+67.10 BSBagTake it_shardglass_bow 1
+67.70 BSGear
+67.80 shot gear_weapons_archer_08_livebough_bow
+# it_blackgold_bow: SM_Bow_Unique_4, tier 3
+68.20 BSBagGive it_blackgold_bow 1
+68.30 BSBagUse it_blackgold_bow Done
+68.40 BSBagExpect worn.main_hand it_blackgold_bow
+68.50 BSBagTake it_livebough_bow 1
+69.10 BSGear
+69.20 shot gear_weapons_archer_09_blackgold_bow
+# it_whitestag_bow: SM_Bow_Unique_5, tier 3
+69.60 BSBagGive it_whitestag_bow 1
+69.70 BSBagUse it_whitestag_bow Done
+69.80 BSBagExpect worn.main_hand it_whitestag_bow
+69.90 BSBagTake it_blackgold_bow 1
+70.50 BSGear
+70.60 shot gear_weapons_archer_10_whitestag_bow
+# it_ashhorn_bow: SM_Bow_Boss, tier 5
+71.00 BSBagGive it_ashhorn_bow 1
+71.10 BSBagUse it_ashhorn_bow Done
+71.20 BSBagExpect worn.main_hand it_ashhorn_bow
+71.30 BSBagTake it_whitestag_bow 1
+71.90 BSGear
+72.00 shot gear_weapons_archer_11_ashhorn_bow
+72.40 BSCombatWatchOff
+# cl_skirmisher: 12 weapons
+73.00 BSTeleport 0 -2500 110 0
+73.10 BSCombatClass cl_skirmisher
+73.50 BSCombatWatch player 430 135 -3
+# it_needle_daggers: SM_Dagger_Common_1, tier 1
+73.70 BSBagGive it_needle_daggers 1
+73.80 BSBagUse it_needle_daggers Done
+73.90 BSBagExpect worn.main_hand it_needle_daggers
+74.10 BSGear None 1
+76.60 BSGear
+76.70 shot gear_weapons_skirmisher_01_needle_daggers
+77.10 BSGear None 0
+79.50 BSGear
+79.60 BSCombatWatch player 430 20 -3
+80.00 shot gear_weapons_skirmisher_01_needle_daggers_stowed_behind
+80.50 BSCombatWatch player 430 90 -3
+80.90 shot gear_weapons_skirmisher_01_needle_daggers_stowed_side
+81.10 BSCombatWatch player 430 135 -3
+81.20 BSGear None 1
+# it_ringhook_knives: SM_Dagger_Common_2, tier 1
+83.30 BSBagGive it_ringhook_knives 1
+83.40 BSBagUse it_ringhook_knives Done
+83.50 BSBagExpect worn.main_hand it_ringhook_knives
+83.60 BSBagTake it_needle_daggers 1
+84.20 BSGear
+84.30 shot gear_weapons_skirmisher_02_ringhook_knives
+# it_shellguard_daggers: SM_Dagger_Common_3, tier 1
+84.70 BSBagGive it_shellguard_daggers 1
+84.80 BSBagUse it_shellguard_daggers Done
+84.90 BSBagExpect worn.main_hand it_shellguard_daggers
+85.00 BSBagTake it_ringhook_knives 1
+85.60 BSGear
+85.70 shot gear_weapons_skirmisher_03_shellguard_daggers
+# it_rippled_daggers: SM_Dagger_Common_4, tier 1
+86.10 BSBagGive it_rippled_daggers 1
+86.20 BSBagUse it_rippled_daggers Done
+86.30 BSBagExpect worn.main_hand it_rippled_daggers
+86.40 BSBagTake it_shellguard_daggers 1
+87.00 BSGear
+87.10 shot gear_weapons_skirmisher_04_rippled_daggers
+# it_duskleaf_daggers: SM_Dagger_Common_5, tier 1
+87.50 BSBagGive it_duskleaf_daggers 1
+87.60 BSBagUse it_duskleaf_daggers Done
+87.70 BSBagExpect worn.main_hand it_duskleaf_daggers
+87.80 BSBagTake it_rippled_daggers 1
+88.40 BSGear
+88.50 shot gear_weapons_skirmisher_05_duskleaf_daggers
+# it_starsickle_knives: SM_Dagger_Unique_1, tier 3
+88.90 BSBagGive it_starsickle_knives 1
+89.00 BSBagUse it_starsickle_knives Done
+89.10 BSBagExpect worn.main_hand it_starsickle_knives
+89.20 BSBagTake it_duskleaf_daggers 1
+89.80 BSGear
+89.90 shot gear_weapons_skirmisher_06_starsickle_knives
+# it_scorpion_tail_daggers: SM_Dagger_Unique_2, tier 3
+90.30 BSBagGive it_scorpion_tail_daggers 1
+90.40 BSBagUse it_scorpion_tail_daggers Done
+90.50 BSBagExpect worn.main_hand it_scorpion_tail_daggers
+90.60 BSBagTake it_starsickle_knives 1
+91.20 BSGear
+91.30 shot gear_weapons_skirmisher_07_scorpion_tail_daggers
+# it_hummingbird_daggers: SM_Dagger_Unique_3, tier 3
+91.70 BSBagGive it_hummingbird_daggers 1
+91.80 BSBagUse it_hummingbird_daggers Done
+91.90 BSBagExpect worn.main_hand it_hummingbird_daggers
+92.00 BSBagTake it_scorpion_tail_daggers 1
+92.60 BSGear
+92.70 shot gear_weapons_skirmisher_08_hummingbird_daggers
+# it_nightrose_daggers: SM_Dagger_Unique_4, tier 3
+93.10 BSBagGive it_nightrose_daggers 1
+93.20 BSBagUse it_nightrose_daggers Done
+93.30 BSBagExpect worn.main_hand it_nightrose_daggers
+93.40 BSBagTake it_hummingbird_daggers 1
+94.00 BSGear
+94.10 shot gear_weapons_skirmisher_09_nightrose_daggers
+# it_tigerstripe_daggers: SM_Dagger_Unique_5, tier 3
+94.50 BSBagGive it_tigerstripe_daggers 1
+94.60 BSBagUse it_tigerstripe_daggers Done
+94.70 BSBagExpect worn.main_hand it_tigerstripe_daggers
+94.80 BSBagTake it_nightrose_daggers 1
+95.40 BSGear
+95.50 shot gear_weapons_skirmisher_10_tigerstripe_daggers
+# it_emberwing_knives: SM_Dagger_Unique_6, tier 3
+95.90 BSBagGive it_emberwing_knives 1
+96.00 BSBagUse it_emberwing_knives Done
+96.10 BSBagExpect worn.main_hand it_emberwing_knives
+96.20 BSBagTake it_tigerstripe_daggers 1
+96.80 BSGear
+96.90 shot gear_weapons_skirmisher_11_emberwing_knives
+97.30 BSGear None 0
+99.70 BSGear
+99.80 BSCombatWatch player 430 20 -3
+100.20 shot gear_weapons_skirmisher_11_emberwing_knives_stowed_behind
+100.70 BSCombatWatch player 430 90 -3
+101.10 shot gear_weapons_skirmisher_11_emberwing_knives_stowed_side
+101.30 BSCombatWatch player 430 135 -3
+101.40 BSGear None 1
+# it_ashhorn_knives: SM_Dagger_Boss, tier 5
+103.50 BSBagGive it_ashhorn_knives 1
+103.60 BSBagUse it_ashhorn_knives Done
+103.70 BSBagExpect worn.main_hand it_ashhorn_knives
+103.80 BSBagTake it_emberwing_knives 1
+104.40 BSGear
+104.50 shot gear_weapons_skirmisher_12_ashhorn_knives
+104.90 BSCombatWatchOff
+# cl_mage: 8 weapons
+105.50 BSTeleport 0 -2500 110 0
+105.60 BSCombatClass cl_mage
+106.00 BSCombatWatch player 430 135 -3
+# it_shardtip_staff: SM_Staff_Common_3, tier 1
+106.20 BSBagGive it_shardtip_staff 1
+106.30 BSBagUse it_shardtip_staff Done
+106.40 BSBagExpect worn.main_hand it_shardtip_staff
+106.60 BSGear None 1
+109.10 BSGear
+109.20 shot gear_weapons_mage_01_shardtip_staff
+109.60 BSGear None 0
+112.00 BSGear
+112.10 BSCombatWatch player 430 20 -3
+112.50 shot gear_weapons_mage_01_shardtip_staff_stowed_behind
+113.00 BSCombatWatch player 430 90 -3
+113.40 shot gear_weapons_mage_01_shardtip_staff_stowed_side
+113.60 BSCombatWatch player 430 135 -3
+113.70 BSGear None 1
+# it_amethyst_root_staff: SM_Staff_Common_1, tier 1
+115.80 BSBagGive it_amethyst_root_staff 1
+115.90 BSBagUse it_amethyst_root_staff Done
+116.00 BSBagExpect worn.main_hand it_amethyst_root_staff
+116.10 BSBagTake it_shardtip_staff 1
+116.70 BSGear
+116.80 shot gear_weapons_mage_02_amethyst_root_staff
+# it_ringed_ember_staff: SM_Staff_Common_2, tier 1
+117.20 BSBagGive it_ringed_ember_staff 1
+117.30 BSBagUse it_ringed_ember_staff Done
+117.40 BSBagExpect worn.main_hand it_ringed_ember_staff
+117.50 BSBagTake it_amethyst_root_staff 1
+118.10 BSGear
+118.20 shot gear_weapons_mage_03_ringed_ember_staff
+# it_cradled_orb_staff: SM_Staff_Unique_3, tier 3
+118.60 BSBagGive it_cradled_orb_staff 1
+118.70 BSBagUse it_cradled_orb_staff Done
+118.80 BSBagExpect worn.main_hand it_cradled_orb_staff
+118.90 BSBagTake it_ringed_ember_staff 1
+119.50 BSGear
+119.60 shot gear_weapons_mage_04_cradled_orb_staff
+120.00 BSGear None 0
+122.40 BSGear
+122.50 BSCombatWatch player 430 20 -3
+122.90 shot gear_weapons_mage_04_cradled_orb_staff_stowed_behind
+123.40 BSCombatWatch player 430 90 -3
+123.80 shot gear_weapons_mage_04_cradled_orb_staff_stowed_side
+124.00 BSCombatWatch player 430 135 -3
+124.10 BSGear None 1
+# it_tideorb_staff: SM_Staff_Unique_5, tier 3
+126.20 BSBagGive it_tideorb_staff 1
+126.30 BSBagUse it_tideorb_staff Done
+126.40 BSBagExpect worn.main_hand it_tideorb_staff
+126.50 BSBagTake it_cradled_orb_staff 1
+127.10 BSGear
+127.20 shot gear_weapons_mage_05_tideorb_staff
+# it_frostbloom_staff: SM_Staff_Elite_4, tier 4
+127.60 BSBagGive it_frostbloom_staff 1
+127.70 BSBagUse it_frostbloom_staff Done
+127.80 BSBagExpect worn.main_hand it_frostbloom_staff
+127.90 BSBagTake it_tideorb_staff 1
+128.50 BSGear
+128.60 shot gear_weapons_mage_06_frostbloom_staff
+# it_thorned_eclipse_staff: SM_Staff_Elite_1, tier 4
+129.00 BSBagGive it_thorned_eclipse_staff 1
+129.10 BSBagUse it_thorned_eclipse_staff Done
+129.20 BSBagExpect worn.main_hand it_thorned_eclipse_staff
+129.30 BSBagTake it_frostbloom_staff 1
+129.90 BSGear
+130.00 shot gear_weapons_mage_07_thorned_eclipse_staff
+# it_ashhorn_staff: SM_Staff_Boss, tier 5
+130.40 BSBagGive it_ashhorn_staff 1
+130.50 BSBagUse it_ashhorn_staff Done
+130.60 BSBagExpect worn.main_hand it_ashhorn_staff
+130.70 BSBagTake it_thorned_eclipse_staff 1
+131.30 BSGear
+131.40 shot gear_weapons_mage_08_ashhorn_staff
+131.80 BSCombatWatchOff
+# cl_mender: 7 weapons
+132.40 BSTeleport 0 -2500 110 0
+132.50 BSCombatClass cl_mender
+132.90 BSCombatWatch player 430 135 -3
+# it_curlwood_crook: SM_Staff_Common_5, tier 1
+133.10 BSBagGive it_curlwood_crook 1
+133.20 BSBagUse it_curlwood_crook Done
+133.30 BSBagExpect worn.main_hand it_curlwood_crook
+133.50 BSGear None 1
+136.00 BSGear
+136.10 shot gear_weapons_mender_01_curlwood_crook
+136.50 BSGear None 0
+138.90 BSGear
+139.00 BSCombatWatch player 430 20 -3
+139.40 shot gear_weapons_mender_01_curlwood_crook_stowed_behind
+139.90 BSCombatWatch player 430 90 -3
+140.30 shot gear_weapons_mender_01_curlwood_crook_stowed_side
+140.50 BSCombatWatch player 430 135 -3
+140.60 BSGear None 1
+# it_birch_crescent_staff: SM_Staff_Common_4, tier 1
+142.70 BSBagGive it_birch_crescent_staff 1
+142.80 BSBagUse it_birch_crescent_staff Done
+142.90 BSBagExpect worn.main_hand it_birch_crescent_staff
+143.00 BSBagTake it_curlwood_crook 1
+143.60 BSGear
+143.70 shot gear_weapons_mender_02_birch_crescent_staff
+# it_dawnsun_staff: SM_Staff_Unique_2, tier 3
+144.10 BSBagGive it_dawnsun_staff 1
+144.20 BSBagUse it_dawnsun_staff Done
+144.30 BSBagExpect worn.main_hand it_dawnsun_staff
+144.40 BSBagTake it_birch_crescent_staff 1
+145.00 BSGear
+145.10 shot gear_weapons_mender_03_dawnsun_staff
+145.50 BSGear None 0
+147.90 BSGear
+148.00 BSCombatWatch player 430 20 -3
+148.40 shot gear_weapons_mender_03_dawnsun_staff_stowed_behind
+148.90 BSCombatWatch player 430 90 -3
+149.30 shot gear_weapons_mender_03_dawnsun_staff_stowed_side
+149.50 BSCombatWatch player 430 135 -3
+149.60 BSGear None 1
+# it_lilybud_staff: SM_Staff_Unique_1, tier 3
+151.70 BSBagGive it_lilybud_staff 1
+151.80 BSBagUse it_lilybud_staff Done
+151.90 BSBagExpect worn.main_hand it_lilybud_staff
+152.00 BSBagTake it_dawnsun_staff 1
+152.60 BSGear
+152.70 shot gear_weapons_mender_04_lilybud_staff
+# it_green_serpent_staff: SM_Staff_Unique_4, tier 3
+153.10 BSBagGive it_green_serpent_staff 1
+153.20 BSBagUse it_green_serpent_staff Done
+153.30 BSBagExpect worn.main_hand it_green_serpent_staff
+153.40 BSBagTake it_lilybud_staff 1
+154.00 BSGear
+154.10 shot gear_weapons_mender_05_green_serpent_staff
+# it_spiralwind_staff: SM_Staff_Elite_3, tier 4
+154.50 BSBagGive it_spiralwind_staff 1
+154.60 BSBagUse it_spiralwind_staff Done
+154.70 BSBagExpect worn.main_hand it_spiralwind_staff
+154.80 BSBagTake it_green_serpent_staff 1
+155.40 BSGear
+155.50 shot gear_weapons_mender_06_spiralwind_staff
+# it_hourglass_lyre_staff: SM_Staff_Elite_2, tier 4
+155.90 BSBagGive it_hourglass_lyre_staff 1
+156.00 BSBagUse it_hourglass_lyre_staff Done
+156.10 BSBagExpect worn.main_hand it_hourglass_lyre_staff
+156.20 BSBagTake it_spiralwind_staff 1
+156.80 BSGear
+156.90 shot gear_weapons_mender_07_hourglass_lyre_staff
+157.30 BSCombatWatchOff
+158.40 quit

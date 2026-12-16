@@ -1,0 +1,60 @@
+# The Dark Beacon as a player meets it on the zone: the side path up the Crag, and the Rimcutters' own three camps on
+# it (the design's spawns, with bodies since 21 Nov 2026). Until then the zone had no Rimcutters and every test made
+# its own camp beside the quest's giver, so nobody had walked this path or fought on it.
+# Part A, the path with nobody on it (BSCombatClear): each of its five legs is run from its own start with the keys'
+# own path (BSDrive); the BSWhere after a leg must be within a few metres of the next leg's start:
+#   leg 1 ends near x=875 y=19250, leg 2 near x=2750 y=20750, leg 3 near x=500 y=20875 (the lower ledge),
+#   leg 4 near x=-125 y=22125 (the middle ledge), leg 5 near x=600 y=22850 (the top, 11 m from the tower).
+# Part B, the foreman's camp as it stands (BSCombatDesignCamps): a level 8 knight comes from its far side, so the
+# middle ledge's camp is not in it, and the test's hands (BSQuestFight) fight the foreman alone while her chiseler
+# and her lookout are at him too: what he loses is more than a player loses who takes them one by one.
+# What to read: the BSWhere lines of part A; in part B "BSCreatures" (where each stands: nobody within 6.4 m of the
+# tower's middle at x=1500 y=23500), "BSQuestFight: done" with the health left.
+# About 105 seconds of game time, 9 pictures (Saved/Tests/quests_zone_beacon_path_*.png).
+# Run: python Tools/run_batch.py --name beacon --test quests_zone_beacon_path --zone --timeout 1200 --keep "BSWhere|BSQuestFight|rror|BSCreatures:"
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+1.2 BSCombatClass cl_knight
+1.3 BSCombatLevel 7
+1.6 BSCombatClear
+# ---- A. the path
+2.0 BSTeleport -1250 17450 4660 40.3
+3.6 BSLook 40 -14
+4.0 BSWhere
+4.2 shot quests_zone_beacon_path_01_the_paths_foot
+4.6 BSDrive 1 0 0 4.5
+9.8 BSWhere
+10.0 BSTeleport 875 19250 5160 38.7
+11.6 BSLook 39 -14
+12.0 BSDrive 1 0 0 3.9
+16.6 BSWhere
+16.8 shot quests_zone_beacon_path_02_the_first_turn
+17.0 BSTeleport 2750 20750 6060 176.8
+18.6 BSLook 177 -14
+19.0 BSDrive 1 0 0 3.6
+23.4 BSWhere
+23.6 shot quests_zone_beacon_path_03_the_lower_ledge
+24.0 BSTeleport 500 20875 6160 116.6
+25.6 BSLook 117 -14
+26.0 BSDrive 1 0 0 2.2
+29.0 BSWhere
+29.2 shot quests_zone_beacon_path_04_the_middle_ledge
+29.4 BSTeleport -125 22125 6460 45
+31.0 BSLook 45 -14
+31.4 BSDrive 1 0 0 1.6
+33.8 BSWhere
+34.0 shot quests_zone_beacon_path_05_the_top_and_the_tower
+# ---- B. the foreman's camp on the top (the design's own, north-east of the tower), from its far side
+34.4 BSCombatDesignCamps
+34.8 BSCombatLevel 8
+35.0 BSAITeleportXY 3000 23300
+35.6 BSLook 225 -8
+38.0 BSCombatStatus
+38.4 shot quests_zone_beacon_path_06_the_foremans_camp
+38.8 BSQuestFight cr_foreman_brugga 1 120 2400 22600
+46.0 shot quests_zone_beacon_path_07_foreman_brugga
+54.0 shot quests_zone_beacon_path_08_the_fight_goes_on
+100.0 BSLook 225 -8
+100.4 shot quests_zone_beacon_path_09_after_the_fight
+101.0 BSCombatStatus
+102.0 quit

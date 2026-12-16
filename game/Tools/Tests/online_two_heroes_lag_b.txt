@@ -1,0 +1,120 @@
+# Online, stage 1: two heroes in one world. The SECOND client's script (Vaenor).
+# Written by Tools/Online/make_two_heroes.py: change it there. Played by Tools/Online/run_online.ps1, never by
+# run_game.ps1 (it needs a server and the other client), in two windows only: a client without a window
+# (-Headless: -NullRHI) draws no body, and body_drawn=1 is checked all through:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_two_heroes_lag -Lag 200 -Loss 5
+# What a pass needs: run_online.ps1's PASS (every BSNetExpect yes, every BSNetSee line the same on the server and
+# both clients, nothing refused by the server's check, the pictures there). Look at the pictures.
+2.00 EnableCheats
+3.00 BSNetWatch 1 700 160 26
+173.00 BSNetWatch 0
+173.05 BSNetWatchOther 1 700 160 26
+173.10 BSNetPerf b_act 95
+173.20 BSNetPlace -55000 33300 ground 180
+173.40 BSNetPlaceOther -54700 33700 ground 180
+174.00 BSLook 180 -12
+177.00 BSNetSee b_standing who=Vaenor riding=0 gallop=0 glide=0 swim=0 mode=walking body_off_under=60 body_drawn=1
+177.20 BSNetOther BSUIExpect plate.Vaenor shown
+177.50 BSNetShot online_b_01_standing
+178.50 BSNetSeeWait b_standing
+178.50 BSDrive 1 0 0 2
+179.50 BSNetSee b_walking who=Vaenor mode=walking body_off_under=80 body_drawn=1
+179.60 BSNetShot online_b_02_walking
+181.50 BSNetSee b_walked who=Vaenor mode=walking
+182.00 BSNetSeeWait b_walked
+182.00 BSDrive 0 1 0 1.2
+182.70 BSNetSee b_strafing who=Vaenor mode=walking
+183.60 BSNetSeeWait b_strafing
+183.60 BSDrive 0 0 1 0.5
+184.40 BSNetSee b_turned who=Vaenor mode=walking
+184.90 BSNetSeeWait b_turned
+184.90 BSDrive 0 0 -1 0.5
+186.20 BSJump
+188.20 BSNetSee b_landed who=Vaenor mode=walking
+188.45 BSNetSeeWait b_landed
+188.45 BSLook 180 -12
+188.70 BSNetWatchOther 2 620 150 50
+189.00 BSMount RidingHorse
+189.50 BSNetShot online_b_03_getting_on
+191.50 BSNetSee b_on_horse who=Vaenor riding=1 mount=RidingHorse gallop=0 mode=walking
+192.00 BSNetSeeWait b_on_horse
+192.00 BSDrive 1 0 0 2
+193.20 BSNetSee b_riding who=Vaenor riding=1 mount=RidingHorse body_off_under=320 body_drawn=1
+193.25 BSNetOther BSUIExpect plate.Vaenor shown
+193.30 BSNetShot online_b_04_riding
+194.50 BSNetSeeWait b_riding
+194.50 BSGallopKey down
+194.60 BSDrive 1 0 0 2.6
+195.40 BSNetSee b_galloping who=Vaenor riding=1 gallop=1 body_off_under=320 body_drawn=1
+195.60 BSNetShot online_b_05_galloping
+197.25 BSNetSeeWait b_galloping
+197.25 BSDrive 1 0 0 4.5
+197.30 BSGallopKey up
+198.20 BSNetSee b_gallop_stopped who=Vaenor riding=1 gallop=0
+198.25 BSNetRequests b_gallop_first mount.gallop_taken_Vaenor=1 mount.gallop_taken_full_Vaenor=1 mount.gallop_taken_part_Vaenor=0 mount.gallop_taken_odd_Vaenor=0
+199.35 BSNetSeeWait b_gallop_stopped
+199.35 BSDrive 1 0 0 2.4
+199.40 BSGallopKey down
+200.60 BSNetSee b_galloping_part_filled who=Vaenor riding=1 gallop=1 body_off_under=320 body_drawn=1
+200.90 BSNetRequests b_gallops mount.gallop_taken_Vaenor=2 mount.gallop_taken_part_Vaenor_clean=1 mount.gallop_taken_odd_Vaenor=0
+201.70 BSNetSeeWait b_galloping_part_filled
+201.70 BSGallopKey up
+203.80 BSNetSee b_rode who=Vaenor riding=1 gallop=0 mode=walking
+204.20 BSNetSeeWait b_rode
+204.20 BSDismount
+206.60 BSNetSee b_off_horse who=Vaenor riding=0 mount=none mode=walking
+207.10 BSNetSeeWait b_off_horse
+207.10 BSLook 180 -12
+207.30 BSMount WarBoar
+209.80 BSNetSee b_on_boar who=Vaenor riding=1 mount=WarBoar
+209.90 BSNetShot online_b_06_on_boar
+210.40 BSNetSeeWait b_on_boar
+210.40 BSDrive 1 0 0 1.5
+212.40 BSNetSee b_rode_boar who=Vaenor riding=1 mount=WarBoar body_off_under=320 body_drawn=1
+212.80 BSNetSeeWait b_rode_boar
+212.80 BSDismount
+215.30 BSNetSee b_off_boar who=Vaenor riding=0 mount=none mode=walking
+215.90 BSNetGuard b_road who=Vaenor refused=0
+216.50 BSNetSeeWait b_off_boar
+216.50 BSNetPlace 82064 -42826 20652 164.5
+216.70 BSNetPlaceOther 83729 -41125 20592 -135
+217.10 BSLook 164.5 -16
+217.50 BSGlideGrant 1
+218.50 BSNetWatchOther 2 420 110 25
+220.00 BSNetSee b_on_the_leap who=Vaenor glide=0 swim=0 riding=0
+220.10 BSNetShot online_b_07_on_the_leap
+220.90 BSNetWatchOther 2 780 90 148
+221.00 BSNetSeeWait b_on_the_leap
+221.00 BSGlideBegin
+221.10 BSDrive 1 0 0 2.0
+223.70 BSNetStall 0.6
+225.00 BSNetSee b_gliding who=Vaenor glide=1 mode=falling riding=0 body_off_under=320 body_drawn=1
+225.10 BSNetShot online_b_08_gliding
+229.50 BSNetSee b_gliding_on who=Vaenor glide=1 mode=falling body_off_under=320 body_drawn=1
+229.60 BSNetShot online_b_09_gliding_on
+233.00 BSGlideEnd
+233.80 BSNetShot online_b_10_the_wing_closed
+237.50 BSNetSee b_dead_of_the_fall who=Vaenor glide=0 dead=1
+237.70 BSNetShot online_b_11_landed
+238.90 BSNetGuard b_glide who=Vaenor refused=0
+239.90 BSCombatRelease
+241.90 BSNetSee b_stood_up who=Vaenor glide=0 dead=0 mode=walking
+243.50 BSNetSeeWait b_stood_up
+243.50 BSNetPlace 72131 -48777 17273 12.1
+243.70 BSNetPlaceOther 72050 -49150 ground 12.1
+244.10 BSLook 12 -12
+245.00 BSNetWatchOther 2 560 190 62
+247.50 BSNetSee b_on_the_bank who=Vaenor swim=0 glide=0 mode=walking
+248.50 BSNetSeeWait b_on_the_bank
+248.50 BSDrive 1 0 0 14
+248.90 BSNetSee b_wading who=Vaenor swim=0 mode=walking
+249.60 BSNetShot online_b_12_wading
+251.90 BSNetSee b_swimming who=Vaenor swim=1 mode=flying body_off_under=320 body_drawn=1
+252.10 BSNetShot online_b_13_swimming
+253.80 BSNetSee b_swimming_on who=Vaenor swim=1 mode=flying
+265.00 BSNetSee b_out_of_the_water who=Vaenor swim=0 mode=walking
+265.20 BSNetShot online_b_14_on_the_far_bank
+267.50 BSNetSee b_the_other who=Saelis riding=0 glide=0 swim=0
+269.50 BSNetGuard b_act who=Vaenor refused=0
+271.50 BSNetWatch 1 700 160 26
+299.00 quit

@@ -1,0 +1,233 @@
+# Online, stage 3, part 3: the skill trees' open pieces on the server (task online-003; skills-001's rules). The FIRST
+# client's script (Saelis, a mender); the second (online_skills_b.txt, Vaenor, a knight) acts once this one's part has
+# ended, while this client stays. Played by Tools/Online/run_online.ps1, which reads the heroes from the next line:
+# heroes: Saelis,light_elf,m,cl_mender | Vaenor,orc,m,cl_knight
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_skills -Headless
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_skills -Headless -Lag 200 -Loss 5
+# Mixed aiming's aim goes to the server with the skill's request, and the server checks it. A run without a window has
+# no pointer, so the aim is set by hand here (BSNetAim: what the player's side would have worked out, or what a cheater
+# would send); the use itself is the player's own path (BSCombatUse).
+# On the field, the server makes Saelis a mender of level 4 (a test's gift). He lays Quiet Ground 12 m ahead and 5 m to
+# his right: the circle lies there, on the ground, on the server and in both windows (circles, circle_x, circle_y and
+# circle_z: the same on all three; a window counts a circle when it shows it). With nobody chosen he heals Vaenor, the friend "under his pointer", who was hurt by a test's blow. Cheats, each
+# refused or left out, with nothing changed: a circle 200 m away and one under the ground (combat.aim_refused_OutOfRange),
+# a free swing for Dawn Spark, which has none (combat.aim_left_out; with no target it is refused as always), and a
+# circle's request that says it has a place and sends no numbers for it (a cheater's, refused). A circle asked for 9 m
+# above the ground is laid on the ground below it, at the ground's height (circle_z), where it was judged. His race's ability (Long Stride) carries him 8 m ahead
+# on all three machines: the server runs the leap, his own window shows it and says when it has (combat.dash_shown),
+# and none of his places is refused for it; the same word sent again, or for a leap that never was, changes nothing.
+# When the leap's end came, his own window had moved him most of its way (heard.dash_shown_little=0).
+# Last, in front of a wall: a circle asked for behind it is refused (not in sight). After the second client's part
+# (from there on the aims the server took are counted for this hero alone, combat.aim_taken_Saelis: what the other
+# player's client did by its own clock is not in them),
+# a solid block 60 cm high that only the server has (BSNetBlock, a test's rock), 6 m ahead of him: a circle asked for
+# 10 cm inside it is refused (a place inside something solid: OutOfRange); one asked for 4 cm inside its top (a
+# place that touches its face: within 5 cm of it) is laid on its top, at the same height on all three machines; and,
+# when the skill is ready again 20 s later, one asked for on its side 30 cm up is laid on the ground at its foot (within
+# 10 cm of the ground's height there, well below the point asked for). The server judges a place by every solid thing
+# it is in: one deeper in any of them than 5 cm is refused. Then, each 20 s after the last (the judge's fifth read):
+# under a rock 2 m high whose top leans 20 degrees towards him (BSNetBlock ... tilt 20: its near face hangs over), a
+# circle asked for 3 cm inside that face is laid on the ground under the overhang, just in front of where the point
+# was (the way out of a face that hangs over leads down and out; only the land's is turned upwards); under a roof 20 cm
+# thick 1.6 m over the ground (lift 160), one asked for 2 cm inside its underside is laid on the ground under the roof,
+# and one asked for 3 cm inside its top on its top; and on a block 60 cm high made as an instance of an instanced mesh
+# (ism), one asked for 4 cm inside its top is laid on its top (the instance's own body is asked how deep: no depth was
+# unknown). (Each use is 22 s after the last: the skill waits 20 s. Before each, the script waits until the server
+# has the skill ready by its own clock, and his window by its own (BSNetSkillReady, the judge's seventh read of the
+# chat: the server's clock falls behind the script's at each frame that stands still, and a use 21.8 s after the last
+# was once refused as not ready yet). The first such wait is asked 2.4 s after a use, so the script waits some 17.6 s
+# there for the server's cooldown: the wait itself is used on every run (k_wait_ready), and the second client's
+# script ends that much later.)
+# Then sloping land (BSNetAim slope: the server looks for land near him that slopes 20 to 45 degrees and tries its
+# ground search for a circle's middle on it): six places sent, from half a centimetre over the slope to 2 cm under it
+# along the slope's own normal, each finds ground within 5 cm of the place on the slope; the rule that left the land
+# straight up would have refused one or more of them (the judge's sixth read). And both sides of the 5 cm a place may
+# lie under the ground (the judge's seventh read): on level land near him and on the slope, a place sent straight
+# down under the land by 3 cm, 1 cm, 4 mm and 1 mm less than the limit, and by the limit itself, finds the land over
+# it, and one by 0.05 mm, 1 mm, 4 mm, 1 cm and 3 cm more than the limit finds nothing at all (the judge's eighth read: a
+# hit far from the place is no right answer there; the ninth: the look for the land over a place reaches 0.1 mm past
+# the limit, and the land it meets counts only within the limit; 20 tries, each judged right:
+# combat.aim_limit_right=20, wrong 0).
+# Then under a roof only 2 cm thick 1.6 m over the ground (lift 160), a circle asked for 3 cm under its underside, in
+# the open air: laid on the ground under the roof, not on the roof's top 5 cm over the point (the judge's eighth read:
+# the look a little upwards for land a point lies just under is for the land alone).
+# Then the lists of his own state at their ceiling (BSNetOwnState pad: the server fills his taught list with
+# made-up names): with 1024 names his own state comes whole (heard.own_state_taught_1024); with 1025 none is sent
+# (combat.own_state_too_long; no state of 1024 names comes meanwhile, as a cut list would, and none at all: his client
+# shows no new revision, heard.own_state_applied=0; those two are judged on a clean line only: on a delayed one a state
+# the server published just before the padding reached it may come after this client's check), and a request to have his state again meanwhile (BSNetAsk
+# combat.state_again) is taken and sends nothing then (combat.state_again_deferred: the last whole state under a new
+# number would pass for a newer one); then his list of 1024 names again, the very state his client has: nothing in it
+# changed, and the request that waited is served now, once (combat.state_again_sent_late), with that same state under
+# a newer revision (heard.own_state_applied=1, with 1024 names, on a clean line; 1 or more on a delayed one: the
+# judge's eighth read, a check that the server sends again what did not change). The server that serves it tells this
+# client, in a test, which revision it sent again (ClientTestStateAgain), and this client finds that very revision
+# shown, with its 1024 names, and no later one in its place (heard.own_state_again_shown=1, _shown_1024=1,
+# _passed=0: the judge's tenth read). Back to his own list, it comes as a newer revision (heard.own_state_applied over 0),
+# the same on the server and his client. At the end: no own state (the chosen way, what is armed, a
+# burst) ever came to this client for the other player's hero since it joined (heard.own_state_other_ever=0), and his
+# one dash's end was counted once, as "most" (heard.dash.1.most).
+# Very last, the server's clock (the judge's eighth read): until then it never ran ahead of the real one and was never
+# held back; the server's world is then set to run twice as fast and is not held back for a second (BSNetSlomo 2 force
+# unguarded): its clock ran ahead (net.clock_ran_ahead), so it is void for the rest of the session (net.clock_void=1;
+# it answers no ask), the faster world is held back to its own speed after that second (net.clock_dilation_held=1),
+# and this client is told to forget what it read of the clock (heard.clock_void=1). This client keeps that word back
+# (BSNetClockTest hold: as if it were still on its way) until his next dash, a stride from the place he began at, is
+# shown here: the show begins (heard.dash_begun_shown=1), the word is taken in the next frame, and the show stops where
+# it is (heard.dash.2.show_stopped=1: it was timed by the clock that is void). Then the last answer of the clock it
+# took comes again, as one sent before the word and come after it: let go (heard.clock_reply_after_void=1, no sample
+# taken), and the clock stays unreadable (heard.clock_unreadable=1). (The judge's ninth read.) A beginning is counted as
+# shown only once its show runs (heard.dash_begun_not_running=0), a stop only of a show that ran
+# (heard.dash_show_stopped_idle=0), and dash 2's end's word then finds no show (heard.dash.2.over): it lets no saved
+# move go and sends no word (heard.dash_closed=0, heard.dash_word_sent=0, checked at both looks, k_void and
+# k_void_replay, since on an uneven line that word comes after the first). (The judge's tenth read.) Last, a client
+# that joins after the clock went void (BSNetClockTest newcomer: this client forgets all it heard of the clock, the
+# word among it, and the server forgets that it told this player): its next ask is answered by that word, once
+# (net.clock_void_told_late=1, heard.clock_void=1 and no sample), and then nothing more (heard.clock_void=0 at the
+# next look) while the clock stays unreadable. (The judge's tenth read: a player who joins later was never told.) A
+# client told asks no more: no ask in the second after the word, twice (heard.clock_asked=0 at k_void_replay and at
+# k_void_newcomer_read; the judge's eleventh read).
+# Between his state and the clock, the drop's rule at its edges (BSNetDropRule: the server judges it with a fixed time
+# between checks, by the very functions its move check uses: a drop 0.01 cm over the credit refused and nothing taken,
+# one exactly at it taken and the credit then 0, refusals one after another stopping at the ceiling, one exactly at
+# the ceiling taken; and a report right after one refused at the ceiling, with no gap left: the credit down to the full
+# mark, the old ceiling refused, the full mark taken): twelve checks, none wrong (net.drop_rule_checked=12,
+# net.drop_rule_wrong=0; the judge's tenth and eleventh reads).
+# A step that changes what a snapshot shows comes 2 s after it, so that it waits until every client has written it.
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+3.00 BSNetWatch 0
+21.00 BSNetPlace -60000 34500 ground 180
+21.30 BSNetPlaceOther -60900 35300 ground 0
+22.00 BSLook 180 -12
+22.20 BSNetWatchOther 1 700 160 26
+26.00 BSNetSee k_start who=Saelis class=cl_mender race_skill=rc_long_stride level=1 circles=0 branch=none armed=none burst=0
+26.50 BSNetSee k_b_start who=Vaenor class=cl_knight race_skill=rc_shrug_it_off level=1 branch=none armed=none burst=0
+28.50 BSNetGive made 4
+30.50 BSNetSee k_made who=Saelis level=4
+32.00 BSNetAim point 1200 500
+32.50 BSCombatUse 3
+34.50 BSNetSee k_circle who=Saelis circles=1 circle_x_over=-61220 circle_x_under=-61180 circle_y_over=33980 circle_y_under=34020 circle_z_over=2846 circle_z_under=2856
+34.70 BSNetShot online_skills_01_circle
+34.90 BSNetRequests k_circle_server combat.aim_taken=1 combat.aim_refused=0 combat.aim_left_out=0
+37.30 BSNetHurt other 60
+38.50 BSNetSee k_b_hurt who=Vaenor hp_under=75 combat=1
+38.80 BSNetAim unit Vaenor
+40.50 BSCombatUse 2
+41.50 BSNetSee k_healing who=Saelis casting=sk_mending_light target=none
+43.10 BSNetSee k_b_healed who=Vaenor hp_over=99
+45.80 BSNetAim point 20000 0
+46.00 BSCombatUse 3
+46.80 BSNetAim point 800 0 -400
+47.00 BSCombatUse 3
+48.80 BSNetAim swing
+49.00 BSCombatUse 1
+49.40 BSNetAsk combat.skill 1 3 0 0 1
+50.30 BSNetRequests k_cheats_server combat.aim_refused=3 combat.aim_refused_OutOfRange=3 combat.aim_left_out=1 combat.aim_taken=3
+50.50 BSNetSee k_cheats who=Saelis circles=1 casting=none
+56.10 BSNetSkillReady k_circle_two_ready 3
+56.30 BSNetAim point 800 -300 900
+56.50 BSCombatUse 3
+58.50 BSNetSee k_circle_two who=Saelis circles=2 circle_x_over=-60820 circle_x_under=-60780 circle_y_over=34780 circle_y_under=34820 circle_z_over=2930 circle_z_under=2940
+60.50 BSCombatUse 7
+62.50 BSNetSee k_stride who=Saelis x_over=-60860 x_under=-60740 y_over=34460 y_under=34540
+62.70 BSNetGuard k_stride_guard who=Saelis refused=0 runs_late=0
+62.90 BSNetRequests k_stride_server combat.dash_shown_taken=1 combat.dash_shown_unknown=0
+63.10 BSNetSent k_stride_shown heard.dash.1.most_clean=1
+64.50 BSNetAsk combat.dash_shown 1 1
+64.70 BSNetAsk combat.dash_shown 1 7
+# (Both in one moment: with 5 s between the two, as in sk201, when the window stood still on its way into the town, the
+# other window lets its copy of him go, and counts his circles anew.)
+65.90 BSNetPlaceOther 90123 -38871 17460 160
+65.90 BSNetPlace 88120 -37950 17480 -150
+67.90 BSNetCheat wall 3000
+70.90 BSNetSee k_at_wall who=Saelis mode=walking
+71.40 BSNetAim point 500 0
+72.90 BSCombatUse 3
+74.20 BSNetRequests k_wall_server combat.aim_refused=4 combat.aim_refused_NotInSight=1 combat.aim_taken=4 combat.dash_shown_taken=1 combat.dash_shown_unknown=2
+74.40 BSNetCheat off
+# (The two scripts meet here: in sk200, 12 Dec 2026, a window stood still for 9 s as the town came in, and the other
+# script set both heroes far away before his aim at the wall had reached the server.)
+79.90 BSNetStartTogether 2
+226.00 BSNetBlock 600 -300 60
+227.00 BSNetAim point 600 -300 50
+227.20 BSCombatUse 3
+228.20 BSNetAim point 600 -300 56
+228.40 BSCombatUse 3
+230.40 BSNetSee k_block who=Saelis circles=3 circle_x_over=-60320 circle_x_under=-60280 circle_y_over=35180 circle_y_under=35220 circle_z_over=2967 circle_z_under=2977
+230.60 BSNetRequests k_block_server combat.aim_refused=5 combat.aim_refused_OutOfRange=4 combat.aim_refused_NotInSight=1 combat.aim_taken_Saelis=5
+230.80 BSNetSkillReady k_wait_ready 3
+249.60 BSNetSkillReady k_side_ready 3
+249.80 BSNetAim point 500 -300 30
+250.00 BSCombatUse 3
+252.00 BSNetSee k_side who=Saelis circles=4 circle_x_over=-60220 circle_x_under=-60180 circle_y_over=35180 circle_y_under=35220 circle_z_over=2899 circle_z_under=2919
+252.20 BSNetRequests k_side_server combat.aim_refused=5 combat.aim_taken_Saelis=6
+252.60 BSNetBlock off
+268.00 BSNetBlock 600 -300 200 tilt 20
+271.20 BSNetSkillReady k_overhang_ready 3
+271.40 BSNetAim point 509 -300 68
+271.60 BSCombatUse 3
+273.60 BSNetSee k_overhang who=Saelis circles=5 circle_x_over=-60225 circle_x_under=-60185 circle_y_over=35180 circle_y_under=35220 circle_z_over=2898 circle_z_under=2922
+273.80 BSNetRequests k_overhang_server combat.aim_refused=5 combat.aim_taken_Saelis=7 combat.aim_depth_unknown=0
+290.00 BSNetBlock 600 -300 20 lift 160
+292.80 BSNetSkillReady k_roof_under_ready 3
+293.00 BSNetAim point 600 -300 162
+293.20 BSCombatUse 3
+295.20 BSNetSee k_under_roof who=Saelis hp_over=159 combat=0 circles=6 circle_x_over=-60320 circle_x_under=-60280 circle_y_over=35180 circle_y_under=35220 circle_z_over=2902 circle_z_under=2922
+295.40 BSNetRequests k_under_roof_server combat.aim_refused=5 combat.aim_taken_Saelis=8
+314.60 BSNetSkillReady k_roof_top_ready 3
+314.80 BSNetAim point 600 -300 177
+315.00 BSCombatUse 3
+317.00 BSNetSee k_on_roof who=Saelis circles=7 circle_x_over=-60320 circle_x_under=-60280 circle_y_over=35180 circle_y_under=35220 circle_z_over=3087 circle_z_under=3097
+317.20 BSNetRequests k_on_roof_server combat.aim_refused=5 combat.aim_taken_Saelis=9
+334.00 BSNetBlock 600 -300 60 ism
+336.60 BSNetSkillReady k_ism_ready 3
+336.80 BSNetAim point 600 -300 56
+337.00 BSCombatUse 3
+339.00 BSNetSee k_ism who=Saelis circles=8 circle_x_over=-60320 circle_x_under=-60280 circle_y_over=35180 circle_y_under=35220 circle_z_over=2967 circle_z_under=2977
+339.20 BSNetRequests k_ism_server combat.aim_refused=5 combat.aim_taken_Saelis=10 combat.aim_depth_unknown=0
+339.40 BSNetBlock off
+339.60 BSNetAim slope 30000
+340.00 BSNetRequests k_slope_server combat.aim_slope_none=0 combat.aim_slope_tried=6 combat.aim_slope_found=6 combat.aim_slope_old_rule_refused_over=0 combat.aim_depth_unknown=0 combat.aim_level_none=0 combat.aim_limit_tried=20 combat.aim_limit_right=20 combat.aim_limit_wrong=0
+356.00 BSNetBlock 600 -300 2 lift 160
+358.60 BSNetSkillReady k_thin_roof_ready 3
+358.80 BSNetAim point 600 -300 157
+359.00 BSCombatUse 3
+361.00 BSNetSee k_thin_roof who=Saelis circles=9 circle_x_over=-60320 circle_x_under=-60280 circle_y_over=35180 circle_y_under=35220 circle_z_over=2902 circle_z_under=2922
+361.20 BSNetRequests k_thin_roof_server combat.aim_refused=5 combat.aim_taken_Saelis=11 combat.aim_depth_unknown=0
+361.60 BSNetBlock off
+362.00 BSNetOwnState pad 1024
+364.00 BSNetSent k_pad_1024 heard.own_state_taught_1024_ever_over=0 heard.own_state_taught_1025_ever=0
+364.20 BSNetRequests k_pad_1024_server combat.own_state_too_long_since=0
+364.40 BSNetOwnState pad 1025
+365.40 BSNetAsk combat.state_again 1
+366.40 BSNetRequests k_pad_1025_server combat.own_state_too_long_over_since=0 combat.state_again_since=1 combat.state_again_deferred_since=1 combat.state_again_sent_late_since=0
+366.60 BSNetSent k_pad_1025 heard.own_state_taught_1025_ever=0 heard.own_state_taught_1024_clean=0 heard.own_state_applied_clean=0
+366.80 BSNetOwnState pad 1024
+368.80 BSNetRequests k_pad_same_server combat.state_again_sent_late_since=1 combat.state_again_deferred_since=0
+369.00 BSNetSent k_pad_same heard.own_state_applied_clean=1 heard.own_state_applied_over=0 heard.own_state_taught_1024_clean=1 heard.own_state_taught_1024_over=0 heard.own_state_taught_1025_ever=0 heard.own_state_again_told=1 heard.own_state_again_shown=1 heard.own_state_again_shown_1024=1 heard.own_state_again_passed=0
+369.20 BSNetOwnState pad 0
+# (Whole and out of a fight at the two snapshots, before the roof part (k_under_roof) and after it.)
+371.20 BSNetSee k_pad_after who=Saelis level=4 hp_over=159 combat=0
+371.40 BSNetSent k_pad_back heard.own_state_applied_over=0 heard.own_state_taught_1024=0 heard.own_state_taught_1025_ever=0
+371.60 BSNetRequests k_pad_back_server combat.state_again_sent_late_since=0 combat.state_again_deferred_since=0 combat.state_again_refused=0 combat.own_state_too_long_since=0
+372.20 BSNetDropRule
+372.80 BSNetRequests k_drop_rule_server net.drop_rule_checked=12 net.drop_rule_wrong=0
+373.40 BSNetPlace -60000 34500 ground 180
+374.00 BSNetSent k_private heard.own_state_other_ever=0 heard.dash_shown_any_ever=1 heard.dash_shown_little_ever=0 heard.dash_shown_over_ever=0 heard.dash_shown_stray_ever=0
+374.20 BSNetRequests k_clock_server net.clock_ran_ahead=0 net.clock_void=0 net.clock_fixed_step=0 net.clock_dilation_held=0
+374.10 BSNetClockTest hold
+374.40 BSNetSlomo 2 force unguarded
+376.40 BSCombatUse 7
+377.40 BSNetRequests k_void_server net.clock_ran_ahead_over=0 net.clock_void=1 net.clock_dilation_held=1 net.clock_fixed_step=0
+377.60 BSNetSent k_void heard.clock_void=1 heard.clock_void_held=1 heard.clock_void_hold_timed_out=0 heard.dash_begun_shown=1 heard.dash_begun_not_running=0 heard.dash_show_stopped=1 heard.dash_show_stopped_idle=0 heard.dash.2.show_stopped=1 heard.dash_closed=0 heard.dash_word_sent=0
+378.00 BSNetClockTest replay
+378.40 BSNetClockTest read
+378.80 BSNetSent k_void_replay heard.clock_asked=0 heard.clock_reply_after_void=1 heard.clock_sample=0 heard.clock_unreadable=1 heard.clock_readable=0 heard.dash.2.over_ever=1 heard.dash.2.show_stopped_ever=1 heard.dash_closed=0 heard.dash_word_sent=0
+379.00 BSNetClockTest newcomer
+380.60 BSNetSent k_void_newcomer heard.clock_asked_over=0 heard.clock_void=1 heard.clock_void_held=0 heard.clock_sample=0 heard.clock_reply_after_void=0 heard.dash_show_stopped=0
+# (And no skill of his was asked while he lay dead: the server counts such an ask, by his name.)
+380.80 BSNetRequests k_void_newcomer_server net.clock_void_told_late=1 combat.skill_refused_Dead_Saelis=0
+381.00 BSNetClockTest read
+381.60 BSNetSent k_void_newcomer_read heard.clock_asked=0 heard.clock_void=0 heard.clock_unreadable=1 heard.clock_readable=0 heard.clock_sample=0
+383.00 quit

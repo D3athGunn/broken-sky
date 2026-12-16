@@ -1,0 +1,43 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+# The stage: The Reeve's Welcome counts as handed in, and the hero is level 2, the quest's own.
+1.7 BSQuestDone the_reeves_welcome
+1.8 BSQuestDone know_your_neighbours
+1.9 BSQuestDone the_sixth_chair
+2.0 BSQuestDone what_the_sky_dropped
+2.1 BSQuestDone a_banner_to_stand_under
+2.2 BSQuestDone supper_round
+2.4 BSCombatLevel 2
+3.2 BSNpcGoto uumek 800
+5.4 BSNpcWalkTo uumek 250
+8.7 BSNpcTalk uumek
+9.7 BSQuestYes
+10.1 BSQuestExpect home_before_dark active
+10.9 BSQuestGoto cr_lost_lamb 1 150 0
+12.7 BSLook 35 -22
+13.1 shot quests_zone_wolves_01_the_lost_lamb
+13.5 BSQuestUse
+14.1 BSQuestExpectCount home_before_dark o1 1
+14.5 BSQuestFight cr_grey_wolf 2 90 -137691 90771
+38.5 shot quests_zone_wolves_02_wolves_a1
+106.5 BSQuestExpectLed cr_lost_lamb 1 1
+106.9 BSQuestFight cr_grey_wolf 2 90 -133723 82700
+130.9 shot quests_zone_wolves_03_wolves_a2
+198.9 BSQuestExpectLed cr_lost_lamb 1 1
+199.3 BSQuestFight cr_grey_wolf 2 90 -129314 73729
+223.3 shot quests_zone_wolves_04_wolves_a3
+291.3 BSQuestExpectLed cr_lost_lamb 1 1
+291.7 BSNpcWalkTo uumek 300
+325.7 BSQuestObjects 0
+326.1 BSQuestExpect home_before_dark ready
+326.3 BSQuestExpectAmbushes home_before_dark 3
+326.5 BSWhere
+326.7 shot quests_zone_wolves_05_the_lamb_home
+327.3 BSNpcTalk uumek
+328.5 BSQuestYes
+328.9 BSQuestExpect home_before_dark done
+329.5 BSQuestStatus 1
+329.9 quit

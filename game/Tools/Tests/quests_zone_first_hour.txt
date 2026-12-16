@@ -1,0 +1,210 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+1.7 BSUIDebug 1
+1.8 BSCombatLog 1
+# A new hero: level 1, an empty purse, an empty bag, his class's weapon in his hand.
+2.2 BSBagExpect level 1
+2.2 BSBagExpect silver 0
+2.2 BSBagExpect used 0
+2.3 BSBag
+2.5 BSQuestMarkers
+# 1. The Reeve's Welcome: Hegga at the Valley Gate, the Reeve at the fountain. Two loaves, 5 silver.
+2.7 BSNpcGoto hegga 1000
+5.5 shot quests_zone_first_hour_01_hegga_at_the_gate
+5.7 BSUIState
+6.3 BSNpcWalkTo hegga 250
+10.3 BSNpcKey
+11.5 shot quests_zone_first_hour_02_the_first_offer
+12.3 BSQuestYes
+12.7 BSQuestExpect the_reeves_welcome active
+12.9 BSUIState
+13.7 BSNpcGoto maera 1200
+16.5 BSNpcWalkTo maera 260
+21.1 BSNpcClick maera right
+22.3 shot quests_zone_first_hour_03_the_reeve
+23.1 BSQuestYes
+23.5 BSQuestExpect the_reeves_welcome done
+23.6 BSQuestExpectItem it_millwheel_loaf 2
+23.7 BSQuestExpectSilver 5
+# 2. Know Your Neighbours, offered in the same breath: Hobrek, Ossenka, Haathek, Yrvane. After each greeting the state
+# report says which window the talk left open (a vendor's wares, the trainer's skills).
+24.7 BSQuestYes
+25.1 BSQuestExpect know_your_neighbours active
+25.9 BSNpcGoto hobrek 500
+28.1 BSNpcWalkTo hobrek 250
+30.7 BSNpcTalk hobrek
+31.9 BSUIState
+32.3 BSUIShop none
+33.1 BSNpcGoto ossenka 500
+35.3 BSNpcWalkTo ossenka 250
+37.9 BSNpcTalk ossenka
+39.1 BSUIState
+39.3 shot quests_zone_first_hour_04_greeting_ossenka
+39.7 BSUIShop none
+40.5 BSNpcGoto haathek 500
+42.7 BSNpcWalkTo haathek 250
+45.3 BSNpcTalk haathek
+46.5 BSUIState
+46.7 shot quests_zone_first_hour_05_greeting_haathek
+47.1 BSUIShop none
+47.9 BSNpcGoto yrvane 500
+50.1 BSNpcWalkTo yrvane 250
+52.7 BSNpcTalk yrvane
+53.9 BSUIState
+54.3 BSUIShop none
+54.7 BSQuestExpect know_your_neighbours ready
+55.5 BSNpcGoto maera 800
+57.7 BSNpcWalkTo maera 250
+61.0 BSNpcTalk maera
+62.0 shot quests_zone_first_hour_06_level_2
+63.0 BSQuestYes
+63.4 BSQuestExpect know_your_neighbours done
+63.6 BSQuestDone know_your_neighbours
+63.7 BSQuestExpectItem it_travellers_pack 1
+63.8 BSQuestExpectSilver 10
+63.9 BSBagExpect level 2
+64.3 BSQuestNo
+# The pack is opened by a right click's code: 48 slots. The trainer has something new at level 2: back to Haathek,
+# a click on the third row of his window.
+64.5 BSBagUse it_travellers_pack Done
+64.8 BSBagExpect slots 48
+64.9 BSBagExpect teachable 1
+65.7 BSNpcGoto haathek 500
+67.9 BSNpcWalkTo haathek 250
+70.5 BSNpcTalk haathek
+71.5 BSUIExpect trainer open
+71.6 BSUIState
+71.8 BSUIClick trainer 0.5 0.532
+72.3 BSUIExpect known.sk_ringing_blow 1
+72.5 shot quests_zone_first_hour_07_ringing_blow
+73.1 BSUIClick trainer 0.736 0.926
+# 3. Furrows and Tusks at level 2 with three skills: six boars fought by the test's hands (BSQuestFight) at the barley
+# field's camp, 90 m east of Hesta; five minutes are allowed. What they drop goes into the bag.
+73.9 BSNpcGoto hesta 800
+76.1 BSNpcWalkTo hesta 250
+79.4 BSNpcTalk hesta
+80.4 shot quests_zone_first_hour_08_hesta_and_her_field
+81.4 BSQuestYes
+81.8 BSQuestExpect furrows_and_tusks active
+82.2 BSQuestFight cr_furrow_boar 6 300 -115000 30500
+96.2 shot quests_zone_first_hour_09_the_first_boar
+126.2 BSQuestStatus 0
+142.2 shot quests_zone_first_hour_10_a_minute_in
+384.2 BSQuestExpect furrows_and_tusks ready
+384.4 BSCombatStatus
+384.6 BSBag
+# A loaf of the first reward eaten after the fight (the answer is logged: Done, or NotNeeded at full health).
+384.8 BSCombatEscape
+385.8 BSBagUse it_millwheel_loaf
+386.6 BSNpcGoto hesta 800
+388.8 BSNpcWalkTo hesta 250
+392.1 BSNpcTalk hesta
+393.1 shot quests_zone_first_hour_11_three_draughts
+394.1 BSQuestYes
+394.5 BSQuestExpect furrows_and_tusks done
+394.7 BSQuestDone furrows_and_tusks
+394.8 BSQuestExpectItem it_minor_mending_draught 3
+394.9 BSQuestExpectSilver 18
+395.1 BSBagUse it_minor_mending_draught
+# 4. What the Sky Dropped: five of the eight shards in the west field, each picked up with F; the charm put on.
+395.9 BSNpcGoto kazrith 800
+398.1 BSNpcWalkTo kazrith 250
+401.4 BSNpcTalk kazrith
+402.4 shot quests_zone_first_hour_12_kazrith_and_the_shards
+403.4 BSQuestYes
+403.8 BSQuestExpect what_the_sky_dropped active
+404.6 BSQuestGoto ob_sky_shard 1 130 0
+406.4 BSLook 35 -22
+406.8 shot quests_zone_first_hour_13_a_sky_shard
+407.2 BSQuestUse
+408.0 BSQuestGoto ob_sky_shard 2 130 0
+410.0 BSQuestUse
+410.8 BSQuestGoto ob_sky_shard 3 130 0
+412.8 BSQuestUse
+413.6 BSQuestGoto ob_sky_shard 4 130 0
+415.6 BSQuestUse
+416.4 BSQuestGoto ob_sky_shard 5 130 0
+418.4 BSQuestUse
+419.0 BSQuestExpect what_the_sky_dropped ready
+419.1 BSQuestExpectNeeded it_sky_shard 5
+419.9 BSNpcGoto kazrith 800
+422.1 BSNpcWalkTo kazrith 250
+425.4 BSNpcTalk kazrith
+426.4 shot quests_zone_first_hour_14_the_shard_charm
+427.4 BSQuestYes
+427.8 BSQuestExpect what_the_sky_dropped done
+427.9 BSQuestDone what_the_sky_dropped
+428.1 BSQuestExpectItem it_shard_charm 1
+428.1 BSQuestExpectItem it_sky_shard 0
+428.2 BSQuestExpectSilver 24
+428.4 BSBagUse it_shard_charm Done
+428.8 BSBagExpect worn.trinket it_shard_charm
+# 5. Supper Round: three baskets from Wenna; Tobin at the Old Wheel, Dursh at the windmill, Oswin at the stable.
+429.6 BSNpcGoto wenna 800
+431.8 BSNpcWalkTo wenna 250
+435.0 BSNpcTalk wenna
+436.0 shot quests_zone_first_hour_15_wenna_and_the_baskets
+437.0 BSQuestYes
+437.4 BSQuestExpect supper_round active
+437.6 BSQuestExpectItem it_supper_basket 3
+437.7 BSQuestExpectNeeded it_supper_basket 3
+438.5 BSNpcGoto tobin 500
+440.7 BSNpcWalkTo tobin 250
+443.3 BSNpcTalk tobin
+444.1 BSNpcGoto dursh 250
+446.3 BSNpcWalkTo dursh 250
+448.4 BSNpcTalk dursh
+448.8 BSQuestExpectItem it_supper_basket 1
+449.6 BSNpcGoto oswin 800
+451.8 BSNpcWalkTo oswin 250
+455.1 BSNpcTalk oswin
+456.1 shot quests_zone_first_hour_16_oswin_and_the_last_basket
+457.1 BSQuestYes
+457.5 BSQuestExpect supper_round done
+457.7 BSQuestDone supper_round
+457.8 BSQuestExpectItem it_sixth_chair_stew 2
+457.9 BSQuestExpectSilver 29
+458.3 BSQuestNo
+# 6. The Sixth Chair: Hobrek's offer (he sells too: the window has its third button), the chair at the inn's door,
+# Old Jhaveth's tale to its end, two ciders.
+459.1 BSNpcGoto hobrek 800
+461.3 BSNpcWalkTo hobrek 250
+464.6 BSNpcTalk hobrek
+465.6 shot quests_zone_first_hour_17_hobrek_and_the_chair
+466.6 BSQuestYes
+467.0 BSQuestExpect the_sixth_chair active
+467.4 BSUIShop none
+468.2 BSQuestGoto ob_sixth_chair 1 80 0
+470.0 BSLook 35 -22
+470.4 shot quests_zone_first_hour_18_the_sixth_chair
+470.8 BSQuestUse
+471.2 BSQuestExpectCount the_sixth_chair o1 0
+474.8 BSQuestExpectSeated ob_sixth_chair
+474.9 BSQuestExpectCount the_sixth_chair o1 1
+475.1 BSQuestExpectSaying sc_sixth_chair_tale
+483.1 shot quests_zone_first_hour_19_the_tale
+539.1 BSQuestExpect the_sixth_chair ready
+539.9 BSNpcGoto hobrek 800
+542.1 BSNpcWalkTo hobrek 250
+545.3 BSNpcTalk hobrek
+546.3 shot quests_zone_first_hour_20_two_ciders
+547.3 BSQuestYes
+547.7 BSQuestExpect the_sixth_chair done
+547.9 BSQuestDone the_sixth_chair
+548.0 BSQuestExpectItem it_glade_cider 2
+548.4 BSUIShop none
+# The end of the hour: what he is, what he carries, what each reward does when used (the answers are logged), what
+# the quests offer him next.
+548.8 BSBagUse it_sixth_chair_stew
+549.1 BSBagUse it_glade_cider
+549.4 BSBagItems
+549.6 BSBag
+549.8 BSCombatStatus
+550.0 BSQuestMarkers
+550.2 BSUIState
+550.6 shot quests_zone_first_hour_21_after_six_quests
+551.2 BSQuestStatus 1
+551.6 quit

@@ -1,0 +1,717 @@
+{
+ "status": "board-001 (4 Dec 2026): Dawnglade's and Highcrown's notice boards; villages-001 (4 Dec 2026) adds Sheafton's, Hewnwood's and Fleecefold's. Read by game/Source/BrokenSky/Quests/BSQuestData.cpp (LoadBoards); a notice is made in BSQuestBoard.cpp.",
+ "about": [
+  "A board pins three notices, one of each kind (hunt, gather, deliver), for the hero who reads it. The hero takes one at a time; it is a quest of the log with one step, handed in to the villager the notice names. When it is handed in, three new notices are pinned at once.",
+  "A notice is made from a task below: a hunt asks 5 to 10 of a creature near the hero's level (two under it to one over it, else the nearest); a gather asks 5 things lying in the zone; a deliver gives a parcel or a note to carry to someone in another part of the zone. Each of the three notices names a different villager to report to, never the one a parcel is for.",
+  "\"line\" is the tracker's and the journal's line: {n} is the count so far, {total} how many the notice asks. \"level\" of a gather or a deliver is its ground's: a notice is not pinned for a hero more than one level under it while another one fits.",
+  "Online, stage 1: the boards run where the quests do, in a game of one's own, and are saved with the hero; on a server and on a client joined to one they stand still (BSNet.h). When the quests become the server's, it pins the notices for each hero and checks the taking, the count and the hand-in."
+ ],
+ "reward": {
+  "about": "experience = experience_share x the experience the hero's level asks for the next level x the kind's factor (a hunt's also x its count / the middle of its count range), rounded to experience_round. silver = (silver_base + silver_per_level x the hero's level) x the same factor, at least 1. Every accessory_every-th notice a board makes carries an accessory of acc-001's of the hero's level or up to accessory_levels_below under it: a plain one (tier 1), and every rare_every-th of those a finer one (tier 2 to accessory_top_tier) when one is of the level. A story quest of the same level gives two to four times the experience: see the wiki page Quests.",
+  "experience_share": 0.3,
+  "experience_round": 5,
+  "silver_base": 2,
+  "silver_per_level": 1,
+  "kind": {
+   "hunt": 1.0,
+   "gather": 0.8,
+   "deliver": 0.9
+  },
+  "accessory_every": 4,
+  "accessory_levels_below": 3,
+  "accessory_top_tier": 3,
+  "rare_every": 3
+ },
+ "thanks": {
+  "npc_tobin": [
+   "Done? Good. The wheel never thanks anyone, so I will do it for both of us.",
+   "That is one worry off the millstone. Here, for your trouble."
+  ],
+  "npc_dursh": [
+   "I watched you from the sails. Neat work. Here.",
+   "Hah. The weather up here was kinder than that job. Take this."
+  ],
+  "npc_alder": [
+   "Done already? Take a coin, and a loaf if you pass by tomorrow.",
+   "Good. The valley rests easier, and so do my apples."
+  ],
+  "npc_ossenka": [
+   "Done and paid for, fair weights. Here is your share.",
+   "Good work. If you need lamp oil for the next one, you know where I am."
+  ],
+  "npc_bolka": [
+   "Hah! Good. Let me see that blade on your way out, it earned a look.",
+   "Done? Then here. I pay faster than I hammer."
+  ],
+  "npc_orelle": [
+   "Lovely. Here, and do let me look at that hem one day.",
+   "Done, and you hardly tore anything. Thank you."
+  ],
+  "npc_hulma": [
+   "Bless you. Sit a moment before you go, the bench is warm.",
+   "In my day we did that with sticks and shouting. You did it better."
+  ],
+  "npc_bram": [
+   "Done! I shall call it in the square at noon. Here is your coin.",
+   "Hear it first: the notice is done, and done by you. Well done."
+  ],
+  "npc_kessith": [
+   "Quietly done. Good. Here.",
+   "Thank you. Now hush, the fish are back."
+  ],
+  "npc_thiira": [
+   "Done? Then the day is lighter. Thank you.",
+   "Good. Stand upwind while I find your coin."
+  ],
+  "npc_saevan": [
+   "Thank you. Even the lilies look relieved.",
+   "Well done. Here, and keep your boots off the beds."
+  ],
+  "npc_nell": [
+   "Done? Good. Now wipe your boots.",
+   "Thank you. That is one more thing I do not have to sweep up after."
+  ],
+  "npc_vessaly": [
+   "Hear it, Highcrown: the notice is done! Your coin, traveller.",
+   "Well done. I will cry it at the gate by evening."
+  ],
+  "npc_zhaari": [
+   "Good. Here, and a pear for the stairs down.",
+   "Thank you. Thin air, good work."
+  ],
+  "npc_quillane": [
+   "Done by a hand that knew its work. Here.",
+   "Thank you. That one is a story worth telling later."
+  ],
+  "npc_orimel": [
+   "Good. Light work, well done. No refunds.",
+   "Done? Then here. Mind the wind on the way down."
+  ],
+  "npc_lissane": [
+   "Thank you. Sit by the rail before you go; you earned the view.",
+   "Done. The tea is on the house today."
+  ],
+  "npc_burrok": [
+   "Done? Good. That is a yes from me, and I do not say it often.",
+   "Hm. Good work. Here."
+  ],
+  "npc_zhuren": [
+   "Thank you. At least one answer came quickly today.",
+   "Done. My people would call that good manners."
+  ],
+  "npc_maelith": [
+   "You did all that? On foot? How wonderful. Here.",
+   "Thank you! I shall tell everyone in the lower city."
+  ],
+  "npc_orla": [
+   "Done? Then Sheafton owes you, and Sheafton pays its debts.",
+   "Good. I will tell the others at supper. Here."
+  ],
+  "npc_wilda": [
+   "One more line on my tally, and a good one. Here is yours.",
+   "Counted and paid. Thank you."
+  ],
+  "npc_dobbek": [
+   "Hah. Up before me, were you? Here.",
+   "Good work. The barn sleeps easier, and so do I."
+  ],
+  "npc_pell": [
+   "Straight and done, like a good furrow. Thank you.",
+   "Here. Mind the ruts on your way out."
+  ],
+  "npc_saarith": [
+   "Done. The beds will thank you too, in their slow way.",
+   "Good. Take this, and a sprig of mint."
+  ],
+  "npc_hollis": [
+   "Done? Then the sails can turn without me fretting. Here.",
+   "Fair work, fair pay. Thank you."
+  ],
+  "npc_brakka": [
+   "Clean work. The wood remembers who helps it. Here.",
+   "Hah! Done before the sap rose. Take this."
+  ],
+  "npc_edwy": [
+   "Done? Good. One less thing to shout across the clearing.",
+   "Here, for your trouble. Mind the stumps."
+  ],
+  "npc_kuuthek": [
+   "Good. Sharp work earns sharp pay. Here.",
+   "Done. Come back if your blade ever needs an edge."
+  ],
+  "npc_orvenne": [
+   "The stone is quiet again. Thank you.",
+   "Well done. Walk softly on your way, the wood is listening."
+  ],
+  "npc_mirren": [
+   "Done! Here, and shake the sawdust off before you go.",
+   "Thank you. That job was a splinter in my thumb."
+  ],
+  "npc_kyvash": [
+   "Done. The kilns burn better with fewer worries. Here.",
+   "Good. Take this, and wash your hands, I stain everything."
+  ],
+  "npc_bettany": [
+   "Done? The flock and I both thank you. Here.",
+   "Good work. Not a single sheep lost to it."
+  ],
+  "npc_raathun": [
+   "Done. The young horses will be calmer for it. Here.",
+   "Well ridden, or well walked. Take this."
+  ],
+  "npc_gorra": [
+   "Hah, good! Here, and a cup of milk if you want one.",
+   "Done and done. My pails thank you."
+  ],
+  "npc_neddy": [
+   "Done? Neat as a fresh shearing. Thank you.",
+   "Here. Keep it, you earned it."
+  ],
+  "npc_ennareth": [
+   "Lovely. Here, and mind my blue on your sleeve.",
+   "Thank you. The colours will be the better for it."
+  ],
+  "npc_hesk": [
+   "Done? Then the road is shorter for all of us. Here.",
+   "Good. I walk a lot, I know good legs when I see them."
+  ]
+ },
+ "removed": [
+  {
+   "model": "SM_Dawnglade_NoticeBoard",
+   "x": -143750,
+   "y": 53250,
+   "reach": 300,
+   "about": "Dawnglade's second board, by the Bannerhouse, taken out by hud-001. Its model still stands in the level, which is lane light's to change: the game puts the model away while it runs, so nobody sees a board with no name and no notices or walks into it. Take this entry out when the level has lost the model (the boards' check then says so: 0 of 1 put away)."
+  }
+ ],
+ "boards": [
+  {
+   "id": "bd_dawnglade",
+   "quest": "q_board_dawnglade",
+   "object": "ob_notice_board",
+   "model": "SM_Dawnglade_NoticeBoard",
+   "name": "Dawnglade Notice Board",
+   "region": "dawnglade",
+   "about": "Its one board stands on the square, by the lantern post, next to Bram Tolliver (design/places.json, ob_notice_board). Until 4 Dec 2026 a second one stood by the Bannerhouse.",
+   "reporters": [
+    "npc_tobin",
+    "npc_dursh",
+    "npc_alder",
+    "npc_ossenka",
+    "npc_bolka",
+    "npc_orelle",
+    "npc_hulma",
+    "npc_bram",
+    "npc_kessith",
+    "npc_thiira",
+    "npc_saevan",
+    "npc_nell"
+   ],
+   "hunts": [
+    {
+     "id": "bt_dg_boars",
+     "target": "cr_furrow_boar",
+     "place": "pl_barley_field",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Boars in the Barley Again",
+     "notice": "The Furrow Boars are back in the Barley Field, rooting up the rows faster than Hesta can sow them. Drive them off before the crop is lost.",
+     "line": "Drive off Furrow Boars in the Barley Field ({n}/{total})",
+     "progress": "The boars are still at the barley, I hear. Keep at it."
+    },
+    {
+     "id": "bt_dg_driftstones",
+     "target": "cr_driftstone",
+     "place": "pl_west_field",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Stones That Walk",
+     "notice": "Driftstones are rolling through the West Field and the South Field and cracking the plough blades. Break them up.",
+     "line": "Defeat Driftstones in the West Field and the South Field ({n}/{total})",
+     "progress": "Still stones in the fields? Then there is still work."
+    },
+    {
+     "id": "bt_dg_wyrmlings",
+     "target": "cr_cliff_wyrmling",
+     "place": "pl_wyrmling_shelf",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Wyrmlings on the Road",
+     "notice": "Cliff Wyrmlings from the Wyrmling Shelf are snapping at carts on the Riftway. Thin them out.",
+     "line": "Drive off Cliff Wyrmlings on the Wyrmling Shelf ({n}/{total})",
+     "progress": "The carters still talk of wyrmlings. Not done yet, then."
+    },
+    {
+     "id": "bt_dg_lizards",
+     "target": "cr_shade_lizard",
+     "place": "pl_pass_rocks",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Lizards at the Pass",
+     "notice": "Shade Lizards are lying in wait at the Pass Rocks. Travellers want the road clear.",
+     "line": "Hunt Shade Lizards at the Pass Rocks ({n}/{total})",
+     "progress": "The pass is not clear yet. Mind their bite."
+    },
+    {
+     "id": "bt_dg_greater",
+     "target": "cr_greater_driftstone",
+     "place": "pl_grounded_rock",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Around the Grounded Rock",
+     "notice": "Greater Driftstones circle the Grounded Rock and roll out onto the road. Break enough of them to make the road safe.",
+     "line": "Defeat Greater Driftstones at the Grounded Rock ({n}/{total})",
+     "progress": "The big stones still roll by the rock, they say."
+    },
+    {
+     "id": "bt_dg_striders",
+     "target": "cr_wild_rift_strider",
+     "place": "pl_strider_ground",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Striders Too Close",
+     "notice": "Wild Rift Striders have come down to the road from the Strider Ground. Drive them back.",
+     "line": "Drive off Wild Rift Striders on the Strider Ground ({n}/{total})",
+     "progress": "Striders still on the road? Then keep going."
+    }
+   ],
+   "gathers": [
+    {
+     "id": "bt_dg_shards",
+     "target": "ob_sky_shard",
+     "place": "pl_west_field",
+     "count": 5,
+     "level": 2,
+     "title": "Shards in the Stubble",
+     "notice": "More Sky Shards have fallen in the West Field and the South Field. Gather them before someone steps on one.",
+     "line": "Collect Sky Shards in the West Field and the South Field ({n}/{total})",
+     "progress": "The shards are still out in the fields. Bring them in."
+    },
+    {
+     "id": "bt_dg_sweetgrass",
+     "target": "ob_sweetgrass",
+     "place": "pl_sweetgrass_meadow",
+     "count": 5,
+     "level": 1,
+     "title": "Sweetgrass for the Stable",
+     "notice": "Oswin's horses have eaten the last of the sweetgrass. Cut fresh bundles between the stable and Sweetgrass Meadow.",
+     "line": "Cut Sweetgrass between Oswin's stable and Sweetgrass Meadow ({n}/{total})",
+     "progress": "Five bundles, the notice says. Not yet, then."
+    }
+   ],
+   "delivers": [
+    {
+     "id": "bt_dg_rimside",
+     "target": "npc_tamsin",
+     "place": "pl_rimside_camp",
+     "item": "it_board_parcel",
+     "level": 2,
+     "title": "A Parcel for Rimside",
+     "notice": "A parcel of goods is waiting for Tamsin Dray, the peddler at Rimside Camp. Carry it to her.",
+     "line": "Take the parcel to Tamsin Dray at Rimside Camp ({n}/{total})",
+     "progress": "Tamsin is still waiting for that parcel.",
+     "say": "My order! Somebody in Dawnglade remembered me after all. Thank you."
+    },
+    {
+     "id": "bt_dg_long_look",
+     "target": "npc_ilyra",
+     "place": "pl_long_look",
+     "item": "it_board_note",
+     "level": 3,
+     "title": "A Note for the Long Look",
+     "notice": "A note has come for Ilyra, the Keeper of the Glass at the Long Look. Take it up to her.",
+     "line": "Take the note to Ilyra at the Long Look ({n}/{total})",
+     "progress": "Ilyra has not had her note yet.",
+     "say": "A note? Up here? Let me read it before the wind does."
+    },
+    {
+     "id": "bt_dg_watch",
+     "target": "npc_corin",
+     "place": "pl_watch_post",
+     "item": "it_board_note",
+     "level": 5,
+     "title": "Word for the Watch",
+     "notice": "A sealed note for Sergeant Corin at the Watch's Post. Carry it along the Riftway.",
+     "line": "Take the note to Sergeant Corin at the Watch's Post ({n}/{total})",
+     "progress": "The note has not reached the Watch yet.",
+     "say": "From Dawnglade? Good. I will read it at the fire."
+    },
+    {
+     "id": "bt_dg_lamplighters",
+     "target": "npc_vosha",
+     "place": "pl_lamplighters_camp",
+     "item": "it_board_parcel",
+     "level": 6,
+     "title": "Honey for the Lamplighters",
+     "notice": "A parcel of honey for Vosha Lampbearer at the Lamplighters' Camp, below the Skysteps.",
+     "line": "Take the parcel to Vosha Lampbearer at the Lamplighters' Camp ({n}/{total})",
+     "progress": "Vosha's honey has not arrived yet.",
+     "say": "Honey! Now the cakes can be honeycakes again. Thank you."
+    }
+   ]
+  },
+  {
+   "id": "bd_highcrown",
+   "quest": "q_board_highcrown",
+   "object": "ob_highcrown_notice_board",
+   "model": "SM_Highcrown_NoticeBoard",
+   "name": "Highcrown Notice Board",
+   "region": "highcrown",
+   "about": "The board in the Gate Court, inside the west gate (Highcrown's layout: SM_Highcrown_NoticeBoard). The game stands the thing at the level's own model, wherever the level puts it. Until hud-001 its name and its \"!\" were never drawn: the look from the camera to the name ended at the board's own model.",
+   "reporters": [
+    "npc_vessaly",
+    "npc_zhaari",
+    "npc_quillane",
+    "npc_orimel",
+    "npc_lissane",
+    "npc_burrok",
+    "npc_zhuren",
+    "npc_maelith"
+   ],
+   "hunts": [
+    {
+     "id": "bt_hc_lizards",
+     "target": "cr_shade_lizard",
+     "place": "pl_lantern_wood",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Lizards Below the Steps",
+     "notice": "Shade Lizards on the low south side of the Lantern Wood are troubling those who climb the Skysteps. Clear them.",
+     "line": "Hunt Shade Lizards in the Lantern Wood ({n}/{total})",
+     "progress": "The climbers still complain of lizards."
+    },
+    {
+     "id": "bt_hc_greater",
+     "target": "cr_greater_driftstone",
+     "place": "pl_grounded_rock",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Stones by the Fallen Rock",
+     "notice": "Greater Driftstones by the Grounded Rock are blocking the road the carts take up to Highcrown. Break them.",
+     "line": "Defeat Greater Driftstones at the Grounded Rock ({n}/{total})",
+     "progress": "The road by the rock is not clear yet."
+    },
+    {
+     "id": "bt_hc_striders",
+     "target": "cr_wild_rift_strider",
+     "place": "pl_strider_ground",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Striders on the Riftway",
+     "notice": "Wild Rift Striders on the Strider Ground are charging the carts. Drive them back.",
+     "line": "Drive off Wild Rift Striders on the Strider Ground ({n}/{total})",
+     "progress": "The carters still see striders. Keep at it."
+    }
+   ],
+   "gathers": [
+    {
+     "id": "bt_hc_rock_shards",
+     "target": "ob_rock_shard",
+     "place": "pl_grounded_rock",
+     "count": 5,
+     "level": 6,
+     "title": "Shards of the Grounded Rock",
+     "notice": "Sky Shards lie all round the Grounded Rock, where it came down. Bring five of them to the city.",
+     "line": "Collect Sky Shards around the Grounded Rock ({n}/{total})",
+     "progress": "No shards yet? They lie all round the rock."
+    }
+   ],
+   "delivers": [
+    {
+     "id": "bt_hc_bridge",
+     "target": "npc_eloren",
+     "place": "pl_falls_bridge",
+     "item": "it_board_note",
+     "level": 6,
+     "title": "Orders for the Bridge",
+     "notice": "A note for Eloren, the guard of the Falls Bridge. Take it down to the bridge.",
+     "line": "Take the note to Eloren at the Falls Bridge ({n}/{total})",
+     "progress": "Eloren is still waiting for that note.",
+     "say": "Orders from the city? Let me see. Thank you."
+    },
+    {
+     "id": "bt_hc_lamplighters",
+     "target": "npc_wystan",
+     "place": "pl_lamplighters_camp",
+     "item": "it_board_parcel",
+     "level": 6,
+     "title": "Wicks for the Lamplighters",
+     "notice": "A parcel of new wicks for Old Wystan Rudge at the Lamplighters' Camp, at the foot of the Skysteps.",
+     "line": "Take the parcel to Old Wystan Rudge at the Lamplighters' Camp ({n}/{total})",
+     "progress": "Wystan has not had his wicks yet.",
+     "say": "Wicks, and good ones. The lamps thank you, and so do I."
+    },
+    {
+     "id": "bt_hc_dawnglade",
+     "target": "npc_ossenka",
+     "place": "pl_market_row",
+     "item": "it_board_parcel",
+     "level": 1,
+     "title": "Down to Dawnglade",
+     "notice": "A parcel from Highcrown's terraces for Ossenka, who sells general goods on Market Row in Dawnglade.",
+     "line": "Take the parcel to Ossenka on Market Row in Dawnglade ({n}/{total})",
+     "progress": "Ossenka has not had the parcel yet.",
+     "say": "From Highcrown? Fair weights, I hope. Thank you."
+    }
+   ]
+  },
+  {
+   "id": "bd_sheafton",
+   "quest": "q_board_sheafton",
+   "object": "ob_sheafton_notice_board",
+   "model": "SM_Dawnglade_NoticeBoard",
+   "name": "Sheafton Notice Board",
+   "region": "riftway",
+   "about": "The board on Sheafton's green (villages-001; the hamlets' layout stands its model, hamlet_sheafton_010_NoticeBoard). Its notices are handed in to Sheafton's own six people.",
+   "reporters": [
+    "npc_orla",
+    "npc_wilda",
+    "npc_dobbek",
+    "npc_pell",
+    "npc_saarith",
+    "npc_hollis"
+   ],
+   "hunts": [
+    {
+     "id": "bt_sf_lizards",
+     "target": "cr_shade_lizard",
+     "place": "pl_lantern_wood",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Lizards at the Hen House",
+     "notice": "Shade Lizards come down out of the Lantern Wood at dusk and take Sheafton's eggs. Hunt them in the wood before they come again.",
+     "line": "Hunt Shade Lizards in the Lantern Wood ({n}/{total})",
+     "progress": "The hens are still hiding. Keep at the lizards."
+    },
+    {
+     "id": "bt_sf_rimcutters",
+     "target": "cr_rimcutter_chiseler",
+     "place": "pl_kestrel_crag",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Rope Thieves on the Crag",
+     "notice": "Rimcutters cut stone on Kestrel Crag, and Sheafton's barn ropes keep going missing to haul it. Drive the Chiselers off.",
+     "line": "Drive off Rimcutter Chiselers on Kestrel Crag ({n}/{total})",
+     "progress": "Another rope gone last night. The Chiselers are still up there."
+    }
+   ],
+   "gathers": [
+    {
+     "id": "bt_sf_sweetgrass",
+     "target": "ob_sweetgrass",
+     "place": "pl_sweetgrass_meadow",
+     "count": 5,
+     "level": 1,
+     "title": "Sweet Hay for the Barn",
+     "notice": "The barn's old hay has gone sour. Cut five bundles of Sweetgrass between Oswin's stable and Sweetgrass Meadow and bring them up to Sheafton.",
+     "line": "Cut Sweetgrass between Oswin's stable and Sweetgrass Meadow ({n}/{total})",
+     "progress": "Still sour hay in the barn. The Sweetgrass grows by Oswin's stable."
+    }
+   ],
+   "delivers": [
+    {
+     "id": "bt_sf_fleecefold",
+     "target": "npc_bettany",
+     "place": "pl_fleecefold",
+     "item": "it_board_parcel",
+     "level": 5,
+     "title": "Seed Oats for Fleecefold",
+     "notice": "A sack of seed oats for Bettany Crook in Fleecefold. Cross the Rope Bridge by the Great Fall and follow the path south.",
+     "line": "Take the parcel to Bettany Crook in Fleecefold",
+     "progress": "Bettany is still waiting for her oats.",
+     "say": "Oats from Sheafton? Good. The paddock will be green by spring. Thank you."
+    },
+    {
+     "id": "bt_sf_lamplighters",
+     "target": "npc_vosha",
+     "place": "pl_lamplighters_camp",
+     "item": "it_board_parcel",
+     "level": 6,
+     "title": "Flour for the Lamplighters",
+     "notice": "A bag of Sheafton flour for Vosha Lampbearer at the Lamplighters' Camp, at the foot of the Skysteps.",
+     "line": "Take the parcel to Vosha Lampbearer at the Lamplighters' Camp",
+     "progress": "Vosha has not had her flour yet.",
+     "say": "Flour from the sails up north? Then there is bread with the tea tonight. Thank you."
+    }
+   ]
+  },
+  {
+   "id": "bd_hewnwood",
+   "quest": "q_board_hewnwood",
+   "object": "ob_hewnwood_notice_board",
+   "model": "SM_Dawnglade_NoticeBoard",
+   "name": "Hewnwood Notice Board",
+   "region": "riftway",
+   "about": "The board on Hewnwood's green (villages-001; the hamlets' layout stands its model, hamlet_hewnwood_010_NoticeBoard). Its notices are handed in to Hewnwood's own six people.",
+   "reporters": [
+    "npc_brakka",
+    "npc_edwy",
+    "npc_kuuthek",
+    "npc_orvenne",
+    "npc_mirren",
+    "npc_kyvash"
+   ],
+   "hunts": [
+    {
+     "id": "bt_hw_greater",
+     "target": "cr_greater_driftstone",
+     "place": "pl_grounded_rock",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Stones Across the Log Road",
+     "notice": "Greater Driftstones roll down from the Grounded Rock across the woodcutters' road. Break them before one meets a cart.",
+     "line": "Defeat Greater Driftstones at the Grounded Rock ({n}/{total})",
+     "progress": "The stones still roll across the road."
+    },
+    {
+     "id": "bt_hw_wyrmlings",
+     "target": "cr_cliff_wyrmling",
+     "place": "pl_wyrmling_shelf",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Wyrmlings in the Wood Store",
+     "notice": "Cliff Wyrmlings fly down from their shelf to nest in Hewnwood's dry wood. Drive them off on the Wyrmling Shelf.",
+     "line": "Drive off Cliff Wyrmlings on the Wyrmling Shelf ({n}/{total})",
+     "progress": "There is still a wyrmling in the wood store. Keep at them."
+    }
+   ],
+   "gathers": [
+    {
+     "id": "bt_hw_rock_shards",
+     "target": "ob_rock_shard",
+     "place": "pl_grounded_rock",
+     "count": 5,
+     "level": 6,
+     "title": "Shards for the Grindstone",
+     "notice": "Kuuthek wants Sky Shards for his grindstone. They lie all round the Grounded Rock, past Stag Rise. Bring him five.",
+     "line": "Collect Sky Shards around the Grounded Rock ({n}/{total})",
+     "progress": "No shards yet? They lie all round the rock."
+    }
+   ],
+   "delivers": [
+    {
+     "id": "bt_hw_rimside",
+     "target": "npc_tamsin",
+     "place": "pl_rimside_camp",
+     "item": "it_board_parcel",
+     "level": 2,
+     "title": "Tent Pegs for Rimside",
+     "notice": "A sack of new tent pegs for Tamsin Dray at Rimside Camp, down by the rift.",
+     "line": "Take the parcel to Tamsin Dray at Rimside Camp",
+     "progress": "Tamsin is still waiting for her pegs.",
+     "say": "Pegs from Hewnwood? Good, the old ones bend if you look at them. Thank you."
+    },
+    {
+     "id": "bt_hw_sheafton",
+     "target": "npc_orla",
+     "place": "pl_sheafton",
+     "item": "it_board_note",
+     "level": 5,
+     "title": "Timber for Sheafton's Barn",
+     "notice": "A note for Orla Hayward, the headwoman of Sheafton: the beams for her barn are cut and seasoned. Take it north over the plain.",
+     "line": "Take the note to Orla Hayward in Sheafton",
+     "progress": "Orla has not had Hewnwood's note yet.",
+     "say": "The beams are ready? Then the barn stands another hundred years. Thank you."
+    }
+   ]
+  },
+  {
+   "id": "bd_fleecefold",
+   "quest": "q_board_fleecefold",
+   "object": "ob_fleecefold_notice_board",
+   "model": "SM_Dawnglade_NoticeBoard",
+   "name": "Fleecefold Notice Board",
+   "region": "riftway",
+   "about": "The board on Fleecefold's green (villages-001; the hamlets' layout stands its model, hamlet_fleecefold_010_NoticeBoard). Its notices are handed in to Fleecefold's own six people.",
+   "reporters": [
+    "npc_bettany",
+    "npc_raathun",
+    "npc_gorra",
+    "npc_neddy",
+    "npc_ennareth",
+    "npc_hesk"
+   ],
+   "hunts": [
+    {
+     "id": "bt_ff_lizards",
+     "target": "cr_shade_lizard",
+     "place": "pl_lantern_wood",
+     "count": [
+      5,
+      10
+     ],
+     "title": "Lizards on the Drove Road",
+     "notice": "Shade Lizards from the Lantern Wood frighten the flock on the drove road to the Rope Bridge. Hunt them in the wood.",
+     "line": "Hunt Shade Lizards in the Lantern Wood ({n}/{total})",
+     "progress": "The flock still shies at the bridge. Keep at the lizards."
+    }
+   ],
+   "gathers": [
+    {
+     "id": "bt_ff_rock_shards",
+     "target": "ob_rock_shard",
+     "place": "pl_grounded_rock",
+     "count": 5,
+     "level": 6,
+     "title": "Shards for the Blue Dye",
+     "notice": "Ennareth grinds Sky Shards into her blue dye. Five lie round the Grounded Rock, a long way west over the bridge. Bring them to her.",
+     "line": "Collect Sky Shards around the Grounded Rock ({n}/{total})",
+     "progress": "No shards yet? They lie all round the rock."
+    }
+   ],
+   "delivers": [
+    {
+     "id": "bt_ff_hewnwood",
+     "target": "npc_edwy",
+     "place": "pl_hewnwood",
+     "item": "it_board_parcel",
+     "level": 3,
+     "title": "Mittens for the Fellers",
+     "notice": "Warm woollen mittens for Edwy Fellmore in Hewnwood, the woodcutters' hamlet between Dawnglade and Kestrel Watch.",
+     "line": "Take the parcel to Edwy Fellmore in Hewnwood",
+     "progress": "Edwy's hands are still cold.",
+     "say": "Mittens from Fleecefold? My fingers thank you before I do. Thank you."
+    },
+    {
+     "id": "bt_ff_sheafton",
+     "target": "npc_wilda",
+     "place": "pl_sheafton",
+     "item": "it_board_note",
+     "level": 5,
+     "title": "The Wool Tally",
+     "notice": "This year's wool tally for Wilda Penhallow in Sheafton, who keeps the reckoning for all three hamlets.",
+     "line": "Take the note to Wilda Penhallow in Sheafton",
+     "progress": "Wilda has not had the wool tally yet.",
+     "say": "The wool tally, at last. Let me see if the sums agree. Thank you."
+    }
+   ]
+  }
+ ]
+}

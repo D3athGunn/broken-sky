@@ -1,0 +1,11 @@
+# lap-001 (5 Dec 2026): the ground of the practice lap's loop, looked at before the gates stood on it and kept as a check.
+# BSQuestRouteSurvey takes the loop's points: the stable yard, the five gates and the finish as the game has loaded them
+# from the data ("@ob_ride_post", "@ob_lap_finish": each where a rider passes it), and the yard again. For each point it
+# says the ground's slope, water, and what blocks a body within 6 m; for each leg, every 2 m of the straight line, the
+# steepest ground, water, and everything a mount's body would touch. It ends with CLEAR, or with an Error line BLOCKED.
+# A gate moved in the data, or a tree, fence or house set on the loop later, shows here with its name and place.
+# TEST COMMANDS a player does not have: the survey itself.
+# Run: python Tools/run_batch.py --name lap_survey --test lap_survey --zone --timeout 600 --last 40 --keep "BSQuestRouteSurvey|Error"
+8.0 BSQuestRouteSurvey "-123375,49500 @ob_ride_post @ob_lap_finish -123375,49500" 0 200 600
+9.0 BSWhere
+10.0 quit

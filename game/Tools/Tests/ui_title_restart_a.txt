@@ -1,0 +1,24 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_ui_title_restart
+# armour-swap-001, the judge's read 3: the saved hero on the title of the game's start, game 1 of 2. Written by
+# Tools/Heroes/make_title_tests.py: change that.
+# Run both, a then b (one window each, about 30 s): python Tools/run_batch.py --name ui_title_restart_a --test ui_title_restart_a
+#      --size 1920x1080 --timeout 300 --keep "new hero|BSSaveNow|BSBagUnequip|rror" --last 30; the same with _b
+#      (--keep "BSUIState: the body|behind the title|BSWornStatus|BSWornParts|BSUIClick|rror")
+# Then: python Tools/Heroes/make_title_tests.py --check-restart Saved/Rounds/ui_title_restart_a.log Saved/Rounds/ui_title_restart_b.log
+0.00 BSUIDebug 1
+0.10 BSUIScale 1.0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+9.40 BSUIClick create.panel 0.5 0.4072
+# Moda: the War Pig woman, a Mage (her class's start set: the window has no start armour rows since hero-screen-001)
+10.80 BSUIClick create.panel 0.5 0.5133
+11.80 BSUIClick create.panel 0.875 0.2337
+12.40 BSUIType Moda
+13.60 BSUIClick select.enter 0.5 0.5
+# In the world: her boots off, into the bag, and the slot written
+15.80 BSUIExpect body warpig_woman_cl_mage
+16.20 BSBagUnequip feet
+16.80 BSSaveNow
+17.80 quit

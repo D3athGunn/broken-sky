@@ -1,0 +1,270 @@
+# Read: "BSVfxGround:" says what the ground at each place is taken to be (dirt, grass, stone; sun or shade; the water and its
+1.0 BSVfxLog 1
+# ---- A. The Riftway east of Dawnglade, in the sun: a gallop from behind and from the side, a stop, a jump, then boots at a run.
+2.00 BSTeleport -134860 51487 1400 -21
+2.20 BSLook -21 -14
+8.00 BSVfxGround
+8.20 BSMount RidingHorse
+11.00 BSVfxWorld 1
+11.20 BSDrive 1 0 0 5.5
+13.56 BSSlomo 0.1
+13.60 shot vfx_road_a1_riftway_gallop_from_behind_1
+13.70 shot vfx_road_a1_riftway_gallop_from_behind_2
+13.80 shot vfx_road_a1_riftway_gallop_from_behind_3
+13.90 shot vfx_road_a1_riftway_gallop_from_behind_4
+13.98 BSSlomo 1
+14.90 BSLook 69 -8
+15.36 BSSlomo 0.1
+15.40 shot vfx_road_a2_riftway_gallop_from_the_side_1
+15.50 shot vfx_road_a2_riftway_gallop_from_the_side_2
+15.60 shot vfx_road_a2_riftway_gallop_from_the_side_3
+15.70 shot vfx_road_a2_riftway_gallop_from_the_side_4
+15.78 BSSlomo 1
+16.78 BSSlomo 0.1
+16.82 shot vfx_road_a3_riftway_the_stop_1
+16.94 shot vfx_road_a3_riftway_the_stop_2
+17.06 shot vfx_road_a3_riftway_the_stop_3
+17.18 shot vfx_road_a3_riftway_the_stop_4
+17.26 BSSlomo 1
+18.20 BSVfxWorld
+18.30 BSVfxWorldExpect hoof.dirt 20
+18.30 BSVfxWorldExpect skids 1
+18.40 BSLook -21 -12
+18.50 BSVfxWorld 1
+18.60 BSDrive 1 0 0 3.5
+20.40 BSJump
+21.68 BSSlomo 0.1
+21.72 shot vfx_road_a4_riftway_the_jump_comes_down_1
+21.82 shot vfx_road_a4_riftway_the_jump_comes_down_2
+21.92 shot vfx_road_a4_riftway_the_jump_comes_down_3
+22.02 shot vfx_road_a4_riftway_the_jump_comes_down_4
+22.10 BSSlomo 1
+23.00 BSVfxWorldExpect landings 1
+23.20 BSDismount
+25.60 BSLook -21 -12
+25.80 BSVfxWorld 1
+25.90 BSDrive 1 0 0 3.2
+27.76 BSSlomo 0.1
+27.80 shot vfx_road_a5_riftway_boots_at_a_run_1
+27.90 shot vfx_road_a5_riftway_boots_at_a_run_2
+28.00 shot vfx_road_a5_riftway_boots_at_a_run_3
+28.10 shot vfx_road_a5_riftway_boots_at_a_run_4
+28.18 BSSlomo 1
+29.60 BSVfxWorld
+# ---- B. Grass, the Sweetgrass Meadow: a gallop from behind and from the side, a stop.
+30.00 BSTeleport -103000 36250 2718 0
+30.20 BSLook 0 -14
+36.00 BSVfxGround
+36.20 BSMount RidingHorse
+39.00 BSVfxWorld 1
+39.20 BSDrive 1 0 0 5
+41.56 BSSlomo 0.1
+41.60 shot vfx_road_b1_meadow_gallop_from_behind_1
+41.70 shot vfx_road_b1_meadow_gallop_from_behind_2
+41.80 shot vfx_road_b1_meadow_gallop_from_behind_3
+41.90 shot vfx_road_b1_meadow_gallop_from_behind_4
+41.98 BSSlomo 1
+42.90 BSLook 90 -8
+43.26 BSSlomo 0.1
+43.30 shot vfx_road_b2_meadow_gallop_from_the_side_1
+43.40 shot vfx_road_b2_meadow_gallop_from_the_side_2
+43.50 shot vfx_road_b2_meadow_gallop_from_the_side_3
+43.60 shot vfx_road_b2_meadow_gallop_from_the_side_4
+43.68 BSSlomo 1
+44.28 BSSlomo 0.1
+44.32 shot vfx_road_b3_meadow_the_stop_1
+44.44 shot vfx_road_b3_meadow_the_stop_2
+44.56 shot vfx_road_b3_meadow_the_stop_3
+44.68 shot vfx_road_b3_meadow_the_stop_4
+44.76 BSSlomo 1
+45.80 BSVfxWorld
+45.90 BSVfxWorldExpect heard.hoof.grass 20
+# ---- C. Paving, Highcrown: in at the west gate and through to the Gate Court, in the houses' shade. No dust.
+46.20 BSTeleport 85391 -37406 17450 -6.4
+46.40 BSLook -6 -14
+52.40 BSVfxGround
+52.60 BSVfxWorld 1
+52.80 BSDrive 1 0 0 3.4
+54.56 BSSlomo 0.1
+54.60 shot vfx_road_c1_paving_gallop_1
+54.70 shot vfx_road_c1_paving_gallop_2
+54.80 shot vfx_road_c1_paving_gallop_3
+54.90 shot vfx_road_c1_paving_gallop_4
+54.98 BSSlomo 1
+56.80 BSVfxGround
+56.90 BSVfxWorld
+57.00 BSVfxWorldExpect heard.hoof.stone 12
+57.00 BSVfxWorldExpect hoof.stone 0 0
+57.10 BSVfxProbe SM_Highcrown_Fountain 20
+57.10 BSVfxProbe SM_Highcrown_FountainWater 20
+57.10 BSVfxPlaces
+57.20 BSDismount
+# ---- D. Where the houses of Dawnglade throw their shade (the sun stands in the west-south-west): the ground at a few spots, in words.
+59.60 BSTeleport -137000 48000 1500 0
+65.60 BSAITeleportXY -137000 48000
+66.60 BSVfxGround
+66.90 BSAITeleportXY -136700 48300
+67.90 BSVfxGround
+68.20 BSAITeleportXY -137300 47600
+69.20 BSVfxGround
+69.50 BSAITeleportXY -139500 57200
+70.50 BSVfxGround
+70.80 BSAITeleportXY -139200 56800
+71.80 BSVfxGround
+72.10 BSAITeleportXY -135600 52900
+73.10 BSVfxGround
+73.40 BSAITeleportXY -136900 51300
+74.40 BSVfxGround
+74.70 BSAITeleportXY -138500 53100
+75.70 BSVfxGround
+76.00 BSVfxProbe SM_Dawnglade_Smithy 40
+76.00 BSVfxProbe SM_Dawnglade_Inn 40
+76.00 BSVfxProbe SM_Dawnglade_Fountain 20
+76.00 BSVfxProbe SM_Dawnglade_FountainSpill 10
+76.00 BSVfxProbe SM_Dawnglade_FountainWater 20
+76.00 BSVfxProbe SM_BeaconBrazier 20
+76.00 BSVfxPlaces
+# ---- E. The ford of the ledge trail over the mill stream, 20 cm of water: on foot, standing in it, at a gallop from behind and from the side.
+76.40 BSTeleport -140800 42700 1470 -5.0
+76.60 BSLook -5 -20
+82.40 BSVfxGround
+82.60 BSVfxWorld 1
+82.80 BSDrive 1 0 0 3.0
+84.11 BSSlomo 0.1
+84.15 shot vfx_road_e1_ford_on_foot_1
+84.25 shot vfx_road_e1_ford_on_foot_2
+84.35 shot vfx_road_e1_ford_on_foot_3
+84.45 shot vfx_road_e1_ford_on_foot_4
+84.55 shot vfx_road_e1_ford_on_foot_5
+84.63 BSSlomo 1
+86.40 BSVfxWorld
+86.60 BSTeleport -139973 43049 1330 -5.0
+86.80 BSLook -5 -28
+88.40 BSVfxGround
+89.76 BSSlomo 0.1
+89.80 shot vfx_road_e2_standing_in_the_ford_1
+89.90 shot vfx_road_e2_standing_in_the_ford_2
+90.00 shot vfx_road_e2_standing_in_the_ford_3
+90.10 shot vfx_road_e2_standing_in_the_ford_4
+90.18 BSSlomo 1
+91.00 BSTeleport -140800 42700 1470 -5.0
+91.20 BSLook -5 -18
+91.40 BSMount RidingHorse
+94.00 BSVfxWorld 1
+94.20 BSDrive 1 0 0 2.6
+95.11 BSSlomo 0.1
+95.15 shot vfx_road_e3_ford_at_a_gallop_1
+95.25 shot vfx_road_e3_ford_at_a_gallop_2
+95.35 shot vfx_road_e3_ford_at_a_gallop_3
+95.45 shot vfx_road_e3_ford_at_a_gallop_4
+95.55 shot vfx_road_e3_ford_at_a_gallop_5
+95.63 BSSlomo 1
+97.40 BSVfxWorld
+97.50 BSVfxWorldExpect rings 3
+97.80 BSTeleport -140800 42700 1470 -5.0
+98.00 BSLook 75 -8
+98.80 BSDrive 1 0 0 2.6
+99.71 BSSlomo 0.1
+99.75 shot vfx_road_e4_ford_at_a_gallop_from_the_side_1
+99.85 shot vfx_road_e4_ford_at_a_gallop_from_the_side_2
+99.95 shot vfx_road_e4_ford_at_a_gallop_from_the_side_3
+100.05 shot vfx_road_e4_ford_at_a_gallop_from_the_side_4
+100.15 shot vfx_road_e4_ford_at_a_gallop_from_the_side_5
+100.23 BSSlomo 1
+101.80 BSDismount
+# ---- F. The plateau river: he wades in from the west bank, goes afloat and swims (a wake); a fall into it; out again, dripping.
+104.40 BSTeleport 72131 -48777 17273 12.1
+104.60 BSLook 18 -16
+110.40 BSVfxGround
+110.60 BSVfxWorld 1
+110.80 BSDrive 1 0 0 12
+111.66 BSSlomo 0.1
+111.70 shot vfx_road_f1_into_the_river_1
+111.80 shot vfx_road_f1_into_the_river_2
+111.90 shot vfx_road_f1_into_the_river_3
+112.00 shot vfx_road_f1_into_the_river_4
+112.08 BSSlomo 1
+113.06 BSSlomo 0.1
+113.10 shot vfx_road_f2_wading_1
+113.20 shot vfx_road_f2_wading_2
+113.30 shot vfx_road_f2_wading_3
+113.40 shot vfx_road_f2_wading_4
+113.48 BSSlomo 1
+115.76 BSSlomo 0.1
+115.80 shot vfx_road_f3_a_swimmers_wake_1
+115.90 shot vfx_road_f3_a_swimmers_wake_2
+116.00 shot vfx_road_f3_a_swimmers_wake_3
+116.10 shot vfx_road_f3_a_swimmers_wake_4
+116.18 BSSlomo 1
+117.00 BSLook 100 -12
+117.56 BSSlomo 0.1
+117.60 shot vfx_road_f4_the_wake_from_the_side_1
+117.70 shot vfx_road_f4_the_wake_from_the_side_2
+117.80 shot vfx_road_f4_the_wake_from_the_side_3
+117.90 shot vfx_road_f4_the_wake_from_the_side_4
+117.98 BSSlomo 1
+118.80 BSWhere
+118.90 BSVfxGround
+123.00 BSWhere
+123.10 BSSwimStatus
+123.20 BSVfxWorld
+123.30 BSVfxWorldExpect wakes 8
+123.40 BSVfxWorld 1
+123.60 BSLook 12 -24
+123.80 BSTeleport 73598 -48463 17900 12
+124.66 BSSlomo 0.1
+124.70 shot vfx_road_f5_a_fall_into_the_river_1
+124.80 shot vfx_road_f5_a_fall_into_the_river_2
+124.90 shot vfx_road_f5_a_fall_into_the_river_3
+125.00 shot vfx_road_f5_a_fall_into_the_river_4
+125.10 shot vfx_road_f5_a_fall_into_the_river_5
+125.20 shot vfx_road_f5_a_fall_into_the_river_6
+125.28 BSSlomo 1
+126.40 BSVfxWorldExpect splashes 1
+126.60 BSAIFace 192
+126.70 BSLook 192 -18
+126.90 BSDrive 1 0 0 9
+131.76 BSSlomo 0.1
+131.80 shot vfx_road_f6_coming_out_1
+131.90 shot vfx_road_f6_coming_out_2
+132.00 shot vfx_road_f6_coming_out_3
+132.10 shot vfx_road_f6_coming_out_4
+132.18 BSSlomo 1
+133.36 BSSlomo 0.1
+133.40 shot vfx_road_f7_dripping_1
+133.50 shot vfx_road_f7_dripping_2
+133.60 shot vfx_road_f7_dripping_3
+133.70 shot vfx_road_f7_dripping_4
+133.78 BSSlomo 1
+134.96 BSSlomo 0.1
+135.00 shot vfx_road_f8_dripping_1
+135.10 shot vfx_road_f8_dripping_2
+135.20 shot vfx_road_f8_dripping_3
+135.30 shot vfx_road_f8_dripping_4
+135.38 BSSlomo 1
+136.40 BSSwimStatus
+136.50 BSVfxWorld
+136.60 BSVfxWorldExpect drips 6
+# ---- G. Other riders: sixty AI players, twelve sent on a ride out of the Riftway gate; the dust is under their hooves too.
+137.40 BSAISpawn 60
+138.40 BSAIRide 12
+138.70 BSAITeleport pl_riftway_gate 500 -200
+138.90 BSLook 75 -22
+139.40 BSVfxWorld 1
+144.96 BSSlomo 0.1
+145.00 shot vfx_road_g1_ai_riders_leave_1
+145.10 shot vfx_road_g1_ai_riders_leave_2
+145.20 shot vfx_road_g1_ai_riders_leave_3
+145.30 shot vfx_road_g1_ai_riders_leave_4
+145.38 BSSlomo 1
+146.96 BSSlomo 0.1
+147.00 shot vfx_road_g2_ai_riders_leave_1
+147.10 shot vfx_road_g2_ai_riders_leave_2
+147.20 shot vfx_road_g2_ai_riders_leave_3
+147.30 shot vfx_road_g2_ai_riders_leave_4
+147.38 BSSlomo 1
+148.40 BSAIPopulation
+148.50 BSVfxWorld
+148.60 BSVfxWorldExpect others 1
+148.90 BSVfxStats
+149.40 quit

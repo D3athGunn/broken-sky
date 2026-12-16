@@ -1,0 +1,11114 @@
+{
+ "name": "World of Oldcraft: The Broken Sky, the zone",
+ "about": "The single source the level is built from. terrain_gen.py reads the 'cm' values (world centimetres) and the heights; 'px' is the same point on the zone map (1600 x 1000), kept for reference. Change a point in cm, or change px and cm together. Heights are metres above the plain's low level.",
+ "source_map": "The original zone plan in the game guide.",
+ "scale": {
+  "map_px": [
+   1600,
+   1000
+  ],
+  "metres_per_px": 2.5,
+  "axes": "Unreal: X = east, Y = south, Z = up, centimetres",
+  "px_to_cm": "X_cm = (px_x - 800) * 250, Y_cm = (px_y - 500) * 250",
+  "landscape": {
+   "vertices": 4081,
+   "vertex_spacing_cm": 100,
+   "centre_cm": [
+    0,
+    0
+   ],
+   "extent_cm": [
+    -204000,
+    204000
+   ],
+   "components": "16 x 16, one section of 255 quads each",
+   "z_scale": 300.0,
+   "actor_z_cm": 50000.0,
+   "sample_to_cm": "Z_cm = actor_z_cm + (sample - 32768) * z_scale / 128"
+  }
+ },
+ "grid": {
+  "about": "250 m squares. Columns A to P run west to east from X = -2000 m, rows 1 to 16 run north to south from Y = -2000 m. The zone map covers rows 4 to 13 (A4 is the map's top left square).",
+  "square_m": 250,
+  "origin_cm": [
+   -200000,
+   -200000
+  ],
+  "columns": "ABCDEFGHIJKLMNOP",
+  "rows": 16
+ },
+ "places": {
+  "dawnglade_square": {
+   "px": [
+    250,
+    710
+   ],
+   "cm": [
+    -137500.0,
+    52500.0
+   ],
+   "h_m": 12.0,
+   "flat_radius_m": 22,
+   "blend_m": 26,
+   "note": "viewpoint 1; the Riftway starts here",
+   "square": "C11"
+  },
+  "dawnglade_stream_bridge": {
+   "px": [
+    272,
+    710
+   ],
+   "cm": [
+    -132000.0,
+    52500.0
+   ],
+   "deck_m": 12.0,
+   "note": "the small stone bridge where the Riftway crosses the mill stream",
+   "square": "C11"
+  },
+  "water_mill": {
+   "px": [
+    236,
+    666
+   ],
+   "cm": [
+    -141000.0,
+    41500.0
+   ],
+   "note": "on the mill stream, at the weir (the round mark on the map)",
+   "square": "C10"
+  },
+  "windmill": {
+   "px": [
+    188,
+    690
+   ],
+   "cm": [
+    -153000.0,
+    47500.0
+   ],
+   "h_m": 23.0,
+   "flat_radius_m": 8,
+   "blend_m": 34,
+   "note": "on a knoll west of the village",
+   "square": "B10"
+  },
+  "stable": {
+   "px": [
+    308,
+    693
+   ],
+   "cm": [
+    -123000.0,
+    48250.0
+   ],
+   "note": "north of the road out of the village (proposal)",
+   "square": "D10"
+  },
+  "riftway_view": {
+   "px": [
+    560,
+    638
+   ],
+   "cm": [
+    -60000.0,
+    34500.0
+   ],
+   "note": "viewpoint 2, on the road",
+   "square": "F10"
+  },
+  "ledge": {
+   "px": [
+    440,
+    318
+   ],
+   "cm": [
+    -90000.0,
+    -45500.0
+   ],
+   "h_m": 250.0,
+   "flat_radius_m": 9,
+   "blend_m": 7,
+   "note": "viewpoint 3, a level rock bench 18 m across on the front range's end",
+   "square": "E7"
+  },
+  "watchtower_pass": {
+   "px": [
+    790,
+    572
+   ],
+   "cm": [
+    -2500.0,
+    18000.0
+   ],
+   "h_m": 45.0,
+   "note": "viewpoint 4, the saddle where the road crosses the spur",
+   "square": "H9"
+  },
+  "watchtower": {
+   "px": [
+    806,
+    594
+   ],
+   "cm": [
+    1500.0,
+    23500.0
+   ],
+   "h_m": 65.0,
+   "flat_radius_m": 12,
+   "blend_m": 8,
+   "note": "the ruined tower's crag, on the rift's rim",
+   "square": "I9"
+  },
+  "rimcutter_lower_ledge": {
+   "px": [
+    803,
+    582
+   ],
+   "cm": [
+    750.0,
+    20500.0
+   ],
+   "h_m": 58.3,
+   "flat_radius_m": 10.5,
+   "blend_m": 4.0,
+   "beside_paths_blend_m": 8.0,
+   "note": "the crag's lower ledge by the path, where the design camps (round 3, piece 2)",
+   "square": "I9"
+  },
+  "rimcutter_middle_ledge": {
+   "px": [
+    798.98,
+    588.77
+   ],
+   "cm": [
+    -255.0,
+    22192.5
+   ],
+   "h_m": 63.2,
+   "flat_radius_m": 7.5,
+   "blend_m": 2.5,
+   "note": "the crag's middle ledge on its west flank, where the design camps; its middle is 4 m north-west of the camp's point (map px 800, 590), so that the tower's ground and viewpoint 4b's keep their height",
+   "square": "H9"
+  },
+  "watch_post": {
+   "px": [
+    767,
+    576
+   ],
+   "cm": [
+    -8250.0,
+    19000.0
+   ],
+   "h_m": 40.5,
+   "flat_radius_m": 5.0,
+   "blend_m": 6.0,
+   "note": "the camp fire beside the Riftway before the pass",
+   "square": "H9"
+  },
+  "oak_landing": {
+   "px": [
+    955,
+    423
+   ],
+   "cm": [
+    38750.0,
+    -19250.0
+   ],
+   "h_m": 91.6,
+   "flat_radius_m": 5.0,
+   "blend_m": 3.0,
+   "note": "the Skysteps' second turn: level ground round the plan's own corner point, which the path cuts by 5 m; the third lamp stands here (round 3, piece 2)",
+   "square": "J8"
+  },
+  "stag_glade": {
+   "px": [
+    947,
+    418
+   ],
+   "cm": [
+    36750.0,
+    -20500.0
+   ],
+   "h_m": 66.5,
+   "flat_radius_m": 8.0,
+   "blend_m": 4.0,
+   "note": "a level glade on the Skysteps' buttress, 20 m off the path by the third lamp",
+   "square": "J8"
+  },
+  "skysteps_foot": {
+   "px": [
+    948,
+    468
+   ],
+   "cm": [
+    37000.0,
+    -8000.0
+   ],
+   "h_m": 50.0,
+   "note": "viewpoint 5",
+   "square": "J8"
+  },
+  "skysteps_rim": {
+   "px": [
+    1031,
+    365
+   ],
+   "cm": [
+    57750.0,
+    -33750.0
+   ],
+   "h_m": 150.0,
+   "note": "where the climb tops the cliff; a low notch in the plateau's rim",
+   "square": "K7"
+  },
+  "bridge_west": {
+   "px": [
+    1073,
+    355
+   ],
+   "cm": [
+    68250.0,
+    -36250.0
+   ],
+   "h_m": 171.5,
+   "square": "K7"
+  },
+  "bridge_east": {
+   "px": [
+    1112,
+    351
+   ],
+   "cm": [
+    78000.0,
+    -37250.0
+   ],
+   "h_m": 172.5,
+   "square": "L7"
+  },
+  "west_gate": {
+   "px": [
+    1136,
+    351
+   ],
+   "cm": [
+    84000.0,
+    -37250.0
+   ],
+   "h_m": 173.5,
+   "note": "viewpoint 6 looks at it from the bridge",
+   "square": "L7"
+  },
+  "gate_court": {
+   "px": [
+    1153.1592,
+    347.0864
+   ],
+   "cm": [
+    88289.8,
+    -38228.4
+   ],
+   "h_m": 173.5,
+   "flat_radius_m": 30.0,
+   "blend_m": 12.0,
+   "note": "Gate Court, the round square inside the west gate: level at the gate's height (asked by the city's lane, 17 Nov)",
+   "square": "L7"
+  },
+  "highcrown_spire": {
+   "px": [
+    1250,
+    325
+   ],
+   "cm": [
+    112500.0,
+    -43750.0
+   ],
+   "h_m": 198.0,
+   "note": "the central spire, 250 m tall",
+   "square": "M7"
+  },
+  "falls_lip": {
+   "px": [
+    1094.56,
+    458.88
+   ],
+   "cm": [
+    73640.0,
+    -10280.0
+   ],
+   "h_m": 162.5,
+   "note": "the river bed at the lip of the one great waterfall; light-005 moved it 12 m west-north-west along the rim, where the rim runs across the river's way (it stood at the rim's corner, and the river reached the rim at a slant)",
+   "square": "K8"
+  },
+  "falls_pool": {
+   "px": [
+    1083,
+    473
+   ],
+   "cm": [
+    70750.0,
+    -6750.0
+   ],
+   "h_m": -96.0,
+   "note": "the plunge pool at the head of the rift",
+   "square": "K8"
+  },
+  "river_source": {
+   "px": [
+    1270,
+    108
+   ],
+   "cm": [
+    117500.0,
+    -98000.0
+   ],
+   "h_m": 203.0,
+   "note": "where the river leaves the mountains",
+   "square": "M5"
+  },
+  "mill_spring": {
+   "px": [
+    58,
+    428
+   ],
+   "cm": [
+    -185500.0,
+    -18000.0
+   ],
+   "note": "the mill stream's source at the foot of the north-west hills",
+   "square": "A8"
+  },
+  "glide_start": {
+   "px": [
+    1128,
+    328
+   ],
+   "cm": [
+    82000.0,
+    -43000.0
+   ],
+   "h_m": 205.0,
+   "note": "on Highcrown's west wall; height is the wall walk",
+   "square": "L7"
+  },
+  "glide_view": {
+   "px": [
+    398,
+    580
+   ],
+   "cm": [
+    -100500.0,
+    20000.0
+   ],
+   "h_m": 47.0,
+   "note": "viewpoint 7, in the air on the glide line, 490 m short of Dawnglade",
+   "square": "D9"
+  },
+  "glide_landing": {
+   "px": [
+    290,
+    688
+   ],
+   "cm": [
+    -127500.0,
+    47000.0
+   ],
+   "square": "D10"
+  }
+ },
+ "sky_dressing": {
+  "about": "Not terrain: where the map draws floating rocks and skyships. Heights are a proposal.",
+  "floating_rocks": [
+   {
+    "px": [
+     930,
+     215
+    ],
+    "cm": [
+     32500.0,
+     -71250.0
+    ],
+    "h_m": 260
+   },
+   {
+    "px": [
+     880,
+     300
+    ],
+    "cm": [
+     20000.0,
+     -50000.0
+    ],
+    "h_m": 210
+   },
+   {
+    "px": [
+     780,
+     410
+    ],
+    "cm": [
+     -5000.0,
+     -22500.0
+    ],
+    "h_m": 190
+   },
+   {
+    "px": [
+     1520,
+     520
+    ],
+    "cm": [
+     180000.0,
+     5000.0
+    ],
+    "h_m": 330
+   },
+   {
+    "px": [
+     1470,
+     700
+    ],
+    "cm": [
+     167500.0,
+     50000.0
+    ],
+    "h_m": 170
+   }
+  ],
+  "skyships": [
+   {
+    "px": [
+     1080,
+     240
+    ],
+    "cm": [
+     70000.0,
+     -65000.0
+    ],
+    "h_m": 330
+   },
+   {
+    "px": [
+     1420,
+     235
+    ],
+    "cm": [
+     155000.0,
+     -66250.0
+    ],
+    "h_m": 350
+   }
+  ]
+ },
+ "splines": {
+  "riftway": {
+   "px": [
+    [
+     250,
+     710
+    ],
+    [
+     268,
+     710.5
+    ],
+    [
+     290,
+     705
+    ],
+    [
+     320,
+     698
+    ],
+    [
+     350,
+     690.5
+    ],
+    [
+     400,
+     678
+    ],
+    [
+     450,
+     665
+    ],
+    [
+     500,
+     652
+    ],
+    [
+     540,
+     642.5
+    ],
+    [
+     560,
+     638
+    ],
+    [
+     600,
+     628
+    ],
+    [
+     650,
+     615
+    ],
+    [
+     700,
+     601.5
+    ],
+    [
+     750,
+     586
+    ],
+    [
+     770,
+     579
+    ],
+    [
+     790,
+     572
+    ],
+    [
+     810,
+     563
+    ],
+    [
+     830,
+     553
+    ],
+    [
+     850,
+     543
+    ],
+    [
+     870,
+     531.5
+    ],
+    [
+     890,
+     518.5
+    ],
+    [
+     910,
+     503.5
+    ],
+    [
+     930,
+     486.5
+    ],
+    [
+     948,
+     468
+    ]
+   ],
+   "cm": [
+    [
+     -137500.0,
+     52500.0
+    ],
+    [
+     -133000.0,
+     52625.0
+    ],
+    [
+     -127500.0,
+     51250.0
+    ],
+    [
+     -120000.0,
+     49500.0
+    ],
+    [
+     -112500.0,
+     47625.0
+    ],
+    [
+     -100000.0,
+     44500.0
+    ],
+    [
+     -87500.0,
+     41250.0
+    ],
+    [
+     -75000.0,
+     38000.0
+    ],
+    [
+     -65000.0,
+     35625.0
+    ],
+    [
+     -60000.0,
+     34500.0
+    ],
+    [
+     -50000.0,
+     32000.0
+    ],
+    [
+     -37500.0,
+     28750.0
+    ],
+    [
+     -25000.0,
+     25375.0
+    ],
+    [
+     -12500.0,
+     21500.0
+    ],
+    [
+     -7500.0,
+     19750.0
+    ],
+    [
+     -2500.0,
+     18000.0
+    ],
+    [
+     2500.0,
+     15750.0
+    ],
+    [
+     7500.0,
+     13250.0
+    ],
+    [
+     12500.0,
+     10750.0
+    ],
+    [
+     17500.0,
+     7875.0
+    ],
+    [
+     22500.0,
+     4625.0
+    ],
+    [
+     27500.0,
+     875.0
+    ],
+    [
+     32500.0,
+     -3375.0
+    ],
+    [
+     37000.0,
+     -8000.0
+    ]
+   ],
+   "kind": "road",
+   "width_m": 6.0,
+   "curve": "smooth",
+   "shoulder_blend_m": 14.0,
+   "max_grade_deg": 8.0,
+   "pins": [
+    {
+     "px": [
+      250,
+      710
+     ],
+     "cm": [
+      -137500.0,
+      52500.0
+     ],
+     "h_m": 12.0
+    },
+    {
+     "cm": [
+      -132895.0,
+      52610.0
+     ],
+     "h_m": 12.0,
+     "note": "light-004: 9 m before the stream bridge's middle, so that the road runs level on to the deck"
+    },
+    {
+     "px": [
+      272,
+      710
+     ],
+     "cm": [
+      -132000.0,
+      52500.0
+     ],
+     "h_m": 12.0
+    },
+    {
+     "cm": [
+      -131140.0,
+      52245.0
+     ],
+     "h_m": 12.0,
+     "note": "light-004: 9 m past the stream bridge's middle, so that the road leaves the deck level"
+    },
+    {
+     "px": [
+      779,
+      575.8
+     ],
+     "cm": [
+      -5250.0,
+      18950.0
+     ],
+     "h_m": 45.0
+    },
+    {
+     "px": [
+      797,
+      569
+     ],
+     "cm": [
+      -750.0,
+      17250.0
+     ],
+     "h_m": 45.0
+    },
+    {
+     "px": [
+      948,
+      468
+     ],
+     "cm": [
+      37000.0,
+      -8000.0
+     ],
+     "h_m": 50.0
+    }
+   ],
+   "bridged": [
+    {
+     "px": [
+      272,
+      710
+     ],
+     "cm": [
+      -132000.0,
+      52500.0
+     ],
+     "span_m": 24.0,
+     "note": "the small stone bridge over the mill stream, with its abutments. light-004: arch_m is the opening the stream has under it (the mesh's arch, SourceArt/Village/source/scripts/bl_props.py stream_bridge): the stream's banks stand up within it across the bridge's width, so the road's ground runs level to the deck's two ends; deck_m and width_m are the mesh's",
+     "arch_m": 5.8,
+     "deck_m": 13.0,
+     "width_m": 6.6,
+     "ease_m": 10.0
+    }
+   ],
+   "note": "Dawnglade to the foot of the Skysteps along the rift's north-west rim; ridden on a mount",
+   "name": "riftway"
+  },
+  "skysteps": {
+   "px": [
+    [
+     948,
+     468
+    ],
+    [
+     993,
+     445
+    ],
+    [
+     955,
+     423
+    ],
+    [
+     1032,
+     387
+    ],
+    [
+     1010,
+     370
+    ],
+    [
+     1031,
+     365
+    ]
+   ],
+   "cm": [
+    [
+     37000.0,
+     -8000.0
+    ],
+    [
+     48250.0,
+     -13750.0
+    ],
+    [
+     38750.0,
+     -19250.0
+    ],
+    [
+     58000.0,
+     -28250.0
+    ],
+    [
+     52500.0,
+     -32500.0
+    ],
+    [
+     57750.0,
+     -33750.0
+    ]
+   ],
+   "kind": "stair_path",
+   "width_m": 4.0,
+   "curve": "fillet",
+   "fillet_radius_m": 5.0,
+   "profile": {
+    "start_m": 50.0,
+    "end_m": 150.0,
+    "ramp_deg": 7.0,
+    "stair_deg": 26.0,
+    "landing_m": 7.0
+   },
+   "note": "five legs and four hairpins through the Skysteps wood, as the map draws them; stair flights in the middle of each leg, level landings at the turns",
+   "name": "skysteps"
+  },
+  "skysteps_top": {
+   "px": [
+    [
+     1031,
+     365
+    ],
+    [
+     1045,
+     361
+    ],
+    [
+     1060,
+     357.5
+    ],
+    [
+     1073,
+     355
+    ]
+   ],
+   "cm": [
+    [
+     57750.0,
+     -33750.0
+    ],
+    [
+     61250.0,
+     -34750.0
+    ],
+    [
+     65000.0,
+     -35625.0
+    ],
+    [
+     68250.0,
+     -36250.0
+    ]
+   ],
+   "kind": "stair_path",
+   "width_m": 5.0,
+   "curve": "smooth",
+   "shoulder_blend_m": 10.0,
+   "max_grade_deg": 14.0,
+   "pins": [
+    {
+     "px": [
+      1031,
+      365
+     ],
+     "cm": [
+      57750.0,
+      -33750.0
+     ],
+     "h_m": 150.0
+    },
+    {
+     "px": [
+      1073,
+      355
+     ],
+     "cm": [
+      68250.0,
+      -36250.0
+     ],
+     "h_m": 171.5
+    }
+   ],
+   "note": "the last rise over the plateau's shoulder to the bridge",
+   "name": "skysteps_top"
+  },
+  "bridge": {
+   "px": [
+    [
+     1073,
+     355
+    ],
+    [
+     1112,
+     351
+    ]
+   ],
+   "cm": [
+    [
+     68250.0,
+     -36250.0
+    ],
+    [
+     78000.0,
+     -37250.0
+    ]
+   ],
+   "kind": "bridge",
+   "width_m": 8.0,
+   "curve": "straight",
+   "deck_m": 172.5,
+   "stands": "the Falls Bridge, Highcrown's kit (SM_Highcrown_FallsBridge): 98 m, five arches, the deck 8 m wide",
+   "note": "the arched stone bridge over the river above the falls: a mesh of the city's lane, not terrain. deck_cm is the middle of its deck, which the paths' data carries (zone_data.json, paths.bridge); banks is the ground's part: cut back beside the abutments and under the two outer arches, and held under the deck. deck_m stays for the tools that read one height.",
+   "name": "bridge",
+   "deck_cm": [
+    [
+     68250.0,
+     -36250.0,
+     17150.8
+    ],
+    [
+     68737.5,
+     -36300.0,
+     17171.8
+    ],
+    [
+     69225.0,
+     -36350.0,
+     17191.2
+    ],
+    [
+     69712.5,
+     -36400.0,
+     17209.0
+    ],
+    [
+     70200.0,
+     -36450.0,
+     17225.1
+    ],
+    [
+     70687.5,
+     -36500.0,
+     17239.7
+    ],
+    [
+     71175.0,
+     -36550.0,
+     17252.6
+    ],
+    [
+     71662.5,
+     -36600.0,
+     17264.0
+    ],
+    [
+     72150.0,
+     -36650.0,
+     17273.7
+    ],
+    [
+     72637.5,
+     -36700.0,
+     17281.8
+    ],
+    [
+     73125.0,
+     -36750.0,
+     17288.3
+    ],
+    [
+     73612.5,
+     -36800.0,
+     17293.2
+    ],
+    [
+     74100.0,
+     -36850.0,
+     17296.5
+    ],
+    [
+     74587.5,
+     -36900.0,
+     17298.2
+    ],
+    [
+     75075.0,
+     -36950.0,
+     17298.2
+    ],
+    [
+     75562.5,
+     -37000.0,
+     17296.7
+    ],
+    [
+     76050.0,
+     -37050.0,
+     17293.5
+    ],
+    [
+     76537.5,
+     -37100.0,
+     17288.8
+    ],
+    [
+     77025.0,
+     -37150.0,
+     17282.4
+    ],
+    [
+     77512.5,
+     -37200.0,
+     17274.4
+    ],
+    [
+     78000.0,
+     -37250.0,
+     17264.8
+    ]
+   ],
+   "deck_source": "SourceArt/Highcrown/source/check_bridge.json, deck_line_cm, as the city's lane built it on piece 2 (20 Nov 2026, 08:26 UTC). After the city's after_terrain.py has built the bridge again on a new terrain, copy its line here if zone_data.json's bridge.deck_over_the_path_ends_cm says the two have drifted apart.",
+   "mesh": {
+    "about": "what of the mesh the ground and the checks need, in metres along the deck from the Skysteps' end (hc_bridge.py's numbers)",
+    "half_width_m": 4.3,
+    "half_width_at_the_ends_m": 5.9,
+    "flare_m": 5.0,
+    "parapet_m": 1.22,
+    "arches_m": [
+     [
+      18.3,
+      25.3,
+      169.17,
+      171.37
+     ],
+     [
+      27.3,
+      37.1,
+      167.13,
+      171.64
+     ],
+     [
+      39.1,
+      51.5,
+      167.13,
+      171.89
+     ],
+     [
+      53.5,
+      63.3,
+      167.13,
+      171.94
+     ],
+     [
+      65.3,
+      72.3,
+      169.83,
+      172.03
+     ]
+    ],
+    "piers_m": [
+     [
+      25.3,
+      27.3
+     ],
+     [
+      37.1,
+      39.1
+     ],
+     [
+      51.5,
+      53.5
+     ],
+     [
+      63.3,
+      65.3
+     ]
+    ],
+    "abutment_found_m": 163.0,
+    "pylon_over_the_deck_m": [
+     10.0,
+     8.0
+    ],
+    "pylon_cap_m": 3.4
+   },
+   "banks": {
+    "about": "the ground beside and under the bridge. From top_at_m the bank falls in one slope to bench_m at foot_at_m (the outer arch's outer end), then runs as a bench under the outer arch and its pier to the water. Only ever a cut. full_to_m: so far to each side of the deck's middle the cut is whole, by fade_to_m it is nothing. Under the deck itself the ground is held under_deck_clear_m under the deck's top, coming up to the deck's ends.",
+    "west": {
+     "top_at_m": 2.5,
+     "foot_at_m": 17.6,
+     "bench_m": 166.6
+    },
+    "east": {
+     "top_at_m": 91.5,
+     "foot_at_m": 73.2,
+     "bench_m": 166.7
+    },
+    "bench_fall": 0.04,
+    "ease_in_m": 5.0,
+    "full_to_m": 12.0,
+    "fade_to_m": 45.0,
+    "under_deck_clear_m": 0.6
+   }
+  },
+  "gate_road": {
+   "px": [
+    [
+     1112,
+     351
+    ],
+    [
+     1124,
+     351
+    ],
+    [
+     1136,
+     351
+    ]
+   ],
+   "cm": [
+    [
+     78000.0,
+     -37250.0
+    ],
+    [
+     81000.0,
+     -37250.0
+    ],
+    [
+     84000.0,
+     -37250.0
+    ]
+   ],
+   "kind": "road",
+   "width_m": 8.0,
+   "curve": "smooth",
+   "shoulder_blend_m": 8.0,
+   "max_grade_deg": 6.0,
+   "even": true,
+   "level_width_m": 25.0,
+   "pins": [
+    {
+     "px": [
+      1112,
+      351
+     ],
+     "cm": [
+      78000.0,
+      -37250.0
+     ],
+     "h_m": 172.5
+    },
+    {
+     "px": [
+      1136,
+      351
+     ],
+     "cm": [
+      84000.0,
+      -37250.0
+     ],
+     "h_m": 173.5
+    }
+   ],
+   "note": "the forecourt between the bridge and the west gate; level across 25 m, the width of the city's paving on it",
+   "name": "gate_road"
+  },
+  "high_street": {
+   "px": [
+    [
+     1136,
+     351
+    ],
+    [
+     1170,
+     343.5
+    ],
+    [
+     1210,
+     334
+    ],
+    [
+     1244,
+     326.5
+    ]
+   ],
+   "cm": [
+    [
+     84000.0,
+     -37250.0
+    ],
+    [
+     92500.0,
+     -39125.0
+    ],
+    [
+     102500.0,
+     -41500.0
+    ],
+    [
+     111000.0,
+     -43375.0
+    ]
+   ],
+   "kind": "road",
+   "width_m": 8.0,
+   "curve": "smooth",
+   "shoulder_blend_m": 9.0,
+   "max_grade_deg": 6.5,
+   "even": true,
+   "pins": [
+    {
+     "px": [
+      1136,
+      351
+     ],
+     "cm": [
+      84000.0,
+      -37250.0
+     ],
+     "h_m": 173.5
+    },
+    {
+     "px": [
+      1164.0788,
+      344.596
+     ],
+     "cm": [
+      91019.7,
+      -38851.0
+     ],
+     "h_m": 173.5
+    },
+    {
+     "px": [
+      1244,
+      326.5
+     ],
+     "cm": [
+      111000.0,
+      -43375.0
+     ],
+     "h_m": 195.9
+    }
+   ],
+   "note": "Gate Street: level from the west gate across Gate Court to the court's east rim, then one grade through the terraces to the spire's foot; where it runs, the terraces' banks become a ramp",
+   "name": "high_street"
+  },
+  "ledge_trail": {
+   "px": [
+    [
+     236.8,
+     670.8
+    ],
+    [
+     244,
+     672
+    ],
+    [
+     238,
+     652
+    ],
+    [
+     226,
+     627
+    ],
+    [
+     212,
+     602
+    ],
+    [
+     201,
+     572
+    ],
+    [
+     194,
+     540
+    ],
+    [
+     191,
+     505
+    ],
+    [
+     193,
+     465
+    ],
+    [
+     198,
+     435
+    ],
+    [
+     204,
+     414
+    ],
+    [
+     232,
+     402
+    ],
+    [
+     255,
+     393
+    ],
+    [
+     282,
+     383
+    ],
+    [
+     312,
+     372
+    ],
+    [
+     345,
+     362
+    ],
+    [
+     378,
+     352
+    ],
+    [
+     408,
+     341
+    ],
+    [
+     428,
+     329
+    ],
+    [
+     437,
+     321
+    ],
+    [
+     440,
+     318
+    ]
+   ],
+   "cm": [
+    [
+     -140800.0,
+     42700.0
+    ],
+    [
+     -139000.0,
+     43000.0
+    ],
+    [
+     -140500.0,
+     38000.0
+    ],
+    [
+     -143500.0,
+     31750.0
+    ],
+    [
+     -147000.0,
+     25500.0
+    ],
+    [
+     -149750.0,
+     18000.0
+    ],
+    [
+     -151500.0,
+     10000.0
+    ],
+    [
+     -152250.0,
+     1250.0
+    ],
+    [
+     -151750.0,
+     -8750.0
+    ],
+    [
+     -150500.0,
+     -16250.0
+    ],
+    [
+     -149000.0,
+     -21500.0
+    ],
+    [
+     -142000.0,
+     -24500.0
+    ],
+    [
+     -136250.0,
+     -26750.0
+    ],
+    [
+     -129500.0,
+     -29250.0
+    ],
+    [
+     -122000.0,
+     -32000.0
+    ],
+    [
+     -113750.0,
+     -34500.0
+    ],
+    [
+     -105500.0,
+     -37000.0
+    ],
+    [
+     -98000.0,
+     -39750.0
+    ],
+    [
+     -93000.0,
+     -42750.0
+    ],
+    [
+     -90750.0,
+     -44750.0
+    ],
+    [
+     -90000.0,
+     -45500.0
+    ]
+   ],
+   "kind": "trail",
+   "width_m": 2.0,
+   "curve": "smooth",
+   "shoulder_blend_m": 9.0,
+   "max_grade_deg": 19.0,
+   "pins": [
+    {
+     "px": [
+      204,
+      414
+     ],
+     "cm": [
+      -149000.0,
+      -21500.0
+     ],
+     "h_m": 61
+    },
+    {
+     "px": [
+      232,
+      402
+     ],
+     "cm": [
+      -142000.0,
+      -24500.0
+     ],
+     "h_m": 85.6
+    },
+    {
+     "px": [
+      255,
+      393
+     ],
+     "cm": [
+      -136250.0,
+      -26750.0
+     ],
+     "h_m": 103.8
+    },
+    {
+     "px": [
+      282,
+      383
+     ],
+     "cm": [
+      -129500.0,
+      -29250.0
+     ],
+     "h_m": 125
+    },
+    {
+     "px": [
+      312,
+      372
+     ],
+     "cm": [
+      -122000.0,
+      -32000.0
+     ],
+     "h_m": 148.6
+    },
+    {
+     "px": [
+      345,
+      362
+     ],
+     "cm": [
+      -113750.0,
+      -34500.0
+     ],
+     "h_m": 174
+    },
+    {
+     "px": [
+      378,
+      352
+     ],
+     "cm": [
+      -105500.0,
+      -37000.0
+     ],
+     "h_m": 199.4
+    },
+    {
+     "px": [
+      408,
+      341
+     ],
+     "cm": [
+      -98000.0,
+      -39750.0
+     ],
+     "h_m": 223
+    },
+    {
+     "px": [
+      428,
+      329
+     ],
+     "cm": [
+      -93000.0,
+      -42750.0
+     ],
+     "h_m": 240.2
+    },
+    {
+     "px": [
+      437,
+      321
+     ],
+     "cm": [
+      -90750.0,
+      -44750.0
+     ],
+     "h_m": 248
+    },
+    {
+     "px": [
+      440,
+      318
+     ],
+     "cm": [
+      -90000.0,
+      -45500.0
+     ],
+     "h_m": 250.0
+    }
+   ],
+   "note": "the side trail to the ledge: from the end of the village's mill lane over the mill stream by a ford below the weir, up the stream's east bank, then along the rising bench on the front range's south face",
+   "name": "ledge_trail"
+  },
+  "watchtower_path": {
+   "px": [
+    [
+     795,
+     569.8
+    ],
+    [
+     803.5,
+     577
+    ],
+    [
+     811,
+     583
+    ],
+    [
+     802,
+     583.5
+    ],
+    [
+     799.5,
+     588.5
+    ],
+    [
+     802.4,
+     591.4
+    ]
+   ],
+   "cm": [
+    [
+     -1250.0,
+     17450.0
+    ],
+    [
+     875.0,
+     19250.0
+    ],
+    [
+     2750.0,
+     20750.0
+    ],
+    [
+     500.0,
+     20875.0
+    ],
+    [
+     -125.0,
+     22125.0
+    ],
+    [
+     600.0,
+     22850.0
+    ]
+   ],
+   "kind": "trail",
+   "width_m": 2.5,
+   "curve": "fillet",
+   "fillet_radius_m": 3.0,
+   "shoulder_blend_m": 7.0,
+   "max_grade_deg": 15.0,
+   "pins": [
+    {
+     "px": [
+      795,
+      569.8
+     ],
+     "cm": [
+      -1250.0,
+      17450.0
+     ],
+     "h_m": 45.0
+    },
+    {
+     "px": [
+      802.4,
+      591.4
+     ],
+     "cm": [
+      600.0,
+      22850.0
+     ],
+     "h_m": 65.0
+    }
+   ],
+   "note": "the side path from the saddle up the crag's ledges to the ruined tower: three legs, two turns",
+   "name": "watchtower_path"
+  },
+  "river_plateau": {
+   "px": [
+    [
+     1280,
+     80
+    ],
+    [
+     1270,
+     108
+    ],
+    [
+     1264,
+     120
+    ],
+    [
+     1258,
+     130
+    ],
+    [
+     1250,
+     140
+    ],
+    [
+     1241,
+     150
+    ],
+    [
+     1231,
+     160
+    ],
+    [
+     1215,
+     173
+    ],
+    [
+     1193,
+     190
+    ],
+    [
+     1180,
+     200
+    ],
+    [
+     1167,
+     210
+    ],
+    [
+     1153,
+     220
+    ],
+    [
+     1141,
+     230
+    ],
+    [
+     1130,
+     240
+    ],
+    [
+     1122,
+     250
+    ],
+    [
+     1114,
+     260
+    ],
+    [
+     1109,
+     270
+    ],
+    [
+     1104,
+     280
+    ],
+    [
+     1100,
+     290
+    ],
+    [
+     1097,
+     300
+    ],
+    [
+     1093,
+     320
+    ],
+    [
+     1091,
+     340
+    ],
+    [
+     1091,
+     353
+    ],
+    [
+     1092,
+     370
+    ],
+    [
+     1092,
+     390
+    ],
+    [
+     1093,
+     400
+    ],
+    [
+     1094,
+     420
+    ],
+    [
+     1096,
+     440
+    ],
+    [
+     1097.32,
+     448.0
+    ],
+    [
+     1097.0,
+     452.8
+    ],
+    [
+     1095.92,
+     455.6
+    ],
+    [
+     1094.56,
+     458.88
+    ]
+   ],
+   "cm": [
+    [
+     120000.0,
+     -105000.0
+    ],
+    [
+     117500.0,
+     -98000.0
+    ],
+    [
+     116000.0,
+     -95000.0
+    ],
+    [
+     114500.0,
+     -92500.0
+    ],
+    [
+     112500.0,
+     -90000.0
+    ],
+    [
+     110250.0,
+     -87500.0
+    ],
+    [
+     107750.0,
+     -85000.0
+    ],
+    [
+     103750.0,
+     -81750.0
+    ],
+    [
+     98250.0,
+     -77500.0
+    ],
+    [
+     95000.0,
+     -75000.0
+    ],
+    [
+     91750.0,
+     -72500.0
+    ],
+    [
+     88250.0,
+     -70000.0
+    ],
+    [
+     85250.0,
+     -67500.0
+    ],
+    [
+     82500.0,
+     -65000.0
+    ],
+    [
+     80500.0,
+     -62500.0
+    ],
+    [
+     78500.0,
+     -60000.0
+    ],
+    [
+     77250.0,
+     -57500.0
+    ],
+    [
+     76000.0,
+     -55000.0
+    ],
+    [
+     75000.0,
+     -52500.0
+    ],
+    [
+     74250.0,
+     -50000.0
+    ],
+    [
+     73250.0,
+     -45000.0
+    ],
+    [
+     72750.0,
+     -40000.0
+    ],
+    [
+     72750.0,
+     -36750.0
+    ],
+    [
+     73000.0,
+     -32500.0
+    ],
+    [
+     73000.0,
+     -27500.0
+    ],
+    [
+     73250.0,
+     -25000.0
+    ],
+    [
+     73500.0,
+     -20000.0
+    ],
+    [
+     74000.0,
+     -15000.0
+    ],
+    [
+     74330.0,
+     -13000.0
+    ],
+    [
+     74250.0,
+     -11800.0
+    ],
+    [
+     73980.0,
+     -11100.0
+    ],
+    [
+     73640.0,
+     -10280.0
+    ]
+   ],
+   "kind": "river",
+   "width_m": 26.0,
+   "curve": "smooth",
+   "depth_m": 2.2,
+   "water_below_bank_m": 0.5,
+   "bank_blend_m": 26.0,
+   "bed": "pins",
+   "fords": [
+    {
+     "with": "bridge",
+     "water_m": 0.4,
+     "length_m": 14.0,
+     "ramp_m": 12.0,
+     "widen": 1.0,
+     "note": "the old ford under the Falls Bridge's middle arch: a shallow of 40 cm in the bed, kept for whoever climbs down the bank; no path of the plan leads to it and nobody is sent through it"
+    }
+   ],
+   "bed_pins": [
+    {
+     "px": [
+      1280,
+      80
+     ],
+     "cm": [
+      120000.0,
+      -105000.0
+     ],
+     "h_m": 214.0
+    },
+    {
+     "px": [
+      1270,
+      108
+     ],
+     "cm": [
+      117500.0,
+      -98000.0
+     ],
+     "h_m": 203.0
+    },
+    {
+     "px": [
+      1167,
+      210
+     ],
+     "cm": [
+      91750.0,
+      -72500.0
+     ],
+     "h_m": 185.0
+    },
+    {
+     "px": [
+      1100,
+      290
+     ],
+     "cm": [
+      75000.0,
+      -52500.0
+     ],
+     "h_m": 171.0
+    },
+    {
+     "px": [
+      1091,
+      353
+     ],
+     "cm": [
+      72750.0,
+      -36750.0
+     ],
+     "h_m": 163.6
+    },
+    {
+     "px": [
+      1094.56,
+      458.88
+     ],
+     "cm": [
+      73640.0,
+      -10280.0
+     ],
+     "h_m": 162.5
+    }
+   ],
+   "note": "out of the mountains, along Highcrown's west wall, to the lip of the falls; since light-005 it bends to the south-south-west over its last 35 m and meets the rim square",
+   "name": "river_plateau",
+   "lip": {
+    "round_m": 2.0,
+    "face_m_per_m": 3.0,
+    "reach_m": 10.0,
+    "side_ease_m": 4.0,
+    "bank_over_water_m": 0.6,
+    "bank_back_m": 12.0,
+    "note": "The river meets the fall at the lip of the cliff."
+   }
+  },
+  "river_rift": {
+   "px": [
+    [
+     1083,
+     473
+    ],
+    [
+     1040,
+     497
+    ],
+    [
+     1000,
+     520
+    ],
+    [
+     960,
+     538
+    ],
+    [
+     920,
+     558
+    ],
+    [
+     900,
+     564
+    ],
+    [
+     860,
+     583
+    ],
+    [
+     820,
+     605
+    ],
+    [
+     780,
+     628
+    ],
+    [
+     740,
+     654
+    ],
+    [
+     700,
+     683
+    ],
+    [
+     660,
+     716
+    ],
+    [
+     620,
+     754
+    ],
+    [
+     596,
+     782
+    ],
+    [
+     567,
+     820
+    ],
+    [
+     556,
+     840
+    ],
+    [
+     546,
+     860
+    ],
+    [
+     536,
+     880
+    ],
+    [
+     528,
+     900
+    ],
+    [
+     521,
+     920
+    ],
+    [
+     514,
+     940
+    ],
+    [
+     508,
+     960
+    ],
+    [
+     503,
+     980
+    ],
+    [
+     498,
+     1000
+    ],
+    [
+     480,
+     1080
+    ],
+    [
+     462,
+     1170
+    ],
+    [
+     450,
+     1260
+    ],
+    [
+     445,
+     1330
+    ]
+   ],
+   "cm": [
+    [
+     70750.0,
+     -6750.0
+    ],
+    [
+     60000.0,
+     -750.0
+    ],
+    [
+     50000.0,
+     5000.0
+    ],
+    [
+     40000.0,
+     9500.0
+    ],
+    [
+     30000.0,
+     14500.0
+    ],
+    [
+     25000.0,
+     16000.0
+    ],
+    [
+     15000.0,
+     20750.0
+    ],
+    [
+     5000.0,
+     26250.0
+    ],
+    [
+     -5000.0,
+     32000.0
+    ],
+    [
+     -15000.0,
+     38500.0
+    ],
+    [
+     -25000.0,
+     45750.0
+    ],
+    [
+     -35000.0,
+     54000.0
+    ],
+    [
+     -45000.0,
+     63500.0
+    ],
+    [
+     -51000.0,
+     70500.0
+    ],
+    [
+     -58250.0,
+     80000.0
+    ],
+    [
+     -61000.0,
+     85000.0
+    ],
+    [
+     -63500.0,
+     90000.0
+    ],
+    [
+     -66000.0,
+     95000.0
+    ],
+    [
+     -68000.0,
+     100000.0
+    ],
+    [
+     -69750.0,
+     105000.0
+    ],
+    [
+     -71500.0,
+     110000.0
+    ],
+    [
+     -73000.0,
+     115000.0
+    ],
+    [
+     -74250.0,
+     120000.0
+    ],
+    [
+     -75500.0,
+     125000.0
+    ],
+    [
+     -80000.0,
+     145000.0
+    ],
+    [
+     -84500.0,
+     167500.0
+    ],
+    [
+     -87500.0,
+     190000.0
+    ],
+    [
+     -88750.0,
+     207500.0
+    ]
+   ],
+   "kind": "river",
+   "width_m": 18.0,
+   "curve": "smooth",
+   "depth_m": 1.8,
+   "water_below_bank_m": 0.4,
+   "bank_blend_m": 6.0,
+   "note": "along the rift's floor, away from the falls; its bed is the rift's floor line",
+   "name": "river_rift"
+  },
+  "mill_stream": {
+   "px": [
+    [
+     58,
+     428
+    ],
+    [
+     80,
+     452
+    ],
+    [
+     102,
+     480
+    ],
+    [
+     121,
+     505
+    ],
+    [
+     140,
+     530
+    ],
+    [
+     158,
+     555
+    ],
+    [
+     176,
+     580
+    ],
+    [
+     193,
+     605
+    ],
+    [
+     210,
+     630
+    ],
+    [
+     224,
+     650
+    ],
+    [
+     236,
+     666
+    ],
+    [
+     245,
+     680
+    ],
+    [
+     253,
+     690
+    ],
+    [
+     263,
+     700
+    ],
+    [
+     272,
+     710
+    ],
+    [
+     283,
+     720
+    ],
+    [
+     294,
+     730
+    ],
+    [
+     306,
+     740
+    ],
+    [
+     320,
+     750
+    ],
+    [
+     336,
+     760
+    ],
+    [
+     352,
+     768
+    ],
+    [
+     368,
+     776
+    ],
+    [
+     385,
+     783
+    ],
+    [
+     403,
+     790
+    ],
+    [
+     435,
+     800
+    ],
+    [
+     481,
+     808
+    ],
+    [
+     508,
+     810.2
+    ],
+    [
+     520,
+     811
+    ]
+   ],
+   "cm": [
+    [
+     -185500.0,
+     -18000.0
+    ],
+    [
+     -180000.0,
+     -12000.0
+    ],
+    [
+     -174500.0,
+     -5000.0
+    ],
+    [
+     -169750.0,
+     1250.0
+    ],
+    [
+     -165000.0,
+     7500.0
+    ],
+    [
+     -160500.0,
+     13750.0
+    ],
+    [
+     -156000.0,
+     20000.0
+    ],
+    [
+     -151750.0,
+     26250.0
+    ],
+    [
+     -147500.0,
+     32500.0
+    ],
+    [
+     -144000.0,
+     37500.0
+    ],
+    [
+     -141000.0,
+     41500.0
+    ],
+    [
+     -138750.0,
+     45000.0
+    ],
+    [
+     -136750.0,
+     47500.0
+    ],
+    [
+     -134250.0,
+     50000.0
+    ],
+    [
+     -132000.0,
+     52500.0
+    ],
+    [
+     -129250.0,
+     55000.0
+    ],
+    [
+     -126500.0,
+     57500.0
+    ],
+    [
+     -123500.0,
+     60000.0
+    ],
+    [
+     -120000.0,
+     62500.0
+    ],
+    [
+     -116000.0,
+     65000.0
+    ],
+    [
+     -112000.0,
+     67000.0
+    ],
+    [
+     -108000.0,
+     69000.0
+    ],
+    [
+     -103750.0,
+     70750.0
+    ],
+    [
+     -99250.0,
+     72500.0
+    ],
+    [
+     -91250.0,
+     75000.0
+    ],
+    [
+     -79750.0,
+     77000.0
+    ],
+    [
+     -73000.0,
+     77550.0
+    ],
+    [
+     -70000.0,
+     77750.0
+    ]
+   ],
+   "kind": "stream",
+   "width_m": 5.0,
+   "curve": "smooth",
+   "depth_m": 0.9,
+   "water_below_bank_m": 0.35,
+   "bank_blend_m": 9.0,
+   "bank_blend_max_m": 9.0,
+   "fords": [
+    {
+     "with": "ledge_trail",
+     "water_m": 0.2,
+     "length_m": 5.0,
+     "ramp_m": 4.0,
+     "widen": 1.5,
+     "note": "below the weir, from the mill lane's end to the trail to the ledge"
+    }
+   ],
+   "bed_pins": [
+    {
+     "px": [
+      224,
+      650
+     ],
+     "cm": [
+      -144000.0,
+      37500.0
+     ],
+     "h_m": 13.6
+    },
+    {
+     "px": [
+      236,
+      666
+     ],
+     "cm": [
+      -141000.0,
+      41500.0
+     ],
+     "h_m": 13.3
+    },
+    {
+     "px": [
+      238.2,
+      669.3
+     ],
+     "cm": [
+      -140450.0,
+      42325.0
+     ],
+     "h_m": 13.0
+    },
+    {
+     "px": [
+      239.3,
+      671.0
+     ],
+     "cm": [
+      -140175.0,
+      42750.0
+     ],
+     "h_m": 11.7
+    },
+    {
+     "px": [
+      240,
+      672
+     ],
+     "cm": [
+      -140000.0,
+      43000.0
+     ],
+     "h_m": 11.6
+    },
+    {
+     "px": [
+      272,
+      710
+     ],
+     "cm": [
+      -132000.0,
+      52500.0
+     ],
+     "h_m": 10.2
+    },
+    {
+     "px": [
+      403,
+      790
+     ],
+     "cm": [
+      -99250.0,
+      72500.0
+     ],
+     "h_m": 5.0
+    },
+    {
+     "px": [
+      481,
+      808
+     ],
+     "cm": [
+      -79750.0,
+      77000.0
+     ],
+     "h_m": 1.5
+    },
+    {
+     "px": [
+      508,
+      810.2
+     ],
+     "cm": [
+      -73000.0,
+      77550.0
+     ],
+     "h_m": 0.4
+    },
+    {
+     "px": [
+      515,
+      810.7
+     ],
+     "cm": [
+      -71250.0,
+      77675.0
+     ],
+     "h_m": -5.0
+    },
+    {
+     "px": [
+      520,
+      811
+     ],
+     "cm": [
+      -70000.0,
+      77750.0
+     ],
+     "h_m": -11.0
+    }
+   ],
+   "note": "past the water mill (a 1.7 m step at its weir) and through Dawnglade's square; 58 m short of the rift's rim it sinks into a cleft, so the rift has one fall only",
+   "name": "mill_stream",
+   "walled": [
+    {
+     "cm": [
+      -141000.0,
+      41500.0
+     ],
+     "length_m": 16.0,
+     "ease_m": 8.0,
+     "bank_m": 1.6,
+     "note": "light-004: at the Old Wheel the mill's footing and its race's wall are the stream's banks, so that the mill's yard is level up to its door"
+    }
+   ]
+  },
+  "cliff_edge": {
+   "px": [
+    [
+     975,
+     40
+    ],
+    [
+     990,
+     110
+    ],
+    [
+     1000,
+     165
+    ],
+    [
+     1000,
+     180
+    ],
+    [
+     1001,
+     200
+    ],
+    [
+     1003,
+     230
+    ],
+    [
+     1004,
+     250
+    ],
+    [
+     1005,
+     260
+    ],
+    [
+     1010,
+     280
+    ],
+    [
+     1018,
+     310
+    ],
+    [
+     1027,
+     340
+    ],
+    [
+     1030,
+     350
+    ],
+    [
+     1036,
+     370
+    ],
+    [
+     1043,
+     390
+    ],
+    [
+     1050,
+     400
+    ],
+    [
+     1063,
+     420
+    ],
+    [
+     1077,
+     440
+    ],
+    [
+     1087,
+     455
+    ],
+    [
+     1096,
+     468
+    ],
+    [
+     1120,
+     488
+    ],
+    [
+     1140,
+     497
+    ],
+    [
+     1160,
+     509
+    ],
+    [
+     1180,
+     519
+    ],
+    [
+     1200,
+     530
+    ],
+    [
+     1240,
+     548
+    ],
+    [
+     1280,
+     565
+    ],
+    [
+     1320,
+     583
+    ],
+    [
+     1380,
+     610
+    ],
+    [
+     1440,
+     618
+    ],
+    [
+     1500,
+     627
+    ],
+    [
+     1580,
+     638
+    ],
+    [
+     1600,
+     640
+    ],
+    [
+     1650,
+     644
+    ]
+   ],
+   "cm": [
+    [
+     43750.0,
+     -115000.0
+    ],
+    [
+     47500.0,
+     -97500.0
+    ],
+    [
+     50000.0,
+     -83750.0
+    ],
+    [
+     50000.0,
+     -80000.0
+    ],
+    [
+     50250.0,
+     -75000.0
+    ],
+    [
+     50750.0,
+     -67500.0
+    ],
+    [
+     51000.0,
+     -62500.0
+    ],
+    [
+     51250.0,
+     -60000.0
+    ],
+    [
+     52500.0,
+     -55000.0
+    ],
+    [
+     54500.0,
+     -47500.0
+    ],
+    [
+     56750.0,
+     -40000.0
+    ],
+    [
+     57500.0,
+     -37500.0
+    ],
+    [
+     59000.0,
+     -32500.0
+    ],
+    [
+     60750.0,
+     -27500.0
+    ],
+    [
+     62500.0,
+     -25000.0
+    ],
+    [
+     65750.0,
+     -20000.0
+    ],
+    [
+     69250.0,
+     -15000.0
+    ],
+    [
+     71750.0,
+     -11250.0
+    ],
+    [
+     74000.0,
+     -8000.0
+    ],
+    [
+     80000.0,
+     -3000.0
+    ],
+    [
+     85000.0,
+     -750.0
+    ],
+    [
+     90000.0,
+     2250.0
+    ],
+    [
+     95000.0,
+     4750.0
+    ],
+    [
+     100000.0,
+     7500.0
+    ],
+    [
+     110000.0,
+     12000.0
+    ],
+    [
+     120000.0,
+     16250.0
+    ],
+    [
+     130000.0,
+     20750.0
+    ],
+    [
+     145000.0,
+     27500.0
+    ],
+    [
+     160000.0,
+     29500.0
+    ],
+    [
+     175000.0,
+     31750.0
+    ],
+    [
+     195000.0,
+     34500.0
+    ],
+    [
+     200000.0,
+     35000.0
+    ],
+    [
+     212500.0,
+     36000.0
+    ]
+   ],
+   "kind": "cliff_edge",
+   "curve": "smooth",
+   "note": "the plateau's rim; north-east of it is the plateau. The first two points lie inside the mountains",
+   "name": "cliff_edge"
+  },
+  "rift_centre": {
+   "px": [
+    [
+     1083,
+     473
+    ],
+    [
+     1040,
+     497
+    ],
+    [
+     1000,
+     520
+    ],
+    [
+     960,
+     538
+    ],
+    [
+     920,
+     558
+    ],
+    [
+     900,
+     564
+    ],
+    [
+     860,
+     583
+    ],
+    [
+     820,
+     605
+    ],
+    [
+     780,
+     628
+    ],
+    [
+     740,
+     654
+    ],
+    [
+     700,
+     683
+    ],
+    [
+     660,
+     716
+    ],
+    [
+     620,
+     754
+    ],
+    [
+     596,
+     782
+    ],
+    [
+     567,
+     820
+    ],
+    [
+     556,
+     840
+    ],
+    [
+     546,
+     860
+    ],
+    [
+     536,
+     880
+    ],
+    [
+     528,
+     900
+    ],
+    [
+     521,
+     920
+    ],
+    [
+     514,
+     940
+    ],
+    [
+     508,
+     960
+    ],
+    [
+     503,
+     980
+    ],
+    [
+     498,
+     1000
+    ],
+    [
+     480,
+     1080
+    ],
+    [
+     462,
+     1170
+    ],
+    [
+     450,
+     1260
+    ],
+    [
+     445,
+     1330
+    ]
+   ],
+   "cm": [
+    [
+     70750.0,
+     -6750.0
+    ],
+    [
+     60000.0,
+     -750.0
+    ],
+    [
+     50000.0,
+     5000.0
+    ],
+    [
+     40000.0,
+     9500.0
+    ],
+    [
+     30000.0,
+     14500.0
+    ],
+    [
+     25000.0,
+     16000.0
+    ],
+    [
+     15000.0,
+     20750.0
+    ],
+    [
+     5000.0,
+     26250.0
+    ],
+    [
+     -5000.0,
+     32000.0
+    ],
+    [
+     -15000.0,
+     38500.0
+    ],
+    [
+     -25000.0,
+     45750.0
+    ],
+    [
+     -35000.0,
+     54000.0
+    ],
+    [
+     -45000.0,
+     63500.0
+    ],
+    [
+     -51000.0,
+     70500.0
+    ],
+    [
+     -58250.0,
+     80000.0
+    ],
+    [
+     -61000.0,
+     85000.0
+    ],
+    [
+     -63500.0,
+     90000.0
+    ],
+    [
+     -66000.0,
+     95000.0
+    ],
+    [
+     -68000.0,
+     100000.0
+    ],
+    [
+     -69750.0,
+     105000.0
+    ],
+    [
+     -71500.0,
+     110000.0
+    ],
+    [
+     -73000.0,
+     115000.0
+    ],
+    [
+     -74250.0,
+     120000.0
+    ],
+    [
+     -75500.0,
+     125000.0
+    ],
+    [
+     -80000.0,
+     145000.0
+    ],
+    [
+     -84500.0,
+     167500.0
+    ],
+    [
+     -87500.0,
+     190000.0
+    ],
+    [
+     -88750.0,
+     207500.0
+    ]
+   ],
+   "kind": "rift",
+   "curve": "smooth",
+   "rim_half_width_m": [
+    47,
+    48,
+    48,
+    48,
+    48,
+    49,
+    51,
+    53,
+    56,
+    58,
+    60,
+    62,
+    65,
+    67,
+    68,
+    69,
+    70,
+    70,
+    71,
+    71,
+    72,
+    72,
+    72,
+    72,
+    75,
+    78,
+    80,
+    80
+   ],
+   "floor_start_m": -92.0,
+   "floor_at_map_edge_m": -130.0,
+   "floor_end_m": -165.0,
+   "note": "the rift's centre line from the pool under the falls to the south edge of the land; one rim half width per point",
+   "name": "rift_centre"
+  },
+  "mountain_foot": {
+   "px": [
+    [
+     -20,
+     400
+    ],
+    [
+     0,
+     399
+    ],
+    [
+     60,
+     395
+    ],
+    [
+     120,
+     387
+    ],
+    [
+     180,
+     377
+    ],
+    [
+     240,
+     370
+    ],
+    [
+     300,
+     362
+    ],
+    [
+     360,
+     351
+    ],
+    [
+     400,
+     342
+    ],
+    [
+     420,
+     337
+    ],
+    [
+     440,
+     326
+    ],
+    [
+     460,
+     313
+    ],
+    [
+     480,
+     298
+    ],
+    [
+     500,
+     287
+    ],
+    [
+     520,
+     274
+    ],
+    [
+     540,
+     262
+    ],
+    [
+     560,
+     249
+    ],
+    [
+     580,
+     240
+    ],
+    [
+     600,
+     231
+    ],
+    [
+     640,
+     214
+    ],
+    [
+     680,
+     202
+    ],
+    [
+     720,
+     189
+    ],
+    [
+     760,
+     177
+    ],
+    [
+     800,
+     166
+    ],
+    [
+     840,
+     158
+    ],
+    [
+     880,
+     152
+    ],
+    [
+     920,
+     156
+    ],
+    [
+     960,
+     160
+    ],
+    [
+     1000,
+     163
+    ],
+    [
+     1040,
+     156
+    ],
+    [
+     1080,
+     148
+    ],
+    [
+     1120,
+     139
+    ],
+    [
+     1160,
+     128
+    ],
+    [
+     1200,
+     118
+    ],
+    [
+     1240,
+     110
+    ],
+    [
+     1280,
+     110
+    ],
+    [
+     1320,
+     117
+    ],
+    [
+     1360,
+     124
+    ],
+    [
+     1400,
+     131
+    ],
+    [
+     1440,
+     136
+    ],
+    [
+     1480,
+     139
+    ],
+    [
+     1520,
+     142
+    ],
+    [
+     1560,
+     146
+    ],
+    [
+     1600,
+     150
+    ],
+    [
+     1650,
+     154
+    ]
+   ],
+   "cm": [
+    [
+     -205000.0,
+     -25000.0
+    ],
+    [
+     -200000.0,
+     -25250.0
+    ],
+    [
+     -185000.0,
+     -26250.0
+    ],
+    [
+     -170000.0,
+     -28250.0
+    ],
+    [
+     -155000.0,
+     -30750.0
+    ],
+    [
+     -140000.0,
+     -32500.0
+    ],
+    [
+     -125000.0,
+     -34500.0
+    ],
+    [
+     -110000.0,
+     -37250.0
+    ],
+    [
+     -100000.0,
+     -39500.0
+    ],
+    [
+     -95000.0,
+     -40750.0
+    ],
+    [
+     -90000.0,
+     -43500.0
+    ],
+    [
+     -85000.0,
+     -46750.0
+    ],
+    [
+     -80000.0,
+     -50500.0
+    ],
+    [
+     -75000.0,
+     -53250.0
+    ],
+    [
+     -70000.0,
+     -56500.0
+    ],
+    [
+     -65000.0,
+     -59500.0
+    ],
+    [
+     -60000.0,
+     -62750.0
+    ],
+    [
+     -55000.0,
+     -65000.0
+    ],
+    [
+     -50000.0,
+     -67250.0
+    ],
+    [
+     -40000.0,
+     -71500.0
+    ],
+    [
+     -30000.0,
+     -74500.0
+    ],
+    [
+     -20000.0,
+     -77750.0
+    ],
+    [
+     -10000.0,
+     -80750.0
+    ],
+    [
+     0.0,
+     -83500.0
+    ],
+    [
+     10000.0,
+     -85500.0
+    ],
+    [
+     20000.0,
+     -87000.0
+    ],
+    [
+     30000.0,
+     -86000.0
+    ],
+    [
+     40000.0,
+     -85000.0
+    ],
+    [
+     50000.0,
+     -84250.0
+    ],
+    [
+     60000.0,
+     -86000.0
+    ],
+    [
+     70000.0,
+     -88000.0
+    ],
+    [
+     80000.0,
+     -90250.0
+    ],
+    [
+     90000.0,
+     -93000.0
+    ],
+    [
+     100000.0,
+     -95500.0
+    ],
+    [
+     110000.0,
+     -97500.0
+    ],
+    [
+     120000.0,
+     -97500.0
+    ],
+    [
+     130000.0,
+     -95750.0
+    ],
+    [
+     140000.0,
+     -94000.0
+    ],
+    [
+     150000.0,
+     -92250.0
+    ],
+    [
+     160000.0,
+     -91000.0
+    ],
+    [
+     170000.0,
+     -90250.0
+    ],
+    [
+     180000.0,
+     -89500.0
+    ],
+    [
+     190000.0,
+     -88500.0
+    ],
+    [
+     200000.0,
+     -87500.0
+    ],
+    [
+     212500.0,
+     -86500.0
+    ]
+   ],
+   "kind": "mountain_foot",
+   "curve": "smooth",
+   "note": "the edge of the map's grey band; north of it are the mountains",
+   "name": "mountain_foot"
+  },
+  "glide_path": {
+   "px": [
+    [
+     1128,
+     328
+    ],
+    [
+     1067,
+     324
+    ],
+    [
+     997,
+     324
+    ],
+    [
+     928,
+     331
+    ],
+    [
+     859,
+     342
+    ],
+    [
+     790,
+     359
+    ],
+    [
+     724,
+     381
+    ],
+    [
+     660,
+     408
+    ],
+    [
+     597,
+     439
+    ],
+    [
+     536,
+     474
+    ],
+    [
+     479,
+     514
+    ],
+    [
+     424,
+     557
+    ],
+    [
+     372,
+     604
+    ],
+    [
+     332,
+     644
+    ],
+    [
+     290,
+     688
+    ]
+   ],
+   "cm": [
+    [
+     82000.0,
+     -43000.0
+    ],
+    [
+     66750.0,
+     -44000.0
+    ],
+    [
+     49250.0,
+     -44000.0
+    ],
+    [
+     32000.0,
+     -42250.0
+    ],
+    [
+     14750.0,
+     -39500.0
+    ],
+    [
+     -2500.0,
+     -35250.0
+    ],
+    [
+     -19000.0,
+     -29750.0
+    ],
+    [
+     -35000.0,
+     -23000.0
+    ],
+    [
+     -50750.0,
+     -15250.0
+    ],
+    [
+     -66000.0,
+     -6500.0
+    ],
+    [
+     -80250.0,
+     3500.0
+    ],
+    [
+     -94000.0,
+     14250.0
+    ],
+    [
+     -107000.0,
+     26000.0
+    ],
+    [
+     -117000.0,
+     36000.0
+    ],
+    [
+     -127500.0,
+     47000.0
+    ]
+   ],
+   "kind": "glide",
+   "curve": "smooth",
+   "start_m": 205.0,
+   "end_m": 18.0,
+   "note": "the glide home, as the map's dotted line; heights fall evenly from the wall to the landing",
+   "name": "glide_path"
+  },
+  "hamlet_sheafton_path": {
+   "kind": "trail",
+   "width_m": 2.5,
+   "curve": "smooth",
+   "shoulder_blend_m": 6.0,
+   "max_grade_deg": 12.0,
+   "px": [
+    [
+     947.6,
+     468.0
+    ],
+    [
+     934.4,
+     453.6
+    ],
+    [
+     920.0,
+     422.4
+    ],
+    [
+     920.0,
+     417.6
+    ],
+    [
+     870.8,
+     319.2
+    ],
+    [
+     863.6,
+     312.0
+    ],
+    [
+     851.6,
+     288.0
+    ],
+    [
+     847.42,
+     284.92
+    ],
+    [
+     845.11,
+     280.72
+    ],
+    [
+     841.83,
+     274.76
+    ]
+   ],
+   "cm": [
+    [
+     36900.0,
+     -8000.0
+    ],
+    [
+     33600.0,
+     -11600.0
+    ],
+    [
+     30000.0,
+     -19400.0
+    ],
+    [
+     30000.0,
+     -20600.0
+    ],
+    [
+     17700.0,
+     -45200.0
+    ],
+    [
+     15900.0,
+     -47000.0
+    ],
+    [
+     12900.0,
+     -53000.0
+    ],
+    [
+     11855.0,
+     -53769.0
+    ],
+    [
+     11277.0,
+     -54821.0
+    ],
+    [
+     10458.0,
+     -56311.0
+    ]
+   ],
+   "pins": [],
+   "note": "villages-001: from the Riftway's end at the Skysteps' foot north-west over the open plain to Sheafton's way in, and on to its well",
+   "name": "hamlet_sheafton_path"
+  },
+  "hamlet_sheafton_lane": {
+   "kind": "trail",
+   "width_m": 1.8,
+   "curve": "smooth",
+   "shoulder_blend_m": 6.0,
+   "max_grade_deg": 12.0,
+   "px": [
+    [
+     842.6,
+     276.16
+    ],
+    [
+     841.07,
+     276.71
+    ],
+    [
+     839.45,
+     276.76
+    ],
+    [
+     837.88,
+     276.3
+    ],
+    [
+     836.54,
+     275.39
+    ],
+    [
+     835.54,
+     274.1
+    ],
+    [
+     834.99,
+     272.57
+    ],
+    [
+     834.94,
+     270.95
+    ],
+    [
+     835.4,
+     269.38
+    ],
+    [
+     836.31,
+     268.04
+    ],
+    [
+     837.6,
+     267.04
+    ],
+    [
+     839.13,
+     266.49
+    ],
+    [
+     840.75,
+     266.44
+    ],
+    [
+     842.32,
+     266.9
+    ],
+    [
+     843.66,
+     267.81
+    ],
+    [
+     844.66,
+     269.1
+    ],
+    [
+     845.21,
+     270.63
+    ],
+    [
+     845.26,
+     272.25
+    ],
+    [
+     844.8,
+     273.82
+    ],
+    [
+     843.89,
+     275.16
+    ],
+    [
+     842.6,
+     276.16
+    ]
+   ],
+   "cm": [
+    [
+     10651.0,
+     -55961.0
+    ],
+    [
+     10268.0,
+     -55823.0
+    ],
+    [
+     9862.0,
+     -55810.0
+    ],
+    [
+     9471.0,
+     -55924.0
+    ],
+    [
+     9135.0,
+     -56153.0
+    ],
+    [
+     8886.0,
+     -56474.0
+    ],
+    [
+     8748.0,
+     -56857.0
+    ],
+    [
+     8735.0,
+     -57263.0
+    ],
+    [
+     8849.0,
+     -57654.0
+    ],
+    [
+     9078.0,
+     -57990.0
+    ],
+    [
+     9399.0,
+     -58239.0
+    ],
+    [
+     9782.0,
+     -58377.0
+    ],
+    [
+     10188.0,
+     -58390.0
+    ],
+    [
+     10579.0,
+     -58276.0
+    ],
+    [
+     10915.0,
+     -58047.0
+    ],
+    [
+     11164.0,
+     -57726.0
+    ],
+    [
+     11302.0,
+     -57343.0
+    ],
+    [
+     11315.0,
+     -56937.0
+    ],
+    [
+     11201.0,
+     -56546.0
+    ],
+    [
+     10972.0,
+     -56210.0
+    ],
+    [
+     10651.0,
+     -55961.0
+    ]
+   ],
+   "pins": [],
+   "note": "villages-001: the lane round the inside of Sheafton's ring, before the doors",
+   "name": "hamlet_sheafton_lane"
+  },
+  "hamlet_hewnwood_path": {
+   "kind": "trail",
+   "width_m": 2.5,
+   "curve": "smooth",
+   "shoulder_blend_m": 6.0,
+   "max_grade_deg": 12.0,
+   "px": [
+    [
+     597.2,
+     628.8
+    ],
+    [
+     597.2,
+     624.0
+    ],
+    [
+     579.2,
+     588.0
+    ],
+    [
+     579.2,
+     532.8
+    ],
+    [
+     566.0,
+     506.4
+    ],
+    [
+     566.0,
+     500.4
+    ],
+    [
+     560.0,
+     488.4
+    ],
+    [
+     560.49,
+     479.37
+    ],
+    [
+     559.33,
+     474.71
+    ],
+    [
+     557.87,
+     468.89
+    ]
+   ],
+   "cm": [
+    [
+     -50700.0,
+     32200.0
+    ],
+    [
+     -50700.0,
+     31000.0
+    ],
+    [
+     -55200.0,
+     22000.0
+    ],
+    [
+     -55200.0,
+     8200.0
+    ],
+    [
+     -58500.0,
+     1600.0
+    ],
+    [
+     -58500.0,
+     100.0
+    ],
+    [
+     -60000.0,
+     -2900.0
+    ],
+    [
+     -59877.0,
+     -5158.0
+    ],
+    [
+     -60168.0,
+     -6322.0
+    ],
+    [
+     -60532.0,
+     -7777.0
+    ]
+   ],
+   "pins": [],
+   "note": "villages-001: from the Riftway north over the plain to Hewnwood's way in, and on to its shrine stone",
+   "name": "hamlet_hewnwood_path"
+  },
+  "hamlet_hewnwood_lane": {
+   "kind": "trail",
+   "width_m": 1.8,
+   "curve": "smooth",
+   "shoulder_blend_m": 6.0,
+   "max_grade_deg": 12.0,
+   "px": [
+    [
+     558.26,
+     470.44
+    ],
+    [
+     556.64,
+     470.59
+    ],
+    [
+     555.06,
+     470.22
+    ],
+    [
+     553.66,
+     469.39
+    ],
+    [
+     552.59,
+     468.16
+    ],
+    [
+     551.96,
+     466.66
+    ],
+    [
+     551.81,
+     465.04
+    ],
+    [
+     552.18,
+     463.46
+    ],
+    [
+     553.01,
+     462.06
+    ],
+    [
+     554.24,
+     460.99
+    ],
+    [
+     555.74,
+     460.36
+    ],
+    [
+     557.36,
+     460.21
+    ],
+    [
+     558.94,
+     460.58
+    ],
+    [
+     560.34,
+     461.41
+    ],
+    [
+     561.41,
+     462.64
+    ],
+    [
+     562.04,
+     464.14
+    ],
+    [
+     562.19,
+     465.76
+    ],
+    [
+     561.82,
+     467.34
+    ],
+    [
+     560.99,
+     468.74
+    ],
+    [
+     559.76,
+     469.81
+    ],
+    [
+     558.26,
+     470.44
+    ]
+   ],
+   "cm": [
+    [
+     -60435.0,
+     -7389.0
+    ],
+    [
+     -60840.0,
+     -7353.0
+    ],
+    [
+     -61236.0,
+     -7444.0
+    ],
+    [
+     -61585.0,
+     -7654.0
+    ],
+    [
+     -61852.0,
+     -7960.0
+    ],
+    [
+     -62011.0,
+     -8335.0
+    ],
+    [
+     -62047.0,
+     -8740.0
+    ],
+    [
+     -61956.0,
+     -9136.0
+    ],
+    [
+     -61746.0,
+     -9485.0
+    ],
+    [
+     -61440.0,
+     -9752.0
+    ],
+    [
+     -61065.0,
+     -9911.0
+    ],
+    [
+     -60660.0,
+     -9947.0
+    ],
+    [
+     -60264.0,
+     -9856.0
+    ],
+    [
+     -59915.0,
+     -9646.0
+    ],
+    [
+     -59648.0,
+     -9340.0
+    ],
+    [
+     -59489.0,
+     -8965.0
+    ],
+    [
+     -59453.0,
+     -8560.0
+    ],
+    [
+     -59544.0,
+     -8164.0
+    ],
+    [
+     -59754.0,
+     -7815.0
+    ],
+    [
+     -60060.0,
+     -7548.0
+    ],
+    [
+     -60435.0,
+     -7389.0
+    ]
+   ],
+   "pins": [],
+   "note": "villages-001: the lane round the inside of Hewnwood's ring, before the doors",
+   "name": "hamlet_hewnwood_lane"
+  },
+  "hamlet_fleecefold_path": {
+   "kind": "trail",
+   "width_m": 2.5,
+   "curve": "smooth",
+   "shoulder_blend_m": 6.0,
+   "max_grade_deg": 12.0,
+   "px": [
+    [
+     1005.6,
+     533.36
+    ],
+    [
+     1052.0,
+     579.6
+    ],
+    [
+     1134.8,
+     745.2
+    ],
+    [
+     1148.0,
+     758.4
+    ],
+    [
+     1164.8,
+     766.8
+    ],
+    [
+     1204.4,
+     806.4
+    ],
+    [
+     1216.4,
+     830.4
+    ],
+    [
+     1245.3,
+     859.15
+    ],
+    [
+     1248.14,
+     863.02
+    ],
+    [
+     1252.17,
+     868.5
+    ]
+   ],
+   "cm": [
+    [
+     51400.0,
+     8341.0
+    ],
+    [
+     63000.0,
+     19900.0
+    ],
+    [
+     83700.0,
+     61300.0
+    ],
+    [
+     87000.0,
+     64600.0
+    ],
+    [
+     91200.0,
+     66700.0
+    ],
+    [
+     101100.0,
+     76600.0
+    ],
+    [
+     104100.0,
+     82600.0
+    ],
+    [
+     111325.0,
+     89788.0
+    ],
+    [
+     112035.0,
+     90755.0
+    ],
+    [
+     113042.0,
+     92125.0
+    ]
+   ],
+   "pins": [
+    {
+     "px": [
+      1005.6,
+      533.36
+     ],
+     "cm": [
+      51400.0,
+      8341.0
+     ],
+     "h_m": 40.0
+    }
+   ],
+   "note": "villages-001: from the rope bridge's south-east end south-east over the green land to Fleecefold's way in, and on to its well",
+   "name": "hamlet_fleecefold_path",
+   "worn_to": {
+    "start": [
+     51218.6,
+     7928.7
+    ]
+   }
+  },
+  "hamlet_fleecefold_lane": {
+   "kind": "trail",
+   "width_m": 1.8,
+   "curve": "smooth",
+   "shoulder_blend_m": 6.0,
+   "max_grade_deg": 12.0,
+   "px": [
+    [
+     1251.22,
+     867.21
+    ],
+    [
+     1252.67,
+     866.46
+    ],
+    [
+     1254.27,
+     866.2
+    ],
+    [
+     1255.88,
+     866.45
+    ],
+    [
+     1257.33,
+     867.18
+    ],
+    [
+     1258.49,
+     868.32
+    ],
+    [
+     1259.24,
+     869.77
+    ],
+    [
+     1259.5,
+     871.37
+    ],
+    [
+     1259.25,
+     872.98
+    ],
+    [
+     1258.52,
+     874.43
+    ],
+    [
+     1257.38,
+     875.59
+    ],
+    [
+     1255.93,
+     876.34
+    ],
+    [
+     1254.33,
+     876.6
+    ],
+    [
+     1252.72,
+     876.35
+    ],
+    [
+     1251.27,
+     875.62
+    ],
+    [
+     1250.11,
+     874.48
+    ],
+    [
+     1249.36,
+     873.03
+    ],
+    [
+     1249.1,
+     871.43
+    ],
+    [
+     1249.35,
+     869.82
+    ],
+    [
+     1250.08,
+     868.37
+    ],
+    [
+     1251.22,
+     867.21
+    ]
+   ],
+   "cm": [
+    [
+     112805.0,
+     91802.0
+    ],
+    [
+     113167.0,
+     91616.0
+    ],
+    [
+     113568.0,
+     91550.0
+    ],
+    [
+     113970.0,
+     91611.0
+    ],
+    [
+     114333.0,
+     91794.0
+    ],
+    [
+     114623.0,
+     92080.0
+    ],
+    [
+     114809.0,
+     92442.0
+    ],
+    [
+     114875.0,
+     92843.0
+    ],
+    [
+     114814.0,
+     93245.0
+    ],
+    [
+     114631.0,
+     93608.0
+    ],
+    [
+     114345.0,
+     93898.0
+    ],
+    [
+     113983.0,
+     94084.0
+    ],
+    [
+     113582.0,
+     94150.0
+    ],
+    [
+     113180.0,
+     94089.0
+    ],
+    [
+     112817.0,
+     93906.0
+    ],
+    [
+     112527.0,
+     93620.0
+    ],
+    [
+     112341.0,
+     93258.0
+    ],
+    [
+     112275.0,
+     92857.0
+    ],
+    [
+     112336.0,
+     92455.0
+    ],
+    [
+     112519.0,
+     92092.0
+    ],
+    [
+     112805.0,
+     91802.0
+    ]
+   ],
+   "pins": [],
+   "note": "villages-001: the lane round the inside of Fleecefold's ring, before the doors",
+   "name": "hamlet_fleecefold_lane"
+  },
+  "rift_bridge_path": {
+   "kind": "trail",
+   "width_m": 2.5,
+   "curve": "smooth",
+   "shoulder_blend_m": 6.0,
+   "max_grade_deg": 12.0,
+   "px": [
+    [
+     947.6,
+     468.0
+    ],
+    [
+     960.0,
+     466.4
+    ],
+    [
+     974.0,
+     469.6
+    ],
+    [
+     988.0,
+     472.8
+    ],
+    [
+     998.4,
+     481.6
+    ],
+    [
+     999.2,
+     494.0
+    ],
+    [
+     993.19,
+     505.17
+    ]
+   ],
+   "cm": [
+    [
+     36900.0,
+     -8000.0
+    ],
+    [
+     40000.0,
+     -8400.0
+    ],
+    [
+     43500.0,
+     -7600.0
+    ],
+    [
+     47000.0,
+     -6800.0
+    ],
+    [
+     49600.0,
+     -4600.0
+    ],
+    [
+     49800.0,
+     -1500.0
+    ],
+    [
+     48298.0,
+     1292.0
+    ]
+   ],
+   "pins": [
+    {
+     "px": [
+      993.19,
+      505.17
+     ],
+     "cm": [
+      48298.0,
+      1292.0
+     ],
+     "h_m": 46.7
+    }
+   ],
+   "note": "villages-001: from the Riftway's end east along the Skysteps' foot, round the shade lizards' ground, to the rope bridge over the rift (Tools/Hamlets)",
+   "name": "rift_bridge_path",
+   "worn_to": {
+    "end": [
+     48439.1,
+     1612.8
+    ]
+   }
+  },
+  "rift_bridge_deck": {
+   "kind": "path",
+   "width_m": 1.4,
+   "curve": "straight",
+   "px": [
+    [
+     993.19,
+     505.17
+    ],
+    [
+     1005.6,
+     533.36
+    ]
+   ],
+   "cm": [
+    [
+     48298.0,
+     1292.0
+    ],
+    [
+     51400.0,
+     8341.0
+    ]
+   ],
+   "pins": [
+    {
+     "px": [
+      993.19,
+      505.17
+     ],
+     "cm": [
+      48298.0,
+      1292.0
+     ],
+     "h_m": 46.692
+    },
+    {
+     "px": [
+      994.02,
+      507.05
+     ],
+     "cm": [
+      48504.8,
+      1761.9
+     ],
+     "h_m": 46.26
+    },
+    {
+     "px": [
+      994.85,
+      508.93
+     ],
+     "cm": [
+      48711.6,
+      2231.9
+     ],
+     "h_m": 45.279
+    },
+    {
+     "px": [
+      995.67,
+      510.81
+     ],
+     "cm": [
+      48918.4,
+      2701.8
+     ],
+     "h_m": 44.381
+    },
+    {
+     "px": [
+      996.5,
+      512.69
+     ],
+     "cm": [
+      49125.2,
+      3171.7
+     ],
+     "h_m": 43.567
+    },
+    {
+     "px": [
+      997.33,
+      514.57
+     ],
+     "cm": [
+      49332.0,
+      3641.7
+     ],
+     "h_m": 42.837
+    },
+    {
+     "px": [
+      998.16,
+      516.45
+     ],
+     "cm": [
+      49538.8,
+      4111.6
+     ],
+     "h_m": 42.19
+    },
+    {
+     "px": [
+      998.98,
+      518.33
+     ],
+     "cm": [
+      49745.6,
+      4581.5
+     ],
+     "h_m": 41.627
+    },
+    {
+     "px": [
+      999.81,
+      520.21
+     ],
+     "cm": [
+      49952.4,
+      5051.5
+     ],
+     "h_m": 41.148
+    },
+    {
+     "px": [
+      1000.64,
+      522.09
+     ],
+     "cm": [
+      50159.2,
+      5521.4
+     ],
+     "h_m": 40.752
+    },
+    {
+     "px": [
+      1001.46,
+      523.97
+     ],
+     "cm": [
+      50366.0,
+      5991.3
+     ],
+     "h_m": 40.44
+    },
+    {
+     "px": [
+      1002.29,
+      525.85
+     ],
+     "cm": [
+      50572.8,
+      6461.3
+     ],
+     "h_m": 40.211
+    },
+    {
+     "px": [
+      1003.12,
+      527.72
+     ],
+     "cm": [
+      50779.6,
+      6931.2
+     ],
+     "h_m": 40.067
+    },
+    {
+     "px": [
+      1003.95,
+      529.6
+     ],
+     "cm": [
+      50986.4,
+      7401.1
+     ],
+     "h_m": 40.006
+    },
+    {
+     "px": [
+      1004.77,
+      531.48
+     ],
+     "cm": [
+      51193.2,
+      7871.1
+     ],
+     "h_m": 40.028
+    },
+    {
+     "px": [
+      1005.6,
+      533.36
+     ],
+     "cm": [
+      51400.0,
+      8341.0
+     ],
+     "h_m": 40.062
+    }
+   ],
+   "note": "villages-001: the Rope Bridge's deck from the end of rift_bridge_path to the start of hamlet_fleecefold_path, for the AI players' routes only (kind path: terrain_gen.py reads none, the ground does not move for it). As narrow as the planks, with the deck's own height at every point the routes take (Tools/Hamlets/plan_paths.py, bridge_deck)",
+   "name": "rift_bridge_deck"
+  },
+  "cliff_zigzag_foot": {
+   "kind": "trail",
+   "width_m": 3.0,
+   "curve": "smooth",
+   "shoulder_blend_m": 6.0,
+   "max_grade_deg": 12.0,
+   "px": [
+    [
+     1058.64,
+     592.88
+    ],
+    [
+     1080.08,
+     566.16
+    ],
+    [
+     1109.51,
+     531.45
+    ]
+   ],
+   "cm": [
+    [
+     64660.2,
+     23220.5
+    ],
+    [
+     70019.3,
+     16540.9
+    ],
+    [
+     77378.3,
+     7861.4
+    ]
+   ],
+   "pins": [
+    {
+     "px": [
+      1109.51,
+      531.45
+     ],
+     "cm": [
+      77378.3,
+      7861.4
+     ],
+     "h_m": 38.0
+    }
+   ],
+   "note": "light-009: from the Fleecefold path up the apron to the zigzag's foot",
+   "name": "cliff_zigzag_foot"
+  },
+  "cliff_ramp_foot": {
+   "kind": "trail",
+   "width_m": 3.0,
+   "curve": "smooth",
+   "shoulder_blend_m": 6.0,
+   "max_grade_deg": 12.0,
+   "px": [
+    [
+     1232.44,
+     846.36
+    ],
+    [
+     1332.0,
+     804.0
+    ],
+    [
+     1400.0,
+     748.0
+    ],
+    [
+     1472.0,
+     680.01
+    ],
+    [
+     1480.0,
+     662.01
+    ]
+   ],
+   "cm": [
+    [
+     108110.2,
+     86589.7
+    ],
+    [
+     133000.0,
+     76000.0
+    ],
+    [
+     150000.0,
+     62000.0
+    ],
+    [
+     168000.0,
+     45001.6
+    ],
+    [
+     170000.0,
+     40501.6
+    ]
+   ],
+   "pins": [
+    {
+     "px": [
+      1480.0,
+      662.01
+     ],
+     "cm": [
+      170000.0,
+      40501.6
+     ],
+     "h_m": 37.0
+    }
+   ],
+   "note": "light-009: from the Fleecefold path near Fleecefold over the plain to the ramp's foot",
+   "name": "cliff_ramp_foot"
+  },
+  "cliff_ramp_top": {
+   "kind": "trail",
+   "width_m": 3.0,
+   "curve": "smooth",
+   "shoulder_blend_m": 6.0,
+   "max_grade_deg": 12.0,
+   "px": [
+    [
+     1240.8,
+     536.77
+    ],
+    [
+     1223.87,
+     515.74
+    ],
+    [
+     1206.93,
+     514.71
+    ]
+   ],
+   "cm": [
+    [
+     110200.0,
+     9193.6
+    ],
+    [
+     105966.6,
+     3935.6
+    ],
+    [
+     101733.2,
+     3677.5
+    ]
+   ],
+   "pins": [
+    {
+     "px": [
+      1240.8,
+      536.77
+     ],
+     "cm": [
+      110200.0,
+      9193.6
+     ],
+     "h_m": 175.05
+    },
+    {
+     "px": [
+      1206.93,
+      514.71
+     ],
+     "cm": [
+      101733.2,
+      3677.5
+     ],
+     "h_m": 178.39
+    }
+   ],
+   "note": "light-009: from the ramp's top along the plateau to the zigzag's top",
+   "name": "cliff_ramp_top"
+  },
+  "cliff_top_path": {
+   "kind": "trail",
+   "width_m": 3.0,
+   "curve": "smooth",
+   "shoulder_blend_m": 6.0,
+   "max_grade_deg": 12.0,
+   "px": [
+    [
+     1206.93,
+     514.71
+    ],
+    [
+     1196.0,
+     488.0
+    ],
+    [
+     1172.0,
+     470.0
+    ],
+    [
+     1147.2,
+     451.2
+    ],
+    [
+     1138.4,
+     428.0
+    ],
+    [
+     1132.8,
+     400.0
+    ],
+    [
+     1126.4,
+     376.0
+    ],
+    [
+     1124.2,
+     359.2
+    ]
+   ],
+   "cm": [
+    [
+     101733.2,
+     3677.5
+    ],
+    [
+     99000.0,
+     -3000.0
+    ],
+    [
+     93000.0,
+     -7500.0
+    ],
+    [
+     86800.0,
+     -12200.0
+    ],
+    [
+     84600.0,
+     -18000.0
+    ],
+    [
+     83200.0,
+     -25000.0
+    ],
+    [
+     81600.0,
+     -31000.0
+    ],
+    [
+     81050.0,
+     -35200.0
+    ]
+   ],
+   "pins": [
+    {
+     "px": [
+      1206.93,
+      514.71
+     ],
+     "cm": [
+      101733.2,
+      3677.5
+     ],
+     "h_m": 178.39
+    }
+   ],
+   "note": "light-009: from the zigzag's top across the plateau towards Highcrown's gate road; it stops short of the city's ground and its worn ground runs on to the road (cliff_top_link joins them for the AI players)",
+   "worn_to": {
+    "end": [
+     81050.0,
+     -36850.0
+    ]
+   },
+   "name": "cliff_top_path"
+  },
+  "cliff_top_link": {
+   "kind": "path",
+   "width_m": 3.0,
+   "curve": "straight",
+   "px": [
+    [
+     1124.2,
+     359.2
+    ],
+    [
+     1124.2,
+     351.0
+    ]
+   ],
+   "cm": [
+    [
+     81050.0,
+     -35200.0
+    ],
+    [
+     81050.0,
+     -37250.0
+    ]
+   ],
+   "pins": [
+    {
+     "px": [
+      1124.2,
+      359.2
+     ],
+     "cm": [
+      81050.0,
+      -35200.0
+     ],
+     "h_m": 172.89
+    },
+    {
+     "px": [
+      1124.2,
+      351.0
+     ],
+     "cm": [
+      81050.0,
+      -37250.0
+     ],
+     "h_m": 173.01
+    }
+   ],
+   "note": "light-009: the last metres from cliff_top_path's end to the gate road's middle, for the AI players' routes only (kind path: terrain_gen.py reads none, so the city's ground stays as built); its pins are the ground's height at both ends",
+   "name": "cliff_top_link"
+  },
+  "cliff_zigzag": {
+   "kind": "trail",
+   "width_m": 5.0,
+   "level_width_m": 6.5,
+   "curve": "fillet",
+   "shoulder_blend_m": 5.0,
+   "max_grade_deg": 14.0,
+   "even": true,
+   "px": [
+    [
+     1109.51,
+     531.45
+    ],
+    [
+     1122.66,
+     520.38
+    ],
+    [
+     1129.21,
+     520.72
+    ],
+    [
+     1134.25,
+     523.68
+    ],
+    [
+     1139.01,
+     527.13
+    ],
+    [
+     1144.17,
+     529.87
+    ],
+    [
+     1150.04,
+     531.41
+    ],
+    [
+     1156.54,
+     531.84
+    ],
+    [
+     1163.34,
+     531.76
+    ],
+    [
+     1169.94,
+     532.02
+    ],
+    [
+     1175.74,
+     533.67
+    ],
+    [
+     1180.89,
+     536.43
+    ],
+    [
+     1185.95,
+     539.36
+    ],
+    [
+     1191.29,
+     541.8
+    ],
+    [
+     1194.29,
+     536.6
+    ],
+    [
+     1189.37,
+     533.44
+    ],
+    [
+     1184.13,
+     530.82
+    ],
+    [
+     1178.74,
+     528.47
+    ],
+    [
+     1173.34,
+     526.12
+    ],
+    [
+     1167.88,
+     523.9
+    ],
+    [
+     1162.2,
+     522.04
+    ],
+    [
+     1156.78,
+     519.73
+    ],
+    [
+     1152.25,
+     515.89
+    ],
+    [
+     1148.9,
+     510.0
+    ],
+    [
+     1145.51,
+     504.17
+    ],
+    [
+     1141.04,
+     500.23
+    ],
+    [
+     1135.69,
+     497.81
+    ],
+    [
+     1129.81,
+     496.28
+    ],
+    [
+     1132.81,
+     491.09
+    ],
+    [
+     1139.17,
+     491.77
+    ],
+    [
+     1144.38,
+     494.45
+    ],
+    [
+     1148.87,
+     498.35
+    ],
+    [
+     1153.17,
+     502.61
+    ],
+    [
+     1157.76,
+     506.34
+    ],
+    [
+     1163.3,
+     508.43
+    ],
+    [
+     1169.78,
+     508.91
+    ],
+    [
+     1176.13,
+     509.6
+    ],
+    [
+     1182.21,
+     510.75
+    ],
+    [
+     1188.39,
+     511.74
+    ],
+    [
+     1194.58,
+     512.72
+    ],
+    [
+     1199.97,
+     515.08
+    ],
+    [
+     1204.83,
+     518.35
+    ],
+    [
+     1206.93,
+     514.71
+    ]
+   ],
+   "cm": [
+    [
+     77378.3,
+     7861.4
+    ],
+    [
+     80663.8,
+     5093.8
+    ],
+    [
+     82301.3,
+     5180.7
+    ],
+    [
+     83562.6,
+     5919.1
+    ],
+    [
+     84751.7,
+     6782.7
+    ],
+    [
+     86043.5,
+     7468.2
+    ],
+    [
+     87508.9,
+     7853.2
+    ],
+    [
+     89135.2,
+     7959.5
+    ],
+    [
+     90834.3,
+     7939.6
+    ],
+    [
+     92483.8,
+     8005.6
+    ],
+    [
+     93934.3,
+     8416.4
+    ],
+    [
+     95223.5,
+     9106.5
+    ],
+    [
+     96487.3,
+     9840.7
+    ],
+    [
+     97823.7,
+     10449.0
+    ],
+    [
+     98573.7,
+     9150.0
+    ],
+    [
+     97342.2,
+     8359.8
+    ],
+    [
+     96032.0,
+     7706.1
+    ],
+    [
+     94684.3,
+     7117.3
+    ],
+    [
+     93335.1,
+     6531.1
+    ],
+    [
+     91969.0,
+     5974.3
+    ],
+    [
+     90549.6,
+     5509.6
+    ],
+    [
+     89195.0,
+     4932.7
+    ],
+    [
+     88061.6,
+     3972.8
+    ],
+    [
+     87225.0,
+     2498.8
+    ],
+    [
+     86377.6,
+     1043.5
+    ],
+    [
+     85259.6,
+     56.8
+    ],
+    [
+     83921.5,
+     -548.7
+    ],
+    [
+     82453.5,
+     -929.0
+    ],
+    [
+     83203.5,
+     -2228.1
+    ],
+    [
+     84792.9,
+     -2058.0
+    ],
+    [
+     86094.1,
+     -1388.7
+    ],
+    [
+     87218.4,
+     -412.9
+    ],
+    [
+     88291.5,
+     651.6
+    ],
+    [
+     89439.5,
+     1586.1
+    ],
+    [
+     90825.6,
+     2108.4
+    ],
+    [
+     92444.0,
+     2228.4
+    ],
+    [
+     94032.6,
+     2399.9
+    ],
+    [
+     95553.6,
+     2688.5
+    ],
+    [
+     97098.3,
+     2936.1
+    ],
+    [
+     98644.9,
+     3180.4
+    ],
+    [
+     99992.7,
+     3769.0
+    ],
+    [
+     101208.2,
+     4586.8
+    ],
+    [
+     101733.2,
+     3677.5
+    ]
+   ],
+   "pins": [
+    {
+     "px": [
+      1109.51,
+      531.45
+     ],
+     "cm": [
+      77378.3,
+      7861.4
+     ],
+     "h_m": 38.0
+    },
+    {
+     "px": [
+      1191.29,
+      541.8
+     ],
+     "cm": [
+      97823.7,
+      10449.0
+     ],
+     "h_m": 88.41
+    },
+    {
+     "px": [
+      1194.29,
+      536.6
+     ],
+     "cm": [
+      98573.7,
+      9150.0
+     ],
+     "h_m": 88.41
+    },
+    {
+     "px": [
+      1129.81,
+      496.28
+     ],
+     "cm": [
+      82453.5,
+      -929.0
+     ],
+     "h_m": 132.0
+    },
+    {
+     "px": [
+      1132.81,
+      491.09
+     ],
+     "cm": [
+      83203.5,
+      -2228.1
+     ],
+     "h_m": 132.0
+    },
+    {
+     "px": [
+      1206.93,
+      514.71
+     ],
+     "cm": [
+      101733.2,
+      3677.5
+     ],
+     "h_m": 178.39
+    }
+   ],
+   "fit_m": 14.0,
+   "note": "Southern route. the zigzag up the southern cliff at the first bend, south-east of the Great Falls: an S of three legs and two turns as he drew it, one grade, level at the turns (Tools/Light/make_cliff_ways.py)",
+   "fillet_radius_m": 6.5,
+   "name": "cliff_zigzag"
+  },
+  "cliff_ramp": {
+   "kind": "trail",
+   "width_m": 5.0,
+   "level_width_m": 6.5,
+   "curve": "smooth",
+   "shoulder_blend_m": 5.0,
+   "max_grade_deg": 14.0,
+   "even": true,
+   "px": [
+    [
+     1480.0,
+     662.01
+    ],
+    [
+     1474.0,
+     657.69
+    ],
+    [
+     1468.0,
+     654.31
+    ],
+    [
+     1462.0,
+     650.24
+    ],
+    [
+     1456.0,
+     645.62
+    ],
+    [
+     1450.0,
+     641.48
+    ],
+    [
+     1444.0,
+     638.14
+    ],
+    [
+     1438.0,
+     635.84
+    ],
+    [
+     1432.0,
+     634.59
+    ],
+    [
+     1426.0,
+     633.97
+    ],
+    [
+     1420.0,
+     633.46
+    ],
+    [
+     1414.0,
+     632.45
+    ],
+    [
+     1408.0,
+     630.27
+    ],
+    [
+     1402.0,
+     627.05
+    ],
+    [
+     1396.0,
+     624.43
+    ],
+    [
+     1390.0,
+     623.21
+    ],
+    [
+     1384.0,
+     622.64
+    ],
+    [
+     1378.0,
+     622.0
+    ],
+    [
+     1372.0,
+     620.88
+    ],
+    [
+     1366.0,
+     618.92
+    ],
+    [
+     1360.0,
+     615.92
+    ],
+    [
+     1354.0,
+     611.81
+    ],
+    [
+     1348.0,
+     605.59
+    ],
+    [
+     1342.0,
+     598.0
+    ],
+    [
+     1336.0,
+     593.44
+    ],
+    [
+     1330.0,
+     590.97
+    ],
+    [
+     1324.0,
+     589.87
+    ],
+    [
+     1318.0,
+     589.46
+    ],
+    [
+     1312.0,
+     588.35
+    ],
+    [
+     1306.0,
+     584.39
+    ],
+    [
+     1300.0,
+     574.95
+    ],
+    [
+     1294.0,
+     567.04
+    ],
+    [
+     1288.0,
+     562.58
+    ],
+    [
+     1282.0,
+     560.25
+    ],
+    [
+     1276.0,
+     558.76
+    ],
+    [
+     1270.0,
+     556.97
+    ],
+    [
+     1264.0,
+     554.45
+    ],
+    [
+     1258.0,
+     551.26
+    ],
+    [
+     1252.0,
+     547.15
+    ],
+    [
+     1246.0,
+     541.91
+    ],
+    [
+     1244.0,
+     540.97
+    ],
+    [
+     1240.8,
+     536.77
+    ]
+   ],
+   "cm": [
+    [
+     170000.0,
+     40501.6
+    ],
+    [
+     168500.0,
+     39422.1
+    ],
+    [
+     167000.0,
+     38576.7
+    ],
+    [
+     165500.0,
+     37558.8
+    ],
+    [
+     164000.0,
+     36406.1
+    ],
+    [
+     162500.0,
+     35369.8
+    ],
+    [
+     161000.0,
+     34533.9
+    ],
+    [
+     159500.0,
+     33960.6
+    ],
+    [
+     158000.0,
+     33648.1
+    ],
+    [
+     156500.0,
+     33493.7
+    ],
+    [
+     155000.0,
+     33366.1
+    ],
+    [
+     153500.0,
+     33111.6
+    ],
+    [
+     152000.0,
+     32566.6
+    ],
+    [
+     150500.0,
+     31762.9
+    ],
+    [
+     149000.0,
+     31107.1
+    ],
+    [
+     147500.0,
+     30802.4
+    ],
+    [
+     146000.0,
+     30660.8
+    ],
+    [
+     144500.0,
+     30499.4
+    ],
+    [
+     143000.0,
+     30219.5
+    ],
+    [
+     141500.0,
+     29730.3
+    ],
+    [
+     140000.0,
+     28979.4
+    ],
+    [
+     138500.0,
+     27953.0
+    ],
+    [
+     137000.0,
+     26396.7
+    ],
+    [
+     135500.0,
+     24501.0
+    ],
+    [
+     134000.0,
+     23359.8
+    ],
+    [
+     132500.0,
+     22741.8
+    ],
+    [
+     131000.0,
+     22468.6
+    ],
+    [
+     129500.0,
+     22365.0
+    ],
+    [
+     128000.0,
+     22087.3
+    ],
+    [
+     126500.0,
+     21098.6
+    ],
+    [
+     125000.0,
+     18736.5
+    ],
+    [
+     123500.0,
+     16760.2
+    ],
+    [
+     122000.0,
+     15645.7
+    ],
+    [
+     120500.0,
+     15062.3
+    ],
+    [
+     119000.0,
+     14690.1
+    ],
+    [
+     117500.0,
+     14241.9
+    ],
+    [
+     116000.0,
+     13612.0
+    ],
+    [
+     114500.0,
+     12813.9
+    ],
+    [
+     113000.0,
+     11788.2
+    ],
+    [
+     111500.0,
+     10478.4
+    ],
+    [
+     111000.0,
+     10243.6
+    ],
+    [
+     110200.0,
+     9193.6
+    ]
+   ],
+   "pins": [
+    {
+     "px": [
+      1480.0,
+      662.01
+     ],
+     "cm": [
+      170000.0,
+      40501.6
+     ],
+     "h_m": 37.0
+    },
+    {
+     "px": [
+      1240.8,
+      536.77
+     ],
+     "cm": [
+      110200.0,
+      9193.6
+     ],
+     "h_m": 175.05
+    }
+   ],
+   "fit_m": 14.0,
+   "note": "Southern route. one long even ramp along the southern cliff's face at the second bend, rising westward, the mark at its middle (Tools/Light/make_cliff_ways.py)",
+   "name": "cliff_ramp"
+  }
+ },
+ "viewpoints": [
+  {
+   "id": 1,
+   "name": "Dawnglade square",
+   "eye": {
+    "px": [
+     243,
+     714
+    ],
+    "cm": [
+     -139250.0,
+     53500.0
+    ]
+   },
+   "eye_above_ground_m": 2.2,
+   "target": {
+    "px": [
+     1250,
+     325
+    ],
+    "cm": [
+     112500.0,
+     -43750.0
+    ]
+   },
+   "target_h_m": 250.0,
+   "hfov_deg": 70,
+   "must_see": [
+    "the square and its houses",
+    "the mill stream and its bridge",
+    "Highcrown far away to the north-east"
+   ],
+   "concept": "dawnglade.webp"
+  },
+  {
+   "id": 2,
+   "name": "On the Riftway",
+   "eye": {
+    "px": [
+     560,
+     638
+    ],
+    "cm": [
+     -60000.0,
+     34500.0
+    ]
+   },
+   "eye_above_ground_m": 2.6,
+   "target": {
+    "px": [
+     1010,
+     545
+    ],
+    "cm": [
+     52500.0,
+     11250.0
+    ]
+   },
+   "target_h_m": 80.0,
+   "hfov_deg": 80,
+   "must_see": [
+    "the road ahead",
+    "the rift on the rider's right",
+    "the watchtower on its crag",
+    "the great waterfall",
+    "Highcrown's spire"
+   ],
+   "concept": "riftway.webp"
+  },
+  {
+   "id": 3,
+   "name": "The ledge",
+   "eye": {
+    "px": [
+     439,
+     318
+    ],
+    "cm": [
+     -90250.0,
+     -45500.0
+    ]
+   },
+   "eye_above_ground_m": 2.0,
+   "target": {
+    "px": [
+     1100,
+     410
+    ],
+    "cm": [
+     75000.0,
+     -22500.0
+    ]
+   },
+   "target_h_m": 110.0,
+   "hfov_deg": 62,
+   "must_see": [
+    "Highcrown on its plateau",
+    "the great waterfall",
+    "the Skysteps",
+    "the rift",
+    "the watchtower",
+    "the mountains on the left"
+   ],
+   "concept": "vista-2.webp"
+  },
+  {
+   "id": 4,
+   "name": "The watchtower pass",
+   "eye": {
+    "px": [
+     790,
+     571.8
+    ],
+    "cm": [
+     -2500.0,
+     17950.0
+    ]
+   },
+   "eye_above_ground_m": 2.6,
+   "target": {
+    "px": [
+     1070,
+     470
+    ],
+    "cm": [
+     67500.0,
+     -7500.0
+    ]
+   },
+   "target_h_m": 120.0,
+   "hfov_deg": 85,
+   "must_see": [
+    "the Skysteps wood",
+    "the bridge",
+    "Highcrown",
+    "the great waterfall"
+   ],
+   "note": "on the road, at the saddle: the rider's reveal. The tower is behind the rider's right shoulder here",
+   "concept": "watchtower.webp"
+  },
+  {
+   "id": "4b",
+   "name": "Beside the watchtower",
+   "eye": {
+    "px": [
+     800.2,
+     592.6
+    ],
+    "cm": [
+     50.0,
+     23150.0
+    ]
+   },
+   "eye_above_ground_m": 1.8,
+   "target": {
+    "px": [
+     1080,
+     452
+    ],
+    "cm": [
+     70000.0,
+     -12000.0
+    ]
+   },
+   "target_h_m": 95.0,
+   "hfov_deg": 85,
+   "must_see": [
+    "the watchtower close on the right",
+    "the great waterfall from lip to pool",
+    "the rift",
+    "the Skysteps wood",
+    "the bridge",
+    "Highcrown"
+   ],
+   "note": "on the crag, 60 m off the road by the side path: the same reveal framed by the tower, and the one place that sees the fall whole",
+   "concept": "watchtower.webp"
+  },
+  {
+   "id": 5,
+   "name": "Foot of the Skysteps",
+   "eye": {
+    "px": [
+     944,
+     472
+    ],
+    "cm": [
+     36000.0,
+     -7000.0
+    ]
+   },
+   "eye_above_ground_m": 2.0,
+   "target": {
+    "px": [
+     1050,
+     380
+    ],
+    "cm": [
+     62500.0,
+     -30000.0
+    ]
+   },
+   "target_h_m": 160.0,
+   "hfov_deg": 75,
+   "must_see": [
+    "the wood",
+    "the switchbacks",
+    "the bridge's pylons on the rim",
+    "the gate",
+    "the spire"
+   ],
+   "concept": "skysteps.webp"
+  },
+  {
+   "id": 6,
+   "name": "Highcrown's gate",
+   "eye": {
+    "px": [
+     1076,
+     354.7
+    ],
+    "cm": [
+     69000.0,
+     -36325.0
+    ]
+   },
+   "eye_h_m": 174.7,
+   "target": {
+    "px": [
+     1200,
+     336
+    ],
+    "cm": [
+     100000.0,
+     -41000.0
+    ]
+   },
+   "target_h_m": 235.0,
+   "hfov_deg": 75,
+   "must_see": [
+    "the bridge",
+    "the west gate",
+    "the streets climbing",
+    "the spire"
+   ],
+   "concept": "gate.webp"
+  },
+  {
+   "id": 7,
+   "name": "The glide home",
+   "eye": {
+    "px": [
+     398,
+     580
+    ],
+    "cm": [
+     -100500.0,
+     20000.0
+    ]
+   },
+   "eye_h_m": 47.0,
+   "target": {
+    "px": [
+     248,
+     708
+    ],
+    "cm": [
+     -138000.0,
+     52000.0
+    ]
+   },
+   "target_h_m": 14.0,
+   "hfov_deg": 60,
+   "must_see": [
+    "Dawnglade's roofs filling the frame",
+    "the windmill",
+    "the mill stream",
+    "the fields and the wood behind"
+   ],
+   "note": "moved in round 2 from the map's marker (700, 470) down the dotted line to where the village fills the frame",
+   "concept": "glide.webp"
+  }
+ ],
+ "regions": {
+  "dawnglade": {
+   "px": [
+    [
+     188,
+     672
+    ],
+    [
+     232,
+     652
+    ],
+    [
+     275,
+     664
+    ],
+    [
+     310,
+     692
+    ],
+    [
+     306,
+     742
+    ],
+    [
+     262,
+     762
+    ],
+    [
+     205,
+     756
+    ],
+    [
+     176,
+     722
+    ]
+   ],
+   "cm": [
+    [
+     -153000.0,
+     43000.0
+    ],
+    [
+     -142000.0,
+     38000.0
+    ],
+    [
+     -131250.0,
+     41000.0
+    ],
+    [
+     -122500.0,
+     48000.0
+    ],
+    [
+     -123500.0,
+     60500.0
+    ],
+    [
+     -134500.0,
+     65500.0
+    ],
+    [
+     -148750.0,
+     64000.0
+    ],
+    [
+     -156000.0,
+     55500.0
+    ]
+   ],
+   "kind": "village",
+   "note": "the village's footprint; the ground inside is kept gentle",
+   "name": "dawnglade"
+  },
+  "dawnglade_square": {
+   "px": [
+    [
+     258.8,
+     710.0
+    ],
+    [
+     258.1,
+     713.4
+    ],
+    [
+     256.2,
+     716.2
+    ],
+    [
+     253.4,
+     718.1
+    ],
+    [
+     250.0,
+     718.8
+    ],
+    [
+     246.6,
+     718.1
+    ],
+    [
+     243.8,
+     716.2
+    ],
+    [
+     241.9,
+     713.4
+    ],
+    [
+     241.2,
+     710.0
+    ],
+    [
+     241.9,
+     706.6
+    ],
+    [
+     243.8,
+     703.8
+    ],
+    [
+     246.6,
+     701.9
+    ],
+    [
+     250.0,
+     701.2
+    ],
+    [
+     253.4,
+     701.9
+    ],
+    [
+     256.2,
+     703.8
+    ],
+    [
+     258.1,
+     706.6
+    ]
+   ],
+   "cm": [
+    [
+     -135300.0,
+     52500.0
+    ],
+    [
+     -135475.0,
+     53350.0
+    ],
+    [
+     -135950.0,
+     54050.0
+    ],
+    [
+     -136650.0,
+     54525.0
+    ],
+    [
+     -137500.0,
+     54700.0
+    ],
+    [
+     -138350.0,
+     54525.0
+    ],
+    [
+     -139050.0,
+     54050.0
+    ],
+    [
+     -139525.0,
+     53350.0
+    ],
+    [
+     -139700.0,
+     52500.0
+    ],
+    [
+     -139525.0,
+     51650.0
+    ],
+    [
+     -139050.0,
+     50950.0
+    ],
+    [
+     -138350.0,
+     50475.0
+    ],
+    [
+     -137500.0,
+     50300.0
+    ],
+    [
+     -136650.0,
+     50475.0
+    ],
+    [
+     -135950.0,
+     50950.0
+    ],
+    [
+     -135475.0,
+     51650.0
+    ]
+   ],
+   "kind": "square",
+   "name": "dawnglade_square"
+  },
+  "field_north": {
+   "px": [
+    [
+     300,
+     600
+    ],
+    [
+     380,
+     600
+    ],
+    [
+     380,
+     646
+    ],
+    [
+     300,
+     646
+    ]
+   ],
+   "cm": [
+    [
+     -125000.0,
+     25000.0
+    ],
+    [
+     -105000.0,
+     25000.0
+    ],
+    [
+     -105000.0,
+     36500.0
+    ],
+    [
+     -125000.0,
+     36500.0
+    ]
+   ],
+   "kind": "field",
+   "name": "field_north"
+  },
+  "field_west": {
+   "px": [
+    [
+     110,
+     760
+    ],
+    [
+     200,
+     760
+    ],
+    [
+     200,
+     810
+    ],
+    [
+     110,
+     810
+    ]
+   ],
+   "cm": [
+    [
+     -172500.0,
+     65000.0
+    ],
+    [
+     -150000.0,
+     65000.0
+    ],
+    [
+     -150000.0,
+     77500.0
+    ],
+    [
+     -172500.0,
+     77500.0
+    ]
+   ],
+   "kind": "field",
+   "name": "field_west"
+  },
+  "field_stream": {
+   "px": [
+    [
+     330,
+     770
+    ],
+    [
+     400,
+     770
+    ],
+    [
+     400,
+     810
+    ],
+    [
+     330,
+     810
+    ]
+   ],
+   "cm": [
+    [
+     -117500.0,
+     67500.0
+    ],
+    [
+     -100000.0,
+     67500.0
+    ],
+    [
+     -100000.0,
+     77500.0
+    ],
+    [
+     -117500.0,
+     77500.0
+    ]
+   ],
+   "kind": "field",
+   "note": "the mill stream crosses its north-east corner",
+   "name": "field_stream"
+  },
+  "field_south": {
+   "px": [
+    [
+     160,
+     830
+    ],
+    [
+     270,
+     830
+    ],
+    [
+     270,
+     870
+    ],
+    [
+     160,
+     870
+    ]
+   ],
+   "cm": [
+    [
+     -160000.0,
+     82500.0
+    ],
+    [
+     -132500.0,
+     82500.0
+    ],
+    [
+     -132500.0,
+     92500.0
+    ],
+    [
+     -160000.0,
+     92500.0
+    ]
+   ],
+   "kind": "field",
+   "name": "field_south"
+  },
+  "dawn_wood": {
+   "px": [
+    [
+     -20,
+     878
+    ],
+    [
+     13,
+     873
+    ],
+    [
+     50,
+     858
+    ],
+    [
+     86,
+     850
+    ],
+    [
+     128,
+     851
+    ],
+    [
+     160,
+     862
+    ],
+    [
+     189,
+     872
+    ],
+    [
+     209,
+     890
+    ],
+    [
+     232,
+     896
+    ],
+    [
+     279,
+     938
+    ],
+    [
+     302,
+     973
+    ],
+    [
+     316,
+     1000
+    ],
+    [
+     330,
+     1060
+    ],
+    [
+     300,
+     1130
+    ],
+    [
+     200,
+     1160
+    ],
+    [
+     -20,
+     1160
+    ]
+   ],
+   "cm": [
+    [
+     -205000.0,
+     94500.0
+    ],
+    [
+     -196750.0,
+     93250.0
+    ],
+    [
+     -187500.0,
+     89500.0
+    ],
+    [
+     -178500.0,
+     87500.0
+    ],
+    [
+     -168000.0,
+     87750.0
+    ],
+    [
+     -160000.0,
+     90500.0
+    ],
+    [
+     -152750.0,
+     93000.0
+    ],
+    [
+     -147750.0,
+     97500.0
+    ],
+    [
+     -142000.0,
+     99000.0
+    ],
+    [
+     -130250.0,
+     109500.0
+    ],
+    [
+     -124500.0,
+     118250.0
+    ],
+    [
+     -121000.0,
+     125000.0
+    ],
+    [
+     -117500.0,
+     140000.0
+    ],
+    [
+     -125000.0,
+     157500.0
+    ],
+    [
+     -150000.0,
+     165000.0
+    ],
+    [
+     -205000.0,
+     165000.0
+    ]
+   ],
+   "kind": "wood",
+   "density": 0.85,
+   "note": "the wood in the south-west corner; it runs on south beyond the map",
+   "name": "dawn_wood"
+  },
+  "skysteps_wood": {
+   "px": [
+    [
+     1029,
+     406
+    ],
+    [
+     1000,
+     398
+    ],
+    [
+     974,
+     405
+    ],
+    [
+     957,
+     411
+    ],
+    [
+     952,
+     421
+    ],
+    [
+     930,
+     429
+    ],
+    [
+     926,
+     449
+    ],
+    [
+     912,
+     452
+    ],
+    [
+     903,
+     470
+    ],
+    [
+     904,
+     499
+    ],
+    [
+     914,
+     516
+    ],
+    [
+     930,
+     524
+    ],
+    [
+     960,
+     512
+    ],
+    [
+     1000,
+     494
+    ],
+    [
+     1036,
+     476
+    ],
+    [
+     1052,
+     440
+    ],
+    [
+     1048,
+     412
+    ],
+    [
+     1040,
+     396
+    ],
+    [
+     1035,
+     372
+    ],
+    [
+     1020,
+     362
+    ],
+    [
+     1004,
+     366
+    ],
+    [
+     1000,
+     380
+    ]
+   ],
+   "cm": [
+    [
+     57250.0,
+     -23500.0
+    ],
+    [
+     50000.0,
+     -25500.0
+    ],
+    [
+     43500.0,
+     -23750.0
+    ],
+    [
+     39250.0,
+     -22250.0
+    ],
+    [
+     38000.0,
+     -19750.0
+    ],
+    [
+     32500.0,
+     -17750.0
+    ],
+    [
+     31500.0,
+     -12750.0
+    ],
+    [
+     28000.0,
+     -12000.0
+    ],
+    [
+     25750.0,
+     -7500.0
+    ],
+    [
+     26000.0,
+     -250.0
+    ],
+    [
+     28500.0,
+     4000.0
+    ],
+    [
+     32500.0,
+     6000.0
+    ],
+    [
+     40000.0,
+     3000.0
+    ],
+    [
+     50000.0,
+     -1500.0
+    ],
+    [
+     59000.0,
+     -6000.0
+    ],
+    [
+     63000.0,
+     -15000.0
+    ],
+    [
+     62000.0,
+     -22000.0
+    ],
+    [
+     60000.0,
+     -26000.0
+    ],
+    [
+     58750.0,
+     -32000.0
+    ],
+    [
+     55000.0,
+     -34500.0
+    ],
+    [
+     51000.0,
+     -33500.0
+    ],
+    [
+     50000.0,
+     -30000.0
+    ]
+   ],
+   "kind": "wood",
+   "density": 0.9,
+   "note": "the wood of the climb, as dotted on the map, taken up to the rim along the path",
+   "name": "skysteps_wood"
+  },
+  "skysteps_buttress": {
+   "px": [
+    [
+     934,
+     476
+    ],
+    [
+     930,
+     448
+    ],
+    [
+     932,
+     420
+    ],
+    [
+     944,
+     396
+    ],
+    [
+     962,
+     374
+    ],
+    [
+     982,
+     350
+    ],
+    [
+     1004,
+     332
+    ],
+    [
+     1028,
+     336
+    ],
+    [
+     1046,
+     362
+    ],
+    [
+     1056,
+     388
+    ],
+    [
+     1066,
+     412
+    ],
+    [
+     1054,
+     436
+    ],
+    [
+     1036,
+     456
+    ],
+    [
+     1010,
+     472
+    ],
+    [
+     980,
+     484
+    ],
+    [
+     954,
+     488
+    ]
+   ],
+   "cm": [
+    [
+     33500.0,
+     -6000.0
+    ],
+    [
+     32500.0,
+     -13000.0
+    ],
+    [
+     33000.0,
+     -20000.0
+    ],
+    [
+     36000.0,
+     -26000.0
+    ],
+    [
+     40500.0,
+     -31500.0
+    ],
+    [
+     45500.0,
+     -37500.0
+    ],
+    [
+     51000.0,
+     -42000.0
+    ],
+    [
+     57000.0,
+     -41000.0
+    ],
+    [
+     61500.0,
+     -34500.0
+    ],
+    [
+     64000.0,
+     -28000.0
+    ],
+    [
+     66500.0,
+     -22000.0
+    ],
+    [
+     63500.0,
+     -16000.0
+    ],
+    [
+     59000.0,
+     -11000.0
+    ],
+    [
+     52500.0,
+     -7000.0
+    ],
+    [
+     45000.0,
+     -4000.0
+    ],
+    [
+     38500.0,
+     -3000.0
+    ]
+   ],
+   "kind": "slope",
+   "note": "the wooded buttress the Skysteps climb; its surface is fitted to the path",
+   "name": "skysteps_buttress"
+  },
+  "highcrown": {
+   "px": [
+    [
+     1123,
+     300
+    ],
+    [
+     1358,
+     272
+    ],
+    [
+     1381,
+     377
+    ],
+    [
+     1151,
+     401
+    ]
+   ],
+   "cm": [
+    [
+     80750.0,
+     -50000.0
+    ],
+    [
+     139500.0,
+     -57000.0
+    ],
+    [
+     145250.0,
+     -30750.0
+    ],
+    [
+     87750.0,
+     -24750.0
+    ]
+   ],
+   "kind": "city",
+   "terraces": {
+    "first_level_m": 173.5,
+    "step_m": 5.6,
+    "riser_share": 0.2,
+    "reach_outside_m": 45.0,
+    "rise_along": "high_street",
+    "rise_reach_m": 130.0
+   },
+   "note": "the city's footprint; the wall follows this line, the west gate is on its west side",
+   "name": "highcrown"
+  },
+  "watchtower_crag": {
+   "px": [
+    [
+     819.0,
+     594.0
+    ],
+    [
+     818.0,
+     599.0
+    ],
+    [
+     815.2,
+     603.2
+    ],
+    [
+     811.0,
+     606.0
+    ],
+    [
+     806.0,
+     607.0
+    ],
+    [
+     801.0,
+     606.0
+    ],
+    [
+     796.8,
+     603.2
+    ],
+    [
+     794.0,
+     599.0
+    ],
+    [
+     793.0,
+     594.0
+    ],
+    [
+     794.0,
+     589.0
+    ],
+    [
+     796.8,
+     584.8
+    ],
+    [
+     801.0,
+     582.0
+    ],
+    [
+     806.0,
+     581.0
+    ],
+    [
+     811.0,
+     582.0
+    ],
+    [
+     815.2,
+     584.8
+    ],
+    [
+     818.0,
+     589.0
+    ]
+   ],
+   "cm": [
+    [
+     4750.0,
+     23500.0
+    ],
+    [
+     4500.0,
+     24750.0
+    ],
+    [
+     3800.0,
+     25800.0
+    ],
+    [
+     2750.0,
+     26500.0
+    ],
+    [
+     1500.0,
+     26750.0
+    ],
+    [
+     250.0,
+     26500.0
+    ],
+    [
+     -800.0,
+     25800.0
+    ],
+    [
+     -1500.0,
+     24750.0
+    ],
+    [
+     -1750.0,
+     23500.0
+    ],
+    [
+     -1500.0,
+     22250.0
+    ],
+    [
+     -800.0,
+     21200.0
+    ],
+    [
+     250.0,
+     20500.0
+    ],
+    [
+     1500.0,
+     20250.0
+    ],
+    [
+     2750.0,
+     20500.0
+    ],
+    [
+     3800.0,
+     21200.0
+    ],
+    [
+     4500.0,
+     22250.0
+    ]
+   ],
+   "kind": "crag",
+   "name": "watchtower_crag"
+  },
+  "west_hills": {
+   "px": [
+    [
+     -20,
+     420
+    ],
+    [
+     53,
+     430
+    ],
+    [
+     98,
+     452
+    ],
+    [
+     130,
+     475
+    ],
+    [
+     160,
+     498
+    ],
+    [
+     190,
+     530
+    ],
+    [
+     210,
+     560
+    ],
+    [
+     224,
+     592
+    ],
+    [
+     200,
+     612
+    ],
+    [
+     120,
+     630
+    ],
+    [
+     40,
+     640
+    ],
+    [
+     -20,
+     645
+    ]
+   ],
+   "cm": [
+    [
+     -205000.0,
+     -20000.0
+    ],
+    [
+     -186750.0,
+     -17500.0
+    ],
+    [
+     -175500.0,
+     -12000.0
+    ],
+    [
+     -167500.0,
+     -6250.0
+    ],
+    [
+     -160000.0,
+     -500.0
+    ],
+    [
+     -152500.0,
+     7500.0
+    ],
+    [
+     -147500.0,
+     15000.0
+    ],
+    [
+     -144000.0,
+     23000.0
+    ],
+    [
+     -150000.0,
+     28000.0
+    ],
+    [
+     -170000.0,
+     32500.0
+    ],
+    [
+     -190000.0,
+     35000.0
+    ],
+    [
+     -205000.0,
+     36250.0
+    ]
+   ],
+   "kind": "hills",
+   "name": "west_hills"
+  }
+ },
+ "ground": {
+  "about": "The shape of the land. 'plain_controls' and 'plateau_controls' are heights the two base surfaces pass near (smooth interpolation between them); hillocks add to the base (negative is a hollow); ridges and crags raise the land to the given heights.",
+  "plain_controls": [
+   {
+    "px": [
+     250,
+     710
+    ],
+    "cm": [
+     -137500.0,
+     52500.0
+    ],
+    "h_m": 12
+   },
+   {
+    "px": [
+     236,
+     666
+    ],
+    "cm": [
+     -141000.0,
+     41500.0
+    ],
+    "h_m": 15
+   },
+   {
+    "px": [
+     200,
+     640
+    ],
+    "cm": [
+     -150000.0,
+     35000.0
+    ],
+    "h_m": 18
+   },
+   {
+    "px": [
+     140,
+     530
+    ],
+    "cm": [
+     -165000.0,
+     7500.0
+    ],
+    "h_m": 33
+   },
+   {
+    "px": [
+     58,
+     428
+    ],
+    "cm": [
+     -185500.0,
+     -18000.0
+    ],
+    "h_m": 53
+   },
+   {
+    "px": [
+     300,
+     700
+    ],
+    "cm": [
+     -125000.0,
+     50000.0
+    ],
+    "h_m": 13
+   },
+   {
+    "px": [
+     280,
+     740
+    ],
+    "cm": [
+     -130000.0,
+     60000.0
+    ],
+    "h_m": 11
+   },
+   {
+    "px": [
+     40,
+     520
+    ],
+    "cm": [
+     -190000.0,
+     5000.0
+    ],
+    "h_m": 68
+   },
+   {
+    "px": [
+     100,
+     570
+    ],
+    "cm": [
+     -175000.0,
+     17500.0
+    ],
+    "h_m": 58
+   },
+   {
+    "px": [
+     150,
+     610
+    ],
+    "cm": [
+     -162500.0,
+     27500.0
+    ],
+    "h_m": 38
+   },
+   {
+    "px": [
+     0,
+     450
+    ],
+    "cm": [
+     -200000.0,
+     -12500.0
+    ],
+    "h_m": 70
+   },
+   {
+    "px": [
+     10,
+     600
+    ],
+    "cm": [
+     -197500.0,
+     25000.0
+    ],
+    "h_m": 60
+   },
+   {
+    "px": [
+     90,
+     660
+    ],
+    "cm": [
+     -177500.0,
+     40000.0
+    ],
+    "h_m": 34
+   },
+   {
+    "px": [
+     -30,
+     700
+    ],
+    "cm": [
+     -207500.0,
+     50000.0
+    ],
+    "h_m": 46
+   },
+   {
+    "px": [
+     150,
+     440
+    ],
+    "cm": [
+     -162500.0,
+     -15000.0
+    ],
+    "h_m": 46
+   },
+   {
+    "px": [
+     250,
+     420
+    ],
+    "cm": [
+     -137500.0,
+     -20000.0
+    ],
+    "h_m": 46
+   },
+   {
+    "px": [
+     300,
+     500
+    ],
+    "cm": [
+     -125000.0,
+     0.0
+    ],
+    "h_m": 30
+   },
+   {
+    "px": [
+     350,
+     430
+    ],
+    "cm": [
+     -112500.0,
+     -17500.0
+    ],
+    "h_m": 42
+   },
+   {
+    "px": [
+     400,
+     560
+    ],
+    "cm": [
+     -100000.0,
+     15000.0
+    ],
+    "h_m": 24
+   },
+   {
+    "px": [
+     230,
+     540
+    ],
+    "cm": [
+     -142500.0,
+     10000.0
+    ],
+    "h_m": 28
+   },
+   {
+    "px": [
+     60,
+     760
+    ],
+    "cm": [
+     -185000.0,
+     65000.0
+    ],
+    "h_m": 22
+   },
+   {
+    "px": [
+     180,
+     760
+    ],
+    "cm": [
+     -155000.0,
+     65000.0
+    ],
+    "h_m": 13
+   },
+   {
+    "px": [
+     150,
+     790
+    ],
+    "cm": [
+     -162500.0,
+     72500.0
+    ],
+    "h_m": 14
+   },
+   {
+    "px": [
+     215,
+     850
+    ],
+    "cm": [
+     -146250.0,
+     87500.0
+    ],
+    "h_m": 16
+   },
+   {
+    "px": [
+     330,
+     620
+    ],
+    "cm": [
+     -117500.0,
+     30000.0
+    ],
+    "h_m": 18
+   },
+   {
+    "px": [
+     365,
+     790
+    ],
+    "cm": [
+     -108750.0,
+     72500.0
+    ],
+    "h_m": 7.5
+   },
+   {
+    "px": [
+     300,
+     765
+    ],
+    "cm": [
+     -125000.0,
+     66250.0
+    ],
+    "h_m": 9.5
+   },
+   {
+    "px": [
+     60,
+     930
+    ],
+    "cm": [
+     -185000.0,
+     107500.0
+    ],
+    "h_m": 30
+   },
+   {
+    "px": [
+     150,
+     900
+    ],
+    "cm": [
+     -162500.0,
+     100000.0
+    ],
+    "h_m": 22
+   },
+   {
+    "px": [
+     250,
+     960
+    ],
+    "cm": [
+     -137500.0,
+     115000.0
+    ],
+    "h_m": 20
+   },
+   {
+    "px": [
+     20,
+     860
+    ],
+    "cm": [
+     -195000.0,
+     90000.0
+    ],
+    "h_m": 26
+   },
+   {
+    "px": [
+     120,
+     990
+    ],
+    "cm": [
+     -170000.0,
+     122500.0
+    ],
+    "h_m": 34
+   },
+   {
+    "px": [
+     -30,
+     950
+    ],
+    "cm": [
+     -207500.0,
+     112500.0
+    ],
+    "h_m": 42
+   },
+   {
+    "px": [
+     400,
+     900
+    ],
+    "cm": [
+     -100000.0,
+     100000.0
+    ],
+    "h_m": 10
+   },
+   {
+    "px": [
+     430,
+     980
+    ],
+    "cm": [
+     -92500.0,
+     120000.0
+    ],
+    "h_m": 8
+   },
+   {
+    "px": [
+     330,
+     880
+    ],
+    "cm": [
+     -117500.0,
+     95000.0
+    ],
+    "h_m": 13
+   },
+   {
+    "px": [
+     450,
+     825
+    ],
+    "cm": [
+     -87500.0,
+     81250.0
+    ],
+    "h_m": 7
+   },
+   {
+    "px": [
+     480,
+     720
+    ],
+    "cm": [
+     -80000.0,
+     55000.0
+    ],
+    "h_m": 14
+   },
+   {
+    "px": [
+     520,
+     765
+    ],
+    "cm": [
+     -70000.0,
+     66250.0
+    ],
+    "h_m": 11
+   },
+   {
+    "px": [
+     420,
+     760
+    ],
+    "cm": [
+     -95000.0,
+     65000.0
+    ],
+    "h_m": 9
+   },
+   {
+    "px": [
+     350,
+     690
+    ],
+    "cm": [
+     -112500.0,
+     47500.0
+    ],
+    "h_m": 15
+   },
+   {
+    "px": [
+     450,
+     665
+    ],
+    "cm": [
+     -87500.0,
+     41250.0
+    ],
+    "h_m": 20
+   },
+   {
+    "px": [
+     560,
+     638
+    ],
+    "cm": [
+     -60000.0,
+     34500.0
+    ],
+    "h_m": 25
+   },
+   {
+    "px": [
+     650,
+     615
+    ],
+    "cm": [
+     -37500.0,
+     28750.0
+    ],
+    "h_m": 30
+   },
+   {
+    "px": [
+     700,
+     601
+    ],
+    "cm": [
+     -25000.0,
+     25250.0
+    ],
+    "h_m": 33
+   },
+   {
+    "px": [
+     750,
+     586
+    ],
+    "cm": [
+     -12500.0,
+     21500.0
+    ],
+    "h_m": 38
+   },
+   {
+    "px": [
+     600,
+     720
+    ],
+    "cm": [
+     -50000.0,
+     55000.0
+    ],
+    "h_m": 11
+   },
+   {
+    "px": [
+     680,
+     660
+    ],
+    "cm": [
+     -30000.0,
+     40000.0
+    ],
+    "h_m": 19
+   },
+   {
+    "px": [
+     760,
+     612
+    ],
+    "cm": [
+     -10000.0,
+     28000.0
+    ],
+    "h_m": 33
+   },
+   {
+    "px": [
+     560,
+     780
+    ],
+    "cm": [
+     -60000.0,
+     70000.0
+    ],
+    "h_m": 7
+   },
+   {
+    "px": [
+     640,
+     690
+    ],
+    "cm": [
+     -40000.0,
+     47500.0
+    ],
+    "h_m": 14
+   },
+   {
+    "px": [
+     720,
+     632
+    ],
+    "cm": [
+     -20000.0,
+     33000.0
+    ],
+    "h_m": 27
+   },
+   {
+    "px": [
+     500,
+     520
+    ],
+    "cm": [
+     -75000.0,
+     5000.0
+    ],
+    "h_m": 26
+   },
+   {
+    "px": [
+     600,
+     480
+    ],
+    "cm": [
+     -50000.0,
+     -5000.0
+    ],
+    "h_m": 28
+   },
+   {
+    "px": [
+     560,
+     380
+    ],
+    "cm": [
+     -60000.0,
+     -30000.0
+    ],
+    "h_m": 40
+   },
+   {
+    "px": [
+     660,
+     400
+    ],
+    "cm": [
+     -35000.0,
+     -25000.0
+    ],
+    "h_m": 34
+   },
+   {
+    "px": [
+     480,
+     420
+    ],
+    "cm": [
+     -80000.0,
+     -20000.0
+    ],
+    "h_m": 36
+   },
+   {
+    "px": [
+     640,
+     300
+    ],
+    "cm": [
+     -40000.0,
+     -50000.0
+    ],
+    "h_m": 50
+   },
+   {
+    "px": [
+     700,
+     520
+    ],
+    "cm": [
+     -25000.0,
+     5000.0
+    ],
+    "h_m": 32
+   },
+   {
+    "px": [
+     780,
+     480
+    ],
+    "cm": [
+     -5000.0,
+     -5000.0
+    ],
+    "h_m": 38
+   },
+   {
+    "px": [
+     740,
+     280
+    ],
+    "cm": [
+     -15000.0,
+     -55000.0
+    ],
+    "h_m": 54
+   },
+   {
+    "px": [
+     850,
+     540
+    ],
+    "cm": [
+     12500.0,
+     10000.0
+    ],
+    "h_m": 42
+   },
+   {
+    "px": [
+     900,
+     500
+    ],
+    "cm": [
+     25000.0,
+     0.0
+    ],
+    "h_m": 44
+   },
+   {
+    "px": [
+     948,
+     468
+    ],
+    "cm": [
+     37000.0,
+     -8000.0
+    ],
+    "h_m": 50
+   },
+   {
+    "px": [
+     880,
+     420
+    ],
+    "cm": [
+     20000.0,
+     -20000.0
+    ],
+    "h_m": 44
+   },
+   {
+    "px": [
+     850,
+     330
+    ],
+    "cm": [
+     12500.0,
+     -42500.0
+    ],
+    "h_m": 48
+   },
+   {
+    "px": [
+     930,
+     300
+    ],
+    "cm": [
+     32500.0,
+     -50000.0
+    ],
+    "h_m": 52
+   },
+   {
+    "px": [
+     960,
+     400
+    ],
+    "cm": [
+     40000.0,
+     -25000.0
+    ],
+    "h_m": 50
+   },
+   {
+    "px": [
+     900,
+     230
+    ],
+    "cm": [
+     25000.0,
+     -67500.0
+    ],
+    "h_m": 58
+   },
+   {
+    "px": [
+     800,
+     260
+    ],
+    "cm": [
+     0.0,
+     -60000.0
+    ],
+    "h_m": 52
+   },
+   {
+    "px": [
+     980,
+     220
+    ],
+    "cm": [
+     45000.0,
+     -70000.0
+    ],
+    "h_m": 60
+   },
+   {
+    "px": [
+     990,
+     330
+    ],
+    "cm": [
+     47500.0,
+     -42500.0
+    ],
+    "h_m": 56
+   },
+   {
+    "px": [
+     900,
+     550
+    ],
+    "cm": [
+     25000.0,
+     12500.0
+    ],
+    "h_m": 42
+   },
+   {
+    "px": [
+     980,
+     512
+    ],
+    "cm": [
+     45000.0,
+     3000.0
+    ],
+    "h_m": 46
+   },
+   {
+    "px": [
+     1040,
+     478
+    ],
+    "cm": [
+     60000.0,
+     -5500.0
+    ],
+    "h_m": 50
+   },
+   {
+    "px": [
+     830,
+     560
+    ],
+    "cm": [
+     7500.0,
+     15000.0
+    ],
+    "h_m": 43
+   },
+   {
+    "px": [
+     700,
+     760
+    ],
+    "cm": [
+     -25000.0,
+     65000.0
+    ],
+    "h_m": 30
+   },
+   {
+    "px": [
+     800,
+     680
+    ],
+    "cm": [
+     0.0,
+     45000.0
+    ],
+    "h_m": 36
+   },
+   {
+    "px": [
+     900,
+     620
+    ],
+    "cm": [
+     25000.0,
+     30000.0
+    ],
+    "h_m": 38
+   },
+   {
+    "px": [
+     650,
+     810
+    ],
+    "cm": [
+     -37500.0,
+     77500.0
+    ],
+    "h_m": 26
+   },
+   {
+    "px": [
+     760,
+     706
+    ],
+    "cm": [
+     -10000.0,
+     51500.0
+    ],
+    "h_m": 34
+   },
+   {
+    "px": [
+     610,
+     870
+    ],
+    "cm": [
+     -47500.0,
+     92500.0
+    ],
+    "h_m": 22
+   },
+   {
+    "px": [
+     1000,
+     570
+    ],
+    "cm": [
+     50000.0,
+     17500.0
+    ],
+    "h_m": 32
+   },
+   {
+    "px": [
+     1100,
+     540
+    ],
+    "cm": [
+     75000.0,
+     10000.0
+    ],
+    "h_m": 34
+   },
+   {
+    "px": [
+     1200,
+     600
+    ],
+    "cm": [
+     100000.0,
+     25000.0
+    ],
+    "h_m": 30
+   },
+   {
+    "px": [
+     1300,
+     680
+    ],
+    "cm": [
+     125000.0,
+     45000.0
+    ],
+    "h_m": 26
+   },
+   {
+    "px": [
+     1450,
+     720
+    ],
+    "cm": [
+     162500.0,
+     55000.0
+    ],
+    "h_m": 28
+   },
+   {
+    "px": [
+     1580,
+     700
+    ],
+    "cm": [
+     195000.0,
+     50000.0
+    ],
+    "h_m": 30
+   },
+   {
+    "px": [
+     800,
+     820
+    ],
+    "cm": [
+     0.0,
+     80000.0
+    ],
+    "h_m": 18
+   },
+   {
+    "px": [
+     1000,
+     760
+    ],
+    "cm": [
+     50000.0,
+     65000.0
+    ],
+    "h_m": 22
+   },
+   {
+    "px": [
+     1200,
+     820
+    ],
+    "cm": [
+     100000.0,
+     80000.0
+    ],
+    "h_m": 20
+   },
+   {
+    "px": [
+     1400,
+     900
+    ],
+    "cm": [
+     150000.0,
+     100000.0
+    ],
+    "h_m": 22
+   },
+   {
+    "px": [
+     650,
+     900
+    ],
+    "cm": [
+     -37500.0,
+     100000.0
+    ],
+    "h_m": 14
+   },
+   {
+    "px": [
+     700,
+     980
+    ],
+    "cm": [
+     -25000.0,
+     120000.0
+    ],
+    "h_m": 12
+   },
+   {
+    "px": [
+     900,
+     950
+    ],
+    "cm": [
+     25000.0,
+     112500.0
+    ],
+    "h_m": 16
+   },
+   {
+    "px": [
+     1100,
+     960
+    ],
+    "cm": [
+     75000.0,
+     115000.0
+    ],
+    "h_m": 18
+   },
+   {
+    "px": [
+     1550,
+     960
+    ],
+    "cm": [
+     187500.0,
+     115000.0
+    ],
+    "h_m": 26
+   },
+   {
+    "px": [
+     1640,
+     820
+    ],
+    "cm": [
+     210000.0,
+     80000.0
+    ],
+    "h_m": 34
+   },
+   {
+    "px": [
+     1100,
+     300
+    ],
+    "cm": [
+     75000.0,
+     -50000.0
+    ],
+    "h_m": 50
+   },
+   {
+    "px": [
+     1300,
+     300
+    ],
+    "cm": [
+     125000.0,
+     -50000.0
+    ],
+    "h_m": 45
+   },
+   {
+    "px": [
+     1500,
+     400
+    ],
+    "cm": [
+     175000.0,
+     -25000.0
+    ],
+    "h_m": 40
+   },
+   {
+    "px": [
+     1300,
+     500
+    ],
+    "cm": [
+     125000.0,
+     0.0
+    ],
+    "h_m": 35
+   },
+   {
+    "px": [
+     1500,
+     200
+    ],
+    "cm": [
+     175000.0,
+     -75000.0
+    ],
+    "h_m": 45
+   },
+   {
+    "px": [
+     1200,
+     150
+    ],
+    "cm": [
+     100000.0,
+     -87500.0
+    ],
+    "h_m": 55
+   },
+   {
+    "px": [
+     300,
+     200
+    ],
+    "cm": [
+     -125000.0,
+     -75000.0
+    ],
+    "h_m": 60
+   },
+   {
+    "px": [
+     100,
+     200
+    ],
+    "cm": [
+     -175000.0,
+     -75000.0
+    ],
+    "h_m": 65
+   },
+   {
+    "px": [
+     600,
+     100
+    ],
+    "cm": [
+     -50000.0,
+     -100000.0
+    ],
+    "h_m": 60
+   },
+   {
+    "px": [
+     900,
+     60
+    ],
+    "cm": [
+     25000.0,
+     -110000.0
+    ],
+    "h_m": 62
+   },
+   {
+    "px": [
+     0,
+     300
+    ],
+    "cm": [
+     -200000.0,
+     -50000.0
+    ],
+    "h_m": 70
+   },
+   {
+    "px": [
+     300,
+     -100
+    ],
+    "cm": [
+     -125000.0,
+     -150000.0
+    ],
+    "h_m": 70
+   },
+   {
+    "px": [
+     900,
+     -200
+    ],
+    "cm": [
+     25000.0,
+     -175000.0
+    ],
+    "h_m": 70
+   },
+   {
+    "px": [
+     1500,
+     -100
+    ],
+    "cm": [
+     175000.0,
+     -150000.0
+    ],
+    "h_m": 60
+   },
+   {
+    "px": [
+     -30,
+     -300
+    ],
+    "cm": [
+     -207500.0,
+     -200000.0
+    ],
+    "h_m": 70
+   },
+   {
+    "px": [
+     1640,
+     -300
+    ],
+    "cm": [
+     210000.0,
+     -200000.0
+    ],
+    "h_m": 60
+   },
+   {
+    "px": [
+     100,
+     1150
+    ],
+    "cm": [
+     -175000.0,
+     162500.0
+    ],
+    "h_m": 40
+   },
+   {
+    "px": [
+     300,
+     1200
+    ],
+    "cm": [
+     -125000.0,
+     175000.0
+    ],
+    "h_m": 28
+   },
+   {
+    "px": [
+     600,
+     1250
+    ],
+    "cm": [
+     -50000.0,
+     187500.0
+    ],
+    "h_m": 22
+   },
+   {
+    "px": [
+     900,
+     1200
+    ],
+    "cm": [
+     25000.0,
+     175000.0
+    ],
+    "h_m": 30
+   },
+   {
+    "px": [
+     1200,
+     1250
+    ],
+    "cm": [
+     100000.0,
+     187500.0
+    ],
+    "h_m": 38
+   },
+   {
+    "px": [
+     1500,
+     1200
+    ],
+    "cm": [
+     175000.0,
+     175000.0
+    ],
+    "h_m": 45
+   },
+   {
+    "px": [
+     -30,
+     1320
+    ],
+    "cm": [
+     -207500.0,
+     205000.0
+    ],
+    "h_m": 55
+   },
+   {
+    "px": [
+     800,
+     1320
+    ],
+    "cm": [
+     0.0,
+     205000.0
+    ],
+    "h_m": 40
+   },
+   {
+    "px": [
+     1640,
+     1320
+    ],
+    "cm": [
+     210000.0,
+     205000.0
+    ],
+    "h_m": 55
+   },
+   {
+    "px": [
+     400,
+     1100
+    ],
+    "cm": [
+     -100000.0,
+     150000.0
+    ],
+    "h_m": 12
+   },
+   {
+    "px": [
+     560,
+     1090
+    ],
+    "cm": [
+     -60000.0,
+     147500.0
+    ],
+    "h_m": 14
+   }
+  ],
+  "plateau_controls": [
+   {
+    "px": [
+     1001,
+     200
+    ],
+    "cm": [
+     50250.0,
+     -75000.0
+    ],
+    "h_m": 172
+   },
+   {
+    "px": [
+     1005,
+     260
+    ],
+    "cm": [
+     51250.0,
+     -60000.0
+    ],
+    "h_m": 170
+   },
+   {
+    "px": [
+     1016,
+     305
+    ],
+    "cm": [
+     54000.0,
+     -48750.0
+    ],
+    "h_m": 166
+   },
+   {
+    "px": [
+     1026,
+     338
+    ],
+    "cm": [
+     56500.0,
+     -40500.0
+    ],
+    "h_m": 157
+   },
+   {
+    "px": [
+     1033,
+     366
+    ],
+    "cm": [
+     58250.0,
+     -33500.0
+    ],
+    "h_m": 150
+   },
+   {
+    "px": [
+     1041,
+     386
+    ],
+    "cm": [
+     60250.0,
+     -28500.0
+    ],
+    "h_m": 150
+   },
+   {
+    "px": [
+     1050,
+     402
+    ],
+    "cm": [
+     62500.0,
+     -24500.0
+    ],
+    "h_m": 153
+   },
+   {
+    "px": [
+     1063,
+     421
+    ],
+    "cm": [
+     65750.0,
+     -19750.0
+    ],
+    "h_m": 160
+   },
+   {
+    "px": [
+     1078,
+     444
+    ],
+    "cm": [
+     69500.0,
+     -14000.0
+    ],
+    "h_m": 166
+   },
+   {
+    "px": [
+     1090,
+     458
+    ],
+    "cm": [
+     72500.0,
+     -10500.0
+    ],
+    "h_m": 168
+   },
+   {
+    "px": [
+     1050,
+     350
+    ],
+    "cm": [
+     62500.0,
+     -37500.0
+    ],
+    "h_m": 160
+   },
+   {
+    "px": [
+     1055,
+     372
+    ],
+    "cm": [
+     63750.0,
+     -32000.0
+    ],
+    "h_m": 160
+   },
+   {
+    "px": [
+     1073,
+     355
+    ],
+    "cm": [
+     68250.0,
+     -36250.0
+    ],
+    "h_m": 171.5
+   },
+   {
+    "px": [
+     1070,
+     330
+    ],
+    "cm": [
+     67500.0,
+     -42500.0
+    ],
+    "h_m": 170
+   },
+   {
+    "px": [
+     1078,
+     380
+    ],
+    "cm": [
+     69500.0,
+     -30000.0
+    ],
+    "h_m": 169.5
+   },
+   {
+    "px": [
+     1084,
+     420
+    ],
+    "cm": [
+     71000.0,
+     -20000.0
+    ],
+    "h_m": 169
+   },
+   {
+    "px": [
+     1085,
+     300
+    ],
+    "cm": [
+     71250.0,
+     -50000.0
+    ],
+    "h_m": 174
+   },
+   {
+    "px": [
+     1060,
+     290
+    ],
+    "cm": [
+     65000.0,
+     -52500.0
+    ],
+    "h_m": 171
+   },
+   {
+    "px": [
+     1040,
+     240
+    ],
+    "cm": [
+     60000.0,
+     -65000.0
+    ],
+    "h_m": 174
+   },
+   {
+    "px": [
+     1070,
+     230
+    ],
+    "cm": [
+     67500.0,
+     -67500.0
+    ],
+    "h_m": 178
+   },
+   {
+    "px": [
+     1112,
+     351
+    ],
+    "cm": [
+     78000.0,
+     -37250.0
+    ],
+    "h_m": 172.5
+   },
+   {
+    "px": [
+     1136,
+     351
+    ],
+    "cm": [
+     84000.0,
+     -37250.0
+    ],
+    "h_m": 173.5
+   },
+   {
+    "px": [
+     1124,
+     300
+    ],
+    "cm": [
+     81000.0,
+     -50000.0
+    ],
+    "h_m": 176
+   },
+   {
+    "px": [
+     1150,
+     400
+    ],
+    "cm": [
+     87500.0,
+     -25000.0
+    ],
+    "h_m": 172
+   },
+   {
+    "px": [
+     1250,
+     325
+    ],
+    "cm": [
+     112500.0,
+     -43750.0
+    ],
+    "h_m": 198
+   },
+   {
+    "px": [
+     1200,
+     340
+    ],
+    "cm": [
+     100000.0,
+     -40000.0
+    ],
+    "h_m": 188
+   },
+   {
+    "px": [
+     1300,
+     320
+    ],
+    "cm": [
+     125000.0,
+     -45000.0
+    ],
+    "h_m": 196
+   },
+   {
+    "px": [
+     1358,
+     275
+    ],
+    "cm": [
+     139500.0,
+     -56250.0
+    ],
+    "h_m": 196
+   },
+   {
+    "px": [
+     1380,
+     377
+    ],
+    "cm": [
+     145000.0,
+     -30750.0
+    ],
+    "h_m": 190
+   },
+   {
+    "px": [
+     1250,
+     380
+    ],
+    "cm": [
+     112500.0,
+     -30000.0
+    ],
+    "h_m": 186
+   },
+   {
+    "px": [
+     1180,
+     300
+    ],
+    "cm": [
+     95000.0,
+     -50000.0
+    ],
+    "h_m": 184
+   },
+   {
+    "px": [
+     1250,
+     285
+    ],
+    "cm": [
+     112500.0,
+     -53750.0
+    ],
+    "h_m": 194
+   },
+   {
+    "px": [
+     1110,
+     400
+    ],
+    "cm": [
+     77500.0,
+     -25000.0
+    ],
+    "h_m": 171
+   },
+   {
+    "px": [
+     1112,
+     440
+    ],
+    "cm": [
+     78000.0,
+     -15000.0
+    ],
+    "h_m": 170
+   },
+   {
+    "px": [
+     1110,
+     475
+    ],
+    "cm": [
+     77500.0,
+     -6250.0
+    ],
+    "h_m": 169
+   },
+   {
+    "px": [
+     1140,
+     490
+    ],
+    "cm": [
+     85000.0,
+     -2500.0
+    ],
+    "h_m": 170
+   },
+   {
+    "px": [
+     1200,
+     522
+    ],
+    "cm": [
+     100000.0,
+     5500.0
+    ],
+    "h_m": 172
+   },
+   {
+    "px": [
+     1300,
+     566
+    ],
+    "cm": [
+     125000.0,
+     16500.0
+    ],
+    "h_m": 175
+   },
+   {
+    "px": [
+     1380,
+     602
+    ],
+    "cm": [
+     145000.0,
+     25500.0
+    ],
+    "h_m": 178
+   },
+   {
+    "px": [
+     1500,
+     620
+    ],
+    "cm": [
+     175000.0,
+     30000.0
+    ],
+    "h_m": 182
+   },
+   {
+    "px": [
+     1600,
+     635
+    ],
+    "cm": [
+     200000.0,
+     33750.0
+    ],
+    "h_m": 186
+   },
+   {
+    "px": [
+     1650,
+     640
+    ],
+    "cm": [
+     212500.0,
+     35000.0
+    ],
+    "h_m": 188
+   },
+   {
+    "px": [
+     1450,
+     450
+    ],
+    "cm": [
+     162500.0,
+     -12500.0
+    ],
+    "h_m": 192
+   },
+   {
+    "px": [
+     1550,
+     350
+    ],
+    "cm": [
+     187500.0,
+     -37500.0
+    ],
+    "h_m": 200
+   },
+   {
+    "px": [
+     1600,
+     500
+    ],
+    "cm": [
+     200000.0,
+     0.0
+    ],
+    "h_m": 194
+   },
+   {
+    "px": [
+     1450,
+     250
+    ],
+    "cm": [
+     162500.0,
+     -62500.0
+    ],
+    "h_m": 204
+   },
+   {
+    "px": [
+     1580,
+     200
+    ],
+    "cm": [
+     195000.0,
+     -75000.0
+    ],
+    "h_m": 212
+   },
+   {
+    "px": [
+     1300,
+     450
+    ],
+    "cm": [
+     125000.0,
+     -12500.0
+    ],
+    "h_m": 184
+   },
+   {
+    "px": [
+     1200,
+     440
+    ],
+    "cm": [
+     100000.0,
+     -15000.0
+    ],
+    "h_m": 178
+   },
+   {
+    "px": [
+     1100,
+     200
+    ],
+    "cm": [
+     75000.0,
+     -75000.0
+    ],
+    "h_m": 186
+   },
+   {
+    "px": [
+     1200,
+     170
+    ],
+    "cm": [
+     100000.0,
+     -82500.0
+    ],
+    "h_m": 196
+   },
+   {
+    "px": [
+     1270,
+     125
+    ],
+    "cm": [
+     117500.0,
+     -93750.0
+    ],
+    "h_m": 207
+   },
+   {
+    "px": [
+     1350,
+     160
+    ],
+    "cm": [
+     137500.0,
+     -85000.0
+    ],
+    "h_m": 204
+   },
+   {
+    "px": [
+     1050,
+     170
+    ],
+    "cm": [
+     62500.0,
+     -82500.0
+    ],
+    "h_m": 180
+   },
+   {
+    "px": [
+     1150,
+     240
+    ],
+    "cm": [
+     87500.0,
+     -65000.0
+    ],
+    "h_m": 183
+   },
+   {
+    "px": [
+     1400,
+     140
+    ],
+    "cm": [
+     150000.0,
+     -90000.0
+    ],
+    "h_m": 210
+   },
+   {
+    "px": [
+     1500,
+     150
+    ],
+    "cm": [
+     175000.0,
+     -87500.0
+    ],
+    "h_m": 214
+   },
+   {
+    "px": [
+     1650,
+     160
+    ],
+    "cm": [
+     212500.0,
+     -85000.0
+    ],
+    "h_m": 218
+   },
+   {
+    "px": [
+     1100,
+     60
+    ],
+    "cm": [
+     75000.0,
+     -110000.0
+    ],
+    "h_m": 215
+   },
+   {
+    "px": [
+     1300,
+     40
+    ],
+    "cm": [
+     125000.0,
+     -115000.0
+    ],
+    "h_m": 225
+   },
+   {
+    "px": [
+     1500,
+     40
+    ],
+    "cm": [
+     175000.0,
+     -115000.0
+    ],
+    "h_m": 228
+   },
+   {
+    "px": [
+     1000,
+     100
+    ],
+    "cm": [
+     50000.0,
+     -100000.0
+    ],
+    "h_m": 190
+   },
+   {
+    "px": [
+     1300,
+     -200
+    ],
+    "cm": [
+     125000.0,
+     -175000.0
+    ],
+    "h_m": 240
+   },
+   {
+    "px": [
+     1650,
+     -300
+    ],
+    "cm": [
+     212500.0,
+     -200000.0
+    ],
+    "h_m": 240
+   },
+   {
+    "px": [
+     1000,
+     -300
+    ],
+    "cm": [
+     50000.0,
+     -200000.0
+    ],
+    "h_m": 230
+   },
+   {
+    "px": [
+     950,
+     300
+    ],
+    "cm": [
+     37500.0,
+     -50000.0
+    ],
+    "h_m": 160
+   },
+   {
+    "px": [
+     1000,
+     480
+    ],
+    "cm": [
+     50000.0,
+     -5000.0
+    ],
+    "h_m": 160
+   },
+   {
+    "px": [
+     1100,
+     560
+    ],
+    "cm": [
+     75000.0,
+     15000.0
+    ],
+    "h_m": 166
+   },
+   {
+    "px": [
+     1300,
+     650
+    ],
+    "cm": [
+     125000.0,
+     37500.0
+    ],
+    "h_m": 172
+   },
+   {
+    "px": [
+     1500,
+     700
+    ],
+    "cm": [
+     175000.0,
+     50000.0
+    ],
+    "h_m": 180
+   },
+   {
+    "px": [
+     960,
+     150
+    ],
+    "cm": [
+     40000.0,
+     -87500.0
+    ],
+    "h_m": 175
+   }
+  ],
+  "hillocks": [
+   {
+    "px": [
+     188,
+     690
+    ],
+    "cm": [
+     -153000.0,
+     47500.0
+    ],
+    "radius_m": 52,
+    "rise_m": 9
+   },
+   {
+    "px": [
+     400,
+     640
+    ],
+    "cm": [
+     -100000.0,
+     35000.0
+    ],
+    "radius_m": 75,
+    "rise_m": 7
+   },
+   {
+    "px": [
+     430,
+     706
+    ],
+    "cm": [
+     -92500.0,
+     51500.0
+    ],
+    "radius_m": 70,
+    "rise_m": 5
+   },
+   {
+    "px": [
+     505,
+     702
+    ],
+    "cm": [
+     -73750.0,
+     50500.0
+    ],
+    "radius_m": 80,
+    "rise_m": -3
+   },
+   {
+    "px": [
+     600,
+     585
+    ],
+    "cm": [
+     -50000.0,
+     21250.0
+    ],
+    "radius_m": 85,
+    "rise_m": 8
+   },
+   {
+    "px": [
+     665,
+     560
+    ],
+    "cm": [
+     -33750.0,
+     15000.0
+    ],
+    "radius_m": 70,
+    "rise_m": 6
+   },
+   {
+    "px": [
+     640,
+     672
+    ],
+    "cm": [
+     -40000.0,
+     43000.0
+    ],
+    "radius_m": 60,
+    "rise_m": 4
+   },
+   {
+    "px": [
+     520,
+     470
+    ],
+    "cm": [
+     -70000.0,
+     -7500.0
+    ],
+    "radius_m": 120,
+    "rise_m": 9
+   },
+   {
+    "px": [
+     610,
+     400
+    ],
+    "cm": [
+     -47500.0,
+     -25000.0
+    ],
+    "radius_m": 110,
+    "rise_m": 8
+   },
+   {
+    "px": [
+     350,
+     520
+    ],
+    "cm": [
+     -112500.0,
+     5000.0
+    ],
+    "radius_m": 100,
+    "rise_m": 7
+   },
+   {
+    "px": [
+     450,
+     520
+    ],
+    "cm": [
+     -87500.0,
+     5000.0
+    ],
+    "radius_m": 100,
+    "rise_m": -4
+   },
+   {
+    "px": [
+     310,
+     660
+    ],
+    "cm": [
+     -122500.0,
+     40000.0
+    ],
+    "radius_m": 55,
+    "rise_m": 4
+   },
+   {
+    "px": [
+     880,
+     470
+    ],
+    "cm": [
+     20000.0,
+     -7500.0
+    ],
+    "radius_m": 70,
+    "rise_m": 6
+   },
+   {
+    "px": [
+     860,
+     380
+    ],
+    "cm": [
+     15000.0,
+     -30000.0
+    ],
+    "radius_m": 90,
+    "rise_m": 7
+   },
+   {
+    "px": [
+     920,
+     340
+    ],
+    "cm": [
+     30000.0,
+     -40000.0
+    ],
+    "radius_m": 80,
+    "rise_m": -3
+   },
+   {
+    "px": [
+     830,
+     450
+    ],
+    "cm": [
+     7500.0,
+     -12500.0
+    ],
+    "radius_m": 60,
+    "rise_m": 4
+   },
+   {
+    "px": [
+     850,
+     720
+    ],
+    "cm": [
+     12500.0,
+     55000.0
+    ],
+    "radius_m": 120,
+    "rise_m": 10
+   },
+   {
+    "px": [
+     1000,
+     680
+    ],
+    "cm": [
+     50000.0,
+     45000.0
+    ],
+    "radius_m": 110,
+    "rise_m": 8
+   },
+   {
+    "px": [
+     1150,
+     700
+    ],
+    "cm": [
+     87500.0,
+     50000.0
+    ],
+    "radius_m": 130,
+    "rise_m": 10
+   },
+   {
+    "px": [
+     750,
+     860
+    ],
+    "cm": [
+     -12500.0,
+     90000.0
+    ],
+    "radius_m": 120,
+    "rise_m": 8
+   },
+   {
+    "px": [
+     1300,
+     800
+    ],
+    "cm": [
+     125000.0,
+     75000.0
+    ],
+    "radius_m": 150,
+    "rise_m": 12
+   },
+   {
+    "px": [
+     950,
+     860
+    ],
+    "cm": [
+     37500.0,
+     90000.0
+    ],
+    "radius_m": 120,
+    "rise_m": -4
+   },
+   {
+    "px": [
+     1450,
+     820
+    ],
+    "cm": [
+     162500.0,
+     80000.0
+    ],
+    "radius_m": 140,
+    "rise_m": 10
+   },
+   {
+    "px": [
+     380,
+     860
+    ],
+    "cm": [
+     -105000.0,
+     90000.0
+    ],
+    "radius_m": 90,
+    "rise_m": 5
+   },
+   {
+    "px": [
+     300,
+     930
+    ],
+    "cm": [
+     -125000.0,
+     107500.0
+    ],
+    "radius_m": 90,
+    "rise_m": 6
+   },
+   {
+    "px": [
+     200,
+     1150
+    ],
+    "cm": [
+     -150000.0,
+     162500.0
+    ],
+    "radius_m": 220,
+    "rise_m": 35
+   },
+   {
+    "px": [
+     300,
+     1240
+    ],
+    "cm": [
+     -125000.0,
+     185000.0
+    ],
+    "radius_m": 200,
+    "rise_m": 40
+   },
+   {
+    "px": [
+     700,
+     1200
+    ],
+    "cm": [
+     -25000.0,
+     175000.0
+    ],
+    "radius_m": 240,
+    "rise_m": 45
+   },
+   {
+    "px": [
+     1000,
+     1260
+    ],
+    "cm": [
+     50000.0,
+     190000.0
+    ],
+    "radius_m": 260,
+    "rise_m": 55
+   },
+   {
+    "px": [
+     1350,
+     1220
+    ],
+    "cm": [
+     137500.0,
+     180000.0
+    ],
+    "radius_m": 250,
+    "rise_m": 50
+   },
+   {
+    "px": [
+     1580,
+     1100
+    ],
+    "cm": [
+     195000.0,
+     150000.0
+    ],
+    "radius_m": 200,
+    "rise_m": 35
+   },
+   {
+    "px": [
+     60,
+     1270
+    ],
+    "cm": [
+     -185000.0,
+     192500.0
+    ],
+    "radius_m": 200,
+    "rise_m": 50
+   },
+   {
+    "px": [
+     1180,
+     1080
+    ],
+    "cm": [
+     95000.0,
+     145000.0
+    ],
+    "radius_m": 180,
+    "rise_m": 22
+   },
+   {
+    "px": [
+     820,
+     1080
+    ],
+    "cm": [
+     5000.0,
+     145000.0
+    ],
+    "radius_m": 160,
+    "rise_m": 18
+   },
+   {
+    "px": [
+     50,
+     560
+    ],
+    "cm": [
+     -187500.0,
+     15000.0
+    ],
+    "radius_m": 110,
+    "rise_m": 10
+   },
+   {
+    "px": [
+     110,
+     500
+    ],
+    "cm": [
+     -172500.0,
+     0.0
+    ],
+    "radius_m": 90,
+    "rise_m": 8
+   },
+   {
+    "px": [
+     1480,
+     480
+    ],
+    "cm": [
+     170000.0,
+     -5000.0
+    ],
+    "radius_m": 120,
+    "rise_m": 6
+   },
+   {
+    "px": [
+     1550,
+     300
+    ],
+    "cm": [
+     187500.0,
+     -50000.0
+    ],
+    "radius_m": 130,
+    "rise_m": 8
+   },
+   {
+    "px": [
+     1420,
+     330
+    ],
+    "cm": [
+     155000.0,
+     -42500.0
+    ],
+    "radius_m": 90,
+    "rise_m": 5
+   },
+   {
+    "px": [
+     1250,
+     480
+    ],
+    "cm": [
+     112500.0,
+     -5000.0
+    ],
+    "radius_m": 100,
+    "rise_m": 4
+   }
+  ],
+  "ridges": [
+   {
+    "name": "watchtower_spur",
+    "note": "the spur from the mountains' foot to the rift; the road crosses it at the saddle by the tower",
+    "points": [
+     {
+      "px": [
+       777,
+       563
+      ],
+      "cm": [
+       -5750.0,
+       15750.0
+      ],
+      "h_m": 64,
+      "half_width_m": 40
+     },
+     {
+      "px": [
+       773,
+       553
+      ],
+      "cm": [
+       -6750.0,
+       13250.0
+      ],
+      "h_m": 88,
+      "half_width_m": 70
+     },
+     {
+      "px": [
+       767,
+       534
+      ],
+      "cm": [
+       -8250.0,
+       8500.0
+      ],
+      "h_m": 106,
+      "half_width_m": 125
+     },
+     {
+      "px": [
+       760,
+       497
+      ],
+      "cm": [
+       -10000.0,
+       -750.0
+      ],
+      "h_m": 112,
+      "half_width_m": 190
+     },
+     {
+      "px": [
+       757,
+       440
+      ],
+      "cm": [
+       -10750.0,
+       -15000.0
+      ],
+      "h_m": 92,
+      "half_width_m": 210
+     },
+     {
+      "px": [
+       744,
+       395
+      ],
+      "cm": [
+       -14000.0,
+       -26250.0
+      ],
+      "h_m": 94,
+      "half_width_m": 190
+     },
+     {
+      "px": [
+       738,
+       345
+      ],
+      "cm": [
+       -15500.0,
+       -38750.0
+      ],
+      "h_m": 86,
+      "half_width_m": 200
+     },
+     {
+      "px": [
+       720,
+       290
+      ],
+      "cm": [
+       -20000.0,
+       -52500.0
+      ],
+      "h_m": 112,
+      "half_width_m": 210
+     },
+     {
+      "px": [
+       710,
+       235
+      ],
+      "cm": [
+       -22500.0,
+       -66250.0
+      ],
+      "h_m": 135,
+      "half_width_m": 210
+     },
+     {
+      "px": [
+       700,
+       200
+      ],
+      "cm": [
+       -25000.0,
+       -75000.0
+      ],
+      "h_m": 165,
+      "half_width_m": 210
+     }
+    ]
+   },
+   {
+    "name": "ledge_spur",
+    "note": "the front range of the western mountains; the ledge is the rock shelf at its south-east end",
+    "points": [
+     {
+      "px": [
+       240,
+       330
+      ],
+      "cm": [
+       -140000.0,
+       -42500.0
+      ],
+      "h_m": 300,
+      "half_width_m": 230
+     },
+     {
+      "px": [
+       285,
+       312
+      ],
+      "cm": [
+       -128750.0,
+       -47000.0
+      ],
+      "h_m": 400,
+      "half_width_m": 260
+     },
+     {
+      "px": [
+       330,
+       300
+      ],
+      "cm": [
+       -117500.0,
+       -50000.0
+      ],
+      "h_m": 460,
+      "half_width_m": 270
+     },
+     {
+      "px": [
+       375,
+       290
+      ],
+      "cm": [
+       -106250.0,
+       -52500.0
+      ],
+      "h_m": 440,
+      "half_width_m": 260
+     },
+     {
+      "px": [
+       405,
+       290
+      ],
+      "cm": [
+       -98750.0,
+       -52500.0
+      ],
+      "h_m": 380,
+      "half_width_m": 220
+     },
+     {
+      "px": [
+       425,
+       300
+      ],
+      "cm": [
+       -93750.0,
+       -50000.0
+      ],
+      "h_m": 315,
+      "half_width_m": 160
+     },
+     {
+      "px": [
+       435,
+       310
+      ],
+      "cm": [
+       -91250.0,
+       -47500.0
+      ],
+      "h_m": 275,
+      "half_width_m": 110
+     },
+     {
+      "px": [
+       440,
+       318
+      ],
+      "cm": [
+       -90000.0,
+       -45500.0
+      ],
+      "h_m": 252,
+      "half_width_m": 75
+     },
+     {
+      "px": [
+       446,
+       323
+      ],
+      "cm": [
+       -88500.0,
+       -44250.0
+      ],
+      "h_m": 247,
+      "half_width_m": 60
+     }
+    ]
+   },
+   {
+    "name": "ledge_ramp",
+    "flat_top_m": 6.0,
+    "note": "the rising bench along the front range's south face that the trail to the ledge follows: 16 degrees, end to end",
+    "points": [
+     {
+      "px": [
+       204,
+       414
+      ],
+      "cm": [
+       -149000.0,
+       -21500.0
+      ],
+      "h_m": 61,
+      "half_width_m": 40
+     },
+     {
+      "px": [
+       232,
+       402
+      ],
+      "cm": [
+       -142000.0,
+       -24500.0
+      ],
+      "h_m": 85.6,
+      "half_width_m": 50
+     },
+     {
+      "px": [
+       255,
+       393
+      ],
+      "cm": [
+       -136250.0,
+       -26750.0
+      ],
+      "h_m": 103.8,
+      "half_width_m": 55
+     },
+     {
+      "px": [
+       282,
+       383
+      ],
+      "cm": [
+       -129500.0,
+       -29250.0
+      ],
+      "h_m": 125,
+      "half_width_m": 60
+     },
+     {
+      "px": [
+       312,
+       372
+      ],
+      "cm": [
+       -122000.0,
+       -32000.0
+      ],
+      "h_m": 148.6,
+      "half_width_m": 65
+     },
+     {
+      "px": [
+       345,
+       362
+      ],
+      "cm": [
+       -113750.0,
+       -34500.0
+      ],
+      "h_m": 174,
+      "half_width_m": 65
+     },
+     {
+      "px": [
+       378,
+       352
+      ],
+      "cm": [
+       -105500.0,
+       -37000.0
+      ],
+      "h_m": 199.4,
+      "half_width_m": 65
+     },
+     {
+      "px": [
+       408,
+       341
+      ],
+      "cm": [
+       -98000.0,
+       -39750.0
+      ],
+      "h_m": 223,
+      "half_width_m": 60
+     },
+     {
+      "px": [
+       428,
+       329
+      ],
+      "cm": [
+       -93000.0,
+       -42750.0
+      ],
+      "h_m": 240.2,
+      "half_width_m": 50
+     },
+     {
+      "px": [
+       437,
+       321
+      ],
+      "cm": [
+       -90750.0,
+       -44750.0
+      ],
+      "h_m": 248,
+      "half_width_m": 38
+     }
+    ]
+   }
+  ],
+  "crags": [
+   {
+    "name": "watchtower_crag",
+    "px": [
+     806,
+     594
+    ],
+    "cm": [
+     1500.0,
+     23500.0
+    ],
+    "h_m": 65.0,
+    "radius_m": 46.0,
+    "flat_radius_m": 12.0,
+    "ledges": 4,
+    "holds_rim_m": 36.0,
+    "note": "stands out into the rift: the rim bends round it"
+   },
+   {
+    "name": "pass_shoulder",
+    "px": [
+     776,
+     561
+    ],
+    "cm": [
+     -6000.0,
+     15250.0
+    ],
+    "h_m": 66.0,
+    "radius_m": 28.0,
+    "flat_radius_m": 3.0,
+    "note": "the rock shoulder on the north side of the pass; with the crag it makes the gap the road rides through"
+   }
+  ],
+  "peaks": [
+   {
+    "px": [
+     120,
+     300
+    ],
+    "cm": [
+     -170000.0,
+     -50000.0
+    ],
+    "summit_m": 430,
+    "radius_m": 170
+   },
+   {
+    "px": [
+     300,
+     250
+    ],
+    "cm": [
+     -125000.0,
+     -62500.0
+    ],
+    "summit_m": 470,
+    "radius_m": 180
+   },
+   {
+    "px": [
+     520,
+     170
+    ],
+    "cm": [
+     -70000.0,
+     -82500.0
+    ],
+    "summit_m": 500,
+    "radius_m": 200
+   },
+   {
+    "px": [
+     760,
+     95
+    ],
+    "cm": [
+     -10000.0,
+     -101250.0
+    ],
+    "summit_m": 560,
+    "radius_m": 210
+   },
+   {
+    "px": [
+     1010,
+     70
+    ],
+    "cm": [
+     52500.0,
+     -107500.0
+    ],
+    "summit_m": 640,
+    "radius_m": 210
+   },
+   {
+    "px": [
+     1260,
+     40
+    ],
+    "cm": [
+     115000.0,
+     -115000.0
+    ],
+    "summit_m": 720,
+    "radius_m": 220
+   },
+   {
+    "px": [
+     1470,
+     55
+    ],
+    "cm": [
+     167500.0,
+     -111250.0
+    ],
+    "summit_m": 720,
+    "radius_m": 220
+   },
+   {
+    "px": [
+     200,
+     60
+    ],
+    "cm": [
+     -150000.0,
+     -110000.0
+    ],
+    "summit_m": 1000,
+    "radius_m": 280
+   },
+   {
+    "px": [
+     450,
+     -60
+    ],
+    "cm": [
+     -87500.0,
+     -140000.0
+    ],
+    "summit_m": 1080,
+    "radius_m": 300
+   },
+   {
+    "px": [
+     700,
+     -130
+    ],
+    "cm": [
+     -25000.0,
+     -157500.0
+    ],
+    "summit_m": 1050,
+    "radius_m": 300
+   },
+   {
+    "px": [
+     950,
+     -160
+    ],
+    "cm": [
+     37500.0,
+     -165000.0
+    ],
+    "summit_m": 1100,
+    "radius_m": 300
+   },
+   {
+    "px": [
+     1250,
+     -150
+    ],
+    "cm": [
+     112500.0,
+     -162500.0
+    ],
+    "summit_m": 1080,
+    "radius_m": 300
+   },
+   {
+    "px": [
+     1500,
+     -110
+    ],
+    "cm": [
+     175000.0,
+     -152500.0
+    ],
+    "summit_m": 1020,
+    "radius_m": 280
+   },
+   {
+    "px": [
+     60,
+     -150
+    ],
+    "cm": [
+     -185000.0,
+     -162500.0
+    ],
+    "summit_m": 980,
+    "radius_m": 280
+   },
+   {
+    "px": [
+     -10,
+     150
+    ],
+    "cm": [
+     -202500.0,
+     -87500.0
+    ],
+    "summit_m": 760,
+    "radius_m": 220
+   }
+  ]
+ },
+ "plots": {
+  "about": "Files of other lanes that the terrain is fitted to; paths from the Unreal repository's folder. A layout's buildings get level ground: the footprint from the mesh list's bounds, the margin round it, blended out. A ground mask (8-bit, 4081 x 4081, first row north) is painted: 255 the paved layer and no growth, 128 and more no trees and no scatter. A file that is missing is skipped and the build says so.",
+  "dawnglade": {
+   "layout": "Tools/Village/dawnglade_layout.json",
+   "meshes": "SourceArt/Village/export/manifest.json",
+   "groups": [
+    "Houses",
+    "Buildings",
+    "Mills"
+   ],
+   "margin_m": 2.5,
+   "blend_m": 7.0,
+   "skip": [],
+   "bare_under_about": "Placements of the layout whose own floor is the ground: the layer that grows nothing is painted under them (the plot's Dirt still grows a share of the grass, which stood through the forge yard's flags on 20 Nov 2026). An id is the mesh's bounds where the placer puts them; {id, disc_m} is a round of that radius about the pivot.",
+   "bare_under": [
+    "smithy_yard",
+    "smithy_forecourt",
+    "stable",
+    {
+     "id": "oak_bastion",
+     "disc_m": 6.9
+    }
+   ],
+   "bare_layer": "RoadDirt",
+   "bare_grow_m": 0.5,
+   "yards_about": "Level the ground under each stable and its yard.",
+   "yard_reach_m": 7.0,
+   "yard_not": [
+    "StreamBridge",
+    "SquarePaving",
+    "RiftwayGate",
+    "ValleyGate",
+    "GreatFall",
+    "OakLanding",
+    "LampPost",
+    "SignPost",
+    "SignArrow",
+    "Lantern",
+    "Banner",
+    "CobblePath",
+    "WheelRuts"
+   ],
+   "yards": {
+    "stable": {
+     "with": [
+      "paddock_*",
+      "trough_stable",
+      "hay_stable_*",
+      "goods_sacks_stable",
+      "handcart_stable",
+      "rail_stable",
+      "stable_yard_*"
+     ],
+     "level": "yard",
+     "grow_m": 2.0,
+     "blend_m": 12.0,
+     "note": "Oswin's stable and its paddock on one level: before, the stable stood level on a rise and its paddock fell 2.5 m to the south-west"
+    },
+    "water_mill": {
+     "with": [
+      "mill_yard_*"
+     ],
+     "also_cm": [
+      [
+       -142490.0,
+       41995.0
+      ],
+      [
+       -141515.0,
+       43390.0
+      ],
+      [
+       -140745.0,
+       42480.0
+      ]
+     ],
+     "level": 14.3,
+     "grow_m": 1.5,
+     "blend_m": 9.0,
+     "note": "the Old Wheel's yard on the land side and before its door, a bank's height over the stream: the stream's bed is pinned at 13.3 m here and takes 1.15 m under the ground along its line, so its water lies near 13.7 m and the wheel (scaled 1.18, lowest point 0.95 m under the mill's pivot) dips into it"
+    }
+   }
+  },
+  "highcrown": {
+   "ground_mask": "Tools/Highcrown/highcrown_ground_mask.png",
+   "paved_layer": "RoadDirt"
+  },
+  "land": {
+   "layout": "Tools/Land/land1_layout.json",
+   "meshes": "SourceArt/Village/export/manifest.json",
+   "groups": [
+    "building",
+    "tower",
+    "mill"
+   ],
+   "margin_m": 2.5,
+   "blend_m": 7.0,
+   "skip": [],
+   "yard_reach_m": 7.0,
+   "yard_not_groups": [
+    "sheet",
+    "tree",
+    "cloth"
+   ],
+   "yard_not": [
+    "LampPost",
+    "Banner",
+    "Hedge"
+   ],
+   "note": "light-004: the hamlets, farmsteads, mills and towers of the land round Highcrown (Tools/Land) get level ground like Dawnglade's houses. Their layout lists \"pieces\" with footprints of their own; after a terrain build ue_place_land.py stands them on the new ground."
+  },
+  "hamlets": {
+   "layout": "Tools/Hamlets/hamlets_layout.json",
+   "meshes": "SourceArt/Village/export/manifest.json",
+   "groups": [
+    "building",
+    "tower",
+    "mill"
+   ],
+   "margin_m": 2.5,
+   "blend_m": 7.0,
+   "skip": [],
+   "yard_reach_m": 7.0,
+   "yard_not_groups": [
+    "sheet",
+    "tree",
+    "cloth",
+    "bridge"
+   ],
+   "yard_not": [
+    "LampPost",
+    "Banner",
+    "Hedge",
+    "RopeBridge"
+   ],
+   "note": "villages-001 (4 Dec 2026): the three hamlets on the plan (Sheafton, Hewnwood, Fleecefold) get level ground under each building and its yard, as the land round Highcrown does (light-004). Their layout is written by Tools/Hamlets/make_hamlets.py; after a terrain build ue_place_land.py LAYOUT=Tools/Hamlets/hamlets_layout.json stands them on the new ground."
+  }
+ },
+ "standing_checks": [
+  "Content/BrokenSky/Data/npc_spots.json",
+  "Content/BrokenSky/Data/creatures.json",
+  "Content/BrokenSky/Data/places.json"
+ ],
+ "shelves": [
+  {
+   "name": "blue_roof_shelf",
+   "h_m": 177.3,
+   "blend_m": 8.0,
+   "cm": [
+    [
+     92873.0,
+     -38145.4
+    ],
+    [
+     95554.2,
+     -38756.9
+    ],
+    [
+     96154.6,
+     -36124.5
+    ],
+    [
+     93473.4,
+     -35513.0
+    ]
+   ],
+   "note": "level ground south of Gate Street for the Blue Roof and its terrace, at the street's own height where the house stands (asked by the city's lane); 88.5 to 116 m from the gate, 11 to 38 m south of the street's middle"
+  }
+ ],
+ "massing": {
+  "about": "Grey blocks for the Blender check renders only: not a design of the buildings.",
+  "highcrown": {
+   "wall_height_m": 26,
+   "wall_thickness_m": 7,
+   "spire": {
+    "px": [
+     1250,
+     325
+    ],
+    "cm": [
+     112500.0,
+     -43750.0
+    ],
+    "height_m": 250,
+    "base_radius_m": 30
+   },
+   "towers": [
+    {
+     "px": [
+      1123,
+      300
+     ],
+     "cm": [
+      80750.0,
+      -50000.0
+     ],
+     "height_m": 48,
+     "radius_m": 9
+    },
+    {
+     "px": [
+      1358,
+      272
+     ],
+     "cm": [
+      139500.0,
+      -57000.0
+     ],
+     "height_m": 48,
+     "radius_m": 9
+    },
+    {
+     "px": [
+      1381,
+      377
+     ],
+     "cm": [
+      145250.0,
+      -30750.0
+     ],
+     "height_m": 48,
+     "radius_m": 9
+    },
+    {
+     "px": [
+      1151,
+      401
+     ],
+     "cm": [
+      87750.0,
+      -24750.0
+     ],
+     "height_m": 48,
+     "radius_m": 9
+    },
+    {
+     "px": [
+      1131,
+      340
+     ],
+     "cm": [
+      82750.0,
+      -40000.0
+     ],
+     "height_m": 44,
+     "radius_m": 7
+    },
+    {
+     "px": [
+      1141,
+      362
+     ],
+     "cm": [
+      85250.0,
+      -34500.0
+     ],
+     "height_m": 44,
+     "radius_m": 7
+    },
+    {
+     "px": [
+      1200,
+      300
+     ],
+     "cm": [
+      100000.0,
+      -50000.0
+     ],
+     "height_m": 110,
+     "radius_m": 11
+    },
+    {
+     "px": [
+      1300,
+      300
+     ],
+     "cm": [
+      125000.0,
+      -50000.0
+     ],
+     "height_m": 120,
+     "radius_m": 11
+    },
+    {
+     "px": [
+      1225,
+      350
+     ],
+     "cm": [
+      106250.0,
+      -37500.0
+     ],
+     "height_m": 140,
+     "radius_m": 13
+    },
+    {
+     "px": [
+      1285,
+      345
+     ],
+     "cm": [
+      121250.0,
+      -38750.0
+     ],
+     "height_m": 130,
+     "radius_m": 12
+    },
+    {
+     "px": [
+      1170,
+      340
+     ],
+     "cm": [
+      92500.0,
+      -40000.0
+     ],
+     "height_m": 85,
+     "radius_m": 9
+    },
+    {
+     "px": [
+      1335,
+      335
+     ],
+     "cm": [
+      133750.0,
+      -41250.0
+     ],
+     "height_m": 90,
+     "radius_m": 9
+    }
+   ],
+   "keep": {
+    "px": [
+     1250,
+     325
+    ],
+    "cm": [
+     112500.0,
+     -43750.0
+    ],
+    "height_m": 70,
+    "radius_m": 75
+   }
+  },
+  "bridge": {
+   "deck_thickness_m": 4,
+   "pylon_height_m": 26
+  },
+  "watchtower": {
+   "height_m": 22,
+   "radius_m": 5.5
+  },
+  "windmill": {
+   "height_m": 15,
+   "radius_m": 4.5
+  },
+  "houses": [
+   {
+    "px": [
+     215,
+     690
+    ],
+    "cm": [
+     -146250.0,
+     47500.0
+    ]
+   },
+   {
+    "px": [
+     200,
+     712
+    ],
+    "cm": [
+     -150000.0,
+     53000.0
+    ]
+   },
+   {
+    "px": [
+     228,
+     738
+    ],
+    "cm": [
+     -143000.0,
+     59500.0
+    ]
+   },
+   {
+    "px": [
+     270,
+     684
+    ],
+    "cm": [
+     -132500.0,
+     46000.0
+    ]
+   },
+   {
+    "px": [
+     258,
+     745
+    ],
+    "cm": [
+     -135500.0,
+     61250.0
+    ]
+   },
+   {
+    "px": [
+     232,
+     688
+    ],
+    "cm": [
+     -142000.0,
+     47000.0
+    ]
+   },
+   {
+    "px": [
+     222,
+     716
+    ],
+    "cm": [
+     -144500.0,
+     54000.0
+    ]
+   },
+   {
+    "px": [
+     246,
+     688
+    ],
+    "cm": [
+     -138500.0,
+     47000.0
+    ]
+   },
+   {
+    "px": [
+     238,
+     730
+    ],
+    "cm": [
+     -140500.0,
+     57500.0
+    ]
+   },
+   {
+    "px": [
+     270,
+     732
+    ],
+    "cm": [
+     -132500.0,
+     58000.0
+    ]
+   },
+   {
+    "px": [
+     286,
+     722
+    ],
+    "cm": [
+     -128500.0,
+     55500.0
+    ]
+   },
+   {
+    "px": [
+     292,
+     694
+    ],
+    "cm": [
+     -127000.0,
+     48500.0
+    ]
+   },
+   {
+    "px": [
+     208,
+     735
+    ],
+    "cm": [
+     -148000.0,
+     58750.0
+    ]
+   },
+   {
+    "px": [
+     262,
+     664
+    ],
+    "cm": [
+     -134500.0,
+     41000.0
+    ]
+   }
+  ]
+ }
+}

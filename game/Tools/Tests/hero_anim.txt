@@ -1,0 +1,29 @@
+1.0 BSWhere
+3.0 shot hero_anim_01_idle
+3.2 BSDrive 0.27 0 0 3.5
+5.0 shot hero_anim_02_walk
+5.6 shot hero_anim_03_walk
+6.7 BSWhere
+7.2 BSDrive 1 0 0 3.5
+8.6 shot hero_anim_04_run
+9.1 shot hero_anim_05_run
+10.6 BSWhere
+11.2 BSDrive -1 0 0 2.5
+12.6 shot hero_anim_06_backwards
+13.5 BSWhere
+14.2 BSDrive 0 1 0 2.5
+15.6 shot hero_anim_07_strafe_right
+17.2 BSDrive 0 -1 0 2.5
+18.6 shot hero_anim_08_strafe_left
+20.2 BSDrive 1 0 0.5 3.5
+22.0 shot hero_anim_09_run_turning
+23.2 BSWhere
+24.5 BSJump
+24.85 shot hero_anim_10_jump
+26.0 BSDrive 1 0 0 2.5
+27.0 BSJump
+27.4 shot hero_anim_11_running_jump
+28.6 BSWhere
+30.0 BSDrive 0 0 1 2.5
+31.2 shot hero_anim_12_turning_on_the_spot
+33.5 quit

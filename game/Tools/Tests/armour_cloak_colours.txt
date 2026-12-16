@@ -1,0 +1,75 @@
+# Then: python Tools/Heroes/make_points_test.py --cloaks --check, and --cloaks --sheets
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+1.00 BSTeleport -3000 -3000 100 180
+1.20 BSBody human m
+# ---- the ten cloaks, on the human man in the plainest set, the sun on his back
+3.00 BSBody human m
+3.30 BSTeleport -3000 -3000 100 0
+3.40 BSWorn it_fieldhands_shirt 1
+3.45 BSWorn it_fieldhands_gloves 1
+3.50 BSWorn it_fieldhands_trousers 1
+3.55 BSWorn it_fieldhands_boots 1
+3.60 BSGear unarmed 0
+3.65 BSWorn it_roadwardens_cloak 1
+3.70 BSSwayCam 180 350 112 98
+5.50 BSWornStatus
+5.55 shot armour_points_cloak_01_back
+5.70 BSSwayCam 120 350 112 98
+6.40 shot armour_points_cloak_01_side
+6.55 BSWorn it_dawnglade_cloak 1
+6.60 BSSwayCam 180 350 112 98
+8.40 BSWornStatus
+8.45 shot armour_points_cloak_02_back
+8.60 BSSwayCam 120 350 112 98
+9.30 shot armour_points_cloak_02_side
+9.45 BSWorn it_madder_cloak 1
+9.50 BSSwayCam 180 350 112 98
+11.30 BSWornStatus
+11.35 shot armour_points_cloak_03_back
+11.50 BSSwayCam 120 350 112 98
+12.20 shot armour_points_cloak_03_side
+12.35 BSWorn it_ochre_cloak 1
+12.40 BSSwayCam 180 350 112 98
+14.20 BSWornStatus
+14.25 shot armour_points_cloak_04_back
+14.40 BSSwayCam 120 350 112 98
+15.10 shot armour_points_cloak_04_side
+15.25 BSWorn it_ashgrey_cloak 1
+15.30 BSSwayCam 180 350 112 98
+17.10 BSWornStatus
+17.15 shot armour_points_cloak_05_back
+17.30 BSSwayCam 120 350 112 98
+18.00 shot armour_points_cloak_05_side
+18.15 BSWorn it_walnut_cloak 1
+18.20 BSSwayCam 180 350 112 98
+20.00 BSWornStatus
+20.05 shot armour_points_cloak_06_back
+20.20 BSSwayCam 120 350 112 98
+20.90 shot armour_points_cloak_06_side
+21.05 BSWorn it_heather_cloak 1
+21.10 BSSwayCam 180 350 112 98
+22.90 BSWornStatus
+22.95 shot armour_points_cloak_07_back
+23.10 BSSwayCam 120 350 112 98
+23.80 shot armour_points_cloak_07_side
+23.95 BSWorn it_charcoal_cloak 1
+24.00 BSSwayCam 180 350 112 98
+25.80 BSWornStatus
+25.85 shot armour_points_cloak_08_back
+26.00 BSSwayCam 120 350 112 98
+26.70 shot armour_points_cloak_08_side
+26.85 BSWorn it_crownwater_cloak 1
+26.90 BSSwayCam 180 350 112 98
+28.70 BSWornStatus
+28.75 shot armour_points_cloak_09_back
+28.90 BSSwayCam 120 350 112 98
+29.60 shot armour_points_cloak_09_side
+29.75 BSWorn it_rimside_cloak 1
+29.80 BSSwayCam 180 350 112 98
+31.60 BSWornStatus
+31.65 shot armour_points_cloak_10_back
+31.80 BSSwayCam 120 350 112 98
+32.50 shot armour_points_cloak_10_side
+33.25 BSSwayCam 0 0 0 0
+33.65 quit

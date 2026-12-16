@@ -1,0 +1,97 @@
+0.5 BSCamFollow 0
+0.6 BSCamProbe 1 1200
+
+# 1. yard_fence: Dawnglade's yard fence (fence_yard_00 to 04, SM_Dawnglade_Fence, 313 x 19 x 160 cm each, along y 58250): he runs west 2 m outside it, the camera 6 m out on the yard's side, a little under his head (level with it the arm goes over the rails). The terrain there is at 1003 cm.
+8.00 BSTeleport -145450 58050 1155 180.0
+8.30 BSLook -90.0 8.0
+9.60 BSCamMark
+9.70 BSDrive 1 0 0 2.0
+10.80 shot camdress_01_yard_fence
+12.60 BSCamExpect arm_out_under 1300
+12.60 BSCamExpect arm_pull_under 1
+12.60 BSCamExpect arm_passed_over 3
+12.60 BSCamExpect arm_pull_over 0
+
+# 2. market_stalls: Market Row's stalls (stall_open_2, Ossenka's, Alder Cobb's: counters, posts and awnings): he walks the row on the square's side, the camera beyond the stalls. The terrain there is at 1215 cm.
+13.10 BSTeleport -135950 52800 1367 132.0
+13.40 BSLook -144.0 -8.0
+14.70 BSCamMark
+14.80 BSDrive 1 0 0 2.4
+16.12 shot camdress_02_market_stalls
+18.10 BSCamExpect arm_out_under 1300
+18.10 BSCamExpect arm_pull_over 0
+
+# 3. market_stalls_low: the same walk, the camera under his head, so that the arm goes through the counters (lower than his head: they do not pull). The terrain there is at 1215 cm.
+18.60 BSTeleport -135950 52800 1367 132.0
+18.90 BSLook -144.0 10.0
+20.20 BSCamMark
+20.30 BSDrive 1 0 0 2.4
+23.60 BSCamExpect arm_out_under 1300
+23.60 BSCamExpect arm_pull_over 0
+
+# 4. watch_stair: Kestrel Watch's stair (SM_Watchtower_Stair, 69 hulls; the layout's "tower" nodes): he runs up its second flight, the camera behind and above him; what he stands on always pulls, so the camera stays on his side of the steps. The floor there is at 6628 cm.
+24.10 BSTeleport 1904 22901 6780 50.4
+24.40 BSLook 50.4 -15.0
+25.70 BSCamMark
+25.80 BSDrive 1 0 0 0.6
+26.10 shot camdress_04_watch_stair
+27.25 BSCamExpect arm_out_under 1300
+27.25 BSCamExpect arm_pull_over 0
+
+27.75 BSCamProbe 0 0
+
+# 5. yard_fence_rule_off: the yard fence once more with the rule off (BSCamProbe 0 0, the engine's own arm): the fence pulls the camera in and lets it jump out. The terrain there is at 1003 cm.
+27.95 BSTeleport -145450 58050 1155 180.0
+28.25 BSLook -90.0 8.0
+29.55 BSCamMark
+29.65 BSDrive 1 0 0 2.0
+30.75 shot camdress_05_yard_fence_rule_off
+32.55 BSCamExpect arm_pull_over 150
+32.55 BSCamExpect arm_pull_over 0
+33.05 BSCamProbe 1 1200
+
+# 6. yard_fence_ridden: the same fence from the horse, the camera a little under his head so that the arm goes through the rails. The terrain there is at 1003 cm.
+33.35 BSTeleport -145450 58050 1155 180.0
+33.65 BSLook -90.0 10.0
+34.25 BSMount
+36.25 BSCamMark
+36.35 BSDrive 1 0 0 1.4
+37.12 shot camdress_06_yard_fence_ridden
+38.65 BSCamExpect arm_out_under 1300
+38.65 BSCamExpect arm_pull_under 1
+38.65 BSCamExpect arm_passed_over 1
+38.65 BSCamExpect arm_pull_over 0
+38.75 BSDismount
+
+# 7. riftway_gate: the Riftway gate's arch (SM_Dawnglade_RiftwayGate, two stone posts and a lantern arch): he rides through it, the camera behind him. The terrain there is at 1220 cm.
+40.35 BSTeleport -124876 50629 1372 -13.1
+40.65 BSLook -13.1 -12.0
+41.25 BSMount
+43.25 BSCamMark
+43.35 BSDrive 1 0 0 1.8
+44.34 shot camdress_07_riftway_gate
+46.05 BSCamExpect arm_out_under 1300
+46.05 BSCamExpect arm_pull_over 0
+46.15 BSDismount
+
+# 8. wood_slope_right: Lantern Wood, the foot of the Skysteps' climb, a slope of 12 to 18 degrees: he rides up between the trunks, the camera at his right. The terrain there is at 5000 cm.
+47.75 BSTeleport 38400 -7300 5152 -73.0
+48.05 BSLook -163.0 -6.0
+48.65 BSMount
+50.65 BSCamMark
+50.75 BSDrive 1 0 0 2.4
+52.07 shot camdress_08_wood_slope_right
+54.05 BSCamExpect arm_out_under 1300
+54.05 BSCamExpect arm_pull_over 0
+54.15 BSDismount
+
+# 9. wood_slope_left: the same ride, the camera at his left (the hill's side). The terrain there is at 5000 cm.
+55.75 BSTeleport 38400 -7300 5152 -73.0
+56.05 BSLook 17.0 -6.0
+56.65 BSMount
+58.65 BSCamMark
+58.75 BSDrive 1 0 0 2.4
+62.05 BSCamExpect arm_out_under 1300
+62.05 BSCamExpect arm_pull_over 0
+62.15 BSDismount
+64.25 quit

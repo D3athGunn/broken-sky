@@ -1,0 +1,20 @@
+# The tour's stop 8 (a boss) when Foreman Brugga is never made (fx-tour-stop8-001, 11 Dec 2026): every creature and
+# camp is taken away first (BSCombatClear), then the stop is set up as devtools_tour does. 9.8 s after the click,
+# 'none' must say yes (none of her kind alive or lying dead within 40 m), and the tour's own 'or_beaten' must say NO:
+# this test is meant to end with that one error line, "BSDevExpect creature cr_foreman_brugga 40 or_beaten: NO".
+# Run (PowerShell): python Tools/run_batch.py --name stop8_unmade --test devtools_stop8_unmade --zone --timeout 400 --keep "BSDevExpect|Foreman Brugga|rror"
+0.5 BSCombatLog 1
+5.00 BSCombatClear
+6.00 BSDevPanel Story
+6.80 BSDevClick 08
+16.00 BSDevExpect idle
+16.10 BSDevExpect panel 0
+16.20 BSDevExpect at brugga 5
+16.30 BSDevExpect party 2
+16.55 BSDevExpect creature cr_foreman_brugga 40 none
+16.60 BSDevExpect creature cr_foreman_brugga 40 or_beaten
+16.70 BSCombatStatus
+16.80 BSWhere
+17.00 shot devtools_stop8_unmade
+17.50 BSDevExpect total 6
+18.00 quit

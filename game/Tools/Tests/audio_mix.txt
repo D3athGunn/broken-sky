@@ -1,0 +1,55 @@
+# Sound, the mix and the interface's call: every interface sound by name, the class volumes, a mute that is silent.
+# About 22 seconds on L_Dev. Run it with sound, then measure the three recordings:
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_mix.txt -Sound
+#   python Tools/Audio/measure_wav.py Saved/Audio/audio_mix_ui.wav --expect-sound
+#   python Tools/Audio/measure_wav.py Saved/Audio/audio_mix_muted.wav --expect-window 0.4 3.4 -120 -80
+#   python Tools/Audio/measure_wav.py Saved/Audio/audio_mix_half.wav --expect-sound
+# (the muted one is checked from 0.4 s on: the mute fades over 0.3 s, and on a loaded machine the recording can begin inside that fade)
+# audio_mix_half holds the same sound twice: at the slider's 1.0, then at 0.25 (12 dB lower).
+# Without -Sound the counters still pass and the recordings are skipped with a warning.
+# The air and the music are muted here: these recordings hold steps, hooves and interface sounds alone.
+0.9 BSAudioMute music 1
+0.9 BSAudioMute ambience 1
+1.0 BSAudioReset
+1.1 BSAudioStatus
+1.5 BSAudioRecord 8
+2.0 BSAudioUI click
+2.5 BSAudioUI hover
+3.0 BSAudioUI window_open
+3.5 BSAudioUI window_close
+4.0 BSAudioUI quest_accepted
+5.0 BSAudioUI quest_done
+6.0 BSAudioUI level_up
+7.0 BSAudioUI error
+7.5 BSAudioUI coins
+8.0 BSAudioUI chat_tick
+8.5 BSAudioUI enter_world
+10.0 BSAudioRecordStop audio_mix_ui
+10.1 BSAudioExpect player.ui 11 11
+10.1 BSAudioExpect out.unknown 0 0
+10.1 BSAudioExpect out.missing 0 0
+# Muted: the same sounds are asked for and counted, and the recording must be silent.
+10.5 BSAudioMute interface 1
+10.5 BSAudioMute effects 1
+10.6 BSAudioStatus
+11.0 BSAudioRecord 4
+11.5 BSAudioUI quest_done
+12.0 BSAudioPlay hero.land
+12.5 BSAudioPlay mount.whinny
+14.5 BSAudioRecordStop audio_mix_muted
+14.6 BSAudioMute interface 0
+14.6 BSAudioMute effects 0
+# The slider: the same sound at 1.0 and at 0.25.
+15.0 BSAudioRecord 5
+15.5 BSAudioUI quest_done
+17.0 BSAudioVolume interface 0.25
+17.5 BSAudioUI quest_done
+19.5 BSAudioRecordStop audio_mix_half
+19.6 BSAudioVolume interface 1
+19.7 BSAudioExpect player.ui 14 14
+# A name nobody knows is an error line of its own kind; it is not asked for here. An event that is muted in the
+# settings (mount.snort) is counted and not played.
+20.0 BSAudioPlay mount.snort
+20.5 BSAudioExpect out.muted.mount.snort 1 1
+20.6 BSAudioStatus
+21.5 quit

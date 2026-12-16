@@ -1,0 +1,266 @@
+# board-001: every quest's giver, the people and things of its steps and the one who takes it in, each looked at from
+# 48 m on the zone when it should be marked: a body, the marker over the head and the map's (and minimap's) mark.
+# Written by Tools/Quests/make_marker_test.py: do not edit by hand. TEST COMMANDS a player does not have: the hero put
+# 48 m from a person (BSNpcGoto), a quest's state set (BSQuestReset, BSQuestDone, BSQuestStart, BSQuestCount,
+# BSQuestFinish). What to keep: BSQuestExpectPersonMark, BSQuestExpectThingMark. About 301 seconds of game time.
+# Run: python Tools/run_batch.py --name markers --test board_markers --zone --timeout 1200 --keep "BSQuestExpectPersonMark|BSQuestExpectThingMark" --last 200
+1.0 BSUIScale 1.0
+1.2 BSQuestLog 0
+1.4 BSAIOnline 0
+1.6 BSCombatClass cl_knight
+# ---- q_the_reeves_welcome
+1.8 BSQuestReset
+2.0 BSCombatLevel 1
+2.2 BSNpcGoto npc_hegga 4800
+5.7 BSQuestExpectPersonMark npc_hegga available
+5.9 BSQuestStart q_the_reeves_welcome
+6.4 BSNpcGoto npc_maera 4800
+9.9 BSQuestExpectPersonMark npc_maera any
+10.1 BSQuestFinish q_the_reeves_welcome
+10.6 BSNpcGoto npc_maera 4800
+14.1 BSQuestExpectPersonMark npc_maera turnin
+# ---- q_know_your_neighbours
+14.3 BSQuestReset
+14.5 BSQuestDone q_the_reeves_welcome
+14.7 BSCombatLevel 1
+14.9 BSNpcGoto npc_maera 4800
+18.4 BSQuestExpectPersonMark npc_maera available
+18.6 BSQuestStart q_know_your_neighbours
+19.1 BSNpcGoto npc_hobrek 4800
+22.6 BSQuestExpectPersonMark npc_hobrek step
+22.8 BSNpcGoto npc_ossenka 4800
+26.3 BSQuestExpectPersonMark npc_ossenka step
+26.5 BSNpcGoto npc_yrvane 4800
+30.0 BSQuestExpectPersonMark npc_yrvane step
+30.2 BSNpcGoto npc_maera 4800
+33.7 BSQuestExpectPersonMark npc_maera inactive
+33.9 BSQuestFinish q_know_your_neighbours
+34.4 BSNpcGoto npc_maera 4800
+37.9 BSQuestExpectPersonMark npc_maera turnin
+# ---- q_furrows_and_tusks
+38.1 BSQuestReset
+38.3 BSQuestDone q_the_reeves_welcome
+38.5 BSCombatLevel 1
+38.7 BSNpcGoto npc_hesta 4800
+42.2 BSQuestExpectPersonMark npc_hesta available
+42.4 BSQuestStart q_furrows_and_tusks
+42.9 BSNpcGoto npc_hesta 4800
+46.4 BSQuestExpectPersonMark npc_hesta inactive
+46.6 BSQuestFinish q_furrows_and_tusks
+47.1 BSNpcGoto npc_hesta 4800
+50.6 BSQuestExpectPersonMark npc_hesta turnin
+# ---- q_what_the_sky_dropped
+50.8 BSQuestReset
+51.0 BSQuestDone q_the_reeves_welcome
+51.2 BSCombatLevel 2
+51.4 BSNpcGoto npc_kazrith 4800
+54.9 BSQuestExpectPersonMark npc_kazrith available
+55.1 BSQuestStart q_what_the_sky_dropped
+55.6 BSQuestGoto ob_sky_shard 1 4800
+59.1 BSQuestExpectThingMark ob_sky_shard
+59.3 BSNpcGoto npc_kazrith 4800
+62.8 BSQuestExpectPersonMark npc_kazrith inactive
+63.0 BSQuestFinish q_what_the_sky_dropped
+63.5 BSNpcGoto npc_kazrith 4800
+67.0 BSQuestExpectPersonMark npc_kazrith turnin
+# ---- q_supper_round
+67.2 BSQuestReset
+67.4 BSQuestDone q_know_your_neighbours
+67.6 BSCombatLevel 1
+67.8 BSNpcGoto npc_wenna 4800
+71.3 BSQuestExpectPersonMark npc_wenna available
+71.5 BSQuestStart q_supper_round
+72.0 BSNpcGoto npc_tobin 4800
+75.5 BSQuestExpectPersonMark npc_tobin step
+75.7 BSNpcGoto npc_dursh 4800
+79.2 BSQuestExpectPersonMark npc_dursh step
+79.4 BSNpcGoto npc_oswin 4800
+82.9 BSQuestExpectPersonMark npc_oswin inactive
+83.1 BSQuestCount q_supper_round o1 1
+83.3 BSQuestCount q_supper_round o2 1
+83.8 BSNpcGoto npc_oswin 4800
+87.3 BSQuestExpectPersonMark npc_oswin any
+87.5 BSQuestFinish q_supper_round
+88.0 BSNpcGoto npc_oswin 4800
+91.5 BSQuestExpectPersonMark npc_oswin turnin
+# ---- q_the_sixth_chair
+91.7 BSQuestReset
+91.9 BSQuestDone q_the_reeves_welcome
+92.1 BSCombatLevel 1
+92.3 BSNpcGoto npc_hobrek 4800
+95.8 BSQuestExpectPersonMark npc_hobrek available
+96.0 BSQuestStart q_the_sixth_chair
+96.5 BSQuestGoto ob_sixth_chair 1 4800
+100.0 BSQuestExpectThingMark ob_sixth_chair
+100.2 BSNpcGoto npc_hobrek 4800
+103.7 BSQuestExpectPersonMark npc_hobrek inactive
+103.9 BSQuestCount q_the_sixth_chair o1 1
+104.4 BSQuestFinish q_the_sixth_chair
+104.9 BSNpcGoto npc_hobrek 4800
+108.4 BSQuestExpectPersonMark npc_hobrek turnin
+# ---- q_home_before_dark
+108.6 BSQuestReset
+108.8 BSQuestDone q_the_reeves_welcome
+109.0 BSCombatLevel 2
+109.2 BSNpcGoto npc_uumek 4800
+112.7 BSQuestExpectPersonMark npc_uumek available
+112.9 BSQuestStart q_home_before_dark
+113.4 BSNpcGoto npc_uumek 4800
+116.9 BSQuestExpectPersonMark npc_uumek inactive
+117.1 BSQuestCount q_home_before_dark o1 1
+117.6 BSQuestFinish q_home_before_dark
+118.1 BSNpcGoto npc_uumek 4800
+121.6 BSQuestExpectPersonMark npc_uumek turnin
+# ---- q_a_banner_to_stand_under
+121.8 BSQuestReset
+122.0 BSQuestDone q_the_reeves_welcome
+122.2 BSCombatLevel 1
+122.4 BSNpcGoto npc_yrvane 4800
+125.9 BSQuestExpectPersonMark npc_yrvane available
+126.1 BSQuestStart q_a_banner_to_stand_under
+126.6 BSQuestGoto ob_guild_ledger 1 4800
+130.1 BSQuestExpectThingMark ob_guild_ledger
+130.3 BSNpcGoto npc_yrvane 4800
+133.8 BSQuestExpectPersonMark npc_yrvane inactive
+134.0 BSQuestFinish q_a_banner_to_stand_under
+134.5 BSNpcGoto npc_yrvane 4800
+138.0 BSQuestExpectPersonMark npc_yrvane turnin
+# ---- q_a_mount_of_your_own
+138.2 BSQuestReset
+138.4 BSQuestDone q_supper_round
+138.6 BSCombatLevel 3
+138.8 BSNpcGoto npc_oswin 4800
+142.3 BSQuestExpectPersonMark npc_oswin available
+142.5 BSQuestStart q_a_mount_of_your_own
+143.0 BSQuestGoto ob_sweetgrass 1 4800
+146.5 BSQuestExpectThingMark ob_sweetgrass
+146.7 BSNpcGoto npc_oswin 4800
+150.2 BSQuestExpectPersonMark npc_oswin inactive
+150.4 BSQuestCount q_a_mount_of_your_own o1 4
+150.9 BSQuestGoto ob_paddock_gate 1 4800
+154.4 BSQuestExpectThingMark ob_paddock_gate
+154.6 BSQuestCount q_a_mount_of_your_own o2 1
+155.1 BSQuestGoto ob_ride_post 1 4800
+158.6 BSQuestExpectThingMark ob_ride_post
+158.8 BSQuestCount q_a_mount_of_your_own o3 5
+159.0 BSQuestGoto ob_lap_finish 1 4800
+162.5 BSQuestExpectThingMark ob_lap_finish
+162.7 BSQuestFinish q_a_mount_of_your_own
+163.2 BSNpcGoto npc_oswin 4800
+166.7 BSQuestExpectPersonMark npc_oswin turnin
+# ---- q_word_for_highcrown
+166.9 BSQuestReset
+167.1 BSQuestDone q_know_your_neighbours
+167.3 BSQuestDone q_a_mount_of_your_own
+167.5 BSCombatLevel 4
+167.7 BSNpcGoto npc_maera 4800
+171.2 BSQuestExpectPersonMark npc_maera available
+171.4 BSQuestStart q_word_for_highcrown
+171.9 BSNpcGoto npc_corin 4800
+175.4 BSQuestExpectPersonMark npc_corin step
+175.6 BSNpcGoto npc_vaenor 4800
+179.1 BSQuestExpectPersonMark npc_vaenor inactive
+179.3 BSQuestCount q_word_for_highcrown o1 1
+179.8 BSNpcGoto npc_vaenor 4800
+183.3 BSQuestExpectPersonMark npc_vaenor any
+183.5 BSQuestFinish q_word_for_highcrown
+184.0 BSNpcGoto npc_vaenor 4800
+187.5 BSQuestExpectPersonMark npc_vaenor turnin
+# ---- q_thin_the_rim
+187.7 BSQuestReset
+187.9 BSCombatLevel 4
+188.1 BSNpcGoto npc_rugan 4800
+191.6 BSQuestExpectPersonMark npc_rugan available
+191.8 BSQuestStart q_thin_the_rim
+192.3 BSNpcGoto npc_rugan 4800
+195.8 BSQuestExpectPersonMark npc_rugan inactive
+196.0 BSQuestFinish q_thin_the_rim
+196.5 BSNpcGoto npc_rugan 4800
+200.0 BSQuestExpectPersonMark npc_rugan turnin
+# ---- q_the_long_look
+200.2 BSQuestReset
+200.4 BSQuestDone q_a_mount_of_your_own
+200.6 BSCombatLevel 4
+200.8 BSNpcGoto npc_ysren 4800
+204.3 BSQuestExpectPersonMark npc_ysren available
+204.5 BSQuestStart q_the_long_look
+205.0 BSNpcGoto npc_ilyra 4800
+208.5 BSQuestExpectPersonMark npc_ilyra any
+208.7 BSQuestCount q_the_long_look o1 1
+209.2 BSQuestGoto ob_spyglass 1 4800
+212.7 BSQuestExpectThingMark ob_spyglass
+212.9 BSQuestFinish q_the_long_look
+213.4 BSNpcGoto npc_ilyra 4800
+216.9 BSQuestExpectPersonMark npc_ilyra turnin
+# ---- q_the_dark_beacon
+217.1 BSQuestReset
+217.3 BSCombatLevel 6
+217.5 BSNpcGoto npc_corin 4800
+221.0 BSQuestExpectPersonMark npc_corin available
+221.2 BSQuestStart q_the_dark_beacon
+221.7 BSNpcGoto npc_corin 4800
+225.2 BSQuestExpectPersonMark npc_corin inactive
+225.4 BSQuestCount q_the_dark_beacon o1 6
+225.6 BSQuestCount q_the_dark_beacon o2 1
+226.1 BSQuestGoto ob_beacon_brazier 1 4800
+229.6 BSQuestExpectThingMark ob_beacon_brazier
+229.8 BSQuestFinish q_the_dark_beacon
+230.3 BSNpcGoto npc_corin 4800
+233.8 BSQuestExpectPersonMark npc_corin turnin
+# ---- q_lamps_on_the_skysteps
+234.0 BSQuestReset
+234.2 BSCombatLevel 6
+234.4 BSNpcGoto npc_wystan 4800
+237.9 BSQuestExpectPersonMark npc_wystan available
+238.1 BSQuestStart q_lamps_on_the_skysteps
+238.6 BSQuestGoto ob_skysteps_lamp 1 4800
+242.1 BSQuestExpectThingMark ob_skysteps_lamp
+242.3 BSNpcGoto npc_eloren 4800
+245.8 BSQuestExpectPersonMark npc_eloren inactive
+246.0 BSQuestCount q_lamps_on_the_skysteps o1 6
+246.5 BSNpcGoto npc_eloren 4800
+250.0 BSQuestExpectPersonMark npc_eloren any
+250.2 BSQuestFinish q_lamps_on_the_skysteps
+250.7 BSNpcGoto npc_eloren 4800
+254.2 BSQuestExpectPersonMark npc_eloren turnin
+# ---- q_first_wind
+254.4 BSQuestReset
+254.6 BSQuestDone q_word_for_highcrown
+254.8 BSCombatLevel 7
+255.0 BSNpcGoto npc_saelis 4800
+258.5 BSQuestExpectPersonMark npc_saelis available
+258.7 BSQuestStart q_first_wind
+259.2 BSNpcGoto npc_orimel 4800
+262.7 BSQuestExpectPersonMark npc_orimel step
+262.9 BSNpcGoto npc_saelis 4800
+266.4 BSQuestExpectPersonMark npc_saelis inactive
+266.6 BSQuestCount q_first_wind o1 1
+267.1 BSNpcGoto npc_saelis 4800
+270.6 BSQuestExpectPersonMark npc_saelis any
+270.8 BSQuestCount q_first_wind o2 1
+271.3 BSQuestExpectThingMark ob_glide_ring
+271.5 BSQuestFinish q_first_wind
+272.0 BSNpcGoto npc_saelis 4800
+275.5 BSQuestExpectPersonMark npc_saelis turnin
+# ---- q_the_glide_home
+275.7 BSQuestReset
+275.9 BSQuestDone q_first_wind
+276.1 BSCombatLevel 8
+276.3 BSNpcGoto npc_saelis 4800
+279.8 BSQuestExpectPersonMark npc_saelis available
+280.0 BSQuestStart q_the_glide_home
+280.5 BSQuestGoto ob_leap_mark 1 4800
+284.0 BSQuestExpectThingMark ob_leap_mark
+284.2 BSNpcGoto npc_maera 4800
+287.7 BSQuestExpectPersonMark npc_maera inactive
+287.9 BSQuestGoto ob_landing_ring 1 20000
+291.4 BSQuestCount q_the_glide_home o1 1
+291.9 BSQuestExpectThingMark ob_landing_ring
+292.1 BSQuestCount q_the_glide_home o2 1
+292.6 BSNpcGoto npc_maera 4800
+296.1 BSQuestExpectPersonMark npc_maera any
+296.3 BSQuestFinish q_the_glide_home
+296.8 BSNpcGoto npc_maera 4800
+300.3 BSQuestExpectPersonMark npc_maera turnin
+300.5 BSQuestReset
+301.0 quit

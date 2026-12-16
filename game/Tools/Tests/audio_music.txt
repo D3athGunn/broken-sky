@@ -1,0 +1,44 @@
+# Sound, the music director: a theme by place, its end, the silence after it, the next play, a slow fade when the
+# place changes, the new place's theme, and a place that changes back before the fade is over. About 36 s on L_Dev
+# (the hero's place there is the Riftway). The pauses are shortened for the test (2 to 3 s instead of 20 to 40).
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_music.txt -Sound
+#   python Tools/Audio/measure_wav.py Saved/Audio/audio_music.wav --expect-window 5 9.5 -60 -25 --expect-window 10.6 11.6 -120 -80 --expect-window 14 16 -60 -25 --expect-window 22 23 -120 -80 --expect-window 26.5 28 -55 -25
+# (music, the silence after the theme's end, music again, the silence after the fade, the next theme)
+# Ambience and effects are muted so the recording holds the music alone.
+1.0 BSAudioMute ambience 1
+1.0 BSAudioMute effects 1
+1.1 BSAudioMusicPauses 2 3
+1.2 BSAudioReset
+1.3 BSAudioRecord 34
+# the first theme starts 2 to 3 s after the pauses were set and is full 1.5 s later
+6.0 BSAudioExpectIs place.music riftway
+6.0 BSAudioExpectIs music.theme SW_MusicRiftway
+6.0 BSAudioExpectIs music.state playing
+6.0 BSAudioExpectGain music 1 1
+6.1 BSAudioStatus
+# to 4 s before its end: it ends on its own tail, then silence for 2 to 3 s, then it plays again
+6.5 BSAudioMusicSeek 4
+9.5 BSAudioExpectIs music.state playing
+11.0 BSAudioExpectIs music.state waiting
+11.0 BSAudioExpect music.ended 1 1
+14.5 BSAudioExpectIs music.state playing
+14.5 BSAudioExpect music.start.SW_MusicRiftway 2 2
+# the place changes under the theme: 6 s of fade, 2 to 3 s of silence, the new place's theme
+15.5 BSAudioMusicPlace highcrown
+16.0 BSAudioExpectIs music.state fading_out
+18.5 BSAudioExpectGain music 0.35 0.65
+22.0 BSAudioExpectIs music.state waiting
+22.0 BSAudioExpect music.faded_out 1 1
+25.5 BSAudioExpectIs music.theme SW_MusicHighcrown
+25.5 BSAudioExpectIs place.music highcrown
+# off the happy path: the place changes and changes back before the fade is over: the theme comes up again
+28.0 BSAudioMusicPlace title
+29.0 BSAudioExpectIs music.state fading_out
+29.1 BSAudioMusicPlace highcrown
+31.0 BSAudioExpectIs music.state playing
+31.0 BSAudioExpectIs music.theme SW_MusicHighcrown
+31.0 BSAudioExpect music.faded_out 1 1
+31.0 BSAudioExpect music.start 3 3
+33.0 BSAudioRecordStop audio_music
+33.5 BSAudioStatus
+35.0 quit

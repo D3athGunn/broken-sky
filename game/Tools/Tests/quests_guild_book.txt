@@ -1,0 +1,185 @@
+# The guild book's rules (task items-001, 3 Dec 2026; the rules are on the wiki page ai-players, "The guild book"):
+#   A. before A Banner to Stand Under nobody signs: the book opens, shows the guilds and says where the quest is; Join
+#      does nothing and the name's field and Found are not there. A recruiter's invitation answered by /accept is
+#      refused with the same words;
+#   B. Yrvane's greeting counts for Know Your Neighbours with her own line, and no book opens after it; asked again she
+#      offers her quest, and her window has the button "The guild book", which opens the book;
+#   C. the quest taken, a guild joined in the book: the step counts;
+#   D. Leave guild: the first click asks (the button says what the second does), the second leaves; the chat says so,
+#      the guild's count is one less, the wait shows in the book; after the wait another guild is joined;
+#   E. a switch, asked twice: out of one guild and into another in one step, and the wait begins again;
+#   F. the quest taken by a hero in a guild already: the step counts at once;
+#   G. Yrvane with no quest business: after her greeting the book opens, as a trader's wares do;
+#   H. an invitation on the road: /accept refused during the wait after a leave (the chat says why), taken after it.
+# What to keep: every BSGuildExpect (also "chat": the chat's newest line), BSGuildExpectMembers, BSUIExpect,
+# BSQuestExpect* "yes"; "BSGuildBookButton: ... its button clicked"; "a guild's invitation is refused".
+# TEST COMMANDS a player does not have: BSQuestGoto, BSNpcGoto (he is put near), BSQuestStart, BSQuestDone, BSQuestReset,
+# BSAIGuild (his guild emptied), BSGuildRejoinSeconds 8 (the wait is 60 s in play), BSGuildInvite (an invitation
+# whispered now), BSGuildBookButton (a click through Slate on the button her window draws). The book's clicks go
+# through Slate.
+# The book's buttons as shares of its window (620 px high): row 1 0.189, row 2 0.25, row 3 0.298, Join or Switch 0.747,
+# Leave guild 0.815, the name's field 0.37 0.83, Found 0.86 0.83, Close 0.93.
+# About 94 seconds of game time, 13 pictures (Saved/Tests/quests_guild_book_*.png).
+# Run (PowerShell): python Tools/run_batch.py --name guildbook --test quests_guild_book --zone --timeout 700 --keep "BSGuildExpect|BSGuildExpectMembers|BSUIExpect|BSQuestExpect|BSGuildBookButton|BSGuildInvite|refused by the guild book|the player joined|the player left"
+0.5 BSUIScale 1.0
+1.0 BSQuestLog 1
+1.0 BSNpcLog 1
+1.1 BSAISpawn 60
+1.2 BSGuildRejoinSeconds 8
+# A. Before the quest: no signature, and the book says where the quest is.
+1.5 BSAIGuild
+1.6 BSQuestReset
+1.8 BSQuestDone the_reeves_welcome
+2.0 BSQuestGoto ob_guild_ledger 1 80 166
+4.5 BSUIKey F
+5.5 BSUIExpect guild open
+5.6 BSUIExpect guildrows 10
+5.7 BSUIExpect heroguild none
+5.8 BSGuildExpect mayjoin no
+5.9 BSGuildExpect gate A_Banner_to_Stand_Under
+6.0 BSGuildExpect gate Yrvane
+6.1 BSGuildState
+6.3 BSUIClick guild 0.5 0.25
+6.8 BSUIExpect guildchosen Sixth_Chair_Regulars
+7.0 BSUIClick guild 0.5 0.747
+7.5 BSUIExpect heroguild none
+7.6 BSUIClick guild 0.37 0.83
+8.0 BSUIExpect guildfocus no
+8.4 shot quests_guild_book_01_refused_before_the_quest
+8.9 BSUIKey Escape
+9.4 BSUIExpect guild closed
+9.6 BSGuildInvite
+10.4 BSUISay "/accept guild"
+10.8 BSGuildExpect chat A_Banner_to_Stand_Under
+11.0 BSUIExpect heroguild none
+# B. Know Your Neighbours: Yrvane's greeting counts with her line, and no book opens after it.
+11.5 BSQuestStart know_your_neighbours
+11.8 BSNpcGoto yrvane 800
+14.0 BSNpcWalkTo yrvane 250
+17.3 BSNpcTalk yrvane
+18.3 BSQuestExpectCount know_your_neighbours o4 1
+18.4 BSQuestExpectStepSaid yrvane know_your_neighbours o4
+18.5 BSUIExpect guild closed
+18.6 BSUIExpect quest closed
+18.8 shot quests_guild_book_02_yrvane_greeted
+# Asked again she offers A Banner to Stand Under; her window has the guild book's button.
+19.4 BSNpcGoto yrvane 800
+21.6 BSNpcWalkTo yrvane 250
+24.9 BSNpcTalk yrvane
+25.9 BSUIExpect quest open
+26.0 BSQuestExpectSaid yrvane a_banner_to_stand_under offer
+26.3 shot quests_guild_book_03_her_window_with_the_book
+26.9 BSGuildBookButton
+27.4 BSUIExpect guild open
+27.5 BSUIExpect quest closed
+27.6 BSGuildExpect mayjoin no
+28.0 shot quests_guild_book_04_the_book_from_her_window
+28.5 BSUIKey Escape
+29.0 BSUIExpect guild closed
+# C. The quest taken from her, a guild joined: the step counts.
+29.5 BSNpcGoto yrvane 800
+31.7 BSNpcWalkTo yrvane 250
+35.0 BSNpcTalk yrvane
+36.0 BSQuestYes
+36.4 BSQuestExpect a_banner_to_stand_under active
+36.5 BSQuestExpectCount a_banner_to_stand_under o1 0
+36.8 BSQuestGoto ob_guild_ledger 1 80 166
+39.0 BSUITarget none
+39.3 BSUIKey F
+40.3 BSUIExpect guild open
+40.4 BSGuildExpect mayjoin yes
+40.5 BSGuildExpect gate none
+40.7 BSUIClick guild 0.5 0.25
+41.2 BSUIExpect guildchosen Sixth_Chair_Regulars
+41.4 BSUIClick guild 0.5 0.747
+42.0 BSUIExpect heroguild Sixth_Chair_Regulars
+42.1 BSQuestExpectCount a_banner_to_stand_under o1 1
+42.2 BSQuestExpect a_banner_to_stand_under ready
+42.3 BSGuildExpectMembers Sixth_Chair_Regulars 10
+42.6 shot quests_guild_book_05_joined
+# D. Leave guild: asked once, done the second time; the wait shows; after it, another guild.
+43.0 BSUIClick guild 0.5 0.815
+43.5 BSGuildExpect ask leave
+43.6 BSUIExpect heroguild Sixth_Chair_Regulars
+43.8 shot quests_guild_book_06_leave_asked
+44.4 BSUIClick guild 0.5 0.815
+45.0 BSUIExpect heroguild none
+45.1 BSGuildExpect ask none
+45.2 BSGuildExpect wait yes
+45.3 BSGuildExpect mayjoin no
+45.4 BSGuildExpect gate You_left_a_guild
+45.5 BSGuildExpectMembers Sixth_Chair_Regulars 9
+45.6 BSQuestExpect a_banner_to_stand_under ready
+45.7 BSGuildState
+46.0 shot quests_guild_book_07_left_and_the_wait
+46.4 BSUIClick guild 0.5 0.298
+46.8 BSUIClick guild 0.5 0.747
+47.3 BSUIExpect heroguild none
+54.5 BSGuildExpect wait no
+54.6 BSGuildExpect mayjoin yes
+54.8 BSUIClick guild 0.5 0.298
+55.3 BSUIExpect guildchosen Riftway_Riders
+55.5 BSUIClick guild 0.5 0.747
+56.1 BSUIExpect heroguild Riftway_Riders
+56.2 BSGuildExpectMembers Riftway_Riders 12
+56.5 shot quests_guild_book_08_after_the_wait_another_guild
+# E. A switch, asked twice: Riftway Riders to Five Hands in one step.
+57.0 BSUIClick guild 0.5 0.189
+57.5 BSUIExpect guildchosen Five_Hands
+57.7 BSUIClick guild 0.5 0.747
+58.2 BSGuildExpect ask switch
+58.3 BSUIExpect heroguild Riftway_Riders
+58.6 shot quests_guild_book_09_switch_asked
+59.2 BSUIClick guild 0.5 0.747
+59.8 BSUIExpect heroguild Five_Hands
+59.9 BSGuildExpect wait yes
+60.0 BSGuildExpectMembers Five_Hands 24
+60.1 BSGuildExpectMembers Riftway_Riders 11
+60.4 shot quests_guild_book_10_switched
+60.9 BSUIKey Escape
+61.4 BSUIExpect guild closed
+62.0 BSQuestReset
+62.2 BSQuestDone the_reeves_welcome
+62.4 BSUIExpect heroguild Five_Hands
+62.6 BSQuestStart a_banner_to_stand_under
+63.2 BSQuestExpectCount a_banner_to_stand_under o1 1
+63.3 BSQuestExpect a_banner_to_stand_under ready
+# G. Yrvane with nothing to give or take: after her greeting the book opens; he is a member, so it shows his guild.
+63.6 BSQuestDone a_banner_to_stand_under
+63.8 BSNpcGoto yrvane 800
+66.0 BSNpcWalkTo yrvane 250
+69.3 BSNpcTalk yrvane
+70.5 BSUIExpect quest closed
+70.6 BSUIExpect guild open
+70.7 BSGuildExpect mayjoin yes
+70.8 BSGuildExpect wait no
+71.0 shot quests_guild_book_11_the_book_after_her_greeting
+# Her book signs as the ledger does (the reset at F ended the wait): a switch back to Riftway Riders.
+71.5 BSUIClick guild 0.5 0.298
+72.0 BSUIExpect guildchosen Riftway_Riders
+72.2 BSUIClick guild 0.5 0.747
+72.7 BSUIClick guild 0.5 0.747
+73.3 BSUIExpect heroguild Riftway_Riders
+73.6 shot quests_guild_book_12_switched_at_her_book
+74.1 BSUIKey Escape
+74.6 BSUIExpect guild closed
+# H. An invitation on the road: refused during the wait after a leave (the chat says why), taken once the wait is over.
+75.0 BSNpcGoto yrvane 800
+77.2 BSNpcWalkTo yrvane 250
+80.5 BSNpcTalk yrvane
+81.5 BSUIExpect guild open
+81.8 BSUIClick guild 0.5 0.815
+82.3 BSUIClick guild 0.5 0.815
+82.8 BSUIExpect heroguild none
+83.0 BSUIKey Escape
+83.4 BSGuildInvite
+84.0 BSUISay "/accept guild"
+84.4 BSGuildExpect chat You_left_a_guild
+84.5 BSUIExpect heroguild none
+92.0 BSGuildExpect wait no
+92.2 BSGuildInvite
+92.8 BSUISay "/accept guild"
+93.3 BSGuildExpect chat You_have_joined
+93.4 BSGuildExpect mayjoin yes
+93.6 shot quests_guild_book_13_an_invitation_taken_after_the_wait
+94.0 quit

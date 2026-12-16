@@ -1,0 +1,26 @@
+# perf_busy: the frame rate with the mark on, off, on, off, on and off, eight seconds each.
+# Read: the six BSPerf lines in this order (on, off, on, off, on, off); the BSFigures line before each says how many
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+3.0   BSTeleport -138050 51200 1400 129
+5.5   BSLook 129 -10
+11.8  BSFigures
+12.0  BSPerf 8
+21.0  bs.Light.Figures 0
+22.8  BSFigures
+23.0  BSPerf 8
+32.0  bs.Light.Figures 1
+33.8  BSFigures
+34.0  BSPerf 8
+43.0  bs.Light.Figures 0
+44.8  BSFigures
+45.0  BSPerf 8
+54.0  bs.Light.Figures 1
+55.8  BSFigures
+56.0  BSPerf 8
+65.0  bs.Light.Figures 0
+66.8  BSFigures
+67.0  BSPerf 8
+76.0  bs.Light.Figures 1
+76.5  shot figures_cost_1_square
+78.0  quit

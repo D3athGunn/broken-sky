@@ -1,0 +1,144 @@
+# The old ways and the new (the main chat's brief, 22 Nov 2026): each of the comb's four mends shown, in one build,
+# failing before it and passing after it. The console variables bs.OldWay.Mount, bs.OldWay.Dash, bs.OldWay.FallClear
+# and bs.OldWay.Sight bring back what 63e00c54, e6f778b5, 2b955dbb and 947745bf replaced (0 in every game).
+# 1. Struck in the frame he begins to get on. The old way: in the saddle 1.6 s later ("BSCombatExpectMount 0 ... NO");
+#    now: "getting on is given up", on foot (yes).
+# 2. Killed in the frame he begins to get on. The old way: dead on the mount, getting off, 0.2 s later (NO); now: off
+#    it at once (yes).
+# 3. Slip Step cut in its target's middle. The old way: he stands in the wyrmling ("BSCombatExpectFree ... standing in
+#    Cliff Wyrmling: NO"); now: "back N cm to the last free place of the dash", free (yes).
+# 4. Leap Back at a platform's edge 3 m up. The old way: off the edge, his feet on the ground below (NO); now: "(the
+#    ground ends there)", his feet at 2.5 m or higher (yes).
+# 5. A boar killed with him in its middle. The old way: its body stays in his ("BSCombatExpectDeadClear ... NO"); now:
+#    it falls clear (yes).
+# 6. The line of sight (BSCombatSightHole): 1 seventeen things seen through before a wall, 2 his eyes inside a box 4 m
+#    deep: "before 947745bf ...: in sight: NO" and "now: not in sight (...): yes"; 3 his eyes inside a box 1 m deep:
+#    in sight both ways, two yes.
+# About 85 seconds on L_Dev.
+# Run: python Tools/run_batch.py --name oldway --test combat_old_way --timeout 420 --keep "BSCombatExpect|BSCombatSightHole|bs.OldWay|last free place|ground ends|falls clear|Mount |BSCombatUse"
+# Read: seven NO lines, all of them the old way's: one each in 1 to 5 (the check after "bs.OldWay.<x> 1"), and 6's
+# "before" lines of cases 1 and 2; every other check line yes.
+1.0 BSCombatLog 1
+1.5 BSCombatClass cl_knight
+1.6 BSCombatLevel 4
+2.0 BSTeleport -3000 -3000 100 180
+2.4 BSLook 205 -20
+3.0 BSCombatHealth 300
+# ---- 1. struck in the frame he begins to get on: the old way, then now
+3.5 bs.OldWay.Mount 1
+4.0 BSMount
+4.0 BSCombatStrike 1
+4.2 BSCombatExpectFight 1
+5.4 shot combat_old_way_01_struck_getting_on_before
+5.6 BSCombatExpectMount 0
+6.0 BSDismount
+15.0 BSCombatExpectFight 0
+15.2 bs.OldWay.Mount 0
+16.0 BSMount
+16.0 BSCombatStrike 1
+16.2 BSCombatExpectFight 1
+17.4 shot combat_old_way_02_struck_getting_on_now
+17.6 BSCombatExpectMount 0
+# ---- 2. killed in the frame he begins to get on: the old way, then now
+27.0 BSCombatExpectFight 0
+27.2 bs.OldWay.Mount 1
+28.0 BSMount
+28.0 BSCombatStrike 100000
+28.2 BSCombatExpectMount 0
+28.3 BSCombatExpectDead 1
+28.4 shot combat_old_way_03_killed_getting_on_before
+29.0 BSCombatRelease
+32.0 BSCombatExpectDead 0
+32.1 BSTeleport -3000 -3000 100 180
+32.2 bs.OldWay.Mount 0
+33.0 BSMount
+33.0 BSCombatStrike 100000
+33.2 BSCombatExpectMount 0
+33.3 BSCombatExpectDead 1
+33.4 shot combat_old_way_04_killed_getting_on_now
+34.0 BSCombatRelease
+# ---- 3. Slip Step cut in its target's middle: the old way, then now
+37.0 BSCombatClass cl_skirmisher
+37.1 BSCombatLevel 4
+37.2 BSTeleport -3000 -3000 100 180
+37.6 BSLook 205 -20
+38.0 BSCombatHealth 200
+38.4 BSCombatSpawn cr_cliff_wyrmling 500 0
+39.4 BSCombatTab 0
+39.5 BSCombatFaceTarget
+39.6 bs.OldWay.Dash 1
+39.6 BSCombatDashCut -1
+39.7 BSCombatUse 2
+40.0 BSCombatExpectFree
+40.1 shot combat_old_way_05_cut_in_the_target_before
+40.4 BSWhere
+40.6 BSCombatClear
+40.8 bs.OldWay.Dash 0
+48.0 BSCombatHealth 200
+48.2 BSTeleport -3000 -3000 100 180
+48.4 BSLook 205 -20
+48.5 BSCombatSpawn cr_cliff_wyrmling 500 0
+49.5 BSCombatTab 0
+49.6 BSCombatFaceTarget
+49.6 BSCombatDashCut -1
+49.8 BSCombatUse 2
+50.1 BSCombatExpectFree
+50.2 shot combat_old_way_06_cut_in_the_target_now
+50.5 BSWhere
+50.7 BSCombatClear
+# ---- 4. Leap Back at a platform's edge 3 m up: the old way (now comes after section 5, the leap's time again)
+52.0 BSCombatClass cl_archer
+52.1 BSCombatLevel 4
+52.2 BSGroundSlab -1500 -1000 300 0 0 0 1200 600
+52.4 BSTeleport -600 -1000 430 180
+52.8 BSLook 240 -15
+54.0 bs.OldWay.Dash 1
+54.5 BSCombatExpectFree 250
+54.6 BSCombatUse 4
+55.2 shot combat_old_way_07_leap_at_an_edge_before
+56.5 BSCombatExpectFree 250
+56.6 BSWhere
+56.8 bs.OldWay.Dash 0
+# ---- 5. a boar killed with him in its middle: the old way, then now
+57.5 BSTeleport -3000 -1500 100 180
+57.9 BSLook 205 -30
+58.0 BSCombatHealth 300
+58.2 BSCombatSpawn cr_furrow_boar 400 0
+64.0 BSCombatTab 0
+64.1 BSCombatApart 99 999 99 999
+64.2 bs.OldWay.FallClear 1
+64.3 BSCombatKillTarget 1
+64.4 shot combat_old_way_08_boar_killed_in_him_before
+65.0 BSCombatExpectDeadClear 25
+65.6 BSCombatClear
+65.8 bs.OldWay.FallClear 0
+66.0 BSCombatHealth 300
+66.2 BSTeleport -3000 -1500 100 180
+66.6 BSLook 205 -30
+66.8 BSCombatSpawn cr_furrow_boar 400 0
+72.6 BSCombatTab 0
+72.9 BSCombatKillTarget 1
+73.0 shot combat_old_way_09_boar_killed_in_him_now
+73.6 BSCombatExpectDeadClear 25
+74.4 BSCombatClear
+# ---- 4 again: Leap Back at the platform's edge, now
+75.0 BSTeleport -600 -1000 430 180
+75.4 BSLook 240 -15
+77.0 BSCombatExpectFree 250
+77.1 BSCombatUse 4
+77.7 shot combat_old_way_10_leap_at_an_edge_now
+78.5 BSCombatExpectFree 250
+78.6 BSWhere
+# ---- 6. the line of sight's two holes, and a box he is out of in time: before 947745bf and now
+80.0 BSTeleport -3000 0 100 180
+80.4 BSLook 200 -18
+80.8 BSCombatSpawn cr_cliff_wyrmling 900 0
+81.0 BSCombatTargetNearest cr_cliff_wyrmling 3000
+81.1 BSCombatSightHole 1 0
+81.5 BSCombatSightHole 1 1
+81.8 BSCombatSightHole 2 0
+82.2 BSCombatSightHole 2 1
+82.5 BSCombatSightHole 3 0
+82.9 BSCombatSightHole 3 1
+83.5 BSCombatClear
+84.0 quit

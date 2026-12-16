@@ -1,0 +1,53 @@
+# Online, the last kinds of quest (task online-a-001, lane light): the swindler's table and Ten Silver a Go. The SECOND
+# client's script (Vaenor, knight); the first is online_swindle_a.txt, which says what the test does. Vaenor sees Tam
+# at his table while Tam runs from Saelis. Then he takes the quest himself, accuses Tam, and takes his winnings: the
+# other ending, a pear. His answer asked again is refused.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 7
+20.30 BSNetGive silver 50
+22.50 BSLook -135 -10
+33.50 BSNpcTalk npc_hobb_coyle
+35.00 BSUIExpect quest open
+35.50 BSQuestYes
+36.50 BSQuestExpect q_ten_silver_a_go active
+37.00 BSNpcBye
+37.50 BSLook 20 -8
+39.20 BSSwindleExpect table
+39.50 BSNetShot online_swindle_02_vaenor_sees_him_at_his_table
+43.00 BSNetStartTogether 2
+# ---- he accuses Tam, follows him and takes his winnings
+43.50 BSNetPlace 87000 -37320 ground 90
+44.50 BSLook 90 -10
+45.00 BSNpcTalk npc_tam_quickley
+47.00 BSQuestExpectCount q_ten_silver_a_go o1 1
+47.20 BSNpcBye
+49.00 BSSwindleExpect fled
+52.00 BSNetPlace 88270 -39140 ground -19
+53.00 BSLook -19 -8
+# (His talk waits until Tam has stopped running: talked to on the way, Tam has no plea to make. With 200 ms of delay the
+# run's start came late and Tam stopped at 54.7 s.)
+56.00 BSNpcTalk npc_tam_quickley
+57.50 BSQuestAnswer 1
+59.00 BSNetRequests sb_bribe quest.choose_done_Vaenor=1
+59.20 BSQuestExpectCount q_ten_silver_a_go o2 1
+59.30 BSNetSee sb_paid who=Vaenor silver=115
+59.40 BSNetSeeWait sb_paid
+59.60 BSSwindleExpect bribed
+61.00 BSNetAsk quest.choose 1 n:q_ten_silver_a_go n:o2 n:watch
+62.00 BSNetRequests sb_again quest.refused_NotWanted_Vaenor=1
+# (He goes to Hobb after Saelis's snapshot s_done is written: a hero who turns while it is taken differs in his yaw.)
+64.00 BSNetPlace 86500 -37200 ground -135
+64.50 BSLook -135 -10
+65.50 BSNpcTalk npc_hobb_coyle
+67.00 BSQuestExpectCount q_ten_silver_a_go o3 1
+68.00 BSQuestYes
+69.50 BSQuestExpect q_ten_silver_a_go done
+69.70 BSNetSee sb_done who=Vaenor silver=115 qlog=none
+69.80 BSNetSeeWait sb_done
+70.20 BSQuestExpectItem it_terrace_pear 1
+70.40 BSNetShot online_swindle_05_vaenor_takes_the_pear
+72.00 BSNetStartTogether 2
+78.00 quit

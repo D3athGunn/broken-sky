@@ -1,0 +1,60 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.2 BSUIDebug 1
+1.6 BSAIZoom -2
+1.8 BSQuestDone the_reeves_welcome
+# --- Kazrith: the offer, accepted
+3.0 BSNpcGoto kazrith 250
+5.0 BSNpcClick kazrith right
+6.2 BSUIExpect quest open
+6.2 BSUIExpect vendor closed
+6.6 shot fx2_shop_01_kazrith_offers_the_quest
+7.2 BSQuestAccept
+9.0 BSQuestExpect what_the_sky_dropped active
+9.0 BSUIExpect quest closed
+9.0 BSUIExpect vendor closed
+9.4 shot fx2_shop_02_accepted_no_wares_open
+# --- asked again with the key: his wares
+10.2 BSNpcKey
+11.8 BSUIExpect vendor open
+11.8 BSUIExpect quest closed
+12.2 shot fx2_shop_03_asked_again_his_wares
+# --- asked twice more, quickly, while his wares are open: still one window of wares, no quest window
+12.3 BSNpcKey
+12.4 BSNpcKey
+12.85 BSUIExpect vendor open
+12.85 BSUIExpect quest closed
+12.9 BSUIKey Escape
+13.5 BSUIExpect vendor closed
+# --- Hobrek: the offer, accepted, asked again with a right click
+14.0 BSNpcGoto hobrek 250
+16.0 BSNpcClick hobrek right
+17.2 BSUIExpect quest open
+17.2 BSUIExpect vendor closed
+17.6 shot fx2_shop_04_hobrek_offers_the_quest
+18.2 BSQuestAccept
+20.0 BSQuestExpect the_sixth_chair active
+20.0 BSUIExpect quest closed
+20.0 BSUIExpect vendor closed
+20.4 shot fx2_shop_05_accepted_no_wares_open
+21.2 BSNpcClick hobrek right
+22.8 BSUIExpect vendor open
+23.2 shot fx2_shop_06_asked_again_his_wares
+23.9 BSUIKey Escape
+24.5 BSUIExpect vendor closed
+# --- Kazrith's quest handed in: no wares by themselves either
+25.0 BSQuestFinish what_the_sky_dropped
+25.6 BSNpcGoto kazrith 250
+27.6 BSNpcClick kazrith right
+28.8 BSUIExpect quest open
+29.2 BSQuestComplete 0
+31.0 BSQuestExpect what_the_sky_dropped done
+31.0 BSUIExpect quest closed
+31.0 BSUIExpect vendor closed
+31.4 shot fx2_shop_07_handed_in_no_wares_open
+32.2 BSNpcKey
+33.8 BSUIExpect vendor open
+34.2 shot fx2_shop_08_asked_again_his_wares
+34.9 BSUIKey Escape
+36.0 quit

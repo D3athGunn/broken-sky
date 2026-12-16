@@ -1,0 +1,65 @@
+1.0 BSUIScale 1.0
+2.0 BSLoadingState
+2.1 BSLoadingExpect up no
+2.2 BSLoadingExpect covers 0
+2.3 BSLoadingExpect messages off
+2.4 BSLoadingExpect lines 20
+2.5 BSLoadingExpect stills 2
+2.6 BSLoadingLines
+# The screen itself: the first still with the first line (a tip), then the second still with a line of the world's.
+3.0 BSLoadingShow 1 1 4
+4.6 BSLoadingExpect up yes
+5.0 shot ui_loading_01_the_screen_a_tip
+9.0 BSLoadingExpect up no
+9.2 BSLoadingShow 2 14 4
+11.2 shot ui_loading_02_the_screen_a_line_of_the_world
+15.5 BSLoadingExpect up no
+# As the game brings it: it stays until the world is ready (here it is, so it stays its shortest time).
+16.0 BSLoadingCover
+17.0 BSLoadingExpect up yes
+24.0 BSLoadingExpect up no
+24.1 BSLoadingExpect ready.last yes
+# A far move behind the screen: the hero is somewhere else when it lifts.
+25.0 BSWhere
+25.2 BSLoadingMove 7000 7000 150 90
+33.0 BSLoadingExpect up no
+33.1 BSLoadingExpect ready.last yes
+33.2 BSLoadingExpect reason.last moved_far
+33.3 BSWhere
+33.5 shot ui_loading_03_after_the_far_move
+34.5 BSLoadingExpect covers 4
+34.6 BSLoadingExpect minimum yes
+34.7 BSLoadingExpect norepeat yes
+34.8 BSLoadingState
+# What the hands hold (for the camera's chat, D029: the game asks IsInputKeyDown). With no screen a press reaches the
+# game and a release takes it away again.
+36.0 BSLoadingPress RightMouseButton 1
+36.3 BSLoadingExpect held some
+36.5 BSLoadingPress RightMouseButton 0
+36.8 BSLoadingExpect held none
+# A button held when the screen comes is let go for the game at once; the hand's own release under the screen passes.
+37.0 BSLoadingPress RightMouseButton 1
+37.3 BSLoadingExpect held some
+37.5 BSLoadingShow 0 0 6
+37.9 BSLoadingExpect held none
+38.0 BSLoadingExpect guard on
+38.3 BSLoadingPress RightMouseButton 0
+# Pressed under the screen: the game never hears of it, and when the screen lifts with the button and the key still
+# under the fingers, nothing is down.
+39.0 BSLoadingPress LeftMouseButton 1
+39.2 BSLoadingExpect held none
+39.5 BSLoadingPress W 1
+39.7 BSLoadingExpect held none
+47.0 BSLoadingExpect up no
+47.05 BSLoadingExpect guard off
+47.1 BSLoadingExpect held none
+47.3 BSLoadingPress LeftMouseButton 0
+47.4 BSLoadingPress W 0
+47.6 BSLoadingExpect held none
+# And afterwards the mouse is what it was.
+48.0 BSLoadingPress RightMouseButton 1
+48.3 BSLoadingExpect held some
+48.5 BSLoadingPress RightMouseButton 0
+48.8 BSLoadingExpect held none
+49.0 BSLoadingExpect covers 5
+49.5 quit

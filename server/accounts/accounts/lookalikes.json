@@ -1,0 +1,42 @@
+{
+  "about": [
+    "The look-alike letters of a hero's name (server/CONTRACT.md, 'The name'). A name is drawn with its first letter",
+    "a capital and the rest small (the service sets the capitals), so two tables: 'capital' for the first letter as it",
+    "is drawn, 'small' for the others. Each maps a letter to the Latin small letter it looks like. Accents are taken off",
+    "before the tables are read (e with an acute accent is e). 'sequences' are pairs of small letters drawn like one",
+    "letter; they are folded in the small letters only. tests/test_names.py tests every entry of every table."
+  ],
+  "capital": {
+    "\u0410": "a",
+    "\u0412": "b",
+    "\u0415": "e",
+    "\u0405": "s",
+    "\u0406": "i",
+    "\u0408": "j",
+    "\u041a": "k",
+    "\u041c": "m",
+    "\u041d": "h",
+    "\u041e": "o",
+    "\u0420": "p",
+    "\u0421": "c",
+    "\u0422": "t",
+    "\u0423": "y",
+    "\u0425": "x"
+  },
+  "small": {
+    "\u0430": "a",
+    "\u0435": "e",
+    "\u043e": "o",
+    "\u0440": "p",
+    "\u0441": "c",
+    "\u0443": "y",
+    "\u0445": "x",
+    "\u0455": "s",
+    "\u0456": "i",
+    "\u0458": "j"
+  },
+  "sequences": [
+    ["rn", "m"],
+    ["vv", "w"]
+  ]
+}

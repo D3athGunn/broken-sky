@@ -1,0 +1,233 @@
+# 2026: the loop of five gates round the Barley Field and back through the first); the hand-in; the first ride east on the Riftway to
+# Read: every "yes"; "BSQuestWalkXY: yes" for every leg; BSQuestExpectMount; BSAINear and the chat lines on the road;
+0.5 BSUIDebug 1
+0.6 BSNpcLog 1
+0.6 BSQuestLog 1
+0.6 BSAIChatLog 1
+0.6 BSCombatLog 1
+0.6 BSAudioLog 1
+# 1. The title, Continue, where he stands.
+60.0 BSLoadingExpect up no
+60.3 BSUIExpect titlepage title
+60.4 BSUIExpect titlebody saved
+62.0 BSUIClick title.login 0.5 0.349
+92.0 BSLoadingExpect up no
+92.1 BSUIExpect titlepage none
+92.2 BSQuestExpect furrows_and_tusks done
+92.3 BSQuestExpectLevel 3
+92.4 BSWhere
+92.5 BSUIState
+92.6 BSQuestMarkers
+92.8 shot firstplay_301_continue_after_the_death
+# 2. Round the inn: west to the mill lane, down it to the inn's front, Wenna at the door.
+# H before the quest: the bar shows a mount's button from the first frame. What does it do for a hero without one?
+# (Since 30 Nov 2026: nothing but a red line that says where the first mount comes from. Until then it called a Riding Horse.)
+93.0 BSUIKey H
+95.0 BSWhere
+95.2 BSUIState
+95.4 shot firstplay_301b_h_before_the_quest
+96.0 BSUIKey H
+97.4 BSWhere
+98.0 BSQuestWalkXY -140000 47000 150 28
+126.0 BSQuestWalkXY -139455 49391 150 30
+158.0 BSNpcWalkTo wenna 250
+170.0 BSWhere
+170.2 BSUIState
+170.4 shot firstplay_302_at_wenna
+171.0 BSNpcKey
+172.5 BSUIState
+172.7 shot firstplay_303_wennas_offer
+177.0 BSQuestYes
+177.6 BSQuestExpect supper_round active
+177.8 BSQuestExpectItem it_supper_basket 3
+178.0 BSUIState
+178.4 shot firstplay_304_supper_round_taken
+# Tobin at the Old Wheel, up the mill lane.
+180.0 BSQuestWalkXY -139455 49391 150 30
+212.0 BSQuestWalkXY -140500 45000 150 40
+218.0 shot firstplay_305_the_mill_lane
+254.0 BSQuestWalkXY -140800 42700 150 30
+286.0 BSNpcWalkTo tobin 250
+296.0 BSWhere
+296.4 BSNpcKey
+298.0 BSUIState
+298.2 BSQuestExpectCount supper_round o1 1
+298.4 shot firstplay_306_supper_for_tobin
+# Dursh at the Tall Sails: back down the lane, along the inn's front (the hitching rail and the trough stand south of
+# the lane's end), across the square's west side, the valley road west, the windmill path.
+300.0 BSQuestWalkXY -140500 45000 150 40
+342.0 BSQuestWalkXY -139455 49391 150 40
+384.0 BSQuestWalkXY -138950 49420 120 20
+406.0 BSQuestWalkXY -138950 50200 120 20
+428.0 BSQuestWalkXY -139600 53300 150 40
+470.0 BSQuestWalkXY -141500 55200 150 40
+512.0 BSQuestWalkXY -146000 56400 150 40
+554.0 BSQuestWalkXY -149500 56700 150 40
+596.0 BSQuestWalkXY -151500 52000 150 40
+604.0 shot firstplay_307_the_windmill_path
+638.0 BSQuestWalkXY -152400 48700 150 40
+680.0 BSNpcWalkTo dursh 250
+690.0 BSWhere
+690.4 BSNpcKey
+692.0 BSUIState
+692.2 BSQuestExpectCount supper_round o2 1
+692.4 shot firstplay_308_supper_for_dursh
+# Oswin at the stable: the whole village and the Riftway, then the track through the paddock's gate.
+694.0 BSQuestWalkXY -151500 52000 150 40
+736.0 BSQuestWalkXY -149500 56700 150 40
+778.0 BSQuestWalkXY -146000 56400 150 40
+820.0 BSQuestWalkXY -141500 55200 150 40
+862.0 BSQuestWalkXY -139600 53300 150 40
+904.0 BSQuestWalkXY -133000 52625 200 40
+912.0 shot firstplay_309_the_long_walk_to_the_stable
+912.2 BSAINear 2500
+946.0 BSQuestWalkXY -127500 51250 200 40
+988.0 BSQuestWalkXY -124350 50510 150 40
+1030.0 BSQuestWalkXY -124350 49300 120 30
+1040.0 BSWhere
+1040.2 BSQuestMarkers
+1040.4 shot firstplay_310_the_paddock_from_the_road
+1042.0 BSQuestWalkXY -124350 48250 120 30
+1074.0 BSNpcWalkTo oswin 250
+1086.0 BSWhere
+1086.2 BSUIState
+1086.4 shot firstplay_311_at_oswin
+1087.0 BSNpcKey
+1088.5 BSUIState
+1088.7 shot firstplay_312_supper_for_oswin_the_hand_in
+1093.0 BSQuestYes
+1093.6 BSQuestExpect supper_round done
+1093.8 BSBag
+1094.0 BSUIState
+1094.4 shot firstplay_313_after_supper_round
+# 3. A Mount of Your Own wants level 3: what level has he, and what does Oswin offer?
+1096.0 BSQuestExpectLevel 3
+1096.2 BSQuestMarkers
+1096.4 BSQuestNo
+1097.0 BSNpcKey
+1098.5 BSUIState
+1098.7 shot firstplay_314_a_mount_of_your_own_offered
+1103.0 BSQuestYes
+1103.6 BSQuestExpect a_mount_of_your_own active
+1103.8 BSUIState
+1104.0 BSQuestMarkers
+1104.4 shot firstplay_315_the_mount_quest_taken
+1105.0 BSUIKey M
+1106.4 BSUIState
+1106.6 shot firstplay_316_the_map_with_the_meadow
+1107.2 BSUIKey M
+# The sweetgrass meadow past the barley: out by the paddock's gate, the Riftway east through its gate to the First
+# Milestone, then north-east.
+1108.0 BSQuestWalkXY -124350 48250 120 30
+1140.0 BSQuestWalkXY -124350 49300 120 30
+1172.0 BSQuestWalkXY -124350 50510 150 30
+1204.0 BSQuestWalkXY -120500 49400 200 40
+1246.0 BSQuestWalkXY -112500 47300 200 60
+1254.0 shot firstplay_317_walking_the_riftway_east
+1308.0 BSQuestWalkTo ob_sweetgrass 1 120
+1320.0 shot firstplay_318_towards_the_meadow
+1370.0 BSWhere
+1370.2 BSQuestExpectReach ob_sweetgrass 1
+1370.4 BSUIState
+1370.6 shot firstplay_319_the_first_sweetgrass
+1371.0 BSQuestUse
+1373.0 BSQuestWalkTo ob_sweetgrass 2 120
+1393.0 BSQuestUse
+1395.0 BSQuestWalkTo ob_sweetgrass 3 120
+1415.0 BSQuestUse
+1417.0 BSQuestWalkTo ob_sweetgrass 4 120
+1437.0 BSQuestUse
+1438.0 BSQuestExpectItem it_sweetgrass_bundle 4
+1438.2 BSUIState
+1438.4 BSWhere
+1438.6 shot firstplay_320_four_bundles
+# Back to the paddock: the milestone, the road, the Riftway Gate, the track, the paddock's gate, the gate's point.
+1440.0 BSQuestWalkXY -112500 47300 200 90
+1532.0 BSQuestWalkXY -120500 49400 200 60
+1594.0 BSQuestWalkXY -124350 50510 150 40
+1636.0 BSQuestWalkXY -124350 49300 120 30
+1668.0 BSQuestWalkXY -124350 48250 120 30
+1700.0 BSQuestWalkTo ob_paddock_gate 1 150
+1720.0 BSWhere
+1720.2 BSQuestExpectReach ob_paddock_gate 1
+1720.4 BSUIState
+1720.6 shot firstplay_321_the_paddock_gate
+1721.0 BSQuestUse
+1722.5 BSUIState
+1722.7 shot firstplay_322_the_choice_of_six
+1726.0 BSQuestChoose 1
+1727.0 BSUIState
+1727.2 BSQuestExpectMount mount_riding_horse
+1727.4 shot firstplay_323_chosen
+# H: the first time in the saddle; out of the paddock; the practice lap.
+1729.0 BSUIKey H
+1731.0 BSUIState
+1731.2 shot firstplay_324_in_the_saddle
+1732.0 BSWhere
+1733.0 BSQuestWalkXY -124350 48250 150 30
+1765.0 BSQuestWalkXY -124350 49300 150 30
+1797.0 BSQuestWalkXY -124350 50510 200 30
+# (lap-001, 5 Dec 2026: the lap is a loop of five gates round the Barley Field, then back through the first by the stable;
+# each leg goes to a gate's middle. Then into the stable yard.)
+1829.0 BSQuestWalkXY -116624 48664 100 40
+1850.0 BSQuestWalkXY -97453 43847 100 40
+1855.0 BSWhere
+1855.2 shot firstplay_325_riding_the_lap
+1890.0 BSQuestWalkXY -97739 25877 100 40
+1896.0 BSWhere
+1896.2 shot firstplay_326_north_past_the_field
+1930.0 BSQuestWalkXY -116910 19868 100 40
+1970.0 BSQuestWalkXY -131789 36464 100 40
+1976.0 BSWhere
+1976.2 shot firstplay_327_by_dawnglades_edge
+2005.0 BSQuestWalkXY -116624 48664 100 40
+2030.0 BSQuestWalkXY -123375 49500 150 30
+2060.0 BSWhere
+2060.2 BSQuestStatus 0
+2060.4 BSUIState
+2060.6 shot firstplay_329_the_lap_done
+2062.0 BSQuestWalkXY -124350 49300 150 30
+2094.0 BSQuestWalkXY -124350 48250 150 30
+2126.0 BSNpcWalkTo oswin 350
+2138.0 BSUIKey H
+2140.0 BSNpcWalkTo oswin 250
+2144.0 BSNpcKey
+2145.5 BSUIState
+2145.7 shot firstplay_330_oswins_hand_in
+2150.0 BSQuestYes
+2150.6 BSQuestExpect a_mount_of_your_own done
+2150.8 BSBag
+2151.0 BSUIState
+2151.4 shot firstplay_331_the_mount_is_his
+2154.0 BSQuestNo
+# 4. The first ride: H, out by the paddock's gate, east on the Riftway past the First Milestone.
+2155.0 BSUIKey H
+2157.0 BSQuestWalkXY -124350 48250 150 30
+2189.0 BSQuestWalkXY -124350 49300 150 30
+2221.0 BSQuestWalkXY -124350 50510 200 30
+2253.0 BSQuestWalkXY -120500 49400 300 30
+2285.0 BSQuestWalkXY -112500 47300 300 40
+2291.0 BSWhere
+2291.2 shot firstplay_332_the_first_ride
+2291.4 BSAINear 4000
+2327.0 BSWhere
+2327.2 BSUIState
+2327.4 shot firstplay_333_at_the_first_milestone
+# 5. Leaving in the saddle: Escape, "Title screen"; then Continue.
+2328.0 BSUIKey Escape
+2328.8 BSUIState
+2329.2 BSUIWindow menu 1
+2330.0 BSUIClick pause 0.5 0.554
+2332.5 BSUIExpect titlepage title
+2332.6 BSUIExpect titlebody saved
+2333.0 shot firstplay_334_the_title_after_the_ride
+2334.0 BSUIClick title.login 0.5 0.349
+2364.0 BSLoadingExpect up no
+2364.2 BSUIExpect titlepage none
+2364.4 BSWhere
+2364.6 BSUIState
+2365.0 shot firstplay_335_continue_at_the_milestone
+2366.0 BSQuestStatus 0
+2366.2 BSBag
+2366.4 BSAudioStatus
+2367.0 quit

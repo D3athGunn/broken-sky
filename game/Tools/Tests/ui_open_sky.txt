@@ -1,0 +1,37 @@
+# Run on the zone with a separate save. Check the art while the screen is up.
+# After the run, check_open_sky.py checks the actual order of the arena and combat events.
+# The kneeling phase lasts until the player can see the boss through the lifting screen.
+#! -Extra -BSTitle
+#! -Extra -BSLoading
+#! -Extra -BSSaveSlot=Test_AstraOpenSky
+#! -Extra -RenderOffscreen
+0.50 BSUIScale 1.0
+1.00 BSSaveWipe
+48.00 BSUIExpect titlepage title
+48.15 BSUIExpect drawn.title_logo logo_woo_g
+48.30 shot sky6_title
+49.10 BSUIType Lantern
+49.70 BSUIClick title.login 0.5 0.5
+52.50 BSUIClick create.panel 0.5 0.4072
+54.00 BSUIClick create.panel 0.875 0.147
+54.80 BSUIClick create.panel 0.5 0.3831
+55.80 BSUIType Tobba
+57.50 BSUIClick select.enter 0.5 0.5
+58.82 BSLoadingExpect up yes
+58.85 shot sky6_load
+74.00 BSLoadingExpect up no
+74.10 BSUIExpect titlepage none
+74.15 BSLoadingExpect logo.2 logo_woo_g
+74.50 shot sky6_world
+75.00 BSUIKey Escape
+75.70 BSUIExpect drawn.menu_mark mark_woo_g
+75.90 shot sky6_escape
+76.50 BSUIKey Escape
+77.10 BSUIKey F1
+77.70 BSDevClick Places
+78.40 BSDevClick Secret boss
+79.10 BSDemonWait 1 0 80
+81.90 BSDemonExpect stones 5
+82.10 BSWhere
+92.60 BSDemonExpect phase fighting
+93.00 quit

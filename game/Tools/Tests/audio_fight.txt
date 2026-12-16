@@ -1,0 +1,157 @@
+# Parts: 1 the boar's rush on a knight (tell, two paws, the rush, the blow he takes), his sword, its cries, its death;
+0.9 BSAudioMute music 1
+0.9 BSAudioMute ambience 1
+1.0 BSCombatLog 1
+1.0 BSAudioLog 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 215 -24
+1.4 BSAIZoom -3
+
+# ---- 1. A level 1 knight, a boar 15 m ahead: he walks into its 6 m and it opens with the Tusk Rush (as combat_rush.txt).
+1.6 BSCombatClass cl_knight
+1.8 BSCombatHealth 999
+2.0 BSCombatSpawn cr_furrow_boar 1500 0
+2.8 BSAudioReset
+3.0 BSDrive 1 0 0 1.6
+7.0 BSAudioExpect rush.tell 1 1
+7.0 BSAudioExpect creature.tell 1 1
+7.0 BSAudioExpect creature.paw 2 2
+7.0 BSAudioExpect creature.rush 1 1
+7.0 BSAudioExpect player.combat.taken 1 3
+7.0 BSAudioExpect player.combat.hit 0 0
+7.2 BSCombatTargetNearest cr_furrow_boar 3000
+7.3 BSCombatFaceTarget
+7.4 BSCombatAuto 1
+7.5 BSCombatUse 1
+8.6 BSCombatFaceTarget
+8.7 BSCombatUse 1
+9.8 BSCombatFaceTarget
+9.9 BSCombatUse 1
+11.0 BSCombatFaceTarget
+11.1 BSCombatUse 1
+12.2 BSCombatFaceTarget
+12.3 BSCombatUse 1
+13.4 BSCombatFaceTarget
+13.5 BSCombatUse 1
+14.6 BSCombatFaceTarget
+14.7 BSCombatUse 1
+16.5 BSCombatExpectKills 1
+16.6 BSAudioExpect player.combat.hit.blade 3 40
+16.6 BSAudioExpect creature.hurt.boar 1 12
+16.6 BSAudioExpect creature.death.boar 1 1
+16.6 BSAudioExpect out.missing 0 0
+16.6 BSAudioExpect out.unknown 0 0
+16.7 BSAudioStatus
+
+# ---- 2. A critical blow, by command (the game's own are one in twenty): the sword's sound and the accent on top.
+17.0 BSCombatClear
+17.1 BSCombatEscape
+17.3 BSCombatSpawn cr_furrow_boar 300 0
+17.9 BSCombatTargetNearest cr_furrow_boar 3000
+18.0 BSAudioReset
+18.1 BSAudioBlow 1
+18.3 BSAudioExpect player.combat.crit 1 1
+18.3 BSAudioExpect player.combat.hit.blade 1 1
+
+# ---- 3. A second boar: he steps aside while it paws, and its rush misses.
+18.5 BSCombatClear
+18.6 BSCombatEscape
+18.7 BSCombatHealth 999
+18.8 BSTeleport 3000 6000 100 180
+19.0 BSLook 215 -24
+19.5 BSCombatSpawn cr_furrow_boar 1500 0
+20.3 BSAudioReset
+20.5 BSDrive 1 0 0 1.6
+22.5 BSDrive 0 1 0 1.2
+24.8 BSAudioExpect rush.go 1 1
+24.8 BSAudioExpect player.combat.miss 1 1
+24.9 BSAudioStatus
+
+# ---- 4. A level 4 archer, a boar 25 m off: the bow is heard as the arrow leaves (half a second after the key: the draw), the arrow half a
+# second later still (25 m at 50 m/s).
+25.0 BSCombatClear
+25.1 BSCombatEscape
+25.15 BSCombatLevel 4
+25.2 BSCombatClass cl_archer
+25.3 BSCombatHealth 999
+25.4 BSTeleport 3000 -3000 100 180
+25.6 BSCombatSpawn cr_furrow_boar 2500 0
+26.4 BSCombatTargetNearest cr_furrow_boar 4000
+26.5 BSCombatFaceTarget
+26.8 BSAudioReset
+27.0 BSCombatUse 1
+27.8 BSAudioExpect player.combat.shot.arrow 1 1
+27.8 BSAudioExpect player.combat.hit.arrow 0 0
+28.5 BSAudioExpect player.combat.hit.arrow 1 3
+
+# ---- 5. A mage: a Rune Bolt begun and broken by a step makes no sound; the next one (he casts again by himself, 1.5 s) leaves and lands.
+29.0 BSCombatClear
+29.1 BSCombatEscape
+29.2 BSCombatClass cl_mage
+29.3 BSCombatHealth 999
+29.5 BSCombatSpawn cr_furrow_boar 2500 0
+30.3 BSCombatTargetNearest cr_furrow_boar 4000
+30.4 BSCombatFaceTarget
+30.6 BSAudioReset
+30.8 BSCombatUse 1
+31.3 BSDrive 0 1 0 0.3
+32.6 BSAudioExpect player.combat 0 0
+34.6 BSAudioExpect player.combat.shot.bolt 1 1
+34.6 BSAudioExpect player.combat.hit.bolt 0 0
+35.6 BSAudioExpect player.combat.hit.bolt 1 1
+
+# ---- 6. A mender at 50 health: the spark leaves and lands; Mending Light on herself is heard as it heals.
+36.5 BSCombatClear
+36.6 BSCombatEscape
+36.7 BSCombatClass cl_mender
+36.9 BSCombatHealth 50
+37.0 BSCombatSpawn cr_furrow_boar 2000 0
+37.8 BSCombatTargetNearest cr_furrow_boar 4000
+37.9 BSCombatFaceTarget
+38.0 BSAudioReset
+38.1 BSCombatUse 1
+39.5 BSAudioExpect player.combat.shot.glow 1 2
+39.5 BSAudioExpect player.combat.hit.glow 1 2
+39.6 BSCombatClear
+39.7 BSCombatEscape
+39.8 BSCombatUse 2
+42.3 BSAudioExpect player.combat.heal 1 1
+
+# ---- 7. A skirmisher: Twin Cut is two cuts, two sounds.
+42.5 BSCombatClass cl_skirmisher
+42.6 BSCombatHealth 999
+42.8 BSCombatSpawn cr_furrow_boar 250 0
+43.5 BSCombatTargetNearest cr_furrow_boar 3000
+43.6 BSCombatFaceTarget
+43.7 BSAudioReset
+43.8 BSCombatUse 1
+44.6 BSAudioExpect player.combat.hit.knives 2 6
+44.7 BSAudioExpect out.missing 0 0
+44.7 BSAudioExpect out.unknown 0 0
+44.8 BSCombatClear
+44.9 BSCombatEscape
+
+# ---- 8. The mix: three boars at a level 4 knight, the music and the air on. Six seconds of the place alone, then the fight.
+45.0 BSCombatClass cl_knight
+45.2 BSCombatHealth 999
+45.3 BSTeleport -3000 3000 100 0
+45.5 BSLook 35 -24
+45.6 BSAudioMute music 0
+45.6 BSAudioMute ambience 0
+45.7 BSAudioLog 0
+47.5 BSAudioReset
+47.6 BSAudioRecord 26
+53.6 BSCombatSpawn cr_furrow_boar 600 -300
+53.7 BSCombatSpawn cr_furrow_boar 650 0
+53.8 BSCombatSpawn cr_furrow_boar 600 300
+54.2 BSCombatBot cr_furrow_boar 3 0 0
+72.0 BSAudioStatus
+72.1 BSAudioExpect player.combat.hit.blade 6 80
+72.1 BSAudioExpect player.combat.body 6 80
+72.1 BSAudioExpect player.combat.taken 3 80
+72.1 BSAudioExpect creature.hurt.boar 2 40
+72.1 BSAudioExpect creature.death.boar 3 3
+72.1 BSAudioExpect out.missing 0 0
+72.2 BSCombatExpectKills 4
+72.5 BSAudioRecordStop audio_fight_three
+74.5 quit

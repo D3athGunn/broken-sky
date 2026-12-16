@@ -1,0 +1,58 @@
+# Effects, the archer's other three skills at level 4: Drawn Shot (the glint that grows while he draws, the long gold
+# streak, the blow), Splitting Volley (five arrows in its fan of 50 degrees whoever stands in it: combat sends one at
+# each of the two boars, the effects send three more to the ground 15 m off) and Leap Back (dust and a blur).
+# About 10 seconds of game time, a minute and a half of real time.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_archer.txt -Width 1920 -Height 1080 -TimeoutSeconds 420
+1.0 BSCombatLog 1
+1.0 BSVfxLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 186 -13
+1.5 BSCombatLevel 4
+2.00 BSCombatClass cl_archer
+2.10 BSCombatHealth 999
+# ---- Drawn Shot at 20 m: a gold glint grows before the bow hand for 1.5 s, a gold ring closes on him, a long gold streak (0.3 s of flight).
+2.20 BSCombatSpawn cr_furrow_boar 2000 0
+2.60 BSCombatTargetNearest cr_furrow_boar 4000
+2.70 BSCombatFaceTarget
+2.94 BSSlomo 0.1
+3.00 BSCombatUse 2
+3.02 BSCombatAuto 0
+3.80 shot vfx_archer_01_drawn_800ms
+4.40 shot vfx_archer_02_drawn_1400ms
+4.53 shot vfx_archer_03_released
+4.62 shot vfx_archer_04_gold_streak
+4.72 shot vfx_archer_05_gold_streak_far
+4.83 shot vfx_archer_06_landed
+4.93 shot vfx_archer_07_after
+5.03 BSSlomo 1
+# ---- Splitting Volley: two boars in the fan take an arrow each; three more fly on to the ground.
+5.60 BSCombatClear
+5.70 BSCombatEscape
+5.80 BSTeleport -3000 -3000 100 180
+5.90 BSCombatHealth 999
+6.00 BSCombatSpawn cr_furrow_boar 1200 -300
+6.10 BSCombatSpawn cr_furrow_boar 1200 300
+6.34 BSSlomo 0.1
+6.40 BSCombatUse 3
+6.42 BSCombatAuto 0
+7.04 shot vfx_archer_08_volley_leaves
+7.12 shot vfx_archer_09_volley_fan
+7.20 shot vfx_archer_10_volley_fan_far
+7.28 shot vfx_archer_11_volley_lands
+7.37 shot vfx_archer_12_volley_dust
+7.47 BSSlomo 1
+# ---- Leap Back, from his side: a ring of dust at the take-off, a blur along the 8 m. The boars' rushes miss him.
+7.90 BSLook 262 -8
+8.00 BSCombatHealth 999
+8.14 BSSlomo 0.1
+8.20 BSCombatUse 4
+8.22 BSCombatAuto 0
+8.26 shot vfx_archer_13_leap_take_off
+8.36 shot vfx_archer_14_leap_blur
+8.46 shot vfx_archer_15_leap_blur
+8.58 shot vfx_archer_16_leap_landed
+8.68 BSSlomo 1
+9.60 BSLook 186 -13
+9.80 BSCombatStatus
+10.00 BSVfxStats 0
+10.40 quit

@@ -1,0 +1,704 @@
+# pig-fall-002 and pig-fall-003: heroes felled with each class's pieces drawn, WarPigWoman with the death fix and as before; the pieces that leave the hand checked lying and back on their sockets.
+# Written by Tools/Heroes/make_chars_tests.py --death WarPigWoman: change that, not this file.
+# Run (one window, under ten minutes): python Tools/run_batch.py --name chars_death_WarPigWoman --test chars_death_WarPigWoman --zone
+#      --size 1920x1080 --timeout 900 --keep "rror|BSCombatExpectDead|BSGearExpect|BSCombatDieNow|BSBody|DeathFix|Gear: "
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+# ---- WarPigWoman, cl_knight
+1.00 BSCombatClass cl_knight
+1.10 BSCombatLevel 5
+1.20 BSDev goto -63250 31750 180
+1.80 BSBody warpig f cl_knight
+1.90 BSGear class 1
+3.90 BSCombatClear
+4.00 BSCombatHealth 999
+4.10 BSDev goto -63250 31750 180
+4.70 bs.OldWay.DeathFix 0
+4.80 BSGear class 1
+4.90 BSSwayCam 100 330 133 60
+6.70 BSSlomo 0.1
+6.80 BSCombatDieNow
+7.10 BSGearExpect death none,PigRightWoman,PigLiftWoman
+7.10 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_030
+7.30 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_050
+7.40 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_060
+7.50 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_070
+7.60 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_080
+7.70 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_090
+7.75 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_095
+7.80 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_100
+7.85 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_105
+7.90 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_110
+7.95 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_115
+8.00 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_120
+8.10 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_130
+8.20 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_fall_140
+8.30 BSSlomo 1
+8.80 BSCombatExpectDead 1
+8.85 BSSlomo 0.05
+8.90 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_lying
+8.95 BSGearExpect death none,PigRightWoman,PigLiftWoman
+8.95 BSGearExpect drop lying 1
+8.95 BSGearExpect fall -40,70,0
+9.00 BSCombatRelease
+9.05 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_up_005
+9.10 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_up_010
+9.12 BSGearExpect drop picking 1
+9.16 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_up_016
+9.25 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_up_025
+9.35 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_up_035
+9.45 BSSlomo 1
+10.65 BSGearExpect death none,none,none
+10.65 BSGearExpect drop held
+10.65 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_side_stands
+10.95 BSCombatClear
+11.05 BSCombatHealth 999
+11.15 BSDev goto -63250 31750 180
+11.75 bs.OldWay.DeathFix 1
+11.85 BSGear class 1
+11.95 BSSwayCam 100 330 133 60
+13.75 BSSlomo 0.1
+13.85 BSCombatDieNow
+14.15 BSGearExpect death none,PigRightWoman,PigLiftWoman
+14.15 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_030
+14.35 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_050
+14.45 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_060
+14.55 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_070
+14.65 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_080
+14.75 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_090
+14.80 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_095
+14.85 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_100
+14.90 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_105
+14.95 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_110
+15.00 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_115
+15.05 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_120
+15.15 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_130
+15.25 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_fall_140
+15.35 BSSlomo 1
+15.85 BSCombatExpectDead 1
+15.90 BSSlomo 0.05
+15.95 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_lying
+16.00 BSGearExpect death none,PigRightWoman,PigLiftWoman
+16.00 BSGearExpect drop lying 1
+16.00 BSGearExpect fall -40,70,0
+16.05 BSCombatRelease
+16.10 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_up_005
+16.15 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_up_010
+16.17 BSGearExpect drop picking 1
+16.21 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_up_016
+16.30 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_up_025
+16.40 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_up_035
+16.50 BSSlomo 1
+17.70 BSGearExpect death none,none,none
+17.70 BSGearExpect drop held
+17.70 shot chars_death_WarPigWoman_WarPigWoman_knight_before_side_stands
+18.00 BSCombatClear
+18.10 BSCombatHealth 999
+18.20 BSDev goto -63250 31750 180
+18.80 bs.OldWay.DeathFix 0
+18.90 BSGear class 1
+19.00 BSSwayCam 70 290 48 23
+20.80 BSSlomo 0.5
+20.90 BSCombatDieNow
+21.20 BSGearExpect death none,PigRightWoman,PigLiftWoman
+21.55 BSSlomo 0.1
+21.80 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_face_fall_090
+21.90 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_face_fall_100
+22.00 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_face_fall_110
+22.10 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_face_fall_120
+22.30 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_face_fall_140
+22.40 BSSlomo 1
+22.90 BSCombatExpectDead 1
+22.95 BSSlomo 0.05
+23.00 shot chars_death_WarPigWoman_WarPigWoman_knight_fixed_face_lying
+23.05 BSGearExpect death none,PigRightWoman,PigLiftWoman
+23.05 BSGearExpect drop lying 1
+23.05 BSGearExpect fall -40,70,0
+23.10 BSCombatRelease
+23.22 BSGearExpect drop picking 1
+23.32 BSSlomo 1
+24.52 BSGearExpect death none,none,none
+24.52 BSGearExpect drop held
+24.62 BSCombatClear
+24.72 BSCombatHealth 999
+24.82 BSDev goto -63250 31750 180
+25.42 bs.OldWay.DeathFix 1
+25.52 BSGear class 1
+25.62 BSSwayCam 70 290 48 23
+27.42 BSSlomo 0.5
+27.52 BSCombatDieNow
+27.82 BSGearExpect death none,PigRightWoman,PigLiftWoman
+28.17 BSSlomo 0.1
+28.42 shot chars_death_WarPigWoman_WarPigWoman_knight_before_face_fall_090
+28.52 shot chars_death_WarPigWoman_WarPigWoman_knight_before_face_fall_100
+28.62 shot chars_death_WarPigWoman_WarPigWoman_knight_before_face_fall_110
+28.72 shot chars_death_WarPigWoman_WarPigWoman_knight_before_face_fall_120
+28.92 shot chars_death_WarPigWoman_WarPigWoman_knight_before_face_fall_140
+29.02 BSSlomo 1
+29.52 BSCombatExpectDead 1
+29.57 BSSlomo 0.05
+29.62 shot chars_death_WarPigWoman_WarPigWoman_knight_before_face_lying
+29.67 BSGearExpect death none,PigRightWoman,PigLiftWoman
+29.67 BSGearExpect drop lying 1
+29.67 BSGearExpect fall -40,70,0
+29.72 BSCombatRelease
+29.84 BSGearExpect drop picking 1
+29.94 BSSlomo 1
+31.14 BSGearExpect death none,none,none
+31.14 BSGearExpect drop held
+# ---- WarPigWoman, cl_mage
+31.24 BSCombatClass cl_mage
+31.34 BSCombatLevel 5
+31.44 BSDev goto -63250 31750 180
+32.04 BSBody warpig f cl_mage
+32.14 BSGear class 1
+34.14 BSCombatClear
+34.24 BSCombatHealth 999
+34.34 BSDev goto -63250 31750 180
+34.94 bs.OldWay.DeathFix 0
+35.04 BSGear class 1
+35.14 BSSwayCam 100 330 133 60
+36.94 BSSlomo 0.1
+37.04 BSCombatDieNow
+37.34 BSGearExpect death none,PigRightWoman,PigLiftWoman
+37.34 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_030
+37.54 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_050
+37.64 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_060
+37.74 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_070
+37.84 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_080
+37.94 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_090
+37.99 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_095
+38.04 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_100
+38.09 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_105
+38.14 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_110
+38.19 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_115
+38.24 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_120
+38.34 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_130
+38.44 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_fall_140
+38.54 BSSlomo 1
+39.04 BSCombatExpectDead 1
+39.09 BSSlomo 0.05
+39.14 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_lying
+39.19 BSGearExpect death none,PigRightWoman,PigLiftWoman
+39.19 BSGearExpect drop lying 1
+39.24 BSCombatRelease
+39.29 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_up_005
+39.34 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_up_010
+39.36 BSGearExpect drop picking 1
+39.40 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_up_016
+39.49 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_up_025
+39.59 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_up_035
+39.69 BSSlomo 1
+40.89 BSGearExpect death none,none,none
+40.89 BSGearExpect drop held
+40.89 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_side_stands
+41.19 BSCombatClear
+41.29 BSCombatHealth 999
+41.39 BSDev goto -63250 31750 180
+41.99 bs.OldWay.DeathFix 1
+42.09 BSGear class 1
+42.19 BSSwayCam 100 330 133 60
+43.99 BSSlomo 0.1
+44.09 BSCombatDieNow
+44.39 BSGearExpect death none,PigRightWoman,PigLiftWoman
+44.39 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_030
+44.59 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_050
+44.69 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_060
+44.79 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_070
+44.89 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_080
+44.99 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_090
+45.04 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_095
+45.09 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_100
+45.14 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_105
+45.19 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_110
+45.24 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_115
+45.29 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_120
+45.39 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_130
+45.49 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_fall_140
+45.59 BSSlomo 1
+46.09 BSCombatExpectDead 1
+46.14 BSSlomo 0.05
+46.19 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_lying
+46.24 BSGearExpect death none,PigRightWoman,PigLiftWoman
+46.24 BSGearExpect drop lying 1
+46.29 BSCombatRelease
+46.34 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_up_005
+46.39 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_up_010
+46.41 BSGearExpect drop picking 1
+46.45 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_up_016
+46.54 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_up_025
+46.64 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_up_035
+46.74 BSSlomo 1
+47.94 BSGearExpect death none,none,none
+47.94 BSGearExpect drop held
+47.94 shot chars_death_WarPigWoman_WarPigWoman_mage_before_side_stands
+48.24 BSCombatClear
+48.34 BSCombatHealth 999
+48.44 BSDev goto -63250 31750 180
+49.04 bs.OldWay.DeathFix 0
+49.14 BSGear class 1
+49.24 BSSwayCam 70 290 48 23
+51.04 BSSlomo 0.5
+51.14 BSCombatDieNow
+51.44 BSGearExpect death none,PigRightWoman,PigLiftWoman
+51.79 BSSlomo 0.1
+52.04 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_face_fall_090
+52.14 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_face_fall_100
+52.24 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_face_fall_110
+52.34 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_face_fall_120
+52.54 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_face_fall_140
+52.64 BSSlomo 1
+53.14 BSCombatExpectDead 1
+53.19 BSSlomo 0.05
+53.24 shot chars_death_WarPigWoman_WarPigWoman_mage_fixed_face_lying
+53.29 BSGearExpect death none,PigRightWoman,PigLiftWoman
+53.29 BSGearExpect drop lying 1
+53.34 BSCombatRelease
+53.46 BSGearExpect drop picking 1
+53.56 BSSlomo 1
+54.76 BSGearExpect death none,none,none
+54.76 BSGearExpect drop held
+54.86 BSCombatClear
+54.96 BSCombatHealth 999
+55.06 BSDev goto -63250 31750 180
+55.66 bs.OldWay.DeathFix 1
+55.76 BSGear class 1
+55.86 BSSwayCam 70 290 48 23
+57.66 BSSlomo 0.5
+57.76 BSCombatDieNow
+58.06 BSGearExpect death none,PigRightWoman,PigLiftWoman
+58.41 BSSlomo 0.1
+58.66 shot chars_death_WarPigWoman_WarPigWoman_mage_before_face_fall_090
+58.76 shot chars_death_WarPigWoman_WarPigWoman_mage_before_face_fall_100
+58.86 shot chars_death_WarPigWoman_WarPigWoman_mage_before_face_fall_110
+58.96 shot chars_death_WarPigWoman_WarPigWoman_mage_before_face_fall_120
+59.16 shot chars_death_WarPigWoman_WarPigWoman_mage_before_face_fall_140
+59.26 BSSlomo 1
+59.76 BSCombatExpectDead 1
+59.81 BSSlomo 0.05
+59.86 shot chars_death_WarPigWoman_WarPigWoman_mage_before_face_lying
+59.91 BSGearExpect death none,PigRightWoman,PigLiftWoman
+59.91 BSGearExpect drop lying 1
+59.96 BSCombatRelease
+60.08 BSGearExpect drop picking 1
+60.18 BSSlomo 1
+61.38 BSGearExpect death none,none,none
+61.38 BSGearExpect drop held
+# ---- WarPigWoman, cl_archer
+61.48 BSCombatClass cl_archer
+61.58 BSCombatLevel 5
+61.68 BSDev goto -63250 31750 180
+62.28 BSBody warpig f cl_archer
+62.38 BSGear class 1
+64.38 BSCombatClear
+64.48 BSCombatHealth 999
+64.58 BSDev goto -63250 31750 180
+65.18 bs.OldWay.DeathFix 0
+65.28 BSGear class 1
+65.38 BSSwayCam 100 330 133 60
+67.18 BSSlomo 0.1
+67.28 BSCombatDieNow
+67.58 BSGearExpect death none,PigRightWoman,PigLiftWoman
+67.58 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_030
+67.78 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_050
+67.88 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_060
+67.98 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_070
+68.08 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_080
+68.18 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_090
+68.23 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_095
+68.28 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_100
+68.33 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_105
+68.38 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_110
+68.43 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_115
+68.48 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_120
+68.58 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_130
+68.68 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_fall_140
+68.78 BSSlomo 1
+69.28 BSCombatExpectDead 1
+69.33 BSSlomo 0.05
+69.38 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_lying
+69.43 BSGearExpect death none,PigRightWoman,PigLiftWoman
+69.43 BSGearExpect drop lying 1
+69.48 BSCombatRelease
+69.53 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_up_005
+69.58 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_up_010
+69.60 BSGearExpect drop picking 1
+69.64 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_up_016
+69.73 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_up_025
+69.83 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_up_035
+69.93 BSSlomo 1
+71.13 BSGearExpect death none,none,none
+71.13 BSGearExpect drop held
+71.13 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_side_stands
+71.43 BSCombatClear
+71.53 BSCombatHealth 999
+71.63 BSDev goto -63250 31750 180
+72.23 bs.OldWay.DeathFix 1
+72.33 BSGear class 1
+72.43 BSSwayCam 100 330 133 60
+74.23 BSSlomo 0.1
+74.33 BSCombatDieNow
+74.63 BSGearExpect death none,PigRightWoman,PigLiftWoman
+74.63 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_030
+74.83 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_050
+74.93 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_060
+75.03 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_070
+75.13 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_080
+75.23 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_090
+75.28 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_095
+75.33 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_100
+75.38 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_105
+75.43 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_110
+75.48 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_115
+75.53 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_120
+75.63 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_130
+75.73 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_fall_140
+75.83 BSSlomo 1
+76.33 BSCombatExpectDead 1
+76.38 BSSlomo 0.05
+76.43 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_lying
+76.48 BSGearExpect death none,PigRightWoman,PigLiftWoman
+76.48 BSGearExpect drop lying 1
+76.53 BSCombatRelease
+76.58 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_up_005
+76.63 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_up_010
+76.65 BSGearExpect drop picking 1
+76.69 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_up_016
+76.78 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_up_025
+76.88 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_up_035
+76.98 BSSlomo 1
+78.18 BSGearExpect death none,none,none
+78.18 BSGearExpect drop held
+78.18 shot chars_death_WarPigWoman_WarPigWoman_archer_before_side_stands
+78.48 BSCombatClear
+78.58 BSCombatHealth 999
+78.68 BSDev goto -63250 31750 180
+79.28 bs.OldWay.DeathFix 0
+79.38 BSGear class 1
+79.48 BSSwayCam 70 290 48 23
+81.28 BSSlomo 0.5
+81.38 BSCombatDieNow
+81.68 BSGearExpect death none,PigRightWoman,PigLiftWoman
+82.03 BSSlomo 0.1
+82.28 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_face_fall_090
+82.38 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_face_fall_100
+82.48 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_face_fall_110
+82.58 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_face_fall_120
+82.78 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_face_fall_140
+82.88 BSSlomo 1
+83.38 BSCombatExpectDead 1
+83.43 BSSlomo 0.05
+83.48 shot chars_death_WarPigWoman_WarPigWoman_archer_fixed_face_lying
+83.53 BSGearExpect death none,PigRightWoman,PigLiftWoman
+83.53 BSGearExpect drop lying 1
+83.58 BSCombatRelease
+83.70 BSGearExpect drop picking 1
+83.80 BSSlomo 1
+85.00 BSGearExpect death none,none,none
+85.00 BSGearExpect drop held
+85.10 BSCombatClear
+85.20 BSCombatHealth 999
+85.30 BSDev goto -63250 31750 180
+85.90 bs.OldWay.DeathFix 1
+86.00 BSGear class 1
+86.10 BSSwayCam 70 290 48 23
+87.90 BSSlomo 0.5
+88.00 BSCombatDieNow
+88.30 BSGearExpect death none,PigRightWoman,PigLiftWoman
+88.65 BSSlomo 0.1
+88.90 shot chars_death_WarPigWoman_WarPigWoman_archer_before_face_fall_090
+89.00 shot chars_death_WarPigWoman_WarPigWoman_archer_before_face_fall_100
+89.10 shot chars_death_WarPigWoman_WarPigWoman_archer_before_face_fall_110
+89.20 shot chars_death_WarPigWoman_WarPigWoman_archer_before_face_fall_120
+89.40 shot chars_death_WarPigWoman_WarPigWoman_archer_before_face_fall_140
+89.50 BSSlomo 1
+90.00 BSCombatExpectDead 1
+90.05 BSSlomo 0.05
+90.10 shot chars_death_WarPigWoman_WarPigWoman_archer_before_face_lying
+90.15 BSGearExpect death none,PigRightWoman,PigLiftWoman
+90.15 BSGearExpect drop lying 1
+90.20 BSCombatRelease
+90.32 BSGearExpect drop picking 1
+90.42 BSSlomo 1
+91.62 BSGearExpect death none,none,none
+91.62 BSGearExpect drop held
+# ---- WarPigWoman, cl_skirmisher
+91.72 BSCombatClass cl_skirmisher
+91.82 BSCombatLevel 5
+91.92 BSDev goto -63250 31750 180
+92.52 BSBody warpig f cl_skirmisher
+92.62 BSGear class 1
+94.62 BSCombatClear
+94.72 BSCombatHealth 999
+94.82 BSDev goto -63250 31750 180
+95.42 bs.OldWay.DeathFix 0
+95.52 BSGear class 1
+95.62 BSSwayCam 100 330 133 60
+97.42 BSSlomo 0.1
+97.52 BSCombatDieNow
+97.82 BSGearExpect death none,PigRightWoman,PigLiftWoman
+97.82 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_030
+98.02 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_050
+98.12 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_060
+98.22 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_070
+98.32 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_080
+98.42 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_090
+98.47 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_095
+98.52 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_100
+98.57 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_105
+98.62 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_110
+98.67 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_115
+98.72 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_120
+98.82 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_130
+98.92 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_fall_140
+99.02 BSSlomo 1
+99.52 BSCombatExpectDead 1
+99.57 BSSlomo 0.05
+99.62 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_lying
+99.67 BSGearExpect death none,PigRightWoman,PigLiftWoman
+99.67 BSGearExpect drop lying 1
+99.72 BSCombatRelease
+99.77 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_up_005
+99.82 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_up_010
+99.84 BSGearExpect drop picking 1
+99.88 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_up_016
+99.97 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_up_025
+100.07 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_up_035
+100.17 BSSlomo 1
+101.37 BSGearExpect death none,none,none
+101.37 BSGearExpect drop held
+101.37 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_side_stands
+101.67 BSCombatClear
+101.77 BSCombatHealth 999
+101.87 BSDev goto -63250 31750 180
+102.47 bs.OldWay.DeathFix 1
+102.57 BSGear class 1
+102.67 BSSwayCam 100 330 133 60
+104.47 BSSlomo 0.1
+104.57 BSCombatDieNow
+104.87 BSGearExpect death none,PigRightWoman,PigLiftWoman
+104.87 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_030
+105.07 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_050
+105.17 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_060
+105.27 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_070
+105.37 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_080
+105.47 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_090
+105.52 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_095
+105.57 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_100
+105.62 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_105
+105.67 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_110
+105.72 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_115
+105.77 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_120
+105.87 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_130
+105.97 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_fall_140
+106.07 BSSlomo 1
+106.57 BSCombatExpectDead 1
+106.62 BSSlomo 0.05
+106.67 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_lying
+106.72 BSGearExpect death none,PigRightWoman,PigLiftWoman
+106.72 BSGearExpect drop lying 1
+106.77 BSCombatRelease
+106.82 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_up_005
+106.87 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_up_010
+106.89 BSGearExpect drop picking 1
+106.93 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_up_016
+107.02 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_up_025
+107.12 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_up_035
+107.22 BSSlomo 1
+108.42 BSGearExpect death none,none,none
+108.42 BSGearExpect drop held
+108.42 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_side_stands
+108.72 BSCombatClear
+108.82 BSCombatHealth 999
+108.92 BSDev goto -63250 31750 180
+109.52 bs.OldWay.DeathFix 0
+109.62 BSGear class 1
+109.72 BSSwayCam 70 290 48 23
+111.52 BSSlomo 0.5
+111.62 BSCombatDieNow
+111.92 BSGearExpect death none,PigRightWoman,PigLiftWoman
+112.27 BSSlomo 0.1
+112.52 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_face_fall_090
+112.62 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_face_fall_100
+112.72 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_face_fall_110
+112.82 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_face_fall_120
+113.02 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_face_fall_140
+113.12 BSSlomo 1
+113.62 BSCombatExpectDead 1
+113.67 BSSlomo 0.05
+113.72 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_fixed_face_lying
+113.77 BSGearExpect death none,PigRightWoman,PigLiftWoman
+113.77 BSGearExpect drop lying 1
+113.82 BSCombatRelease
+113.94 BSGearExpect drop picking 1
+114.04 BSSlomo 1
+115.24 BSGearExpect death none,none,none
+115.24 BSGearExpect drop held
+115.34 BSCombatClear
+115.44 BSCombatHealth 999
+115.54 BSDev goto -63250 31750 180
+116.14 bs.OldWay.DeathFix 1
+116.24 BSGear class 1
+116.34 BSSwayCam 70 290 48 23
+118.14 BSSlomo 0.5
+118.24 BSCombatDieNow
+118.54 BSGearExpect death none,PigRightWoman,PigLiftWoman
+118.89 BSSlomo 0.1
+119.14 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_face_fall_090
+119.24 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_face_fall_100
+119.34 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_face_fall_110
+119.44 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_face_fall_120
+119.64 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_face_fall_140
+119.74 BSSlomo 1
+120.24 BSCombatExpectDead 1
+120.29 BSSlomo 0.05
+120.34 shot chars_death_WarPigWoman_WarPigWoman_skirmisher_before_face_lying
+120.39 BSGearExpect death none,PigRightWoman,PigLiftWoman
+120.39 BSGearExpect drop lying 1
+120.44 BSCombatRelease
+120.56 BSGearExpect drop picking 1
+120.66 BSSlomo 1
+121.86 BSGearExpect death none,none,none
+121.86 BSGearExpect drop held
+# ---- WarPigWoman, cl_mender
+121.96 BSCombatClass cl_mender
+122.06 BSCombatLevel 5
+122.16 BSDev goto -63250 31750 180
+122.76 BSBody warpig f cl_mender
+122.86 BSGear class 1
+124.86 BSCombatClear
+124.96 BSCombatHealth 999
+125.06 BSDev goto -63250 31750 180
+125.66 bs.OldWay.DeathFix 0
+125.76 BSGear class 1
+125.86 BSSwayCam 100 330 133 60
+127.66 BSSlomo 0.1
+127.76 BSCombatDieNow
+128.06 BSGearExpect death none,PigRightWoman,PigLiftWoman
+128.06 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_030
+128.26 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_050
+128.36 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_060
+128.46 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_070
+128.56 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_080
+128.66 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_090
+128.71 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_095
+128.76 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_100
+128.81 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_105
+128.86 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_110
+128.91 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_115
+128.96 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_120
+129.06 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_130
+129.16 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_fall_140
+129.26 BSSlomo 1
+129.76 BSCombatExpectDead 1
+129.81 BSSlomo 0.05
+129.86 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_lying
+129.91 BSGearExpect death none,PigRightWoman,PigLiftWoman
+129.91 BSGearExpect drop lying 1
+129.96 BSCombatRelease
+130.01 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_up_005
+130.06 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_up_010
+130.08 BSGearExpect drop picking 1
+130.12 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_up_016
+130.21 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_up_025
+130.31 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_up_035
+130.41 BSSlomo 1
+131.61 BSGearExpect death none,none,none
+131.61 BSGearExpect drop held
+131.61 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_side_stands
+131.91 BSCombatClear
+132.01 BSCombatHealth 999
+132.11 BSDev goto -63250 31750 180
+132.71 bs.OldWay.DeathFix 1
+132.81 BSGear class 1
+132.91 BSSwayCam 100 330 133 60
+134.71 BSSlomo 0.1
+134.81 BSCombatDieNow
+135.11 BSGearExpect death none,PigRightWoman,PigLiftWoman
+135.11 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_030
+135.31 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_050
+135.41 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_060
+135.51 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_070
+135.61 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_080
+135.71 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_090
+135.76 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_095
+135.81 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_100
+135.86 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_105
+135.91 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_110
+135.96 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_115
+136.01 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_120
+136.11 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_130
+136.21 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_fall_140
+136.31 BSSlomo 1
+136.81 BSCombatExpectDead 1
+136.86 BSSlomo 0.05
+136.91 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_lying
+136.96 BSGearExpect death none,PigRightWoman,PigLiftWoman
+136.96 BSGearExpect drop lying 1
+137.01 BSCombatRelease
+137.06 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_up_005
+137.11 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_up_010
+137.13 BSGearExpect drop picking 1
+137.17 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_up_016
+137.26 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_up_025
+137.36 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_up_035
+137.46 BSSlomo 1
+138.66 BSGearExpect death none,none,none
+138.66 BSGearExpect drop held
+138.66 shot chars_death_WarPigWoman_WarPigWoman_mender_before_side_stands
+138.96 BSCombatClear
+139.06 BSCombatHealth 999
+139.16 BSDev goto -63250 31750 180
+139.76 bs.OldWay.DeathFix 0
+139.86 BSGear class 1
+139.96 BSSwayCam 70 290 48 23
+141.76 BSSlomo 0.5
+141.86 BSCombatDieNow
+142.16 BSGearExpect death none,PigRightWoman,PigLiftWoman
+142.51 BSSlomo 0.1
+142.76 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_face_fall_090
+142.86 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_face_fall_100
+142.96 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_face_fall_110
+143.06 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_face_fall_120
+143.26 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_face_fall_140
+143.36 BSSlomo 1
+143.86 BSCombatExpectDead 1
+143.91 BSSlomo 0.05
+143.96 shot chars_death_WarPigWoman_WarPigWoman_mender_fixed_face_lying
+144.01 BSGearExpect death none,PigRightWoman,PigLiftWoman
+144.01 BSGearExpect drop lying 1
+144.06 BSCombatRelease
+144.18 BSGearExpect drop picking 1
+144.28 BSSlomo 1
+145.48 BSGearExpect death none,none,none
+145.48 BSGearExpect drop held
+145.58 BSCombatClear
+145.68 BSCombatHealth 999
+145.78 BSDev goto -63250 31750 180
+146.38 bs.OldWay.DeathFix 1
+146.48 BSGear class 1
+146.58 BSSwayCam 70 290 48 23
+148.38 BSSlomo 0.5
+148.48 BSCombatDieNow
+148.78 BSGearExpect death none,PigRightWoman,PigLiftWoman
+149.13 BSSlomo 0.1
+149.38 shot chars_death_WarPigWoman_WarPigWoman_mender_before_face_fall_090
+149.48 shot chars_death_WarPigWoman_WarPigWoman_mender_before_face_fall_100
+149.58 shot chars_death_WarPigWoman_WarPigWoman_mender_before_face_fall_110
+149.68 shot chars_death_WarPigWoman_WarPigWoman_mender_before_face_fall_120
+149.88 shot chars_death_WarPigWoman_WarPigWoman_mender_before_face_fall_140
+149.98 BSSlomo 1
+150.48 BSCombatExpectDead 1
+150.53 BSSlomo 0.05
+150.58 shot chars_death_WarPigWoman_WarPigWoman_mender_before_face_lying
+150.63 BSGearExpect death none,PigRightWoman,PigLiftWoman
+150.63 BSGearExpect drop lying 1
+150.68 BSCombatRelease
+150.80 BSGearExpect drop picking 1
+150.90 BSSlomo 1
+152.10 BSGearExpect death none,none,none
+152.10 BSGearExpect drop held
+152.20 bs.OldWay.DeathFix 0
+152.30 BSSwayCam 0 0 0 0
+152.80 quit

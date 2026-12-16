@@ -1,0 +1,43 @@
+# Online, piece FF (lane light, 13 Dec 2026): a creature that falls asleep on its way rests in the players' games too. The FIRST
+# client's script; it puts the second one's hero where he stands.
+# Played by Tools/Online/creature_rest.py (it starts run_online.ps1 and reads the three logs afterwards), never by run_game.ps1.
+# The heroes stand 50 m from the middle of the barley field's camp: its boars are awake (40 m) and stroll. Then both heroes are put
+# 100 m off, and every boar falls asleep where it walks. Before this piece it kept its speed, nothing more was sent, and each
+# player's copy walked on for ever. The nearest boar is asked for 3 s and 9 s later: one place, the same on all three machines.
+# Five times. With bs.OldWay.ServerSleep 1 the copies walk away.
+# So that a boar does walk as the heroes go, this server's boars hardly pause between two walks; and so that they fall asleep and do
+# not go on, seen (piece OO, online_creature_live), it counts a creature as seen within 30 m only:
+# server: -ini:Game:[/Script/BrokenSky.BSCombatSettings]:ServerSeenRadius=3000 -ini:Game:[/Script/BrokenSky.BSCombatSettings]:IdleMinSeconds=0.05 -ini:Game:[/Script/BrokenSky.BSCombatSettings]:IdleMaxSeconds=0.1
+3.00 BSNetWatch 0
+8.00 BSNetPlace -109629 31374 ground 180
+8.30 BSNetPlaceOther -109629 32174 ground 180
+17.00 BSNetPlace -104629 31374 ground 180
+17.30 BSNetPlaceOther -104629 32174 ground 180
+21.00 BSNetUnit rest_1a Furrow_Boar
+27.00 BSNetUnit rest_1b Furrow_Boar
+30.00 BSNetPlace -109629 31374 ground 180
+30.30 BSNetPlaceOther -109629 32174 ground 180
+39.00 BSNetPlace -104629 31374 ground 180
+39.30 BSNetPlaceOther -104629 32174 ground 180
+43.00 BSNetUnit rest_2a Furrow_Boar
+49.00 BSNetUnit rest_2b Furrow_Boar
+52.00 BSNetPlace -109629 31374 ground 180
+52.30 BSNetPlaceOther -109629 32174 ground 180
+61.00 BSNetPlace -104629 31374 ground 180
+61.30 BSNetPlaceOther -104629 32174 ground 180
+65.00 BSNetUnit rest_3a Furrow_Boar
+71.00 BSNetUnit rest_3b Furrow_Boar
+74.00 BSNetPlace -109629 31374 ground 180
+74.30 BSNetPlaceOther -109629 32174 ground 180
+83.00 BSNetPlace -104629 31374 ground 180
+83.30 BSNetPlaceOther -104629 32174 ground 180
+87.00 BSNetUnit rest_4a Furrow_Boar
+93.00 BSNetUnit rest_4b Furrow_Boar
+96.00 BSNetPlace -109629 31374 ground 180
+96.30 BSNetPlaceOther -109629 32174 ground 180
+105.00 BSNetPlace -104629 31374 ground 180
+105.30 BSNetPlaceOther -104629 32174 ground 180
+109.00 BSNetUnit rest_5a Furrow_Boar
+115.00 BSNetUnit rest_5b Furrow_Boar
+120.00 BSNetStartTogether 2
+122.00 quit

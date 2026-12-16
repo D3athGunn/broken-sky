@@ -1,0 +1,124 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.0 BSAIChatLog 1
+1.6 BSAIZoom -2
+# The stage: Word for Highcrown counts as handed in.
+1.7 BSQuestDone the_reeves_welcome
+1.8 BSQuestDone know_your_neighbours
+1.9 BSQuestDone word_for_highcrown
+# First Wind: the frame from Orimel to Saelis by play; she lends a glider for the lesson (the frame leaves the bag).
+2.7 BSNpcGoto saelis 800
+4.9 BSNpcWalkTo saelis 250
+8.2 BSNpcTalk saelis
+9.2 shot quests_zone_highcrown_01_saelis_with_her_folded_wing
+10.2 BSQuestYes
+10.6 BSQuestExpect first_wind active
+10.8 BSGlideExpect has 0
+# The glide's marks stand before their objectives are open, without a name: a banner pole by the Practice Step,
+# one by the Leap.
+11.0 BSQuestExpectMark ob_glide_ring 1 0 0
+11.1 BSQuestExpectMark ob_leap_mark 1 0 0
+11.9 BSNpcGoto orimel 800
+14.1 BSNpcWalkTo orimel 250
+17.4 BSNpcTalk orimel
+18.4 shot quests_zone_highcrown_02_orimel_gives_the_frame
+18.8 BSQuestExpectItem it_glider_frame 1
+19.6 BSNpcGoto saelis 800
+21.8 BSNpcWalkTo saelis 250
+25.0 BSNpcTalk saelis
+25.6 BSQuestExpectCount first_wind o2 1
+25.8 BSQuestExpectItem it_glider_frame 0
+26.2 BSGlideExpect has 1
+26.4 BSNpcBye 0
+# The practice is open (lap-001, 5 Dec 2026): across the river, Fledgling Green's ring of light, its four standards and
+# its name over the middle stand: with the Practice Step's pole, six bodies. That pole is no goal on the maps now and
+# keeps only its name (the glide starts at the Leap, 27 m along the wall); the green's middle has the quest's marker and
+# the maps' pin.
+26.8 BSQuestExpectMark ob_glide_ring 6 1 0
+27.0 BSQuestExpectThingMark ob_glide_ring
+27.2 BSUIState
+27.6 BSTeleport 82064 -42826 20652 160
+29.2 BSLook 160 -20
+30.6 shot quests_zone_highcrown_03_fledgling_green_from_the_leap
+# The practice glide: he stands on the Leap (put there: the walk along the wall is not the test), runs off it, and
+# SPACE IS PRESSED THROUGH THE GAME'S OWN INPUT the moment he is in the air (BSQuestKeyInAir: a player sees that he is
+# falling, a script must be told). THE WING THEN FLIES A PATH (BSQuestGlideAlong, as the AI's gliders fly): past the ring
+# to the north-west and back down into it. From the wall he is too high over the ring to land on it in a straight line;
+# a player turns with A and D. The landing inside the ring is what the quest counts.
+30.9 BSQuestGlide
+31.5 BSTeleport 82064 -42826 20652 174
+33.1 BSLook 174 -10
+33.5 BSLook 174 -10
+33.6 BSQuestKeyInAir SpaceBar 300 5
+33.7 BSDrive 1 0 0 1.6
+35.9 BSQuestGlideAlong 66000,-38500_68000,-40500_69000,-41500 17100
+36.3 BSGlideExpect gliding 1
+41.3 shot quests_zone_highcrown_04_the_practice_glide_over_the_river
+41.5 BSGlideStatus
+77.5 BSGlideExpect landed_in pl_fledgling_green
+77.8 BSQuestExpect first_wind ready
+78.2 shot quests_zone_highcrown_05_landed_on_fledgling_green
+# The step done: the green's ring, standards and name go; the Practice Step's pole stays.
+78.6 BSQuestExpectMark ob_glide_ring 1 0 0
+# The reward: the glider is his (in the bag, and the wing stays on him).
+79.4 BSNpcGoto saelis 800
+81.6 BSNpcWalkTo saelis 250
+84.9 BSNpcTalk saelis
+85.9 shot quests_zone_highcrown_06_saelis_gives_the_glider
+86.9 BSQuestYes
+87.3 BSQuestExpect first_wind done
+87.5 BSQuestDone first_wind
+87.7 BSQuestExpectItem it_sailcloth_glider 1
+87.9 BSGlideExpect has 1
+# She offers The Glide Home in the same breath; Highcrown's answer goes into the bag.
+88.9 BSQuestYes
+89.3 BSQuestExpect the_glide_home active
+89.5 BSQuestExpectItem it_highcrowns_answer 1
+89.7 BSNpcBye 0
+# The flight home: off the Leap's ledge with Space pressed in the air as above (the jump from the Leap is counted
+# when the wing opens near its mark), THE WING STEERS ITSELF down the map's glide line (BSGlideHome: a player
+# steers), and the landing counts within 150 m of the Landing Green's ring.
+90.3 BSTeleport 82064 -42826 20652 164.5
+90.7 BSLook 164.5 -16
+91.9 shot quests_zone_highcrown_07_on_the_leap
+92.1 BSQuestExpectMark ob_leap_mark 1 1 0
+92.3 BSUIState
+92.6 BSQuestGlide
+92.8 BSQuestKeyInAir SpaceBar 300 6
+92.9 BSDrive 1 0 0 2.2
+95.3 BSGlideHome
+95.6 BSGlideExpect gliding 1
+95.7 BSQuestExpectCount the_glide_home o1 1
+96.7 shot quests_zone_highcrown_08_off_the_wall
+136.7 shot quests_zone_highcrown_09_over_the_riftway
+196.7 shot quests_zone_highcrown_10_dawnglade_ahead
+196.9 BSQuestExpectMark ob_landing_ring 4 1 0
+261.9 BSGlideExpect ended landed
+262.0 BSGlideExpect landed_near 150,-127500,47000
+262.4 BSQuestExpectCount the_glide_home o2 1
+262.6 BSQuestGlide
+263.0 shot quests_zone_highcrown_11_landed_by_the_stable
+# The Landing Green's four poles (the landing is counted, so the name is down again), seen from 25 m west of the
+# first.
+263.2 BSQuestExpectMark ob_landing_ring 4 0 0
+263.4 BSQuestGoto ob_landing_ring 3 900 0
+264.0 BSLook 20 -14
+265.0 shot quests_zone_highcrown_12_the_landing_green
+# Highcrown's answer is carried to the Reeve by play: the breastplate, the title, the village's news.
+265.8 BSNpcGoto maera 800
+268.0 BSNpcWalkTo maera 250
+271.3 BSNpcTalk maera
+272.3 shot quests_zone_highcrown_13_the_reeve_and_the_answer
+273.3 BSQuestYes
+273.7 BSQuestExpect the_glide_home done
+273.9 BSQuestDone the_glide_home
+274.1 BSQuestExpectItem it_highcrowns_answer 0
+274.3 BSQuestExpectItem it_dawnsun_breastplate 1
+274.5 BSQuestExpectTitles 1
+274.7 BSQuestExpectWorld player_flew_home 1
+275.1 BSNpcStatus 0
+275.7 shot quests_zone_highcrown_14_the_windborne
+276.1 BSBag
+276.7 BSQuestStatus 1
+277.1 quit

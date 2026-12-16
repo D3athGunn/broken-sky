@@ -1,0 +1,59 @@
+# The village's third round, seen at eye level in the zone by the main chat (20 Nov): the boom above the Great Fall,
+# Oak Landing's bastion, the forge's yard and forecourt, the windmill's sails over a walker's head, the fountain's
+# five hands, the stable moved off the paddock's fence. The hero is put where the village lane's round 3 cameras
+# stand (Tools/Village/dawnglade_layout.json, "cameras_round3"), the camera looks their way from behind him.
+# What to look for: is each piece there and its own mesh, does it stand on the ground (no gap under a wall, no wall
+# sunk to its windows), is its size believable beside the hero, does grass stand through the forecourt's flags,
+# do the sails pass over his head, does the stable's roof hang clear of the fence.
+# Run: python Tools/run_batch.py --name village_r3 --test zone_village_r3 --zone --timeout 600 --keep "^BSWhere|Water:"
+# Pictures: Saved/Tests/zone_village_r3_*.png.
+0.5   BSUIScale 1.0
+3.0   BSTeleport 76245 -13554 16822 133
+6.2   BSLook 133 -7
+6.7   BSWhere
+7.0   shot zone_village_r3_01_the_boom_from_the_east_bank
+7.6   BSTeleport 75786 -13235 16777 70
+10.0  BSLook 70 0
+10.5  BSWhere
+10.8  shot zone_village_r3_02_the_booms_warning_board
+11.4  BSTeleport 74400 -13387 16578 86
+14.4  BSLook 86 1
+14.9  BSWhere
+15.2  shot zone_village_r3_03_a_swimmer_at_the_boom
+15.8  BSTeleport 39170 -19150 9450 -170
+19.2  BSLook -170 -5
+19.7  BSWhere
+20.0  shot zone_village_r3_04_on_oak_landings_bastion
+20.6  BSTeleport 40150 -19450 9475 172
+23.2  BSLook 172 -6
+23.7  BSWhere
+24.0  shot zone_village_r3_05_the_bastion_from_the_east
+24.6  BSTeleport -140035 56094 1320 106
+28.0  BSLook 106 -4
+28.5  BSWhere
+28.8  shot zone_village_r3_06_the_forge_yard_from_the_square
+29.4  BSTeleport -139475 57225 1290 177
+31.8  BSLook 177 -6
+32.3  BSWhere
+32.6  shot zone_village_r3_07_in_the_forge_yard
+33.2  BSTeleport -151686 47662 2556 180
+35.8  BSLook 180 36
+36.3  BSWhere
+36.6  shot zone_village_r3_08_under_the_windmills_sails
+37.2  BSTeleport -151951 46368 2522 112
+39.6  BSLook 112 20
+40.1  BSWhere
+40.4  shot zone_village_r3_09_the_windmill_from_the_side
+41.0  BSTeleport -138350 52500 1491 -101
+43.6  BSLook -101 7
+44.1  BSWhere
+44.4  shot zone_village_r3_10_the_fountains_hands
+45.0  BSTeleport -138240 52110 1541 -126
+47.4  BSLook -126 10
+47.9  BSWhere
+48.2  shot zone_village_r3_11_the_fountains_hands_close
+48.8  BSTeleport -122450 48350 1545 -98
+51.4  BSLook -98 -2
+51.9  BSWhere
+52.2  shot zone_village_r3_12_the_stable_from_the_paddock
+53.4  quit

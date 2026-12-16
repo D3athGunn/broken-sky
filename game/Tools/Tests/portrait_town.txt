@@ -1,0 +1,13 @@
+#! -Extra -BSSaveSlot=Test_portrait_town
+#! -Extra -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bEnabled=False
+#! -Extra -RenderOffscreen
+#! -Extra -BENCHMARK
+#! -Extra -FPS=12
+# Only the named target in the town. BSUITarget needs the full name of the plate.
+0.1 BSUIScale 1.0
+1.0 BSUIDebug 0
+2.0 BSNpcGoto bolka 380
+4.0 BSUITarget Bolka_Softhammer
+5.4 BSUIState
+5.7 shot portrait_town_bolka
+6.0 quit

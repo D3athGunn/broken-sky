@@ -1,0 +1,2069 @@
+{
+ "status": "designed, not in the game yet",
+ "about": "The roster. Thirteen of nineteen entries walk on a mount's skeleton; three walk on a hero's; two bodies are new (the Driftstone, which has no skeleton, and the Glade Sheep, on the war boar's skeleton).",
+ "mount_bodies": [
+  {
+   "id": "mount_riding_horse",
+   "name": "riding horse"
+  },
+  {
+   "id": "mount_white_stag",
+   "name": "white stag"
+  },
+  {
+   "id": "mount_war_boar",
+   "name": "war boar"
+  },
+  {
+   "id": "mount_wyrmling",
+   "name": "wyrmling"
+  },
+  {
+   "id": "mount_dusk_lizard",
+   "name": "dusk lizard"
+  },
+  {
+   "id": "mount_rift_strider",
+   "name": "rift strider"
+  }
+ ],
+ "fairness": {
+  "road_clearance_cm": {
+   "hostile_or_territorial": 2500,
+   "passive_or_skittish": 1000,
+   "rule": "the edge of every spawn area keeps this distance from the Riftway, the Skysteps, the bridge and the gate road"
+  },
+  "rim_clearance_cm": 1000,
+  "one_melee_attacker": "of the creatures that fight one hero, one bites him; one more engages him from 6 m with what works from there (a spit, a rush, a lunge); whoever comes after those two waits at 6 m until one falls, and a waiting one that he strikes goes in (built in combat piece B, 20 Nov 2026: with two that bite, a level 4 mage fell to 17% and a skirmisher to 15% on the Wyrmling Shelf)",
+  "tells": "every ability has a tell of 0.6 s or more, seen inside the camera view, with a sound",
+  "leash": "a creature that passes its leash distance turns back and heals",
+  "levels": "creature levels rise along the road: 1 to 2 at Dawnglade, 4 to 6 on the Riftway, 5 to 6 at the pass and in the wood, 8 and 9 for the two elites",
+  "village_clearance_cm": {
+   "hostile_or_territorial": 6000,
+   "rule": "villages-001: the edge of every hostile or territorial spawn area keeps this distance from the edge of every hamlet (a place of kind hamlet, its radius_cm): the hamlets are safe ground"
+  }
+ },
+ "abilities": [
+  {
+   "id": "ab_tusk_rush",
+   "name": "Tusk Rush",
+   "tell_s": 0.8,
+   "tell": "paws the ground twice and lowers its head",
+   "does": "charges 8 m in a straight line",
+   "answer": "step sideways"
+  },
+  {
+   "id": "ab_tail_sweep",
+   "name": "Tail Sweep",
+   "tell_s": 0.7,
+   "tell": "lifts its tail and turns its shoulder",
+   "does": "sweeps a 180 degree arc behind and beside it, 3 m",
+   "answer": "stand in front or step back"
+  },
+  {
+   "id": "ab_ember_spit",
+   "name": "Ember Spit",
+   "tell_s": 1.0,
+   "tell": "rears its head back, throat glowing gold",
+   "does": "spits an ember up to 15 m",
+   "answer": "move sideways as it fires, or close in"
+  },
+  {
+   "id": "ab_lunge",
+   "name": "Lunge",
+   "tell_s": 0.6,
+   "tell": "flattens to the ground, stripes brighten",
+   "does": "leaps 6 m at the target",
+   "answer": "step sideways"
+  },
+  {
+   "id": "ab_stone_stamp",
+   "name": "Stone Stamp",
+   "tell_s": 1.2,
+   "tell": "raises a foreleg high",
+   "does": "stamps, and a 4 m ring of damage spreads around it",
+   "answer": "back away"
+  },
+  {
+   "id": "ab_shoulder_flare",
+   "name": "Shoulder Flare",
+   "tell_s": 1.5,
+   "tell": "the runestones in its shoulders glow brighter and brighter, a ring is drawn on the ground",
+   "does": "a burst in an 8 m ring",
+   "answer": "leave the ring"
+  },
+  {
+   "id": "ab_shard_toss",
+   "name": "Shard Toss",
+   "tell_s": 0.8,
+   "tell": "its stones draw in tight and the core brightens",
+   "does": "throws one stone up to 12 m",
+   "answer": "move sideways"
+  },
+  {
+   "id": "ab_pick_swing",
+   "name": "Pick Swing",
+   "tell_s": 0.9,
+   "tell": "lifts the pick over one shoulder",
+   "does": "a heavy melee hit",
+   "answer": "step back or block"
+  },
+  {
+   "id": "ab_lookouts_shot",
+   "name": "Lookout's Shot",
+   "tell_s": 1.0,
+   "tell": "kneels and sights along the crossbow, a thin line shows the aim",
+   "does": "a bolt up to 20 m",
+   "answer": "break the line or close in"
+  },
+  {
+   "id": "ab_sledge_swing",
+   "name": "Sledge Swing",
+   "tell_s": 1.3,
+   "tell": "drags the sledge back along the ground, sparks",
+   "does": "a wide arc in front, 4 m",
+   "answer": "get behind her or out of reach"
+  },
+  {
+   "id": "ab_call_the_crew",
+   "name": "Call the Crew",
+   "tell_s": 1.5,
+   "tell": "whistles through her tusks, at half health, once",
+   "does": "two Rimcutter Chiselers run in from the tents",
+   "answer": "finish them or keep on her"
+  },
+  {
+   "id": "ab_demon_fireball",
+   "name": "Fireball",
+   "tell_s": 1.8,
+   "tell": "a ball of fire grows in his raised left hand as he winds up",
+   "does": "throws it in a straight line at a hero 4.5 to 24 m away; it bursts on the first hero in its path and can miss one who moves",
+   "answer": "step sideways as he throws, or close in"
+  },
+  {
+   "id": "ab_demon_stomp",
+   "name": "Burning Stamp",
+   "tell_s": 2.2,
+   "tell": "raises his right foot high, his weight back",
+   "does": "stamps: every hero within 6 m of him takes damage, the ground cracks with lava round his foot and the camera shakes",
+   "answer": "step out of 6 m before the foot lands"
+  }
+ ],
+ "creatures": [
+  {
+   "id": "cr_meadow_horse",
+   "name": "Meadow Horse",
+   "kind": "beast",
+   "behaviour": "passive",
+   "body": {
+    "shares": "mount_riding_horse",
+    "scale": 0.95,
+    "changes": "no tack; bay, dun and grey coats"
+   },
+   "level": 2,
+   "xp": 8,
+   "health": 70,
+   "look": "Unsaddled horses in three coat colours, grazing in a loose herd.",
+   "spawns": [
+    {
+     "place": "pl_sweetgrass_meadow",
+     "px": [
+      400,
+      645
+     ],
+     "cm": [
+      -100000,
+      36250
+     ],
+     "radius_cm": 4000,
+     "count": 6
+    },
+    {
+     "place": "pl_long_meadow",
+     "px": [
+      470,
+      540
+     ],
+     "cm": [
+      -82500,
+      10000
+     ],
+     "radius_cm": 8000,
+     "count": 5
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 160,
+    "run_cm_s": 1000
+   },
+   "group": "herd",
+   "respawn_s": 120,
+   "habits": [
+    "grazes, walks a few steps, grazes",
+    "every two to four minutes the whole herd gallops a wide loop inside its area and settles again",
+    "lifts its head and watches a rider who passes within 20 m",
+    "if struck, the herd runs to the far side of its area"
+   ],
+   "attack": null,
+   "drops": [],
+   "clips": [
+    "idle",
+    "graze",
+    "walk",
+    "gallop",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_dapple_stag",
+   "name": "Dapple Stag",
+   "kind": "beast",
+   "behaviour": "skittish",
+   "body": {
+    "shares": "mount_white_stag",
+    "scale": 0.9,
+    "changes": "no tack; red-brown coat with pale dapples"
+   },
+   "level": 3,
+   "xp": 8,
+   "health": 60,
+   "look": "A red-brown stag with pale dapples and a full rack.",
+   "spawns": [
+    {
+     "place": "pl_lantern_wood",
+     "px": [
+      918,
+      462
+     ],
+     "cm": [
+      29500,
+      -9500
+     ],
+     "radius_cm": 3000,
+     "count": 4,
+     "note": "the wood's west edge"
+    },
+    {
+     "place": "pl_stag_rise",
+     "px": [
+      620,
+      470
+     ],
+     "cm": [
+      -45000,
+      -7500
+     ],
+     "radius_cm": 8000,
+     "count": 4
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 150,
+    "run_cm_s": 950
+   },
+   "group": "two or three together",
+   "respawn_s": 120,
+   "flee_radius_cm": 1500,
+   "habits": [
+    "browses; freezes with its head up when anyone comes within 25 m",
+    "bounds away at 15 m, stops at 40 m and looks back",
+    "cannot be caught on foot"
+   ],
+   "attack": null,
+   "drops": [
+    {
+     "item": "it_shed_antler",
+     "chance": 0.3
+    },
+    {
+     "item": "it_tine_pendant",
+     "chance": 0.05
+    }
+   ],
+   "clips": [
+    "idle",
+    "browse",
+    "alert",
+    "walk",
+    "bound",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_pale_hind",
+   "name": "Pale Hind",
+   "kind": "beast",
+   "behaviour": "skittish",
+   "body": {
+    "shares": "mount_white_stag",
+    "scale": 0.82,
+    "changes": "no tack, antlers hidden; cream coat"
+   },
+   "level": 2,
+   "xp": 6,
+   "health": 45,
+   "look": "A cream-coloured hind, lighter built than the stags and without antlers.",
+   "spawns": [
+    {
+     "place": "pl_lantern_wood",
+     "px": [
+      938,
+      438
+     ],
+     "cm": [
+      34500,
+      -15500
+     ],
+     "radius_cm": 2000,
+     "count": 4,
+     "note": "between the first two legs of the Skysteps, west of the path"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 150,
+    "run_cm_s": 950
+   },
+   "group": "keeps near the others",
+   "respawn_s": 120,
+   "flee_radius_cm": 1500,
+   "habits": [
+    "browses in dappled light",
+    "bounds away at 15 m"
+   ],
+   "attack": null,
+   "drops": [],
+   "clips": [
+    "idle",
+    "browse",
+    "alert",
+    "walk",
+    "bound",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_wild_white_stag",
+   "name": "Wild White Stag",
+   "kind": "beast",
+   "behaviour": "skittish",
+   "body": {
+    "shares": "mount_white_stag",
+    "scale": 1.05,
+    "changes": "no tack; the mount's own white coat"
+   },
+   "level": 5,
+   "health": 200,
+   "look": "The mount's wild kin: a white stag standing in the trees above the path.",
+   "spawns": [
+    {
+     "place": "pl_lantern_wood",
+     "px": [
+      947,
+      418
+     ],
+     "cm": [
+      36750,
+      -20500
+     ],
+     "radius_cm": 600,
+     "count": 1,
+     "note": "scripted: stands 20 m off the path by the third lamp, watches the climber, bounds away uphill when anyone comes within 12 m, returns after 3 minutes"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 150,
+    "run_cm_s": 1000
+   },
+   "group": "alone",
+   "respawn_s": 180,
+   "flee_radius_cm": 1200,
+   "scripted": true,
+   "attackable": false,
+   "habits": [
+    "a sight on the climb; never fights, cannot be hit"
+   ],
+   "attack": null,
+   "drops": [],
+   "clips": [
+    "idle",
+    "alert",
+    "bound"
+   ]
+  },
+  {
+   "id": "cr_furrow_boar",
+   "name": "Furrow Boar",
+   "kind": "beast",
+   "behaviour": "territorial",
+   "body": {
+    "shares": "mount_war_boar",
+    "scale": 0.75,
+    "changes": "no armour or saddle; mud on the flanks"
+   },
+   "level": 1,
+   "health": 60,
+   "look": "A brown boar with yellow tusks, smaller than the war boar and muddier.",
+   "spawns": [
+    {
+     "place": "pl_barley_field",
+     "px": [
+      341.5,
+      625.5
+     ],
+     "cm": [
+      -114629,
+      31374
+     ],
+     "radius_cm": 2400,
+     "count": 8,
+     "note": "the fight's opening: 26 m of trodden earth in the standing barley (the flora's round 8, Tools/Flora/fields.json clearings, field_north); 24 m keeps them inside it, the barley tall behind and round them"
+    },
+    {
+     "place": "pl_roadside_scrub",
+     "px": [
+      500,
+      625
+     ],
+     "cm": [
+      -75000,
+      31250
+     ],
+     "radius_cm": 3000,
+     "count": 4
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 150,
+    "run_cm_s": 620
+   },
+   "group": "spread out, three or four in sight of each other",
+   "respawn_s": 45,
+   "aggro_radius_cm": 600,
+   "warn_radius_cm": 1000,
+   "leash_cm": 3500,
+   "habits": [
+    "roots in the soil, trots to a new spot, roots again",
+    "snorts and faces anyone within 10 m; attacks at 6 m or after three seconds of being crowded"
+   ],
+   "attack": {
+    "damage": [
+     5,
+     7
+    ],
+    "interval_s": 2.0,
+    "range_cm": 220,
+    "abilities": [
+     "ab_tusk_rush"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_boar_tusk",
+     "chance": 0.6
+    },
+    {
+     "item": "it_bristle_hide",
+     "chance": 0.3
+    }
+   ],
+   "xp": 12,
+   "clips": [
+    "idle",
+    "root",
+    "walk",
+    "run",
+    "attack",
+    "charge",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_furrowling",
+   "name": "Furrowling",
+   "kind": "beast",
+   "behaviour": "skittish",
+   "body": {
+    "shares": "mount_war_boar",
+    "scale": 0.4,
+    "changes": "no tusks, striped back"
+   },
+   "level": 1,
+   "xp": 4,
+   "health": 15,
+   "look": "A striped piglet that follows the nearest boar.",
+   "spawns": [
+    {
+     "place": "pl_barley_field",
+     "px": [
+      340,
+      622
+     ],
+     "cm": [
+      -115000,
+      30500
+     ],
+     "radius_cm": 8000,
+     "count": 4
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 170,
+    "run_cm_s": 600
+   },
+   "group": "follows the nearest Furrow Boar",
+   "respawn_s": 60,
+   "flee_radius_cm": 800,
+   "habits": [
+    "trots after an adult; scatters and squeals when a fight starts, then comes back"
+   ],
+   "attack": null,
+   "drops": [],
+   "clips": [
+    "idle",
+    "walk",
+    "run",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_grandmother_tusk",
+   "name": "Grandmother Tusk",
+   "kind": "beast",
+   "behaviour": "territorial",
+   "body": {
+    "shares": "mount_war_boar",
+    "scale": 1.05,
+    "changes": "no armour; grey muzzle, one very long tusk, scars"
+   },
+   "level": 4,
+   "health": 180,
+   "look": "An old grey-muzzled sow with one tusk twice the length of the other.",
+   "spawns": [
+    {
+     "place": "pl_barley_field",
+     "px": [
+      366,
+      608
+     ],
+     "cm": [
+      -108500,
+      27000
+     ],
+     "radius_cm": 1500,
+     "count": 1,
+     "note": "the field's north-east corner"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 140,
+    "run_cm_s": 640
+   },
+   "group": "alone, three Furrowlings near her",
+   "respawn_s": 600,
+   "named": true,
+   "aggro_radius_cm": 800,
+   "warn_radius_cm": 1200,
+   "leash_cm": 4000,
+   "attack": {
+    "damage": [
+     9,
+     12
+    ],
+    "interval_s": 2.0,
+    "range_cm": 250,
+    "abilities": [
+     "ab_tusk_rush"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_grandmothers_tusk",
+     "chance": 1.0
+    },
+    {
+     "item": "it_bristle_hide",
+     "chance": 1.0
+    },
+    {
+     "item": "it_tuskmother_girdle",
+     "chance": 0.25
+    }
+   ],
+   "xp": 60,
+   "habits": [
+    "roots alone; charges twice in a row when below half health"
+   ],
+   "clips": [
+    "idle",
+    "root",
+    "walk",
+    "run",
+    "attack",
+    "charge",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_cliff_wyrmling",
+   "name": "Cliff Wyrmling",
+   "kind": "beast",
+   "behaviour": "hostile",
+   "body": {
+    "shares": "mount_wyrmling",
+    "scale": 0.8,
+    "changes": "no saddle; duller teal, gold only on the throat"
+   },
+   "level": 4,
+   "health": 110,
+   "look": "A wingless wyrmling in dull teal with a gold throat, low to the ground.",
+   "spawns": [
+    {
+     "place": "pl_wyrmling_shelf",
+     "px": [
+      640,
+      662
+     ],
+     "cm": [
+      -40000,
+      40500
+     ],
+     "radius_cm": 4500,
+     "count": 8
+    },
+    {
+     "place": "pl_brasscrests_perch",
+     "px": [
+      722,
+      622
+     ],
+     "cm": [
+      -19500,
+      30500
+     ],
+     "radius_cm": 1500,
+     "count": 3
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 170,
+    "run_cm_s": 600
+   },
+   "group": "pairs",
+   "respawn_s": 60,
+   "aggro_radius_cm": 1200,
+   "leash_cm": 4000,
+   "habits": [
+    "suns itself on flat rock; pairs squabble over a spot",
+    "hisses with its throat lit before it attacks"
+   ],
+   "attack": {
+    "damage": [
+     9,
+     12
+    ],
+    "interval_s": 2.0,
+    "range_cm": 250,
+    "abilities": [
+     "ab_tail_sweep",
+     "ab_ember_spit"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_wyrmling_scale",
+     "chance": 0.5
+    },
+    {
+     "item": "it_bright_scale",
+     "chance": 0.1
+    },
+    {
+     "item": "it_wyrmling_scale_ring",
+     "chance": 0.04
+    },
+    {
+     "item": "it_wyrmscale_vest",
+     "chance": 0.015
+    },
+    {
+     "item": "it_wyrmscale_leggings",
+     "chance": 0.015
+    },
+    {
+     "item": "it_wyrmscale_boots",
+     "chance": 0.015
+    }
+   ],
+   "xp": 22,
+   "clips": [
+    "idle",
+    "bask",
+    "walk",
+    "run",
+    "bite",
+    "tail sweep",
+    "spit",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_old_brasscrest",
+   "name": "Old Brasscrest",
+   "kind": "beast",
+   "behaviour": "hostile",
+   "body": {
+    "shares": "mount_wyrmling",
+    "scale": 1.3,
+    "changes": "no saddle; brass-coloured crest and back plates"
+   },
+   "level": 6,
+   "health": 320,
+   "look": "The biggest wyrmling on the rim, with a crest the colour of old brass.",
+   "spawns": [
+    {
+     "place": "pl_brasscrests_perch",
+     "px": [
+      722,
+      622
+     ],
+     "cm": [
+      -19500,
+      30500
+     ],
+     "radius_cm": 600,
+     "count": 1
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 170,
+    "run_cm_s": 620
+   },
+   "group": "three Cliff Wyrmlings keep near him",
+   "respawn_s": 600,
+   "named": true,
+   "aggro_radius_cm": 1200,
+   "leash_cm": 4000,
+   "attack": {
+    "damage": [
+     14,
+     18
+    ],
+    "interval_s": 2.0,
+    "range_cm": 300,
+    "abilities": [
+     "ab_tail_sweep",
+     "ab_ember_spit"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_brass_crest_scale",
+     "chance": 1.0
+    },
+    {
+     "item": "it_bright_scale",
+     "chance": 0.5
+    },
+    {
+     "item": "it_brasscrest_ring",
+     "chance": 0.2
+    },
+    {
+     "item": "it_brasscrest_hauberk",
+     "chance": 0.05
+    },
+    {
+     "item": "it_brasscrest_gauntlets",
+     "chance": 0.05
+    },
+    {
+     "item": "it_brasscrest_legguards",
+     "chance": 0.05
+    },
+    {
+     "item": "it_brasscrest_boots",
+     "chance": 0.05
+    }
+   ],
+   "xp": 90,
+   "habits": [
+    "lies on the highest rock of the perch and watches the road"
+   ],
+   "clips": [
+    "idle",
+    "bask",
+    "walk",
+    "run",
+    "bite",
+    "tail sweep",
+    "spit",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_shade_lizard",
+   "name": "Shade Lizard",
+   "kind": "beast",
+   "behaviour": "hostile",
+   "body": {
+    "shares": "mount_dusk_lizard",
+    "scale": 0.8,
+    "changes": "no saddle; stripes dim until it attacks"
+   },
+   "level": 5,
+   "health": 120,
+   "look": "A near-black lizard that lies as still as the rock it is on. Its violet stripes light up when it moves.",
+   "spawns": [
+    {
+     "place": "pl_pass_rocks",
+     "px": [
+      754.8,
+      565.6
+     ],
+     "cm": [
+      -11300,
+      16400
+     ],
+     "radius_cm": 1800,
+     "count": 5
+    },
+    {
+     "place": "pl_lantern_wood",
+     "px": [
+      975,
+      490
+     ],
+     "cm": [
+      43750,
+      -2500
+     ],
+     "radius_cm": 3000,
+     "count": 6,
+     "note": "the low south side of the wood, away from the steps"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 140,
+    "run_cm_s": 680
+   },
+   "group": "alone",
+   "respawn_s": 60,
+   "aggro_radius_cm": 500,
+   "leash_cm": 3500,
+   "ambush": true,
+   "habits": [
+    "lies flat and still on rock or roots; a careful eye can pick it out by the faint stripes",
+    "attacks only when someone comes within 5 m; opens with a Lunge"
+   ],
+   "attack": {
+    "damage": [
+     11,
+     14
+    ],
+    "interval_s": 1.8,
+    "range_cm": 250,
+    "abilities": [
+     "ab_lunge"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_lizard_tail",
+     "chance": 0.4
+    },
+    {
+     "item": "it_striped_hide",
+     "chance": 0.2
+    },
+    {
+     "item": "it_shadefang_charm",
+     "chance": 0.04
+    }
+   ],
+   "xp": 26,
+   "clips": [
+    "lie still",
+    "walk",
+    "run",
+    "bite",
+    "lunge",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_wild_rift_strider",
+   "name": "Wild Rift Strider",
+   "kind": "beast",
+   "behaviour": "passive",
+   "body": {
+    "shares": "mount_rift_strider",
+    "scale": 1.1,
+    "changes": "no saddle; thicker moss, grass growing on the back"
+   },
+   "level": 7,
+   "health": 400,
+   "look": "A walking hillside: mossy stone plates, a slow glow in the shoulder runestones.",
+   "spawns": [
+    {
+     "place": "pl_strider_ground",
+     "px": [
+      640,
+      535
+     ],
+     "cm": [
+      -40000,
+      8750
+     ],
+     "radius_cm": 6000,
+     "count": 3
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 180,
+    "run_cm_s": 500
+   },
+   "group": "three, strung out in a line",
+   "respawn_s": 300,
+   "leash_cm": 5000,
+   "habits": [
+    "walks a slow circuit of its ground and stops to scrape moss off rocks",
+    "ignores riders; turns to face anyone who strikes it and fights back"
+   ],
+   "attack": {
+    "damage": [
+     16,
+     20
+    ],
+    "interval_s": 2.6,
+    "range_cm": 350,
+    "abilities": [
+     "ab_stone_stamp"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_strider_moss",
+     "chance": 1.0
+    },
+    {
+     "item": "it_strider_hide_belt",
+     "chance": 0.04
+    }
+   ],
+   "xp": 40,
+   "clips": [
+    "idle",
+    "scrape",
+    "walk",
+    "run",
+    "stamp",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_cragback",
+   "name": "Cragback",
+   "kind": "beast",
+   "behaviour": "territorial",
+   "body": {
+    "shares": "mount_rift_strider",
+    "scale": 1.5,
+    "changes": "no saddle; plates cracked, the cracks and both shoulder runestones glow bright teal"
+   },
+   "level": 9,
+   "health": 1800,
+   "look": "An old strider half again the size of the others. Its plates are cracked and light leaks out of them.",
+   "spawns": [
+    {
+     "place": "pl_grounded_rock",
+     "px": [
+      665,
+      560
+     ],
+     "cm": [
+      -33750,
+      15000
+     ],
+     "radius_cm": 800,
+     "count": 1
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 160,
+    "run_cm_s": 480
+   },
+   "group": "alone; Greater Driftstones orbit the rock behind him",
+   "respawn_s": 900,
+   "named": true,
+   "elite": true,
+   "aggro_radius_cm": 1000,
+   "warn_radius_cm": 1800,
+   "leash_cm": 4500,
+   "party_size": "four or five",
+   "attack": {
+    "damage": [
+     22,
+     28
+    ],
+    "interval_s": 2.6,
+    "range_cm": 400,
+    "abilities": [
+     "ab_stone_stamp",
+     "ab_shoulder_flare"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_cragbacks_runestone",
+     "chance": 1.0
+    },
+    {
+     "item": "it_strider_moss",
+     "chance": 1.0,
+     "count": 3
+    },
+    {
+     "item": "it_cragheart_shard",
+     "chance": 0.2
+    },
+    {
+     "item": "it_cragbacks_ring",
+     "chance": 0.08
+    },
+    {
+     "item": "it_crag_collar",
+     "chance": 0.06
+    },
+    {
+     "item": "it_dawnsun_gauntlets",
+     "chance": 0.03
+    },
+    {
+     "item": "it_dawnsun_greaves",
+     "chance": 0.03
+    },
+    {
+     "item": "it_dawnsun_sabatons",
+     "chance": 0.03
+    },
+    {
+     "item": "it_cragback_plate",
+     "chance": 0.03
+    },
+    {
+     "item": "it_cragback_gauntlets",
+     "chance": 0.03
+    },
+    {
+     "item": "it_cragback_greaves",
+     "chance": 0.03
+    },
+    {
+     "item": "it_cragback_sabatons",
+     "chance": 0.03
+    }
+   ],
+   "xp": 250,
+   "habits": [
+    "stands against the fallen rock as if guarding it",
+    "lowers his head and rumbles at anyone within 18 m"
+   ],
+   "clips": [
+    "idle",
+    "rumble",
+    "walk",
+    "run",
+    "stamp",
+    "flare",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_driftstone",
+   "name": "Driftstone",
+   "kind": "construct",
+   "behaviour": "territorial",
+   "body": {
+    "own": true,
+    "rig": "none: five to seven stone chunks orbiting a glowing runestone core, moved in code",
+    "scale": 1.0
+   },
+   "level": 2,
+   "health": 50,
+   "look": "A knot of fist-sized stones circling a teal runestone at chest height.",
+   "spawns": [
+    {
+     "place": "pl_west_field",
+     "px": [
+      155,
+      785
+     ],
+     "cm": [
+      -161250,
+      71250
+     ],
+     "radius_cm": 5000,
+     "count": 3
+    },
+    {
+     "place": "pl_south_field",
+     "px": [
+      215,
+      850
+     ],
+     "cm": [
+      -146250,
+      87500
+     ],
+     "radius_cm": 4500,
+     "count": 3
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 250,
+    "run_cm_s": 450
+   },
+   "group": "alone, near a fallen shard",
+   "respawn_s": 45,
+   "aggro_radius_cm": 800,
+   "leash_cm": 3000,
+   "habits": [
+    "drifts in a slow figure of eight around a shard",
+    "its stones spin faster as someone comes near"
+   ],
+   "attack": {
+    "damage": [
+     5,
+     7
+    ],
+    "interval_s": 2.2,
+    "range_cm": 1200,
+    "abilities": [
+     "ab_shard_toss"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_driftstone_core",
+     "chance": 0.35
+    },
+    {
+     "item": "it_drift_pebble",
+     "chance": 0.05
+    }
+   ],
+   "xp": 15,
+   "states": [
+    "calm: slow orbit, steady glow",
+    "angry: tight fast orbit, bright glow",
+    "dead: the stones drop, the core dims and rolls"
+   ]
+  },
+  {
+   "id": "cr_greater_driftstone",
+   "name": "Greater Driftstone",
+   "kind": "construct",
+   "behaviour": "territorial",
+   "body": {
+    "own": true,
+    "rig": "none: the Driftstone's parts at a larger size, nine chunks",
+    "scale": 1.6
+   },
+   "level": 6,
+   "health": 150,
+   "look": "A Driftstone the height of a rider, its stones the size of loaves.",
+   "spawns": [
+    {
+     "place": "pl_grounded_rock",
+     "px": [
+      665,
+      560
+     ],
+     "cm": [
+      -33750,
+      15000
+     ],
+     "radius_cm": 3000,
+     "count": 6
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 250,
+    "run_cm_s": 450
+   },
+   "group": "orbit the fallen rock at different heights",
+   "respawn_s": 90,
+   "aggro_radius_cm": 900,
+   "leash_cm": 3000,
+   "attack": {
+    "damage": [
+     12,
+     15
+    ],
+    "interval_s": 2.2,
+    "range_cm": 1200,
+    "abilities": [
+     "ab_shard_toss"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_driftstone_core",
+     "chance": 0.6
+    },
+    {
+     "item": "it_humming_lodestone",
+     "chance": 0.04
+    }
+   ],
+   "xp": 30,
+   "habits": [
+    "circles the Grounded Rock like a slow moon"
+   ],
+   "states": [
+    "calm",
+    "angry",
+    "dead"
+   ]
+  },
+  {
+   "id": "cr_glade_sheep",
+   "name": "Glade Sheep",
+   "kind": "critter",
+   "behaviour": "passive",
+   "body": {
+    "own": true,
+    "rig": "new mesh on the war boar's skeleton and gait clips",
+    "scale": 0.6
+   },
+   "level": 1,
+   "health": 10,
+   "look": "A round, cream-woolled sheep with a dark face.",
+   "spawns": [
+    {
+     "place": "pl_pasture",
+     "px": [
+      296,
+      768
+     ],
+     "cm": [
+      -126000,
+      67000
+     ],
+     "radius_cm": 3000,
+     "count": 8
+    },
+    {
+     "place": "pl_fleecefold",
+     "px": [
+      1265.7,
+      886.9
+     ],
+     "cm": [
+      116417,
+      96718
+     ],
+     "radius_cm": 900,
+     "count": 6,
+     "note": "villages-001: in Fleecefold's sheepfold (32 by 24 m, fenced, its gate shut)"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 110,
+    "run_cm_s": 450
+   },
+   "group": "flock",
+   "respawn_s": 60,
+   "attackable": false,
+   "habits": [
+    "grazes; bleats when someone walks past",
+    "the flock shuffles away from a mount"
+   ],
+   "attack": null,
+   "drops": [],
+   "clips": [
+    "idle",
+    "graze",
+    "walk",
+    "run"
+   ]
+  },
+  {
+   "id": "cr_lost_lamb",
+   "name": "Lost Lamb",
+   "kind": "critter",
+   "behaviour": "passive",
+   "body": {
+    "own": true,
+    "rig": "the Glade Sheep at a smaller size, one ear white",
+    "scale": 0.35
+   },
+   "level": 1,
+   "health": 30,
+   "look": "A small lamb with one white ear and a loud voice.",
+   "spawns": [
+    {
+     "place": "pl_low_wood_edge",
+     "px": [
+      236,
+      890
+     ],
+     "cm": [
+      -141000,
+      97500
+     ],
+     "radius_cm": 300,
+     "count": 1,
+     "note": "quest only: exists while Home Before Dark is active"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 220,
+    "run_cm_s": 520
+   },
+   "group": "alone",
+   "respawn_s": 10,
+   "quest_only": "q_home_before_dark",
+   "attackable_by_creatures": true,
+   "habits": [
+    "bleats every few seconds until found",
+    "follows the player at walking pace once found; stops to eat if the player gets more than 40 m ahead or rides"
+   ],
+   "attack": null,
+   "drops": [],
+   "clips": [
+    "idle",
+    "graze",
+    "walk",
+    "run",
+    "hit",
+    "death"
+   ]
+  },
+  {
+   "id": "cr_grey_wolf",
+   "name": "Grey Wolf",
+   "kind": "beast",
+   "behaviour": "territorial",
+   "body": {
+    "own": true,
+    "rig": "the mounts' 36 bones with a wolf's legs and paws (assets/mounts/grey-wolf)",
+    "scale": 1.0
+   },
+   "level": 3,
+   "health": 75,
+   "per_level": {
+    "health": 14,
+    "damage": 2,
+    "xp": 3,
+    "note": "a camp may have its own level (its spawn's \"level\"): health, both ends of the bite and the experience change by these for each level from the kind's own"
+   },
+   "look": "A grey wolf, lighter on the belly, throat and inner legs, darker along the back and at the tail's tip, with amber eyes.",
+   "spawns": [
+    {
+     "place": "pl_long_meadow",
+     "px": [
+      480.0,
+      488.0
+     ],
+     "cm": [
+      -80000,
+      -3000
+     ],
+     "radius_cm": 2000,
+     "count": 2,
+     "level": 3,
+     "note": "the edge of the wood north of the Long Meadow"
+    },
+    {
+     "place": "pl_stag_rise",
+     "px": [
+      624.0,
+      418.0
+     ],
+     "cm": [
+      -44000,
+      -20500
+     ],
+     "radius_cm": 2500,
+     "count": 3,
+     "level": 5,
+     "note": "the south edge of the wood north of Stag Rise"
+    },
+    {
+     "place": "pl_lantern_wood",
+     "px": [
+      960.0,
+      486.0
+     ],
+     "cm": [
+      40000,
+      -3500
+     ],
+     "radius_cm": 2500,
+     "count": 2,
+     "level": 8,
+     "note": "deep in the south of the Lantern Wood, between the Skysteps and the rift"
+    },
+    {
+     "place": "pl_lantern_wood",
+     "px": [
+      900.0,
+      456.0
+     ],
+     "cm": [
+      25000,
+      -11000
+     ],
+     "radius_cm": 2500,
+     "count": 3,
+     "level": 6,
+     "note": "the west edge of the Lantern Wood, below the Skysteps"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 140,
+    "run_cm_s": 700
+   },
+   "group": "pack: the two or three of a camp fight together; one bites, the others circle",
+   "spares_prey": true,
+   "howls": true,
+   "respawn_s": 90,
+   "aggro_radius_cm": 900,
+   "warn_radius_cm": 1500,
+   "leash_cm": 5000,
+   "habits": [
+    "pads along the edge of the wood with its pack, nose down",
+    "growls and faces anyone within 15 m; the pack attacks at 9 m or after three seconds of being crowded",
+    "one bites while the others circle the fight; one of them opens with a Lunge",
+    "howls now and then at dusk and at night, and the pack answers"
+   ],
+   "attack": {
+    "damage": [
+     7,
+     9
+    ],
+    "interval_s": 1.8,
+    "range_cm": 220,
+    "abilities": [
+     "ab_lunge"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_wolf_pelt",
+     "chance": 0.45
+    },
+    {
+     "item": "it_wolf_fang",
+     "chance": 0.35
+    },
+    {
+     "item": "silver",
+     "count": [
+      1,
+      2
+     ],
+     "chance": 0.5,
+     "note": "a little coin: silver into the purse"
+    }
+   ],
+   "xp": 18,
+   "clips": [
+    "idle",
+    "look",
+    "walk",
+    "trot",
+    "run",
+    "attack",
+    "lunge",
+    "hit",
+    "howl",
+    "death",
+    "dead"
+   ]
+  },
+  {
+   "id": "cr_rimcutter_chiseler",
+   "name": "Rimcutter Chiseler",
+   "kind": "humanoid",
+   "behaviour": "hostile",
+   "body": {
+    "shares": "hero bodies (orc, human, draconid), both sexes",
+    "outfit": "leather apron, rolled sleeves, a dust scarf over the mouth, a pick; no faction colours"
+   },
+   "level": 6,
+   "health": 130,
+   "look": "A stone thief in a leather apron with a pick over one shoulder.",
+   "spawns": [
+    {
+     "place": "pl_kestrel_crag",
+     "px": [
+      805.4,
+      583.92
+     ],
+     "cm": [
+      1350,
+      20980
+     ],
+     "radius_cm": 80,
+     "count": 1,
+     "note": "the lower camp, alone on the path's upper verge: the first one a hero meets, on the path's own level"
+    },
+    {
+     "place": "pl_kestrel_crag",
+     "px": [
+      803.6,
+      586.0
+     ],
+     "cm": [
+      900,
+      21500
+     ],
+     "radius_cm": 80,
+     "count": 1,
+     "note": "the lower camp, on the shelf beyond the path, beside the lookout (5 m behind the first)"
+    },
+    {
+     "place": "pl_kestrel_crag",
+     "px": [
+      798.48,
+      588.12
+     ],
+     "cm": [
+      -380,
+      22030
+     ],
+     "radius_cm": 80,
+     "count": 1,
+     "note": "the middle ledge, the pair by the path"
+    },
+    {
+     "place": "pl_kestrel_crag",
+     "px": [
+      797.6,
+      587.4
+     ],
+     "cm": [
+      -600,
+      21850
+     ],
+     "radius_cm": 80,
+     "count": 1,
+     "note": "the middle ledge, the pair by the path"
+    },
+    {
+     "place": "pl_kestrel_crag",
+     "px": [
+      797.76,
+      590.6
+     ],
+     "cm": [
+      -560,
+      22650
+     ],
+     "radius_cm": 80,
+     "count": 1,
+     "note": "the middle ledge, its far end, beside the lookout"
+    },
+    {
+     "place": "pl_kestrel_crag",
+     "px": [
+      804.2,
+      590.8
+     ],
+     "cm": [
+      1050,
+      22700
+     ],
+     "radius_cm": 80,
+     "count": 1,
+     "note": "the top, at the path's end, beside the lookout"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 180,
+    "run_cm_s": 560
+   },
+   "group": "two or three per ledge",
+   "respawn_s": 600,
+   "aggro_radius_cm": 800,
+   "leash_cm": 3000,
+   "habits": [
+    "chips at the crag's face, carries a crate to the tents, sits by the cook fire",
+    "at low health one in three runs for the foreman"
+   ],
+   "attack": {
+    "damage": [
+     12,
+     15
+    ],
+    "interval_s": 2.0,
+    "range_cm": 250,
+    "abilities": [
+     "ab_pick_swing"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_rimcutter_chisel",
+     "chance": 0.7
+    },
+    {
+     "item": "it_stolen_runestone",
+     "chance": 0.15
+    },
+    {
+     "item": "it_rimcutters_ring",
+     "chance": 0.04
+    },
+    {
+     "item": "it_rimcutters_mail",
+     "chance": 0.02
+    },
+    {
+     "item": "it_rimcutters_gauntlets",
+     "chance": 0.02
+    }
+   ],
+   "xp": 26,
+   "faction": "Rimcutters"
+  },
+  {
+   "id": "cr_rimcutter_lookout",
+   "name": "Rimcutter Lookout",
+   "kind": "humanoid",
+   "behaviour": "hostile",
+   "body": {
+    "shares": "hero bodies (dark elf, human), both sexes",
+    "outfit": "hooded short cloak in dust colours, a light crossbow, a spyglass on the belt"
+   },
+   "level": 6,
+   "health": 100,
+   "look": "A hooded watcher with a crossbow, on the highest rock in reach.",
+   "spawns": [
+    {
+     "place": "pl_kestrel_crag",
+     "px": [
+      804.6,
+      585.92
+     ],
+     "cm": [
+      1150,
+      21480
+     ],
+     "radius_cm": 80,
+     "count": 1,
+     "note": "the lower camp, at the back of the shelf beyond the path: it sees the path's third leg, 6 m off on the same level, and not the second leg below the rim"
+    },
+    {
+     "place": "pl_kestrel_crag",
+     "px": [
+      798.8,
+      591.2
+     ],
+     "cm": [
+      -300,
+      22800
+     ],
+     "radius_cm": 80,
+     "count": 1,
+     "note": "the middle ledge, its far end"
+    },
+    {
+     "place": "pl_kestrel_crag",
+     "px": [
+      804.6,
+      591.6
+     ],
+     "cm": [
+      1150,
+      22900
+     ],
+     "radius_cm": 80,
+     "count": 1,
+     "note": "the top, watching the path's end"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 180,
+    "run_cm_s": 560
+   },
+   "group": "one per ledge, two at the tower",
+   "respawn_s": 600,
+   "aggro_radius_cm": 1000,
+   "leash_cm": 3000,
+   "back_room_cm": 400,
+   "habits": [
+    "scans the road through a spyglass; shouts when it sees someone on the crag path",
+    "backs away to keep its distance"
+   ],
+   "attack": {
+    "damage": [
+     10,
+     13
+    ],
+    "interval_s": 2.4,
+    "range_cm": 1400,
+    "abilities": [
+     "ab_lookouts_shot"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_stolen_runestone",
+     "chance": 0.2
+    },
+    {
+     "item": "it_spare_bowstring",
+     "chance": 0.3
+    },
+    {
+     "item": "it_lookouts_whistle",
+     "chance": 0.04
+    },
+    {
+     "item": "it_rimcutters_leggings",
+     "chance": 0.02
+    },
+    {
+     "item": "it_rimcutters_boots",
+     "chance": 0.02
+    }
+   ],
+   "xp": 26,
+   "faction": "Rimcutters",
+   "balance_note": "21 Nov 2026, before build 2: it sees a hero at 10 m and shoots to 14 m (it was 18 and 20). Four of them cover the whole top of the Crag, and with 18 m every one of them shot a hero who had come for the first camp."
+  },
+  {
+   "id": "cr_tame_hind",
+   "name": "Moss",
+   "kind": "critter",
+   "behaviour": "passive",
+   "body": {
+    "own": true,
+    "rig": "the Pale Hind's, smaller",
+    "scale": 0.72
+   },
+   "level": 3,
+   "health": 40,
+   "look": "A small cream hind with a white throat, tame since she was a fawn; she sleeps by Hewnwood's runestone.",
+   "spawns": [
+    {
+     "place": "pl_stag_rise",
+     "px": [
+      626.0,
+      482.0
+     ],
+     "cm": [
+      -43500,
+      -4500
+     ],
+     "radius_cm": 300,
+     "count": 1,
+     "note": "quest only: exists while its quest is active"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 220,
+    "run_cm_s": 520
+   },
+   "group": "alone",
+   "respawn_s": 10,
+   "quest_only": "q_the_tame_hind",
+   "attackable_by_creatures": false,
+   "habits": [
+    "grazes where it stands until found",
+    "follows the player at walking pace once found; stops to graze if the player gets more than 40 m ahead or rides"
+   ],
+   "attack": null,
+   "drops": []
+  },
+  {
+   "id": "cr_clover",
+   "name": "Clover",
+   "kind": "critter",
+   "behaviour": "passive",
+   "body": {
+    "own": true,
+    "rig": "the Meadow Horse's",
+    "scale": 0.92
+   },
+   "level": 5,
+   "health": 60,
+   "look": "An old dun cart horse, grey at the muzzle, who wanders off once a season.",
+   "spawns": [
+    {
+     "place": "pl_oatfield_copse",
+     "px": [
+      810.0,
+      306.0
+     ],
+     "cm": [
+      2500,
+      -48500
+     ],
+     "radius_cm": 300,
+     "count": 1,
+     "note": "quest only: exists while its quest is active"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 220,
+    "run_cm_s": 520
+   },
+   "group": "alone",
+   "respawn_s": 10,
+   "quest_only": "q_clover_wanders",
+   "attackable_by_creatures": false,
+   "habits": [
+    "grazes where it stands until found",
+    "follows the player at walking pace once found; stops to graze if the player gets more than 40 m ahead or rides"
+   ],
+   "attack": null,
+   "drops": []
+  },
+  {
+   "id": "cr_bramble_ewe",
+   "name": "Bramble",
+   "kind": "critter",
+   "behaviour": "passive",
+   "body": {
+    "own": true,
+    "rig": "the Glade Sheep's",
+    "scale": 0.62
+   },
+   "level": 6,
+   "health": 40,
+   "look": "A ewe who will not be shorn, her fleece full of burrs and twigs.",
+   "spawns": [
+    {
+     "place": "pl_burrwood",
+     "px": [
+      1314.0,
+      896.0
+     ],
+     "cm": [
+      128500,
+      99000
+     ],
+     "radius_cm": 300,
+     "count": 1,
+     "note": "quest only: exists while its quest is active"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 220,
+    "run_cm_s": 520
+   },
+   "group": "alone",
+   "respawn_s": 10,
+   "quest_only": "q_the_unshorn_ewe",
+   "attackable_by_creatures": false,
+   "habits": [
+    "grazes where it stands until found",
+    "follows the player at walking pace once found; stops to graze if the player gets more than 40 m ahead or rides"
+   ],
+   "attack": null,
+   "drops": []
+  },
+  {
+   "id": "cr_foreman_brugga",
+   "name": "Foreman Brugga",
+   "kind": "humanoid",
+   "behaviour": "hostile",
+   "body": {
+    "shares": "hero body (orc woman), scale 1.15",
+    "outfit": "a mason's leather coat, a long sledgehammer, the beacon's lens wrapped in a coat on her back"
+   },
+   "level": 8,
+   "health": 380,
+   "look": "A broad orc woman with a sledgehammer, who runs the Rimcutters like a quarry.",
+   "spawns": [
+    {
+     "place": "pl_kestrel_crag",
+     "px": [
+      811.2,
+      591.2
+     ],
+     "cm": [
+      2800,
+      22800
+     ],
+     "radius_cm": 100,
+     "count": 1,
+     "note": "the top of the Crag east of the path's end, 15 m from the tower and 16.5 m from her crew at the path's end, on open rock; she stands on her point (a radius of 100 or less) and strolls a metre"
+    }
+   ],
+   "speeds": {
+    "walk_cm_s": 170,
+    "run_cm_s": 540
+   },
+   "group": "two Chiselers and two Lookouts at the tower",
+   "respawn_s": 300,
+   "named": true,
+   "elite": true,
+   "aggro_radius_cm": 800,
+   "leash_cm": 3000,
+   "habits": [
+    "walks between the tents and the tower door, checks crates, shouts at the crew"
+   ],
+   "attack": {
+    "damage": [
+     12,
+     15
+    ],
+    "interval_s": 2.4,
+    "range_cm": 300,
+    "abilities": [
+     "ab_sledge_swing",
+     "ab_call_the_crew"
+    ]
+   },
+   "drops": [
+    {
+     "item": "it_beacon_lens",
+     "chance": 1.0,
+     "quest": "q_the_dark_beacon"
+    },
+    {
+     "item": "it_stolen_runestone",
+     "chance": 1.0,
+     "count": 2
+    },
+    {
+     "item": "it_foremans_chain",
+     "chance": 0.15
+    },
+    {
+     "item": "it_bruggas_ironbound_belt",
+     "chance": 0.08
+    },
+    {
+     "item": "it_nightvane_legguards",
+     "chance": 0.03
+    },
+    {
+     "item": "it_nightvane_boots",
+     "chance": 0.03
+    },
+    {
+     "item": "it_frostbloom_gauntlets",
+     "chance": 0.03
+    },
+    {
+     "item": "it_frostbloom_greaves",
+     "chance": 0.03
+    },
+    {
+     "item": "it_frostbloom_sabatons",
+     "chance": 0.03
+    }
+   ],
+   "xp": 120,
+   "faction": "Rimcutters",
+   "balance_note": "21 Nov 2026, before build 2: 420 health and 13 to 17 a blow (it was 600 and 16 to 20). Until AI players fight beside the player (after build 2) a hero meets her alone; a level 10 knight lost 203 of his 350 health to the 600."
+  },
+  {
+   "id": "cr_demon",
+   "name": "The Demon",
+   "kind": "demon",
+   "behaviour": "hostile",
+   "body": {
+    "own": "The demon has its own skeleton, animations and sword."
+   },
+   "level": 12,
+   "health": 3250,
+   "balance_note": "Health and attack strength were halved in the December balance pass.",
+   "look": "A horned demon four and a half metres tall, with a burning sword. He waits on one knee in the middle of the arena on the mountain.",
+   "spawns": [],
+   "speeds": {
+    "walk_cm_s": 141,
+    "run_cm_s": 210
+   },
+   "group": "alone; met only on the arena, which only the pentagram in the Dawn Wood leads to (demon-001: the demon's subsystem makes him when a hero arrives)",
+   "respawn_s": 0,
+   "named": true,
+   "elite": true,
+   "aggro_radius_cm": 0,
+   "warn_radius_cm": 0,
+   "leash_cm": 5200,
+   "party_size": "one well-equipped hero of level 10, or two or three",
+   "attack": {
+    "damage": [
+     19,
+     24
+    ],
+    "interval_s": 4.6,
+    "range_cm": 495,
+    "note": "two chops in one swing (the clip's hit_s and hit2_s)",
+    "abilities": [
+     "ab_demon_stomp",
+     "ab_demon_fireball"
+    ]
+   },
+   "drops": [],
+   "xp": 0,
+   "reward": "no kill experience and no drops: whoever stood in the arena when he fell chooses his weapon or his necklace, with 1,600 experience (Content/BrokenSky/Data/demon.json)",
+   "habits": [
+    "kneels with his sword on his back until a hero arrives",
+    "rises, roars and draws the sword; he cannot be hurt until it is out"
+   ],
+   "clips": [
+    "kneel",
+    "awaken",
+    "idle",
+    "walk",
+    "walk_start",
+    "walk_stop",
+    "attack",
+    "fireball",
+    "stomp",
+    "death",
+    "dead"
+   ],
+   "spawned_by": "UBSDemonSubsystem: one, in the middle of the arena, when a hero arrives there (demon-001)"
+  }
+ ],
+ "ambient": [
+  {
+   "id": "amb_kestrels",
+   "name": "kestrels",
+   "where": "pl_kestrel_watch",
+   "what": "six to eight small falcons circling the ruined tower and hanging on the wind over the rift",
+   "build": "a flock effect, no AI"
+  },
+  {
+   "id": "amb_lantern_moths",
+   "name": "lantern moths",
+   "where": "pl_skysteps",
+   "what": "pale moths that gather round each lamp of the Skysteps once it is lit",
+   "build": "a particle effect switched on by the lamp"
+  },
+  {
+   "id": "amb_stream_fish",
+   "name": "stream fish",
+   "where": "pl_stream_bridge",
+   "what": "small fish flicking in the mill stream under the bridge",
+   "build": "a particle or flipbook effect"
+  },
+  {
+   "id": "amb_plain_birds",
+   "name": "plain birds",
+   "where": "the plain and the sky",
+   "what": "flocks crossing the plain, as the brief's scale cue",
+   "build": "the title screen's flocks reused"
+  }
+ ]
+}

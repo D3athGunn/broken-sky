@@ -1,0 +1,162 @@
+# Actual play camera. Keep both passes in the same place and light.
+0.2 BSGraphicsPreset 3
+0.3 BSGraphics
+0.4 BSUIShow all 0
+0.5 BSUIOwnPlate 0
+0.6 BSAIClear
+0.7 BSDev time own
+1 BSTeleport -135220 48465 1308 -141.13
+1.5 BSLook -141.13 -17
+1.7 BSCombatWatch player 575 -141.13 -17
+4.3 shot land_mill_stream
+4.6 BSCombatWatchOff
+5 BSTeleport 74545 -26664 16721 107.22
+5.5 BSLook 107.22 -17
+5.7 BSCombatWatch player 575 107.22 -17
+8.3 shot land_river_plateau
+8.6 BSCombatWatchOff
+9 BSTeleport 48504 4549 -9360 137.73
+9.5 BSLook 137.73 -17
+9.7 BSCombatWatch player 575 137.73 -17
+12.3 shot land_river_rift
+12.6 BSCombatWatchOff
+13 BSTeleport -104857 45723 2579 -14.06
+13.5 BSLook -14.06 -17
+13.7 BSCombatWatch player 575 -14.06 -17
+16.3 shot land_riftway
+16.6 BSCombatWatchOff
+17 BSTeleport 45454 -12321 7219 -27.07
+17.5 BSLook -27.07 -13
+17.7 BSCombatWatch player 575 -27.07 -13
+20.3 shot land_skysteps
+20.6 BSCombatWatchOff
+21 BSTeleport 60632 -34585 15744 -14.24
+21.5 BSLook -14.24 -17
+21.7 BSCombatWatch player 575 -14.24 -17
+24.3 shot land_skysteps_top
+24.6 BSCombatWatchOff
+25 BSTeleport 66972 -36012 17138 -10.57
+25.5 BSLook -10.57 -17
+25.7 BSCombatWatch player 575 -10.57 -17
+28.3 shot land_bridge
+28.6 BSCombatWatchOff
+29 BSTeleport 79000 -37250 17445 0.0
+29.5 BSLook 0.0 -17
+29.7 BSCombatWatch player 575 0.0 -17
+32.3 shot land_gate_road
+32.6 BSCombatWatchOff
+33 BSTeleport 90347 -38638 17527 -12.72
+33.5 BSLook -12.72 -17
+33.7 BSCombatWatch player 575 -12.72 -17
+36.3 shot land_high_street
+36.6 BSCombatWatchOff
+37 BSTeleport -150958 13093 1976 -100.47
+37.5 BSLook -100.47 -17
+37.7 BSCombatWatch player 575 -100.47 -17
+40.3 shot land_ledge_trail
+40.6 BSCombatWatchOff
+41 BSTeleport -109 18417 4857 39.7
+41.5 BSLook 39.7 -17
+41.7 BSCombatWatch player 575 39.7 -17
+44.3 shot land_watchtower_path
+44.6 BSCombatWatchOff
+45 BSTeleport 24579 -31626 5105 -116.5
+45.5 BSLook -116.5 -17
+45.7 BSCombatWatch player 575 -116.5 -17
+48.3 shot land_hamlet_sheafton_path
+48.6 BSCombatWatchOff
+49 BSTeleport 8911 -56431 4878 -77.07
+49.5 BSLook -77.07 -17
+49.7 BSCombatWatch player 575 -77.07 -17
+52.3 shot land_hamlet_sheafton_lane
+52.6 BSCombatWatchOff
+53 BSTeleport -55438 19164 3073 -88.85
+53.5 BSLook -88.85 -17
+53.7 BSCombatWatch player 575 -88.85 -17
+56.3 shot land_hamlet_hewnwood_path
+56.6 BSCombatWatchOff
+57 BSTeleport -61901 -9254 3788 -18.42
+57.5 BSLook -18.42 -17
+57.7 BSCombatWatch player 575 -18.42 -17
+60.3 shot land_hamlet_hewnwood_lane
+60.6 BSCombatWatchOff
+61 BSTeleport 75640 44807 3233 64.41
+61.5 BSLook 64.41 -17
+61.7 BSCombatWatch player 575 64.41 -17
+64.3 shot land_hamlet_fleecefold_path
+64.6 BSCombatWatchOff
+65 BSTeleport 113254 91591 2101 29.58
+65.5 BSLook 29.58 -17
+65.7 BSCombatWatch player 575 29.58 -17
+68.3 shot land_hamlet_fleecefold_lane
+68.6 BSCombatWatchOff
+69 BSTeleport 41354 -8171 5504 15.05
+69.5 BSLook 15.05 -17
+69.7 BSCombatWatch player 575 15.05 -17
+72.3 shot land_rift_bridge_path
+72.6 BSCombatWatchOff
+73 BSTeleport 66220 21260 2787 -51.58
+73.5 BSLook -51.58 -17
+73.7 BSCombatWatch player 575 -51.58 -17
+76.3 shot land_cliff_zigzag_foot
+76.6 BSCombatWatchOff
+77 BSTeleport 94110 8510 8101 28.9
+77.5 BSLook 28.9 -13
+77.7 BSCombatWatch player 575 28.9 -13
+80.3 shot land_cliff_zigzag
+80.6 BSCombatWatchOff
+81 BSTeleport 136713 73590 3261 -36.55
+81.5 BSLook -36.55 -17
+81.7 BSCombatWatch player 575 -36.55 -17
+84.3 shot land_cliff_ramp_foot
+84.6 BSCombatWatchOff
+85 BSTeleport 146481 30702 9003 -174.15
+85.5 BSLook -174.15 -13
+85.7 BSCombatWatch player 575 -174.15 -13
+88.3 shot land_cliff_ramp
+88.6 BSCombatWatchOff
+89 BSTeleport 108153 6350 17780 -128.22
+89.5 BSLook -128.22 -17
+89.7 BSCombatWatch player 575 -128.22 -17
+92.3 shot land_cliff_ramp_top
+92.6 BSCombatWatchOff
+93 BSTeleport 91583 -8494 17609 -146.49
+93.5 BSLook -146.49 -17
+93.7 BSCombatWatch player 575 -146.49 -17
+96.3 shot land_cliff_top_path
+96.6 BSCombatWatchOff
+97 BSTeleport -152000 56880 1079 -4.57
+97.5 BSLook -4.57 -19
+97.7 BSCombatWatch player 575 -4.57 -19
+100.3 shot land_valley_road
+100.6 BSCombatWatchOff
+101 BSTeleport -138160 50100 1341 -101.31
+101.5 BSLook -101.31 -19
+101.7 BSCombatWatch player 575 -101.31 -19
+104.3 shot land_inn_lane
+104.6 BSCombatWatchOff
+105 BSTeleport -139664 48513 1313 -103.38
+105.5 BSLook -103.38 -19
+105.7 BSCombatWatch player 575 -103.38 -19
+108.3 shot land_mill_lane
+108.6 BSCombatWatchOff
+109 BSTeleport -145850 56770 1191 67.93
+109.5 BSLook 67.93 -19
+109.7 BSCombatWatch player 575 67.93 -19
+112.3 shot land_yard_lane
+112.6 BSCombatWatchOff
+113 BSTeleport -149900 55760 1140 -113.05
+113.5 BSLook -113.05 -19
+113.7 BSCombatWatch player 575 -113.05 -19
+116.3 shot land_windmill_path
+116.6 BSCombatWatchOff
+117 BSQuestRouteSurvey "-107298,46262 -106319,46059 -105363,45758 -104386,45547 -103387,45419 -102400,45244" 0 150 80
+117.5 BSQuestRouteSurvey "25428,-29814 25006,-30722 24610,-31642 24208,-32559 23707,-33426 23196,-34289" 0 150 80
+118.0 BSQuestRouteSurvey "-123375,49500 @ob_ride_post @ob_lap_finish -123375,49500" 0 200 600
+119.0 BSDev goto 47893 -23525 -35
+124.0 BSLook -35 -10
+124.15 BSCombatWatch player 520 -35 -14
+126.5 BSPerf 6
+133.1 BSCombatWatchOff
+134.0 BSGraphicsReset
+134.4 quit

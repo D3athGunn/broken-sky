@@ -1,0 +1,63 @@
+0.5 BSUIScale 1.0
+1.0 BSNpcLog 1
+1.0 BSQuestLog 1
+1.2 BSUIDebug 1
+1.8 BSQuestDone the_reeves_welcome
+# ---------------------------------------------------------------- 1. Yrvane and the guild ledger
+2.5 BSAITeleportXY -144030 54225
+3.5 BSAIFace -139.8
+5.2 BSUIExpect prompt F:Talk_to_Yrvane
+5.4 shot fx2_prompt_01_facing_yrvane
+5.8 BSNpcKey
+7.0 BSUIExpect quest open
+7.2 shot fx2_prompt_02_f_talks_to_yrvane
+7.6 BSUIKey Escape
+8.4 BSUIKey Escape
+9.0 BSAIFace -80.2
+10.6 BSUIExpect prompt F:Read:_guild_ledger
+10.8 shot fx2_prompt_03_facing_the_ledger
+11.2 BSNpcKey
+12.4 BSUIExpect part.guild shown
+12.6 shot fx2_prompt_04_f_opens_the_ledger
+13.0 BSUIKey Escape
+# Her chosen by a click on her, while he still faces the book: she has the key.
+14.0 BSNpcClick yrvane left
+15.2 BSUIExpect target Yrvane
+15.2 BSUIExpect prompt F:Talk_to_Yrvane
+15.4 shot fx2_prompt_05_yrvane_chosen_by_a_click
+# A click on the ground beside them: no target, no choice; he faces the book, so the book has the key again.
+16.0 BSUIClick screen 0.12 0.62
+17.2 BSUIExpect target none
+17.2 BSUIExpect prompt F:Read:_guild_ledger
+17.4 shot fx2_prompt_06_a_click_on_the_ground_clears
+# ---------------------------------------------------------------- 2. Nell Oakes and the sixth chair
+18.0 BSQuestStart the_sixth_chair
+18.6 BSNpcGoto nell 150
+20.6 BSUIExpect prompt F:Sit_in:_the_sixth_chair
+20.8 shot fx2_prompt_07_the_quest_wants_the_chair
+21.2 BSNpcClick nell left
+22.4 BSUIExpect prompt F:Talk_to_Nell_Oakes
+22.6 shot fx2_prompt_08_nell_chosen_by_a_click
+23.0 BSUIKey Escape
+# ---------------------------------------------------------------- 3. Oswin and the paddock gate
+24.0 BSQuestDone supper_round
+24.2 BSQuestDone a_mount_of_your_own
+25.0 BSNpcGoto oswin 200
+27.0 BSUIExpect prompt F:Talk_to_Oswin
+27.2 shot fx2_prompt_09_facing_oswin
+28.0 BSQuestGoto ob_paddock_gate 1 200 0
+30.0 BSUIExpect prompt F:Open:_paddock_gate
+30.2 shot fx2_prompt_10_facing_the_gate
+# ---------------------------------------------------------------- 4. Ilyra and her spyglass
+31.0 BSQuestStart the_long_look
+31.4 BSQuestCount the_long_look o1 1
+32.0 BSNpcGoto ilyra 150
+34.5 BSUIExpect prompt F:Talk_to_Ilyra
+34.7 shot fx2_prompt_11_facing_ilyra
+35.2 BSQuestGoto ob_spyglass 1 200 0
+37.2 BSUIExpect prompt F:Look_through:_Ilyra's_spyglass
+37.4 shot fx2_prompt_12_facing_the_glass
+37.8 BSNpcClick ilyra left
+39.0 BSUIExpect prompt F:Talk_to_Ilyra
+39.2 shot fx2_prompt_13_ilyra_chosen_by_a_click
+40.0 quit

@@ -1,0 +1,33 @@
+# Online, stage 3, part 3: the things quests gather and use. The SECOND client's script (Vaenor, knight); the first is
+# online_gather_a.txt (what the test does, and how to run it). He takes Kazrith's quest too, picks up the shard Saelis has
+# picked up, and asks Dabney for a draught he may not buy yet.
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 5
+20.20 BSNetGive silver 30
+20.40 BSNetGive quest q_the_reeves_welcome
+25.50 BSLook 137 -12
+26.00 BSNpcTalk kazrith
+27.50 BSUIExpect quest open
+28.00 BSQuestYes
+31.00 BSNetStartTogether 2
+33.00 BSLook 90 -20
+45.00 BSNetStartTogether 2
+45.20 BSNetShot online_gather_02_vaenors_is_there
+46.00 BSQuestUse
+129.50 BSNetStartTogether 2
+130.00 BSNetAsk trade.buy 1 101 1 n:npc_dabney n:it_dreamers_draught
+151.00 BSLook -40 -5
+160.00 BSNetStartTogether 2
+160.20 BSQuestExpectWorld beacon_lit 0
+160.30 BSQuestExpectFire ob_beacon_brazier 0
+160.40 BSNetShot online_gather_05_vaenors_is_dark
+168.00 BSLook 95 -8
+206.00 BSNetStartTogether 2
+206.20 BSQuestExpectWorld beacon_lit 0
+206.50 BSNpcTalk vethaan
+208.50 BSQuestExpectGreeted npc_vethaan none
+208.80 BSNetShot online_gather_06_vethaan_greets_vaenor
+216.00 quit

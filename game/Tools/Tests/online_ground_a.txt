@@ -1,0 +1,41 @@
+# Online, piece QQ (lane gear, 14 Dec 2026): the ground under another player's hero, asked for on the thread that makes his
+# pose (bs.GroundOnWorker 1, the game's way on a client) and on the game thread (0, as before), gives the same numbers.
+# The FIRST client's script (Saelis, who looks on); the second is online_ground_b.txt (Vaenor, who runs). Saelis's window
+# asks both ways for everybody else in every frame (2), and BSGroundExpectSame compares them, to the last digit: the
+# ground's line under the body, the points under each foot, the lean and the slowing on a climb. It counts Vaenor's frames.
+#  1. Vaenor runs in circles over the sloping meadow by Kestrel Pass, on foot, and stops.
+#  2. The same in the saddle, on the riding horse (a mount takes the ground's pitch and roll, and his rider sits on it).
+#  3. He runs from Gate Court up Highcrown's great stair, and down its upper half. Within a few metres of a told flight the
+#     game thread asks, as before; the change from one way to the other is inside the stretch.
+# A body nobody draws makes no pose, so this test needs drawing. With no window, under the GPU lock, about 4 minutes:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_ground -Port 7822 -ClientArgs -RenderOffscreen
+# What a pass needs: run_online.ps1's PASS (0 error lines).
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+3.10 bs.GroundOnWorker 2
+20.00 BSNetPlace -3300 19500 ground 105
+23.00 BSLook 105 -8
+26.00 BSNetStartTogether 2
+26.20 BSGroundCost
+28.70 BSNetShot online_ground_01_on_foot
+49.90 BSGroundWho
+50.00 BSGroundExpectSame Vaenor 300 0
+50.60 BSNetStartTogether 2
+54.90 BSNetPlace -3300 19500 ground 105
+57.90 BSLook 105 -8
+60.90 BSNetStartTogether 2
+61.10 BSGroundCost
+63.00 BSNetShot online_ground_02_in_the_saddle
+84.80 BSGroundWho
+84.90 BSGroundExpectSame Vaenor 300 0
+85.50 BSNetStartTogether 2
+89.80 BSNetPlace 91900 -38700 17740 -12.8
+92.80 BSLook -12.8 2
+95.80 BSNetStartTogether 2
+96.00 BSGroundCost
+100.30 BSNetShot online_ground_03_the_great_stair
+109.00 BSGroundWho
+109.10 BSGroundExpectSame Vaenor 20 100
+109.70 BSNetStartTogether 2
+112.00 quit

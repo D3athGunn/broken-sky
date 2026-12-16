@@ -1,0 +1,36 @@
+# Online, a short first test (lane online, stage 1): two heroes join one server; this one walks, jumps, rides and gets
+# off while the other watches. Played by the FIRST client of Tools/Online/run_online.ps1, never by run_game.ps1:
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_basic
+# The heroes are run_online.ps1's own: Saelis (light elf man, mage) here, Vaenor (orc man, knight) on the second client.
+# What a pass needs: every BSNetExpect "yes" on the server and on both clients, every BSNetSee line the same on the
+# three (Tools/Online/net_see.py), and the server's count of refused places for Saelis at 0 (BSNetGuard). The other
+# window's camera goes with this hero (BSNetWatchOther 2), and every line says where each machine shows his body:
+# near his capsule and drawn (body_off, body_drawn). The zone's fill (world-fill-001): its blockers stop a hero's capsule
+# here (BSWorldFillProbe), and run_online.ps1 checks that the server and both clients hold the same ones (their sign).
+# Each client also compares its blockers with the server's word at the join, and one made to differ takes the server's
+# rows (world-fill-repair-001): BSWorldFillJoin held passes when this machine ends holding exactly the server's blockers.
+3.0 BSNetWatch 0
+24.0 BSNetWatchOther 2 620 150 50
+25.0 BSNetSee joined who=Saelis race=light_elf sex=m class=cl_mage riding=0 glide=0 swim=0 mode=walking body_off_under=60 body_drawn=1
+27.0 BSNetShot online_basic_1_joined
+28.0 BSDrive 1 0 0 3
+29.5 BSNetSee walking who=Saelis mode=walking body_off_under=60 body_drawn=1
+33.0 BSNetSee walked who=Saelis mode=walking
+34.0 BSJump
+34.2 BSNetSee jumping who=Saelis mode=falling
+36.0 BSNetSee landed who=Saelis mode=walking
+37.0 BSMount RidingHorse
+39.5 BSNetSee mounted who=Saelis riding=1 mount=RidingHorse body_off_under=320 body_drawn=1
+40.0 BSNetShot online_basic_2_mounted
+41.0 BSDrive 1 0 0 4
+42.5 BSNetSee riding who=Saelis riding=1 mount=RidingHorse body_off_under=320 body_drawn=1
+43.0 BSNetShot online_basic_3_riding
+44.5 BSNetSee riding_on who=Saelis riding=1 mount=RidingHorse body_off_under=320 body_drawn=1
+46.5 BSDismount
+49.0 BSNetSee dismounted who=Saelis riding=0 mount=none mode=walking body_off_under=60 body_drawn=1
+50.0 BSNetSee other who=Vaenor race=orc sex=m class=cl_knight riding=0
+51.0 BSNetGuard end who=Saelis refused=0
+51.5 BSWorldFillProbe 0.8
+52.0 BSWorldFillExpect 12000 1500
+52.5 BSWorldFillJoin held
+54.0 quit

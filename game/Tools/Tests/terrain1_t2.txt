@@ -1,0 +1,87 @@
+# The terrain lane's round 1 (D039), T2: T1 and hex-tiling on Grass, Meadow, Rock, CliffRock at the middle and large scales. Written by Tools/Terrain/make_terrain_files.py.
+# No checks: the pictures are the result (Saved/Tests/terrain1_t2_*.png), laid beside the other variants' view by view
+# (python Tools/Terrain/terrain_sheets.py). Two BSPerf lines at the end: the ride (12 s) and the range standing still (8 s).
+# Run: python Tools/run_batch.py --name terrain1_t2 --test terrain1_t2 --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+0.5  BSUIShow all 0
+# 01_the_range_from_the_plain: the range north of the Riftway, 0.7 to 2 km: one rock pattern up a whole face, or broad lit and shaded, warm and cool fields
+6.0  BSPhotoOff
+6.2  BSTeleport -90000 30600 2430 -90
+9.5  BSPhotoCam -90000 30000 2445 -90 5 0 75
+13.5  BSWhere
+13.9  shot terrain1_t2_01_the_range_from_the_plain
+# 02_the_mountain_behind_dawnglade: the mountain north of the village over the fields, 1 to 2 km: the far plain's grass and the rock above it
+14.6  BSPhotoOff
+14.8  BSTeleport -124948 70598 836 -95
+18.1  BSPhotoCam -125000 70000 773 -95 6 0 70
+22.1  BSWhere
+22.5  shot terrain1_t2_02_the_mountain_behind_dawnglade
+# 03_the_pass_from_below: from the plain up to the watchtower's crag and the pass: the crag's rock, the rift's edge, the range behind
+23.2  BSPhotoOff
+23.4  BSTeleport -45544 38254 2844 -25
+26.7  BSPhotoCam -45000 38000 2845 -25 4 0 70
+30.7  BSWhere
+31.1  shot terrain1_t2_03_the_pass_from_below
+# 04_the_pass_from_the_watchtower: from the tower's height over the pass to the range: the crag below, the plain, the mountains
+31.8  BSPhotoOff
+32.0  BSTeleport 1500 22000 6780 -145
+35.3  BSPhotoCam -500 24800 8000 -145 -5 0 70
+39.3  BSWhere
+39.7  shot terrain1_t2_04_the_pass_from_the_watchtower
+# 05_the_cliffs_at_the_great_fall: the photo lane's still 03 (look11_06's framing): the rift's walls and the cliffs round the fall
+40.4  BSPhotoOff
+40.6  BSTeleport 1500 22000 6780 -23
+43.9  BSPhotoCam -600 23350 6950 -23 0 0 48
+44.1  BSPhotoLookAt 72700 -8100 3000 0.60 0.47
+47.9  BSWhere
+48.3  shot terrain1_t2_05_the_cliffs_at_the_great_fall
+# 06_highcrowns_rock_from_the_road: from the foot of the Skysteps: the plateau's cliff under Highcrown, the range behind
+49.0  BSPhotoOff
+49.2  BSTeleport 35547 -6606 5204 -41
+52.5  BSPhotoCam 36000 -7000 5148 -41 12 0 75
+56.5  BSWhere
+56.9  shot terrain1_t2_06_highcrowns_rock_from_the_road
+# 07_the_rift_from_its_floor: the photo lane's still 04: the walls of the rift from below, 50 to 300 m
+57.6  BSPhotoOff
+57.8  BSTeleport 51548 5370 -9320 -33
+61.1  BSPhotoCam 50700 5900 -9270 -33 20 0 90
+61.3  BSPhotoLookAt 72700 -8100 3000 0.42 0.39
+65.1  BSWhere
+65.5  shot terrain1_t2_07_the_rift_from_its_floor
+66.2  BSPhotoOff
+66.4  BSTeleport -60000 34500 3222 157.5
+69.7  BSPhotoCamHero 700 25 60 40
+69.9  BSPhotoLookAtHero 80 0.5 0.55
+73.7  BSWhere
+74.1  shot terrain1_t2_08_the_rider_and_the_mountain
+# 09_grass_near: near: the meadow from 1.7 m, 3 to 40 m: as sharp as before, no new blur, no seams
+74.8  BSPhotoOff
+75.0  BSTeleport -62646 37146 2753 135
+78.3  BSPhotoCam -63000 37500 2618 135 -18 0 70
+82.3  BSWhere
+82.7  shot terrain1_t2_09_grass_near
+# 10_the_road_at_the_feet: near: the Riftway at the hero's feet (look_ground10_02's view): calm earth, tracks, the verge
+83.4  BSPhotoOff
+83.6  BSTeleport -60000 34500 3222 -11.7
+86.9  BSLook -11.7 -32
+90.9  BSWhere
+91.3  shot terrain1_t2_10_the_road_at_the_feet
+# 11_rock_underfoot: near: the ledge's rock from 1.7 m: the slabs, the grass in their cracks
+92.0  BSPhotoOff
+92.2  BSTeleport -90396 -45555 25262 7.9
+95.5  BSPhotoCam -90000 -45500 25169 7.9 -40 0 70
+99.5  BSWhere
+99.9  shot terrain1_t2_11_rock_underfoot
+# the frame measure: the ride on the Riftway, then the range from the plain standing still
+100.6  BSPhotoOff
+100.8  BSTeleport -60000 34500 3222 -11.7
+101.3  BSLook -11.7 -6
+104.3  BSMount
+107.3  BSDrive 1 0 0 16
+107.8  BSPerf 12
+120.8  shot terrain1_t2_perf_ride
+123.8  BSMount
+125.8  BSTeleport -90000 30600 2430 -90
+126.6  BSPhotoCam -90000 30000 2445 -90 5 0 75
+130.6  BSPerf 8
+139.6  BSPhotoOff
+140.1  quit

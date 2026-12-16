@@ -1,0 +1,196 @@
+# Read: every BSGearExpect clip Look ends in "yes"; in the pictures the hand flat over the brows, not on the forehead or
+# Run: python Tools/run_batch.py --name look --test gear_polish2_look --timeout 300 --keep "BSPhotoPose|BSGearExpect|NO SUCH|rror"
+0.5 BSUIShow all 0
+0.6 BSUIOwnPlate 0
+1.0 BSTeleport -3000 -3000 100 180
+# ---- light_elf m
+1.50 BSCombatClass cl_archer
+1.60 BSBody light_elf m cl_archer
+1.80 BSGear class 0
+2.30 BSSwayCam 20 260 160 140
+2.90 BSPhotoPose Look
+3.40 BSGearExpect clip Look
+4.10 shot gear_polish2_look_01_light_elf_m_right_1_right
+4.90 shot gear_polish2_look_01_light_elf_m_right_2_across
+5.40 shot gear_polish2_look_01_light_elf_m_right_3_left
+5.90 BSGearExpect clip Look
+6.60 BSSwayCam -40 240 160 140
+7.20 BSPhotoPose Look
+7.70 BSGearExpect clip Look
+8.40 shot gear_polish2_look_01_light_elf_m_left_1_right
+9.20 shot gear_polish2_look_01_light_elf_m_left_2_across
+9.70 shot gear_polish2_look_01_light_elf_m_left_3_left
+10.20 BSGearExpect clip Look
+10.90 BSSwayCam 0 0
+# ---- light_elf f
+11.30 BSCombatClass cl_archer
+11.40 BSBody light_elf f cl_archer
+11.60 BSGear class 0
+12.10 BSSwayCam 20 260 160 140
+12.70 BSPhotoPose Look
+13.20 BSGearExpect clip Look
+13.90 shot gear_polish2_look_02_light_elf_f_right_1_right
+14.70 shot gear_polish2_look_02_light_elf_f_right_2_across
+15.20 shot gear_polish2_look_02_light_elf_f_right_3_left
+15.70 BSGearExpect clip Look
+16.40 BSSwayCam -40 240 160 140
+17.00 BSPhotoPose Look
+17.50 BSGearExpect clip Look
+18.20 shot gear_polish2_look_02_light_elf_f_left_1_right
+19.00 shot gear_polish2_look_02_light_elf_f_left_2_across
+19.50 shot gear_polish2_look_02_light_elf_f_left_3_left
+20.00 BSGearExpect clip Look
+20.70 BSSwayCam 0 0
+# ---- dark_elf m
+21.10 BSCombatClass cl_archer
+21.20 BSBody dark_elf m cl_archer
+21.40 BSGear class 0
+21.90 BSSwayCam 20 260 160 140
+22.50 BSPhotoPose Look
+23.00 BSGearExpect clip Look
+23.70 shot gear_polish2_look_03_dark_elf_m_right_1_right
+24.50 shot gear_polish2_look_03_dark_elf_m_right_2_across
+25.00 shot gear_polish2_look_03_dark_elf_m_right_3_left
+25.50 BSGearExpect clip Look
+26.20 BSSwayCam -40 240 160 140
+26.80 BSPhotoPose Look
+27.30 BSGearExpect clip Look
+28.00 shot gear_polish2_look_03_dark_elf_m_left_1_right
+28.80 shot gear_polish2_look_03_dark_elf_m_left_2_across
+29.30 shot gear_polish2_look_03_dark_elf_m_left_3_left
+29.80 BSGearExpect clip Look
+30.50 BSSwayCam 0 0
+# ---- dark_elf f
+30.90 BSCombatClass cl_archer
+31.00 BSBody dark_elf f cl_archer
+31.20 BSGear class 0
+31.70 BSSwayCam 20 260 160 140
+32.30 BSPhotoPose Look
+32.80 BSGearExpect clip Look
+33.50 shot gear_polish2_look_04_dark_elf_f_right_1_right
+34.30 shot gear_polish2_look_04_dark_elf_f_right_2_across
+34.80 shot gear_polish2_look_04_dark_elf_f_right_3_left
+35.30 BSGearExpect clip Look
+36.00 BSSwayCam -40 240 160 140
+36.60 BSPhotoPose Look
+37.10 BSGearExpect clip Look
+37.80 shot gear_polish2_look_04_dark_elf_f_left_1_right
+38.60 shot gear_polish2_look_04_dark_elf_f_left_2_across
+39.10 shot gear_polish2_look_04_dark_elf_f_left_3_left
+39.60 BSGearExpect clip Look
+40.30 BSSwayCam 0 0
+# ---- human m
+40.70 BSCombatClass cl_archer
+40.80 BSBody human m cl_archer
+41.00 BSGear class 0
+41.50 BSSwayCam 20 260 160 140
+42.10 BSPhotoPose Look
+42.60 BSGearExpect clip Look
+43.30 shot gear_polish2_look_05_human_m_right_1_right
+44.10 shot gear_polish2_look_05_human_m_right_2_across
+44.60 shot gear_polish2_look_05_human_m_right_3_left
+45.10 BSGearExpect clip Look
+45.80 BSSwayCam -40 240 160 140
+46.40 BSPhotoPose Look
+46.90 BSGearExpect clip Look
+47.60 shot gear_polish2_look_05_human_m_left_1_right
+48.40 shot gear_polish2_look_05_human_m_left_2_across
+48.90 shot gear_polish2_look_05_human_m_left_3_left
+49.40 BSGearExpect clip Look
+50.10 BSSwayCam 0 0
+# ---- human f
+50.50 BSCombatClass cl_archer
+50.60 BSBody human f cl_archer
+50.80 BSGear class 0
+51.30 BSSwayCam 20 260 160 140
+51.90 BSPhotoPose Look
+52.40 BSGearExpect clip Look
+53.10 shot gear_polish2_look_06_human_f_right_1_right
+53.90 shot gear_polish2_look_06_human_f_right_2_across
+54.40 shot gear_polish2_look_06_human_f_right_3_left
+54.90 BSGearExpect clip Look
+55.60 BSSwayCam -40 240 160 140
+56.20 BSPhotoPose Look
+56.70 BSGearExpect clip Look
+57.40 shot gear_polish2_look_06_human_f_left_1_right
+58.20 shot gear_polish2_look_06_human_f_left_2_across
+58.70 shot gear_polish2_look_06_human_f_left_3_left
+59.20 BSGearExpect clip Look
+59.90 BSSwayCam 0 0
+# ---- orc m
+60.30 BSCombatClass cl_archer
+60.40 BSBody orc m cl_archer
+60.60 BSGear class 0
+61.10 BSSwayCam 20 260 160 140
+61.70 BSPhotoPose Look
+62.20 BSGearExpect clip Look
+62.90 shot gear_polish2_look_07_orc_m_right_1_right
+63.70 shot gear_polish2_look_07_orc_m_right_2_across
+64.20 shot gear_polish2_look_07_orc_m_right_3_left
+64.70 BSGearExpect clip Look
+65.40 BSSwayCam -40 240 160 140
+66.00 BSPhotoPose Look
+66.50 BSGearExpect clip Look
+67.20 shot gear_polish2_look_07_orc_m_left_1_right
+68.00 shot gear_polish2_look_07_orc_m_left_2_across
+68.50 shot gear_polish2_look_07_orc_m_left_3_left
+69.00 BSGearExpect clip Look
+69.70 BSSwayCam 0 0
+# ---- orc f
+70.10 BSCombatClass cl_archer
+70.20 BSBody orc f cl_archer
+70.40 BSGear class 0
+70.90 BSSwayCam 20 260 160 140
+71.50 BSPhotoPose Look
+72.00 BSGearExpect clip Look
+72.70 shot gear_polish2_look_08_orc_f_right_1_right
+73.50 shot gear_polish2_look_08_orc_f_right_2_across
+74.00 shot gear_polish2_look_08_orc_f_right_3_left
+74.50 BSGearExpect clip Look
+75.20 BSSwayCam -40 240 160 140
+75.80 BSPhotoPose Look
+76.30 BSGearExpect clip Look
+77.00 shot gear_polish2_look_08_orc_f_left_1_right
+77.80 shot gear_polish2_look_08_orc_f_left_2_across
+78.30 shot gear_polish2_look_08_orc_f_left_3_left
+78.80 BSGearExpect clip Look
+79.50 BSSwayCam 0 0
+# ---- draconid m
+79.90 BSCombatClass cl_archer
+80.00 BSBody draconid m cl_archer
+80.20 BSGear class 0
+80.70 BSSwayCam 20 260 160 140
+81.30 BSPhotoPose Look
+81.80 BSGearExpect clip Look
+82.50 shot gear_polish2_look_09_draconid_m_right_1_right
+83.30 shot gear_polish2_look_09_draconid_m_right_2_across
+83.80 shot gear_polish2_look_09_draconid_m_right_3_left
+84.30 BSGearExpect clip Look
+85.00 BSSwayCam -40 240 160 140
+85.60 BSPhotoPose Look
+86.10 BSGearExpect clip Look
+86.80 shot gear_polish2_look_09_draconid_m_left_1_right
+87.60 shot gear_polish2_look_09_draconid_m_left_2_across
+88.10 shot gear_polish2_look_09_draconid_m_left_3_left
+88.60 BSGearExpect clip Look
+89.30 BSSwayCam 0 0
+# ---- draconid f
+89.70 BSCombatClass cl_archer
+89.80 BSBody draconid f cl_archer
+90.00 BSGear class 0
+90.50 BSSwayCam 20 260 160 140
+91.10 BSPhotoPose Look
+91.60 BSGearExpect clip Look
+92.30 shot gear_polish2_look_10_draconid_f_right_1_right
+93.10 shot gear_polish2_look_10_draconid_f_right_2_across
+93.60 shot gear_polish2_look_10_draconid_f_right_3_left
+94.10 BSGearExpect clip Look
+94.80 BSSwayCam -40 240 160 140
+95.40 BSPhotoPose Look
+95.90 BSGearExpect clip Look
+96.60 shot gear_polish2_look_10_draconid_f_left_1_right
+97.40 shot gear_polish2_look_10_draconid_f_left_2_across
+97.90 shot gear_polish2_look_10_draconid_f_left_3_left
+98.40 BSGearExpect clip Look
+99.10 BSSwayCam 0 0
+99.80 quit

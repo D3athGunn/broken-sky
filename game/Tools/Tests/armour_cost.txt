@@ -1,0 +1,48 @@
+# Read: each BSWornCost line (draws, triangles, frame, game, render and card times) beside the first; BSWornCount (heroes
+0.50 BSUIShow all 0
+1.00 BSAISpawn 130
+1.30 BSLook 150 -32
+2.20 BSAILevel full
+9.00 BSWornCount
+9.20 BSWornCost old_bodies 5
+15.00 shot armour_cost_1_old_bodies
+15.50 BSWornAll it_roadwardens_cloak 1
+18.00 BSWornCost old_bodies_cloaks 5
+24.00 shot armour_cost_2_old_bodies_cloaks
+24.50 BSWornAll it_roadwardens_cloak 0
+30.00 BSWornCount
+30.20 BSWornCost new_crowd_as_dressed 5
+36.00 shot armour_cost_3a_new_crowd_as_dressed
+36.50 BSWornAll it_fieldhands_shirt 0
+36.55 BSWornAll it_fieldhands_gloves 0
+36.60 BSWornAll it_fieldhands_trousers 0
+36.65 BSWornAll it_fieldhands_boots 0
+36.70 BSWornAll it_roadwardens_cloak 0
+42.00 BSWornCount
+42.20 BSWornCost new_bare 5
+48.00 shot armour_cost_3_new_bare
+48.50 BSWornAll it_fieldhands_shirt 1
+48.55 BSWornAll it_fieldhands_gloves 1
+48.60 BSWornAll it_fieldhands_trousers 1
+48.65 BSWornAll it_fieldhands_boots 1
+52.00 BSWornCount
+52.20 BSWornCost new_ord2 5
+58.00 shot armour_cost_4_new_ord2
+58.50 BSWornAll it_roadwardens_cloak 1
+61.00 BSWornCost new_ord2_cloaks 5
+67.00 shot armour_cost_5_new_ord2_cloaks
+67.50 BSWornAll it_frostbloom_breastplate 1
+67.55 BSWornAll it_frostbloom_gauntlets 1
+67.60 BSWornAll it_frostbloom_greaves 1
+67.65 BSWornAll it_frostbloom_sabatons 1
+71.00 BSWornCount
+71.20 BSWornCost new_uni3_cloaks 5
+77.00 shot armour_cost_6_new_uni3_cloaks
+77.50 BSWornAll it_roadwardens_cloak 0
+77.55 BSWornAll it_frostbloom_breastplate 0
+77.60 BSWornAll it_frostbloom_gauntlets 0
+77.65 BSWornAll it_frostbloom_greaves 0
+77.70 BSWornAll it_frostbloom_sabatons 0
+82.00 BSWornCount
+82.20 BSWornCost old_bodies_again 5
+88.00 quit

@@ -1,0 +1,30 @@
+# fx-next-9dec: the toast's line in a language, where Tools/Lang/lang_check.py's fit check (check 5) measured the
+# Read: "script ran to its end: True" with 0 error lines, BSUICuts "0 single lines were shortened", the three
+0.5 BSUIScale 1.0
+0.7 BSAIOnline 0
+# The minimap's place label and the place banner are hidden: they cut long place names of their own in some
+# languages (seen here on 9 Dec, Spanish and Portuguese; lane server's parts), and this test counts the toast's.
+0.8 BSUIShow minimap 0
+0.9 BSUIShow banner 0
+1.0 BSUICuts start 0 0
+# 01. Lamplighters' Camp.
+2.0 BSAITeleportXY 34500 -6000
+3.5 BSLoadingFell
+4.6 BSUIExpect toastrows 1
+4.9 shot fx_toast_fit_01_lamplighters_camp
+# 02. The Hunter's Hide (after he stands again at the first).
+12.0 BSAITeleportXY -71500 -1500
+13.5 BSLoadingFell
+14.4 BSUIExpect toastrows 1
+14.6 shot fx_toast_fit_02_hunters_hide
+# 03. Rimside Camp.
+22.0 BSAITeleportXY -63250 31750
+23.5 BSLoadingFell
+24.4 BSUIExpect toastrows 1
+24.6 shot fx_toast_fit_03_rimside_camp
+# 04. The return from the rift (its title and line as BSQuestGlide shows them).
+31.0 BSUIToast Back on the Leap: Jump again and keep the wing open.
+31.8 BSUIExpect toastrows 1
+32.0 shot fx_toast_fit_04_rift_return
+33.0 BSUICuts expect 0 0
+34.0 quit

@@ -1,0 +1,1057 @@
+# Then: python Tools/Heroes/make_shin_test.py --check --group 1, and --sheets --group 1
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+1.00 BSTeleport -3000 -3000 100 180
+1.20 BSGear unarmed 0
+# ---- HumanMan
+2.00 BSBody human m
+2.80 bs.ShinParts 0
+2.85 BSWorn it_bonesetters_trousers 0
+2.90 BSWorn it_bonesetters_trousers 1
+3.50 BSSwayCam 30 170 45 35
+4.30 shot armour_shin_HumanMan_Ord1_front_before
+4.45 BSSwayCam 210 170 45 35
+5.25 shot armour_shin_HumanMan_Ord1_back_before
+5.40 bs.ShinParts 1
+5.45 BSWorn it_bonesetters_trousers 0
+5.50 BSWorn it_bonesetters_trousers 1
+6.10 BSWornParts 4 1
+6.15 BSSwayCam 30 170 45 35
+6.95 shot armour_shin_HumanMan_Ord1_front_after
+7.10 BSSwayCam 210 170 45 35
+7.90 shot armour_shin_HumanMan_Ord1_back_after
+8.05 BSWorn it_bonesetters_trousers 0
+8.10 bs.ShinParts 0
+8.15 BSWorn it_fieldhands_trousers 0
+8.20 BSWorn it_fieldhands_trousers 1
+8.80 BSSwayCam 30 170 45 35
+9.60 shot armour_shin_HumanMan_Ord2_front_before
+9.75 BSSwayCam 210 170 45 35
+10.55 shot armour_shin_HumanMan_Ord2_back_before
+10.70 bs.ShinParts 1
+10.75 BSWorn it_fieldhands_trousers 0
+10.80 BSWorn it_fieldhands_trousers 1
+11.40 BSWornParts 4 1
+11.45 BSSwayCam 30 170 45 35
+12.25 shot armour_shin_HumanMan_Ord2_front_after
+12.40 BSSwayCam 210 170 45 35
+13.20 shot armour_shin_HumanMan_Ord2_back_after
+13.35 BSWorn it_fieldhands_trousers 0
+13.40 bs.ShinParts 0
+13.45 BSWorn it_scribes_trousers 0
+13.50 BSWorn it_scribes_trousers 1
+14.10 BSSwayCam 30 170 45 35
+14.90 shot armour_shin_HumanMan_Ord3_front_before
+15.05 BSSwayCam 210 170 45 35
+15.85 shot armour_shin_HumanMan_Ord3_back_before
+16.00 bs.ShinParts 1
+16.05 BSWorn it_scribes_trousers 0
+16.10 BSWorn it_scribes_trousers 1
+16.70 BSWornParts 4 1
+16.75 BSSwayCam 30 170 45 35
+17.55 shot armour_shin_HumanMan_Ord3_front_after
+17.70 BSSwayCam 210 170 45 35
+18.50 shot armour_shin_HumanMan_Ord3_back_after
+18.65 BSWorn it_scribes_trousers 0
+18.70 bs.ShinParts 0
+18.75 BSWorn it_foresters_trousers 0
+18.80 BSWorn it_foresters_trousers 1
+19.40 BSSwayCam 30 170 45 35
+20.20 shot armour_shin_HumanMan_Ord4_front_before
+20.35 BSSwayCam 210 170 45 35
+21.15 shot armour_shin_HumanMan_Ord4_back_before
+21.30 bs.ShinParts 1
+21.35 BSWorn it_foresters_trousers 0
+21.40 BSWorn it_foresters_trousers 1
+22.00 BSWornParts 4 1
+22.05 BSSwayCam 30 170 45 35
+22.85 shot armour_shin_HumanMan_Ord4_front_after
+23.00 BSSwayCam 210 170 45 35
+23.80 shot armour_shin_HumanMan_Ord4_back_after
+23.95 BSWorn it_foresters_trousers 0
+24.00 bs.ShinParts 0
+24.05 BSWorn it_couriers_trousers 0
+24.10 BSWorn it_couriers_trousers 1
+24.70 BSSwayCam 30 170 45 35
+25.50 shot armour_shin_HumanMan_Ord5_front_before
+25.65 BSSwayCam 210 170 45 35
+26.45 shot armour_shin_HumanMan_Ord5_back_before
+26.60 bs.ShinParts 1
+26.65 BSWorn it_couriers_trousers 0
+26.70 BSWorn it_couriers_trousers 1
+27.30 BSWornParts 4 1
+27.35 BSSwayCam 30 170 45 35
+28.15 shot armour_shin_HumanMan_Ord5_front_after
+28.30 BSSwayCam 210 170 45 35
+29.10 shot armour_shin_HumanMan_Ord5_back_after
+29.25 BSWorn it_couriers_trousers 0
+29.30 bs.ShinParts 0
+29.35 BSWorn it_watchmans_breeches 0
+29.40 BSWorn it_watchmans_breeches 1
+30.00 BSSwayCam 30 170 45 35
+30.80 shot armour_shin_HumanMan_Ord6_front_before
+30.95 BSSwayCam 210 170 45 35
+31.75 shot armour_shin_HumanMan_Ord6_back_before
+31.90 bs.ShinParts 1
+31.95 BSWorn it_watchmans_breeches 0
+32.00 BSWorn it_watchmans_breeches 1
+32.60 BSWornParts 4 1
+32.65 BSSwayCam 30 170 45 35
+33.45 shot armour_shin_HumanMan_Ord6_front_after
+33.60 BSSwayCam 210 170 45 35
+34.40 shot armour_shin_HumanMan_Ord6_back_after
+34.55 BSWorn it_watchmans_breeches 0
+34.60 bs.ShinParts 0
+34.65 BSWorn it_wallwalk_legguards 0
+34.70 BSWorn it_wallwalk_legguards 1
+35.30 BSSwayCam 30 170 45 35
+36.10 shot armour_shin_HumanMan_Med1_front_before
+36.25 BSSwayCam 210 170 45 35
+37.05 shot armour_shin_HumanMan_Med1_back_before
+37.20 bs.ShinParts 1
+37.25 BSWorn it_wallwalk_legguards 0
+37.30 BSWorn it_wallwalk_legguards 1
+37.90 BSWornParts 4 1
+37.95 BSSwayCam 30 170 45 35
+38.75 shot armour_shin_HumanMan_Med1_front_after
+38.90 BSSwayCam 210 170 45 35
+39.70 shot armour_shin_HumanMan_Med1_back_after
+39.85 BSWorn it_wallwalk_legguards 0
+39.90 bs.ShinParts 0
+39.95 BSWorn it_kestrel_greaves 0
+40.00 BSWorn it_kestrel_greaves 1
+40.60 BSSwayCam 30 170 45 35
+41.40 shot armour_shin_HumanMan_Med2_front_before
+41.55 BSSwayCam 210 170 45 35
+42.35 shot armour_shin_HumanMan_Med2_back_before
+42.50 bs.ShinParts 1
+42.55 BSWorn it_kestrel_greaves 0
+42.60 BSWorn it_kestrel_greaves 1
+43.20 BSWornParts 4 1
+43.25 BSSwayCam 30 170 45 35
+44.05 shot armour_shin_HumanMan_Med2_front_after
+44.20 BSSwayCam 210 170 45 35
+45.00 shot armour_shin_HumanMan_Med2_back_after
+45.15 BSWorn it_kestrel_greaves 0
+45.20 bs.ShinParts 0
+45.25 BSWorn it_roadwardens_leggings 0
+45.30 BSWorn it_roadwardens_leggings 1
+45.90 BSSwayCam 30 170 45 35
+46.70 shot armour_shin_HumanMan_Med3_front_before
+46.85 BSSwayCam 210 170 45 35
+47.65 shot armour_shin_HumanMan_Med3_back_before
+47.80 bs.ShinParts 1
+47.85 BSWorn it_roadwardens_leggings 0
+47.90 BSWorn it_roadwardens_leggings 1
+48.50 BSWornParts 4 1
+48.55 BSSwayCam 30 170 45 35
+49.35 shot armour_shin_HumanMan_Med3_front_after
+49.50 BSSwayCam 210 170 45 35
+50.30 shot armour_shin_HumanMan_Med3_back_after
+50.45 BSWorn it_roadwardens_leggings 0
+50.50 bs.ShinParts 0
+50.55 BSWorn it_rimcutters_leggings 0
+50.60 BSWorn it_rimcutters_leggings 1
+51.20 BSSwayCam 30 170 45 35
+52.00 shot armour_shin_HumanMan_Med4_front_before
+52.15 BSSwayCam 210 170 45 35
+52.95 shot armour_shin_HumanMan_Med4_back_before
+53.10 bs.ShinParts 1
+53.15 BSWorn it_rimcutters_leggings 0
+53.20 BSWorn it_rimcutters_leggings 1
+53.80 BSWornParts 4 1
+53.85 BSSwayCam 30 170 45 35
+54.65 shot armour_shin_HumanMan_Med4_front_after
+54.80 BSSwayCam 210 170 45 35
+55.60 shot armour_shin_HumanMan_Med4_back_after
+55.75 BSWorn it_rimcutters_leggings 0
+55.80 bs.ShinParts 0
+55.85 BSWorn it_wyrmscale_leggings 0
+55.90 BSWorn it_wyrmscale_leggings 1
+56.50 BSSwayCam 30 170 45 35
+57.30 shot armour_shin_HumanMan_Med5_front_before
+57.45 BSSwayCam 210 170 45 35
+58.25 shot armour_shin_HumanMan_Med5_back_before
+58.40 bs.ShinParts 1
+58.45 BSWorn it_wyrmscale_leggings 0
+58.50 BSWorn it_wyrmscale_leggings 1
+59.10 BSWornParts 4 1
+59.15 BSSwayCam 30 170 45 35
+59.95 shot armour_shin_HumanMan_Med5_front_after
+60.10 BSSwayCam 210 170 45 35
+60.90 shot armour_shin_HumanMan_Med5_back_after
+61.05 BSWorn it_wyrmscale_leggings 0
+61.10 bs.ShinParts 0
+61.15 BSWorn it_nightvane_legguards 0
+61.20 BSWorn it_nightvane_legguards 1
+61.80 BSSwayCam 30 170 45 35
+62.60 shot armour_shin_HumanMan_Uni1_front_before
+62.75 BSSwayCam 210 170 45 35
+63.55 shot armour_shin_HumanMan_Uni1_back_before
+63.70 bs.ShinParts 1
+63.75 BSWorn it_nightvane_legguards 0
+63.80 BSWorn it_nightvane_legguards 1
+64.40 BSWornParts 4 1
+64.45 BSSwayCam 30 170 45 35
+65.25 shot armour_shin_HumanMan_Uni1_front_after
+65.40 BSSwayCam 210 170 45 35
+66.20 shot armour_shin_HumanMan_Uni1_back_after
+66.35 BSWorn it_nightvane_legguards 0
+66.40 bs.ShinParts 0
+66.45 BSWorn it_brasscrest_legguards 0
+66.50 BSWorn it_brasscrest_legguards 1
+67.10 BSSwayCam 30 170 45 35
+67.90 shot armour_shin_HumanMan_Uni2_front_before
+68.05 BSSwayCam 210 170 45 35
+68.85 shot armour_shin_HumanMan_Uni2_back_before
+69.00 bs.ShinParts 1
+69.05 BSWorn it_brasscrest_legguards 0
+69.10 BSWorn it_brasscrest_legguards 1
+69.70 BSWornParts 4 1
+69.75 BSSwayCam 30 170 45 35
+70.55 shot armour_shin_HumanMan_Uni2_front_after
+70.70 BSSwayCam 210 170 45 35
+71.50 shot armour_shin_HumanMan_Uni2_back_after
+71.65 BSWorn it_brasscrest_legguards 0
+71.70 bs.ShinParts 0
+71.75 BSWorn it_frostbloom_greaves 0
+71.80 BSWorn it_frostbloom_greaves 1
+72.40 BSSwayCam 30 170 45 35
+73.20 shot armour_shin_HumanMan_Uni3_front_before
+73.35 BSSwayCam 210 170 45 35
+74.15 shot armour_shin_HumanMan_Uni3_back_before
+74.30 bs.ShinParts 1
+74.35 BSWorn it_frostbloom_greaves 0
+74.40 BSWorn it_frostbloom_greaves 1
+75.00 BSWornParts 4 1
+75.05 BSSwayCam 30 170 45 35
+75.85 shot armour_shin_HumanMan_Uni3_front_after
+76.00 BSSwayCam 210 170 45 35
+76.80 shot armour_shin_HumanMan_Uni3_back_after
+76.95 BSWorn it_frostbloom_greaves 0
+77.00 bs.ShinParts 0
+77.05 BSWorn it_dawnsun_greaves 0
+77.10 BSWorn it_dawnsun_greaves 1
+77.70 BSSwayCam 30 170 45 35
+78.50 shot armour_shin_HumanMan_Uni4_front_before
+78.65 BSSwayCam 210 170 45 35
+79.45 shot armour_shin_HumanMan_Uni4_back_before
+79.60 bs.ShinParts 1
+79.65 BSWorn it_dawnsun_greaves 0
+79.70 BSWorn it_dawnsun_greaves 1
+80.30 BSWornParts 4 1
+80.35 BSSwayCam 30 170 45 35
+81.15 shot armour_shin_HumanMan_Uni4_front_after
+81.30 BSSwayCam 210 170 45 35
+82.10 shot armour_shin_HumanMan_Uni4_back_after
+82.25 BSWorn it_dawnsun_greaves 0
+82.30 bs.ShinParts 0
+82.35 BSWorn it_cragback_greaves 0
+82.40 BSWorn it_cragback_greaves 1
+83.00 BSSwayCam 30 170 45 35
+83.80 shot armour_shin_HumanMan_Uni5_front_before
+83.95 BSSwayCam 210 170 45 35
+84.75 shot armour_shin_HumanMan_Uni5_back_before
+84.90 bs.ShinParts 1
+84.95 BSWorn it_cragback_greaves 0
+85.00 BSWorn it_cragback_greaves 1
+85.60 BSWornParts 4 1
+85.65 BSSwayCam 30 170 45 35
+86.45 shot armour_shin_HumanMan_Uni5_front_after
+86.60 BSSwayCam 210 170 45 35
+87.40 shot armour_shin_HumanMan_Uni5_back_after
+87.55 BSWorn it_cragback_greaves 0
+87.60 BSWorn it_bonesetters_trousers 1
+88.20 BSWorn it_fieldhands_trousers 1
+88.80 BSWornParts 4 1
+88.85 BSWorn it_fieldhands_trousers 0
+# ---- HumanWoman
+88.90 BSBody human f
+89.70 bs.ShinParts 0
+89.75 BSWorn it_bonesetters_trousers 0
+89.80 BSWorn it_bonesetters_trousers 1
+90.40 BSSwayCam 30 170 45 35
+91.20 shot armour_shin_HumanWoman_Ord1_front_before
+91.35 BSSwayCam 210 170 45 35
+92.15 shot armour_shin_HumanWoman_Ord1_back_before
+92.30 bs.ShinParts 1
+92.35 BSWorn it_bonesetters_trousers 0
+92.40 BSWorn it_bonesetters_trousers 1
+93.00 BSWornParts 4 1
+93.05 BSSwayCam 30 170 45 35
+93.85 shot armour_shin_HumanWoman_Ord1_front_after
+94.00 BSSwayCam 210 170 45 35
+94.80 shot armour_shin_HumanWoman_Ord1_back_after
+94.95 BSWorn it_bonesetters_trousers 0
+95.00 bs.ShinParts 0
+95.05 BSWorn it_fieldhands_trousers 0
+95.10 BSWorn it_fieldhands_trousers 1
+95.70 BSSwayCam 30 170 45 35
+96.50 shot armour_shin_HumanWoman_Ord2_front_before
+96.65 BSSwayCam 210 170 45 35
+97.45 shot armour_shin_HumanWoman_Ord2_back_before
+97.60 bs.ShinParts 1
+97.65 BSWorn it_fieldhands_trousers 0
+97.70 BSWorn it_fieldhands_trousers 1
+98.30 BSWornParts 4 1
+98.35 BSSwayCam 30 170 45 35
+99.15 shot armour_shin_HumanWoman_Ord2_front_after
+99.30 BSSwayCam 210 170 45 35
+100.10 shot armour_shin_HumanWoman_Ord2_back_after
+100.25 BSWorn it_fieldhands_trousers 0
+100.30 bs.ShinParts 0
+100.35 BSWorn it_scribes_trousers 0
+100.40 BSWorn it_scribes_trousers 1
+101.00 BSSwayCam 30 170 45 35
+101.80 shot armour_shin_HumanWoman_Ord3_front_before
+101.95 BSSwayCam 210 170 45 35
+102.75 shot armour_shin_HumanWoman_Ord3_back_before
+102.90 bs.ShinParts 1
+102.95 BSWorn it_scribes_trousers 0
+103.00 BSWorn it_scribes_trousers 1
+103.60 BSWornParts 4 1
+103.65 BSSwayCam 30 170 45 35
+104.45 shot armour_shin_HumanWoman_Ord3_front_after
+104.60 BSSwayCam 210 170 45 35
+105.40 shot armour_shin_HumanWoman_Ord3_back_after
+105.55 BSWorn it_scribes_trousers 0
+105.60 bs.ShinParts 0
+105.65 BSWorn it_foresters_trousers 0
+105.70 BSWorn it_foresters_trousers 1
+106.30 BSSwayCam 30 170 45 35
+107.10 shot armour_shin_HumanWoman_Ord4_front_before
+107.25 BSSwayCam 210 170 45 35
+108.05 shot armour_shin_HumanWoman_Ord4_back_before
+108.20 bs.ShinParts 1
+108.25 BSWorn it_foresters_trousers 0
+108.30 BSWorn it_foresters_trousers 1
+108.90 BSWornParts 4 1
+108.95 BSSwayCam 30 170 45 35
+109.75 shot armour_shin_HumanWoman_Ord4_front_after
+109.90 BSSwayCam 210 170 45 35
+110.70 shot armour_shin_HumanWoman_Ord4_back_after
+110.85 BSWorn it_foresters_trousers 0
+110.90 bs.ShinParts 0
+110.95 BSWorn it_couriers_trousers 0
+111.00 BSWorn it_couriers_trousers 1
+111.60 BSSwayCam 30 170 45 35
+112.40 shot armour_shin_HumanWoman_Ord5_front_before
+112.55 BSSwayCam 210 170 45 35
+113.35 shot armour_shin_HumanWoman_Ord5_back_before
+113.50 bs.ShinParts 1
+113.55 BSWorn it_couriers_trousers 0
+113.60 BSWorn it_couriers_trousers 1
+114.20 BSWornParts 4 1
+114.25 BSSwayCam 30 170 45 35
+115.05 shot armour_shin_HumanWoman_Ord5_front_after
+115.20 BSSwayCam 210 170 45 35
+116.00 shot armour_shin_HumanWoman_Ord5_back_after
+116.15 BSWorn it_couriers_trousers 0
+116.20 bs.ShinParts 0
+116.25 BSWorn it_watchmans_breeches 0
+116.30 BSWorn it_watchmans_breeches 1
+116.90 BSSwayCam 30 170 45 35
+117.70 shot armour_shin_HumanWoman_Ord6_front_before
+117.85 BSSwayCam 210 170 45 35
+118.65 shot armour_shin_HumanWoman_Ord6_back_before
+118.80 bs.ShinParts 1
+118.85 BSWorn it_watchmans_breeches 0
+118.90 BSWorn it_watchmans_breeches 1
+119.50 BSWornParts 4 1
+119.55 BSSwayCam 30 170 45 35
+120.35 shot armour_shin_HumanWoman_Ord6_front_after
+120.50 BSSwayCam 210 170 45 35
+121.30 shot armour_shin_HumanWoman_Ord6_back_after
+121.45 BSWorn it_watchmans_breeches 0
+121.50 bs.ShinParts 0
+121.55 BSWorn it_wallwalk_legguards 0
+121.60 BSWorn it_wallwalk_legguards 1
+122.20 BSSwayCam 30 170 45 35
+123.00 shot armour_shin_HumanWoman_Med1_front_before
+123.15 BSSwayCam 210 170 45 35
+123.95 shot armour_shin_HumanWoman_Med1_back_before
+124.10 bs.ShinParts 1
+124.15 BSWorn it_wallwalk_legguards 0
+124.20 BSWorn it_wallwalk_legguards 1
+124.80 BSWornParts 4 1
+124.85 BSSwayCam 30 170 45 35
+125.65 shot armour_shin_HumanWoman_Med1_front_after
+125.80 BSSwayCam 210 170 45 35
+126.60 shot armour_shin_HumanWoman_Med1_back_after
+126.75 BSWorn it_wallwalk_legguards 0
+126.80 bs.ShinParts 0
+126.85 BSWorn it_kestrel_greaves 0
+126.90 BSWorn it_kestrel_greaves 1
+127.50 BSSwayCam 30 170 45 35
+128.30 shot armour_shin_HumanWoman_Med2_front_before
+128.45 BSSwayCam 210 170 45 35
+129.25 shot armour_shin_HumanWoman_Med2_back_before
+129.40 bs.ShinParts 1
+129.45 BSWorn it_kestrel_greaves 0
+129.50 BSWorn it_kestrel_greaves 1
+130.10 BSWornParts 4 1
+130.15 BSSwayCam 30 170 45 35
+130.95 shot armour_shin_HumanWoman_Med2_front_after
+131.10 BSSwayCam 210 170 45 35
+131.90 shot armour_shin_HumanWoman_Med2_back_after
+132.05 BSWorn it_kestrel_greaves 0
+132.10 bs.ShinParts 0
+132.15 BSWorn it_roadwardens_leggings 0
+132.20 BSWorn it_roadwardens_leggings 1
+132.80 BSSwayCam 30 170 45 35
+133.60 shot armour_shin_HumanWoman_Med3_front_before
+133.75 BSSwayCam 210 170 45 35
+134.55 shot armour_shin_HumanWoman_Med3_back_before
+134.70 bs.ShinParts 1
+134.75 BSWorn it_roadwardens_leggings 0
+134.80 BSWorn it_roadwardens_leggings 1
+135.40 BSWornParts 4 1
+135.45 BSSwayCam 30 170 45 35
+136.25 shot armour_shin_HumanWoman_Med3_front_after
+136.40 BSSwayCam 210 170 45 35
+137.20 shot armour_shin_HumanWoman_Med3_back_after
+137.35 BSWorn it_roadwardens_leggings 0
+137.40 bs.ShinParts 0
+137.45 BSWorn it_rimcutters_leggings 0
+137.50 BSWorn it_rimcutters_leggings 1
+138.10 BSSwayCam 30 170 45 35
+138.90 shot armour_shin_HumanWoman_Med4_front_before
+139.05 BSSwayCam 210 170 45 35
+139.85 shot armour_shin_HumanWoman_Med4_back_before
+140.00 bs.ShinParts 1
+140.05 BSWorn it_rimcutters_leggings 0
+140.10 BSWorn it_rimcutters_leggings 1
+140.70 BSWornParts 4 1
+140.75 BSSwayCam 30 170 45 35
+141.55 shot armour_shin_HumanWoman_Med4_front_after
+141.70 BSSwayCam 210 170 45 35
+142.50 shot armour_shin_HumanWoman_Med4_back_after
+142.65 BSWorn it_rimcutters_leggings 0
+142.70 bs.ShinParts 0
+142.75 BSWorn it_wyrmscale_leggings 0
+142.80 BSWorn it_wyrmscale_leggings 1
+143.40 BSSwayCam 30 170 45 35
+144.20 shot armour_shin_HumanWoman_Med5_front_before
+144.35 BSSwayCam 210 170 45 35
+145.15 shot armour_shin_HumanWoman_Med5_back_before
+145.30 bs.ShinParts 1
+145.35 BSWorn it_wyrmscale_leggings 0
+145.40 BSWorn it_wyrmscale_leggings 1
+146.00 BSWornParts 4 1
+146.05 BSSwayCam 30 170 45 35
+146.85 shot armour_shin_HumanWoman_Med5_front_after
+147.00 BSSwayCam 210 170 45 35
+147.80 shot armour_shin_HumanWoman_Med5_back_after
+147.95 BSWorn it_wyrmscale_leggings 0
+148.00 bs.ShinParts 0
+148.05 BSWorn it_nightvane_legguards 0
+148.10 BSWorn it_nightvane_legguards 1
+148.70 BSSwayCam 30 170 45 35
+149.50 shot armour_shin_HumanWoman_Uni1_front_before
+149.65 BSSwayCam 210 170 45 35
+150.45 shot armour_shin_HumanWoman_Uni1_back_before
+150.60 bs.ShinParts 1
+150.65 BSWorn it_nightvane_legguards 0
+150.70 BSWorn it_nightvane_legguards 1
+151.30 BSWornParts 4 1
+151.35 BSSwayCam 30 170 45 35
+152.15 shot armour_shin_HumanWoman_Uni1_front_after
+152.30 BSSwayCam 210 170 45 35
+153.10 shot armour_shin_HumanWoman_Uni1_back_after
+153.25 BSWorn it_nightvane_legguards 0
+153.30 bs.ShinParts 0
+153.35 BSWorn it_brasscrest_legguards 0
+153.40 BSWorn it_brasscrest_legguards 1
+154.00 BSSwayCam 30 170 45 35
+154.80 shot armour_shin_HumanWoman_Uni2_front_before
+154.95 BSSwayCam 210 170 45 35
+155.75 shot armour_shin_HumanWoman_Uni2_back_before
+155.90 bs.ShinParts 1
+155.95 BSWorn it_brasscrest_legguards 0
+156.00 BSWorn it_brasscrest_legguards 1
+156.60 BSWornParts 4 1
+156.65 BSSwayCam 30 170 45 35
+157.45 shot armour_shin_HumanWoman_Uni2_front_after
+157.60 BSSwayCam 210 170 45 35
+158.40 shot armour_shin_HumanWoman_Uni2_back_after
+158.55 BSWorn it_brasscrest_legguards 0
+158.60 bs.ShinParts 0
+158.65 BSWorn it_frostbloom_greaves 0
+158.70 BSWorn it_frostbloom_greaves 1
+159.30 BSSwayCam 30 170 45 35
+160.10 shot armour_shin_HumanWoman_Uni3_front_before
+160.25 BSSwayCam 210 170 45 35
+161.05 shot armour_shin_HumanWoman_Uni3_back_before
+161.20 bs.ShinParts 1
+161.25 BSWorn it_frostbloom_greaves 0
+161.30 BSWorn it_frostbloom_greaves 1
+161.90 BSWornParts 4 1
+161.95 BSSwayCam 30 170 45 35
+162.75 shot armour_shin_HumanWoman_Uni3_front_after
+162.90 BSSwayCam 210 170 45 35
+163.70 shot armour_shin_HumanWoman_Uni3_back_after
+163.85 BSWorn it_frostbloom_greaves 0
+163.90 bs.ShinParts 0
+163.95 BSWorn it_dawnsun_greaves 0
+164.00 BSWorn it_dawnsun_greaves 1
+164.60 BSSwayCam 30 170 45 35
+165.40 shot armour_shin_HumanWoman_Uni4_front_before
+165.55 BSSwayCam 210 170 45 35
+166.35 shot armour_shin_HumanWoman_Uni4_back_before
+166.50 bs.ShinParts 1
+166.55 BSWorn it_dawnsun_greaves 0
+166.60 BSWorn it_dawnsun_greaves 1
+167.20 BSWornParts 4 1
+167.25 BSSwayCam 30 170 45 35
+168.05 shot armour_shin_HumanWoman_Uni4_front_after
+168.20 BSSwayCam 210 170 45 35
+169.00 shot armour_shin_HumanWoman_Uni4_back_after
+169.15 BSWorn it_dawnsun_greaves 0
+169.20 bs.ShinParts 0
+169.25 BSWorn it_cragback_greaves 0
+169.30 BSWorn it_cragback_greaves 1
+169.90 BSSwayCam 30 170 45 35
+170.70 shot armour_shin_HumanWoman_Uni5_front_before
+170.85 BSSwayCam 210 170 45 35
+171.65 shot armour_shin_HumanWoman_Uni5_back_before
+171.80 bs.ShinParts 1
+171.85 BSWorn it_cragback_greaves 0
+171.90 BSWorn it_cragback_greaves 1
+172.50 BSWornParts 4 1
+172.55 BSSwayCam 30 170 45 35
+173.35 shot armour_shin_HumanWoman_Uni5_front_after
+173.50 BSSwayCam 210 170 45 35
+174.30 shot armour_shin_HumanWoman_Uni5_back_after
+174.45 BSWorn it_cragback_greaves 0
+174.50 BSWorn it_bonesetters_trousers 1
+175.10 BSWorn it_fieldhands_trousers 1
+175.70 BSWornParts 4 1
+175.75 BSWorn it_fieldhands_trousers 0
+# ---- LightElfMan
+175.80 BSBody light_elf m
+176.60 bs.ShinParts 0
+176.65 BSWorn it_bonesetters_trousers 0
+176.70 BSWorn it_bonesetters_trousers 1
+177.30 BSSwayCam 30 170 45 35
+178.10 shot armour_shin_LightElfMan_Ord1_front_before
+178.25 BSSwayCam 210 170 45 35
+179.05 shot armour_shin_LightElfMan_Ord1_back_before
+179.20 bs.ShinParts 1
+179.25 BSWorn it_bonesetters_trousers 0
+179.30 BSWorn it_bonesetters_trousers 1
+179.90 BSWornParts 4 1
+179.95 BSSwayCam 30 170 45 35
+180.75 shot armour_shin_LightElfMan_Ord1_front_after
+180.90 BSSwayCam 210 170 45 35
+181.70 shot armour_shin_LightElfMan_Ord1_back_after
+181.85 BSWorn it_bonesetters_trousers 0
+181.90 bs.ShinParts 0
+181.95 BSWorn it_fieldhands_trousers 0
+182.00 BSWorn it_fieldhands_trousers 1
+182.60 BSSwayCam 30 170 45 35
+183.40 shot armour_shin_LightElfMan_Ord2_front_before
+183.55 BSSwayCam 210 170 45 35
+184.35 shot armour_shin_LightElfMan_Ord2_back_before
+184.50 bs.ShinParts 1
+184.55 BSWorn it_fieldhands_trousers 0
+184.60 BSWorn it_fieldhands_trousers 1
+185.20 BSWornParts 4 1
+185.25 BSSwayCam 30 170 45 35
+186.05 shot armour_shin_LightElfMan_Ord2_front_after
+186.20 BSSwayCam 210 170 45 35
+187.00 shot armour_shin_LightElfMan_Ord2_back_after
+187.15 BSWorn it_fieldhands_trousers 0
+187.20 bs.ShinParts 0
+187.25 BSWorn it_scribes_trousers 0
+187.30 BSWorn it_scribes_trousers 1
+187.90 BSSwayCam 30 170 45 35
+188.70 shot armour_shin_LightElfMan_Ord3_front_before
+188.85 BSSwayCam 210 170 45 35
+189.65 shot armour_shin_LightElfMan_Ord3_back_before
+189.80 bs.ShinParts 1
+189.85 BSWorn it_scribes_trousers 0
+189.90 BSWorn it_scribes_trousers 1
+190.50 BSWornParts 4 1
+190.55 BSSwayCam 30 170 45 35
+191.35 shot armour_shin_LightElfMan_Ord3_front_after
+191.50 BSSwayCam 210 170 45 35
+192.30 shot armour_shin_LightElfMan_Ord3_back_after
+192.45 BSWorn it_scribes_trousers 0
+192.50 bs.ShinParts 0
+192.55 BSWorn it_foresters_trousers 0
+192.60 BSWorn it_foresters_trousers 1
+193.20 BSSwayCam 30 170 45 35
+194.00 shot armour_shin_LightElfMan_Ord4_front_before
+194.15 BSSwayCam 210 170 45 35
+194.95 shot armour_shin_LightElfMan_Ord4_back_before
+195.10 bs.ShinParts 1
+195.15 BSWorn it_foresters_trousers 0
+195.20 BSWorn it_foresters_trousers 1
+195.80 BSWornParts 4 1
+195.85 BSSwayCam 30 170 45 35
+196.65 shot armour_shin_LightElfMan_Ord4_front_after
+196.80 BSSwayCam 210 170 45 35
+197.60 shot armour_shin_LightElfMan_Ord4_back_after
+197.75 BSWorn it_foresters_trousers 0
+197.80 bs.ShinParts 0
+197.85 BSWorn it_couriers_trousers 0
+197.90 BSWorn it_couriers_trousers 1
+198.50 BSSwayCam 30 170 45 35
+199.30 shot armour_shin_LightElfMan_Ord5_front_before
+199.45 BSSwayCam 210 170 45 35
+200.25 shot armour_shin_LightElfMan_Ord5_back_before
+200.40 bs.ShinParts 1
+200.45 BSWorn it_couriers_trousers 0
+200.50 BSWorn it_couriers_trousers 1
+201.10 BSWornParts 4 1
+201.15 BSSwayCam 30 170 45 35
+201.95 shot armour_shin_LightElfMan_Ord5_front_after
+202.10 BSSwayCam 210 170 45 35
+202.90 shot armour_shin_LightElfMan_Ord5_back_after
+203.05 BSWorn it_couriers_trousers 0
+203.10 bs.ShinParts 0
+203.15 BSWorn it_watchmans_breeches 0
+203.20 BSWorn it_watchmans_breeches 1
+203.80 BSSwayCam 30 170 45 35
+204.60 shot armour_shin_LightElfMan_Ord6_front_before
+204.75 BSSwayCam 210 170 45 35
+205.55 shot armour_shin_LightElfMan_Ord6_back_before
+205.70 bs.ShinParts 1
+205.75 BSWorn it_watchmans_breeches 0
+205.80 BSWorn it_watchmans_breeches 1
+206.40 BSWornParts 4 1
+206.45 BSSwayCam 30 170 45 35
+207.25 shot armour_shin_LightElfMan_Ord6_front_after
+207.40 BSSwayCam 210 170 45 35
+208.20 shot armour_shin_LightElfMan_Ord6_back_after
+208.35 BSWorn it_watchmans_breeches 0
+208.40 bs.ShinParts 0
+208.45 BSWorn it_wallwalk_legguards 0
+208.50 BSWorn it_wallwalk_legguards 1
+209.10 BSSwayCam 30 170 45 35
+209.90 shot armour_shin_LightElfMan_Med1_front_before
+210.05 BSSwayCam 210 170 45 35
+210.85 shot armour_shin_LightElfMan_Med1_back_before
+211.00 bs.ShinParts 1
+211.05 BSWorn it_wallwalk_legguards 0
+211.10 BSWorn it_wallwalk_legguards 1
+211.70 BSWornParts 4 1
+211.75 BSSwayCam 30 170 45 35
+212.55 shot armour_shin_LightElfMan_Med1_front_after
+212.70 BSSwayCam 210 170 45 35
+213.50 shot armour_shin_LightElfMan_Med1_back_after
+213.65 BSWorn it_wallwalk_legguards 0
+213.70 bs.ShinParts 0
+213.75 BSWorn it_kestrel_greaves 0
+213.80 BSWorn it_kestrel_greaves 1
+214.40 BSSwayCam 30 170 45 35
+215.20 shot armour_shin_LightElfMan_Med2_front_before
+215.35 BSSwayCam 210 170 45 35
+216.15 shot armour_shin_LightElfMan_Med2_back_before
+216.30 bs.ShinParts 1
+216.35 BSWorn it_kestrel_greaves 0
+216.40 BSWorn it_kestrel_greaves 1
+217.00 BSWornParts 4 1
+217.05 BSSwayCam 30 170 45 35
+217.85 shot armour_shin_LightElfMan_Med2_front_after
+218.00 BSSwayCam 210 170 45 35
+218.80 shot armour_shin_LightElfMan_Med2_back_after
+218.95 BSWorn it_kestrel_greaves 0
+219.00 bs.ShinParts 0
+219.05 BSWorn it_roadwardens_leggings 0
+219.10 BSWorn it_roadwardens_leggings 1
+219.70 BSSwayCam 30 170 45 35
+220.50 shot armour_shin_LightElfMan_Med3_front_before
+220.65 BSSwayCam 210 170 45 35
+221.45 shot armour_shin_LightElfMan_Med3_back_before
+221.60 bs.ShinParts 1
+221.65 BSWorn it_roadwardens_leggings 0
+221.70 BSWorn it_roadwardens_leggings 1
+222.30 BSWornParts 4 1
+222.35 BSSwayCam 30 170 45 35
+223.15 shot armour_shin_LightElfMan_Med3_front_after
+223.30 BSSwayCam 210 170 45 35
+224.10 shot armour_shin_LightElfMan_Med3_back_after
+224.25 BSWorn it_roadwardens_leggings 0
+224.30 bs.ShinParts 0
+224.35 BSWorn it_rimcutters_leggings 0
+224.40 BSWorn it_rimcutters_leggings 1
+225.00 BSSwayCam 30 170 45 35
+225.80 shot armour_shin_LightElfMan_Med4_front_before
+225.95 BSSwayCam 210 170 45 35
+226.75 shot armour_shin_LightElfMan_Med4_back_before
+226.90 bs.ShinParts 1
+226.95 BSWorn it_rimcutters_leggings 0
+227.00 BSWorn it_rimcutters_leggings 1
+227.60 BSWornParts 4 1
+227.65 BSSwayCam 30 170 45 35
+228.45 shot armour_shin_LightElfMan_Med4_front_after
+228.60 BSSwayCam 210 170 45 35
+229.40 shot armour_shin_LightElfMan_Med4_back_after
+229.55 BSWorn it_rimcutters_leggings 0
+229.60 bs.ShinParts 0
+229.65 BSWorn it_wyrmscale_leggings 0
+229.70 BSWorn it_wyrmscale_leggings 1
+230.30 BSSwayCam 30 170 45 35
+231.10 shot armour_shin_LightElfMan_Med5_front_before
+231.25 BSSwayCam 210 170 45 35
+232.05 shot armour_shin_LightElfMan_Med5_back_before
+232.20 bs.ShinParts 1
+232.25 BSWorn it_wyrmscale_leggings 0
+232.30 BSWorn it_wyrmscale_leggings 1
+232.90 BSWornParts 4 1
+232.95 BSSwayCam 30 170 45 35
+233.75 shot armour_shin_LightElfMan_Med5_front_after
+233.90 BSSwayCam 210 170 45 35
+234.70 shot armour_shin_LightElfMan_Med5_back_after
+234.85 BSWorn it_wyrmscale_leggings 0
+234.90 bs.ShinParts 0
+234.95 BSWorn it_nightvane_legguards 0
+235.00 BSWorn it_nightvane_legguards 1
+235.60 BSSwayCam 30 170 45 35
+236.40 shot armour_shin_LightElfMan_Uni1_front_before
+236.55 BSSwayCam 210 170 45 35
+237.35 shot armour_shin_LightElfMan_Uni1_back_before
+237.50 bs.ShinParts 1
+237.55 BSWorn it_nightvane_legguards 0
+237.60 BSWorn it_nightvane_legguards 1
+238.20 BSWornParts 4 1
+238.25 BSSwayCam 30 170 45 35
+239.05 shot armour_shin_LightElfMan_Uni1_front_after
+239.20 BSSwayCam 210 170 45 35
+240.00 shot armour_shin_LightElfMan_Uni1_back_after
+240.15 BSWorn it_nightvane_legguards 0
+240.20 bs.ShinParts 0
+240.25 BSWorn it_brasscrest_legguards 0
+240.30 BSWorn it_brasscrest_legguards 1
+240.90 BSSwayCam 30 170 45 35
+241.70 shot armour_shin_LightElfMan_Uni2_front_before
+241.85 BSSwayCam 210 170 45 35
+242.65 shot armour_shin_LightElfMan_Uni2_back_before
+242.80 bs.ShinParts 1
+242.85 BSWorn it_brasscrest_legguards 0
+242.90 BSWorn it_brasscrest_legguards 1
+243.50 BSWornParts 4 1
+243.55 BSSwayCam 30 170 45 35
+244.35 shot armour_shin_LightElfMan_Uni2_front_after
+244.50 BSSwayCam 210 170 45 35
+245.30 shot armour_shin_LightElfMan_Uni2_back_after
+245.45 BSWorn it_brasscrest_legguards 0
+245.50 bs.ShinParts 0
+245.55 BSWorn it_frostbloom_greaves 0
+245.60 BSWorn it_frostbloom_greaves 1
+246.20 BSSwayCam 30 170 45 35
+247.00 shot armour_shin_LightElfMan_Uni3_front_before
+247.15 BSSwayCam 210 170 45 35
+247.95 shot armour_shin_LightElfMan_Uni3_back_before
+248.10 bs.ShinParts 1
+248.15 BSWorn it_frostbloom_greaves 0
+248.20 BSWorn it_frostbloom_greaves 1
+248.80 BSWornParts 4 1
+248.85 BSSwayCam 30 170 45 35
+249.65 shot armour_shin_LightElfMan_Uni3_front_after
+249.80 BSSwayCam 210 170 45 35
+250.60 shot armour_shin_LightElfMan_Uni3_back_after
+250.75 BSWorn it_frostbloom_greaves 0
+250.80 bs.ShinParts 0
+250.85 BSWorn it_dawnsun_greaves 0
+250.90 BSWorn it_dawnsun_greaves 1
+251.50 BSSwayCam 30 170 45 35
+252.30 shot armour_shin_LightElfMan_Uni4_front_before
+252.45 BSSwayCam 210 170 45 35
+253.25 shot armour_shin_LightElfMan_Uni4_back_before
+253.40 bs.ShinParts 1
+253.45 BSWorn it_dawnsun_greaves 0
+253.50 BSWorn it_dawnsun_greaves 1
+254.10 BSWornParts 4 1
+254.15 BSSwayCam 30 170 45 35
+254.95 shot armour_shin_LightElfMan_Uni4_front_after
+255.10 BSSwayCam 210 170 45 35
+255.90 shot armour_shin_LightElfMan_Uni4_back_after
+256.05 BSWorn it_dawnsun_greaves 0
+256.10 bs.ShinParts 0
+256.15 BSWorn it_cragback_greaves 0
+256.20 BSWorn it_cragback_greaves 1
+256.80 BSSwayCam 30 170 45 35
+257.60 shot armour_shin_LightElfMan_Uni5_front_before
+257.75 BSSwayCam 210 170 45 35
+258.55 shot armour_shin_LightElfMan_Uni5_back_before
+258.70 bs.ShinParts 1
+258.75 BSWorn it_cragback_greaves 0
+258.80 BSWorn it_cragback_greaves 1
+259.40 BSWornParts 4 1
+259.45 BSSwayCam 30 170 45 35
+260.25 shot armour_shin_LightElfMan_Uni5_front_after
+260.40 BSSwayCam 210 170 45 35
+261.20 shot armour_shin_LightElfMan_Uni5_back_after
+261.35 BSWorn it_cragback_greaves 0
+261.40 BSWorn it_bonesetters_trousers 1
+262.00 BSWorn it_fieldhands_trousers 1
+262.60 BSWornParts 4 1
+262.65 BSWorn it_fieldhands_trousers 0
+# ---- LightElfWoman
+262.70 BSBody light_elf f
+263.50 bs.ShinParts 0
+263.55 BSWorn it_bonesetters_trousers 0
+263.60 BSWorn it_bonesetters_trousers 1
+264.20 BSSwayCam 30 170 45 35
+265.00 shot armour_shin_LightElfWoman_Ord1_front_before
+265.15 BSSwayCam 210 170 45 35
+265.95 shot armour_shin_LightElfWoman_Ord1_back_before
+266.10 bs.ShinParts 1
+266.15 BSWorn it_bonesetters_trousers 0
+266.20 BSWorn it_bonesetters_trousers 1
+266.80 BSWornParts 4 1
+266.85 BSSwayCam 30 170 45 35
+267.65 shot armour_shin_LightElfWoman_Ord1_front_after
+267.80 BSSwayCam 210 170 45 35
+268.60 shot armour_shin_LightElfWoman_Ord1_back_after
+268.75 BSWorn it_bonesetters_trousers 0
+268.80 bs.ShinParts 0
+268.85 BSWorn it_fieldhands_trousers 0
+268.90 BSWorn it_fieldhands_trousers 1
+269.50 BSSwayCam 30 170 45 35
+270.30 shot armour_shin_LightElfWoman_Ord2_front_before
+270.45 BSSwayCam 210 170 45 35
+271.25 shot armour_shin_LightElfWoman_Ord2_back_before
+271.40 bs.ShinParts 1
+271.45 BSWorn it_fieldhands_trousers 0
+271.50 BSWorn it_fieldhands_trousers 1
+272.10 BSWornParts 4 1
+272.15 BSSwayCam 30 170 45 35
+272.95 shot armour_shin_LightElfWoman_Ord2_front_after
+273.10 BSSwayCam 210 170 45 35
+273.90 shot armour_shin_LightElfWoman_Ord2_back_after
+274.05 BSWorn it_fieldhands_trousers 0
+274.10 bs.ShinParts 0
+274.15 BSWorn it_scribes_trousers 0
+274.20 BSWorn it_scribes_trousers 1
+274.80 BSSwayCam 30 170 45 35
+275.60 shot armour_shin_LightElfWoman_Ord3_front_before
+275.75 BSSwayCam 210 170 45 35
+276.55 shot armour_shin_LightElfWoman_Ord3_back_before
+276.70 bs.ShinParts 1
+276.75 BSWorn it_scribes_trousers 0
+276.80 BSWorn it_scribes_trousers 1
+277.40 BSWornParts 4 1
+277.45 BSSwayCam 30 170 45 35
+278.25 shot armour_shin_LightElfWoman_Ord3_front_after
+278.40 BSSwayCam 210 170 45 35
+279.20 shot armour_shin_LightElfWoman_Ord3_back_after
+279.35 BSWorn it_scribes_trousers 0
+279.40 bs.ShinParts 0
+279.45 BSWorn it_foresters_trousers 0
+279.50 BSWorn it_foresters_trousers 1
+280.10 BSSwayCam 30 170 45 35
+280.90 shot armour_shin_LightElfWoman_Ord4_front_before
+281.05 BSSwayCam 210 170 45 35
+281.85 shot armour_shin_LightElfWoman_Ord4_back_before
+282.00 bs.ShinParts 1
+282.05 BSWorn it_foresters_trousers 0
+282.10 BSWorn it_foresters_trousers 1
+282.70 BSWornParts 4 1
+282.75 BSSwayCam 30 170 45 35
+283.55 shot armour_shin_LightElfWoman_Ord4_front_after
+283.70 BSSwayCam 210 170 45 35
+284.50 shot armour_shin_LightElfWoman_Ord4_back_after
+284.65 BSWorn it_foresters_trousers 0
+284.70 bs.ShinParts 0
+284.75 BSWorn it_couriers_trousers 0
+284.80 BSWorn it_couriers_trousers 1
+285.40 BSSwayCam 30 170 45 35
+286.20 shot armour_shin_LightElfWoman_Ord5_front_before
+286.35 BSSwayCam 210 170 45 35
+287.15 shot armour_shin_LightElfWoman_Ord5_back_before
+287.30 bs.ShinParts 1
+287.35 BSWorn it_couriers_trousers 0
+287.40 BSWorn it_couriers_trousers 1
+288.00 BSWornParts 4 1
+288.05 BSSwayCam 30 170 45 35
+288.85 shot armour_shin_LightElfWoman_Ord5_front_after
+289.00 BSSwayCam 210 170 45 35
+289.80 shot armour_shin_LightElfWoman_Ord5_back_after
+289.95 BSWorn it_couriers_trousers 0
+290.00 bs.ShinParts 0
+290.05 BSWorn it_watchmans_breeches 0
+290.10 BSWorn it_watchmans_breeches 1
+290.70 BSSwayCam 30 170 45 35
+291.50 shot armour_shin_LightElfWoman_Ord6_front_before
+291.65 BSSwayCam 210 170 45 35
+292.45 shot armour_shin_LightElfWoman_Ord6_back_before
+292.60 bs.ShinParts 1
+292.65 BSWorn it_watchmans_breeches 0
+292.70 BSWorn it_watchmans_breeches 1
+293.30 BSWornParts 4 1
+293.35 BSSwayCam 30 170 45 35
+294.15 shot armour_shin_LightElfWoman_Ord6_front_after
+294.30 BSSwayCam 210 170 45 35
+295.10 shot armour_shin_LightElfWoman_Ord6_back_after
+295.25 BSWorn it_watchmans_breeches 0
+295.30 bs.ShinParts 0
+295.35 BSWorn it_wallwalk_legguards 0
+295.40 BSWorn it_wallwalk_legguards 1
+296.00 BSSwayCam 30 170 45 35
+296.80 shot armour_shin_LightElfWoman_Med1_front_before
+296.95 BSSwayCam 210 170 45 35
+297.75 shot armour_shin_LightElfWoman_Med1_back_before
+297.90 bs.ShinParts 1
+297.95 BSWorn it_wallwalk_legguards 0
+298.00 BSWorn it_wallwalk_legguards 1
+298.60 BSWornParts 4 1
+298.65 BSSwayCam 30 170 45 35
+299.45 shot armour_shin_LightElfWoman_Med1_front_after
+299.60 BSSwayCam 210 170 45 35
+300.40 shot armour_shin_LightElfWoman_Med1_back_after
+300.55 BSWorn it_wallwalk_legguards 0
+300.60 bs.ShinParts 0
+300.65 BSWorn it_kestrel_greaves 0
+300.70 BSWorn it_kestrel_greaves 1
+301.30 BSSwayCam 30 170 45 35
+302.10 shot armour_shin_LightElfWoman_Med2_front_before
+302.25 BSSwayCam 210 170 45 35
+303.05 shot armour_shin_LightElfWoman_Med2_back_before
+303.20 bs.ShinParts 1
+303.25 BSWorn it_kestrel_greaves 0
+303.30 BSWorn it_kestrel_greaves 1
+303.90 BSWornParts 4 1
+303.95 BSSwayCam 30 170 45 35
+304.75 shot armour_shin_LightElfWoman_Med2_front_after
+304.90 BSSwayCam 210 170 45 35
+305.70 shot armour_shin_LightElfWoman_Med2_back_after
+305.85 BSWorn it_kestrel_greaves 0
+305.90 bs.ShinParts 0
+305.95 BSWorn it_roadwardens_leggings 0
+306.00 BSWorn it_roadwardens_leggings 1
+306.60 BSSwayCam 30 170 45 35
+307.40 shot armour_shin_LightElfWoman_Med3_front_before
+307.55 BSSwayCam 210 170 45 35
+308.35 shot armour_shin_LightElfWoman_Med3_back_before
+308.50 bs.ShinParts 1
+308.55 BSWorn it_roadwardens_leggings 0
+308.60 BSWorn it_roadwardens_leggings 1
+309.20 BSWornParts 4 1
+309.25 BSSwayCam 30 170 45 35
+310.05 shot armour_shin_LightElfWoman_Med3_front_after
+310.20 BSSwayCam 210 170 45 35
+311.00 shot armour_shin_LightElfWoman_Med3_back_after
+311.15 BSWorn it_roadwardens_leggings 0
+311.20 bs.ShinParts 0
+311.25 BSWorn it_rimcutters_leggings 0
+311.30 BSWorn it_rimcutters_leggings 1
+311.90 BSSwayCam 30 170 45 35
+312.70 shot armour_shin_LightElfWoman_Med4_front_before
+312.85 BSSwayCam 210 170 45 35
+313.65 shot armour_shin_LightElfWoman_Med4_back_before
+313.80 bs.ShinParts 1
+313.85 BSWorn it_rimcutters_leggings 0
+313.90 BSWorn it_rimcutters_leggings 1
+314.50 BSWornParts 4 1
+314.55 BSSwayCam 30 170 45 35
+315.35 shot armour_shin_LightElfWoman_Med4_front_after
+315.50 BSSwayCam 210 170 45 35
+316.30 shot armour_shin_LightElfWoman_Med4_back_after
+316.45 BSWorn it_rimcutters_leggings 0
+316.50 bs.ShinParts 0
+316.55 BSWorn it_wyrmscale_leggings 0
+316.60 BSWorn it_wyrmscale_leggings 1
+317.20 BSSwayCam 30 170 45 35
+318.00 shot armour_shin_LightElfWoman_Med5_front_before
+318.15 BSSwayCam 210 170 45 35
+318.95 shot armour_shin_LightElfWoman_Med5_back_before
+319.10 bs.ShinParts 1
+319.15 BSWorn it_wyrmscale_leggings 0
+319.20 BSWorn it_wyrmscale_leggings 1
+319.80 BSWornParts 4 1
+319.85 BSSwayCam 30 170 45 35
+320.65 shot armour_shin_LightElfWoman_Med5_front_after
+320.80 BSSwayCam 210 170 45 35
+321.60 shot armour_shin_LightElfWoman_Med5_back_after
+321.75 BSWorn it_wyrmscale_leggings 0
+321.80 bs.ShinParts 0
+321.85 BSWorn it_nightvane_legguards 0
+321.90 BSWorn it_nightvane_legguards 1
+322.50 BSSwayCam 30 170 45 35
+323.30 shot armour_shin_LightElfWoman_Uni1_front_before
+323.45 BSSwayCam 210 170 45 35
+324.25 shot armour_shin_LightElfWoman_Uni1_back_before
+324.40 bs.ShinParts 1
+324.45 BSWorn it_nightvane_legguards 0
+324.50 BSWorn it_nightvane_legguards 1
+325.10 BSWornParts 4 1
+325.15 BSSwayCam 30 170 45 35
+325.95 shot armour_shin_LightElfWoman_Uni1_front_after
+326.10 BSSwayCam 210 170 45 35
+326.90 shot armour_shin_LightElfWoman_Uni1_back_after
+327.05 BSWorn it_nightvane_legguards 0
+327.10 bs.ShinParts 0
+327.15 BSWorn it_brasscrest_legguards 0
+327.20 BSWorn it_brasscrest_legguards 1
+327.80 BSSwayCam 30 170 45 35
+328.60 shot armour_shin_LightElfWoman_Uni2_front_before
+328.75 BSSwayCam 210 170 45 35
+329.55 shot armour_shin_LightElfWoman_Uni2_back_before
+329.70 bs.ShinParts 1
+329.75 BSWorn it_brasscrest_legguards 0
+329.80 BSWorn it_brasscrest_legguards 1
+330.40 BSWornParts 4 1
+330.45 BSSwayCam 30 170 45 35
+331.25 shot armour_shin_LightElfWoman_Uni2_front_after
+331.40 BSSwayCam 210 170 45 35
+332.20 shot armour_shin_LightElfWoman_Uni2_back_after
+332.35 BSWorn it_brasscrest_legguards 0
+332.40 bs.ShinParts 0
+332.45 BSWorn it_frostbloom_greaves 0
+332.50 BSWorn it_frostbloom_greaves 1
+333.10 BSSwayCam 30 170 45 35
+333.90 shot armour_shin_LightElfWoman_Uni3_front_before
+334.05 BSSwayCam 210 170 45 35
+334.85 shot armour_shin_LightElfWoman_Uni3_back_before
+335.00 bs.ShinParts 1
+335.05 BSWorn it_frostbloom_greaves 0
+335.10 BSWorn it_frostbloom_greaves 1
+335.70 BSWornParts 4 1
+335.75 BSSwayCam 30 170 45 35
+336.55 shot armour_shin_LightElfWoman_Uni3_front_after
+336.70 BSSwayCam 210 170 45 35
+337.50 shot armour_shin_LightElfWoman_Uni3_back_after
+337.65 BSWorn it_frostbloom_greaves 0
+337.70 bs.ShinParts 0
+337.75 BSWorn it_dawnsun_greaves 0
+337.80 BSWorn it_dawnsun_greaves 1
+338.40 BSSwayCam 30 170 45 35
+339.20 shot armour_shin_LightElfWoman_Uni4_front_before
+339.35 BSSwayCam 210 170 45 35
+340.15 shot armour_shin_LightElfWoman_Uni4_back_before
+340.30 bs.ShinParts 1
+340.35 BSWorn it_dawnsun_greaves 0
+340.40 BSWorn it_dawnsun_greaves 1
+341.00 BSWornParts 4 1
+341.05 BSSwayCam 30 170 45 35
+341.85 shot armour_shin_LightElfWoman_Uni4_front_after
+342.00 BSSwayCam 210 170 45 35
+342.80 shot armour_shin_LightElfWoman_Uni4_back_after
+342.95 BSWorn it_dawnsun_greaves 0
+343.00 bs.ShinParts 0
+343.05 BSWorn it_cragback_greaves 0
+343.10 BSWorn it_cragback_greaves 1
+343.70 BSSwayCam 30 170 45 35
+344.50 shot armour_shin_LightElfWoman_Uni5_front_before
+344.65 BSSwayCam 210 170 45 35
+345.45 shot armour_shin_LightElfWoman_Uni5_back_before
+345.60 bs.ShinParts 1
+345.65 BSWorn it_cragback_greaves 0
+345.70 BSWorn it_cragback_greaves 1
+346.30 BSWornParts 4 1
+346.35 BSSwayCam 30 170 45 35
+347.15 shot armour_shin_LightElfWoman_Uni5_front_after
+347.30 BSSwayCam 210 170 45 35
+348.10 shot armour_shin_LightElfWoman_Uni5_back_after
+348.25 BSWorn it_cragback_greaves 0
+348.30 BSWorn it_bonesetters_trousers 1
+348.90 BSWorn it_fieldhands_trousers 1
+349.50 BSWornParts 4 1
+349.55 BSWorn it_fieldhands_trousers 0
+349.60 bs.ShinParts 1
+349.65 BSGear class 0
+350.45 BSSwayCam 0 0 0 0
+350.85 quit

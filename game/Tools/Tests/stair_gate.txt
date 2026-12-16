@@ -1,0 +1,32 @@
+0.5   BSAIClear
+0.6   BSUIShow all 0
+0.8   BSDev time own
+1.0   BSDev goto 98700 -40600 -12.8 top 20850
+5.0   BSLook -12.8 -10
+5.5   BSWhere
+# --- 1. On foot: run at the gate and jump four times on the way and at the bars.
+6.0   BSDrive 1 0 0 8
+8.0   BSJump
+10.0  BSJump
+11.5  BSJump
+13.0  BSJump
+14.5  BSWhere
+15.0  BSCombatWatch player 650 -82.8 -14
+16.0  shot stair_gate_1_on_foot
+16.5  BSCombatWatchOff
+# --- 2. On the White Stag: the same.
+17.0  BSDev goto 98700 -40600 -12.8 top 20850
+21.0  BSMount WhiteStag
+23.0  BSLook -12.8 -10
+23.5  BSWhere
+24.0  BSDrive 1 0 0 8
+25.5  BSJump
+27.0  BSJump
+28.5  BSJump
+30.0  BSJump
+31.0  BSJump
+32.5  BSWhere
+33.0  BSCombatWatch player 800 -82.8 -14
+34.0  shot stair_gate_2_on_the_stag
+34.5  BSCombatWatchOff
+35.0  quit

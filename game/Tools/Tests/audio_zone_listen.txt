@@ -1,0 +1,28 @@
+# The 40 seconds to listen to: everything on, in the zone. Dawnglade's square among its people with the village's
+# air and its theme coming in, a walk to the fountain, then the horse and a gallop along the road out onto the
+# Riftway, where the air changes and the village's theme begins to fade. Writes Saved/Audio/zone_listen.wav.
+# It checks little: it is made for ears.
+#   pwsh -File Tools/run_game.ps1 -Test Tools/Tests/audio_zone_listen.txt -Map /Game/BrokenSky/Maps/L_Zone -TimeoutSeconds 480 -Sound
+#   python Tools/Audio/measure_wav.py Saved/Audio/zone_listen.wav --expect-sound
+2.0 BSAudioReset
+# he faces the fountain, 12.5 m away to the north-west
+3.0 BSAIFace -143
+3.5 BSAudioRecord 44
+3.6 BSAudioStatus
+# 3.5 s standing (the theme comes in at 4 s), then a walk to the fountain, then standing beside it
+7.0 BSDrive 0.27 0 0 6
+13.5 BSWhere
+13.6 BSAudioStatus
+13.7 BSAudioExpect player.hero.step 6 30
+# the road east of the stream bridge: the horse, and a gallop of 17 s
+18.0 BSTeleport -130090 51956 1240 -13.8
+18.2 BSLook -13.8 -14
+19.0 BSMount RidingHorse
+22.0 BSDrive 1 0 0 17
+40.0 BSWhere
+40.1 BSAudioStatus
+40.2 BSAudioExpectIs place.bed riftway
+40.2 BSAudioExpect music.start.SW_MusicDawnglade 1 1
+40.2 BSAudioExpect falls.player.gallop 100 150
+45.5 BSAudioRecordStop zone_listen
+47.0 quit

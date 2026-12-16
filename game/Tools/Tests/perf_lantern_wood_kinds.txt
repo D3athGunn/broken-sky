@@ -1,0 +1,64 @@
+# What the Lantern Wood's frame costs, by kind of placed foliage (lane light, task light-006 step 0, 4 Dec 2026): light-5
+# drew 55.5 fps there by day at Epic where build 3.3 drew 67.2; switching all the placed foliage off gave most of it
+# back (perf_lantern_wood_parts). The same view as perf_five_epic's third window; each window changes one thing with
+# BSFoliage (BSLightCheats.h) and puts it back after.
+#   python Tools/Light/perf_builds.py --test perf_lantern_wood_kinds --windows "<the names below, comma-separated>" <build> [<build> ...]
+0.2   BSGraphicsPreset 3
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+1.0   BSAIClear
+3.0   BSTeleport 36000 -7000 5200 -41
+5.0   BSLook -41 -6
+6.0   BSFoliage list all 0
+# window 1: as it is
+10.0  BSPerf 8
+18.5  BSPerfCount
+18.6  shot perf_lantern_wood_kinds_1
+# window 2: without the trees
+18.9  BSFoliage show Tree_ 0
+22.0  BSPerf 8
+30.5  BSPerfCount
+30.6  shot perf_lantern_wood_kinds_2
+30.9  BSFoliage show Tree_ 1
+# window 3: without the plants and flowers
+31.0  BSFoliage show Plant_ 0
+31.1  BSFoliage show Flower_ 0
+34.2  BSPerf 8
+42.7  BSPerfCount
+42.8  shot perf_lantern_wood_kinds_3
+43.1  BSFoliage show Plant_ 1
+43.2  BSFoliage show Flower_ 1
+# window 4: without the bushes
+43.3  BSFoliage show Bush_ 0
+46.4  BSPerf 8
+54.9  BSPerfCount
+55.0  shot perf_lantern_wood_kinds_4
+55.3  BSFoliage show Bush_ 1
+# window 5: without rocks stones and wood
+55.4  BSFoliage show Rock_ 0
+55.5  BSFoliage show Stone_ 0
+55.6  BSFoliage show Wood_ 0
+58.7  BSPerf 8
+67.2  BSPerfCount
+67.3  shot perf_lantern_wood_kinds_5
+67.6  BSFoliage show Rock_ 1
+67.7  BSFoliage show Stone_ 1
+67.8  BSFoliage show Wood_ 1
+# window 6: the trees without wind
+67.9  BSFoliage wpo Tree_ -1
+71.0  BSPerf 8
+79.5  BSPerfCount
+79.6  shot perf_lantern_wood_kinds_6
+79.9  BSFoliage wpo Tree_ 9000
+# window 7: the trees without shadows
+80.0  BSFoliage shadow Tree_ 0
+83.1  BSPerf 8
+91.6  BSPerfCount
+91.7  shot perf_lantern_wood_kinds_7
+92.0  BSFoliage shadow Tree_ 1
+# window 8: as it is again
+95.1  BSPerf 8
+103.6 BSPerfCount
+103.7 shot perf_lantern_wood_kinds_8
+104.0 BSGraphicsReset
+105.0 quit

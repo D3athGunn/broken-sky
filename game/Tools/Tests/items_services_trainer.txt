@@ -1,0 +1,102 @@
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSUIDebug 0
+1.2 BSNpcClass cl_knight
+1.3 BSCombatClass cl_knight
+1.4 BSCombatLevel 1
+1.45 BSBagMoney 20
+1.46 BSBagExpect silver 20
+1.5 BSUITrainerRule 1
+# ---- level 1: what is next; another class's trainer
+2.0 BSNpcGoto haathek 800
+7.4 BSServiceExpect tip.Haathek Teaches_the_Knight's_skills./Next:_Ringing_Blow_at_level_2.
+7.5 BSServiceExpect tip.Tirenne Teaches_the_Archer's_skills./Not_your_class.
+7.6 BSUIWindow map 1
+8.6 BSServiceMapHover Haathek
+9.50 BSServiceExpect shown.Haathek Teaches_the_Knight's_skills./Next:_Ringing_Blow_at_level_2.
+9.6 shot items_services_trainer_01_map_level_1
+10.2 BSServiceMapHover Tirenne
+11.10 BSServiceExpect shown.Tirenne Teaches_the_Archer's_skills./Not_your_class.
+11.2 shot items_services_trainer_02_map_another_class
+11.6 BSUIHover off 0 0
+11.8 BSUIWindow map 0
+# ---- level 2: Ringing Blow is ready; his window says so at its top; learned, the next
+12.4 BSCombatXp 100
+13.2 BSServiceExpect tip.Haathek Teaches_the_Knight's_skills./Ready_to_learn:_Ringing_Blow.
+13.3 BSServiceExpect line.Haathek Ready_to_learn:_Ringing_Blow.
+13.4 BSUIWindow map 1
+14.4 BSServiceMapHover Haathek
+15.30 BSServiceExpect shown.Haathek Teaches_the_Knight's_skills./Ready_to_learn:_Ringing_Blow.
+15.4 shot items_services_trainer_03_map_level_2
+15.8 BSUIHover off 0 0
+16.0 BSUIWindow map 0
+16.6 BSNpcGoto haathek 300
+18.0 BSUIShop npc_haathek
+19.0 BSUIExpect trainer open
+19.2 shot items_services_trainer_04_window_level_2
+# Learn all, at the window's foot
+19.8 BSUIClick trainer 0.264 0.926
+20.6 BSUIExpect known.sk_ringing_blow 1
+20.7 BSBagExpect silver 20
+21.2 BSServiceExpect tip.Haathek Teaches_the_Knight's_skills./Next:_Hew,_rank_2_at_level_3.
+21.4 shot items_services_trainer_05_window_learned
+22.0 BSUIShop none
+# ---- level 4: Hew's rank 2 and Stand Fast are ready; learned, the next is at level 5
+22.6 BSCombatXp 350
+23.4 BSServiceExpect tip.Haathek Teaches_the_Knight's_skills./Ready_to_learn:_Hew,_rank_2_and_Stand_Fast.
+23.6 BSUIWindow map 1
+24.6 BSServiceMapHover Haathek
+25.50 BSServiceExpect shown.Haathek Teaches_the_Knight's_skills./Ready_to_learn:_Hew,_rank_2_and_Stand_Fast.
+25.6 shot items_services_trainer_06_map_level_4
+26.0 BSUIHover off 0 0
+26.2 BSUIWindow map 0
+26.8 BSUIShop npc_haathek
+27.8 BSUIClick trainer 0.264 0.926
+28.6 BSUIExpect known.sk_stand_fast 1
+28.7 BSCombatExpectNode tl_hew_2 1
+28.75 BSBagExpect silver 17
+29.2 BSServiceExpect tip.Haathek Teaches_the_Knight's_skills./Next:_Wide_Sweep_at_level_5.
+29.4 shot items_services_trainer_07_window_all_learned
+30.0 BSUIShop none
+30.6 BSUIWindow map 1
+31.6 BSServiceMapHover Haathek
+32.50 BSServiceExpect shown.Haathek Teaches_the_Knight's_skills./Next:_Wide_Sweep_at_level_5.
+32.6 shot items_services_trainer_08_map_all_learned
+33.0 BSUIHover off 0 0
+33.2 BSUIWindow map 0
+# ---- level 10, the Wall chosen and all learned (5 + 6 + 8 + 10 + 12 silver): nothing more to learn
+34.0 BSBagMoney 100
+34.2 BSCombatLevelUp 10
+# His window opens with the first row he can learn in view (Wide Sweep, row 7 of 11), not on rows he knows (the judge's
+# look at skills-001); the log says at which row it opens.
+34.3 BSUIShop npc_haathek
+34.45 BSUIExpect trainer open
+34.5 shot items_services_trainer_08b_window_level_10_ready
+# The row at its top is Wide Sweep, lit: a click there learns it (the judge's read: the picture alone proves nothing).
+34.51 BSUIExpect known.sk_wide_sweep 0
+34.52 BSUIClick trainer 0.5 0.24
+34.54 BSUIExpect known.sk_wide_sweep 1
+34.55 BSUIShop none
+34.6 BSTrainerLearn npc_haathek tl_unbroken Done
+34.8 BSTrainerLearn npc_haathek all
+35.0 BSBagExpect silver 76
+35.1 BSCombatExpectNode tl_iron_patience 1
+# The chat says what was learned by its name, a talent and a rank too, never by its id (a fault this test's picture 10
+# showed on 4 Dec 2026: "You have learned tl_iron_patience").
+35.12 BSUIExpect chathas.You_have_learned_Unbroken. yes
+35.14 BSUIExpect chathas.You_have_learned_Iron_Patience. yes
+# A rank by its name too: Ringing Blow's rank 2 is learned only by this learn-all (the judge's read).
+35.15 BSUIExpect chathas.You_have_learned_Ringing_Blow,_rank_2. yes
+35.16 BSUIExpect chathas.learned_tl no
+35.2 BSServiceExpect tip.Haathek Teaches_the_Knight's_skills./Nothing_more_to_learn_here.
+35.4 BSUIWindow map 1
+36.4 BSServiceMapHover Haathek
+37.30 BSServiceExpect shown.Haathek Teaches_the_Knight's_skills./Nothing_more_to_learn_here.
+37.4 shot items_services_trainer_09_map_nothing_more
+37.8 BSUIHover off 0 0
+38.0 BSUIWindow map 0
+38.6 BSUIShop npc_haathek
+39.6 BSUIExpect trainer open
+39.8 shot items_services_trainer_10_window_nothing_more
+40.4 BSUIShop none
+41.0 quit

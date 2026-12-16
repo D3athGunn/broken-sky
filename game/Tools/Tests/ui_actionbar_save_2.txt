@@ -1,0 +1,19 @@
+#! -Extra -BSContinue
+#! -Extra -BSSaveSlot=Test_actionbar
+0.5 BSUIScale 1.0
+1.0 BSCombatLog 1
+3.0 BSUIBar
+3.1 BSUIBarExpect layout own
+3.1 BSUIBarExpect place.1 none
+3.1 BSUIBarExpect place.2 sk_shield_rush
+3.1 BSUIBarExpect place.4 sk_stand_fast
+3.1 BSUIBarExpect place.5 it_minor_mending_draught
+3.1 BSUIBarExpect count.5 2
+3.1 BSUIBarExpect place.7 sk_hew
+3.3 shot ui_actionbar_save_2_after_coming_back
+4.0 BSUIBarReset
+4.2 BSUIBarExpect layout design
+4.2 BSUIBarExpect place.1 sk_hew
+# (Place 5 is Wide Sweep's in the design since the skill trees of 3 Dec 2026; a skill not learned yet is shown too.)
+4.2 BSUIBarExpect place.5 sk_wide_sweep
+5.0 quit

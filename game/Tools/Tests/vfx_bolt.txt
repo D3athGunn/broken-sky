@@ -1,0 +1,45 @@
+# Effects, the mage's Rune Bolt, end to end: light gathers at the staff's head for the 1.5 s of the cast (a teal
+# glow, a gold rune turning, motes drawn in), the bolt leaves in a flash, flies 15 m at the design's 3,500 cm/s
+# (0.4 s) as a teal ball with a gold core and a streak, and lands in a gold flash with a rune that flares on the
+# boar; the boar is held 60 ms and the camera trembles lightly. Before it, a cast broken by a step: the glow goes
+# out and nothing flies. The pictures of the flight are taken with the game slowed to a fiftieth (see vfx_hew.txt).
+# About 10 seconds of game time, two and a half minutes of real time.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_bolt.txt -Width 1920 -Height 1080 -TimeoutSeconds 420
+1.0 BSCombatLog 1
+1.0 BSVfxLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 262 -6
+1.5 BSCombatClass cl_mage
+2.0 BSCombatSpawn cr_furrow_boar 1500 0
+3.0 BSCombatTargetNearest cr_furrow_boar 4000
+3.1 BSCombatFaceTarget
+# From his side: a cast broken by a step after 1.1 s. The glow goes out, no bolt leaves.
+3.5 BSCombatUse 1
+4.6 shot vfx_bolt_01_side_cast_1100ms
+4.7 BSDrive 0 1 0 0.3
+4.75 BSCombatAuto 0
+5.3 shot vfx_bolt_02_side_broken_no_glow
+5.5 BSVfxStats 0
+# From the game's camera: the whole cast.
+6.0 BSLook 186 -13
+6.4 BSCombatFaceTarget
+6.5 BSCombatUse 1
+6.9 shot vfx_bolt_03_cast_400ms
+7.5 shot vfx_bolt_04_cast_1000ms
+7.9 BSVfxGear
+7.93 BSSlomo 0.02
+7.96 shot vfx_bolt_05_cast_1460ms
+8.01 shot vfx_bolt_06_released
+8.05 shot vfx_bolt_07_flying_50ms
+8.12 shot vfx_bolt_08_flying_120ms
+8.2 shot vfx_bolt_09_flying_200ms
+8.3 shot vfx_bolt_10_flying_300ms
+8.38 shot vfx_bolt_11_about_to_land
+8.43 shot vfx_bolt_12_landed
+8.48 shot vfx_bolt_13_rune_60ms_after
+8.58 shot vfx_bolt_14_rune_160ms_after
+8.72 shot vfx_bolt_15_after
+8.8 BSSlomo 1
+9.5 BSCombatStatus
+9.7 BSVfxStats 0
+10.0 quit

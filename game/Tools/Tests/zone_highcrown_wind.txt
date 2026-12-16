@@ -1,0 +1,87 @@
+# Cloth in the wind at Highcrown (the Highcrown lane, 21 Nov): banners, pennants, hanging signs and awnings are moved by their
+# material (MF_ClothWind). Written by SourceArt/Highcrown/source/scripts/hc_wind_test.py from the layout.
+# Six strips of four pictures half a second apart, the camera still, the view narrowed (FOV) and turned so that the cloth
+# stands in the right half beside the hero:
+# 01_gate_from_the_bridge: from the Falls Bridge's deck near its east end: the bastion's two long banners (9.8 m) north of the gate (camera 77.0 m from it, FOV 26)
+# 02_gate_banners_near: the same two banners from 48 m: they fill and lift at the foot, half a metre off the wall (camera 48.0 m from it, FOV 40)
+# 03_court_wall_banners: two wall banners on their slanting poles and the signs under them, over the market's stalls and pennants (camera 23.0 m from it, FOV 45)
+# 04_pennant_line: the pennants over the market's south row: a ripple runs along the line (camera 17.0 m from it, FOV 50)
+# 05_awning: a grocer's stall: only the awning stirs, by 3.5 cm; the posts and the goods stand still (camera 12.2 m from it, FOV 30)
+# 06_up_gate_street: up Gate Street from the court's east rim: pennants across its mouth, four banners on poles, wall banners left and right (camera 31.0 m from it, FOV 60)
+# Look for: the four pictures of a strip differ (a banner's foot is elsewhere, light and shade run over the cloth);
+# nothing passes through its pole, the wall behind it or a neighbour; a held edge stays on its bar; no cloth is torn
+# off its place (that would be a UV channel read wrongly); the stalls' posts and goods do not move.
+# Run: python Tools/run_batch.py --name highcrown_wind --test zone_highcrown_wind --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+# Then: python Tools/Tests/zone_highcrown_wind_sheets.py review/highcrown   (six strips, WebP)
+# (BSPerf here is beside other games: a frame rate counts only with --alone.)
+# Pictures: Saved/Tests/zone_highcrown_wind_*.png.
+0.5   BSUIScale 1.0
+4.0   FOV 0
+4.1   BSTeleport 77025 -37150 17533 -57.5
+7.0   BSLook -57.5 16.2
+7.1   FOV 26
+8.0   BSWhere
+8.2   BSSlomo 0.5
+8.5   shot zone_highcrown_wind_01_gate_from_the_bridge_0
+9.0   shot zone_highcrown_wind_01_gate_from_the_bridge_1
+9.5   shot zone_highcrown_wind_01_gate_from_the_bridge_2
+10.0  shot zone_highcrown_wind_01_gate_from_the_bridge_3
+10.2  BSSlomo 1
+10.8  FOV 0
+10.9  BSTeleport 79213 -39135 17633 -67.2
+13.8  BSLook -67.2 24.0
+13.9  FOV 40
+14.8  BSWhere
+15.0  BSSlomo 0.5
+15.3  shot zone_highcrown_wind_02_gate_banners_near_0
+15.8  shot zone_highcrown_wind_02_gate_banners_near_1
+16.3  shot zone_highcrown_wind_02_gate_banners_near_2
+16.8  shot zone_highcrown_wind_02_gate_banners_near_3
+17.0  BSSlomo 1
+17.6  FOV 0
+17.7  BSTeleport 88841 -39068 17611 -67.9
+20.6  BSLook -67.9 8.6
+20.7  FOV 45
+21.6  BSWhere
+21.7  BSPerf 3
+25.2  BSSlomo 0.5
+25.5  shot zone_highcrown_wind_03_court_wall_banners_0
+26.0  shot zone_highcrown_wind_03_court_wall_banners_1
+26.5  shot zone_highcrown_wind_03_court_wall_banners_2
+27.0  shot zone_highcrown_wind_03_court_wall_banners_3
+27.2  BSSlomo 1
+27.8  FOV 0
+27.9  BSTeleport 88400 -39558 17611 -52.3
+30.8  BSLook -52.3 12.3
+30.9  FOV 50
+31.8  BSWhere
+32.0  BSSlomo 0.5
+32.3  shot zone_highcrown_wind_04_pennant_line_0
+32.8  shot zone_highcrown_wind_04_pennant_line_1
+33.3  shot zone_highcrown_wind_04_pennant_line_2
+33.8  shot zone_highcrown_wind_04_pennant_line_3
+34.0  BSSlomo 1
+34.6  FOV 0
+34.7  BSTeleport 89264 -39343 17611 -56.3
+37.6  BSLook -56.3 4.5
+37.7  FOV 30
+38.6  BSWhere
+38.8  BSSlomo 0.5
+39.1  shot zone_highcrown_wind_05_awning_0
+39.6  shot zone_highcrown_wind_05_awning_1
+40.1  shot zone_highcrown_wind_05_awning_2
+40.6  shot zone_highcrown_wind_05_awning_3
+40.8  BSSlomo 1
+41.4  FOV 0
+41.5  BSTeleport 89850 -38584 17611 -12.8
+44.4  BSLook -12.8 11.5
+44.5  FOV 60
+45.4  BSWhere
+45.6  BSSlomo 0.5
+45.9  shot zone_highcrown_wind_06_up_gate_street_0
+46.4  shot zone_highcrown_wind_06_up_gate_street_1
+46.9  shot zone_highcrown_wind_06_up_gate_street_2
+47.4  shot zone_highcrown_wind_06_up_gate_street_3
+47.6  BSSlomo 1
+48.2  FOV 0
+49.0  quit

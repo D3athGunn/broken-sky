@@ -1,0 +1,230 @@
+# The Niagara effects of the mage's four skills, as film strips: a picture every thirtieth of a second (written by Tools/VFX/make_look_test.py).
+# Each skill as in the capture list's shot: the Riftway road, the same boars, the camera behind the hero.
+# What to keep: BSVfxNiagara lines, Effects: Niagara lines, every Error. Pictures: Saved/Tests/vfx_film_mage_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name vfxlook --test vfx_film_mage --zone --timeout 900 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSDev goto -60000 34500 180
+3.90 BSVfxNiagara
+# rune_bolt
+4.00 BSSlomo 1
+4.10 BSCombatWatchOff
+4.20 BSCombatEscape
+4.30 BSCombatClear
+4.40 BSCombatClass cl_mage
+4.50 BSBody human m cl_mage
+4.60 BSCombatLevel 10
+4.70 BSCombatHealth 999
+4.90 BSDev goto -60000 34500 180
+6.90 BSStop
+7.00 BSCombatSpawn cr_furrow_boar 2000 0
+8.00 BSCombatTargetNearest cr_furrow_boar 3000
+8.10 BSCombatFaceTarget
+8.40 BSLook 165 -14
+8.80 BSSlomo 0.04
+8.82 BSCombatUse 1
+9.920 shot vfx_film_mage_1_rune_bolt_01_110
+9.953 shot vfx_film_mage_1_rune_bolt_02_113
+9.987 shot vfx_film_mage_1_rune_bolt_03_117
+10.020 shot vfx_film_mage_1_rune_bolt_04_120
+10.053 shot vfx_film_mage_1_rune_bolt_05_123
+10.087 shot vfx_film_mage_1_rune_bolt_06_127
+10.120 shot vfx_film_mage_1_rune_bolt_07_130
+10.153 shot vfx_film_mage_1_rune_bolt_08_133
+10.187 shot vfx_film_mage_1_rune_bolt_09_137
+10.220 shot vfx_film_mage_1_rune_bolt_10_140
+10.253 shot vfx_film_mage_1_rune_bolt_11_143
+10.287 shot vfx_film_mage_1_rune_bolt_12_147
+10.320 shot vfx_film_mage_1_rune_bolt_13_150
+10.353 shot vfx_film_mage_1_rune_bolt_14_153
+10.387 shot vfx_film_mage_1_rune_bolt_15_157
+10.420 shot vfx_film_mage_1_rune_bolt_16_160
+10.453 shot vfx_film_mage_1_rune_bolt_17_163
+10.487 shot vfx_film_mage_1_rune_bolt_18_167
+10.520 shot vfx_film_mage_1_rune_bolt_19_170
+10.553 shot vfx_film_mage_1_rune_bolt_20_173
+10.587 shot vfx_film_mage_1_rune_bolt_21_177
+10.620 shot vfx_film_mage_1_rune_bolt_22_180
+10.653 shot vfx_film_mage_1_rune_bolt_23_183
+10.687 shot vfx_film_mage_1_rune_bolt_24_187
+10.720 shot vfx_film_mage_1_rune_bolt_25_190
+10.753 shot vfx_film_mage_1_rune_bolt_26_193
+10.787 shot vfx_film_mage_1_rune_bolt_27_197
+10.820 shot vfx_film_mage_1_rune_bolt_28_200
+10.853 shot vfx_film_mage_1_rune_bolt_29_203
+10.887 shot vfx_film_mage_1_rune_bolt_30_207
+10.920 shot vfx_film_mage_1_rune_bolt_31_210
+10.953 shot vfx_film_mage_1_rune_bolt_32_213
+10.987 shot vfx_film_mage_1_rune_bolt_33_217
+11.020 shot vfx_film_mage_1_rune_bolt_34_220
+11.053 shot vfx_film_mage_1_rune_bolt_35_223
+11.087 shot vfx_film_mage_1_rune_bolt_36_227
+11.120 shot vfx_film_mage_1_rune_bolt_37_230
+11.20 BSSlomo 1
+11.50 BSVfxNiagara
+# falling_shard
+11.60 BSSlomo 1
+11.70 BSCombatWatchOff
+11.80 BSCombatEscape
+11.90 BSCombatClear
+12.00 BSCombatClass cl_mage
+12.10 BSBody human m cl_mage
+12.20 BSCombatLevel 10
+12.30 BSCombatHealth 999
+12.50 BSDev goto -60000 34500 180
+14.50 BSStop
+14.60 BSCombatSpawn cr_furrow_boar 1500 -200
+14.70 BSCombatSpawn cr_furrow_boar 1500 0
+14.80 BSCombatSpawn cr_furrow_boar 1500 200
+15.80 BSCombatTargetNearest cr_furrow_boar 3000
+15.90 BSCombatFaceTarget
+16.20 BSLook 165 -14
+16.60 BSSlomo 0.04
+16.62 BSCombatUse 2
+16.620 shot vfx_film_mage_2_falling_shard_01_000
+16.653 shot vfx_film_mage_2_falling_shard_02_003
+16.687 shot vfx_film_mage_2_falling_shard_03_007
+16.720 shot vfx_film_mage_2_falling_shard_04_010
+16.753 shot vfx_film_mage_2_falling_shard_05_013
+16.787 shot vfx_film_mage_2_falling_shard_06_017
+16.820 shot vfx_film_mage_2_falling_shard_07_020
+16.853 shot vfx_film_mage_2_falling_shard_08_023
+16.887 shot vfx_film_mage_2_falling_shard_09_027
+16.920 shot vfx_film_mage_2_falling_shard_10_030
+16.953 shot vfx_film_mage_2_falling_shard_11_033
+16.987 shot vfx_film_mage_2_falling_shard_12_037
+17.020 shot vfx_film_mage_2_falling_shard_13_040
+17.053 shot vfx_film_mage_2_falling_shard_14_043
+17.087 shot vfx_film_mage_2_falling_shard_15_047
+17.120 shot vfx_film_mage_2_falling_shard_16_050
+17.153 shot vfx_film_mage_2_falling_shard_17_053
+17.187 shot vfx_film_mage_2_falling_shard_18_057
+17.220 shot vfx_film_mage_2_falling_shard_19_060
+17.253 shot vfx_film_mage_2_falling_shard_20_063
+17.287 shot vfx_film_mage_2_falling_shard_21_067
+17.320 shot vfx_film_mage_2_falling_shard_22_070
+17.353 shot vfx_film_mage_2_falling_shard_23_073
+17.387 shot vfx_film_mage_2_falling_shard_24_077
+17.420 shot vfx_film_mage_2_falling_shard_25_080
+17.453 shot vfx_film_mage_2_falling_shard_26_083
+17.487 shot vfx_film_mage_2_falling_shard_27_087
+17.520 shot vfx_film_mage_2_falling_shard_28_090
+17.553 shot vfx_film_mage_2_falling_shard_29_093
+17.587 shot vfx_film_mage_2_falling_shard_30_097
+17.620 shot vfx_film_mage_2_falling_shard_31_100
+17.653 shot vfx_film_mage_2_falling_shard_32_103
+17.687 shot vfx_film_mage_2_falling_shard_33_107
+17.720 shot vfx_film_mage_2_falling_shard_34_110
+17.753 shot vfx_film_mage_2_falling_shard_35_113
+17.787 shot vfx_film_mage_2_falling_shard_36_117
+17.820 shot vfx_film_mage_2_falling_shard_37_120
+17.853 shot vfx_film_mage_2_falling_shard_38_123
+17.887 shot vfx_film_mage_2_falling_shard_39_127
+17.920 shot vfx_film_mage_2_falling_shard_40_130
+18.00 BSSlomo 1
+18.30 BSVfxNiagara
+# rune_ring
+18.40 BSSlomo 1
+18.50 BSCombatWatchOff
+18.60 BSCombatEscape
+18.70 BSCombatClear
+18.80 BSCombatClass cl_mage
+18.90 BSBody human m cl_mage
+19.00 BSCombatLevel 10
+19.10 BSCombatHealth 999
+19.30 BSDev goto -60000 34500 180
+21.30 BSStop
+21.40 BSCombatSpawn cr_furrow_boar 250 -150
+21.50 BSCombatSpawn cr_furrow_boar 300 0
+21.60 BSCombatSpawn cr_furrow_boar 250 150
+22.60 BSCombatTargetNearest cr_furrow_boar 3000
+22.70 BSCombatFaceTarget
+23.00 BSLook 165 -14
+23.40 BSSlomo 0.04
+23.42 BSCombatUse 3
+23.420 shot vfx_film_mage_3_rune_ring_01_000
+23.453 shot vfx_film_mage_3_rune_ring_02_003
+23.487 shot vfx_film_mage_3_rune_ring_03_007
+23.520 shot vfx_film_mage_3_rune_ring_04_010
+23.553 shot vfx_film_mage_3_rune_ring_05_013
+23.587 shot vfx_film_mage_3_rune_ring_06_017
+23.620 shot vfx_film_mage_3_rune_ring_07_020
+23.653 shot vfx_film_mage_3_rune_ring_08_023
+23.687 shot vfx_film_mage_3_rune_ring_09_027
+23.720 shot vfx_film_mage_3_rune_ring_10_030
+23.753 shot vfx_film_mage_3_rune_ring_11_033
+23.787 shot vfx_film_mage_3_rune_ring_12_037
+23.820 shot vfx_film_mage_3_rune_ring_13_040
+23.853 shot vfx_film_mage_3_rune_ring_14_043
+23.887 shot vfx_film_mage_3_rune_ring_15_047
+23.920 shot vfx_film_mage_3_rune_ring_16_050
+23.953 shot vfx_film_mage_3_rune_ring_17_053
+23.987 shot vfx_film_mage_3_rune_ring_18_057
+24.020 shot vfx_film_mage_3_rune_ring_19_060
+24.053 shot vfx_film_mage_3_rune_ring_20_063
+24.087 shot vfx_film_mage_3_rune_ring_21_067
+24.120 shot vfx_film_mage_3_rune_ring_22_070
+24.153 shot vfx_film_mage_3_rune_ring_23_073
+24.187 shot vfx_film_mage_3_rune_ring_24_077
+24.220 shot vfx_film_mage_3_rune_ring_25_080
+24.253 shot vfx_film_mage_3_rune_ring_26_083
+24.287 shot vfx_film_mage_3_rune_ring_27_087
+24.320 shot vfx_film_mage_3_rune_ring_28_090
+24.353 shot vfx_film_mage_3_rune_ring_29_093
+24.387 shot vfx_film_mage_3_rune_ring_30_097
+24.420 shot vfx_film_mage_3_rune_ring_31_100
+24.50 BSSlomo 1
+24.80 BSVfxNiagara
+# stonehold
+24.90 BSSlomo 1
+25.00 BSCombatWatchOff
+25.10 BSCombatEscape
+25.20 BSCombatClear
+25.30 BSCombatClass cl_mage
+25.40 BSBody human m cl_mage
+25.50 BSCombatLevel 10
+25.60 BSCombatHealth 999
+25.80 BSDev goto -60000 34500 180
+27.80 BSStop
+27.90 BSCombatSpawn cr_furrow_boar 1500 0
+28.90 BSCombatTargetNearest cr_furrow_boar 3000
+29.00 BSCombatFaceTarget
+29.30 BSLook 165 -14
+29.70 BSSlomo 0.04
+29.72 BSCombatUse 4
+29.720 shot vfx_film_mage_4_stonehold_01_000
+29.753 shot vfx_film_mage_4_stonehold_02_003
+29.787 shot vfx_film_mage_4_stonehold_03_007
+29.820 shot vfx_film_mage_4_stonehold_04_010
+29.853 shot vfx_film_mage_4_stonehold_05_013
+29.887 shot vfx_film_mage_4_stonehold_06_017
+29.920 shot vfx_film_mage_4_stonehold_07_020
+29.953 shot vfx_film_mage_4_stonehold_08_023
+29.987 shot vfx_film_mage_4_stonehold_09_027
+30.020 shot vfx_film_mage_4_stonehold_10_030
+30.053 shot vfx_film_mage_4_stonehold_11_033
+30.087 shot vfx_film_mage_4_stonehold_12_037
+30.120 shot vfx_film_mage_4_stonehold_13_040
+30.153 shot vfx_film_mage_4_stonehold_14_043
+30.187 shot vfx_film_mage_4_stonehold_15_047
+30.220 shot vfx_film_mage_4_stonehold_16_050
+30.253 shot vfx_film_mage_4_stonehold_17_053
+30.287 shot vfx_film_mage_4_stonehold_18_057
+30.320 shot vfx_film_mage_4_stonehold_19_060
+30.353 shot vfx_film_mage_4_stonehold_20_063
+30.387 shot vfx_film_mage_4_stonehold_21_067
+30.420 shot vfx_film_mage_4_stonehold_22_070
+30.453 shot vfx_film_mage_4_stonehold_23_073
+30.487 shot vfx_film_mage_4_stonehold_24_077
+30.520 shot vfx_film_mage_4_stonehold_25_080
+30.553 shot vfx_film_mage_4_stonehold_26_083
+30.587 shot vfx_film_mage_4_stonehold_27_087
+30.620 shot vfx_film_mage_4_stonehold_28_090
+30.653 shot vfx_film_mage_4_stonehold_29_093
+30.687 shot vfx_film_mage_4_stonehold_30_097
+30.720 shot vfx_film_mage_4_stonehold_31_100
+30.80 BSSlomo 1
+31.10 BSVfxNiagara
+31.60 quit

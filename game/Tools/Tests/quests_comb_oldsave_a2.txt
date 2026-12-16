@@ -1,0 +1,92 @@
+# The comb, wave 3 (22 Nov 2026): a save of the old kind, A, 2 of 2: quests_comb_oldsave_a1's save loaded (-BSContinue),
+# on the zone. The restore gives the brazier's point to The Dark Beacon (in the log, ready) and frees the two lamps of the
+# quest given up (no quest in the log or done wants them): the beacon burns on with both flags as they were; the two lamps
+# are dark again. The lamb is home (Home Before Dark done): Bram's ten cries come round without the lamb's line.
+# Then the reviewer's finding 1 the other way round from _b2: Lamps taken again, two lit, given up with this build: its
+# own two lamps go dark, the other quest's beacon burns on and that quest stays ready. Taken a third time: all six lamps
+# are there to light, six of six (the reviewer's finding 2).
+# TEST COMMANDS a player does not have: BSCombatLevel, BSNpcGoto, BSNpcSay, BSQuestStart, BSQuestGoto, BSTeleport onto the
+# deck, BSQuestAbandon (the give-up a player has in the quest log).
+# Run: with quests_comb_oldsave_a1 (its header), --zone --extra "-BSContinue -BSSaveSlot=Test_quests_old_a".
+0.5 BSUIScale 1.0
+0.7 BSNpcLog 1
+0.7 BSQuestLog 1
+1.6 BSAIZoom -2
+1.8 BSCombatLevel 6
+2.4 BSSaveDump
+2.8 BSQuestExpect the_dark_beacon ready
+3.0 BSQuestExpect home_before_dark done
+3.2 BSQuestExpectWorld beacon_lit 1
+3.4 BSQuestExpectWorld beacon_dark 0
+3.6 BSQuestExpectWorld lamb_home 1
+3.8 BSQuestExpectWorld lamb_missing 0
+4.0 BSQuestObjects 0
+# The crier with the lamb home: ten calls, the lamb's line not among them (read from the log).
+4.4 BSNpcGoto bram 800
+6.6 BSNpcSay bram cry
+7.1 BSNpcSay bram cry
+7.6 BSNpcSay bram cry
+8.1 BSNpcSay bram cry
+8.6 BSNpcSay bram cry
+9.1 BSNpcSay bram cry
+9.6 BSNpcSay bram cry
+10.1 BSNpcSay bram cry
+10.6 BSNpcSay bram cry
+11.1 BSNpcSay bram cry
+# The beacon burns on for the quest in the log.
+11.8 BSTeleport 1340 23489 7850 0
+13.4 BSQuestExpectFire ob_beacon_brazier 1
+13.6 BSLook 0 -10
+14.0 shot quests_comb_oldsave_a2_01_the_beacon_burns_on
+# The two lamps of the quest given up are dark again.
+14.6 BSQuestGoto ob_skysteps_lamp 1 140 0
+16.6 BSQuestExpectSpent ob_skysteps_lamp 1 0
+17.0 BSQuestGoto ob_skysteps_lamp 2 140 0
+19.0 BSQuestExpectSpent ob_skysteps_lamp 2 0
+19.2 BSLook 35 -22
+19.6 shot quests_comb_oldsave_a2_02_lamp_2_dark_again
+# Taken again, two lamps lit, given up with this build: only its own lamps go dark; the beacon burns on.
+20.2 BSQuestStart lamps_on_the_skysteps
+20.6 BSQuestGoto ob_skysteps_lamp 1 140 0
+22.6 BSQuestUse
+23.2 BSQuestExpectSpent ob_skysteps_lamp 1 1
+24.0 BSQuestGoto ob_skysteps_lamp 2 140 0
+26.0 BSQuestUse
+26.6 BSQuestExpectSpent ob_skysteps_lamp 2 1
+26.8 BSQuestExpectCount lamps_on_the_skysteps o1 2
+27.2 BSQuestAbandon lamps_on_the_skysteps
+27.6 BSQuestExpectSpent ob_skysteps_lamp 2 0
+27.8 BSQuestExpectWorld beacon_lit 1
+28.0 BSQuestExpectWorld beacon_dark 0
+28.2 BSQuestExpect the_dark_beacon ready
+28.6 BSQuestGoto ob_skysteps_lamp 1 140 0
+30.6 BSQuestExpectSpent ob_skysteps_lamp 1 0
+# Taken a third time: all six lamps to light, six of six.
+31.0 BSQuestStart lamps_on_the_skysteps
+31.4 BSQuestGoto ob_skysteps_lamp 1 140 0
+33.4 BSQuestUse
+34.0 BSQuestExpectSpent ob_skysteps_lamp 1 1
+34.8 BSQuestGoto ob_skysteps_lamp 2 140 0
+36.8 BSQuestUse
+37.4 BSQuestExpectSpent ob_skysteps_lamp 2 1
+38.2 BSQuestGoto ob_skysteps_lamp 3 140 0
+40.2 BSQuestUse
+40.8 BSQuestExpectSpent ob_skysteps_lamp 3 1
+41.6 BSQuestGoto ob_skysteps_lamp 4 140 0
+43.6 BSQuestUse
+44.2 BSQuestExpectSpent ob_skysteps_lamp 4 1
+45.0 BSQuestGoto ob_skysteps_lamp 5 140 0
+47.0 BSQuestUse
+47.6 BSQuestExpectSpent ob_skysteps_lamp 5 1
+48.4 BSQuestGoto ob_skysteps_lamp 6 140 0
+50.4 BSQuestUse
+51.0 BSQuestExpectSpent ob_skysteps_lamp 6 1
+51.2 BSQuestExpectCount lamps_on_the_skysteps o1 6
+51.4 BSQuestExpect lamps_on_the_skysteps active
+51.6 BSLook 35 -22
+52.0 shot quests_comb_oldsave_a2_03_lamp_6_lit_six_of_six
+# The beacon still burning at the end.
+52.6 BSTeleport 1340 23489 7850 0
+54.2 BSQuestExpectFire ob_beacon_brazier 1
+54.4 BSQuestExpectWorld beacon_lit 1
+54.8 quit

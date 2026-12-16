@@ -1,0 +1,27 @@
+# The look's round 15, the ride (BEFORE): the road out of Dawnglade, standing 9 s, then 20 s at a gallop. Written by Tools/Look/make_look15_files.py.
+# Filmed from outside by Tools/Sky/paint_clip.py record; cut by Tools/Look/look15.py clip (counted back from the quit).
+# Run: python Tools/Sky/paint_clip.py record --out Saved/Rounds/clip_look15_0.mkv -- python Tools/run_batch.py --name look15clip_0 --test look15clip_0 --zone --timeout 480 --keep "^BSWhere|^BSPerf"
+0.50 BSUIScale 1.0
+1.00 BSUIShow all 0
+2.00 BSAITeleportXY -128500 51500
+2.10 BSAIFace -14
+2.20 BSLook -14 -12
+2.30 BSMount
+3.60 BSUIShow all 0
+97.00 BSUIShow all 0
+97.30 BSWhere
+97.50 shot look15clip_0_stand_a
+101.50 BSPerf 3
+105.20 shot look15clip_0_stand_b
+106.00 BSDrive 1 0 0 20
+108.00 shot look15clip_0_ride_1
+112.00 shot look15clip_0_ride_2
+116.00 shot look15clip_0_ride_3
+117.00 BSPerf 3
+120.00 shot look15clip_0_ride_4
+124.00 shot look15clip_0_ride_5
+126.20 BSStop
+126.50 BSWhere
+127.50 BSDismount
+128.50 BSUIShow all 1
+129.00 quit

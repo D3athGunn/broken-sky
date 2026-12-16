@@ -1,0 +1,43 @@
+#! -Extra -BSSaveSlot=Test_AstraLights
+6.00 BSDev place long_look
+11.00 BSDevExpect at long_look 3
+11.50 BSDev time dawn
+13.00 BSDevExpect sun 18
+13.20 shot devtools_light_look_1_dawn
+13.50 BSDev time noon
+15.00 BSDevExpect sun 52
+15.20 shot devtools_light_look_2_noon
+15.50 BSDev time golden
+17.00 BSDevExpect sun 12
+17.20 shot devtools_light_look_3_golden
+17.50 BSDev time dusk
+19.00 BSDevExpect sun 6
+19.20 shot devtools_light_look_4_dusk
+19.50 BSDev time last_light
+21.00 BSDevExpect sun 26
+21.20 shot devtools_light_look_5_last_light
+21.50 BSDev time own
+23.00 BSDevExpect sun own
+23.20 shot devtools_light_look_6_own
+24.00 BSDev place dawnglade
+29.00 BSDevExpect at dawnglade 5
+29.50 BSDev time dawn
+30.80 BSDevExpect sun 18
+31.00 shot devtools_light_square_1_dawn
+31.50 BSDev time noon
+32.80 BSDevExpect sun 52
+33.00 shot devtools_light_square_2_noon
+33.50 BSDev time golden
+34.80 BSDevExpect sun 12
+35.00 shot devtools_light_square_3_golden
+35.50 BSDev time dusk
+36.80 BSDevExpect sun 6
+37.00 shot devtools_light_square_4_dusk
+37.50 BSDev time last_light
+38.80 BSDevExpect sun 26
+39.00 shot devtools_light_square_5_last_light
+39.50 BSDev time own
+41.00 BSDevExpect sun own
+41.20 shot devtools_light_square_6_own
+41.60 BSDevExpect total 14
+42.00 quit

@@ -1,0 +1,73 @@
+# Read: every "BSCamExpect ...: yes" and "BSDevExpect ...: yes"; BSCamStatus after each hold (left=0 right=0 once it
+0.5 BSCamLog 1
+1.0 BSTeleport 6000 6000 110 -115
+1.2 BSLook -115 -10
+# 1. The panel open; a left press on its window (below the tabs, where no button is: a button acts on the press) and a
+#    drag: the window takes the press, the camera stays.
+2.0 BSDevPanel 1
+2.8 BSDevExpect panel 1
+3.0 BSCamMark
+3.1 BSCamPress left 150 790
+3.3 BSCamDrag 120 0 0.8
+4.4 BSCamRelease left
+4.6 BSCamExpect press widget
+4.7 BSCamExpect offset_near 0 5
+4.8 shot devtools_cam_01_press_on_panel
+# 2. The panel open; a left press on the world beside it: the camera goes round him as always.
+5.0 BSCamMark
+5.1 BSCamPress left 1600 540
+5.3 BSCamDrag 180 0 1.0
+6.6 BSCamExpect press world
+6.6 BSCamExpect heading_kept 1
+7.4 BSCamExpect offset_near 180 8
+7.5 shot devtools_cam_02_drag_beside_panel
+7.7 BSCamRelease left
+7.9 BSCamStatus
+# 3. A left hold on the world; F1 closes the panel in the middle of it: the camera goes on turning, the hold ends.
+8.2 BSCamBehind -10
+8.6 BSCamMark
+8.7 BSCamPress left 1600 540
+8.9 BSCamDrag 60 0 0.5
+9.6 BSUIKey F1
+9.8 BSCamDrag 60 0 0.5
+11.0 BSCamExpect offset_near 120 10
+11.1 BSCamRelease left
+11.3 BSDevExpect panel 0
+11.4 BSCamExpect press world
+11.6 BSCamStatus
+# 4. A left hold on the world; F1 opens the panel in the middle of it: the hold is forgotten at once (the camera
+#    stops where the first drag left it, the pointer is shown, the game no longer holds the mouse) and the rest of the
+#    drag turns nothing; then a fresh press on the world beside the open panel holds and turns the camera again.
+12.0 BSCamBehind -10
+12.4 BSCamMark
+12.5 BSCamPress left 1600 540
+12.7 BSCamDrag 60 0 0.5
+13.4 BSUIKey F1
+13.6 BSCamDrag 60 0 0.5
+14.4 BSCamExpect hold_forgotten 1
+14.5 BSCamExpect took_mouse 0
+14.6 BSCamExpect offset_near 60 10
+14.9 BSCamRelease left
+15.1 BSDevExpect panel 1
+15.2 BSCamStatus
+15.4 BSCamMark
+15.5 BSCamPress left 1600 540
+15.7 BSCamDrag 60 0 0.5
+16.4 BSCamExpect press world
+16.5 BSCamExpect offset_near 120 10
+16.6 shot devtools_cam_03_fresh_press_beside_panel
+16.8 BSCamRelease left
+17.0 BSCamStatus
+17.2 BSDevPanel 0
+# 5. The panel closed: a left drag at the spot of 1 turns the camera now.
+17.6 BSCamBehind -10
+18.0 BSCamMark
+18.1 BSCamPress left 150 790
+18.3 BSCamDrag 180 0 1.0
+19.6 BSCamExpect press world
+20.4 BSCamExpect offset_near 180 8
+20.5 shot devtools_cam_04_drag_after_close
+20.7 BSCamRelease left
+21.2 BSCamStatus
+21.6 BSDevExpect total 3
+22.1 quit

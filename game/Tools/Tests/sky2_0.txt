@@ -1,0 +1,50 @@
+# The sky lane's round 2: BEFORE: the zone as the base left it. Written by Tools/Sky/make_sky2_files.py.
+# No checks: the pictures are the result (Saved/Tests/sky2_0_*.png), laid out and measured by Tools/Sky/sky2_sheets.py.
+# The three sky views (a BSPerf 3 at each), then the cloud shadows' test: two views over the plain, each the
+# shadows on, on again 20 s later, and off (ShowFlag.LightFunctions 0) at the second moment.
+# Run: python Tools/run_batch.py --name sky2_0 --test sky2_0 --zone --timeout 600 --keep "^BSWhere|^BSPerf"
+0.5  BSUIShow all 0
+# 21_the_plain_to_the_horizon: south over the plain to the flat horizon, the sun from the right: cumulus at every height, their shadows on the plain
+3.00  BSPhotoOff
+3.20  BSTeleport -60000 34500 3222 80
+6.50  BSPhotoCam -60200 34300 3240 80 7 0 75
+10.50  BSWhere
+10.90  shot sky2_0_21_the_plain_to_the_horizon
+12.00  BSPerf 3
+# 22_highcrown_against_the_sky: Highcrown from the Long Look, low in the frame, the sky over it: the deep blue up high, the warm pale horizon behind the spires
+16.00  BSPhotoOff
+16.20  BSTeleport -89300 -45300 25100 1
+19.50  BSPhotoCam -89900 -45350 25276 1 4 0 60
+19.70  BSPhotoLookAt 100000 -41000 22359 0.5 0.68
+23.50  BSWhere
+23.90  shot sky2_0_22_highcrown_against_the_sky
+25.00  BSPerf 3
+# 23_the_pass: the Riftway past the watchtower towards the Skysteps, the sky over the spur
+29.00  BSPhotoOff
+29.20  BSTeleport -2150 17858 4811 -23
+32.50  BSPhotoCam -2900 18500 4888 -23 8 0 70
+36.50  BSWhere
+36.90  shot sky2_0_23_the_pass
+38.00  BSPerf 3
+# 31_the_plain_from_above: 1.2 km up west of the zone, looking east-north-east down over the plain, the sun behind; the shadows on, on 20 s later, off
+42.00  BSPhotoOff
+42.20  BSTeleport -60000 34500 3222 80
+45.50  BSPhotoCam -260000 140000 120000 -15 -32 0 90
+49.50  BSWhere
+49.90  shot sky2_0_31_the_plain_from_above_a
+69.90  shot sky2_0_31_the_plain_from_above_b
+70.40  ShowFlag.LightFunctions 0
+72.40  shot sky2_0_31_the_plain_from_above_off
+72.90  ShowFlag.LightFunctions 2
+# 32_the_plain_from_the_long_look: from the Long Look's rim south-south-east over the plain, the sun from the right; the shadows on, on 20 s later, off
+75.00  BSPhotoOff
+75.20  BSTeleport -89300 -45300 25100 83
+78.50  BSPhotoCam -89900 -45350 25276 83 -14 0 75
+82.50  BSWhere
+82.90  shot sky2_0_32_the_plain_from_the_long_look_a
+102.90  shot sky2_0_32_the_plain_from_the_long_look_b
+103.40  ShowFlag.LightFunctions 0
+105.40  shot sky2_0_32_the_plain_from_the_long_look_off
+105.90  ShowFlag.LightFunctions 2
+108.00  BSPhotoOff
+108.50  quit

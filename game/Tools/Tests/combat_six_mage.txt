@@ -1,0 +1,18 @@
+# Six boars, one after another, by a level 1 mage: a camp of eight Furrow Boars 90 m across on the test floor, and
+# the test's player (BSCombatBot: it fights as a person would, steps aside from a rush when its tell is half over,
+# rests under six tenths of its health when nothing is at it) is to kill six without dying. A death is an error line; so is the time running out.
+# The game ends two seconds after the sixth kill or the death; five minutes at the longest.
+# Written by Tools/Tests/make_combat_six.py for each of the five classes. Read the line "BSCombatBot: done." or "died.".
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/combat_six_mage.txt -TimeoutSeconds 420
+1.0 BSCombatLog 1
+1.2 BSTeleport -5000 -1500 100 90
+1.4 BSLook 90 -35
+1.4 BSAIZoom -10
+1.6 BSCombatClass cl_mage
+1.7 BSCombatLevel 1
+2.0 BSCombatCamp cr_furrow_boar 8 4500 6000
+5.0 BSCombatBot cr_furrow_boar 6 1
+60.0 shot combat_six_mage_01
+300.0 BSCombatStatus
+300.1 BSCombatExpectKills 6
+301.0 quit

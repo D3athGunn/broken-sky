@@ -1,0 +1,146 @@
+# Read: every BSGearExpect clip ShootHeld ends in "yes"; in the pictures the bow upright at the shoulder's height from 0.7 s
+# Run: python Tools/run_batch.py --name drawn --test gear_polish2_drawn --timeout 300 --keep "BSPhotoPose|BSGearExpect|NO SUCH|rror"
+0.5 BSUIShow all 0
+0.6 BSUIOwnPlate 0
+1.0 BSTeleport -3000 -3000 100 180
+# ---- light_elf m
+1.50 BSCombatClass cl_archer
+1.60 BSBody light_elf m cl_archer
+2.00 BSGear class 1
+2.10 BSSwayCam -55 330 150 125
+3.70 BSPhotoPose ShootHeld
+3.90 BSGearExpect clip ShootHeld
+4.00 shot gear_polish2_drawn_01_light_elf_m_1_raise
+4.40 shot gear_polish2_drawn_01_light_elf_m_2_drawn
+4.80 shot gear_polish2_drawn_01_light_elf_m_3_hold
+5.10 BSGearExpect clip ShootHeld
+5.15 shot gear_polish2_drawn_01_light_elf_m_4_full
+5.35 shot gear_polish2_drawn_01_light_elf_m_5_loosed
+6.00 BSSwayCam 0 0
+# ---- light_elf f
+6.30 BSCombatClass cl_archer
+6.40 BSBody light_elf f cl_archer
+6.80 BSGear class 1
+6.90 BSSwayCam -55 330 150 125
+8.50 BSPhotoPose ShootHeld
+8.70 BSGearExpect clip ShootHeld
+8.80 shot gear_polish2_drawn_02_light_elf_f_1_raise
+9.20 shot gear_polish2_drawn_02_light_elf_f_2_drawn
+9.60 shot gear_polish2_drawn_02_light_elf_f_3_hold
+9.90 BSGearExpect clip ShootHeld
+9.95 shot gear_polish2_drawn_02_light_elf_f_4_full
+10.15 shot gear_polish2_drawn_02_light_elf_f_5_loosed
+10.80 BSSwayCam 0 0
+# ---- dark_elf m
+11.10 BSCombatClass cl_archer
+11.20 BSBody dark_elf m cl_archer
+11.60 BSGear class 1
+11.70 BSSwayCam -55 330 150 125
+13.30 BSPhotoPose ShootHeld
+13.50 BSGearExpect clip ShootHeld
+13.60 shot gear_polish2_drawn_03_dark_elf_m_1_raise
+14.00 shot gear_polish2_drawn_03_dark_elf_m_2_drawn
+14.40 shot gear_polish2_drawn_03_dark_elf_m_3_hold
+14.70 BSGearExpect clip ShootHeld
+14.75 shot gear_polish2_drawn_03_dark_elf_m_4_full
+14.95 shot gear_polish2_drawn_03_dark_elf_m_5_loosed
+15.60 BSSwayCam 0 0
+# ---- dark_elf f
+15.90 BSCombatClass cl_archer
+16.00 BSBody dark_elf f cl_archer
+16.40 BSGear class 1
+16.50 BSSwayCam -55 330 150 125
+18.10 BSPhotoPose ShootHeld
+18.30 BSGearExpect clip ShootHeld
+18.40 shot gear_polish2_drawn_04_dark_elf_f_1_raise
+18.80 shot gear_polish2_drawn_04_dark_elf_f_2_drawn
+19.20 shot gear_polish2_drawn_04_dark_elf_f_3_hold
+19.50 BSGearExpect clip ShootHeld
+19.55 shot gear_polish2_drawn_04_dark_elf_f_4_full
+19.75 shot gear_polish2_drawn_04_dark_elf_f_5_loosed
+20.40 BSSwayCam 0 0
+# ---- human m
+20.70 BSCombatClass cl_archer
+20.80 BSBody human m cl_archer
+21.20 BSGear class 1
+21.30 BSSwayCam -55 330 150 125
+22.90 BSPhotoPose ShootHeld
+23.10 BSGearExpect clip ShootHeld
+23.20 shot gear_polish2_drawn_05_human_m_1_raise
+23.60 shot gear_polish2_drawn_05_human_m_2_drawn
+24.00 shot gear_polish2_drawn_05_human_m_3_hold
+24.30 BSGearExpect clip ShootHeld
+24.35 shot gear_polish2_drawn_05_human_m_4_full
+24.55 shot gear_polish2_drawn_05_human_m_5_loosed
+25.20 BSSwayCam 0 0
+# ---- human f
+25.50 BSCombatClass cl_archer
+25.60 BSBody human f cl_archer
+26.00 BSGear class 1
+26.10 BSSwayCam -55 330 150 125
+27.70 BSPhotoPose ShootHeld
+27.90 BSGearExpect clip ShootHeld
+28.00 shot gear_polish2_drawn_06_human_f_1_raise
+28.40 shot gear_polish2_drawn_06_human_f_2_drawn
+28.80 shot gear_polish2_drawn_06_human_f_3_hold
+29.10 BSGearExpect clip ShootHeld
+29.15 shot gear_polish2_drawn_06_human_f_4_full
+29.35 shot gear_polish2_drawn_06_human_f_5_loosed
+30.00 BSSwayCam 0 0
+# ---- orc m
+30.30 BSCombatClass cl_archer
+30.40 BSBody orc m cl_archer
+30.80 BSGear class 1
+30.90 BSSwayCam -55 330 150 125
+32.50 BSPhotoPose ShootHeld
+32.70 BSGearExpect clip ShootHeld
+32.80 shot gear_polish2_drawn_07_orc_m_1_raise
+33.20 shot gear_polish2_drawn_07_orc_m_2_drawn
+33.60 shot gear_polish2_drawn_07_orc_m_3_hold
+33.90 BSGearExpect clip ShootHeld
+33.95 shot gear_polish2_drawn_07_orc_m_4_full
+34.15 shot gear_polish2_drawn_07_orc_m_5_loosed
+34.80 BSSwayCam 0 0
+# ---- orc f
+35.10 BSCombatClass cl_archer
+35.20 BSBody orc f cl_archer
+35.60 BSGear class 1
+35.70 BSSwayCam -55 330 150 125
+37.30 BSPhotoPose ShootHeld
+37.50 BSGearExpect clip ShootHeld
+37.60 shot gear_polish2_drawn_08_orc_f_1_raise
+38.00 shot gear_polish2_drawn_08_orc_f_2_drawn
+38.40 shot gear_polish2_drawn_08_orc_f_3_hold
+38.70 BSGearExpect clip ShootHeld
+38.75 shot gear_polish2_drawn_08_orc_f_4_full
+38.95 shot gear_polish2_drawn_08_orc_f_5_loosed
+39.60 BSSwayCam 0 0
+# ---- draconid m
+39.90 BSCombatClass cl_archer
+40.00 BSBody draconid m cl_archer
+40.40 BSGear class 1
+40.50 BSSwayCam -55 330 150 125
+42.10 BSPhotoPose ShootHeld
+42.30 BSGearExpect clip ShootHeld
+42.40 shot gear_polish2_drawn_09_draconid_m_1_raise
+42.80 shot gear_polish2_drawn_09_draconid_m_2_drawn
+43.20 shot gear_polish2_drawn_09_draconid_m_3_hold
+43.50 BSGearExpect clip ShootHeld
+43.55 shot gear_polish2_drawn_09_draconid_m_4_full
+43.75 shot gear_polish2_drawn_09_draconid_m_5_loosed
+44.40 BSSwayCam 0 0
+# ---- draconid f
+44.70 BSCombatClass cl_archer
+44.80 BSBody draconid f cl_archer
+45.20 BSGear class 1
+45.30 BSSwayCam -55 330 150 125
+46.90 BSPhotoPose ShootHeld
+47.10 BSGearExpect clip ShootHeld
+47.20 shot gear_polish2_drawn_10_draconid_f_1_raise
+47.60 shot gear_polish2_drawn_10_draconid_f_2_drawn
+48.00 shot gear_polish2_drawn_10_draconid_f_3_hold
+48.30 BSGearExpect clip ShootHeld
+48.35 shot gear_polish2_drawn_10_draconid_f_4_full
+48.55 shot gear_polish2_drawn_10_draconid_f_5_loosed
+49.20 BSSwayCam 0 0
+49.80 quit

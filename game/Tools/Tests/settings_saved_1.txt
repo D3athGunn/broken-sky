@@ -1,0 +1,20 @@
+# The graphics settings are saved and loaded, part 1 of 3 (task server-007, 1 Dec 2026). With -BSUserSettings a run
+# uses the player's saved settings and saves what changes, as a person's game does. This part changes settings and
+# quits; part 2 is a new start of the game and expects them; part 3 expects the defaults that part 2 put back.
+# Run the three one after another:
+#   python Tools/run_batch.py --name saved --test settings_saved_1 --test settings_saved_2 --test settings_saved_3 --keep "^BSGraphics|^BSCVar|^Graphics:|rror|recognized"
+# They leave this checkout's saved graphics settings at the defaults. The window's mode and size are not touched.
+#! -Extra -BSUserSettings
+0.5  BSUIScale 1.0
+3.0  BSGraphics
+3.2  BSGraphicsReset
+3.6  BSGraphicsPreset 1
+4.0  BSGraphicsGroup shadows 2
+4.4  BSGraphicsGroup effects 0
+4.8  BSGraphicsScale 80
+5.2  BSGraphicsCap 90
+5.6  BSGraphicsVSync 1
+6.0  BSGraphicsExpect preset -1
+6.2  BSGraphicsExpect view 1
+6.4  BSGraphics
+7.0  quit

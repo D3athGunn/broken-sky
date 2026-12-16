@@ -1,0 +1,8 @@
+# Online (lane online, 15 Dec 2026): a target that a player's game is no longer sent. The SECOND client's script
+# (Vaenor, knight). The first client's script (online_target_far_a.txt) sets the scene; this hero
+# stays at the boar. This script only sets the camera and quits after the first one.
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_target_far -Headless
+2.00 EnableCheats
+3.00 BSNetWatch 0
+22.50 BSLook 180 -12
+72.00 quit

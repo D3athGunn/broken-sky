@@ -1,0 +1,38 @@
+# The stepped edge of far shadows at the preset Low (lane light, task light-003, 2 Dec 2026). At Low the sun's virtual
+# shadow maps were coarse (the directional resolution bias 1.5, eight times Epic's texel) and read with no soft rays,
+# so the shadow of a far thing (a floating rock on the cliff under Highcrown, a mountain's shoulder) fell as dark
+# squares. From the Long Look, at Low: 1 the level as Config/DefaultScalability.ini has it now, 2 the first version's
+# values again (the squares), 3 soft rays alone (2 with 2 samples) on the first version's bias, 4 the first version's
+# hard edge with the finer bias 1.0 alone, 5 both. Every picture has a BSPerf window before it: the card's time says
+# what each costs (the uncooked game: compare them with each other only, and run it alone on the card).
+#   python Tools/run_batch.py --name low_shadow_edge --test low_shadow_edge --zone --alone --timeout 420 --keep "^BSPerf|rror|recognized"
+0.5   BSAIClear
+0.6   BSUIShow all 0
+0.8   BSGraphicsPreset 0
+1.0   BSPhotoOff
+1.3   BSDev goto -89700 -45300 0
+5.5   BSPhotoCamOver -89300 -45300 220 0 0 0 50
+5.6   BSPhotoLookAt 100000 -41000 22000 0.5 0.5
+5.7   BSDev time own
+5.8   ShowFlag.LightFunctions 0
+12.0  BSPerf 4
+16.5  shot low_shadow_edge_1_now
+17.0  r.Shadow.Virtual.ResolutionLodBiasDirectional 1.5
+17.1  r.Shadow.Virtual.SMRT.RayCountDirectional 0
+17.2  r.Shadow.Virtual.SMRT.SamplesPerRayDirectional 2
+21.0  BSPerf 4
+25.5  shot low_shadow_edge_2_first_version
+26.0  r.Shadow.Virtual.ResolutionLodBiasDirectional 0.5
+30.0  BSPerf 4
+34.5  shot low_shadow_edge_3_bias_05
+35.0  r.Shadow.Virtual.SMRT.RayCountDirectional 4
+39.0  BSPerf 4
+43.5  shot low_shadow_edge_4_bias_05_rays_4
+44.0  r.Shadow.Virtual.ResolutionLodBiasDirectional 0.0
+48.0  BSPerf 4
+52.5  shot low_shadow_edge_5_bias_0_rays_4
+53.0  r.Shadow.Virtual.SMRT.RayCountDirectional 0
+57.0  BSPerf 4
+61.5  shot low_shadow_edge_6_bias_0
+62.0  BSGraphicsReset
+63.5  quit

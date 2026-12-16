@@ -1,0 +1,302 @@
+# Read: every BSAudioExpect line says PASS, and the run says "script ran to its end: True".
+0.50 BSUIShow all 0
+0.70 BSAudioMute music 1
+0.75 BSAudioMute ambience 1
+0.80 BSCombatLog 1
+0.85 BSAudioLog 1
+0.90 BSTeleport -3000 -3000 100 0
+1.00 BSCombatClass cl_knight
+1.10 BSCombatHealth 99999
+# ---- cr_driftstone
+2.00 BSCombatClear
+2.05 BSCombatClass cl_knight
+2.10 BSCombatHealth 99999
+2.20 BSCombatSpawn cr_driftstone 250 0
+3.00 BSCombatTargetNearest cr_driftstone 3000
+3.10 BSCombatFaceTarget
+3.20 BSAudioReset
+3.30 BSCombatAuto 1
+3.38 BSCombatHealth 99999
+3.40 BSCombatTargetHealth 9999
+3.45 BSCombatFaceTarget
+3.50 BSCombatUse 1
+4.58 BSCombatHealth 99999
+4.60 BSCombatTargetHealth 9999
+4.65 BSCombatFaceTarget
+4.70 BSCombatUse 1
+5.78 BSCombatHealth 99999
+5.80 BSCombatTargetHealth 9999
+5.85 BSCombatFaceTarget
+5.90 BSCombatUse 1
+6.98 BSCombatHealth 99999
+7.00 BSCombatTargetHealth 9999
+7.05 BSCombatFaceTarget
+7.10 BSCombatUse 1
+8.18 BSCombatHealth 99999
+8.20 BSCombatTargetHealth 9999
+8.25 BSCombatFaceTarget
+8.30 BSCombatUse 1
+9.38 BSCombatHealth 99999
+9.40 BSCombatTargetHealth 9999
+9.45 BSCombatFaceTarget
+9.50 BSCombatUse 1
+10.80 BSCombatTargetHealth 9999
+11.00 BSAudioExpect player.combat.hit 5 40
+11.00 BSAudioExpect creature.hurt 0 0
+11.00 BSAudioExpect creature.death 0 0
+11.00 BSAudioExpect out.unknown 0 0
+11.00 BSAudioExpect out.missing 0 0
+11.05 BSCombatAuto 0
+11.10 BSCombatKillTarget 0
+12.70 BSAudioExpect creature.death.driftstone 1 1
+12.70 BSAudioExpect out.unknown 0 0
+12.70 BSAudioExpect out.missing 0 0
+# ---- cr_greater_driftstone
+13.00 BSCombatClear
+13.05 BSCombatClass cl_knight
+13.10 BSCombatHealth 99999
+13.20 BSCombatSpawn cr_greater_driftstone 250 0
+14.00 BSCombatTargetNearest cr_greater_driftstone 3000
+14.10 BSCombatFaceTarget
+14.20 BSAudioReset
+14.30 BSCombatAuto 1
+14.38 BSCombatHealth 99999
+14.40 BSCombatTargetHealth 9999
+14.45 BSCombatFaceTarget
+14.50 BSCombatUse 1
+15.58 BSCombatHealth 99999
+15.60 BSCombatTargetHealth 9999
+15.65 BSCombatFaceTarget
+15.70 BSCombatUse 1
+16.78 BSCombatHealth 99999
+16.80 BSCombatTargetHealth 9999
+16.85 BSCombatFaceTarget
+16.90 BSCombatUse 1
+17.98 BSCombatHealth 99999
+18.00 BSCombatTargetHealth 9999
+18.05 BSCombatFaceTarget
+18.10 BSCombatUse 1
+19.18 BSCombatHealth 99999
+19.20 BSCombatTargetHealth 9999
+19.25 BSCombatFaceTarget
+19.30 BSCombatUse 1
+20.38 BSCombatHealth 99999
+20.40 BSCombatTargetHealth 9999
+20.45 BSCombatFaceTarget
+20.50 BSCombatUse 1
+21.80 BSCombatTargetHealth 9999
+22.00 BSAudioExpect player.combat.hit 5 40
+22.00 BSAudioExpect creature.hurt 0 0
+22.00 BSAudioExpect creature.death 0 0
+22.00 BSAudioExpect out.unknown 0 0
+22.00 BSAudioExpect out.missing 0 0
+22.05 BSCombatAuto 0
+22.10 BSCombatKillTarget 0
+23.70 BSAudioExpect creature.death.greatstone 1 1
+23.70 BSAudioExpect out.unknown 0 0
+23.70 BSAudioExpect out.missing 0 0
+# ---- cr_rimcutter_chiseler
+24.00 BSCombatClear
+24.05 BSCombatClass cl_knight
+24.10 BSCombatHealth 99999
+24.20 BSCombatSpawn cr_rimcutter_chiseler 250 0
+25.00 BSCombatTargetNearest cr_rimcutter_chiseler 3000
+25.10 BSCombatFaceTarget
+25.20 BSAudioReset
+25.30 BSCombatAuto 1
+25.38 BSCombatHealth 99999
+25.40 BSCombatTargetHealth 9999
+25.45 BSCombatFaceTarget
+25.50 BSCombatUse 1
+26.58 BSCombatHealth 99999
+26.60 BSCombatTargetHealth 9999
+26.65 BSCombatFaceTarget
+26.70 BSCombatUse 1
+27.78 BSCombatHealth 99999
+27.80 BSCombatTargetHealth 9999
+27.85 BSCombatFaceTarget
+27.90 BSCombatUse 1
+28.98 BSCombatHealth 99999
+29.00 BSCombatTargetHealth 9999
+29.05 BSCombatFaceTarget
+29.10 BSCombatUse 1
+30.18 BSCombatHealth 99999
+30.20 BSCombatTargetHealth 9999
+30.25 BSCombatFaceTarget
+30.30 BSCombatUse 1
+31.38 BSCombatHealth 99999
+31.40 BSCombatTargetHealth 9999
+31.45 BSCombatFaceTarget
+31.50 BSCombatUse 1
+32.80 BSCombatTargetHealth 9999
+33.00 BSAudioExpect player.combat.hit 5 40
+33.00 BSAudioExpect creature.hurt 0 0
+33.00 BSAudioExpect creature.death 0 0
+33.00 BSAudioExpect out.unknown 0 0
+33.00 BSAudioExpect out.missing 0 0
+33.05 BSCombatAuto 0
+33.10 BSCombatKillTarget 0
+34.70 BSAudioExpect creature.death.chiseler 1 1
+34.70 BSAudioExpect out.unknown 0 0
+34.70 BSAudioExpect out.missing 0 0
+# ---- cr_rimcutter_lookout
+35.00 BSCombatClear
+35.05 BSCombatClass cl_archer
+35.10 BSCombatHealth 99999
+35.20 BSCombatSpawn cr_rimcutter_lookout 700 0
+36.00 BSCombatTargetNearest cr_rimcutter_lookout 3000
+36.10 BSCombatFaceTarget
+36.20 BSAudioReset
+36.30 BSCombatAuto 1
+36.38 BSCombatHealth 99999
+36.40 BSCombatTargetHealth 9999
+36.45 BSCombatFaceTarget
+36.50 BSCombatUse 1
+37.58 BSCombatHealth 99999
+37.60 BSCombatTargetHealth 9999
+37.65 BSCombatFaceTarget
+37.70 BSCombatUse 1
+38.78 BSCombatHealth 99999
+38.80 BSCombatTargetHealth 9999
+38.85 BSCombatFaceTarget
+38.90 BSCombatUse 1
+39.98 BSCombatHealth 99999
+40.00 BSCombatTargetHealth 9999
+40.05 BSCombatFaceTarget
+40.10 BSCombatUse 1
+41.18 BSCombatHealth 99999
+41.20 BSCombatTargetHealth 9999
+41.25 BSCombatFaceTarget
+41.30 BSCombatUse 1
+42.38 BSCombatHealth 99999
+42.40 BSCombatTargetHealth 9999
+42.45 BSCombatFaceTarget
+42.50 BSCombatUse 1
+43.80 BSCombatTargetHealth 9999
+44.00 BSAudioExpect player.combat.hit 5 40
+44.00 BSAudioExpect creature.hurt 0 0
+44.00 BSAudioExpect creature.death 0 0
+44.00 BSAudioExpect out.unknown 0 0
+44.00 BSAudioExpect out.missing 0 0
+44.05 BSCombatAuto 0
+44.10 BSCombatKillTarget 0
+45.70 BSAudioExpect creature.death.lookout 1 1
+45.70 BSAudioExpect out.unknown 0 0
+45.70 BSAudioExpect out.missing 0 0
+# ---- cr_foreman_brugga
+46.00 BSCombatClear
+46.05 BSCombatClass cl_knight
+46.10 BSCombatHealth 99999
+46.20 BSCombatSpawn cr_foreman_brugga 250 0
+47.00 BSCombatTargetNearest cr_foreman_brugga 3000
+47.10 BSCombatFaceTarget
+47.20 BSAudioReset
+47.30 BSCombatAuto 1
+47.38 BSCombatHealth 99999
+47.40 BSCombatTargetHealth 9999
+47.45 BSCombatFaceTarget
+47.50 BSCombatUse 1
+48.58 BSCombatHealth 99999
+48.60 BSCombatTargetHealth 9999
+48.65 BSCombatFaceTarget
+48.70 BSCombatUse 1
+49.78 BSCombatHealth 99999
+49.80 BSCombatTargetHealth 9999
+49.85 BSCombatFaceTarget
+49.90 BSCombatUse 1
+50.98 BSCombatHealth 99999
+51.00 BSCombatTargetHealth 9999
+51.05 BSCombatFaceTarget
+51.10 BSCombatUse 1
+52.18 BSCombatHealth 99999
+52.20 BSCombatTargetHealth 9999
+52.25 BSCombatFaceTarget
+52.30 BSCombatUse 1
+53.38 BSCombatHealth 99999
+53.40 BSCombatTargetHealth 9999
+53.45 BSCombatFaceTarget
+53.50 BSCombatUse 1
+54.80 BSCombatTargetHealth 9999
+55.00 BSAudioExpect player.combat.hit 5 40
+55.00 BSAudioExpect creature.hurt 0 0
+55.00 BSAudioExpect creature.death 0 0
+55.00 BSAudioExpect out.unknown 0 0
+55.00 BSAudioExpect out.missing 0 0
+55.05 BSCombatAuto 0
+55.10 BSCombatKillTarget 0
+56.70 BSAudioExpect creature.death.brugga 1 1
+56.70 BSAudioExpect out.unknown 0 0
+56.70 BSAudioExpect out.missing 0 0
+# ---- cr_furrow_boar
+57.00 BSCombatClear
+57.05 BSCombatClass cl_knight
+57.10 BSCombatHealth 99999
+57.20 BSCombatSpawn cr_furrow_boar 250 0
+58.00 BSCombatTargetNearest cr_furrow_boar 3000
+58.10 BSCombatFaceTarget
+58.20 BSAudioReset
+58.30 BSCombatAuto 1
+58.38 BSCombatHealth 99999
+58.40 BSCombatTargetHealth 9999
+58.45 BSCombatFaceTarget
+58.50 BSCombatUse 1
+59.58 BSCombatHealth 99999
+59.60 BSCombatTargetHealth 9999
+59.65 BSCombatFaceTarget
+59.70 BSCombatUse 1
+60.78 BSCombatHealth 99999
+60.80 BSCombatTargetHealth 9999
+60.85 BSCombatFaceTarget
+60.90 BSCombatUse 1
+61.98 BSCombatHealth 99999
+62.00 BSCombatTargetHealth 9999
+62.05 BSCombatFaceTarget
+62.10 BSCombatUse 1
+63.18 BSCombatHealth 99999
+63.20 BSCombatTargetHealth 9999
+63.25 BSCombatFaceTarget
+63.30 BSCombatUse 1
+64.38 BSCombatHealth 99999
+64.40 BSCombatTargetHealth 9999
+64.45 BSCombatFaceTarget
+64.50 BSCombatUse 1
+65.80 BSCombatTargetHealth 9999
+66.00 BSAudioExpect player.combat.hit 5 40
+66.00 BSAudioExpect creature.hurt.boar 1 12
+66.00 BSAudioExpect creature.death 0 0
+66.00 BSAudioExpect out.unknown 0 0
+66.00 BSAudioExpect out.missing 0 0
+66.05 BSCombatAuto 0
+66.10 BSCombatKillTarget 0
+67.70 BSAudioExpect creature.death.boar 1 1
+67.70 BSAudioExpect out.unknown 0 0
+67.70 BSAudioExpect out.missing 0 0
+# ---- cr_tame_hind
+68.00 BSCombatClear
+68.20 BSCombatSpawn cr_tame_hind 400 0
+69.00 BSCombatTargetNearest cr_tame_hind 3000
+69.10 BSAudioReset
+69.20 BSCombatKillTarget 0
+70.80 BSAudioExpect creature.death.stag 1 1
+70.80 BSAudioExpect out.unknown 0 0
+70.80 BSAudioExpect out.missing 0 0
+# ---- cr_clover
+71.20 BSCombatClear
+71.40 BSCombatSpawn cr_clover 400 0
+72.20 BSCombatTargetNearest cr_clover 3000
+72.30 BSAudioReset
+72.40 BSCombatKillTarget 0
+74.00 BSAudioExpect creature.death.horse 1 1
+74.00 BSAudioExpect out.unknown 0 0
+74.00 BSAudioExpect out.missing 0 0
+# ---- cr_bramble_ewe
+74.40 BSCombatClear
+74.60 BSCombatSpawn cr_bramble_ewe 400 0
+75.40 BSCombatTargetNearest cr_bramble_ewe 3000
+75.50 BSAudioReset
+75.60 BSCombatKillTarget 0
+77.20 BSAudioExpect creature.death.sheep 1 1
+77.20 BSAudioExpect out.unknown 0 0
+77.20 BSAudioExpect out.missing 0 0
+77.60 BSCombatClear
+78.20 quit

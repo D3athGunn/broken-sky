@@ -1,0 +1,101 @@
+# The Archer's two long casts from close over the ground at his feet (written by Tools/VFX/make_colour_test.py; do not edit by hand).
+# Each skill on the Riftway road (camera: BSSwayCam 150 430 300 10), a picture every 0.12 s of its own time.
+# What to keep: BSVfxNiagara lines, every Error. Pictures: Saved/Tests/vfx_archer_feet_*.png.
+# Run (PowerShell): python Tools/run_batch.py --name colour --test vfx_archer_feet --zone --timeout 1200 --keep "BSVfxNiagara|Effects: Niagara|rror"
+0.50 BSAIClear
+0.60 BSUIScale 1.0
+0.70 BSUIShow all 1
+0.80 BSUIShow chat 0
+0.90 BSVfxShakeOn 0
+1.00 BSVfxHoldOn 0
+1.10 BSVfxCritChance 0
+1.20 BSDev goto -60000 34500 180
+4.20 BSVfxNiagara -1
+# drawn_shot
+4.30 BSSlomo 1
+4.40 BSCombatWatchOff
+4.50 BSCombatEscape
+4.60 BSCombatClear
+4.70 BSCombatClass cl_archer
+4.80 BSBody human m cl_archer
+4.90 BSCombatLevel 10
+5.00 BSCombatBranch a
+5.10 BSCombatHealth 999
+5.30 BSDev goto -60000 34500 180
+7.30 BSStop
+7.40 BSCombatSpawn cr_furrow_boar 2000 0
+8.40 BSCombatTargetNearest cr_furrow_boar 3000
+8.50 BSCombatFaceTarget
+8.60 BSCombatTargetHealth 9999
+8.90 BSSwayCam 150 430 300 10
+9.30 BSSlomo 0.1
+9.33 shot vfx_archer_feet_2_drawn_shot_00_before
+9.35 BSCombatUse 2
+9.390 shot vfx_archer_feet_2_drawn_shot_01_004
+9.510 shot vfx_archer_feet_2_drawn_shot_02_016
+9.630 shot vfx_archer_feet_2_drawn_shot_03_028
+9.750 shot vfx_archer_feet_2_drawn_shot_04_040
+9.870 shot vfx_archer_feet_2_drawn_shot_05_052
+9.990 shot vfx_archer_feet_2_drawn_shot_06_064
+10.110 shot vfx_archer_feet_2_drawn_shot_07_076
+10.230 shot vfx_archer_feet_2_drawn_shot_08_088
+10.350 shot vfx_archer_feet_2_drawn_shot_09_100
+10.470 shot vfx_archer_feet_2_drawn_shot_10_112
+10.590 shot vfx_archer_feet_2_drawn_shot_11_124
+10.710 shot vfx_archer_feet_2_drawn_shot_12_136
+10.830 shot vfx_archer_feet_2_drawn_shot_13_148
+10.950 shot vfx_archer_feet_2_drawn_shot_14_160
+11.070 shot vfx_archer_feet_2_drawn_shot_15_172
+11.190 shot vfx_archer_feet_2_drawn_shot_16_184
+11.310 shot vfx_archer_feet_2_drawn_shot_17_196
+11.430 shot vfx_archer_feet_2_drawn_shot_18_208
+11.550 shot vfx_archer_feet_2_drawn_shot_19_220
+11.670 shot vfx_archer_feet_2_drawn_shot_20_232
+11.75 BSSlomo 1
+12.05 BSVfxNiagara -1
+# high_volley
+12.15 BSSlomo 1
+12.25 BSCombatWatchOff
+12.35 BSCombatEscape
+12.45 BSCombatClear
+12.55 BSCombatClass cl_archer
+12.65 BSBody human m cl_archer
+12.75 BSCombatLevel 10
+12.85 BSCombatBranch a
+12.95 BSCombatHealth 999
+13.15 BSDev goto -60000 34500 180
+15.15 BSStop
+15.25 BSCombatSpawn cr_furrow_boar 1500 -200
+15.35 BSCombatSpawn cr_furrow_boar 1500 0
+15.45 BSCombatSpawn cr_furrow_boar 1500 200
+16.45 BSCombatTargetNearest cr_furrow_boar 3000
+16.55 BSCombatFaceTarget
+16.65 BSCombatTargetHealth 9999
+16.95 BSSwayCam 150 430 300 10
+17.35 BSSlomo 0.1
+17.38 shot vfx_archer_feet_6_high_volley_00_before
+17.40 BSCombatUse 6
+17.440 shot vfx_archer_feet_6_high_volley_01_004
+17.560 shot vfx_archer_feet_6_high_volley_02_016
+17.680 shot vfx_archer_feet_6_high_volley_03_028
+17.800 shot vfx_archer_feet_6_high_volley_04_040
+17.920 shot vfx_archer_feet_6_high_volley_05_052
+18.040 shot vfx_archer_feet_6_high_volley_06_064
+18.160 shot vfx_archer_feet_6_high_volley_07_076
+18.280 shot vfx_archer_feet_6_high_volley_08_088
+18.400 shot vfx_archer_feet_6_high_volley_09_100
+18.520 shot vfx_archer_feet_6_high_volley_10_112
+18.640 shot vfx_archer_feet_6_high_volley_11_124
+18.760 shot vfx_archer_feet_6_high_volley_12_136
+18.880 shot vfx_archer_feet_6_high_volley_13_148
+19.000 shot vfx_archer_feet_6_high_volley_14_160
+19.120 shot vfx_archer_feet_6_high_volley_15_172
+19.240 shot vfx_archer_feet_6_high_volley_16_184
+19.360 shot vfx_archer_feet_6_high_volley_17_196
+19.480 shot vfx_archer_feet_6_high_volley_18_208
+19.56 BSSlomo 1
+19.86 BSVfxNiagara -1
+20.06 BSVfxShakeOn 1
+20.16 BSVfxHoldOn 1
+20.26 BSSwayCam 0 0
+20.76 quit

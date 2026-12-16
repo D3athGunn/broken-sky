@@ -1,0 +1,42 @@
+0.5   BSAIClear
+0.6   BSUIShow all 0
+0.7   BSUIOwnPlate 0
+0.8   BSPhotoOff
+0.9   BSCombatWatchOff
+1.0   BSCombatClear
+1.1   BSDev time own
+1.2   ShowFlag.LightFunctions 0
+1.5   BSCombatClass cl_mage
+1.6   BSBody human m cl_mage
+2.0   BSTeleport 80500 -40500 18300 -65
+5.0   BSLook -65 5
+5.5   BSCombatWatch player 550 -65 4
+8.5   BSWhere
+9.0   shot stone_tone_1_west_wall
+9.5   BSTeleport 79866 -39141 18300 -65
+12.0  BSCombatWatch player 650 -65 8
+15.0  BSWhere
+15.5  shot stone_tone_2_wall_near
+# --- 3. Gate Court inside the gate.
+16.0  BSTeleport 85786 -37965 17800 -10
+18.5  BSCombatWatch player 450 -10 2
+21.5  BSWhere
+22.0  shot stone_tone_3_gate_court
+# --- 4. The Falls Bridge from the Skysteps' end.
+22.5  BSTeleport 67255 -36148 17400 -4
+25.0  BSCombatWatch player 500 -4 0
+28.0  BSWhere
+28.5  shot stone_tone_4_falls_bridge
+# --- 5. The Bannerhouse in Dawnglade from the sun's side.
+29.0  BSTeleport -146500 52300 1900 45
+31.5  BSCombatWatch player 550 45 2
+34.5  BSWhere
+35.0  shot stone_tone_5_bannerhouse
+# --- 6. Dawnglade's square.
+35.5  BSTeleport -137420 51920 1700 135
+38.0  BSCombatWatch player 650 135 -18
+41.0  BSWhere
+41.5  shot stone_tone_6_square
+42.0  BSCombatWatchOff
+42.1  ShowFlag.LightFunctions 2
+43.5  quit

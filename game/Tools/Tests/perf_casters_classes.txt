@@ -1,0 +1,51 @@
+# Read: the BSPerf line after each BSVfxCasters line (median_ms, worst_ms, game_ms, gpu_ms), and BSVfxNiagara's counts.
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+3.0   BSTeleport -138050 51200 1400 129
+5.5   BSLook 129 -10
+# The ten nearest AI players get their combat units before the first measure (zero seconds: nobody casts).
+9.0   BSVfxCasters 10 0
+# --- Nobody casts.
+12.0  BSPerf 8
+# --- The Knight: flat pictures, then Niagara.
+22.0  BSVfxNiagara 0
+22.5  BSVfxCasters 10 12 2 cl_knight
+25.0  BSPerf 8
+35.5  BSVfxNiagara 1
+36.0  BSVfxCasters 10 12 2 cl_knight
+38.5  BSPerf 8
+48.5  BSVfxNiagara
+# --- The Archer.
+49.0  BSVfxNiagara 0
+49.5  BSVfxCasters 10 12 2 cl_archer
+52.0  BSPerf 8
+62.5  BSVfxNiagara 1
+63.0  BSVfxCasters 10 12 2 cl_archer
+65.5  BSPerf 8
+75.5  BSVfxNiagara
+# --- The Skirmisher.
+76.0  BSVfxNiagara 0
+76.5  BSVfxCasters 10 12 2 cl_skirmisher
+79.0  BSPerf 8
+89.5  BSVfxNiagara 1
+90.0  BSVfxCasters 10 12 2 cl_skirmisher
+92.5  BSPerf 8
+102.5 BSVfxNiagara
+# --- The Mage.
+103.0 BSVfxNiagara 0
+103.5 BSVfxCasters 10 12 2 cl_mage
+106.0 BSPerf 8
+116.5 BSVfxNiagara 1
+117.0 BSVfxCasters 10 12 2 cl_mage
+119.5 BSPerf 8
+129.5 BSVfxNiagara
+# --- The Mender.
+130.0 BSVfxNiagara 0
+130.5 BSVfxCasters 10 12 2 cl_mender
+133.0 BSPerf 8
+143.5 BSVfxNiagara 1
+144.0 BSVfxCasters 10 12 2 cl_mender
+146.5 BSPerf 8
+156.5 BSVfxNiagara
+157.0 BSVfxStats
+158.0 quit

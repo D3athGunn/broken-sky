@@ -1,0 +1,169 @@
+{
+  "status": "Race abilities and starting values.",
+  "about": "Each race's own part, the same for every class of the race: a racial ability (a button with its own cooldown, from level 1, in the action bar's slot 7) and a racial trait (a passive of a few per cent). Six races: the five in the game (D001) and the War Pigs, who are in the data only until their body is in the game. The game reads this file as Content/BrokenSky/Data/races.json (Tools/AIPlayers/sync_data.py copies it).",
+  "rules": {
+    "ability": "A minor tool: an escape, a short guard, a small heal or a short burst, with a cooldown of a minute or more. It uses the global pause like any skill. Numbers in 'damage' grow with the level and the weapon as a class's skills do; shares of the greatest health do not need to.",
+    "trait": "Small: a few per cent, or a small extra. A trait's field names one number: crit_chance_add (a share added to the chance of a critical hit), holds_shorter (stuns, holds and slows on him last this share less), healing_taken_add (heals on him are this share larger), health_bonus_add (this share more greatest health), damage_taken_less (he takes this share less damage), regen_add (out of a fight his health comes back this share faster).",
+    "balance": "No race is meant to be a must-pick for any class: each ability is worth a small part of one fight (an escape, about a tenth of a hero's health, or a tenth more damage for eight seconds), and each trait a few per cent of one number. The numbers are measured in the race test (Tools/Tests/skills_races.txt) and are written on the wiki page Skills."
+  },
+  "races": [
+    {
+      "id": "light_elf",
+      "name": "Light Elf",
+      "plural": "light elves",
+      "playable": true,
+      "fits": "Tall and graceful (the wiki's light elves; the key art's hero): a long, light step and sharp eyes.",
+      "ability": {
+        "id": "rc_long_stride",
+        "name": "Long Stride",
+        "does": "Covers eight metres forward in a light leap and shakes off any hold or slow.",
+        "target": "self",
+        "range_cm": 0,
+        "cast_time_s": 0,
+        "cooldown_s": 90,
+        "power": { "move_cm": 800, "frees_holds": true },
+        "animation": "a long light leap forward",
+        "clip": "JumpStart",
+        "effect": { "row": "rc_long_stride", "moments": ["begin", "rush"], "look": "pale silver motes lift where the elf stood and a thin streak of blue-white light follows the leap" }
+      },
+      "trait": {
+        "id": "tr_keen_eyes",
+        "name": "Keen Eyes",
+        "does": "Two more chances in a hundred of a critical hit.",
+        "crit_chance_add": 0.02
+      }
+    },
+    {
+      "id": "dark_elf",
+      "name": "Dark Elf",
+      "plural": "dark elves",
+      "playable": true,
+      "fits": "Lean and sharp-featured, with violet runes on blackened silver (the wiki's dark elves): a short, sharp burst, and a body hard to hold.",
+      "ability": {
+        "id": "rc_sharp_hour",
+        "name": "Sharp Hour",
+        "does": "For eight seconds everything the dark elf does hurts a tenth more.",
+        "target": "self",
+        "range_cm": 0,
+        "cast_time_s": 0,
+        "cooldown_s": 120,
+        "power": { "damage_done_multiplier": 1.1, "duration_s": 8 },
+        "animation": "a quick violet gesture over the weapon",
+        "clip": "Cast",
+        "effect": { "row": "rc_sharp_hour", "moments": ["begin"], "look": "violet runes flare along the weapon and a thin violet edge stays on it for eight seconds" }
+      },
+      "trait": {
+        "id": "tr_slip_the_hold",
+        "name": "Slip the Hold",
+        "does": "Stuns, holds and slows on the dark elf last fifteen in a hundred shorter.",
+        "holds_shorter": 0.15
+      }
+    },
+    {
+      "id": "human",
+      "name": "Human",
+      "plural": "humans",
+      "playable": true,
+      "fits": "Broad in the shoulder, in sturdy steel plate (the wiki's humans), and villagers by name: a firm stand, and a body that takes a healer's care well.",
+      "ability": {
+        "id": "rc_firm_stance",
+        "name": "Firm Stance",
+        "does": "Plants the feet: for six seconds the human takes three quarters of the damage.",
+        "target": "self",
+        "range_cm": 0,
+        "cast_time_s": 0,
+        "cooldown_s": 90,
+        "power": { "damage_taken_multiplier": 0.75, "duration_s": 6 },
+        "animation": "feet planted, shoulders braced",
+        "clip": "StandFast",
+        "effect": { "row": "rc_firm_stance", "moments": ["begin"], "look": "a low ring of sky-blue light spreads from the feet and a faint blue sheen holds on the armour for six seconds" }
+      },
+      "trait": {
+        "id": "tr_good_cheer",
+        "name": "Good Cheer",
+        "does": "Every heal on the human is five in a hundred larger.",
+        "healing_taken_add": 0.05
+      }
+    },
+    {
+      "id": "orc",
+      "name": "Orc",
+      "plural": "orcs",
+      "playable": true,
+      "fits": "Big, green and tusked, villagers who earn their names in village life, not in war (names.json): a big frame that shrugs off a blow.",
+      "ability": {
+        "id": "rc_shrug_it_off",
+        "name": "Shrug It Off",
+        "does": "The orc shrugs: twelve in a hundred of his greatest health comes back, and any hold or slow is gone.",
+        "target": "self",
+        "range_cm": 0,
+        "cast_time_s": 0,
+        "cooldown_s": 120,
+        "power": { "heal_share_of_max": 0.12, "frees_holds": true },
+        "animation": "a shrug of the big shoulders",
+        "clip": "Shrug",
+        "effect": { "row": "rc_shrug_it_off", "moments": ["begin"], "look": "warm green-gold light rises from the shoulders in one breath and a few bronze sparks fall off" }
+      },
+      "trait": {
+        "id": "tr_broad_back",
+        "name": "Broad Back",
+        "does": "Three in a hundred more greatest health.",
+        "health_bonus_add": 0.03
+      }
+    },
+    {
+      "id": "draconid",
+      "name": "Draconid",
+      "plural": "draconids",
+      "playable": true,
+      "fits": "Upright dragon-folk with horns, teal-to-gold scales, strong tails and no wings (D001): a tail that clears the ground round them, and scales.",
+      "ability": {
+        "id": "rc_coiled_lash",
+        "name": "Coiled Lash",
+        "does": "The tail lashes round in a ring of three and a half metres: 6 to 8 damage, and every enemy in it is thrown back three metres.",
+        "target": "self_area",
+        "damage_kind": "blunt",
+        "range_cm": 0,
+        "cast_time_s": 0,
+        "cooldown_s": 90,
+        "power": { "damage": [6, 8], "radius_cm": 350, "knockback_cm": 300 },
+        "animation": "a full turn of the body, the tail swung low",
+        "clip": "Attack2H",
+        "effect": { "row": "rc_coiled_lash", "moments": ["swing", "impact"], "look": "a low teal-to-gold arc sweeps the ground round the draconid and dust lifts where it passes; a small gold flash on each one struck" }
+      },
+      "trait": {
+        "id": "tr_hard_scales",
+        "name": "Hard Scales",
+        "does": "The draconid takes two in a hundred less damage.",
+        "damage_taken_less": 0.02
+      }
+    },
+    {
+      "id": "warpig",
+      "name": "War Pig",
+      "plural": "War Pigs",
+      "playable": true,
+      "fits": "The War Pigs are tall, tusked and armoured. Mud absorbs blows and their calm restores breath.",
+      "body": "The New Hero screen offers both War Pig bodies. HeroBodies in DefaultGame.ini names the meshes for men and women.",
+      "ability": {
+        "id": "rc_mud_coat",
+        "name": "Mud Coat",
+        "does": "A coat of wet mud soaks up damage worth a tenth of the War Pig's greatest health, for eight seconds.",
+        "target": "self",
+        "range_cm": 0,
+        "cast_time_s": 0,
+        "cooldown_s": 120,
+        "power": { "absorb_share_of_max": 0.1, "duration_s": 8 },
+        "animation": "a roll of the shoulders that throws mud over the body",
+        "clip": "Cast",
+        "effect": { "row": "rc_mud_coat", "moments": ["begin"], "look": "a splash of dark wet mud bursts from the ground round the feet and a brown sheen holds on the body while the coat lasts" }
+      },
+      "trait": {
+        "id": "tr_unhurried",
+        "name": "Unhurried",
+        "does": "Out of a fight the War Pig's health comes back half again as fast.",
+        "regen_add": 0.5
+      }
+    }
+  ]
+}

@@ -1,0 +1,207 @@
+# Read: every BSBagExpect ends in yes; each BSGear line names the shield's own mesh, never 'NO SUCH SOCKET' or 'no mesh'.
+# Run: python Tools/run_batch.py --name eaglewall_run --test gear_eaglewall_run --timeout 600 --keep "BSGear gear|BSBagExpect|NO SUCH|no mesh|rror"
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSCombatClass cl_knight
+0.80 BSCamWheel 4
+# ---- human f
+1.00 BSBody human f
+1.20 BSBagGive it_eaglewall_shield 1
+1.30 BSBagUse it_eaglewall_shield Done
+1.50 BSBagExpect worn.off_hand it_eaglewall_shield
+1.60 BSTeleport -3000 -3000 100 0
+1.70 BSGear None 0
+1.80 BSCamBehind -10 0
+4.00 BSGear
+4.10 shot gear_eaglewall_run_1_human_f_01_stands_game_camera
+4.20 BSSwayCam 90 380 110 110
+4.70 shot gear_eaglewall_run_1_human_f_02_stands_side
+4.80 BSSwayCam 180 330 140 110
+5.30 shot gear_eaglewall_run_1_human_f_03_stands_behind
+5.50 BSTeleport -3000 -3000 100 0
+5.60 BSSwayCam 90 380 110 110
+5.70 BSDrive 1 0 0 3.2
+7.50 BSSlomo 0.1
+7.52 BSGear
+7.55 shot gear_eaglewall_run_1_human_f_04_run_side
+7.61 shot gear_eaglewall_run_1_human_f_05_run_side
+7.67 shot gear_eaglewall_run_1_human_f_06_run_side
+7.73 shot gear_eaglewall_run_1_human_f_07_run_side
+7.79 shot gear_eaglewall_run_1_human_f_08_run_side
+7.85 shot gear_eaglewall_run_1_human_f_09_run_side
+7.91 BSSlomo 1
+8.91 BSGear
+9.11 BSTeleport -3000 -3000 100 0
+9.21 BSSwayCam 180 380 150 110
+9.31 BSDrive 1 0 0 3.2
+11.11 BSSlomo 0.1
+11.13 BSGear
+11.16 shot gear_eaglewall_run_1_human_f_10_run_behind
+11.22 shot gear_eaglewall_run_1_human_f_11_run_behind
+11.28 shot gear_eaglewall_run_1_human_f_12_run_behind
+11.34 shot gear_eaglewall_run_1_human_f_13_run_behind
+11.40 shot gear_eaglewall_run_1_human_f_14_run_behind
+11.46 shot gear_eaglewall_run_1_human_f_15_run_behind
+11.52 BSSlomo 1
+12.52 BSGear
+12.72 BSTeleport -3000 -3000 100 0
+12.82 BSSwayCam 150 300 130 110
+12.92 BSGear None 1
+14.42 shot gear_eaglewall_run_1_human_f_16_in_the_hand
+14.52 BSGear None 0
+15.72 BSSwayCam 0 0 0 0
+15.82 BSDev mount RidingHorse
+19.32 BSGear
+19.42 BSSwayCam 90 300 120 130
+19.92 shot gear_eaglewall_run_1_human_f_17_saddle_side
+20.02 BSSwayCam 180 330 170 140
+20.52 shot gear_eaglewall_run_1_human_f_18_saddle_behind
+20.62 BSSwayCam 0 0 0 0
+20.72 BSCamBehind -10 0
+21.52 shot gear_eaglewall_run_1_human_f_19_saddle_game_camera
+21.62 BSDev dismount
+22.82 BSSwayCam 0 0 0 0
+# ---- human m
+22.82 BSBody human m
+23.02 BSBagExpect worn.off_hand it_eaglewall_shield
+23.12 BSTeleport -3000 -3000 100 0
+23.22 BSGear None 0
+23.32 BSCamBehind -10 0
+25.52 BSGear
+25.62 shot gear_eaglewall_run_2_human_m_01_stands_game_camera
+25.72 BSSwayCam 90 380 110 110
+26.22 shot gear_eaglewall_run_2_human_m_02_stands_side
+26.32 BSSwayCam 180 330 140 110
+26.82 shot gear_eaglewall_run_2_human_m_03_stands_behind
+27.02 BSTeleport -3000 -3000 100 0
+27.12 BSSwayCam 90 380 110 110
+27.22 BSDrive 1 0 0 3.2
+29.02 BSSlomo 0.1
+29.04 BSGear
+29.07 shot gear_eaglewall_run_2_human_m_04_run_side
+29.13 shot gear_eaglewall_run_2_human_m_05_run_side
+29.19 shot gear_eaglewall_run_2_human_m_06_run_side
+29.25 shot gear_eaglewall_run_2_human_m_07_run_side
+29.31 shot gear_eaglewall_run_2_human_m_08_run_side
+29.37 shot gear_eaglewall_run_2_human_m_09_run_side
+29.43 BSSlomo 1
+30.43 BSGear
+30.63 BSTeleport -3000 -3000 100 0
+30.73 BSSwayCam 180 380 150 110
+30.83 BSDrive 1 0 0 3.2
+32.63 BSSlomo 0.1
+32.65 BSGear
+32.68 shot gear_eaglewall_run_2_human_m_10_run_behind
+32.74 shot gear_eaglewall_run_2_human_m_11_run_behind
+32.80 shot gear_eaglewall_run_2_human_m_12_run_behind
+32.86 shot gear_eaglewall_run_2_human_m_13_run_behind
+32.92 shot gear_eaglewall_run_2_human_m_14_run_behind
+32.98 shot gear_eaglewall_run_2_human_m_15_run_behind
+33.04 BSSlomo 1
+34.04 BSGear
+34.24 BSTeleport -3000 -3000 100 0
+34.34 BSSwayCam 150 300 130 110
+34.44 BSGear None 1
+35.94 shot gear_eaglewall_run_2_human_m_16_in_the_hand
+36.04 BSGear None 0
+37.24 BSSwayCam 0 0 0 0
+# ---- warpig m
+37.24 BSBody warpig m
+37.44 BSBagExpect worn.off_hand it_eaglewall_shield
+37.54 BSTeleport -3000 -3000 100 0
+37.64 BSGear None 0
+37.74 BSCamBehind -10 0
+39.94 BSGear
+40.04 shot gear_eaglewall_run_3_warpig_m_01_stands_game_camera
+40.14 BSSwayCam 90 380 110 110
+40.64 shot gear_eaglewall_run_3_warpig_m_02_stands_side
+40.74 BSSwayCam 180 330 140 110
+41.24 shot gear_eaglewall_run_3_warpig_m_03_stands_behind
+41.44 BSTeleport -3000 -3000 100 0
+41.54 BSSwayCam 90 380 110 110
+41.64 BSDrive 1 0 0 3.2
+43.44 BSSlomo 0.1
+43.46 BSGear
+43.49 shot gear_eaglewall_run_3_warpig_m_04_run_side
+43.55 shot gear_eaglewall_run_3_warpig_m_05_run_side
+43.61 shot gear_eaglewall_run_3_warpig_m_06_run_side
+43.67 shot gear_eaglewall_run_3_warpig_m_07_run_side
+43.73 shot gear_eaglewall_run_3_warpig_m_08_run_side
+43.79 shot gear_eaglewall_run_3_warpig_m_09_run_side
+43.85 BSSlomo 1
+44.85 BSGear
+45.05 BSTeleport -3000 -3000 100 0
+45.15 BSSwayCam 180 380 150 110
+45.25 BSDrive 1 0 0 3.2
+47.05 BSSlomo 0.1
+47.07 BSGear
+47.10 shot gear_eaglewall_run_3_warpig_m_10_run_behind
+47.16 shot gear_eaglewall_run_3_warpig_m_11_run_behind
+47.22 shot gear_eaglewall_run_3_warpig_m_12_run_behind
+47.28 shot gear_eaglewall_run_3_warpig_m_13_run_behind
+47.34 shot gear_eaglewall_run_3_warpig_m_14_run_behind
+47.40 shot gear_eaglewall_run_3_warpig_m_15_run_behind
+47.46 BSSlomo 1
+48.46 BSGear
+48.66 BSTeleport -3000 -3000 100 0
+48.76 BSSwayCam 150 300 130 110
+48.86 BSGear None 1
+50.36 shot gear_eaglewall_run_3_warpig_m_16_in_the_hand
+50.46 BSGear None 0
+51.66 BSSwayCam 0 0 0 0
+51.76 BSDev mount RidingHorse
+55.26 BSGear
+55.36 BSSwayCam 90 300 120 130
+55.86 shot gear_eaglewall_run_3_warpig_m_17_saddle_side
+55.96 BSSwayCam 180 330 170 140
+56.46 shot gear_eaglewall_run_3_warpig_m_18_saddle_behind
+56.56 BSSwayCam 0 0 0 0
+56.66 BSCamBehind -10 0
+57.46 shot gear_eaglewall_run_3_warpig_m_19_saddle_game_camera
+57.56 BSDev dismount
+58.76 BSSwayCam 0 0 0 0
+# ---- draconid f
+58.76 BSBody draconid f
+58.96 BSBagExpect worn.off_hand it_eaglewall_shield
+59.06 BSTeleport -3000 -3000 100 0
+59.16 BSGear None 0
+59.26 BSCamBehind -10 0
+61.46 BSGear
+61.56 shot gear_eaglewall_run_4_draconid_f_01_stands_game_camera
+61.66 BSSwayCam 90 380 110 110
+62.16 shot gear_eaglewall_run_4_draconid_f_02_stands_side
+62.26 BSSwayCam 180 330 140 110
+62.76 shot gear_eaglewall_run_4_draconid_f_03_stands_behind
+62.96 BSTeleport -3000 -3000 100 0
+63.06 BSSwayCam 90 380 110 110
+63.16 BSDrive 1 0 0 3.2
+64.96 BSSlomo 0.1
+64.98 BSGear
+65.01 shot gear_eaglewall_run_4_draconid_f_04_run_side
+65.07 shot gear_eaglewall_run_4_draconid_f_05_run_side
+65.13 shot gear_eaglewall_run_4_draconid_f_06_run_side
+65.19 shot gear_eaglewall_run_4_draconid_f_07_run_side
+65.25 shot gear_eaglewall_run_4_draconid_f_08_run_side
+65.31 shot gear_eaglewall_run_4_draconid_f_09_run_side
+65.37 BSSlomo 1
+66.37 BSGear
+66.57 BSTeleport -3000 -3000 100 0
+66.67 BSSwayCam 180 380 150 110
+66.77 BSDrive 1 0 0 3.2
+68.57 BSSlomo 0.1
+68.59 BSGear
+68.62 shot gear_eaglewall_run_4_draconid_f_10_run_behind
+68.68 shot gear_eaglewall_run_4_draconid_f_11_run_behind
+68.74 shot gear_eaglewall_run_4_draconid_f_12_run_behind
+68.80 shot gear_eaglewall_run_4_draconid_f_13_run_behind
+68.86 shot gear_eaglewall_run_4_draconid_f_14_run_behind
+68.92 shot gear_eaglewall_run_4_draconid_f_15_run_behind
+68.98 BSSlomo 1
+69.98 BSGear
+70.18 BSTeleport -3000 -3000 100 0
+70.28 BSSwayCam 150 300 130 110
+70.38 BSGear None 1
+71.88 shot gear_eaglewall_run_4_draconid_f_16_in_the_hand
+71.98 BSGear None 0
+73.18 BSSwayCam 0 0 0 0
+74.18 quit

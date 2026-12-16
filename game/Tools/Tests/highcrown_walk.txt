@@ -1,0 +1,33 @@
+1.0   BSTeleport -201 -905 110 -105.5
+1.3   BSLook -105.5 -15
+1.5   BSDrive 1 0 0 11.2
+13.0  BSWhere
+13.2  BSDrive 0 -1 0 1.6
+15.1  BSWhere
+15.2  shot highcrown_walk_01_from_the_stair_onto_the_walk
+15.5  BSDrive 0 0 1 0.95
+16.8  BSWhere
+17.0  BSDrive 1 0 0 7.0
+20.0  shot highcrown_walk_02_along_the_walk
+24.3  BSWhere
+24.4  shot highcrown_walk_03_near_the_bastion
+# B. From the walk onto the bastion's top.
+24.8  BSTeleport -1507 -3496 3250 115
+25.1  BSLook 115 -15
+25.3  BSDrive 1 0 0 1.7
+27.3  BSWhere
+27.4  shot highcrown_walk_04_on_the_bastion
+# C. A rider from the stair's head onto the walk.
+27.8  BSTeleport -1894 -7010 3250 -105.5
+29.0  BSMount
+30.6  BSWhere
+30.8  BSDrive 0 -1 0 2.5
+33.6  BSWhere
+33.7  shot highcrown_walk_05_rider_onto_the_walk
+# and on along the walk at a gallop: round to the south, 4 s
+34.0  BSDrive 0 0 1 1.36
+35.6  BSWhere
+35.8  BSDrive 1 0 0 3.6
+39.6  BSWhere
+39.7  shot highcrown_walk_06_rider_near_the_bastion
+40.2  quit

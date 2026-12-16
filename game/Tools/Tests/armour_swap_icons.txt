@@ -1,0 +1,188 @@
+# armour-swap-light-001: every armour icon at the bag's size. Written by game/Tools/Items/make_swap_proof.py: do not edit by hand.
+# A Knight's bag filled 4 times with the 74 armour pieces and cloaks (the Scribe's set first), a picture of each bag.
+# TEST COMMANDS a player does not have: BSCombatClass, BSDev, BSBag*.
+# L_Zone is built on the machine and is not in Git. About 25 seconds of game time; 4 pictures.
+# Run: python Tools/run_batch.py --name armour_swap_icons --test armour_swap_icons --zone --timeout 420 --keep "BSBagExpect|rror" --last 40
+#! -Extra -BSSaveSlot=Test_armour_swap_icons
+1.00 BSUIScale 1.0
+1.10 BSUIHelpForget 0
+1.20 BSAIOnline 0
+1.30 BSQuestReset
+1.60 BSCombatClass cl_knight
+2.00 BSDev goto -60000 34500 180
+3.20 BSLook 180 -6
+# ---- bag 1 of 4
+3.60 BSBagGive it_scribes_vest 1
+3.65 BSBagGive it_scribes_gloves 1
+3.70 BSBagGive it_scribes_trousers 1
+3.75 BSBagGive it_scribes_boots 1
+3.80 BSBagGive it_roadwardens_cloak 1
+3.85 BSBagGive it_bonesetters_coat 1
+3.90 BSBagGive it_bonesetters_gloves 1
+3.95 BSBagGive it_bonesetters_trousers 1
+4.00 BSBagGive it_bonesetters_boots 1
+4.05 BSBagGive it_dawnglade_cloak 1
+4.10 BSBagGive it_fieldhands_shirt 1
+4.15 BSBagGive it_fieldhands_gloves 1
+4.20 BSBagGive it_fieldhands_trousers 1
+4.25 BSBagGive it_fieldhands_boots 1
+4.30 BSBagGive it_madder_cloak 1
+4.35 BSBagGive it_foresters_tunic 1
+4.40 BSBagGive it_foresters_gloves 1
+4.45 BSBagGive it_foresters_trousers 1
+4.50 BSBagGive it_foresters_boots 1
+4.55 BSBagGive it_ochre_cloak 1
+4.60 BSBagExpect used 20
+4.70 BSUIWindow bag 1
+5.90 shot armour_swap_icons_bag1
+6.90 BSUIWindow bag 0
+7.20 BSBagTake it_scribes_vest 9
+7.25 BSBagTake it_scribes_gloves 9
+7.30 BSBagTake it_scribes_trousers 9
+7.35 BSBagTake it_scribes_boots 9
+7.40 BSBagTake it_roadwardens_cloak 9
+7.45 BSBagTake it_bonesetters_coat 9
+7.50 BSBagTake it_bonesetters_gloves 9
+7.55 BSBagTake it_bonesetters_trousers 9
+7.60 BSBagTake it_bonesetters_boots 9
+7.65 BSBagTake it_dawnglade_cloak 9
+7.70 BSBagTake it_fieldhands_shirt 9
+7.75 BSBagTake it_fieldhands_gloves 9
+7.80 BSBagTake it_fieldhands_trousers 9
+7.85 BSBagTake it_fieldhands_boots 9
+7.90 BSBagTake it_madder_cloak 9
+7.95 BSBagTake it_foresters_tunic 9
+8.00 BSBagTake it_foresters_gloves 9
+8.05 BSBagTake it_foresters_trousers 9
+8.10 BSBagTake it_foresters_boots 9
+8.15 BSBagTake it_ochre_cloak 9
+8.20 BSBagExpect used 0
+# ---- bag 2 of 4
+8.30 BSBagGive it_couriers_vest 1
+8.35 BSBagGive it_couriers_gloves 1
+8.40 BSBagGive it_couriers_trousers 1
+8.45 BSBagGive it_couriers_boots 1
+8.50 BSBagGive it_ashgrey_cloak 1
+8.55 BSBagGive it_watchmans_jerkin 1
+8.60 BSBagGive it_watchmans_gloves 1
+8.65 BSBagGive it_watchmans_breeches 1
+8.70 BSBagGive it_watchmans_boots 1
+8.75 BSBagGive it_walnut_cloak 1
+8.80 BSBagGive it_wallwalk_breastplate 1
+8.85 BSBagGive it_wallwalk_gauntlets 1
+8.90 BSBagGive it_wallwalk_legguards 1
+8.95 BSBagGive it_wallwalk_boots 1
+9.00 BSBagGive it_heather_cloak 1
+9.05 BSBagGive it_kestrel_plate 1
+9.10 BSBagGive it_kestrel_gauntlets 1
+9.15 BSBagGive it_kestrel_greaves 1
+9.20 BSBagGive it_kestrel_sabatons 1
+9.25 BSBagGive it_charcoal_cloak 1
+9.30 BSBagExpect used 20
+9.40 BSUIWindow bag 1
+10.60 shot armour_swap_icons_bag2
+11.60 BSUIWindow bag 0
+11.90 BSBagTake it_couriers_vest 9
+11.95 BSBagTake it_couriers_gloves 9
+12.00 BSBagTake it_couriers_trousers 9
+12.05 BSBagTake it_couriers_boots 9
+12.10 BSBagTake it_ashgrey_cloak 9
+12.15 BSBagTake it_watchmans_jerkin 9
+12.20 BSBagTake it_watchmans_gloves 9
+12.25 BSBagTake it_watchmans_breeches 9
+12.30 BSBagTake it_watchmans_boots 9
+12.35 BSBagTake it_walnut_cloak 9
+12.40 BSBagTake it_wallwalk_breastplate 9
+12.45 BSBagTake it_wallwalk_gauntlets 9
+12.50 BSBagTake it_wallwalk_legguards 9
+12.55 BSBagTake it_wallwalk_boots 9
+12.60 BSBagTake it_heather_cloak 9
+12.65 BSBagTake it_kestrel_plate 9
+12.70 BSBagTake it_kestrel_gauntlets 9
+12.75 BSBagTake it_kestrel_greaves 9
+12.80 BSBagTake it_kestrel_sabatons 9
+12.85 BSBagTake it_charcoal_cloak 9
+12.90 BSBagExpect used 0
+# ---- bag 3 of 4
+13.00 BSBagGive it_roadwardens_brigandine 1
+13.05 BSBagGive it_roadwardens_gauntlets 1
+13.10 BSBagGive it_roadwardens_leggings 1
+13.15 BSBagGive it_roadwardens_boots 1
+13.20 BSBagGive it_crownwater_cloak 1
+13.25 BSBagGive it_rimcutters_mail 1
+13.30 BSBagGive it_rimcutters_gauntlets 1
+13.35 BSBagGive it_rimcutters_leggings 1
+13.40 BSBagGive it_rimcutters_boots 1
+13.45 BSBagGive it_rimside_cloak 1
+13.50 BSBagGive it_wyrmscale_vest 1
+13.55 BSBagGive it_wyrmscale_gloves 1
+13.60 BSBagGive it_wyrmscale_leggings 1
+13.65 BSBagGive it_wyrmscale_boots 1
+13.70 BSBagGive it_nightvane_cuirass 1
+13.75 BSBagGive it_nightvane_gauntlets 1
+13.80 BSBagGive it_nightvane_legguards 1
+13.85 BSBagGive it_nightvane_boots 1
+13.90 BSBagGive it_brasscrest_hauberk 1
+13.95 BSBagGive it_brasscrest_gauntlets 1
+14.00 BSBagExpect used 20
+14.10 BSUIWindow bag 1
+15.30 shot armour_swap_icons_bag3
+16.30 BSUIWindow bag 0
+16.60 BSBagTake it_roadwardens_brigandine 9
+16.65 BSBagTake it_roadwardens_gauntlets 9
+16.70 BSBagTake it_roadwardens_leggings 9
+16.75 BSBagTake it_roadwardens_boots 9
+16.80 BSBagTake it_crownwater_cloak 9
+16.85 BSBagTake it_rimcutters_mail 9
+16.90 BSBagTake it_rimcutters_gauntlets 9
+16.95 BSBagTake it_rimcutters_leggings 9
+17.00 BSBagTake it_rimcutters_boots 9
+17.05 BSBagTake it_rimside_cloak 9
+17.10 BSBagTake it_wyrmscale_vest 9
+17.15 BSBagTake it_wyrmscale_gloves 9
+17.20 BSBagTake it_wyrmscale_leggings 9
+17.25 BSBagTake it_wyrmscale_boots 9
+17.30 BSBagTake it_nightvane_cuirass 9
+17.35 BSBagTake it_nightvane_gauntlets 9
+17.40 BSBagTake it_nightvane_legguards 9
+17.45 BSBagTake it_nightvane_boots 9
+17.50 BSBagTake it_brasscrest_hauberk 9
+17.55 BSBagTake it_brasscrest_gauntlets 9
+17.60 BSBagExpect used 0
+# ---- bag 4 of 4
+17.70 BSBagGive it_brasscrest_legguards 1
+17.75 BSBagGive it_brasscrest_boots 1
+17.80 BSBagGive it_frostbloom_breastplate 1
+17.85 BSBagGive it_frostbloom_gauntlets 1
+17.90 BSBagGive it_frostbloom_greaves 1
+17.95 BSBagGive it_frostbloom_sabatons 1
+18.00 BSBagGive it_dawnsun_breastplate 1
+18.05 BSBagGive it_dawnsun_gauntlets 1
+18.10 BSBagGive it_dawnsun_greaves 1
+18.15 BSBagGive it_dawnsun_sabatons 1
+18.20 BSBagGive it_cragback_plate 1
+18.25 BSBagGive it_cragback_gauntlets 1
+18.30 BSBagGive it_cragback_greaves 1
+18.35 BSBagGive it_cragback_sabatons 1
+18.40 BSBagExpect used 14
+18.50 BSUIWindow bag 1
+19.70 shot armour_swap_icons_bag4
+20.70 BSUIWindow bag 0
+21.00 BSBagTake it_brasscrest_legguards 9
+21.05 BSBagTake it_brasscrest_boots 9
+21.10 BSBagTake it_frostbloom_breastplate 9
+21.15 BSBagTake it_frostbloom_gauntlets 9
+21.20 BSBagTake it_frostbloom_greaves 9
+21.25 BSBagTake it_frostbloom_sabatons 9
+21.30 BSBagTake it_dawnsun_breastplate 9
+21.35 BSBagTake it_dawnsun_gauntlets 9
+21.40 BSBagTake it_dawnsun_greaves 9
+21.45 BSBagTake it_dawnsun_sabatons 9
+21.50 BSBagTake it_cragback_plate 9
+21.55 BSBagTake it_cragback_gauntlets 9
+21.60 BSBagTake it_cragback_greaves 9
+21.65 BSBagTake it_cragback_sabatons 9
+21.70 BSBagExpect used 0
+21.80 BSSaveWipe
+22.00 BSSaveSlot none
+22.40 quit

@@ -1,0 +1,61 @@
+# demon-001: how long a Mage of level 10 in good gear of the zone (the mage's best staff, the casters' best neck,
+# Run: python Tools/run_batch.py --name demon_solo_mage --test demon_solo_mage --zone --timeout 900 --keep "Demon:|BSCombatBot|dies|BSCombatStatus|BSDemon|rror"
+#! -Extra -BSSaveSlot=Test_armour_p1_demon_mage_1
+0.5 BSUIScale 1.0
+1 BSSaveWipe
+1.3 BSCombatClass cl_mage
+1.4 BSCombatLevel 10
+1.5 BSCombatLog 1
+2.2 BSBagGive it_thorned_eclipse_staff 1
+2.3 BSBagUse it_thorned_eclipse_staff
+2.4 BSBagGive it_spireglass_pendant 1
+2.5 BSBagUse it_spireglass_pendant
+2.6 BSBagGive it_highcrown_signet 1
+2.7 BSBagUse it_highcrown_signet
+2.8 BSBagGive it_silkweave_girdle 1
+2.9 BSBagUse it_silkweave_girdle
+3 BSBagGive it_humming_lodestone 1
+3.1 BSBagUse it_humming_lodestone
+3.2 BSBagGive it_crownwater_cloak 1
+3.3 BSBagUse it_crownwater_cloak
+3.4 BSBagGive it_dawnsun_breastplate 1
+3.5 BSBagUse it_dawnsun_breastplate
+3.6 BSBagGive it_nightvane_gauntlets 1
+3.7 BSBagUse it_nightvane_gauntlets
+3.8 BSBagGive it_kestrel_greaves 1
+3.9 BSBagUse it_kestrel_greaves
+4 BSBagGive it_wallwalk_boots 1
+4.1 BSBagUse it_wallwalk_boots
+4.15 BSBagExpect worn.back it_crownwater_cloak
+4.2 BSBagExpect worn.chest it_dawnsun_breastplate
+4.25 BSBagExpect worn.hands it_nightvane_gauntlets
+4.3 BSBagExpect worn.legs it_kestrel_greaves
+4.35 BSBagExpect worn.feet it_wallwalk_boots
+4.45 P1 demon cl_mage level 10 switch 1
+5.25 BSCombatStatus
+6.45 BSDemonSet 31 0 0
+6.95 BSDemonGo centre
+12.95 BSDemonGo centre
+13.95 BSDemonUse
+14.45 BSDemonWait 1 0 60
+14.65 BSDemonWaitPhase rising 20
+15.45 BSDemonGo demon 9 0
+24.45 BSDemonExpect phase fighting
+24.65 BSCombatBot cr_demon 1 1 0 0
+24.75 BSDemonList
+54.75 BSDemonList
+84.75 BSDemonList
+114.75 BSDemonList
+144.75 BSDemonList
+174.75 BSDemonList
+204.75 BSDemonList
+234.75 BSDemonList
+264.75 BSDemonList
+294.75 BSDemonList
+324.75 BSDemonList
+354.75 BSDemonList
+384.75 BSDemonList
+414.75 BSDemonList
+444.75 BSDemonList
+474.75 BSDemonList
+477.45 quit

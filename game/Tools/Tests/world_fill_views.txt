@@ -1,0 +1,132 @@
+# Run: python Tools/run_batch.py --name wf --test world_fill_views --zone --timeout 600
+0.35 BSWorldFill
+0.38 BSWorldFillExpect 12000 1500
+0.40 BSAIClear
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSDev time own
+# ---- vp3_long_look_day: Viewpoint 3, the Long Look: the ledge, the whole road still to ride, Highcrown at its end by day
+0.80 BSPhotoOff
+1.10 BSDev goto -89700 -45300 0
+5.10 BSWhere
+5.40 BSPhotoCamOver -89300 -45300 220 0 0 0 50
+5.50 BSPhotoLookAt 100000 -41000 22000 0.5 0.5
+5.60 BSDev time own
+7.00 BSWhere
+7.40 shot vp3_long_look_day__view
+# ---- tr_fields_from_dawnglade: The fields east of Dawnglade, from 50 m up, along the Riftway
+9.50 BSPhotoOff
+9.80 BSDev goto -126000 51000 0
+15.80 BSWhere
+16.10 BSPhotoCamOver -126000 51000 5000 0 0 0 50
+16.20 BSPhotoLookAtOver -90000 42000 0 0.5 0.5
+16.30 BSDev time own
+17.90 BSWhere
+18.30 shot tr_fields_from_dawnglade__view
+20.40 BSPhotoOff
+20.70 BSDev goto -61700 34900 0
+26.70 BSWhere
+27.00 BSPhotoCamOver -61700 34900 260 0 0 0 50
+27.10 BSPhotoLookAtOver -30000 26800 300 0.5 0.5
+27.20 BSDev time own
+28.80 BSWhere
+29.20 shot tr_road_riders_eye__view
+31.30 BSPhotoOff
+31.40 ShowFlag.LightFunctions 0
+31.60 BSCombatWatchOff
+31.90 BSDev goto -137650 52600 0
+35.90 BSWhere
+36.20 BSPhotoCamOver -137650 52600 330 0 0 0 55
+36.30 BSPhotoLookAtOver -136700 51450 60 0.5 0.5
+36.40 BSDev time own
+37.80 BSWhere
+38.20 shot l5_flowers_max__view
+40.30 ShowFlag.LightFunctions 2
+40.40 BSPhotoOff
+40.50 ShowFlag.LightFunctions 0
+40.70 BSCombatWatchOff
+40.80 BSCombatClear
+41.10 BSDev goto -136097 32069 -90
+45.10 BSCombatClass cl_mage
+45.20 BSBody human m cl_mage
+45.30 BSGear class 0
+45.60 BSLook -90 -4
+46.20 BSWhere
+46.50 BSCombatWatch player 450 -90 -4
+46.60 BSDev time own
+48.00 BSWhere
+48.40 shot l5_woods_max__view
+50.50 BSCombatWatchOff
+50.60 ShowFlag.LightFunctions 2
+# ---- v1_sheafton_approach: Sheafton from its path: the farming hamlet north of the Riftway
+50.70 BSPhotoOff
+50.80 ShowFlag.LightFunctions 0
+51.00 BSCombatWatchOff
+51.10 BSCombatClear
+51.40 BSDev goto 13633 -51578 -123
+55.40 BSCombatClass cl_mage
+55.50 BSBody human m cl_mage
+55.60 BSGear class 0
+55.90 BSLook -123 -8
+56.50 BSWhere
+56.80 BSCombatWatch player 650 -123 -8
+56.90 BSDev time own
+58.30 BSWhere
+58.70 shot v1_sheafton_approach__view
+60.80 BSCombatWatchOff
+60.90 ShowFlag.LightFunctions 2
+# ---- v1_hewnwood_approach: Hewnwood from its path: the woodcutters' hamlet west of Kestrel Watch
+61.00 BSPhotoOff
+61.10 ShowFlag.LightFunctions 0
+61.30 BSCombatWatchOff
+61.40 BSCombatClear
+61.70 BSDev goto -59648 -2058 -100
+65.70 BSCombatClass cl_mage
+65.80 BSBody human m cl_mage
+65.90 BSGear class 0
+66.20 BSLook -100 -8
+66.80 BSWhere
+67.10 BSCombatWatch player 650 -100 -8
+67.20 BSDev time own
+68.60 BSWhere
+69.00 shot v1_hewnwood_approach__view
+71.10 BSCombatWatchOff
+71.20 ShowFlag.LightFunctions 2
+# ---- pl_barley_field_day: The fields: the Barley Field by day
+72.00 BSPhotoOff
+72.30 BSDev goto -111000 26500 0
+76.30 BSWhere
+76.60 BSPhotoCamOver -111500 27000 600 0 0 0 50
+76.70 BSPhotoLookAtOver -115000 30500 100 0.5 0.5
+76.80 BSDev time own
+78.20 BSWhere
+78.60 shot pl_barley_field_day__view
+# ---- tr_fields_north: The plain north of the Riftway, from 60 m up
+80.70 BSPhotoOff
+81.00 BSDev goto -61700 34900 0
+87.00 BSWhere
+87.30 BSPhotoCamOver -61700 34900 6000 0 0 0 50
+87.40 BSPhotoLookAtOver -58000 5000 0 0.5 0.5
+87.50 BSDev time own
+89.10 BSWhere
+89.50 shot tr_fields_north__view
+# ---- tr_fields_south: The plain south of the Riftway, from 60 m up
+91.60 BSPhotoOff
+91.90 BSDev goto -61700 34900 0
+97.90 BSWhere
+98.20 BSPhotoCamOver -61700 34900 6000 0 0 0 50
+98.30 BSPhotoLookAtOver -65000 65000 0 0.5 0.5
+98.40 BSDev time own
+100.00 BSWhere
+100.40 shot tr_fields_south__view
+# ---- tr_fields_east_plain: The east of the plain before the Lantern Wood, from 50 m up
+102.50 BSPhotoOff
+102.80 BSDev goto -8000 20000 0
+108.80 BSWhere
+109.10 BSPhotoCamOver -8000 20000 5000 0 0 0 50
+109.20 BSPhotoLookAtOver 20000 6000 0 0.5 0.5
+109.30 BSDev time own
+110.90 BSWhere
+111.30 shot tr_fields_east_plain__view
+112.00 BSWorldFillProbe 0.8
+113.30 quit

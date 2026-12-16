@@ -1,0 +1,167 @@
+# Online, stage 3, part 3: Say and Zone chat through the server (task online-003). The FIRST client's script (Saelis,
+# a mender); the second (online_chat_b.txt, Vaenor, a knight) stands where this script puts him and says what this
+# script tells him to (BSNetOther: by this script's clock, not his own).
+# heroes: Saelis,light_elf,m,cl_mender | Vaenor,orc,m,cl_knight
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_chat                      in two windows (the pictures)
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_chat -Headless            a dry run: the logic, no pictures
+#   pwsh -File Tools/Online/run_online.ps1 -Test online_chat -Lag 200 -Loss 5     the same under delay and loss
+# A line is typed as the player types it (BSUISay: the chat's own path, /s and /z) and goes to the server, which sends
+# it to everyone who hears it, the speaker too: Say to each hero within 25 m by the server's places, Zone to all. Each
+# client's chat then holds the line from that player with exactly those words, every one from the server
+# (BSNetChatSeen), and nothing shows before the server's word (checked in the frame the line is typed); a Say's bubble
+# rises over the speaker's own hero on each client that heard it, and over nobody where it was not heard
+# (BSNetBubbleSeen). A Say reaches a hero 24.82 m away and not one 25.05 m away, who stands 24.92 m away along the
+# ground: the height puts him out of reach (the server's snapshots hold both heroes' places to that; each client's
+# copy of them only as near as net_see.py allows a copy, the judge's seventh read). Then a cheater's requests (BSNetAsk chat.say <times> <channel> ...): a text one character too long and one
+# just short enough, also with a character past U+FFFF (a pair of halves, one character), nothing but spaces,
+# control characters, breaks and a turn of the writing's direction (taken out: a break becomes a space), nothing but
+# unseen characters (also one past U+FFFF), a half of a pair on its own (the engine's UTF-8 makes it "?" on the way),
+# 255 characters past U+FFFF (1,020 bytes: within what a notice carries), a whisper with no name (its form since piece M), a system line and no such
+# channel, a name or a number more than the channel and the text, a text with no channel, a channel with no text.
+# Then ten lines at once: the credit takes six and refuses four, and a line 2.5 s later is taken again (one a second).
+# Every snapshot's count line holds the Zone lines the server sent on and each client heard, the same on all three.
+# A word sent to the other client (BSNetOther) is judged there before this script changes what it looks at
+# (BSNetOtherWait: the judge's seventh read).
+# Then 120 at once: the requests' own limit drops some and tells him once, with its own word.
+# Counts: the server's (BSNetRequests chat.*), what each client sent and heard (BSNetSent heard.chat.*).
+# What a pass needs: run_online.ps1's PASS.
+2.00 EnableCheats
+3.00 BSNetWatch 0
+21.00 BSNetPlace -60000 34500 ground 180
+21.30 BSNetPlaceOther -60500 34900 ground 0
+22.00 BSLook 150 -14
+22.20 BSNetWatchOther 1 700 160 26
+# (Where the other hero stands, as the server and both clients have him: near here, 40 m away in part 2.)
+23.00 BSNetSee c_near who=Vaenor riding=0 dead=0 mode=walking x_over=-60600 x_under=-60400 y_over=34800 y_under=35000
+23.10 BSNetSee c_near_me who=Saelis riding=0 dead=0 mode=walking x_over=-60100 x_under=-59900 y_over=34400 y_under=34600
+# ---- 1. Near (6 m apart): each one's Say reaches both, with its bubble over the speaker; Vaenor's Zone reaches both.
+24.00 BSUISay "/s Well met, Vaenor."
+24.00 BSNetChatSeen c_say_not_yet 0 say Saelis Well met, Vaenor.
+24.40 BSNetOther BSUISay "/s Well met indeed."
+25.60 BSNetShot online_chat_01_say
+26.00 BSNetChatSeen c_say_here 1 say Saelis Well met, Vaenor.
+26.10 BSNetOther BSNetChatSeen c_say_there 1 say Saelis Well met, Vaenor.
+26.20 BSNetBubbleSeen c_bubble_mine Saelis Well met, Vaenor.
+26.30 BSNetOther BSNetBubbleSeen c_bubble_mine_there Saelis Well met, Vaenor.
+26.40 BSNetOther BSNetBubbleSeen c_bubble_his_there Vaenor Well met indeed.
+26.90 BSNetChatSeen c_b_say_here 1 say Vaenor Well met indeed.
+26.95 BSNetOther BSNetChatSeen c_b_say_own 1 say Vaenor Well met indeed.
+26.97 BSNetBubbleSeen c_bubble_his Vaenor Well met indeed.
+27.00 BSNetOther BSUISay "/z Anyone for the tower?"
+29.50 BSNetChatSeen c_zone_here 1 zone Vaenor Anyone for the tower?
+29.60 BSNetOther BSNetChatSeen c_zone_own 1 zone Vaenor Anyone for the tower?
+30.00 BSNetSent c_near_heard chat.say=1 heard.chat.say=2 heard.chat.zone=1 heard.chat.own=1 heard.chat.say_hero_right=2 heard.chat.speaker_not_here=0 heard.chat.bad_line=0 heard.chat.say_from_Saelis=1 heard.chat.say_from_Vaenor=1 heard.chat.zone_from_Vaenor=1
+30.20 BSNetRequests c_near_server chat.taken=3 chat.taken_Saelis=1 chat.taken_Vaenor=2 chat.say_heard=4 chat.zone_heard=2 chat.refused_fast=0 chat.over_limit=0
+# ---- 2. Apart (44 m): his Say reaches only himself (no bubble on the other client); his Zone reaches both.
+30.90 BSNetOtherWait c_near_done
+31.00 BSNetPlaceOther -60500 38900 ground 0
+32.50 BSNetSee c_apart who=Vaenor riding=0 dead=0 mode=walking x_over=-60600 x_under=-60400 y_over=38800 y_under=39000
+33.00 BSUISay "/s Can you hear me now?"
+33.20 BSUISay "/z And now?"
+33.20 BSNetChatSeen c_zone_not_yet 0 zone Saelis And now?
+35.20 BSNetShot online_chat_02_apart
+35.50 BSNetChatSeen c_apart_here 1 say Saelis Can you hear me now?
+35.55 BSNetBubbleSeen c_bubble_apart Saelis Can you hear me now?
+35.60 BSNetOther BSNetChatSeen c_apart_there 0 say Saelis Can you hear me now?
+35.65 BSNetOther BSNetBubbleSeen c_bubble_apart_there none Can you hear me now?
+35.70 BSNetOther BSNetChatSeen c_apart_zone 1 zone Saelis And now?
+36.00 BSNetRequests c_apart_server chat.taken_since=2 chat.say_heard=5 chat.zone_heard=4
+36.20 BSNetSent c_apart_heard chat.say=2 heard.chat.say=1 heard.chat.zone=1 heard.chat.own=2
+36.30 BSNetOther BSNetSent c_apart_heard_there heard.chat.say=2 heard.chat.zone=2 heard.chat.own=2 heard.chat.say_hero_right=2
+# ---- 3. The edge of a Say's reach (25 m between the two heroes' places, as the server measures it, height too). On a
+# straight line west, on ground that falls about 2.5 m: 24.69 m apart along it is 24.82 m in all (heard); 24.92 m along
+# it is 25.05 m in all (not heard: within 25 m if the height were left out). The snapshots hold each place, within
+# what they write (whole centimetres), on the server, whose places the reach is measured by (BSNetSeeServer): the first to 2 cm across
+# and 1 dm of height (24.88 m at most), the second to 1 cm across and 2 to 4 cm of height (24.93 m at most along the
+# ground, 25.03 m at least in all). A client's copy of the other hero is held to the server's as net_see.py holds any.
+36.90 BSNetOtherWait c_apart_done
+37.00 BSNetPlace -60000 33500 ground 270
+37.30 BSNetPlaceOther -62469 33500 ground 90
+39.00 BSNetSee c_edge_in who=Vaenor riding=0 dead=0 mode=walking
+39.05 BSNetSeeServer c_edge_in_at who=Vaenor x_over=-62471 x_under=-62467 y_over=33498 y_under=33502 z_over=2647 z_under=2667
+39.10 BSNetSee c_edge_in_me who=Saelis riding=0 dead=0 mode=walking
+39.15 BSNetSeeServer c_edge_in_me_at who=Saelis x_over=-60002 x_under=-59998 y_over=33498 y_under=33502 z_over=2898 z_under=2918
+39.60 BSUISay "/s Just within reach?"
+42.00 BSNetChatSeen c_edge_in_here 1 say Saelis Just within reach?
+42.10 BSNetOther BSNetChatSeen c_edge_in_there 1 say Saelis Just within reach?
+42.30 BSNetOtherWait c_edge_in_done
+42.40 BSNetPlaceOther -62492 33500 ground 90
+44.00 BSNetSee c_edge_out who=Vaenor riding=0 dead=0 mode=walking
+44.05 BSNetSeeServer c_edge_out_at who=Vaenor x_over=-62493 x_under=-62491 y_over=33499 y_under=33501 z_over=2653 z_under=2658
+44.10 BSNetSee c_edge_out_me who=Saelis riding=0 dead=0 mode=walking
+44.15 BSNetSeeServer c_edge_out_me_at who=Saelis x_over=-60001 x_under=-59999 y_over=33499 y_under=33501 z_over=2906 z_under=2910
+44.60 BSUISay "/s Just out of reach?"
+47.00 BSNetChatSeen c_edge_out_here 1 say Saelis Just out of reach?
+47.10 BSNetOther BSNetChatSeen c_edge_out_there 0 say Saelis Just out of reach?
+47.30 BSNetRequests c_edge_server chat.taken_since=2 chat.say_heard=8
+47.50 BSNetSent c_edge_heard chat.say=2 heard.chat.say=2 heard.chat.own=2 heard.chat.say_hero_right=2
+47.60 BSNetOther BSNetSent c_edge_heard_there heard.chat.say=1 heard.chat.zone=0 heard.chat.own=0 heard.chat.say_hero_right=1
+48.60 BSNetOtherWait c_edge_out_done
+48.70 BSNetPlace -60000 34500 ground 180
+# ---- 4. A cheater's lines, near again (the picture waits for the refusal's way back).
+49.00 BSNetPlaceOther -60500 34900 ground 0
+52.00 BSNetAsk chat.say 1 0 tn:256
+52.70 BSNetShot online_chat_03_too_long
+53.00 BSNetAsk chat.say 1 0 tn:255
+53.20 BSNetAsk chat.say 1 0 t:___
+53.40 BSNetAsk chat.say 1 0 t:Hi tc:7 t:there tc:10 t:friend tc:8238 tc:8232 t:again
+53.60 BSNetAsk chat.say 1 0 t:_ tc:8203 tc:12644 tc:160 tc:8288
+53.80 BSNetAsk chat.say 1 4 t:a_whisper
+53.90 BSNetAsk chat.say 1 5 t:a_system_line
+54.00 BSNetAsk chat.say 1 99 t:no_such_channel
+54.10 BSNetAsk chat.say 1 0 n:Vaenor t:as_another
+54.20 BSNetAsk chat.say 1 0 7 t:a_number_more
+54.30 BSNetAsk chat.say 1 t:no_channel
+54.40 BSNetAsk chat.say 1 0
+54.50 BSNetAsk chat.say 1 0 tn:254 tc:128512
+54.60 BSNetAsk chat.say 1 0 tn:255 tc:128512
+54.70 BSNetAsk chat.say 1 0 tc:917505
+54.80 BSNetAsk chat.say 1 0 t:half tc:55296
+54.90 BSNetAsk chat.say 1 0 tc:128512x255
+56.00 BSNetChatSeen c_cheat_here 1 say Saelis Hithere friend again
+56.10 BSNetOther BSNetChatSeen c_cheat_there 1 say Saelis Hithere friend again
+56.20 BSNetChatSeen c_long_here 1 say Saelis aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+56.30 BSNetOther BSNetChatSeen c_long_there 1 say Saelis aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+56.35 BSNetChatSeen c_half_here 1 say Saelis half?
+56.40 BSNetOther BSNetChatSeen c_half_there 1 say Saelis half?
+56.45 BSNetChatSeen c_astral_here 1 say Saelis text: tn:254 tc:128512
+56.47 BSNetOther BSNetChatSeen c_astral_there 1 say Saelis text: tn:254 tc:128512
+56.49 BSNetChatSeen c_astral_all_here 1 say Saelis text: tc:128512x255
+56.51 BSNetOther BSNetChatSeen c_astral_all_there 1 say Saelis text: tc:128512x255
+56.52 BSNetChatSeen c_astral_size_here 1 say Saelis size: 255 1020 128512
+56.53 BSNetChatSeen c_say_all_here 9 say Saelis *
+56.54 BSNetOther BSNetChatSeen c_astral_size_there 1 say Saelis size: 255 1020 128512
+56.55 BSNetOther BSNetChatSeen c_say_all_there 7 say Saelis *
+56.70 BSNetRequests c_cheat_server chat.taken_since=5 chat.refused_long_Saelis=2 chat.refused_empty_Saelis=4 chat.refused_channel_Saelis=2 chat.refused_form_Saelis=4 chat.refused_no_hero=0 chat.lines_cleaned_Saelis=1 chat.refused_fast=0 chat.say_heard=18
+56.90 BSNetSent c_cheat_heard chat.say=17 heard.chat.say=5 heard.chat.refused_long=2 heard.chat.refused_empty=4 heard.chat.refused_channel=2 heard.chat.refused_form=4 heard.chat.refused_fast=0 heard.chat.own=5
+# ---- 5. Ten lines at once in Zone: the credit takes six and refuses four, he alone is told; 2.5 s later one more is
+# taken (the credit grows one line a second). Exact on a clean line (_clean): where the line loses packets, ten lines
+# sent at once can arrive apart, and the credit can grow in between (the judge's seventh read); there at least six,
+# and the snapshot c_flood_lines holds the Zone lines the server sent on, the same on both clients.
+61.90 BSNetOtherWait c_cheat_done
+62.00 BSNetAsk chat.say 10 1 t:Who_is_there?
+62.80 BSNetShot online_chat_04_flood
+64.50 BSNetAsk chat.say 1 1 t:Still_there?
+67.00 BSNetChatSeen c_flood_here 6_clean zone Saelis Who is there?
+67.10 BSNetOther BSNetChatSeen c_flood_there 6_clean zone Saelis Who is there?
+67.20 BSNetChatSeen c_refill_here 1 zone Saelis Still there?
+67.30 BSNetOther BSNetChatSeen c_refill_there 1 zone Saelis Still there?
+67.50 BSNetRequests c_flood_server chat.taken_clean_since=7 chat.refused_fast_Saelis_clean=4 chat.over_limit=0 chat.over_limit_told=0 chat.zone_heard_clean=18
+67.70 BSNetSent c_flood_heard chat.say=11 heard.chat.zone_clean=7 heard.chat.refused_fast_clean=4 heard.chat.own_clean=7
+67.80 BSNetOther BSNetSent c_flood_heard_there heard.chat.say=5 heard.chat.zone_clean=7 heard.chat.refused_fast_ever=0 heard.chat.refused_long_ever=0 heard.chat.refused_empty_ever=0 heard.chat.refused_channel_ever=0 heard.chat.refused_form_ever=0 heard.chat.own=0
+# ---- 6. 120 lines at once: the requests' own limit (30 a second, 60 in hand) drops some before the chat sees them
+# (more than 20 also when a lost packet splits them half a second apart) and tells him once, with its own word, not
+# again within a second; of the rest the chat's credit, full again, takes six. Exact counts on a clean line only
+# (_clean; the chat's lines: at least six where the line loses packets): a packet sent again lets both credits grow a
+# little in between.
+68.50 BSNetSee c_flood_lines
+69.90 BSNetOtherWait c_flood_done
+70.00 BSNetAsk chat.say 120 1 t:Over_the_limit?
+73.00 BSNetChatSeen c_over_here 6_clean zone Saelis Over the limit?
+73.10 BSNetOther BSNetChatSeen c_over_there 6_clean zone Saelis Over the limit?
+74.50 BSNetRequests c_over_server chat.taken_clean_since=6 chat.over_limit_over=20 chat.over_limit_told_over=0 chat.over_limit_told_clean=1 chat.refused_fast_Saelis_over=40 chat.zone_heard_clean=30
+74.70 BSNetSent c_over_heard chat.say=120 heard.chat.zone_clean=6 heard.chat.own_clean=6 heard.chat.refused_fast_over=40 heard.chat.refused_over_limit_clean=1 heard.chat.refused_over_limit_over=0 heard.chat.say_hero_wrong_ever=0 heard.chat.own_wrong_ever=0 heard.chat.own_unknown_ever=0 heard.chat.speaker_not_here_ever=0 heard.chat.bad_line_ever=0
+74.80 BSNetOther BSNetSent c_over_heard_there heard.chat.zone_clean=6 heard.chat.own=0 heard.chat.refused_fast_ever=0 heard.chat.refused_over_limit_ever=0 heard.chat.say_hero_wrong_ever=0 heard.chat.own_wrong_ever=0 heard.chat.own_unknown_ever=0 heard.chat.speaker_not_here_ever=0 heard.chat.bad_line_ever=0
+76.00 BSNetSee c_over_lines
+81.90 BSNetOtherWait c_over_done
+82.00 quit

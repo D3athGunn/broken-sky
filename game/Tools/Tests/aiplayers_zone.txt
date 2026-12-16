@@ -1,0 +1,17 @@
+# AI players, zone dry run: the zone plan's routes, the design's 55 places, its roster, archetypes and lines,
+# read as they are and run with nobody given a body (the zone's level is not needed: this runs on L_Dev).
+# It shows that the data loads, where the crowd is by region and place, and that an hour of everyone's day
+# runs through without anyone stopping. About 20 seconds.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/aiplayers_zone.txt
+1.0 BSAILevel counted
+1.1 BSAISpawnOn 0 1
+1.2 BSAILevel counted
+2.0 BSAIPopulation
+3.0 BSAIFastForward 600
+4.0 BSAIPopulation
+5.0 BSAIFastForward 3000
+6.0 BSAIPopulation
+6.5 BSAINear 100000
+7.0 BSAIStats 1
+14.0 BSAIStats 0
+15.0 quit

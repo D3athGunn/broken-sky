@@ -1,0 +1,107 @@
+# Read: every BSSwayExpect line ends in yes (a NO is an error line too); BSSwayStatus says which chains have skin on
+1.0 BSSwayLog 1
+1.2 BSGear cl_knight 1
+1.6 BSSwayCam 90 430 110 100
+2.0 BSSwayMark
+2.6 BSSwayStatus
+2.7 BSSwayExpect cloak live 1 1
+2.8 BSSwayExpect cloak_left live 1 1
+2.9 BSSwayExpect cloak_right live 1 1
+3.0 shot anim_sway_cloak_01_stand_side
+# ---- a run, seen from his right side
+3.5 BSSwayMark
+3.6 BSDrive 1 0 0 3.0
+5.5 BSSlomo 0.1
+5.52 shot anim_sway_cloak_02_run_side
+5.60 shot anim_sway_cloak_03_run_side
+5.66 BSSwayStatus
+5.67 BSSwayExpect cloak lag_max 4 60
+5.68 BSSwayExpect cloak offset_max 5 80
+5.70 BSSlomo 1
+# ---- the stop: the drive ends at 6.6
+6.56 BSSlomo 0.1
+6.66 shot anim_sway_cloak_04_stop_006
+6.76 shot anim_sway_cloak_05_stop_016
+6.90 shot anim_sway_cloak_06_stop_030
+7.10 shot anim_sway_cloak_07_stop_050
+7.40 shot anim_sway_cloak_08_stop_080
+7.50 BSSlomo 1
+9.0 BSSwayStatus
+9.1 BSSwayExpect cloak rest 0 1.5
+9.2 BSSwayExpect cloak_left rest 0 1.5
+9.3 BSSwayExpect cloak_right rest 0 1.5
+9.4 BSSwayExpect cloak deep_max 0 10
+9.5 BSSwayExpect cloak limit_share 0 0.5
+9.6 shot anim_sway_cloak_09_rest_side
+# ---- a run in a turn, from behind and above
+10.0 BSSwayCam 180 430 190 100
+10.2 BSSwayMark
+10.3 BSDrive 1 0 1 3.0
+12.0 BSSlomo 0.1
+12.02 shot anim_sway_cloak_10_turn_behind
+12.10 shot anim_sway_cloak_11_turn_behind
+12.16 BSSwayStatus
+12.20 BSSlomo 1
+14.7 BSSwayExpect cloak deep_max 0 10
+14.8 shot anim_sway_cloak_12_rest_behind
+14.95 BSSwayExpect cloak rest 0 1.5
+# ---- a jump at a run, from the side
+15.0 BSSwayCam 90 430 110 100
+15.2 BSSwayMark
+15.3 BSDrive 1 0 0 3.0
+16.5 BSJump
+16.75 BSSlomo 0.1
+16.77 shot anim_sway_cloak_13_jump_up
+16.92 shot anim_sway_cloak_14_jump_top
+17.10 shot anim_sway_cloak_15_jump_down
+17.25 shot anim_sway_cloak_16_jump_landed
+17.30 BSSlomo 1
+17.4 BSSwayStatus
+17.5 BSSwayExpect cloak deep_max 0 10
+20.2 BSSwayExpect cloak rest 0 1.5
+# ---- put 20 m ahead in one frame while he stands: the cloak starts at rest there, it is not thrown
+20.8 BSSwayMark
+21.0 BSSwayJolt 2000
+21.3 BSSwayExpect cloak offset_max 0 6
+21.4 shot anim_sway_cloak_17_after_jolt
+# ---- back at the level's start; into the saddle, a ride, a stop, out of it
+21.7 BSTeleport 0 0 100 0
+22.0 BSSwayMark
+22.2 BSMount RidingHorse
+24.0 shot anim_sway_cloak_18_mounted_side
+25.0 BSSwayStatus
+25.1 BSSwayExpect cloak deep_max 0 10
+25.2 BSSwayMark
+25.3 BSDrive 1 0 0 5.0
+28.5 BSSlomo 0.1
+28.52 shot anim_sway_cloak_19_ride_side
+28.6 shot anim_sway_cloak_20_ride_side
+28.64 BSSwayCam 180 520 230 120
+28.7 shot anim_sway_cloak_21_ride_behind
+28.74 BSSwayStatus
+28.76 BSSwayExpect cloak lag_max 3 60
+# the horse's tail streams at the gallop since 21 Nov: 61.8 degrees off the clip's line
+28.78 BSSwayExpect mount.tail lag_max 3 75
+28.8 BSSlomo 1
+30.3 BSSwayCam 90 520 130 110
+30.4 BSSlomo 0.1
+30.5 shot anim_sway_cloak_22_ride_stop_020
+30.8 shot anim_sway_cloak_23_ride_stop_050
+30.9 BSSlomo 1
+33.5 BSSwayStatus
+33.6 BSSwayExpect cloak rest 0 1.5
+33.7 BSSwayExpect cloak deep_max 0 10
+33.8 BSSwayExpect mount.tail rest 0 1.5
+33.9 shot anim_sway_cloak_24_ride_rest
+# the same seat with the clips alone, to compare: where the clip lays the cloak on the horse
+34.0 BSSway 0
+34.4 shot anim_sway_cloak_25_ride_rest_clips_alone
+34.5 BSSway 1
+35.0 BSSwayMark
+35.2 BSDismount
+37.5 BSSwayExpect cloak deep_max 0 10
+# he has stepped down and stands (the clip runs two seconds): the cloak has come to rest with him
+38.8 BSSwayExpect cloak rest 0 100
+39.0 BSSwayCost
+39.2 BSSwayCam 0 0 0 0
+39.6 quit

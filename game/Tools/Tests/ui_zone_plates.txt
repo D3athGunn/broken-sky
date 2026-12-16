@@ -1,0 +1,66 @@
+0.5 BSUIScale 1.0
+0.6 BSUIDebug 1
+0.8 BSUIHelpForget 0
+0.9 BSCombatLevel 10
+1.0 BSAIOnline 80
+
+# ---- 2. The fountain from the square.
+2.0 BSAITeleportXY -138900 52700
+2.6 BSLook -67 -6
+8.0 BSAIPopulation
+8.2 BSUIPlates 1
+14.0 BSUIState
+14.2 shot ui_zone_plates_01_the_fountain
+24.0 BSLook 23 -6
+28.0 BSUIState
+28.2 shot ui_zone_plates_02_the_square_another_way
+38.0 BSLook 113 -8
+42.0 shot ui_zone_plates_03_the_square_a_third_way
+50.0 BSAIZoom -6
+52.0 BSLook -67 -10
+56.0 BSUIState
+56.2 shot ui_zone_plates_04_the_fountain_from_further
+66.0 BSAIZoom 6
+68.2 BSUIExpect platesapart yes
+68.4 BSUIPlates
+68.6 BSAINear 5000
+
+# ---- 2. Market Row, where three plates lay on one another.
+69.0 BSNpcGoto ossenka 900
+69.6 BSUIPlates 1
+74.0 BSUIState
+74.2 shot ui_zone_plates_05_market_row
+82.0 BSUIExpect platesapart yes
+82.2 BSUIPlates
+
+# ---- 1. Kestrel Watch: the brazier inside the ruined tower, the camps round it.
+83.0 BSCombatDesignCamps
+83.4 BSQuestGoto ob_beacon_brazier 1 160 0
+85.0 BSLook 35 -40
+88.2 BSUIState
+88.4 shot ui_zone_plates_06_inside_the_tower
+89.0 BSLook 125 -20
+92.2 shot ui_zone_plates_07_inside_the_tower_another_way
+93.0 BSLook 215 -20
+96.0 BSUIExpect plateshidden.some yes
+96.2 shot ui_zone_plates_08_inside_the_tower_a_third_way
+# From outside, the foreman's camp with the tower beside it.
+97.0 BSAITeleportXY 3000 23300
+97.6 BSLook 225 -8
+101.0 BSUIExpect plateshidden.some yes
+101.2 BSUIState
+101.4 shot ui_zone_plates_09_the_camp_and_the_tower
+102.0 BSUIPlates
+
+# ---- 5. The Lantern Wood, into the sun.
+103.0 BSCombatClear
+103.4 BSAITeleportXY 36000 -7000
+104.0 BSLook 157 8
+109.0 BSUIPlaceTitle the Skysteps: The Lantern Wood
+110.6 BSUIExpect bannersub the_Skysteps
+110.8 shot ui_zone_plates_10_the_title_into_the_sun
+115.0 BSLook 157 30
+116.0 BSUIPlaceTitle the Skysteps: The Lantern Wood
+117.6 shot ui_zone_plates_11_the_title_on_the_sky
+121.0 BSUIHelpForget 1
+121.6 quit

@@ -1,0 +1,126 @@
+2.00 EnableCheats
+2.20 BSUIDebug 1
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+20.00 BSNetGive level 12
+20.20 BSNetGive quest q_the_reeves_welcome
+21.00 BSNetPlace -60915 -8180 ground -90
+21.30 BSNetPlaceOther -60690 -8200 ground -135
+22.00 BSLook -90 -12
+27.00 BSNpcTalk npc_orvenne
+28.50 BSUIExpect quest open
+29.00 BSQuestYes
+# (Both heroes have taken The Tame Hind, each in his own book, before the snapshot that has both their lines.)
+30.50 BSQuestExpect q_the_tame_hind active
+30.80 BSNetStartTogether 2
+31.00 BSNetSee l_taken who=Saelis quests=q_the_reeves_welcome:d:1:-,q_the_tame_hind:a:0:-
+31.10 BSNetSeeWait l_taken
+31.50 BSNetAsk quest.use 1 0 n:cr_tame_hind
+33.00 BSNetRequests l_afar quest.refused_NoThing_Saelis=1 quest.use_done_Saelis=0
+34.00 BSNetStartTogether 2
+# ---- 1. each his own
+35.00 BSNetPlace -43720 -4500 ground 0
+35.30 BSNetPlaceOther -43720 -4200 ground -30
+36.00 BSLook 0 -15
+43.00 BSQuestExpectAnimals cr_tame_hind 1
+43.20 BSNetShot online_lead_01_his_hind
+44.00 BSNetStartTogether 2
+# ---- 2. found, led and brought home
+46.00 BSQuestUse
+48.00 BSNetSee l_found who=Saelis quests=q_the_reeves_welcome:d:1:-,q_the_tame_hind:a:1:o1.1
+48.10 BSNetSeeWait l_found
+48.50 BSNetStartTogether 2
+50.00 BSQuestExpectAnimals cr_tame_hind 1
+50.20 BSNetShot online_lead_02_it_follows
+# (It walks after him: he runs for 2.5 s and it is beside him again on its own legs, with no test's hand. Both ways are
+# measured from a mark: a hero who stood still, or a hind that did, is a NO.)
+50.40 BSQuestMarkWalk cr_tame_hind
+50.50 BSDrive 1 0 0 2.5
+53.00 BSNetStartTogether 2
+53.70 BSQuestExpectWalked cr_tame_hind 800 500 800
+54.00 BSNetPlace -60915 -8180 ground -90
+55.00 BSLook -90 -12
+58.00 BSNetGive led cr_tame_hind
+61.00 BSNetSee l_home who=Saelis quests=q_the_reeves_welcome:d:1:-,q_the_tame_hind:r:2:o1.1+o2.1
+61.10 BSNetSeeWait l_home
+61.20 BSQuestExpectAnimals cr_tame_hind 1
+61.40 BSNetShot online_lead_03_home
+62.00 BSNpcTalk npc_orvenne
+63.50 BSUIExpect quest open
+64.00 BSQuestYes
+66.00 BSQuestExpect q_the_tame_hind done
+66.20 BSQuestExpectAnimals cr_tame_hind 1
+# (Vaenor's script gives its word right after this meeting, and this script comes to the next one 0.3 s later, well
+# within that word's 20 s, online_lead_b.txt.)
+66.30 BSNetStartTogether 2
+# (Vaenor's script waits here too, with a test's use of a skill still pending on the server: the meeting goes on when
+# that use gives up, online_lead_b.txt.)
+66.60 BSNetStartTogether 2
+# ---- 3. the lamb and the wolves
+67.00 BSNetPlace -127750 65220 ground -90
+67.30 BSNetPlaceOther -127500 65220 ground -120
+68.00 BSLook -90 -12
+74.00 BSNpcTalk npc_uumek
+75.50 BSUIExpect quest open
+76.00 BSQuestYes
+78.00 BSNetPlace -141220 97500 ground 0
+78.30 BSNetPlaceOther -141220 97800 ground -30
+79.00 BSLook 0 -20
+86.00 BSQuestExpectAnimals cr_tame_hind 0
+86.20 BSQuestExpectAnimals cr_lost_lamb 1
+86.50 BSQuestUse
+88.50 BSQuestExpectCount q_home_before_dark o1 1
+89.00 BSNetPlace -136000 94000 ground 20
+89.30 BSNetPlaceOther -136100 94110 ground 20
+90.00 BSLook 20 -12
+93.00 BSNetGive led cr_lost_lamb
+# (The pack is his to fight: as it comes out of the wood the server gives him a wolf for his target and takes his bolt
+# at it, a cast of 1.5 s. Vaenor's window has no wolf: it shows Saelis casting at no target, which the snapshot checks
+# (target_own). The server would give Vaenor none of them for a target: combat's IsThereFor.)
+96.00 BSQuestExpectAnimals cr_grey_wolf 2
+96.10 BSCombatTargetNearest cr_grey_wolf 4000
+96.30 BSCombatExpectTarget cr_grey_wolf
+96.50 BSCombatUse 1
+97.00 BSNetSee l_casts who=Saelis casting=sk_rune_bolt target_own=Grey_Wolf
+97.10 BSNetSeeWait l_casts
+# (The bolt switched his plain attack on, as any attacking skill does. He ends it: the bolt goes on, and the wolf it
+# wounds lives and stays at him, so the scene holds still for what follows. Left on, his next shot killed that wolf
+# before Vaenor's ring under delay and loss.)
+97.20 BSCombatAuto 0
+97.30 BSNetShot online_lead_04_wolves
+97.60 BSNetStartTogether 2
+# (Vaenor's script asks the server to use his Toll the moment a wolf of Saelis's stands near him; this meeting goes on
+# only when that use is over.)
+99.30 BSNetStartTogether 2
+# (Vaenor, 1.5 m from Saelis, beats his shield after 99.2, the moment a wolf of Saelis's stands within 2.5 m of him on
+# the server, before the meeting at 99.3 goes on: Shield Toll hurts every foe within 4.5 m of him. The server's
+# own counts, whatever the two scripts' clocks do: Saelis's bolt started, at a target that is his own, and hurt a unit
+# that is his own: one hit in all, the bolt's, at a Grey Wolf. Vaenor's Toll had started by then and reached the
+# ring's release; from the list its blows were queued for, a wolf within its radius by combat's own measure was left
+# out (counted by the Toll's own name), and no unit that is one hero's own was in it: asked here before this script
+# kills either wolf. (The cast's snapshot above holds the server and his client to the same wolf: net_see.py compares
+# the number the server gave it, target_id, on both.) Vaenor's script
+# asks it again, and that nothing of his ever hurt a unit that is another hero's own. Then, as Saelis's window has it:
+# exactly one wolf is hurt, the bolt's, it is his target (health comes from the server, so the wolf the server's bolt
+# struck is the one his client has as its target), and the other is whole.)
+105.20 BSNetRequests l_bolt combat.started_sk_rune_bolt_Saelis=1 combat.started_at_own_Saelis=1 combat.hit_own_Saelis=1 combat.hit_own_Grey_Wolf_sk_rune_bolt_Saelis=1 combat.started_sk_shield_toll_Vaenor=1 combat.ring_released_sk_shield_toll_Vaenor=1 combat.ring_left_out_sk_shield_toll_Grey_Wolf_Vaenor_over=0 combat.ring_picked_own_Vaenor=0
+105.80 BSQuestExpectAnimalsHurt cr_grey_wolf 1 1 0 0 1
+105.90 BSNetHurt Grey_Wolf 100000 living
+106.90 BSNetHurt Grey_Wolf 100000 living
+108.90 BSQuestExpectAnimals cr_grey_wolf 0
+109.10 BSQuestExpectAnimals cr_lost_lamb 1
+# (With the wolves dead the lamb follows him again on its own legs, as the hind did: he runs for 2.5 s, and how far
+# each went is measured from a mark, with time for her to come up to him. A lamb that stood still is a NO.)
+109.30 BSQuestMarkWalk cr_lost_lamb
+109.40 BSDrive 1 0 0 2.5
+113.40 BSQuestExpectWalked cr_lost_lamb 800 500 800
+114.90 BSNetHurt Lost_Lamb 100000
+116.90 BSNetSee l_lost who=Saelis quests=q_home_before_dark:a:0:-,q_the_reeves_welcome:d:1:-,q_the_tame_hind:d:2:o1.1+o2.1
+117.00 BSNetSeeWait l_lost
+117.10 BSNetShot online_lead_05_lost
+117.90 BSNetPlace -141220 97500 ground 0
+118.90 BSLook 0 -20
+174.00 BSQuestExpectAnimals cr_lost_lamb 1
+175.00 BSQuestAbandon home_before_dark
+177.00 BSQuestExpectAnimals cr_lost_lamb 0
+179.00 quit

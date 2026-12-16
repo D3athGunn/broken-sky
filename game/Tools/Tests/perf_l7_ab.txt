@@ -1,0 +1,103 @@
+# What light-007's change costs or saves, in ONE build (lane light, 4 Dec 2026). The two packaged builds of
+# perf_l7_light.txt differ by other lanes' merges too, so here the change itself is switched in a running game, turn
+# and turn about: A, as the game is (Niagara's particle lights off, light.json's clouds); B, as it was (Niagara's
+# lights on, the map's clouds' values). The beacon's own light cannot be switched back: perf_l7_light's fourth window.
+#   python Tools/Light/perf_builds.py --test perf_l7_ab --windows "Epic: the square - as the game is,Epic: the square - as it was,Epic: the square - as the game is (again),Epic: the square - as it was (again),Epic: the forge at dusk - as the game is,Epic: the forge at dusk - as it was,Epic: the forge at dusk - as the game is (again),Epic: the forge at dusk - as it was (again),Low: the square - as the game is,Low: the square - as it was,Low: the square - as the game is (again),Low: the square - as it was (again)" <build>
+# Read: `script ran to its end: True` and twelve BSPerf lines a start.
+0.2   BSGraphicsPreset 3
+0.3   BSGraphics
+0.5   BSUIScale 1.0
+1.0   BSAIStats 1
+1.5   BSLight
+1.6   fx.EnableNiagaraLightRendering
+# Epic: the square
+3.0   BSTeleport -138050 51200 1400 129
+5.5   BSLook 129 -10
+10.5  BSWhere
+10.6  fx.EnableNiagaraLightRendering 0
+10.7  BSLightReload
+13.2  BSPerf 8
+21.7  BSPerfCount
+21.8  fx.EnableNiagaraLightRendering 1
+21.9  BSLightSet clouds ShadowMin 0.12
+22.0  BSLightSet clouds Lo 0.12
+22.1  BSLightSet clouds Hi 0.45
+22.2  BSLightSet clouds Soft 2
+24.7  BSPerf 8
+33.2  BSPerfCount
+33.3  fx.EnableNiagaraLightRendering 0
+33.4  BSLightReload
+35.9  BSPerf 8
+44.4  BSPerfCount
+44.5  fx.EnableNiagaraLightRendering 1
+44.6  BSLightSet clouds ShadowMin 0.12
+44.7  BSLightSet clouds Lo 0.12
+44.8  BSLightSet clouds Hi 0.45
+44.9  BSLightSet clouds Soft 2
+47.4  BSPerf 8
+55.9  BSPerfCount
+56.0  fx.EnableNiagaraLightRendering 0
+56.1  BSLightReload
+# Epic: the forge at dusk
+56.6  BSDev time dusk
+56.9  BSDev goto -139850 56374 131
+60.6  BSLook 131 -8
+60.9  BSLanterns 0
+63.4  BSWhere
+63.5  fx.EnableNiagaraLightRendering 0
+63.6  BSLightReload
+66.1  BSPerf 8
+74.6  BSPerfCount
+74.7  fx.EnableNiagaraLightRendering 1
+74.8  BSLightSet clouds ShadowMin 0.12
+74.9  BSLightSet clouds Lo 0.12
+75.0  BSLightSet clouds Hi 0.45
+75.1  BSLightSet clouds Soft 2
+77.6  BSPerf 8
+86.1  BSPerfCount
+86.2  fx.EnableNiagaraLightRendering 0
+86.3  BSLightReload
+88.8  BSPerf 8
+97.3  BSPerfCount
+97.4  fx.EnableNiagaraLightRendering 1
+97.5  BSLightSet clouds ShadowMin 0.12
+97.6  BSLightSet clouds Lo 0.12
+97.7  BSLightSet clouds Hi 0.45
+97.8  BSLightSet clouds Soft 2
+100.3 BSPerf 8
+108.8 BSPerfCount
+108.9 fx.EnableNiagaraLightRendering 0
+109.0 BSLightReload
+109.3 BSDev time own
+# Low: the square
+109.8 BSGraphicsPreset 0
+110.3 BSGraphics
+110.8 BSTeleport -138050 51200 1400 129
+116.8 BSLook 129 -10
+119.3 BSWhere
+119.4 fx.EnableNiagaraLightRendering 0
+119.5 BSLightReload
+122.0 BSPerf 8
+130.5 BSPerfCount
+130.6 fx.EnableNiagaraLightRendering 1
+130.7 BSLightSet clouds ShadowMin 0.12
+130.8 BSLightSet clouds Lo 0.12
+130.9 BSLightSet clouds Hi 0.45
+131.0 BSLightSet clouds Soft 2
+133.5 BSPerf 8
+142.0 BSPerfCount
+142.1 fx.EnableNiagaraLightRendering 0
+142.2 BSLightReload
+144.7 BSPerf 8
+153.2 BSPerfCount
+153.3 fx.EnableNiagaraLightRendering 1
+153.4 BSLightSet clouds ShadowMin 0.12
+153.5 BSLightSet clouds Lo 0.12
+153.6 BSLightSet clouds Hi 0.45
+153.7 BSLightSet clouds Soft 2
+156.2 BSPerf 8
+164.7 BSPerfCount
+164.8 fx.EnableNiagaraLightRendering 0
+164.9 BSLightReload
+165.4 BSGraphicsPreset 3
+166.4 quit

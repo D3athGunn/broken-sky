@@ -1,0 +1,267 @@
+# armour-001: the cloak's sway walking, running and at a gallop, film 1. Written by Tools/Heroes/make_sway_films.py.
+# Run (one window, about ten minutes): python Tools/run_batch.py --name armour_sway_film_1 --test armour_sway_film_1 --size 1280x720
+#      --timeout 1500 --keep "BSSwayStatus|BSMount|rror" --last 30
+# Then: python Tools/Heroes/make_sway_films.py --check 1, and --films 1
+0.50 BSUIShow all 0
+0.60 BSUIOwnPlate 0
+0.70 BSSwayLog 1
+# ---- human_man
+1.0000 BSSwayCam 0 0 0 0
+1.3000 BSBody human m
+2.1000 BSGear unarmed 0
+2.3000 BSWorn it_fieldhands_shirt 1
+2.3500 BSWorn it_fieldhands_gloves 1
+2.4000 BSWorn it_fieldhands_trousers 1
+2.4500 BSWorn it_fieldhands_boots 1
+2.5000 BSWorn it_dawnglade_cloak 1
+4.0000 BSTeleport 0 0 100 0
+4.5000 BSSwayCam 150 380 130 100
+4.7000 BSDrive 0.35 0 0 6.5
+6.7000 BSSlomo 0.04
+6.7833 shot armour_sway_human_man_walk_f0001
+6.8167 shot armour_sway_human_man_walk_f0002
+6.8500 shot armour_sway_human_man_walk_f0003
+6.8833 shot armour_sway_human_man_walk_f0004
+6.9167 shot armour_sway_human_man_walk_f0005
+6.9500 shot armour_sway_human_man_walk_f0006
+6.9833 shot armour_sway_human_man_walk_f0007
+7.0167 shot armour_sway_human_man_walk_f0008
+7.0500 shot armour_sway_human_man_walk_f0009
+7.0833 shot armour_sway_human_man_walk_f0010
+7.1167 shot armour_sway_human_man_walk_f0011
+7.1500 shot armour_sway_human_man_walk_f0012
+7.1833 shot armour_sway_human_man_walk_f0013
+7.2167 shot armour_sway_human_man_walk_f0014
+7.2500 shot armour_sway_human_man_walk_f0015
+7.2833 shot armour_sway_human_man_walk_f0016
+7.3167 shot armour_sway_human_man_walk_f0017
+7.3500 shot armour_sway_human_man_walk_f0018
+7.3833 shot armour_sway_human_man_walk_f0019
+7.4167 shot armour_sway_human_man_walk_f0020
+7.4500 shot armour_sway_human_man_walk_f0021
+7.4833 shot armour_sway_human_man_walk_f0022
+7.5167 shot armour_sway_human_man_walk_f0023
+7.5500 shot armour_sway_human_man_walk_f0024
+7.5833 shot armour_sway_human_man_walk_f0025
+7.6167 shot armour_sway_human_man_walk_f0026
+7.6500 shot armour_sway_human_man_walk_f0027
+7.6833 shot armour_sway_human_man_walk_f0028
+7.7167 shot armour_sway_human_man_walk_f0029
+7.7500 shot armour_sway_human_man_walk_f0030
+7.7833 shot armour_sway_human_man_walk_f0031
+7.8167 shot armour_sway_human_man_walk_f0032
+7.8500 shot armour_sway_human_man_walk_f0033
+7.8833 shot armour_sway_human_man_walk_f0034
+7.9167 shot armour_sway_human_man_walk_f0035
+7.9500 shot armour_sway_human_man_walk_f0036
+7.9833 shot armour_sway_human_man_walk_f0037
+8.0167 shot armour_sway_human_man_walk_f0038
+8.0500 shot armour_sway_human_man_walk_f0039
+8.0833 shot armour_sway_human_man_walk_f0040
+8.1167 shot armour_sway_human_man_walk_f0041
+8.1500 shot armour_sway_human_man_walk_f0042
+8.1833 shot armour_sway_human_man_walk_f0043
+8.2167 shot armour_sway_human_man_walk_f0044
+8.2500 shot armour_sway_human_man_walk_f0045
+8.2833 shot armour_sway_human_man_walk_f0046
+8.3167 shot armour_sway_human_man_walk_f0047
+8.3500 shot armour_sway_human_man_walk_f0048
+8.3833 shot armour_sway_human_man_walk_f0049
+8.4167 shot armour_sway_human_man_walk_f0050
+8.4500 shot armour_sway_human_man_walk_f0051
+8.4833 shot armour_sway_human_man_walk_f0052
+8.5167 shot armour_sway_human_man_walk_f0053
+8.5500 shot armour_sway_human_man_walk_f0054
+8.5833 shot armour_sway_human_man_walk_f0055
+8.6167 shot armour_sway_human_man_walk_f0056
+8.6500 shot armour_sway_human_man_walk_f0057
+8.6833 shot armour_sway_human_man_walk_f0058
+8.7167 shot armour_sway_human_man_walk_f0059
+8.7500 shot armour_sway_human_man_walk_f0060
+8.7833 shot armour_sway_human_man_walk_f0061
+8.8167 shot armour_sway_human_man_walk_f0062
+8.8500 shot armour_sway_human_man_walk_f0063
+8.8833 shot armour_sway_human_man_walk_f0064
+8.9167 shot armour_sway_human_man_walk_f0065
+8.9500 shot armour_sway_human_man_walk_f0066
+8.9833 shot armour_sway_human_man_walk_f0067
+9.0167 shot armour_sway_human_man_walk_f0068
+9.0500 shot armour_sway_human_man_walk_f0069
+9.0833 shot armour_sway_human_man_walk_f0070
+9.1167 shot armour_sway_human_man_walk_f0071
+9.1500 shot armour_sway_human_man_walk_f0072
+9.1833 shot armour_sway_human_man_walk_f0073
+9.2167 shot armour_sway_human_man_walk_f0074
+9.2500 shot armour_sway_human_man_walk_f0075
+9.2833 BSSwayStatus
+9.3033 BSSlomo 1
+9.3533 BSDrive 0 0 0 0
+10.1533 BSTeleport 0 0 100 0
+10.6533 BSSwayCam 150 380 130 100
+10.8533 BSDrive 1.0 0 0 6.5
+12.8533 BSSlomo 0.04
+12.9367 shot armour_sway_human_man_run_f0001
+12.9700 shot armour_sway_human_man_run_f0002
+13.0033 shot armour_sway_human_man_run_f0003
+13.0367 shot armour_sway_human_man_run_f0004
+13.0700 shot armour_sway_human_man_run_f0005
+13.1033 shot armour_sway_human_man_run_f0006
+13.1367 shot armour_sway_human_man_run_f0007
+13.1700 shot armour_sway_human_man_run_f0008
+13.2033 shot armour_sway_human_man_run_f0009
+13.2367 shot armour_sway_human_man_run_f0010
+13.2700 shot armour_sway_human_man_run_f0011
+13.3033 shot armour_sway_human_man_run_f0012
+13.3367 shot armour_sway_human_man_run_f0013
+13.3700 shot armour_sway_human_man_run_f0014
+13.4033 shot armour_sway_human_man_run_f0015
+13.4367 shot armour_sway_human_man_run_f0016
+13.4700 shot armour_sway_human_man_run_f0017
+13.5033 shot armour_sway_human_man_run_f0018
+13.5367 shot armour_sway_human_man_run_f0019
+13.5700 shot armour_sway_human_man_run_f0020
+13.6033 shot armour_sway_human_man_run_f0021
+13.6367 shot armour_sway_human_man_run_f0022
+13.6700 shot armour_sway_human_man_run_f0023
+13.7033 shot armour_sway_human_man_run_f0024
+13.7367 shot armour_sway_human_man_run_f0025
+13.7700 shot armour_sway_human_man_run_f0026
+13.8033 shot armour_sway_human_man_run_f0027
+13.8367 shot armour_sway_human_man_run_f0028
+13.8700 shot armour_sway_human_man_run_f0029
+13.9033 shot armour_sway_human_man_run_f0030
+13.9367 shot armour_sway_human_man_run_f0031
+13.9700 shot armour_sway_human_man_run_f0032
+14.0033 shot armour_sway_human_man_run_f0033
+14.0367 shot armour_sway_human_man_run_f0034
+14.0700 shot armour_sway_human_man_run_f0035
+14.1033 shot armour_sway_human_man_run_f0036
+14.1367 shot armour_sway_human_man_run_f0037
+14.1700 shot armour_sway_human_man_run_f0038
+14.2033 shot armour_sway_human_man_run_f0039
+14.2367 shot armour_sway_human_man_run_f0040
+14.2700 shot armour_sway_human_man_run_f0041
+14.3033 shot armour_sway_human_man_run_f0042
+14.3367 shot armour_sway_human_man_run_f0043
+14.3700 shot armour_sway_human_man_run_f0044
+14.4033 shot armour_sway_human_man_run_f0045
+14.4367 shot armour_sway_human_man_run_f0046
+14.4700 shot armour_sway_human_man_run_f0047
+14.5033 shot armour_sway_human_man_run_f0048
+14.5367 shot armour_sway_human_man_run_f0049
+14.5700 shot armour_sway_human_man_run_f0050
+14.6033 shot armour_sway_human_man_run_f0051
+14.6367 shot armour_sway_human_man_run_f0052
+14.6700 shot armour_sway_human_man_run_f0053
+14.7033 shot armour_sway_human_man_run_f0054
+14.7367 shot armour_sway_human_man_run_f0055
+14.7700 shot armour_sway_human_man_run_f0056
+14.8033 shot armour_sway_human_man_run_f0057
+14.8367 shot armour_sway_human_man_run_f0058
+14.8700 shot armour_sway_human_man_run_f0059
+14.9033 shot armour_sway_human_man_run_f0060
+14.9367 shot armour_sway_human_man_run_f0061
+14.9700 shot armour_sway_human_man_run_f0062
+15.0033 shot armour_sway_human_man_run_f0063
+15.0367 shot armour_sway_human_man_run_f0064
+15.0700 shot armour_sway_human_man_run_f0065
+15.1033 shot armour_sway_human_man_run_f0066
+15.1367 shot armour_sway_human_man_run_f0067
+15.1700 shot armour_sway_human_man_run_f0068
+15.2033 shot armour_sway_human_man_run_f0069
+15.2367 shot armour_sway_human_man_run_f0070
+15.2700 shot armour_sway_human_man_run_f0071
+15.3033 shot armour_sway_human_man_run_f0072
+15.3367 shot armour_sway_human_man_run_f0073
+15.3700 shot armour_sway_human_man_run_f0074
+15.4033 shot armour_sway_human_man_run_f0075
+15.4367 BSSwayStatus
+15.4567 BSSlomo 1
+15.5067 BSDrive 0 0 0 0
+16.3067 BSTeleport 0 0 100 0
+16.8067 BSSwayCam 150 620 190 150
+17.0067 BSMount RidingHorse
+20.0067 BSDrive 1.0 0 0 6.5
+22.0067 BSSlomo 0.04
+22.0900 shot armour_sway_human_man_gallop_f0001
+22.1233 shot armour_sway_human_man_gallop_f0002
+22.1567 shot armour_sway_human_man_gallop_f0003
+22.1900 shot armour_sway_human_man_gallop_f0004
+22.2233 shot armour_sway_human_man_gallop_f0005
+22.2567 shot armour_sway_human_man_gallop_f0006
+22.2900 shot armour_sway_human_man_gallop_f0007
+22.3233 shot armour_sway_human_man_gallop_f0008
+22.3567 shot armour_sway_human_man_gallop_f0009
+22.3900 shot armour_sway_human_man_gallop_f0010
+22.4233 shot armour_sway_human_man_gallop_f0011
+22.4567 shot armour_sway_human_man_gallop_f0012
+22.4900 shot armour_sway_human_man_gallop_f0013
+22.5233 shot armour_sway_human_man_gallop_f0014
+22.5567 shot armour_sway_human_man_gallop_f0015
+22.5900 shot armour_sway_human_man_gallop_f0016
+22.6233 shot armour_sway_human_man_gallop_f0017
+22.6567 shot armour_sway_human_man_gallop_f0018
+22.6900 shot armour_sway_human_man_gallop_f0019
+22.7233 shot armour_sway_human_man_gallop_f0020
+22.7567 shot armour_sway_human_man_gallop_f0021
+22.7900 shot armour_sway_human_man_gallop_f0022
+22.8233 shot armour_sway_human_man_gallop_f0023
+22.8567 shot armour_sway_human_man_gallop_f0024
+22.8900 shot armour_sway_human_man_gallop_f0025
+22.9233 shot armour_sway_human_man_gallop_f0026
+22.9567 shot armour_sway_human_man_gallop_f0027
+22.9900 shot armour_sway_human_man_gallop_f0028
+23.0233 shot armour_sway_human_man_gallop_f0029
+23.0567 shot armour_sway_human_man_gallop_f0030
+23.0900 shot armour_sway_human_man_gallop_f0031
+23.1233 shot armour_sway_human_man_gallop_f0032
+23.1567 shot armour_sway_human_man_gallop_f0033
+23.1900 shot armour_sway_human_man_gallop_f0034
+23.2233 shot armour_sway_human_man_gallop_f0035
+23.2567 shot armour_sway_human_man_gallop_f0036
+23.2900 shot armour_sway_human_man_gallop_f0037
+23.3233 shot armour_sway_human_man_gallop_f0038
+23.3567 shot armour_sway_human_man_gallop_f0039
+23.3900 shot armour_sway_human_man_gallop_f0040
+23.4233 shot armour_sway_human_man_gallop_f0041
+23.4567 shot armour_sway_human_man_gallop_f0042
+23.4900 shot armour_sway_human_man_gallop_f0043
+23.5233 shot armour_sway_human_man_gallop_f0044
+23.5567 shot armour_sway_human_man_gallop_f0045
+23.5900 shot armour_sway_human_man_gallop_f0046
+23.6233 shot armour_sway_human_man_gallop_f0047
+23.6567 shot armour_sway_human_man_gallop_f0048
+23.6900 shot armour_sway_human_man_gallop_f0049
+23.7233 shot armour_sway_human_man_gallop_f0050
+23.7567 shot armour_sway_human_man_gallop_f0051
+23.7900 shot armour_sway_human_man_gallop_f0052
+23.8233 shot armour_sway_human_man_gallop_f0053
+23.8567 shot armour_sway_human_man_gallop_f0054
+23.8900 shot armour_sway_human_man_gallop_f0055
+23.9233 shot armour_sway_human_man_gallop_f0056
+23.9567 shot armour_sway_human_man_gallop_f0057
+23.9900 shot armour_sway_human_man_gallop_f0058
+24.0233 shot armour_sway_human_man_gallop_f0059
+24.0567 shot armour_sway_human_man_gallop_f0060
+24.0900 shot armour_sway_human_man_gallop_f0061
+24.1233 shot armour_sway_human_man_gallop_f0062
+24.1567 shot armour_sway_human_man_gallop_f0063
+24.1900 shot armour_sway_human_man_gallop_f0064
+24.2233 shot armour_sway_human_man_gallop_f0065
+24.2567 shot armour_sway_human_man_gallop_f0066
+24.2900 shot armour_sway_human_man_gallop_f0067
+24.3233 shot armour_sway_human_man_gallop_f0068
+24.3567 shot armour_sway_human_man_gallop_f0069
+24.3900 shot armour_sway_human_man_gallop_f0070
+24.4233 shot armour_sway_human_man_gallop_f0071
+24.4567 shot armour_sway_human_man_gallop_f0072
+24.4900 shot armour_sway_human_man_gallop_f0073
+24.5233 shot armour_sway_human_man_gallop_f0074
+24.5567 shot armour_sway_human_man_gallop_f0075
+24.5900 BSSwayStatus
+24.6100 BSSlomo 1
+24.6600 BSDrive 0 0 0 0
+25.4600 BSDismount
+27.4600 BSWorn it_dawnglade_cloak 0
+27.5600 BSSwayCam 0 0 0 0
+27.8600 quit

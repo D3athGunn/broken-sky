@@ -1,0 +1,117 @@
+# Round 14 of the look: the sun's directions s0, s1, s2, s3, s4, s5, s6 at 3 places. Written by Tools/Look/look14_suns.py.
+# Read in the log: one 'BSPhotoShot <name>: written' per still, one 'BSPhotoSun: ... degrees up' per turned sun.
+0.5 BSUIScale 1.0
+# ---- 01 Dawnglade's square from the hero's own camera at the game's start
+1.0 BSUIShow all 0
+6.0 BSLook -21 -8
+9.50 shot look14_s0_01_dawnglade_square
+11.00 BSPhotoSun 22 -67.5
+15.50 shot look14_s1_01_dawnglade_square
+17.00 BSPhotoSun 22 -100
+21.50 shot look14_s2_01_dawnglade_square
+23.00 BSPhotoSun 22 -135
+27.50 shot look14_s3_01_dawnglade_square
+29.00 BSPhotoSun 22 -160
+33.50 shot look14_s4_01_dawnglade_square
+35.00 BSPhotoSun 22 110
+39.50 shot look14_s5_01_dawnglade_square
+41.00 BSPhotoSun 16 -100
+45.50 shot look14_s6_01_dawnglade_square
+47.00 BSPhotoSun
+47.20 BSUIShow all 1
+# ---- 08 The Lantern Wood's path: the foot of the Skysteps, the hero walking in
+48.00 BSPhotoFreeze 0
+48.05 BSStop
+48.10 BSAITeleportXY 37600 -8300
+48.30 BSAIFace -27
+48.40 BSPhotoCam 36300 -7650 5115 -27 0 0 45
+52.10 BSDrive 0.27 0 0 3
+53.60 BSPhotoFreeze 1
+53.90 BSWhere
+54.10 BSPhotoCam 35800 -6900 5161 -27 0 0 60
+54.20 BSPhotoLookAt 40115 -9592 5941 0.50 0.45
+54.30 BSPhotoDof 0 2.8 36
+54.60 BSPhotoShot look14_s0_08_the_lantern_wood_path -1 0
+61.60 BSPhotoSun 22 -67.5
+66.10 BSPhotoShot look14_s1_08_the_lantern_wood_path -1 0
+73.10 BSPhotoSun 22 -100
+77.60 BSPhotoShot look14_s2_08_the_lantern_wood_path -1 0
+84.60 BSPhotoSun 22 -135
+89.10 BSPhotoShot look14_s3_08_the_lantern_wood_path -1 0
+96.10 BSPhotoSun 22 -160
+100.60 BSPhotoShot look14_s4_08_the_lantern_wood_path -1 0
+107.60 BSPhotoSun 22 110
+112.10 BSPhotoShot look14_s5_08_the_lantern_wood_path -1 0
+119.10 BSPhotoSun 16 -100
+123.60 BSPhotoShot look14_s6_08_the_lantern_wood_path -1 0
+130.60 BSPhotoSun
+130.70 BSPhotoFreeze 0
+# ---- 10 A fight in the barley field at a skill's best moment: the mage's Falling Shard over three boars
+131.50 BSPhotoFreeze 0
+131.55 BSStop
+131.60 BSCombatClear
+131.70 BSTeleport -115000 30500 2200 97
+131.90 BSCombatLevel 4
+132.00 BSCombatClass cl_mage
+132.10 BSCombatHealth 999
+132.20 BSPhotoCamLooking 67 -3 650 55 300
+133.60 BSCombatSpawn cr_furrow_boar 800 -200
+133.70 BSCombatSpawn cr_furrow_boar 800 0
+133.80 BSCombatSpawn cr_furrow_boar 800 200
+135.00 BSCombatTargetNearest cr_furrow_boar 3000
+135.10 BSCombatFaceTarget
+135.40 BSCombatUse 2
+135.40 BSPhotoFreezeIn 1.13
+135.42 BSCombatAuto 0
+137.50 BSWhere
+137.70 BSPhotoCamLooking 67 -3 650 55 300
+137.80 BSPhotoLookAtHero 20 0.24 0.52
+137.90 BSPhotoDof 0 2.8 36
+138.20 BSPhotoShot look14_s0_10_fight_in_the_barley_field -1 0
+145.20 BSPhotoSun 22 -67.5
+149.70 BSPhotoShot look14_s1_10_fight_in_the_barley_field -1 0
+156.70 BSPhotoSun 22 -100
+161.20 BSPhotoShot look14_s2_10_fight_in_the_barley_field -1 0
+168.20 BSPhotoSun 22 -135
+172.70 BSPhotoShot look14_s3_10_fight_in_the_barley_field -1 0
+179.70 BSPhotoSun 22 -160
+184.20 BSPhotoShot look14_s4_10_fight_in_the_barley_field -1 0
+191.20 BSPhotoSun 22 110
+195.70 BSPhotoShot look14_s5_10_fight_in_the_barley_field -1 0
+202.70 BSPhotoSun 16 -100
+207.20 BSPhotoShot look14_s6_10_fight_in_the_barley_field -1 0
+214.20 BSPhotoSun
+214.30 BSPhotoFreeze 0
+214.40 BSCombatClear
+214.50 BSCombatClass cl_knight
+214.60 BSCombatDesignCamps
+# ---- 13 Highcrown's Gate Court: a rider before the great stair, the fountain with its gilded crown, the market under the bunting
+215.10 BSPhotoFreeze 0
+215.15 BSStop
+215.40 BSTeleport 88264 -36992 17611 -85.1
+215.60 BSPhotoCam 87626 -36641 17551 -45.1 6.6 0 72
+216.10 BSMount RidingHorse
+220.70 BSPhotoFreeze 1
+221.00 BSWhere
+221.20 BSPhotoCam 87626 -36641 17551 -45.1 6.6 0 72
+221.30 BSPhotoLookAtHero 0 0.70 0.68
+221.40 BSPhotoDof 0 2.8 36
+221.70 BSPhotoShot look14_s0_13_gate_court_the_capitals_heart -1 0
+228.70 BSPhotoSun 22 -67.5
+233.20 BSPhotoShot look14_s1_13_gate_court_the_capitals_heart -1 0
+240.20 BSPhotoSun 22 -100
+244.70 BSPhotoShot look14_s2_13_gate_court_the_capitals_heart -1 0
+251.70 BSPhotoSun 22 -135
+256.20 BSPhotoShot look14_s3_13_gate_court_the_capitals_heart -1 0
+263.20 BSPhotoSun 22 -160
+267.70 BSPhotoShot look14_s4_13_gate_court_the_capitals_heart -1 0
+274.70 BSPhotoSun 22 110
+279.20 BSPhotoShot look14_s5_13_gate_court_the_capitals_heart -1 0
+286.20 BSPhotoSun 16 -100
+290.70 BSPhotoShot look14_s6_13_gate_court_the_capitals_heart -1 0
+297.70 BSPhotoSun
+297.80 BSPhotoFreeze 0
+# ---- the end
+298.60 BSPhotoExpect stills 21
+298.80 BSPhotoOff
+300.10 quit

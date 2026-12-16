@@ -1,0 +1,63 @@
+# Effects, the skirmisher's four skills at level 4, on Grandmother Tusk (she outlives them): Slip Step (a dark blur
+# with a violet edge, a line across the target), Twin Cut (two crossing slashes), Low Cut (a low red-gold arc and the
+# marker of a slowed leg) and Six Cuts (a flurry of arcs, the last brighter and wider, with the design's tremble).
+# About 10 seconds of game time, a minute and a half of real time.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/vfx_skirmisher.txt -Width 1920 -Height 1080 -TimeoutSeconds 420
+1.0 BSCombatLog 1
+1.0 BSVfxLog 1
+1.2 BSTeleport -3000 -3000 100 180
+1.4 BSLook 186 -13
+1.5 BSCombatLevel 4
+2.00 BSCombatClass cl_skirmisher
+2.10 BSCombatHealth 999
+# ---- Slip Step through Grandmother Tusk from 7.6 m, before her tell is over: a dark blur with a violet edge, a line across her.
+2.20 BSCombatSpawn cr_grandmother_tusk 760 0
+2.40 BSCombatTargetNearest cr_grandmother_tusk 3000
+2.45 BSCombatFaceTarget
+2.50 BSSlomo 0.1
+2.56 BSCombatUse 2
+2.58 BSCombatAuto 0
+2.64 shot vfx_skirmisher_01_slip_blur
+2.74 shot vfx_skirmisher_02_slip_blur
+2.84 shot vfx_skirmisher_03_slip_through
+2.94 shot vfx_skirmisher_04_slip_line
+3.06 shot vfx_skirmisher_05_slip_after
+3.16 BSSlomo 1
+# ---- Twin Cut: a cut from each hand, 0.18 s apart, the second crossing the first.
+4.00 BSCombatHealth 999
+4.10 BSCombatFaceTarget
+4.24 BSSlomo 0.1
+4.30 BSCombatUse 1
+4.32 BSCombatAuto 0
+4.74 shot vfx_skirmisher_06_twin_first
+4.83 shot vfx_skirmisher_07_twin_between
+4.93 shot vfx_skirmisher_08_twin_second
+5.02 shot vfx_skirmisher_09_twin_cross
+5.16 shot vfx_skirmisher_10_twin_after
+5.26 BSSlomo 1
+# ---- Low Cut: a low red-gold arc at her legs, then the marker of a slowed leg for four seconds.
+5.60 BSCombatHealth 999
+5.70 BSCombatFaceTarget
+5.84 BSSlomo 0.1
+5.90 BSCombatUse 3
+5.92 BSCombatAuto 0
+6.34 shot vfx_skirmisher_11_low_cut
+6.44 shot vfx_skirmisher_12_low_cut_after
+6.70 shot vfx_skirmisher_13_slowed
+6.80 BSSlomo 1
+# ---- Six Cuts: six in a second and a half, the last one brighter and wider, with the tremble.
+7.10 BSCombatHealth 999
+7.20 BSCombatFaceTarget
+7.34 BSSlomo 0.1
+7.40 BSCombatUse 4
+7.42 BSCombatAuto 0
+7.67 shot vfx_skirmisher_14_six_first
+7.92 shot vfx_skirmisher_15_six_second
+8.17 shot vfx_skirmisher_16_six_third
+8.67 shot vfx_skirmisher_17_six_fifth
+8.91 shot vfx_skirmisher_18_six_last
+9.00 shot vfx_skirmisher_19_six_last_after
+9.10 BSSlomo 1
+9.60 BSCombatStatus
+9.80 BSVfxStats 0
+10.20 quit

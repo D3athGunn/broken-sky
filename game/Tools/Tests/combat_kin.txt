@@ -1,0 +1,140 @@
+# Combat, the wild kin: the Cliff Wyrmling's Ember Spit and Tail Sweep, the Shade Lizard's Lunge, the Wild Rift
+# Strider's Stone Stamp, Cragback's Stone Stamp and Shoulder Flare, each once at a knight who stands (it strikes him)
+# and once at the test's player (BSCombatBot: he goes the way ABSCreature::GetDodge says, and it strikes nobody);
+# then two pairs of wyrmlings called onto one knight (one bites him, one keeps 6 m off and spits, two wait their
+# turn there), and a boar that will not fight a knight who swims. About 195 seconds of game time on L_Dev; pictures in slow motion (BSSlomo).
+# Run: python Tools/run_batch.py --name kin --test combat_kin --timeout 900 --keep "begins |spits|lands where|strikes|rushes|rush ends|waits its turn|its turn|will not|covers the ground|BSCombatExpect|BSCombatBot:|calls its mate"
+# Expect: "begins Ember Spit", "spits (Ember Spit)", "hits Saelis for N (ab_ember_spit)"; "Tail Sweep (an arc behind
+# it, 300 cm): it strikes Saelis"; "rushes (Lunge): 600 cm"; "Stone Stamp (a ring round it, 400 cm): it strikes
+# Saelis"; "Shoulder Flare (a ring round it, 800 cm): it strikes Saelis"; with the test's player the same abilities
+# "lands where nobody stands" and "it strikes nobody, all had left it"; "keeps its distance from Saelis: 1 bite him
+# already", two lines "waits its turn at Saelis: 2 are at him already", then "goes in at Saelis" and "its turn at
+# Saelis has come" as they fall; "will not fight Saelis, who swims: it goes home".
+# Every BSCombatExpect line says yes. No error lines.
+1.0 BSCombatLog 1
+1.2 BSTeleport 3000 -3000 100 180
+1.4 BSLook 200 -24
+1.4 BSAIZoom -3
+1.6 BSCombatClass cl_knight
+1.7 BSCombatLevel 6
+
+# ---- 1. A Cliff Wyrmling 9 m off and a knight who stands: the ember, the bite, the tail.
+2.0 BSCombatSpawn cr_cliff_wyrmling 900 0
+2.4 BSCombatWatch player 1300 90 -10
+3.0 BSSlomo 0.25
+3.3 shot combat_kin_01_the_ember_s_tell
+3.9 shot combat_kin_02_the_ember_flies
+4.3 BSSlomo 1
+4.6 BSCombatWatch player 700 90 -10
+5.6 BSSlomo 0.25
+5.95 shot combat_kin_03_the_tail_s_tell
+6.3 shot combat_kin_04_its_shoulder_turned
+6.5 shot combat_kin_05_the_tail_comes
+6.9 BSSlomo 1
+8.0 BSCombatHealth 250
+9.0 BSCombatClear
+9.1 BSCombatEscape
+
+# ---- 2. The same wyrmling and the test's player, at the quest's own level: he steps out of the ember's line and
+#         back from the tail.
+9.4 BSTeleport 3000 -3000 100 180
+9.6 BSCombatLevel 4
+10.0 BSCombatSpawn cr_cliff_wyrmling 1300 0
+10.6 BSCombatWatch player 1300 90 -12
+11.0 BSCombatBot cr_cliff_wyrmling 1 0
+16.4 BSCombatWatch player 900 90 -12
+17.0 shot combat_kin_06_the_knight_answers
+32.0 BSCombatExpectKills 1
+32.2 BSCombatClear
+32.3 BSCombatEscape
+
+# ---- 3. A Shade Lizard that lies still: he walks to within 5 m and stands; it lunges. Then the test's player kills it.
+33.0 BSTeleport 3000 -3000 100 180
+33.2 BSCombatLevel 5
+33.4 BSCombatSpawn cr_shade_lizard 1100 0
+34.0 BSCombatWatch cr_shade_lizard 800 90 -10
+34.6 shot combat_kin_07_the_lizard_lies_still
+35.0 BSDrive 1 0 0 1.0
+35.5 BSSlomo 0.2
+35.6 BSCombatWatch cr_shade_lizard 900 90 -10
+36.1 shot combat_kin_08_the_lunge_s_tell
+36.6 shot combat_kin_09_the_lunge
+37.2 BSSlomo 1
+38.0 BSCombatBot cr_shade_lizard 1 0
+52.0 BSCombatExpectKills 2
+52.2 BSCombatClear
+52.3 BSCombatEscape
+
+# ---- 4. A Wild Rift Strider: it minds nobody until it is struck; then its blow, and after three seconds the stamp.
+53.0 BSTeleport 3000 -3000 100 180
+53.2 BSCombatLevel 7
+53.4 BSCombatSpawn cr_wild_rift_strider 300 0
+54.0 BSCombatWatch player 900 90 -8
+54.2 BSCombatExpectState cr_wild_rift_strider fight 0
+54.4 BSCombatTargetNearest cr_wild_rift_strider
+54.5 BSCombatFaceTarget
+54.6 BSCombatAuto 1
+58.0 BSSlomo 0.25
+58.6 shot combat_kin_10_the_stamp_s_tell
+59.1 shot combat_kin_11_the_stamp
+59.6 BSSlomo 1
+60.0 BSCombatExpectState cr_wild_rift_strider fight 1
+60.2 BSCombatBot cr_wild_rift_strider 1 0
+94.0 BSCombatExpectKills 3
+94.2 BSCombatClear
+94.3 BSCombatEscape
+
+# ---- 5. Cragback: he rumbles at a knight 12 m off, comes, stamps and flares; the knight stands through both.
+#         Then the test's player fights him for 26 s and leaves each ring.
+95.0 BSTeleport 3000 -3000 100 180
+95.2 BSCombatLevel 10
+95.4 BSCombatSpawn cr_cragback 1200 0
+96.0 BSCombatWatch cr_cragback 1300 90 -8
+97.0 shot combat_kin_12_cragback_rumbles
+103.0 BSCombatWatch player 1100 90 -10
+104.0 shot combat_kin_13_cragback_at_him
+106.0 BSCombatHealth 350
+108.0 BSSlomo 0.25
+108.4 shot combat_kin_14_the_flare_s_tell
+109.4 shot combat_kin_15_the_flare
+110.0 BSSlomo 1
+110.5 BSCombatHealth 350
+111.0 BSCombatBot cr_cragback 1 0
+123.4 BSCombatWatch player 1300 90 -12
+124.0 shot combat_kin_16_he_leaves_the_ring
+137.0 BSCombatBot cr_cragback 0
+137.2 BSCombatExpectDead 0
+137.4 BSCombatClear
+137.5 BSCombatEscape
+
+# ---- 6. Two pairs of wyrmlings called onto one knight: one bites, one spits from 6 m, two wait their turn there.
+138.0 BSTeleport 3000 -3000 100 180
+138.2 BSCombatLevel 8
+138.4 BSCombatCamp cr_cliff_wyrmling 4 500 1500
+139.6 BSCombatGather cr_cliff_wyrmling 4000
+143.0 BSCombatExpectState cr_cliff_wyrmling waiting 1
+143.2 BSCombatWatch player 1100 180 -89
+143.8 shot combat_kin_17_one_bites_three_keep_off_from_above
+144.0 BSCombatWatch player 1100 90 -12
+144.6 shot combat_kin_18_one_bites_three_keep_off
+145.0 BSCombatBot cr_cliff_wyrmling 4 0 60 0
+176.0 BSCombatStatus
+176.2 BSCombatBot cr_cliff_wyrmling 0
+176.4 BSCombatClear
+176.5 BSCombatEscape
+176.6 BSCombatRelease
+
+# ---- 7. The water: a boar fights a knight on the bank; he runs into a pool and swims; it lets him go.
+180.0 BSSwimPool 6000 -6000 1500 170
+180.2 BSCombatLevel 1
+180.4 BSTeleport 4000 -6000 100 0
+180.8 BSCombatWatch player 1200 90 -14
+181.0 BSCombatSpawn cr_furrow_boar -500 0
+183.4 BSCombatExpectState cr_furrow_boar fight 1
+183.6 BSDrive 1 0 0 1.6
+186.2 BSCombatWatch player 2000 90 -22
+186.6 BSCombatExpectState cr_furrow_boar fight 0
+186.8 shot combat_kin_19_it_will_not_fight_a_swimmer
+192.0 BSCombatExpectState cr_furrow_boar fight 0
+193.0 BSCombatStatus
+194.0 quit

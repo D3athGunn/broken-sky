@@ -1,0 +1,138 @@
+# demon_warpig_f (armour-swap-fx-001, 8 Dec 2026): the demon's arena with a War Pig woman, an Archer of level 10: the
+# way in, the wall, the choice of the reward and the way back. The stones and the demon's fall are a test's words.
+# Written by Tools/Demon/make_warpig_test.py: read its head. The War Pig came with the swap of the heroes, and no
+# test of the demon held it. The wall's checks are demon_wall's own; each step has a picture from the hero's camera.
+# Run: python Tools/run_batch.py --name demon_warpig_f --test demon_warpig_f --zone --timeout 600 --size 1600x900 --keep "BSDemonExpect|BSDemonWall 0|BSBagExpect|BSBody|BSGear|Leap Back|FAIL"
+# Read: script ran to its end: True, every picture saved (11), no FAIL and no Error line. Then
+# python Tools/Demon/make_warpig_test.py check (the body and the armour meshes the log names, both leaps begun).
+#! -Extra -BSSaveSlot=Test_demon_warpig_f
+0.50 BSUIScale 1.0
+0.70 BSUIHelpForget 0
+0.90 BSSaveWipe
+1.10 BSCombatClass cl_archer
+1.20 BSBody warpig f cl_archer
+1.40 BSCombatLevel 10
+1.50 BSCombatLog 1
+# (the zone's scale armour and a cloak over the Archer's start set: what the pictures show him in)
+1.60 BSBagGive it_wyrmscale_vest 1
+1.70 BSBagUse it_wyrmscale_vest
+1.80 BSBagGive it_wyrmscale_gloves 1
+1.90 BSBagUse it_wyrmscale_gloves
+2.00 BSBagGive it_wyrmscale_leggings 1
+2.10 BSBagUse it_wyrmscale_leggings
+2.20 BSBagGive it_wyrmscale_boots 1
+2.30 BSBagUse it_wyrmscale_boots
+2.40 BSBagGive it_roadwardens_cloak 1
+2.50 BSBagUse it_roadwardens_cloak
+2.55 BSBagExpect worn.chest it_wyrmscale_vest
+2.60 BSBagExpect worn.hands it_wyrmscale_gloves
+2.65 BSBagExpect worn.legs it_wyrmscale_leggings
+2.70 BSBagExpect worn.feet it_wyrmscale_boots
+2.75 BSBagExpect worn.back it_roadwardens_cloak
+3.05 BSGear
+# ---- 1. the five stones by a test's word, the forest's pentagram, the arena
+3.35 BSDemonWait 0 0 120
+4.35 BSDemonSet 31 0 0
+4.85 BSDemonGo centre
+10.85 BSDemonGo centre
+11.45 shot demon_warpig_f_01_at_the_pentagram
+11.85 BSDemonUse
+12.85 BSDemonWait 1 0 60
+12.87 BSCombatHealth 999
+12.97 BSDemonExpect inarena 1
+13.77 shot demon_warpig_f_02_in_the_arena
+13.97 BSUILookAtHero 150 -6
+14.87 shot demon_warpig_f_02b_his_face_in_the_arena
+15.07 BSUILookAtHero 0 -12
+# ---- 2. while he kneels and rises: a run at the edge and two jump requests at it (wallair: one took off)
+15.37 BSDemonGo edge 21 100
+15.65 BSDemonWall 1
+15.75 BSDrive 1 0 0 2.8
+16.85 BSJump
+17.55 BSJump
+# (the watch ends 0.5 s after the drive does, after the last landing)
+19.05 BSDemonWall 0
+19.07 BSDemonExpect wall -1,3
+19.09 BSDemonExpect wallpress 30
+19.11 BSDemonExpect wallback 3
+19.13 BSDemonExpect wallfeet -6,150
+19.15 BSDemonExpect wallair 60
+19.17 BSDemonExpect wallnet 0
+19.19 BSDemonExpect inarena 1
+19.39 shot demon_warpig_f_03_at_the_wall
+# ---- 3. the fight: the demon from the hero's camera, 4.5 m before his middle
+19.69 BSDemonWaitPhase fighting 40
+19.99 BSCombatHealth 999
+20.01 BSDemonGo demon 4.5 0
+20.21 BSCombatTargetNearest cr_demon 6000
+21.11 BSCombatHealth 999
+21.21 shot demon_warpig_f_04_before_the_demon
+# ---- 4. Leap Back (8 m backwards), his back to the edge: from the ground, then begun in a jump
+21.61 BSCombatHealth 999
+21.91 BSDemonGo portal 22.5 60
+22.31 BSDemonWall 1
+22.41 BSCombatUse 4
+23.61 BSDemonWall 0
+23.63 BSDemonExpect wall -1,31
+23.65 BSDemonExpect wallfeet -6,60
+23.67 BSDemonExpect wallnet 0
+23.69 BSDemonExpect inarena 1
+23.71 BSCombatExpectFree
+23.91 shot demon_warpig_f_05_leap_from_the_ground
+# (Leap Back is ready again 15 s after it was used)
+38.91 BSCombatHealth 999
+38.93 BSDemonGo portal 22.5 240
+39.33 BSDemonWall 1
+39.43 BSJump
+39.68 BSCombatUse 4
+41.18 BSDemonWall 0
+41.20 BSDemonExpect wall -1,31
+41.22 BSDemonExpect wallfeet -6,150
+41.24 BSDemonExpect wallair 30
+41.26 BSDemonExpect wallnet 0
+41.28 BSDemonExpect inarena 1
+41.30 BSCombatExpectFree
+41.50 shot demon_warpig_f_06_leap_from_a_jump
+# ---- 5. his fall and the choice of the reward: the Archer's own Ashhorn Bow, taken
+41.80 BSDemonHealth 0
+42.10 BSDemonWaitPhase gone 40
+42.70 BSDemonExpect choice 1
+43.30 shot demon_warpig_f_07_the_choice
+43.50 BSDemonChoose 0
+44.20 BSDemonExpect choice 0
+44.22 BSDemonExpect item it_ashhorn_bow,1
+44.24 BSDemonExpect rewarded 1
+44.44 BSBagUse it_ashhorn_bow
+44.64 BSGear it_ashhorn_bow 1
+44.84 BSUILookAtHero 150 -6
+46.04 shot demon_warpig_f_07b_the_ashhorn_bow
+46.24 BSUILookAtHero 0 -12
+46.34 BSGear it_ashhorn_bow 0
+# ---- 6. after his fall: on a mount at the wall, a ride and two jump requests (wallair: one took off)
+51.34 BSCombatHealth 999
+51.64 BSMount
+55.64 BSCombatExpectMount 1
+55.94 BSDemonGo edge 19.5 65
+56.22 BSDemonWall 1
+56.32 BSDrive 1 0 0 3.2
+57.42 BSJump
+58.12 BSJump
+60.02 BSDemonWall 0
+60.04 BSDemonExpect wall -1,3
+60.06 BSDemonExpect wallpress 30
+60.08 BSDemonExpect wallback 3
+60.10 BSDemonExpect wallfeet -6,260
+60.12 BSDemonExpect wallair 100
+60.14 BSDemonExpect wallnet 0
+60.16 BSDemonExpect inarena 1
+60.36 shot demon_warpig_f_08_on_a_mount
+60.66 BSDismount
+# ---- 7. the way back in the middle
+63.66 BSDemonGo portal 0
+64.46 BSDemonExpect prompt Return
+64.66 BSDemonUse
+65.26 BSDemonWait 1 1 60
+65.46 BSDemonExpect where pentagram
+65.48 BSDemonExpect wallnet 0
+66.48 shot demon_warpig_f_09_back_in_the_forest
+67.08 quit

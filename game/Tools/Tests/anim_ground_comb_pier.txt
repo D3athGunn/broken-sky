@@ -1,0 +1,53 @@
+# a: the tour's line moved 70 cm to its right; b: from the line's start, turned 16 degrees to the right;
+# c: the line moved 130 cm to its right.
+# Read: BSWhere after each ride (where the capsule stopped: z about 20622 on the wall walk); BSGroundNose with
+3.00 BSGroundLog 1
+3.10 BSTeleport 82131 -44192 20700 79.1
+4.60 BSMount RidingHorse
+6.80 BSGroundSet nose_scale 0
+7.00 BSTeleport 82131 -44192 20750 79.1
+7.40 BSLook 79.1 -12
+8.00 BSDrive 0.36 0 0 2.2
+10.60 BSWhere
+10.70 BSGroundNose
+10.80 shot anim_ground_comb_pier_a_off
+11.30 BSSwayCam 90 620 130 110
+11.80 shot anim_ground_comb_pier_a_off_side
+12.30 BSGroundSet nose_scale 1
+13.10 BSGroundNose
+13.20 shot anim_ground_comb_pier_a_on_side
+13.70 BSSwayCam 0 0 0 0
+14.20 shot anim_ground_comb_pier_a_on
+14.40 BSStop
+14.50 BSGroundSet nose_scale 0
+14.60 BSTeleport 82200 -44205 20750 95
+15.00 BSLook 95 -12
+15.60 BSDrive 0.36 0 0 2.2
+18.20 BSWhere
+18.30 BSGroundNose
+18.40 shot anim_ground_comb_pier_b_off
+18.90 BSSwayCam 90 620 130 110
+19.40 shot anim_ground_comb_pier_b_off_side
+19.90 BSGroundSet nose_scale 1
+20.70 BSGroundNose
+20.80 shot anim_ground_comb_pier_b_on_side
+21.30 BSSwayCam 0 0 0 0
+21.80 shot anim_ground_comb_pier_b_on
+22.00 BSStop
+22.10 BSGroundSet nose_scale 0
+22.20 BSTeleport 82072 -44180 20750 79.1
+22.60 BSLook 79.1 -12
+23.20 BSDrive 0.36 0 0 2.2
+25.80 BSWhere
+25.90 BSGroundNose
+26.00 shot anim_ground_comb_pier_c_off
+26.50 BSSwayCam 90 620 130 110
+27.00 shot anim_ground_comb_pier_c_off_side
+27.50 BSGroundSet nose_scale 1
+28.30 BSGroundNose
+28.40 shot anim_ground_comb_pier_c_on_side
+28.90 BSSwayCam 0 0 0 0
+29.40 shot anim_ground_comb_pier_c_on
+29.60 BSStop
+29.80 BSDismount
+32.00 quit

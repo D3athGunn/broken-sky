@@ -1,0 +1,138 @@
+# Read: every "yes"; the BSQuestFight lines; "dies", "stands again"; BSAINear and the chat lines on the road.
+# Pictures: Saved/Tests/firstplay_2NN_*.png.
+0.5 BSUIDebug 1
+0.6 BSNpcLog 1
+0.6 BSQuestLog 1
+0.6 BSAIChatLog 1
+0.6 BSCombatLog 1
+# 1. The title with the saved hero, Continue, the first frame.
+60.0 BSLoadingExpect up no
+60.2 BSUIState
+60.3 BSUIExpect titlepage title
+60.4 BSUIExpect titlebody saved
+60.6 shot firstplay_201_the_title_with_the_saved_hero
+62.0 BSUIClick title.login 0.5 0.349
+62.3 BSLoadingExpect up yes
+92.0 BSLoadingExpect up no
+92.1 BSUIExpect titlepage none
+92.2 BSBagExpect level 2
+92.3 BSQuestExpect know_your_neighbours done
+92.4 BSWhere
+92.5 BSUIState
+92.6 BSQuestMarkers
+92.8 shot firstplay_202_continue_the_first_frame
+# 2. The Riftway out of the square (lanes.riftway_in_village), the gate, then north past the stable to Hesta.
+94.0 BSQuestWalkXY -133000 52625 200 40
+101.0 shot firstplay_203_the_riftway_out_of_the_square
+101.2 BSAINear 2500
+135.0 BSQuestWalkXY -127500 51250 200 40
+142.0 shot firstplay_204_towards_the_riftway_gate
+175.0 BSQuestWalkXY -124000 50425 200 40
+205.0 BSAINear 2500
+205.2 BSUIState
+205.4 shot firstplay_205_the_riftway_gate
+206.0 BSQuestWalkXY -120500 49400 200 40
+235.0 BSQuestWalkXY -121800 37200 200 60
+245.0 shot firstplay_206_north_to_the_barley
+295.0 BSNpcWalkTo hesta 250
+302.0 BSWhere
+302.2 BSUIState
+302.4 shot firstplay_207_at_hesta
+303.0 BSNpcKey
+304.5 BSUIState
+304.7 shot firstplay_208_hestas_offer
+309.0 BSQuestYes
+309.6 BSQuestExpect furrows_and_tusks active
+309.8 BSUIState
+310.0 BSQuestMarkers
+310.4 shot firstplay_209_furrows_and_tusks_taken
+# 3. Into the barley: the first boar in sight, Tab, the first fight.
+311.0 BSCombatStatus
+311.5 BSQuestWalkXY -119500 33000 200 40
+340.0 BSWhere
+340.2 BSCombatTab
+341.0 BSUIState
+341.2 shot firstplay_210_the_first_target
+342.0 BSQuestFight cr_furrow_boar 1 120 -115000 30500
+345.0 shot firstplay_211_the_first_fight_3s
+348.0 shot firstplay_212_the_first_fight_6s
+351.0 shot firstplay_213_the_first_fight_9s
+354.0 shot firstplay_214_the_first_fight_12s
+372.0 BSUIState
+372.2 shot firstplay_215_after_the_first_fall
+372.4 BSBag
+372.6 BSQuestExpectCount furrows_and_tusks o1 1
+# Five more (BSQuestClear: the script's clock jumps when the fifth has fallen; BSQuestFight keeps the script waiting).
+373.0 BSQuestClear -115000 30500 8000 420 60 0 5
+388.0 shot firstplay_216_the_second_boar
+418.0 shot firstplay_217_among_the_boars
+883.0 BSQuestExpect furrows_and_tusks ready
+883.2 BSUIState
+883.4 BSBag
+883.6 shot firstplay_218_six_boars_done
+# 4. Back to Hesta: the hand-in, the reward.
+884.0 BSQuestWalkXY -121800 36000 300 90
+975.0 BSNpcWalkTo hesta 250
+983.0 BSWhere
+983.4 BSNpcKey
+985.0 BSUIState
+985.2 shot firstplay_219_hestas_hand_in
+989.0 BSQuestYes
+989.6 BSQuestExpect furrows_and_tusks done
+989.8 BSQuestExpectItem it_minor_mending_draught 3
+990.0 BSUIState
+990.2 BSBag
+990.6 shot firstplay_220_the_reward
+992.0 BSQuestNo
+# 5. A death: back among the boars, one blow, then no more; the boar does the rest.
+993.0 BSQuestWalkXY -119500 33000 200 40
+1035.0 BSCombatTargetNearest cr_furrow_boar 8000
+1035.2 BSCombatFaceTarget
+1035.4 BSDrive 1 0 0 2.0
+1037.6 BSCombatTargetNearest cr_furrow_boar 8000
+1037.8 BSCombatFaceTarget
+1038.0 BSDrive 1 0 0 2.0
+1040.2 BSCombatFaceTarget
+1040.4 BSDrive 1 0 0 2.0
+1042.6 BSCombatFaceTarget
+1042.8 BSDrive 1 0 0 1.5
+1044.5 BSCombatFaceTarget
+1044.6 BSCombatUse 1
+1045.0 BSCombatAuto 0
+1046.0 BSCombatStatus
+1047.0 BSCombatHealth 40
+1048.0 shot firstplay_221_not_fighting_back
+1050.0 BSCombatHealth 40
+1052.0 BSUIState
+1052.2 shot firstplay_222_dying_1
+1055.0 BSCombatHealth 40
+1056.0 BSUIState
+1056.2 shot firstplay_223_dying_2
+1060.0 BSCombatHealth 40
+1061.0 BSUIState
+1061.2 shot firstplay_224_dying_3
+1066.0 BSUIState
+1066.2 shot firstplay_225_dying_4
+1071.0 BSUIState
+1071.2 shot firstplay_226_dying_5
+1076.0 BSUIState
+1076.2 shot firstplay_227_dying_6
+1081.0 BSUIState
+1081.2 shot firstplay_228_dying_7
+1090.0 BSWhere
+1090.2 BSCombatStatus
+1090.4 BSUIState
+1090.6 shot firstplay_229_after_the_death
+1091.0 BSCombatAuto 1
+1096.0 shot firstplay_230_five_seconds_later
+# 6. Leaving: Escape, the menu, "Title screen".
+1097.0 BSUIKey Escape
+1097.8 BSUIState
+1098.0 shot firstplay_231_escape_once
+1098.4 BSUIWindow menu 1
+1099.0 BSUIClick pause 0.5 0.554
+1101.5 BSUIExpect titlepage title
+1101.6 BSUIExpect titlebody saved
+1102.0 shot firstplay_232_the_title_again
+1102.6 BSSaveDump
+1103.5 quit

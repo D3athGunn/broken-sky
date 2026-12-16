@@ -1,0 +1,93 @@
+# Run: python Tools/run_batch.py --name dog --test quests_dog --zone --timeout 600 --keep "BSQuestExpect|BSQuestHandOver|People:|Stable:|Quests:|BSNpc|Interface:|BSUIMarks" --last 80
+#! -Extra -BSSaveSlot=Test_dog
+0.5 BSUIScale 1.0
+0.8 BSUIHelpForget 0
+1.0 BSQuestLog 1
+1.2 BSAIOnline 0
+1.4 BSQuestReset
+1.6 BSCombatClass cl_knight
+1.8 BSCombatLevel 3
+2.0 BSQuestHoldCredits 1
+2.2 BSBagGive it_terrace_pear 2
+2.4 BSBagGive it_minor_mending_draught 1
+2.6 BSTeleport -58600 34550 3000 180
+5.0 BSStable
+5.2 BSStableGoto wood_dog 600 0
+5.6 BSUILookAtHero 40 -12
+6.0 shot dog_01_barking_by_the_road
+# the dog leads: the hero follows a little behind, and the dog waits and barks whenever he falls back
+6.4 BSQuestWalkXY -59475 32225 150 10
+10.0 BSStable
+10.2 BSUILookAtHero 20 -14
+11.0 shot dog_02_leading
+11.4 BSQuestWalkXY -59475 30025 150 10
+15.0 BSQuestWalkXY -59475 27825 150 10
+19.0 BSQuestWalkXY -59725 26275 150 10
+23.0 BSQuestWalkXY -60075 26100 220 10
+27.0 BSStable
+28.4 BSNpcGoto npc_colm_briarley 420
+29.2 BSUILookAtHero 15 -20
+30.0 BSStableExpectTrail wood_dog sit 18
+30.2 shot dog_03_by_colm
+# Colm's window: what heals, from the bag
+30.6 BSNpcGoto npc_colm_briarley 230
+31.6 BSNpcTalk npc_colm_briarley
+32.8 shot dog_04_give_window
+33.2 BSQuestHandOver it_terrace_pear
+34.2 BSQuestExpect q_barking_dog ready
+34.4 BSQuestExpectItem it_terrace_pear 1
+34.6 BSQuestHandOver it_terrace_pear
+35.0 BSQuestExpectItem it_terrace_pear 1
+35.6 shot dog_05_thanks
+36.0 BSQuestComplete 0
+36.6 BSQuestExpect q_barking_dog done
+36.8 BSQuestExpectItem it_treasure_map 1
+37.0 BSNpcGoto npc_colm_briarley 380
+37.8 BSUILookAtHero 30 -12
+38.8 shot dog_06_colm_stands
+# the map: two pictures, and the hunt begins
+39.2 BSBagUse it_treasure_map
+40.2 shot treasure_01_map_pictures
+40.4 BSQuestExpect q_treasure_hunt active
+40.8 BSUIKey Escape
+41.2 BSUIWindow map 1
+41.8 BSUIMarks
+42.0 BSUIWheel map 0.266 0.494 6
+43.4 shot treasure_02_big_map_area
+43.6 BSUIWindow map 0
+# at the split rock: no marker from afar, one near
+44.0 BSQuestGoto ob_treasure_mound 1 1500 180
+45.4 BSUILookAtHero 0 -8
+46.2 BSQuestExpectPlate fresh_earth 0
+46.4 shot treasure_03_rock_from_afar
+46.5 BSUIShow all 0
+46.6 BSUILookAtHero 40 -12
+47.4 shot treasure_00_rock_for_sketch
+47.6 BSUIShow all 1
+47.8 BSQuestObjects 0
+48.2 BSQuestGoto ob_treasure_mound 1 300 180
+49.4 BSUILookAtHero 30 -22
+50.2 BSQuestExpectPlate fresh_earth 1
+50.4 shot treasure_04_mound_prompt
+50.6 BSQuestObjects 0
+50.8 BSQuestUse
+51.6 BSQuestExpectCount q_treasure_hunt o1 1
+51.8 BSQuestGoto ob_treasure_chest 1 300 180
+52.8 BSUILookAtHero 30 -22
+53.6 shot treasure_05_chest
+53.8 BSQuestGoto ob_treasure_chest 1 170 180
+54.6 BSQuestUse
+55.8 shot treasure_06_loot
+56.2 BSQuestComplete 0
+57.0 BSQuestExpect q_treasure_hunt done
+57.2 BSQuestExpectItem it_rimside_sabre 1
+57.4 BSQuestExpectItem it_wyrmling_scale_ring 1
+57.6 BSQuestExpectItem it_road_biscuit 3
+57.8 BSQuestExpectItem it_willow_bow 0
+58.0 BSQuestExpectSilver 20
+# the map opened again after the hunt: its pictures, and the quest stays done
+58.2 BSBagUse it_treasure_map
+58.8 BSQuestExpect q_treasure_hunt done
+59.0 BSUIKey Escape
+59.4 BSNpcStatus 0
+59.8 quit

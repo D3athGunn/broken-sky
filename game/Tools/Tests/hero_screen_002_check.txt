@@ -1,0 +1,58 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_screen_002_check
+# hero-screen-002: the checks of the new backdrop on the human knight's New Hero page, the turntable stopped:
+#   hs2c_rest / hs2c_black / hs2c_again   time standing still (his idle and the water stop), the backdrop as painted,
+#                                         then black (BSUIBackdropBrightness 0: nothing made again), then as painted
+#                                         again: he must be lit the same in all three (it lights nothing). The first
+#                                         run of 11 Dec rebuilt the stage between them, so his idle stood differently.
+#   hs2c_exposed                          the stage's exposure 1.5 EV up: he is brighter, the backdrop the same
+#   hs2c_left / hs2c_right / hs2c_up / hs2c_down   the pointer at each edge of the screen: the layers slide against it
+#   hs2c_still_a / hs2c_still_b           2 s apart, the pointer resting: nothing of the backdrop moves
+#   hs2c_pad_a / hs2c_pad_b               the pointer given back, then a gamepad's shoulder and stick presses between
+#                                         the two: nothing of the backdrop moves (the judge's read of 11 Dec)
+# Run: python Tools/run_batch.py --name hero_screen_002_check --test hero_screen_002_check --size 1920x1080 --zone --timeout 300 --keep "studio|backdrop|BSUIStage|rror"
+0.10 BSUIScale 1.0
+0.30 BSUIStage StageTurnSpeed=0
+0.60 BSSaveWipe
+5.40 BSUIType Lantern
+6.00 BSUIKey Enter
+9.40 BSUIClick create.panel 0.5 0.4072
+10.20 BSUIClick create.panel 0.425 0.147
+11.00 BSUIClick create.panel 0.5 0.3831
+11.20 BSUIType Auven
+11.40 BSUIHover screen 0.5 0.5
+15.40 BSPhotoFreeze 1
+16.00 BSUIState
+16.20 shot hs2c_rest
+16.60 BSUIBackdropBrightness 0
+18.40 shot hs2c_black
+18.80 BSUIBackdropBrightness 1
+20.60 shot hs2c_again
+21.00 BSPhotoFreeze 0
+26.00 BSUIState
+26.60 BSUIStage StageExposure=1.5
+31.00 BSUIState
+31.20 shot hs2c_exposed
+31.60 BSUIStage StageExposure=0
+35.00 BSUIHover screen 1.0 0.5
+37.00 shot hs2c_right
+37.20 BSUIHover screen 0.0 0.5
+39.20 shot hs2c_left
+39.40 BSUIHover screen 0.5 0.0
+41.40 shot hs2c_up
+41.60 BSUIHover screen 0.5 1.0
+43.60 shot hs2c_down
+43.80 BSUIHover screen 0.5 0.5
+46.00 BSUIState
+46.20 shot hs2c_still_a
+48.20 shot hs2c_still_b
+48.40 BSUIState
+48.60 BSUIHover off
+51.00 BSUIState
+51.20 shot hs2c_pad_a
+51.40 BSUIKey Gamepad_RightShoulder
+51.70 BSUIKey Gamepad_LeftShoulder
+52.00 BSUIKey Gamepad_RightThumbstick
+53.80 BSUIState
+54.00 shot hs2c_pad_b
+54.90 quit

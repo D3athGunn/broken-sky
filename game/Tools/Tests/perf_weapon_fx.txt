@@ -1,0 +1,91 @@
+# The cost of the rare weapons' own effects (weapons-001), measured as fx2_fire_cost measures the fire: in one run of the game,
+# ten heroes stand in a row 9 m before the camera (BSWeaponStand 10 4: two of each class, level 10, the best weapon of his
+# class up to elite, drawn: two unique swords, two unique bows, two elite staves of the mage, two of the mender, two pairs of
+# unique daggers: twelve effects, a pair of daggers one in each hand). AI players may come by (BSWeaponFx counts the heroes).
+# The weapons' effects are switched on and off (BSWeaponFx
+# 1 / 0, the same build; each hero makes his effects again or drops them) every 6.6 seconds, and BSPerf measures four
+# seconds each time, two seconds after the switch (the systems warm up for one second): six pairs at the preset Low, four
+# at High. After each preset, BSWornCost gives the draw calls and the times of the same view with the effects on, then off,
+# and a picture is taken with them on.
+# What to keep: the BSPerf lines in their order (on, off, on, off ...); the cost is the difference of the medians' medians,
+# per preset. BSWeaponFx says how many heroes there are and how many effects they draw. About 190 seconds of game time.
+# Run alone on the card (it takes the GPU lock):
+#   python Tools/run_batch.py --name perf_weapon_fx --test perf_weapon_fx --zone --alone --timeout 500 --last 300 --keep "^BSPerf|^BSWornCost|^BSWeaponFx|^BSWeaponStand|rror|recognized"
+0.2 BSGraphicsPreset 0
+0.3 BSGraphics
+0.5 BSUIScale 1.0
+1.0 BSAIClear
+1.5 BSDev goto -60000 34500 180
+4.5 BSLook 180 -8
+5.5 BSWeaponStand 10 4 900
+7.5 BSWeaponFx 1
+# ---- Low: on, off, six times
+9.5 BSWeaponFx 1
+11.5 BSPerf 4
+16.1 BSWeaponFx 0
+18.1 BSPerf 4
+20.7 BSWhere
+22.7 BSWeaponFx 1
+24.7 BSPerf 4
+29.3 BSWeaponFx 0
+31.3 BSPerf 4
+33.9 BSWhere
+35.9 BSWeaponFx 1
+37.9 BSPerf 4
+42.5 BSWeaponFx 0
+44.5 BSPerf 4
+47.1 BSWhere
+49.1 BSWeaponFx 1
+51.1 BSPerf 4
+55.7 BSWeaponFx 0
+57.7 BSPerf 4
+60.3 BSWhere
+62.3 BSWeaponFx 1
+64.3 BSPerf 4
+68.9 BSWeaponFx 0
+70.9 BSPerf 4
+73.5 BSWhere
+75.5 BSWeaponFx 1
+77.5 BSPerf 4
+82.1 BSWeaponFx 0
+84.1 BSPerf 4
+86.7 BSWhere
+88.7 BSWeaponFx 1
+90.7 BSWornCost low_on 5
+96.3 shot perf_weapon_fx_low
+96.7 BSWeaponFx 0
+98.7 BSWornCost low_off 5
+104.7 BSWhere
+104.8 BSGraphicsPreset 2
+104.9 BSGraphics
+# ---- High: on, off, four times
+107.9 BSWhere
+109.9 BSWeaponFx 1
+111.9 BSPerf 4
+116.5 BSWeaponFx 0
+118.5 BSPerf 4
+121.1 BSWhere
+123.1 BSWeaponFx 1
+125.1 BSPerf 4
+129.7 BSWeaponFx 0
+131.7 BSPerf 4
+134.3 BSWhere
+136.3 BSWeaponFx 1
+138.3 BSPerf 4
+142.9 BSWeaponFx 0
+144.9 BSPerf 4
+147.5 BSWhere
+149.5 BSWeaponFx 1
+151.5 BSPerf 4
+156.1 BSWeaponFx 0
+158.1 BSPerf 4
+160.7 BSWhere
+162.7 BSWeaponFx 1
+164.7 BSWornCost high_on 5
+170.3 shot perf_weapon_fx_high
+170.7 BSWeaponFx 0
+172.7 BSWornCost high_off 5
+178.7 BSWhere
+179.2 BSWeaponStand 0
+179.3 BSGraphicsPreset 3
+179.8 quit

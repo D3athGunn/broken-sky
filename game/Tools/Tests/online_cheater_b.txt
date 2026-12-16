@@ -1,0 +1,13 @@
+# Online, piece X: the SECOND client's script (Vaenor) of online_cheater. He stands by the cheater, changes nothing, and
+# when all is over he walks as before: the server still takes what an honest player does.
+2.00 EnableCheats
+2.50 BSNetStartTogether 2
+3.00 BSNetWatch 0
+82.50 BSNetCheater computers v_computers
+145.00 BSNetStartTogether 2
+145.50 BSNetRun mark
+146.00 BSDrive 1 0 0 3
+150.00 BSNetRun check v_walk
+150.50 BSNetSee v_walked who=Vaenor dead=0 x_under=-59700
+151.00 BSNetGuard v_guard who=Vaenor refused=0
+154.00 quit

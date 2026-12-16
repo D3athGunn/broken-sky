@@ -1,0 +1,49 @@
+# Online: a server that was not started for tests hears none of a client's test words (task online-003; the judge's
+# sixth and seventh reads). Played by Tools/Online/refuse_tests.ps1, which starts the server without -BSNetTests and
+# this one client with it:
+#   pwsh -File Tools/Online/refuse_tests.ps1
+#   pwsh -File Tools/Online/refuse_tests.ps1 -Build Saved/StagedBuilds
+#   pwsh -File Tools/Online/refuse_tests.ps1 -Prove
+# Nine words, each of which would change the server's world or make it write its counts: none is heard. The script
+# judges that three ways: the server's log says of each word that it was not heard, and has none of the lines the
+# words write when they are heard; no answer comes back to this client's two checks; and the game itself is as it was.
+# For the last, this client writes its own hero as its own window has him before the words and after them
+# (BSNetSeeHere: this machine's line, nothing asked of the server, with its world's line: the server's clock as its
+# game state has it, its real clock, and its test blocks), and looks for a boar near him both times
+# (BSCombatTargetNearest, this client's own): his place, his health and his silver are the same, the server's world
+# ran at its own speed, it has no test block, and there is no boar. With -Prove the server hears the words, and every
+# one of those checks must come out the other way: he stands at the place the first word names, on the ground there,
+# he has 1000 silver, less health, the server's world ran slower (and at about half its speed between two looks after
+# the word that slows it, r_slow_a and r_slow_b, 14 s apart, by this client's reading and by the server's own lines of
+# its clock beside the real one: the judge's ninth and tenth reads, a clock that stood still is no slower world),
+# a block stands 4 m ahead of him and 4 m to his left on this client too (the word asks for one on every machine:
+# both), solid, and a boar is 6 m off.
+# The word that hurts him is the last, a second before the look at him, so that he has had no time to mend; the boar
+# comes just before it, so that it has had no time to fight him.
+# And the panel's endless stamina (BSDev stamina 1, devpanel-001): not a test word but the game's own request of the
+# server, which a server without test tools refuses (and with -Prove keeps his charge full).
+# And the panel's mount first (BSMount RidingHorse, the admin panel's way: not his own call), before the first look
+# and before the boar: a server without test tools refuses it (UBSNetHeroComponent::ServerMount), and with -Prove he
+# gets on. r_mount, his own client's look at him 2.5 s after the call: on foot again, or on the horse. Off at 21 s.
+# What a pass needs: refuse_tests.ps1's PASS.
+2.00 EnableCheats
+18.00 BSMount RidingHorse
+20.50 BSNetSeeHere r_mount who=Saelis
+21.00 BSDismount
+26.00 BSNetSeeHere r_before who=Saelis
+26.50 BSCombatTargetNearest cr_furrow_boar 3000
+29.00 BSNetPlace -60300 34800 ground 90
+30.00 BSNetSlomo 0.5
+31.00 BSNetGive silver 1000
+31.50 BSNetSeeHere r_slow_a who=Saelis
+33.00 BSNetBlock 400 -400 200 both
+33.50 BSDev stamina 1
+34.00 BSNetGuard r_guard who=Saelis refused=0
+35.00 BSNetRequests r_requests taken_over=0
+45.50 BSNetSeeHere r_slow_b who=Saelis
+46.00 BSNetSpawn cr_furrow_boar 600 0
+46.20 BSNetSkillNear 6 Furrow_Boar 1000 3
+46.50 BSNetHurt self 50
+47.50 BSNetSeeHere r_after who=Saelis
+48.00 BSCombatTargetNearest cr_furrow_boar 3000
+50.00 quit

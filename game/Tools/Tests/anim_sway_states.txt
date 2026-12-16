@@ -1,0 +1,77 @@
+# Read: every BSSwayExpect line ends in yes (a NO is an error line too): no joint of the cloak deeper than a hand in
+1.0 BSSwayLog 1
+1.1 BSSwimPool 6000 -6000 1500 170
+1.2 BSSwimRamp 7700 -6000 180 230 14 600
+# ---- a glide
+2.0 BSGlideGrant 1
+2.4 BSTeleport -9000 -9000 6092 45
+2.6 BSGlideBegin
+2.8 BSSwayCam 90 600 40 60
+3.0 BSSwayMark
+# not thrown by the teleport and the wing's opening: within the reach its limits give it (56 cm is its widest in a run)
+3.2 BSSwayExpect cloak offset_max 0 60
+5.5 BSWhere
+5.6 BSSlomo 0.1
+5.62 shot anim_sway_states_01_glide_side
+5.68 BSSwayStatus
+5.70 BSSlomo 1
+5.8 BSDrive 0 0 1 3
+7.4 BSSwayCam 180 600 200 60
+7.6 BSSlomo 0.1
+7.62 shot anim_sway_states_02_glide_bank_behind
+7.70 BSSlomo 1
+8.6 BSSwayStatus
+8.7 BSSwayExpect cloak deep_max 0 10
+8.8 BSGlideEnd
+# ---- a swim: onto the ramp (a teleport out of the fall), waded in, afloat, treading, a stroke
+9.0 BSTeleport 7650 -6000 320 180
+9.3 BSSwayCam 90 430 110 100
+9.5 BSSwayMark
+10.0 BSSwayExpect cloak offset_max 0 60
+10.2 BSDrive 1 0 0 3.2
+12.0 shot anim_sway_states_03_wading
+15.5 BSWhere
+15.6 shot anim_sway_states_04_treading
+15.8 BSSwayStatus
+16.0 BSDrive 1 0 0 3
+17.6 BSSlomo 0.1
+17.62 shot anim_sway_states_05_stroke
+17.70 BSSlomo 1
+19.4 BSSwayStatus
+19.5 BSSwayExpect cloak deep_max 0 10
+# ---- a death: on dry ground, a boar, nine points of health
+20.0 BSTeleport -3000 -3000 100 180
+20.3 BSSwayCam 120 430 130 60
+20.5 BSSwayMark
+21.0 BSCombatSpawn cr_furrow_boar 500 0
+21.5 BSCombatTab 0
+# With one point of health the boar's next blow fells him: within four seconds (on 21 Nov nine points fell at once in
+# one run and left him at three for four seconds in the next). He lies for about seven seconds before he stands by
+# himself: the checks at 30.4 find him lying, and BSCombatExpectDead says whether they did.
+24.5 BSCombatHealth 1
+24.7 shot anim_sway_states_11_fall_a
+25.2 shot anim_sway_states_11_fall_b
+25.7 shot anim_sway_states_11_fall_c
+26.2 shot anim_sway_states_11_fall_d
+26.7 shot anim_sway_states_11_fall_e
+27.2 shot anim_sway_states_11_fall_f
+27.7 shot anim_sway_states_11_fall_g
+28.2 shot anim_sway_states_11_fall_h
+30.4 BSWhere
+30.42 BSCombatExpectDead 1
+30.45 BSSwayStatus
+30.5 BSSwayExpect cloak deep_max 0 10
+30.55 BSSwayExpect cloak rest 0 100
+# the three hems are down on him and the ground: a hem of a standing hero is 26 to 29 cm up, a ridge would be higher
+30.6 BSSwayExpect cloak tip_up 0 22
+30.65 BSSwayExpect cloak_left tip_up 0 22
+30.7 BSSwayExpect cloak_right tip_up 0 22
+30.8 shot anim_sway_states_08_dead
+30.85 BSSwayCam 200 330 300 30
+31.3 shot anim_sway_states_10_dead_from_above
+31.4 BSSwayCam 120 430 130 60
+33.6 BSCombatRelease
+35.9 BSSwayExpect cloak deep_max 0 10
+36.2 shot anim_sway_states_09_stands_again
+36.4 BSSwayCam 0 0 0 0
+36.8 quit

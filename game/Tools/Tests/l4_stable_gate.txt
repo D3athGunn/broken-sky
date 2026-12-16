@@ -1,0 +1,36 @@
+# Read: the three BSSaveExpectAt lines say yes. 1 the hero on foot starts on the track 8 m outside the rail and
+0.5   BSAIClear
+0.6   BSUIShow all 0
+0.7   BSUIOwnPlate 0
+0.8   BSPhotoOff
+0.9   BSCombatWatchOff
+1.0   BSCombatClear
+1.1   BSDev time own
+1.5   BSCombatClass cl_mage
+1.6   BSBody human m cl_mage
+# --- 1. On foot: from the track outside, north through the gateway.
+2.0   BSTeleport -124325 49425 1400 -90
+4.5   BSLook -90 -12
+5.0   BSWhere
+5.2   shot l4_stable_gate_1_from_the_track
+5.6   BSDrive 1 0 0 2.3
+8.6   BSWhere
+8.7   BSSaveExpectAt -124325 48000 6.0
+8.9   shot l4_stable_gate_2_inside_on_foot
+# --- 2. On a horse: the same line.
+9.4   BSTeleport -124325 49425 1400 -90
+11.4  BSMount RidingHorse
+14.0  BSLook -90 -12
+14.4  BSDrive 1 0 0 1.6
+16.8  BSWhere
+16.9  BSSaveExpectAt -124325 48000 6.5
+17.1  shot l4_stable_gate_3_inside_on_a_horse
+17.5  BSDismount
+# --- 3. From just inside the gateway to Oswin: 17 m east along the paddock, nothing in the way.
+19.0  BSTeleport -124325 48250 1420 -12
+21.0  BSLook -12 -12
+21.4  BSDrive 1 0 0 2.6
+24.6  BSWhere
+24.7  BSSaveExpectAt -122625 47875 6.0
+24.9  shot l4_stable_gate_4_at_oswin
+25.5  quit

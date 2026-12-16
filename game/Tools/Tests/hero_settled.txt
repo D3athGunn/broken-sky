@@ -1,0 +1,152 @@
+#! -Extra -BSTitle
+#! -Extra -BSSaveSlot=Test_hero_settled
+#! -Extra -ini:Game:[/Script/BrokenSky.BSAIPlayerSettings]:bEnabled=False
+#! -Extra -RenderOffscreen
+#! -Extra -BENCHMARK
+#! -Extra -FPS=12
+# New Hero. Only missing cold-load views for the class outfits and belts. 1600x900.
+0.10000 BSUIScale 1.0
+0.30000 BSUIStage StageTurnSpeed=0
+0.60000 BSSaveWipe
+5.40000 BSUIType Lantern
+6.00000 BSUIKey Enter
+9.40000 BSUIClick create.panel 0.5 0.4072
+11.00000 BSUIType Auven
+12.25000 BSUIClick create.panel 0.425 0.147
+12.75000 BSUIClick create.panel 0.5 0.3831
+12.87500 BSUIHover screen 0.5 0.45
+16.00000 shot hero_settled_first_knight
+16.25000 BSUIClick create.panel 0.275 0.2337
+16.75000 BSUIClick create.panel 0.5 0.5133
+16.87500 BSUIHover screen 0.5 0.45
+20.00000 shot hero_settled_first_mage
+20.25000 BSUIClick create.panel 0.875 0.147
+20.75000 BSUIClick create.panel 0.5 0.6434
+20.87500 BSUIHover screen 0.5 0.45
+24.00000 shot hero_settled_first_skirmisher
+24.25000 BSUIClick create.panel 0.575 0.2337
+24.75000 BSUIClick create.panel 0.5 0.5783
+24.87500 BSUIHover screen 0.5 0.45
+28.00000 shot hero_settled_first_mender
+28.25000 BSUIClick create.panel 0.125 0.2337
+28.75000 BSUIClick create.panel 0.5 0.4482
+28.87500 BSUIHover screen 0.5 0.45
+32.00000 shot hero_settled_first_archer
+32.25000 BSUIClick create.panel 0.9 0.754
+32.75000 BSUIClick create.panel 0.9 0.754
+33.00000 BSWeaponFx 1
+33.25000 BSUIClick create.panel 0.5 0.6434
+33.37500 BSUIHover screen 0.5 0.45
+33.75000 BSUIClick create.panel 0.875 0.2337
+34.00000 BSUIHover screen 0.5 0.45
+37.00000 shot hero_settled_belt_warpig_f_front
+37.25000 BSUIPress screen 0.5 0.45
+37.41700 BSUIHover screen 0.640625 0.45
+37.75000 shot hero_settled_belt_warpig_f_side
+37.91700 BSUIHover screen 0.5 0.45
+38.09000 BSUIRelease
+38.25000 BSUIClick create.panel 0.875 0.147
+38.50000 BSUIHover screen 0.5 0.45
+41.50000 shot hero_settled_belt_warpig_m_front
+41.75000 BSUIPress screen 0.5 0.45
+41.91700 BSUIHover screen 0.640625 0.45
+42.25000 shot hero_settled_belt_warpig_m_side
+42.41700 BSUIHover screen 0.5 0.45
+42.59000 BSUIRelease
+42.75000 BSUIClick create.panel 0.425 0.2337
+43.00000 BSUIHover screen 0.5 0.45
+46.00000 shot hero_settled_belt_human_f_front
+46.25000 BSUIPress screen 0.5 0.45
+46.41700 BSUIHover screen 0.640625 0.45
+46.75000 shot hero_settled_belt_human_f_side
+46.91700 BSUIHover screen 0.5 0.45
+47.09000 BSUIRelease
+47.25000 BSUIClick create.panel 0.425 0.147
+47.50000 BSUIHover screen 0.5 0.45
+50.50000 shot hero_settled_belt_human_m_front
+50.75000 BSUIPress screen 0.5 0.45
+50.91700 BSUIHover screen 0.640625 0.45
+51.25000 shot hero_settled_belt_human_m_side
+51.41700 BSUIHover screen 0.5 0.45
+51.59000 BSUIRelease
+51.75000 BSUIClick create.panel 0.125 0.2337
+52.00000 BSUIHover screen 0.5 0.45
+55.00000 shot hero_settled_belt_light_elf_f_front
+55.25000 BSUIPress screen 0.5 0.45
+55.41700 BSUIHover screen 0.640625 0.45
+55.75000 shot hero_settled_belt_light_elf_f_side
+55.91700 BSUIHover screen 0.5 0.45
+56.09000 BSUIRelease
+56.25000 BSUIClick create.panel 0.125 0.147
+56.50000 BSUIHover screen 0.5 0.45
+59.50000 shot hero_settled_belt_light_elf_m_front
+59.75000 BSUIPress screen 0.5 0.45
+59.91700 BSUIHover screen 0.640625 0.45
+60.25000 shot hero_settled_belt_light_elf_m_side
+60.41700 BSUIHover screen 0.5 0.45
+60.59000 BSUIRelease
+60.75000 BSUIClick create.panel 0.275 0.2337
+61.00000 BSUIHover screen 0.5 0.45
+64.00000 shot hero_settled_belt_dark_elf_f_front
+64.25000 BSUIPress screen 0.5 0.45
+64.41700 BSUIHover screen 0.640625 0.45
+64.75000 shot hero_settled_belt_dark_elf_f_side
+64.91700 BSUIHover screen 0.5 0.45
+65.09000 BSUIRelease
+65.25000 BSUIClick create.panel 0.275 0.147
+65.50000 BSUIHover screen 0.5 0.45
+68.50000 shot hero_settled_belt_dark_elf_m_front
+68.75000 BSUIPress screen 0.5 0.45
+68.91700 BSUIHover screen 0.640625 0.45
+69.25000 shot hero_settled_belt_dark_elf_m_side
+69.41700 BSUIHover screen 0.5 0.45
+69.59000 BSUIRelease
+69.75000 BSUIClick create.panel 0.725 0.2337
+70.00000 BSUIHover screen 0.5 0.45
+73.00000 shot hero_settled_belt_draconid_f_front
+73.25000 BSUIPress screen 0.5 0.45
+73.41700 BSUIHover screen 0.640625 0.45
+73.75000 shot hero_settled_belt_draconid_f_side
+73.91700 BSUIHover screen 0.5 0.45
+74.09000 BSUIRelease
+74.25000 BSUIClick create.panel 0.725 0.147
+74.50000 BSUIHover screen 0.5 0.45
+77.50000 shot hero_settled_belt_draconid_m_front
+77.75000 BSUIPress screen 0.5 0.45
+77.91700 BSUIHover screen 0.640625 0.45
+78.25000 shot hero_settled_belt_draconid_m_side
+78.41700 BSUIHover screen 0.5 0.45
+78.59000 BSUIRelease
+78.75000 BSUIClick create.panel 0.575 0.2337
+79.00000 BSUIHover screen 0.5 0.45
+82.00000 shot hero_settled_belt_orc_f_front
+82.25000 BSUIPress screen 0.5 0.45
+82.41700 BSUIHover screen 0.640625 0.45
+82.75000 shot hero_settled_belt_orc_f_side
+82.91700 BSUIHover screen 0.5 0.45
+83.09000 BSUIRelease
+83.25000 BSUIClick create.panel 0.575 0.147
+83.50000 BSUIHover screen 0.5 0.45
+86.50000 shot hero_settled_belt_orc_m_front
+86.75000 BSUIPress screen 0.5 0.45
+86.91700 BSUIHover screen 0.640625 0.45
+87.25000 shot hero_settled_belt_orc_m_side
+87.41700 BSUIHover screen 0.5 0.45
+87.59000 BSUIRelease
+87.75000 BSUIClick create.panel 0.5 0.4482
+87.87500 BSUIHover screen 0.5 0.45
+90.75000 BSUIPress screen 0.5 0.45
+90.91700 BSUIHover screen 0.640625 0.45
+91.25000 shot hero_settled_bow_orc_m_side
+91.41700 BSUIHover screen 0.5 0.45
+91.59000 BSUIRelease
+92.00000 BSUIClick create.panel 0.5 0.3831
+92.12500 BSUIHover screen 0.5 0.45
+95.00000 BSUIPress screen 0.5 0.45
+95.16700 BSUIHover screen 0.640625 0.45
+95.50000 shot hero_settled_shield_orc_m_side
+95.66700 BSUIHover screen 0.5 0.45
+95.84000 BSUIRelease
+96.50000 BSSaveWipe
+96.75000 BSSaveSlot none
+97.00000 quit
