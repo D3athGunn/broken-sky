@@ -6,7 +6,7 @@
 
 **An online MMO in Unreal Engine 5.9, built with AI agents.**
 
-[Play it on itch.io](https://witnesstodark.itch.io/the-broken-sky) · [Watch the video](https://youtu.be/q_KPwp2OXBM) · [How it was made](docs/HISTORY.md) · [Build the project](docs/BUILDING.md) · [Help out](#build-it-with-me)
+[Watch the video](https://youtu.be/q_KPwp2OXBM) · [Play it on itch.io](https://witnesstodark.itch.io/the-broken-sky) · [How it was made](docs/HISTORY.md) · [Build the project](docs/BUILDING.md) · [Help out](#build-it-with-me)
 
 </div>
 
