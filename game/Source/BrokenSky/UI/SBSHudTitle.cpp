@@ -953,7 +953,7 @@ int32 SBSTitleLayer::OnPaint(const FPaintArgs& Args, const FGeometry& AllottedGe
 		Subsystem->NoteDrawn(TEXT("title_logo"), LogoPiece);
 		if (LogoPiece.IsNone())
 		{
-			Paint.Text(BSLOC("The Broken Sky"), Style.Type(TEXT("title.game")), Logo, Style.Color(TEXT("thread.300")), EBSUIAlign::Centre);
+			Paint.Text(BSLOC("World Reborn Online"), Style.Type(TEXT("title.game")), Logo, Style.Color(TEXT("thread.300")), EBSUIAlign::Centre);
 		}
 		else
 		{

@@ -10,7 +10,7 @@ from email.utils import formatdate, make_msgid
 
 from . import limits, pg
 
-TITLE = "The Broken Sky"
+TITLE = "World Reborn Online"
 
 
 def settings(home):

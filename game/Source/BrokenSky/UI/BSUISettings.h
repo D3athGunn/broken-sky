@@ -294,7 +294,7 @@ public:
 
 	/** The small line at the title's foot. */
 	UPROPERTY(EditAnywhere, Config, Category = "Title")
-	FString TitleLine = BSLOC("World of Oldcraft: The Broken Sky");
+	FString TitleLine = BSLOC("World Reborn Online");
 
 	/** Where a new hero steps into the world: a place of the design. */
 	UPROPERTY(EditAnywhere, Config, Category = "Title")
@@ -569,7 +569,7 @@ public:
 
 	/** The map window's title. */
 	UPROPERTY(EditAnywhere, Config, Category = "Windows")
-	FString MapTitle = BSLOC("The Broken Sky");
+	FString MapTitle = BSLOC("World Reborn Online");
 
 	/** Where a region's name stands on the map: over this place of the design. */
 	UPROPERTY(EditAnywhere, Config, Category = "Windows")

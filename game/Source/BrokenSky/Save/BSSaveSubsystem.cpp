@@ -770,7 +770,7 @@ bool UBSSaveSubsystem::SaveNow(const FString& Why)
 	NewSummary.SavedUtc = FDateTime::UtcNow().ToIso8601();
 	const TSharedRef<FJsonObject> SummaryObject = MakeShared<FJsonObject>();
 	SummaryToJson(NewSummary, *SummaryObject);
-	Body->SetStringField(TEXT("game"), TEXT("World of Oldcraft: The Broken Sky"));
+	Body->SetStringField(TEXT("game"), TEXT("World Reborn Online"));
 	Body->SetStringField(TEXT("saved_utc"), NewSummary.SavedUtc);
 	Body->SetStringField(TEXT("why"), Why);
 	Body->SetObjectField(TEXT("summary"), SummaryObject);

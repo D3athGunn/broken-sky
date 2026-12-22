@@ -230,7 +230,7 @@ int32 SBSLoadingScreen::OnPaint(const FPaintArgs& Args, const FGeometry& Allotte
 	}
 	else
 	{
-		Over.Text(BSLOC("The Broken Sky"), Style.Type(TEXT("title.game")), Logo, Style.Color(TEXT("thread.300")), EBSUIAlign::Centre);
+		Over.Text(BSLOC("World Reborn Online"), Style.Type(TEXT("title.game")), Logo, Style.Color(TEXT("thread.300")), EBSUIAlign::Centre);
 	}
 
 	// Leave the painted paper visible to either side. A band of ink falls away at the edges and behind the heading.

@@ -38,7 +38,7 @@ def address():
 
 def read(data):
     msg = BytesParser(policy=policy.default).parsebytes(data)
-    assert msg["Subject"] == "The Broken Sky"
+    assert msg["Subject"] == "World Reborn Online"
     return msg.get_content()
 
 
