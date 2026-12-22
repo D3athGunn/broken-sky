@@ -1,14 +1,18 @@
 <div align="center">
 
-<a href="https://witnesstodark.itch.io/the-broken-sky"><img src="docs/media/readme/film.webp" alt="The Broken Sky: riding into Hewnwood, gliding over the rift, a fight, the river, the city and the barley at sunset" width="100%"></a>
+<img src="docs/media/readme/logo.webp" alt="World Reborn Online" width="480">
 
-<h1>World of Oldcraft: The Broken Sky</h1>
+<h1>World Reborn Online</h1>
 
-**An online MMO in Unreal Engine 5.9, built with AI agents.**
+**An online MMO in Unreal Engine 5.9, built on the open-source game [The Broken Sky](https://github.com/witnesstodark/broken-sky).**
 
-[Watch the video](https://youtu.be/q_KPwp2OXBM) · [Play it on itch.io](https://witnesstodark.itch.io/the-broken-sky) · [How it was made](docs/HISTORY.md) · [Build the project](docs/BUILDING.md) · [Help out](#build-it-with-me)
+[Build the project](docs/BUILDING.md) · [How the original was made](docs/HISTORY.md) · [Help out](#build-it-with-me) · [Credits](#licence-and-credits)
+
+<img src="docs/media/readme/title.webp" alt="The title screen of World Reborn Online" width="100%">
 
 </div>
+
+> World Reborn Online is a fork of **World of Oldcraft: The Broken Sky** by [Stefan Vaskevich](https://www.youtube.com/@stefan_ai_3d). The world, quests, art and code come from his project. So far this version changes the name, the logo and the app icon.
 
 You wake up in Dawnglade, a farming village at the edge of a rift. Learn to fight, find a mount and ride up to Highcrown, the city on the plateau. The fastest way back down is to jump off the wall with a glider.
 
@@ -18,13 +22,11 @@ You wake up in Dawnglade, a farming village at the edge of a rift. Learn to figh
 - **Simulated adventurers** who quest, ride and sit in the inn next to you
 - **A demon** somewhere under the rocks. Finding him is your problem.
 
-## From 12.6 to 49.5 billion tokens
+## Where it comes from
 
-In November 2026 I gave Claude Fable 5.2 a brief, a cloud PC and a target of 10 billion tokens. It worked almost alone for eight days and stopped at 12.66 billion. The result was playable, and also empty in places.
+Stefan Vaskevich made The Broken Sky with AI agents, starting in November 2026. The first version took eight days and 12.66 billion tokens. He then kept refining it, up to 49.5 billion. You can [watch his video](https://youtu.be/q_KPwp2OXBM) or [play the original on itch.io](https://witnesstodark.itch.io/the-broken-sky).
 
-The top comment under [that video](https://youtu.be/19bPFaUszM0) asked me to refine it for one more week. So I went on. Every build got played, every problem got written down, and teams of agents fixed it around the clock.
-
-These clips flip between the two versions on the same route.
+These clips from the original project flip between its two versions on the same route.
 
 <table>
 <tr>
@@ -41,7 +43,7 @@ These clips flip between the two versions on the same route.
 </tr>
 </table>
 
-| | Version one | Now |
+| The original | Version one | Refined |
 |---|---|---|
 | Tokens | 12.66 billion | 49.5 billion |
 | At API prices | $6,528 | about $22,000 |
@@ -49,7 +51,7 @@ These clips flip between the two versions on the same route.
 | Trees | 8,339 | 26,074 |
 | Multiplayer | none | a real server |
 
-[The long version](docs/HISTORY.md) goes build by build.
+[The history](docs/HISTORY.md) goes build by build.
 
 ### The art
 
@@ -57,7 +59,7 @@ The concept art, armour sheets, icons and painted loading screens started on Hig
 
 <img src="docs/media/readme/art.webp" alt="Game screenshots turning into painted loading screens" width="100%">
 
-## How it's made
+## How the original was made
 
 1. **Somebody plays.** They send a screenshot and say what feels wrong.
 2. **An agent turns that into a task** with steps, and a place in the game where the fix can be checked.
@@ -80,12 +82,10 @@ The agents read [AGENTS.md](AGENTS.md) first. It says where things live, how to 
 
 ## Run it
 
-To play, get the build from [itch.io](https://witnesstodark.itch.io/the-broken-sky).
-
-To work on it you need Windows, Unreal Engine 5.9, Visual Studio 2022, Python 3.11 and Git LFS.
+There is no ready-made build of World Reborn Online yet, so you build it yourself. You need Windows, Unreal Engine 5.9, Visual Studio 2022, Python 3.11 and Git LFS.
 
 ```powershell
-git clone https://github.com/witnesstodark/broken-sky.git
+git clone https://github.com/D3athGunn/broken-sky.git
 cd broken-sky
 python game/Tools/get_assets.py
 $env:BROKEN_SKY_ENGINE = "C:\Program Files\Epic Games\UE_5.9"
@@ -97,7 +97,7 @@ The clone is about 450 MB, mostly the wiki's pictures. `get_assets.py` then down
 
 ## Build it with me
 
-I'd like this to become a game people make together, so pull requests are open. You don't have to be an engine programmer.
+Pull requests are open. You don't have to be an engine programmer.
 
 - **Found a bug?** Open an issue with the place, your hero and what happened. A short clip helps a lot.
 - **Want a small first task?** Fix a quest hint, add a missing sound or improve a translation.
@@ -106,8 +106,12 @@ I'd like this to become a game people make together, so pull requests are open. 
 
 [CONTRIBUTING.md](CONTRIBUTING.md) explains how to send a change and what gets checked.
 
-## Licence
+## Licence and credits
 
-The code is [MIT](LICENSE). My own art, text and sound are [CC BY 4.0](LICENSE-ART.md): use them for anything you like, and credit "Stefan Vaskevich, World of Oldcraft: The Broken Sky". Some parts came from other people or services and keep their own terms. [CREDITS.md](CREDITS.md) lists them.
+World Reborn Online is based on **World of Oldcraft: The Broken Sky** by [Stefan Vaskevich](https://www.youtube.com/@stefan_ai_3d), and has been changed from the original.
 
-Made by [Stefan Vaskevich](https://www.youtube.com/@stefan_ai_3d). You can support the next version on [Patreon](https://www.patreon.com/Stefan3DAI).
+- **Code:** [MIT](LICENSE), copyright Stefan Vaskevich.
+- **The original's art, text and sound:** [CC BY 4.0](LICENSE-ART.md). Credit "Stefan Vaskevich, World of Oldcraft: The Broken Sky, CC BY 4.0".
+- **Everything else:** some parts came from other people or services and keep their own terms. [CREDITS.md](CREDITS.md) lists them.
+
+If you like the game, you can support the original author on [Patreon](https://www.patreon.com/Stefan3DAI).
