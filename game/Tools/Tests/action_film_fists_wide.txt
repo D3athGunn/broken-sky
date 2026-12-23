@@ -1,0 +1,186 @@
+# The fists' chain, heavy and skills from head to foot. Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_film_fists_wide.txt -TimeoutSeconds 120
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 180 -3
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_fists
+7.40 BSActSlot 1
+7.50 BSMastery 14
+7.60 BSActSkills
+8.90 BSActReset
+9.60 BSActReset
+9.60 BSTeleport -3000 -3000 100 180
+9.60 BSLook 180 -3
+10.00 BSAct light
+10.08 BSActView 60 560 0 46
+10.08 shot fwide_0chain_00
+10.20 BSActView 60 560 0 46
+10.20 shot fwide_0chain_01
+10.32 BSActView 60 560 0 46
+10.32 shot fwide_0chain_02
+10.38 BSAct light
+10.44 BSActView 60 560 0 46
+10.44 shot fwide_0chain_03
+10.56 BSActView 60 560 0 46
+10.56 shot fwide_0chain_04
+10.68 BSActView 60 560 0 46
+10.68 shot fwide_0chain_05
+10.80 BSAct light
+10.80 BSActView 60 560 0 46
+10.80 shot fwide_0chain_06
+10.92 BSActView 60 560 0 46
+10.92 shot fwide_0chain_07
+11.04 BSActView 60 560 0 46
+11.04 shot fwide_0chain_08
+11.16 BSActView 60 560 0 46
+11.16 shot fwide_0chain_09
+11.28 BSActView 60 560 0 46
+11.28 shot fwide_0chain_10
+11.40 BSActView 60 560 0 46
+11.40 shot fwide_0chain_11
+11.52 BSActView 60 560 0 46
+11.52 shot fwide_0chain_12
+11.64 BSActView 60 560 0 46
+11.64 shot fwide_0chain_13
+12.66 BSActReset
+12.66 BSTeleport -3000 -3000 100 180
+12.66 BSLook 180 -3
+13.06 BSAct draw
+13.14 BSActView 60 560 0 46
+13.14 shot fwide_1heavy_00
+13.32 BSActView 60 560 0 46
+13.32 shot fwide_1heavy_01
+13.50 BSActView 60 560 0 46
+13.50 shot fwide_1heavy_02
+13.68 BSActView 60 560 0 46
+13.68 shot fwide_1heavy_03
+13.86 BSActView 60 560 0 46
+13.86 shot fwide_1heavy_04
+13.96 BSAct loose
+14.04 BSActView 60 560 0 46
+14.04 shot fwide_1heavy_05
+14.22 BSActView 60 560 0 46
+14.22 shot fwide_1heavy_06
+14.40 BSActView 60 560 0 46
+14.40 shot fwide_1heavy_07
+15.48 BSActReset
+15.48 BSTeleport -3000 -3000 100 180
+15.48 BSLook 180 -3
+15.58 BSActKey 1 wa_haymaker
+15.88 BSAct skill 1
+15.96 BSActView 60 560 0 46
+15.96 shot fwide_2haymaker_00
+16.10 BSActView 60 560 0 46
+16.10 shot fwide_2haymaker_01
+16.24 BSActView 60 560 0 46
+16.24 shot fwide_2haymaker_02
+16.38 BSActView 60 560 0 46
+16.38 shot fwide_2haymaker_03
+16.52 BSActView 60 560 0 46
+16.52 shot fwide_2haymaker_04
+16.66 BSActView 60 560 0 46
+16.66 shot fwide_2haymaker_05
+17.70 BSActReset
+17.70 BSTeleport -3000 -3000 100 180
+17.70 BSLook 180 -3
+17.80 BSActKey 1 wa_rapid_jabs
+18.10 BSAct skill 1
+18.18 BSActView 60 560 0 46
+18.18 shot fwide_3rapid_jabs_00
+18.48 BSActView 60 560 0 46
+18.48 shot fwide_3rapid_jabs_01
+18.78 BSActView 60 560 0 46
+18.78 shot fwide_3rapid_jabs_02
+19.08 BSActView 60 560 0 46
+19.08 shot fwide_3rapid_jabs_03
+19.38 BSActView 60 560 0 46
+19.38 shot fwide_3rapid_jabs_04
+19.68 BSActView 60 560 0 46
+19.68 shot fwide_3rapid_jabs_05
+20.88 BSActReset
+20.88 BSTeleport -3000 -3000 100 180
+20.88 BSLook 180 -3
+20.98 BSActKey 1 wa_uppercut
+21.28 BSAct skill 1
+21.36 BSActView 60 560 0 46
+21.36 shot fwide_4uppercut_00
+21.50 BSActView 60 560 0 46
+21.50 shot fwide_4uppercut_01
+21.64 BSActView 60 560 0 46
+21.64 shot fwide_4uppercut_02
+21.78 BSActView 60 560 0 46
+21.78 shot fwide_4uppercut_03
+21.92 BSActView 60 560 0 46
+21.92 shot fwide_4uppercut_04
+22.06 BSActView 60 560 0 46
+22.06 shot fwide_4uppercut_05
+23.10 BSActReset
+23.10 BSTeleport -3000 -3000 100 180
+23.10 BSLook 180 -3
+23.20 BSActKey 1 wa_ground_slam
+23.50 BSAct skill 1
+23.58 BSActView 60 560 0 46
+23.58 shot fwide_5ground_slam_00
+23.72 BSActView 60 560 0 46
+23.72 shot fwide_5ground_slam_01
+23.86 BSActView 60 560 0 46
+23.86 shot fwide_5ground_slam_02
+24.00 BSActView 60 560 0 46
+24.00 shot fwide_5ground_slam_03
+24.14 BSActView 60 560 0 46
+24.14 shot fwide_5ground_slam_04
+24.28 BSActView 60 560 0 46
+24.28 shot fwide_5ground_slam_05
+25.32 BSActReset
+25.32 BSTeleport -3000 -3000 100 180
+25.32 BSLook 180 -3
+25.42 BSActKey 1 wa_rib_breaker
+25.72 BSAct skill 1
+25.80 BSActView 60 560 0 46
+25.80 shot fwide_6rib_breaker_00
+25.94 BSActView 60 560 0 46
+25.94 shot fwide_6rib_breaker_01
+26.08 BSActView 60 560 0 46
+26.08 shot fwide_6rib_breaker_02
+26.22 BSActView 60 560 0 46
+26.22 shot fwide_6rib_breaker_03
+26.36 BSActView 60 560 0 46
+26.36 shot fwide_6rib_breaker_04
+26.50 BSActView 60 560 0 46
+26.50 shot fwide_6rib_breaker_05
+27.54 BSActReset
+27.54 BSTeleport -3000 -3000 100 180
+27.54 BSLook 180 -3
+27.64 BSActKey 1 wa_flying_fist
+27.94 BSAct skill 1
+28.02 BSActView 60 560 0 46
+28.02 shot fwide_7flying_fist_00
+28.16 BSActView 60 560 0 46
+28.16 shot fwide_7flying_fist_01
+28.30 BSActView 60 560 0 46
+28.30 shot fwide_7flying_fist_02
+28.44 BSActView 60 560 0 46
+28.44 shot fwide_7flying_fist_03
+28.58 BSActView 60 560 0 46
+28.58 shot fwide_7flying_fist_04
+28.72 BSActView 60 560 0 46
+28.72 shot fwide_7flying_fist_05
+29.76 BSActReset
+29.76 BSTeleport -3000 -3000 100 180
+29.76 BSLook 180 -3
+29.86 BSActKey 1 wa_turning_fist
+30.16 BSAct skill 1
+30.24 BSActView 60 560 0 46
+30.24 shot fwide_8turning_fist_00
+30.38 BSActView 60 560 0 46
+30.38 shot fwide_8turning_fist_01
+30.52 BSActView 60 560 0 46
+30.52 shot fwide_8turning_fist_02
+30.66 BSActView 60 560 0 46
+30.66 shot fwide_8turning_fist_03
+30.80 BSActView 60 560 0 46
+30.80 shot fwide_8turning_fist_04
+30.94 BSActView 60 560 0 46
+30.94 shot fwide_8turning_fist_05
+32.38 quit

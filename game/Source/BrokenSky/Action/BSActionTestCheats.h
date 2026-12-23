@@ -32,7 +32,7 @@ public:
 	/** Learn every active of the weapon in his hands. */
 	UFUNCTION(Exec)
 	void BSActSkills();
-	/** What a light attack comes to on average with what is learned: "none" keeps it, "more" fails unless it is a tenth more than what was kept. */
+	/** What a light attack comes to on average with what is learned: "none" keeps it, "more" fails unless it is a tenth more than what was kept, and a number (1.08) unless it is so many times that. */
 	UFUNCTION(Exec)
 	void BSActPower(const FString& What);
 	/** The rules for a hundred against a hundred. whole N: so many of the foes round him are not hurt (a blow may have killed the others). holds: each hold on him is half

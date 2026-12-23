@@ -32,7 +32,7 @@ one point a level.
 The numbers are in `game/Content/BrokenSky/Data/action_weapons.json`, written by
 `python game/Tools/Action/make_action_weapons.py`. Change the script, not the file. The kits themselves (skills, passives, clips,
 times, pictures) are in `game/Tools/Action/kits.json`; the script has each weapon's base strength, reach and block, and the skills
-that have no kit yet (the fists, the musket's Butt Stroke and Fall Back). A skill borrows the effect and sound of one of the game's (`like`, `looks`). The roll clip `A_Hero_Roll` is made by
+that have no kit yet (the musket's Fall Back). A skill borrows the effect and sound of one of the game's (`like`, `looks`). The roll clip `A_Hero_Roll` is made by
 `game/Tools/Action/make_roll_clip.py`.
 
 ### The weapons added since

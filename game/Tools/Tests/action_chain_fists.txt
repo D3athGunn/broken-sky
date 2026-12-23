@@ -21,38 +21,38 @@
 4.87 BSActAim
 4.87 BSActMark
 4.9 BSAct light
-5.08 BSActExpect blow 1
-5.08 BSActCheck pose PunchRight
-5.08 shot chain_fists_1
-5.2 shot chain_fists_1b
-5.2 BSActExpect foe_hurt 1
-5.58 BSActReset
-5.58 BSActAim
-5.58 BSActMark
-5.61 BSAct light
-5.77 BSActExpect blow 2
-5.77 BSActCheck pose PunchLeft
-5.77 shot chain_fists_2
-5.89 shot chain_fists_2b
-5.89 BSActExpect foe_hurt 1
-6.04 BSActReset
-6.04 BSActAim
-6.04 BSActMark
-6.07 BSAct light
-6.32 BSActExpect blow 3
-6.32 BSActCheck pose HookPunch
-6.32 shot chain_fists_3
-6.44 shot chain_fists_3b
-6.44 BSActExpect foe_hurt 1
+5.09 BSActExpect blow 1
+5.09 BSActCheck pose FistsChain1
+5.09 shot chain_fists_1
+5.21 shot chain_fists_1b
+5.21 BSActExpect foe_hurt 1
+5.66 BSActReset
+5.66 BSActAim
+5.66 BSActMark
+5.69 BSAct light
+5.88 BSActExpect blow 2
+5.88 BSActCheck pose FistsChain2
+5.88 shot chain_fists_2
+6.0 shot chain_fists_2b
+6.0 BSActExpect foe_hurt 1
+6.21 BSActReset
+6.21 BSActAim
+6.21 BSActMark
+6.24 BSAct light
+6.56 BSActExpect blow 3
+6.56 BSActCheck pose FistsChain3
+6.56 shot chain_fists_3
+6.68 shot chain_fists_3b
+6.68 BSActExpect foe_hurt 1
 
 # ---- Left alone, the row runs out; a click too early waits its turn; nobody near, he steps in
-7.85 BSActExpect blow 0
-7.95 BSCombatClear
-8.35 BSWhere
-8.35 BSActMark
-8.35 BSAct light
-8.51 BSAct light
-9.06 BSActExpect swings 2
-9.06 BSActExpect blow 2
-9.06 BSWhere
-9.56 quit
+8.14 BSActExpect blow 0
+8.24 BSCombatClear
+8.64 BSWhere
+8.64 BSActMark
+8.64 BSAct light
+8.88 BSAct light
+9.43 BSActExpect swings 2
+9.43 BSActExpect blow 2
+9.43 BSWhere
+9.93 quit

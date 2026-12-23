@@ -203,6 +203,13 @@ void UBSActionTestCheats::BSActPower(const FString& What)
 		Sum += Hit.Damage;
 	}
 	Sum /= 4000.0;
+	if (What.IsNumeric())
+	{
+		// So many times as strong as at "none", to a hundredth.
+		const double Times = KeptPower > 0.0 ? Sum / KeptPower : 0.0;
+		Say(FMath::Abs(Times - FCString::Atod(*What)) <= .01, FString::Printf(TEXT("BSActPower %s: %.3f times"), *What, Times));
+		return;
+	}
 	if (What == TEXT("more"))
 	{
 		Say(Sum >= KeptPower * 1.1, FString::Printf(TEXT("BSActPower more: %.0f against %.0f"), Sum, KeptPower));

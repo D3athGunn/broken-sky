@@ -1,0 +1,63 @@
+# The musket's aim, shot, reload and bash, close, from his left and his front. Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_film_musket_close.txt -TimeoutSeconds 120
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 180 -3
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_musket
+7.40 BSActSlot 1
+7.50 BSMastery 14
+7.60 BSActSkills
+7.70 BSActKey 4 wa_butt_stroke
+8.90 BSActReset
+9.60 BSTeleport -3000 -3000 100 180
+9.60 BSLook 180 -3
+9.90 BSActView 60 260 5 46
+10.30 BSAct aim
+11.00 shot mclose_60_0aim
+11.10 BSAct light
+11.22 shot mclose_60_1reload0
+11.40 shot mclose_60_1reload1
+11.70 shot mclose_60_1reload2
+11.95 shot mclose_60_1reload3
+12.15 shot mclose_60_1reload4
+12.35 shot mclose_60_1reload5
+12.55 shot mclose_60_1reload6
+12.75 shot mclose_60_1reload7
+12.95 shot mclose_60_1reload8
+13.20 shot mclose_60_1reload9
+13.50 BSAct down
+14.30 BSActReset
+14.40 BSAct skill 4
+14.52 shot mclose_60_2bash0
+14.62 shot mclose_60_2bash1
+14.72 shot mclose_60_2bash2
+14.82 shot mclose_60_2bash3
+15.00 shot mclose_60_2bash4
+15.30 shot mclose_60_2bash5
+17.10 BSTeleport -3000 -3000 100 180
+17.10 BSLook 180 -3
+17.40 BSActView -50 260 5 46
+17.80 BSAct aim
+18.50 shot mclose_-50_0aim
+18.60 BSAct light
+18.72 shot mclose_-50_1reload0
+18.90 shot mclose_-50_1reload1
+19.20 shot mclose_-50_1reload2
+19.45 shot mclose_-50_1reload3
+19.65 shot mclose_-50_1reload4
+19.85 shot mclose_-50_1reload5
+20.05 shot mclose_-50_1reload6
+20.25 shot mclose_-50_1reload7
+20.45 shot mclose_-50_1reload8
+20.70 shot mclose_-50_1reload9
+21.00 BSAct down
+21.80 BSActReset
+21.90 BSAct skill 4
+22.02 shot mclose_-50_2bash0
+22.12 shot mclose_-50_2bash1
+22.22 shot mclose_-50_2bash2
+22.32 shot mclose_-50_2bash3
+22.50 shot mclose_-50_2bash4
+22.80 shot mclose_-50_2bash5
+25.00 quit

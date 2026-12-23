@@ -316,37 +316,37 @@
 125.50 BSActAim
 125.50 BSActMark
 125.53 BSAct light
-125.71 BSActExpect blow 1
-125.71 BSActCheck pose PunchRight
-125.71 shot chain_fists_1
-125.83 shot chain_fists_1b
-125.83 BSActExpect foe_hurt 1
-126.21 BSActReset
-126.21 BSActAim
-126.21 BSActMark
-126.24 BSAct light
-126.40 BSActExpect blow 2
-126.40 BSActCheck pose PunchLeft
-126.40 shot chain_fists_2
-126.52 shot chain_fists_2b
-126.52 BSActExpect foe_hurt 1
-126.67 BSActReset
-126.67 BSActAim
-126.67 BSActMark
-126.70 BSAct light
-126.95 BSActExpect blow 3
-126.95 BSActCheck pose HookPunch
-126.95 shot chain_fists_3
-127.07 shot chain_fists_3b
-127.07 BSActExpect foe_hurt 1
-128.48 BSActExpect blow 0
-128.58 BSCombatClear
-128.98 BSWhere
-128.98 BSActMark
-128.98 BSAct light
-129.14 BSAct light
-129.69 BSActExpect swings 2
-129.69 BSActExpect blow 2
-129.69 BSWhere
-130.29 BSCombatClear
-136.69 quit
+125.72 BSActExpect blow 1
+125.72 BSActCheck pose FistsChain1
+125.72 shot chain_fists_1
+125.84 shot chain_fists_1b
+125.84 BSActExpect foe_hurt 1
+126.29 BSActReset
+126.29 BSActAim
+126.29 BSActMark
+126.32 BSAct light
+126.51 BSActExpect blow 2
+126.51 BSActCheck pose FistsChain2
+126.51 shot chain_fists_2
+126.63 shot chain_fists_2b
+126.63 BSActExpect foe_hurt 1
+126.84 BSActReset
+126.84 BSActAim
+126.84 BSActMark
+126.87 BSAct light
+127.19 BSActExpect blow 3
+127.19 BSActCheck pose FistsChain3
+127.19 shot chain_fists_3
+127.31 shot chain_fists_3b
+127.31 BSActExpect foe_hurt 1
+128.77 BSActExpect blow 0
+128.87 BSCombatClear
+129.27 BSWhere
+129.27 BSActMark
+129.27 BSAct light
+129.51 BSAct light
+130.06 BSActExpect swings 2
+130.06 BSActExpect blow 2
+130.06 BSWhere
+130.66 BSCombatClear
+137.06 quit

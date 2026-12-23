@@ -4538,11 +4538,12 @@
     },
     "wa_butt_stroke": {
      "how": "arc",
-     "windup_s": 0.24,
-     "total_s": 0.65,
-     "clip": "GreatSwing",
+     "clip": "MusketButtStroke",
+     "windup_s": 0.32,
+     "total_s": 0.75,
      "arc": 80,
-     "reach": 240
+     "reach": 240,
+     "step_cm": 60
     },
     "wa_fall_back": {
      "how": "self",
@@ -4679,15 +4680,15 @@
      "like": "sk_shield_rush",
      "looks": "sk_shield_rush",
      "name": "Butt Stroke",
-     "does": "The heavy end of the musket to the head. Stuns for a second and a half.",
+     "does": "For whoever came too close: stunned 1.2 s.",
      "fields": {
       "damage": [
-       11,
-       14
+       14,
+       18
       ],
-      "stun_s": 1.5,
+      "stun_s": 1.2,
       "max_targets": 1,
-      "cooldown_s": 13
+      "cooldown_s": 14
      }
     },
     "wa_fall_back": {
@@ -5706,45 +5707,46 @@
    "right": "block",
    "weight": 0.85,
    "light": {
-    "clip": "PunchRight",
-    "hit_s": 0.19,
-    "total_s": 0.4,
+    "clip": "FistsChain1",
+    "hit_s": 0.2,
+    "total_s": 0.44,
     "factor": 0.58,
     "arc": 80,
     "reach": 200,
     "chain": [
      {
-      "hit_s": 0.19,
-      "total_s": 0.36,
+      "hit_s": 0.2,
+      "total_s": 0.44,
+      "factor": 0.55,
+      "step_cm": 30,
+      "clip": "FistsChain1"
+     },
+     {
+      "clip": "FistsChain2",
+      "hit_s": 0.2,
+      "total_s": 0.44,
       "factor": 0.55,
       "step_cm": 30
      },
      {
-      "clip": "PunchLeft",
-      "hit_s": 0.17,
-      "total_s": 0.35,
-      "factor": 0.55,
-      "step_cm": 30
-     },
-     {
-      "clip": "HookPunch",
-      "hit_s": 0.26,
-      "total_s": 0.62,
+      "clip": "FistsChain3",
+      "hit_s": 0.34,
+      "total_s": 0.74,
       "factor": 1.0,
       "arc": 100,
       "reach": 220,
-      "step_cm": 90,
+      "step_cm": 60,
       "knockback": 90
      }
     ]
    },
    "heavy": {
-    "clip": "PunchRight",
-    "hold_at_s": 0.36,
+    "clip": "FistsHeavy",
+    "hold_at_s": 0.2,
     "raise_s": 0.16,
     "draw_s": 0.5,
-    "hit_s": 0.12,
-    "total_s": 0.5,
+    "hit_s": 0.16,
+    "total_s": 0.61,
     "factor": 2.0,
     "arc": 80,
     "reach": 220,
@@ -5758,102 +5760,102 @@
    "skills": {
     "wa_haymaker": {
      "how": "arc",
+     "clip": "FistsHaymaker",
      "windup_s": 0.36,
      "total_s": 0.85,
-     "clip": "HookPunch",
      "arc": 60,
      "reach": 230,
-     "step_cm": 130
+     "step_cm": 25
     },
     "wa_rapid_jabs": {
      "how": "flurry",
-     "windup_s": 0.12,
-     "total_s": 1.05,
-     "clip": "PunchLeft",
-     "clips": [
-      "PunchLeft",
-      "PunchRight"
-     ],
+     "clip": "FistsRapidJabs",
+     "windup_s": 0.28,
+     "total_s": 1.94,
      "arc": 70,
-     "reach": 220
+     "reach": 220,
+     "step_cm": 25,
+     "every_s": 0.293
     },
     "wa_uppercut": {
      "how": "arc",
-     "windup_s": 0.26,
-     "total_s": 0.6,
-     "clip": "PunchRight",
+     "clip": "FistsUppercut",
+     "windup_s": 0.28,
+     "total_s": 0.7,
      "arc": 60,
-     "reach": 220
+     "reach": 220,
+     "step_cm": 25
     },
     "wa_ground_slam": {
      "how": "ring",
-     "windup_s": 0.42,
-     "total_s": 0.9,
-     "clip": "GreatChop"
+     "clip": "FistsGroundSlam",
+     "windup_s": 0.46,
+     "total_s": 0.9
     },
     "wa_rib_breaker": {
      "how": "arc",
-     "windup_s": 0.28,
-     "total_s": 0.6,
-     "clip": "PunchLeft",
+     "clip": "FistsRibBreaker",
+     "windup_s": 0.31,
+     "total_s": 0.71,
      "arc": 70,
-     "reach": 220
+     "reach": 220,
+     "step_cm": 72
     },
     "wa_flying_fist": {
      "how": "rush",
-     "windup_s": 0.06,
-     "total_s": 0.4,
-     "clip": "PunchRight",
-     "rush_cm": 900
+     "clip": "FistsFlyingFist",
+     "windup_s": 0.2,
+     "total_s": 0.75,
+     "rush_cm": 600
     },
     "wa_palm_wave": {
      "how": "shot",
-     "windup_s": 0.26,
-     "total_s": 0.6,
-     "clip": "PunchLeft",
+     "clip": "FistsPalmWave",
+     "windup_s": 0.29,
+     "total_s": 0.69,
      "speed": 4200,
-     "range": 2200
+     "range": 1800
     },
     "wa_inner_calm": {
      "how": "self",
-     "windup_s": 0.12,
-     "total_s": 0.4,
-     "clip": "StandFast"
+     "clip": "FistsInnerCalm",
+     "windup_s": 0.25,
+     "total_s": 0.65
     },
     "wa_battle_trance": {
      "how": "self",
-     "windup_s": 0.1,
-     "total_s": 0.35,
-     "clip": "StandFast"
+     "clip": "FistsBattleTrance",
+     "windup_s": 0.25,
+     "total_s": 0.65
     },
     "wa_turning_fist": {
      "how": "ring",
-     "windup_s": 0.26,
-     "total_s": 0.65,
-     "clip": "GreatSpin"
+     "clip": "FistsTurningFist",
+     "windup_s": 0.29,
+     "total_s": 0.69
     }
    },
    "made": {
     "wa_haymaker": {
      "like": "sk_ringing_blow",
      "looks": "sk_ringing_blow",
-     "name": "Haymaker",
-     "does": "A punch with the whole body behind it. Throws the enemy back.",
+     "name": "Thunder Kick",
+     "does": "A side kick with the whole body behind it. Throws one foe back.",
      "fields": {
       "damage": [
-       27,
-       33
+       28,
+       34
       ],
-      "knockback_cm": 350,
+      "knockback_cm": 300,
       "max_targets": 1,
-      "cooldown_s": 10
+      "cooldown_s": 11
      }
     },
     "wa_rapid_jabs": {
      "like": "sk_low_cut",
      "looks": "sk_low_cut",
-     "name": "Rapid Jabs",
-     "does": "Six fast jabs.",
+     "name": "Hundred Hands",
+     "does": "Six chain punches down the centre line.",
      "fields": {
       "damage": [
        6,
@@ -5867,47 +5869,47 @@
     "wa_uppercut": {
      "like": "sk_low_cut",
      "looks": "sk_low_cut",
-     "name": "Uppercut",
-     "does": "Up under the chin. Stuns for a second and a half.",
+     "name": "Rising Dragon",
+     "does": "A leaping, turning uppercut that stuns for 1.2 s.",
      "fields": {
       "damage": [
-       14,
-       18
+       16,
+       20
       ],
-      "stun_s": 1.5,
+      "stun_s": 1.2,
       "max_targets": 1,
-      "cooldown_s": 14
+      "cooldown_s": 15
      }
     },
     "wa_ground_slam": {
      "like": "sk_shield_toll",
      "looks": "sk_shield_toll",
-     "name": "Ground Slam",
-     "does": "Both fists into the ground: everyone within 4.5 m is hurt and slowed for 3 seconds.",
+     "name": "Falling Mountain",
+     "does": "Leap and strike the ground: up to 5 foes within 4 m, slowed 35%.",
      "fields": {
       "damage": [
-       17,
-       21
+       18,
+       22
       ],
-      "radius_cm": 450,
-      "slow": 0.55,
+      "radius_cm": 400,
+      "slow": 0.65,
       "slow_s": 3,
-      "cooldown_s": 16,
-      "max_targets": 5
+      "max_targets": 5,
+      "cooldown_s": 17
      }
     },
     "wa_rib_breaker": {
      "like": "sk_low_cut",
      "looks": "sk_low_cut",
      "name": "Rib Breaker",
-     "does": "A hook to the side that slows by 40% for 5 seconds.",
+     "does": "A sharp elbow and knee to the ribs. One foe slowed 30% for 4 s.",
      "fields": {
       "damage": [
-       16,
-       20
+       17,
+       21
       ],
-      "slow": 0.6,
-      "slow_s": 5,
+      "slow": 0.7,
+      "slow_s": 4,
       "max_targets": 1,
       "cooldown_s": 9
      }
@@ -5915,66 +5917,67 @@
     "wa_flying_fist": {
      "like": "sk_shield_rush",
      "looks": "sk_shield_rush",
-     "name": "Flying Fist",
-     "does": "Leaps nine metres ahead, fist first.",
+     "name": "Flying Kick",
+     "does": "Close 6 m foot first.",
      "fields": {
       "damage": [
-       15,
-       19
+       17,
+       21
       ],
-      "cooldown_s": 10
+      "max_targets": 1,
+      "cooldown_s": 11
      }
     },
     "wa_palm_wave": {
      "like": "sk_dawn_spark",
      "looks": "sk_dawn_spark",
      "name": "Palm Wave",
-     "does": "A blow of the open hand that flies 20 m.",
+     "does": "Strike the air: a wave of force flies up to 18 m.",
      "fields": {
       "damage": [
-       17,
-       21
+       18,
+       22
       ],
-      "range_cm": 2000,
-      "cooldown_s": 8
+      "range_cm": 1800,
+      "cooldown_s": 9
      }
     },
     "wa_inner_calm": {
      "like": "sk_stand_fast",
      "looks": "sk_stand_fast",
      "name": "Inner Calm",
-     "does": "A shell that soaks up damage worth a fifth of your health, for 8 seconds.",
+     "does": "Soak damage worth 18% of your health for 6 s.",
      "fields": {
-      "absorb_share_of_max": 0.2,
-      "duration_s": 8,
+      "absorb_share_of_max": 0.18,
+      "duration_s": 6,
       "cooldown_s": 24
      }
     },
     "wa_battle_trance": {
      "like": "sk_stand_fast",
      "looks": "sk_stand_fast",
-     "name": "Battle Trance",
-     "does": "For 8 seconds everything you do hurts 20% more.",
+     "name": "Tiger Spirit",
+     "does": "18% more damage for 6 s.",
      "fields": {
-      "damage_done_multiplier": 1.2,
-      "duration_s": 8,
-      "cooldown_s": 25
+      "damage_done_multiplier": 1.18,
+      "duration_s": 6,
+      "cooldown_s": 26
      }
     },
     "wa_turning_fist": {
      "like": "sk_shield_toll",
      "looks": "sk_shield_toll",
-     "name": "Turning Fist",
-     "does": "Turns with both arms out: everyone within 3.5 m is hit and thrown back.",
+     "name": "Tornado Kick",
+     "does": "A jumping turning kick that throws back up to 4 foes.",
      "fields": {
       "damage": [
-       14,
-       18
+       16,
+       20
       ],
-      "radius_cm": 350,
-      "knockback_cm": 300,
-      "cooldown_s": 13,
-      "max_targets": 5
+      "radius_cm": 300,
+      "knockback_cm": 250,
+      "max_targets": 4,
+      "cooldown_s": 14
      }
     }
    },
@@ -6026,116 +6029,115 @@
     {
      "id": "ps_fists_a_1",
      "kind": "passive",
-     "name": "Hard Hands",
-     "does": "+12% light attack damage.",
-     "icon": "icon_skill_strike",
+     "name": "Calloused Knuckles",
+     "does": "+8% light attack damage.",
+     "icon": "icon_act_passive_beat_them_down",
      "branch": 0,
      "row": 2,
      "column": 0,
      "mods": [
       {
        "stat": "light",
-       "add": 0.12
+       "add": 0.08
       }
      ]
     },
     {
      "id": "ps_fists_a_2",
      "kind": "passive",
-     "name": "Fast Hands",
-     "does": "+8% attack speed.",
-     "icon": "icon_item_whetstone",
+     "name": "Flowing Hands",
+     "does": "+7% attack speed.",
+     "icon": "icon_act_pick_b_13_2",
      "branch": 0,
      "row": 2,
      "column": 1,
      "mods": [
       {
        "stat": "speed",
-       "add": 0.08
+       "add": 0.07
       }
      ]
     },
     {
      "id": "ps_fists_a_3",
      "kind": "passive",
-     "name": "Knockout",
-     "does": "+20% damage of Haymaker.",
-     "icon": "icon_act_haymaker",
+     "name": "Pressure Points",
+     "does": "+10% damage against slowed, rooted or stunned foes.",
+     "icon": "icon_act_pick_b_15_2",
      "branch": 0,
      "row": 2,
      "column": 2,
      "mods": [
       {
-       "stat": "skill",
-       "add": 0.2,
-       "skill": "wa_haymaker"
+       "stat": "damage",
+       "add": 0.1,
+       "when": "held"
       }
      ]
     },
     {
      "id": "ps_fists_a_4",
      "kind": "passive",
-     "name": "Seven, Eight",
-     "does": "Rapid Jabs lands eight blows instead of six.",
-     "icon": "icon_act_rapid_jabs",
+     "name": "Iron Palm",
+     "does": "+12% heavy attack damage.",
+     "icon": "icon_act_passive_heavy_fists",
      "branch": 0,
      "row": 3,
      "column": 0,
-     "set": [
+     "mods": [
       {
-       "skill": "wa_rapid_jabs",
-       "fields": {
-        "hits": 8
-       }
+       "stat": "heavy",
+       "add": 0.12
       }
      ]
     },
     {
      "id": "ps_fists_a_5",
      "kind": "passive",
-     "name": "Beat Them Down",
-     "does": "+12% damage against slowed, rooted or stunned foes.",
-     "icon": "icon_act_passive_beat_them_down",
+     "name": "Broken Rib",
+     "does": "+15% damage of Rib Breaker.",
+     "icon": "icon_act_pick_h_13_3",
      "branch": 0,
      "row": 3,
      "column": 1,
      "mods": [
       {
-       "stat": "damage",
-       "add": 0.12,
-       "when": "held"
+       "stat": "skill",
+       "add": 0.15,
+       "skill": "wa_rib_breaker"
       }
      ]
     },
     {
      "id": "ps_fists_a_6",
      "kind": "passive",
-     "name": "Heavy Fists",
-     "does": "+15% heavy attack damage.",
-     "icon": "icon_act_passive_heavy_fists",
+     "name": "Dragon's Heart",
+     "does": "Critical hits restore 10 stamina (once every 1 s).",
+     "icon": "icon_act_pick_b_13_6",
      "branch": 0,
      "row": 3,
      "column": 2,
-     "mods": [
+     "on": [
       {
-       "stat": "heavy",
-       "add": 0.15
+       "event": "crit",
+       "stamina": 10,
+       "every": 1
       }
      ]
     },
     {
      "id": "ps_fists_a_7",
      "kind": "passive",
-     "name": "Down and Out",
-     "does": "+15% damage against foes below 35% health.",
-     "icon": "icon_blessing_might",
+     "name": "Final Form",
+     "does": "+12% damage against foes below 35% health.",
+     "icon": "icon_act_pick_b_15_1",
      "branch": 0,
      "row": 4,
      "column": 0.5,
      "mods": [
       {
        "stat": "damage",
-       "add": 0.15,
+       "add": 0.12,
        "when": "low"
       }
      ]
@@ -6143,23 +6145,18 @@
     {
      "id": "ps_fists_a_8",
      "kind": "passive",
-     "name": "Prizefighter",
-     "does": "+6% critical chance. Critical hits restore 12 stamina (once every 1 s).",
-     "icon": "icon_skill_keen_eye",
+     "name": "Seismic",
+     "does": "Falling Mountain reaches 5 m.",
+     "icon": "icon_act_pick_h_15_15",
      "branch": 0,
      "row": 4,
      "column": 1.5,
-     "mods": [
+     "set": [
       {
-       "stat": "crit",
-       "add": 0.06
-      }
-     ],
-     "on": [
-      {
-       "event": "crit",
-       "stamina": 12,
-       "every": 1
+       "skill": "wa_ground_slam",
+       "fields": {
+        "radius_cm": 500
+       }
       }
      ]
     },
@@ -6206,11 +6203,61 @@
     {
      "id": "ps_fists_b_1",
      "kind": "passive",
-     "name": "Light Feet",
+     "name": "Rolling Water",
+     "does": "-18% dodge stamina cost.",
+     "icon": "icon_act_pick_b_6_15",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "dodge_cost",
+       "add": -0.18
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_b_2",
+     "kind": "passive",
+     "name": "Redirect",
+     "does": "A perfect block gives +20% damage for 4 s.",
+     "icon": "icon_act_passive_counterpunch",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "on": [
+      {
+       "event": "parry",
+       "buff": "damage",
+       "add": 0.2,
+       "seconds": 4
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_b_3",
+     "kind": "passive",
+     "name": "Breath Control",
+     "does": "+14% stamina recovery.",
+     "icon": "icon_act_passive_even_breath",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "stamina_regen",
+       "add": 0.14
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_b_4",
+     "kind": "passive",
+     "name": "Swift Feet",
      "does": "+4% movement speed.",
      "icon": "icon_act_passive_light_feet",
      "branch": 1,
-     "row": 2,
+     "row": 3,
      "column": 0,
      "mods": [
       {
@@ -6220,29 +6267,30 @@
      ]
     },
     {
-     "id": "ps_fists_b_2",
+     "id": "ps_fists_b_5",
      "kind": "passive",
-     "name": "Weave",
-     "does": "-20% dodge stamina cost.",
-     "icon": "icon_skill_swift_step",
+     "name": "Open Palm",
+     "does": "+15% damage of Palm Wave.",
+     "icon": "icon_act_pick_b_12_9",
      "branch": 1,
-     "row": 2,
+     "row": 3,
      "column": 1,
      "mods": [
       {
-       "stat": "dodge_cost",
-       "add": -0.2
+       "stat": "skill",
+       "add": 0.15,
+       "skill": "wa_palm_wave"
       }
      ]
     },
     {
-     "id": "ps_fists_b_3",
+     "id": "ps_fists_b_6",
      "kind": "passive",
-     "name": "Roll With It",
+     "name": "Iron Shirt",
      "does": "-6% damage taken.",
-     "icon": "icon_act_passive_roll_with_it",
+     "icon": "icon_act_pick_h_13_1",
      "branch": 1,
-     "row": 2,
+     "row": 3,
      "column": 2,
      "mods": [
       {
@@ -6252,92 +6300,35 @@
      ]
     },
     {
-     "id": "ps_fists_b_4",
-     "kind": "passive",
-     "name": "Open Palm",
-     "does": "+20% damage of Palm Wave.",
-     "icon": "icon_act_palm_wave",
-     "branch": 1,
-     "row": 3,
-     "column": 0,
-     "mods": [
-      {
-       "stat": "skill",
-       "add": 0.2,
-       "skill": "wa_palm_wave"
-      }
-     ]
-    },
-    {
-     "id": "ps_fists_b_5",
-     "kind": "passive",
-     "name": "Even Breath",
-     "does": "+15% stamina recovery.",
-     "icon": "icon_act_passive_even_breath",
-     "branch": 1,
-     "row": 3,
-     "column": 1,
-     "mods": [
-      {
-       "stat": "stamina_regen",
-       "add": 0.15
-      }
-     ]
-    },
-    {
-     "id": "ps_fists_b_6",
-     "kind": "passive",
-     "name": "Counterpunch",
-     "does": "A perfect block gives +25% damage for 4 s.",
-     "icon": "icon_act_passive_counterpunch",
-     "branch": 1,
-     "row": 3,
-     "column": 2,
-     "on": [
-      {
-       "event": "parry",
-       "buff": "damage",
-       "add": 0.25,
-       "seconds": 4
-      }
-     ]
-    },
-    {
      "id": "ps_fists_b_7",
      "kind": "passive",
-     "name": "Slip and Strike",
-     "does": "+20% damage for 3 s after a dodge.",
-     "icon": "icon_blessing_might",
+     "name": "Second Heart",
+     "does": "Kills restore 6% health.",
+     "icon": "icon_act_pick_c_14_0",
      "branch": 1,
      "row": 4,
      "column": 0.5,
-     "mods": [
+     "on": [
       {
-       "stat": "damage",
-       "add": 0.2,
-       "when": "dodged"
+       "event": "kill",
+       "heal": 0.06
       }
      ]
     },
     {
      "id": "ps_fists_b_8",
      "kind": "passive",
-     "name": "Second Heart",
-     "does": "3% of damage dealt returned as health. Kills restore 6% health.",
-     "icon": "icon_item_potion_red",
+     "name": "Flow State",
+     "does": "+12% damage for 3 s after a dodge.",
+     "icon": "icon_act_passive_roll_with_it",
      "branch": 1,
      "row": 4,
      "column": 1.5,
      "mods": [
       {
-       "stat": "steal",
-       "add": 0.03
-      }
-     ],
-     "on": [
-      {
-       "event": "kill",
-       "heal": 0.06
+       "stat": "damage",
+       "add": 0.12,
+       "when": "dodged"
       }
      ]
     }

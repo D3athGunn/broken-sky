@@ -3909,6 +3909,31 @@
       "windup_s": 0.28,
       "total_s": 0.68
      }
+    },
+    "wa_butt_stroke": {
+     "name": "Butt Stroke",
+     "does": "For whoever came too close: stunned 1.2 s.",
+     "icon": "icon_act_butt_stroke",
+     "like": "sk_shield_rush",
+     "looks": "sk_shield_rush",
+     "fields": {
+      "damage": [
+       14,
+       18
+      ],
+      "stun_s": 1.2,
+      "max_targets": 1,
+      "cooldown_s": 14
+     },
+     "move": {
+      "how": "arc",
+      "clip": "MusketButtStroke",
+      "windup_s": 0.32,
+      "total_s": 0.75,
+      "arc": 80,
+      "reach": 240,
+      "step_cm": 60
+     }
     }
    },
    "order": [
@@ -4572,6 +4597,475 @@
     "total_s": 0.65
    },
    "stance": "FireStaffStance"
+  },
+  "wp_fists": {
+   "branches": [
+    "Iron Knuckles",
+    "Flowing Water"
+   ],
+   "skills": {
+    "wa_haymaker": {
+     "name": "Thunder Kick",
+     "does": "A side kick with the whole body behind it. Throws one foe back.",
+     "icon": "icon_act_haymaker",
+     "like": "sk_ringing_blow",
+     "looks": "sk_ringing_blow",
+     "fields": {
+      "damage": [
+       28,
+       34
+      ],
+      "knockback_cm": 300,
+      "max_targets": 1,
+      "cooldown_s": 11
+     },
+     "move": {
+      "how": "arc",
+      "clip": "FistsHaymaker",
+      "windup_s": 0.36,
+      "total_s": 0.85,
+      "arc": 60,
+      "reach": 230,
+      "step_cm": 25
+     }
+    },
+    "wa_rapid_jabs": {
+     "name": "Hundred Hands",
+     "does": "Six chain punches down the centre line.",
+     "icon": "icon_act_rapid_jabs",
+     "like": "sk_low_cut",
+     "looks": "sk_low_cut",
+     "fields": {
+      "damage": [
+       6,
+       8
+      ],
+      "hits": 6,
+      "max_targets": 2,
+      "cooldown_s": 12
+     },
+     "move": {
+      "how": "flurry",
+      "clip": "FistsRapidJabs",
+      "windup_s": 0.28,
+      "total_s": 1.94,
+      "arc": 70,
+      "reach": 220,
+      "step_cm": 25,
+      "every_s": 0.293
+     }
+    },
+    "wa_uppercut": {
+     "name": "Rising Dragon",
+     "does": "A leaping, turning uppercut that stuns for 1.2 s.",
+     "icon": "icon_act_uppercut",
+     "like": "sk_low_cut",
+     "looks": "sk_low_cut",
+     "fields": {
+      "damage": [
+       16,
+       20
+      ],
+      "stun_s": 1.2,
+      "max_targets": 1,
+      "cooldown_s": 15
+     },
+     "move": {
+      "how": "arc",
+      "clip": "FistsUppercut",
+      "windup_s": 0.28,
+      "total_s": 0.7,
+      "arc": 60,
+      "reach": 220,
+      "step_cm": 25
+     }
+    },
+    "wa_ground_slam": {
+     "name": "Falling Mountain",
+     "does": "Leap and strike the ground: up to 5 foes within 4 m, slowed 35%.",
+     "icon": "icon_act_ground_slam",
+     "like": "sk_shield_toll",
+     "looks": "sk_shield_toll",
+     "fields": {
+      "damage": [
+       18,
+       22
+      ],
+      "radius_cm": 400,
+      "slow": 0.65,
+      "slow_s": 3,
+      "max_targets": 5,
+      "cooldown_s": 17
+     },
+     "move": {
+      "how": "ring",
+      "clip": "FistsGroundSlam",
+      "windup_s": 0.46,
+      "total_s": 0.9
+     }
+    },
+    "wa_rib_breaker": {
+     "name": "Rib Breaker",
+     "does": "A sharp elbow and knee to the ribs. One foe slowed 30% for 4 s.",
+     "icon": "icon_act_rib_breaker",
+     "like": "sk_low_cut",
+     "looks": "sk_low_cut",
+     "fields": {
+      "damage": [
+       17,
+       21
+      ],
+      "slow": 0.7,
+      "slow_s": 4,
+      "max_targets": 1,
+      "cooldown_s": 9
+     },
+     "move": {
+      "how": "arc",
+      "clip": "FistsRibBreaker",
+      "windup_s": 0.31,
+      "total_s": 0.71,
+      "arc": 70,
+      "reach": 220,
+      "step_cm": 72
+     }
+    },
+    "wa_flying_fist": {
+     "name": "Flying Kick",
+     "does": "Close 6 m foot first.",
+     "icon": "icon_act_flying_fist",
+     "like": "sk_shield_rush",
+     "looks": "sk_shield_rush",
+     "fields": {
+      "damage": [
+       17,
+       21
+      ],
+      "max_targets": 1,
+      "cooldown_s": 11
+     },
+     "move": {
+      "how": "rush",
+      "clip": "FistsFlyingFist",
+      "windup_s": 0.2,
+      "total_s": 0.75,
+      "rush_cm": 600
+     }
+    },
+    "wa_palm_wave": {
+     "name": "Palm Wave",
+     "does": "Strike the air: a wave of force flies up to 18 m.",
+     "icon": "icon_act_palm_wave",
+     "like": "sk_dawn_spark",
+     "looks": "sk_dawn_spark",
+     "fields": {
+      "damage": [
+       18,
+       22
+      ],
+      "range_cm": 1800,
+      "cooldown_s": 9
+     },
+     "move": {
+      "how": "shot",
+      "clip": "FistsPalmWave",
+      "windup_s": 0.29,
+      "total_s": 0.69,
+      "speed": 4200,
+      "range": 1800
+     }
+    },
+    "wa_inner_calm": {
+     "name": "Inner Calm",
+     "does": "Soak damage worth 18% of your health for 6 s.",
+     "icon": "icon_act_inner_calm",
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "fields": {
+      "absorb_share_of_max": 0.18,
+      "duration_s": 6,
+      "cooldown_s": 24
+     },
+     "move": {
+      "how": "self",
+      "clip": "FistsInnerCalm",
+      "windup_s": 0.25,
+      "total_s": 0.65
+     }
+    },
+    "wa_battle_trance": {
+     "name": "Tiger Spirit",
+     "does": "18% more damage for 6 s.",
+     "icon": "icon_act_battle_trance",
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "fields": {
+      "damage_done_multiplier": 1.18,
+      "duration_s": 6,
+      "cooldown_s": 26
+     },
+     "move": {
+      "how": "self",
+      "clip": "FistsBattleTrance",
+      "windup_s": 0.25,
+      "total_s": 0.65
+     }
+    },
+    "wa_turning_fist": {
+     "name": "Tornado Kick",
+     "does": "A jumping turning kick that throws back up to 4 foes.",
+     "icon": "icon_act_turning_fist",
+     "like": "sk_shield_toll",
+     "looks": "sk_shield_toll",
+     "fields": {
+      "damage": [
+       16,
+       20
+      ],
+      "radius_cm": 300,
+      "knockback_cm": 250,
+      "max_targets": 4,
+      "cooldown_s": 14
+     },
+     "move": {
+      "how": "ring",
+      "clip": "FistsTurningFist",
+      "windup_s": 0.29,
+      "total_s": 0.69
+     }
+    }
+   },
+   "order": [
+    "wa_haymaker",
+    "wa_rapid_jabs",
+    "wa_uppercut",
+    "wa_ground_slam",
+    "wa_rib_breaker",
+    "wa_flying_fist",
+    "wa_palm_wave",
+    "wa_inner_calm",
+    "wa_battle_trance",
+    "wa_turning_fist"
+   ],
+   "passives": [
+    [
+     {
+      "name": "Calloused Knuckles",
+      "does": "+8% light attack damage.",
+      "icon": "icon_act_passive_beat_them_down",
+      "mods": [
+       {
+        "stat": "light",
+        "add": 0.08
+       }
+      ]
+     },
+     {
+      "name": "Flowing Hands",
+      "does": "+7% attack speed.",
+      "icon": "icon_act_pick_b_13_2",
+      "mods": [
+       {
+        "stat": "speed",
+        "add": 0.07
+       }
+      ]
+     },
+     {
+      "name": "Pressure Points",
+      "does": "+10% damage against slowed, rooted or stunned foes.",
+      "icon": "icon_act_pick_b_15_2",
+      "mods": [
+       {
+        "stat": "damage",
+        "add": 0.1,
+        "when": "held"
+       }
+      ]
+     },
+     {
+      "name": "Iron Palm",
+      "does": "+12% heavy attack damage.",
+      "icon": "icon_act_passive_heavy_fists",
+      "mods": [
+       {
+        "stat": "heavy",
+        "add": 0.12
+       }
+      ]
+     },
+     {
+      "name": "Broken Rib",
+      "does": "+15% damage of Rib Breaker.",
+      "icon": "icon_act_pick_h_13_3",
+      "mods": [
+       {
+        "stat": "skill",
+        "add": 0.15,
+        "skill": "wa_rib_breaker"
+       }
+      ]
+     },
+     {
+      "name": "Dragon's Heart",
+      "does": "Critical hits restore 10 stamina (once every 1 s).",
+      "icon": "icon_act_pick_b_13_6",
+      "on": [
+       {
+        "event": "crit",
+        "stamina": 10,
+        "every": 1
+       }
+      ]
+     },
+     {
+      "name": "Final Form",
+      "does": "+12% damage against foes below 35% health.",
+      "icon": "icon_act_pick_b_15_1",
+      "mods": [
+       {
+        "stat": "damage",
+        "add": 0.12,
+        "when": "low"
+       }
+      ]
+     },
+     {
+      "name": "Seismic",
+      "does": "Falling Mountain reaches 5 m.",
+      "icon": "icon_act_pick_h_15_15",
+      "set": [
+       {
+        "skill": "wa_ground_slam",
+        "fields": {
+         "radius_cm": 500
+        }
+       }
+      ]
+     }
+    ],
+    [
+     {
+      "name": "Rolling Water",
+      "does": "-18% dodge stamina cost.",
+      "icon": "icon_act_pick_b_6_15",
+      "mods": [
+       {
+        "stat": "dodge_cost",
+        "add": -0.18
+       }
+      ]
+     },
+     {
+      "name": "Redirect",
+      "does": "A perfect block gives +20% damage for 4 s.",
+      "icon": "icon_act_passive_counterpunch",
+      "on": [
+       {
+        "event": "parry",
+        "buff": "damage",
+        "add": 0.2,
+        "seconds": 4
+       }
+      ]
+     },
+     {
+      "name": "Breath Control",
+      "does": "+14% stamina recovery.",
+      "icon": "icon_act_passive_even_breath",
+      "mods": [
+       {
+        "stat": "stamina_regen",
+        "add": 0.14
+       }
+      ]
+     },
+     {
+      "name": "Swift Feet",
+      "does": "+4% movement speed.",
+      "icon": "icon_act_passive_light_feet",
+      "mods": [
+       {
+        "stat": "move",
+        "add": 0.04
+       }
+      ]
+     },
+     {
+      "name": "Open Palm",
+      "does": "+15% damage of Palm Wave.",
+      "icon": "icon_act_pick_b_12_9",
+      "mods": [
+       {
+        "stat": "skill",
+        "add": 0.15,
+        "skill": "wa_palm_wave"
+       }
+      ]
+     },
+     {
+      "name": "Iron Shirt",
+      "does": "-6% damage taken.",
+      "icon": "icon_act_pick_h_13_1",
+      "mods": [
+       {
+        "stat": "taken",
+        "add": -0.06
+       }
+      ]
+     },
+     {
+      "name": "Second Heart",
+      "does": "Kills restore 6% health.",
+      "icon": "icon_act_pick_c_14_0",
+      "on": [
+       {
+        "event": "kill",
+        "heal": 0.06
+       }
+      ]
+     },
+     {
+      "name": "Flow State",
+      "does": "+12% damage for 3 s after a dodge.",
+      "icon": "icon_act_passive_roll_with_it",
+      "mods": [
+       {
+        "stat": "damage",
+        "add": 0.12,
+        "when": "dodged"
+       }
+      ]
+     }
+    ]
+   ],
+   "chain": [
+    {
+     "clip": "FistsChain1",
+     "hit_s": 0.2,
+     "total_s": 0.44,
+     "step_cm": 30
+    },
+    {
+     "clip": "FistsChain2",
+     "hit_s": 0.2,
+     "total_s": 0.44,
+     "step_cm": 30
+    },
+    {
+     "clip": "FistsChain3",
+     "hit_s": 0.34,
+     "total_s": 0.74,
+     "step_cm": 60
+    }
+   ],
+   "heavy": {
+    "clip": "FistsHeavy",
+    "hold_at_s": 0.2,
+    "hit_s": 0.16,
+    "total_s": 0.61
+   },
+   "stance": "FistsStance"
   }
  }
 }

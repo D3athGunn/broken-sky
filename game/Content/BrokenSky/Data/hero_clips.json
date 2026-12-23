@@ -4956,6 +4956,358 @@
     "hit_s": 0.1,
     "recover_s": 0.667
    }
+  },
+  {
+   "name": "FistsChain1",
+   "asset": "A_Hero_FistsChain1",
+   "seconds": 0.867,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 0.867
+   }
+  },
+  {
+   "name": "FistsChain1Upper",
+   "asset": "A_Hero_FistsChain1Upper",
+   "seconds": 0.867,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 0.867
+   }
+  },
+  {
+   "name": "FistsChain2",
+   "asset": "A_Hero_FistsChain2",
+   "seconds": 0.9,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 0.9
+   }
+  },
+  {
+   "name": "FistsChain2Upper",
+   "asset": "A_Hero_FistsChain2Upper",
+   "seconds": 0.9,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 0.9
+   }
+  },
+  {
+   "name": "FistsChain3",
+   "asset": "A_Hero_FistsChain3",
+   "seconds": 1.2,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.2
+   }
+  },
+  {
+   "name": "FistsChain3Upper",
+   "asset": "A_Hero_FistsChain3Upper",
+   "seconds": 1.2,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.2
+   }
+  },
+  {
+   "name": "FistsHeavy",
+   "asset": "A_Hero_FistsHeavy",
+   "seconds": 1.2,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.367,
+    "recover_s": 1.2
+   }
+  },
+  {
+   "name": "FistsHeavyUpper",
+   "asset": "A_Hero_FistsHeavyUpper",
+   "seconds": 1.2,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.367,
+    "recover_s": 1.2
+   }
+  },
+  {
+   "name": "FistsStance",
+   "asset": "A_Hero_FistsStance",
+   "seconds": 3.067,
+   "loop": true,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "FistsStanceUpper",
+   "asset": "A_Hero_FistsStanceUpper",
+   "seconds": 3.067,
+   "loop": true,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "FistsHaymaker",
+   "asset": "A_Hero_FistsHaymaker",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "FistsHaymakerUpper",
+   "asset": "A_Hero_FistsHaymakerUpper",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "FistsRapidJabs",
+   "asset": "A_Hero_FistsRapidJabs",
+   "seconds": 1.8,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.281,
+    "recover_s": 1.8
+   }
+  },
+  {
+   "name": "FistsRapidJabsUpper",
+   "asset": "A_Hero_FistsRapidJabsUpper",
+   "seconds": 1.8,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.281,
+    "recover_s": 1.8
+   }
+  },
+  {
+   "name": "FistsUppercut",
+   "asset": "A_Hero_FistsUppercut",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "FistsUppercutUpper",
+   "asset": "A_Hero_FistsUppercutUpper",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "FistsGroundSlam",
+   "asset": "A_Hero_FistsGroundSlam",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.733,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "FistsGroundSlamUpper",
+   "asset": "A_Hero_FistsGroundSlamUpper",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.733,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "FistsRibBreaker",
+   "asset": "A_Hero_FistsRibBreaker",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "FistsRibBreakerUpper",
+   "asset": "A_Hero_FistsRibBreakerUpper",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "FistsFlyingFist",
+   "asset": "A_Hero_FistsFlyingFist",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "FistsFlyingFistUpper",
+   "asset": "A_Hero_FistsFlyingFistUpper",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "FistsPalmWave",
+   "asset": "A_Hero_FistsPalmWave",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.367,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "FistsPalmWaveUpper",
+   "asset": "A_Hero_FistsPalmWaveUpper",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.367,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "FistsInnerCalm",
+   "asset": "A_Hero_FistsInnerCalm",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.0
+   }
+  },
+  {
+   "name": "FistsInnerCalmUpper",
+   "asset": "A_Hero_FistsInnerCalmUpper",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.0
+   }
+  },
+  {
+   "name": "FistsBattleTrance",
+   "asset": "A_Hero_FistsBattleTrance",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "FistsBattleTranceUpper",
+   "asset": "A_Hero_FistsBattleTranceUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "FistsTurningFist",
+   "asset": "A_Hero_FistsTurningFist",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "FistsTurningFistUpper",
+   "asset": "A_Hero_FistsTurningFistUpper",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "MusketButtStroke",
+   "asset": "A_Hero_MusketButtStroke",
+   "seconds": 1.167,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.167
+   }
+  },
+  {
+   "name": "MusketButtStrokeUpper",
+   "asset": "A_Hero_MusketButtStrokeUpper",
+   "seconds": 1.167,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.167
+   }
   }
  ]
 }

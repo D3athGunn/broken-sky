@@ -53,1171 +53,1171 @@
 9.2 BSActCheck charge 1
 9.2 shot action_02c_full
 9.25 BSAct loose
-9.6 BSActExpect foe_hurt 18
-9.6 BSActExpect stamina_below 95
-9.9 BSCombatClear
-10.2 BSActReset
-10.2 BSCombatSpawn cr_furrow_boar 190 0
-10.7 BSActAim
-10.85 BSActAim
-10.85 BSActMark
-10.95 BSAct heavy
-12.35 BSActExpect foe_hurt 18
+9.85 BSActExpect foe_hurt 18
+9.85 BSActExpect stamina_below 95
+10.15 BSCombatClear
+10.45 BSActReset
+10.45 BSCombatSpawn cr_furrow_boar 190 0
+10.95 BSActAim
+11.1 BSActAim
+11.1 BSActMark
+11.2 BSAct heavy
+12.6 BSActExpect foe_hurt 18
 
 # ---- A dodge cannot be hit; standing still can
-12.65 BSCombatClear
-12.95 BSActReset
-12.95 BSCombatSpawn cr_furrow_boar 190 0
-13.45 BSActAim
-13.6 BSActAim
-13.6 BSActMark
-13.7 BSActStruck
-13.8 BSActExpect hurt
-14.0 BSActReset
-14.0 BSActMark
-14.0 BSAct dodge
-14.12 BSActExpect phase dodge
-14.12 BSActCheck pose Roll
-14.12 BSActStruck
-14.17 BSActExpect whole
-14.17 BSActExpect stamina_below 75
-14.24 shot action_02d_roll
-15.44 BSActReset
-15.44 BSAct dodge
-15.52 shot action_02e_roll_08
-16.72 BSActReset
-16.72 BSAct dodge
-16.92 shot action_02e_roll_20
-18.12 BSActReset
-18.12 BSAct dodge
-18.44 shot action_02e_roll_32
-19.64 BSActReset
-19.64 BSAct dodge
-20.09 shot action_02e_roll_45
-21.29 BSActReset
-21.29 BSAct dodge
-21.89 shot action_02e_roll_60
+12.9 BSCombatClear
+13.2 BSActReset
+13.2 BSCombatSpawn cr_furrow_boar 190 0
+13.7 BSActAim
+13.85 BSActAim
+13.85 BSActMark
+13.95 BSActStruck
+14.05 BSActExpect hurt
+14.25 BSActReset
+14.25 BSActMark
+14.25 BSAct dodge
+14.37 BSActExpect phase dodge
+14.37 BSActCheck pose Roll
+14.37 BSActStruck
+14.42 BSActExpect whole
+14.42 BSActExpect stamina_below 75
+14.49 shot action_02d_roll
+15.69 BSActReset
+15.69 BSAct dodge
+15.77 shot action_02e_roll_08
+16.97 BSActReset
+16.97 BSAct dodge
+17.17 shot action_02e_roll_20
+18.37 BSActReset
+18.37 BSAct dodge
+18.69 shot action_02e_roll_32
+19.89 BSActReset
+19.89 BSAct dodge
+20.34 shot action_02e_roll_45
+21.54 BSActReset
+21.54 BSAct dodge
+22.14 shot action_02e_roll_60
 
 # ---- Block: at once is perfect and takes nothing; later takes less, for stamina; behind the guard it lands
-22.19 BSCombatClear
-22.49 BSActReset
-22.49 BSCombatSpawn cr_furrow_boar 190 0
-22.99 BSActAim
-23.14 BSActAim
-23.14 BSActMark
-23.24 BSAct block
-23.34 BSActMark
-23.34 BSActStruck
-23.39 BSActExpect whole
-23.99 BSActMark
-23.99 BSActStruck
-24.04 BSActExpect hurt
-24.04 BSActExpect stamina_below 98
-24.04 shot action_03_block
-24.14 BSAct down
+22.44 BSCombatClear
+22.74 BSActReset
+22.74 BSCombatSpawn cr_furrow_boar 190 0
+23.24 BSActAim
+23.39 BSActAim
+23.39 BSActMark
+23.49 BSAct block
+23.59 BSActMark
+23.59 BSActStruck
+23.64 BSActExpect whole
+24.24 BSActMark
+24.24 BSActStruck
+24.29 BSActExpect hurt
+24.29 BSActExpect stamina_below 98
+24.29 shot action_03_block
+24.39 BSAct down
 
 # ---- The swap, and an arrow: body, then head
-25.04 BSAct swap
-25.54 BSActExpect weapon wp_bow
-25.54 BSActExpect class cl_archer
-25.84 BSCombatClear
-26.14 BSActReset
-26.14 BSCombatSpawn cr_furrow_boar 1200 0
-26.64 BSActAim
-26.79 BSActAim
-26.79 BSActMark
-26.89 BSAct light
-27.59 BSActExpect foe_hurt 1
-27.89 BSCombatClear
-28.19 BSActReset
-28.19 BSCombatSpawn cr_furrow_boar 600 0
-28.69 BSActAim
-28.84 BSActAim
-28.84 BSActMark
-28.94 BSActFace
-28.94 BSActAim 1
-29.04 BSActFace
-29.04 BSActAim 1
-29.04 BSAct light
-29.06 BSActFace
-29.06 BSActAim 1
-29.08 BSActFace
-29.08 BSActAim 1
-29.1 BSActFace
-29.1 BSActAim 1
-29.12 BSActFace
-29.12 BSActAim 1
-29.14 BSActFace
-29.14 BSActAim 1
-29.16 BSActFace
-29.16 BSActAim 1
-29.18 BSActFace
-29.18 BSActAim 1
-29.2 BSActFace
-29.2 BSActAim 1
-29.22 BSActFace
-29.22 BSActAim 1
-29.24 BSActFace
-29.24 BSActAim 1
-29.26 BSActFace
-29.26 BSActAim 1
-29.28 BSActFace
-29.28 BSActAim 1
-29.3 BSActFace
-29.3 BSActAim 1
-29.32 BSActFace
-29.32 BSActAim 1
-29.34 BSActFace
-29.34 BSActAim 1
-29.36 BSActFace
-29.36 BSActAim 1
-29.38 BSActFace
-29.38 BSActAim 1
-29.4 BSActFace
-29.4 BSActAim 1
-29.9 BSActExpect foe_hurt 1
-29.9 BSActCheck tally
-30.2 BSCombatClear
-30.5 BSActReset
-30.5 BSCombatSpawn cr_furrow_boar 600 0
-31.0 BSActAim
-31.15 BSActAim
-31.15 BSActMark
-31.25 BSActFace
-31.25 BSActAim 1
-31.35 BSActFace
-31.35 BSActAim 1
-31.35 BSAct light
-31.37 BSActFace
-31.37 BSActAim 1
-31.39 BSActFace
-31.39 BSActAim 1
-31.41 BSActFace
-31.41 BSActAim 1
-31.43 BSActFace
-31.43 BSActAim 1
-31.45 BSActFace
-31.45 BSActAim 1
-31.47 BSActFace
-31.47 BSActAim 1
-31.49 BSActFace
-31.49 BSActAim 1
-31.51 BSActFace
-31.51 BSActAim 1
-31.53 BSActFace
-31.53 BSActAim 1
-31.55 BSActFace
-31.55 BSActAim 1
-31.57 BSActFace
-31.57 BSActAim 1
-31.59 BSActFace
-31.59 BSActAim 1
-31.61 BSActFace
-31.61 BSActAim 1
-31.63 BSActFace
-31.63 BSActAim 1
-31.65 BSActFace
-31.65 BSActAim 1
-31.67 BSActFace
-31.67 BSActAim 1
-31.69 BSActFace
-31.69 BSActAim 1
-31.71 BSActFace
-31.71 BSActAim 1
-32.21 BSActExpect foe_hurt 1
-32.21 BSActCheck tally
-32.51 BSCombatClear
-32.81 BSActReset
-32.81 BSCombatSpawn cr_furrow_boar 600 0
-33.31 BSActAim
-33.46 BSActAim
-33.46 BSActMark
-33.56 BSActFace
-33.56 BSActAim 1
-33.66 BSActFace
-33.66 BSActAim 1
-33.66 BSAct light
-33.68 BSActFace
-33.68 BSActAim 1
-33.7 BSActFace
-33.7 BSActAim 1
-33.72 BSActFace
-33.72 BSActAim 1
-33.74 BSActFace
-33.74 BSActAim 1
-33.76 BSActFace
-33.76 BSActAim 1
-33.78 BSActFace
-33.78 BSActAim 1
-33.8 BSActFace
-33.8 BSActAim 1
-33.82 BSActFace
-33.82 BSActAim 1
-33.84 BSActFace
-33.84 BSActAim 1
-33.86 BSActFace
-33.86 BSActAim 1
-33.88 BSActFace
-33.88 BSActAim 1
-33.9 BSActFace
-33.9 BSActAim 1
-33.92 BSActFace
-33.92 BSActAim 1
-33.94 BSActFace
-33.94 BSActAim 1
-33.96 BSActFace
-33.96 BSActAim 1
-33.98 BSActFace
-33.98 BSActAim 1
-34.0 BSActFace
-34.0 BSActAim 1
-34.02 BSActFace
-34.02 BSActAim 1
-34.52 BSActExpect foe_hurt 1
-34.52 BSActCheck tally
-34.82 BSCombatClear
-35.12 BSActReset
-35.12 BSCombatSpawn cr_furrow_boar 600 0
-35.62 BSActAim
-35.77 BSActAim
-35.77 BSActMark
-35.87 BSActFace
-35.87 BSActAim 1
-35.97 BSActFace
-35.97 BSActAim 1
-35.97 BSAct light
-35.99 BSActFace
-35.99 BSActAim 1
-36.01 BSActFace
-36.01 BSActAim 1
-36.03 BSActFace
-36.03 BSActAim 1
-36.05 BSActFace
-36.05 BSActAim 1
-36.07 BSActFace
-36.07 BSActAim 1
-36.09 BSActFace
-36.09 BSActAim 1
-36.11 BSActFace
-36.11 BSActAim 1
-36.13 BSActFace
-36.13 BSActAim 1
-36.15 BSActFace
-36.15 BSActAim 1
-36.17 BSActFace
-36.17 BSActAim 1
-36.19 BSActFace
-36.19 BSActAim 1
-36.21 BSActFace
-36.21 BSActAim 1
-36.23 BSActFace
-36.23 BSActAim 1
-36.25 BSActFace
-36.25 BSActAim 1
-36.27 BSActFace
-36.27 BSActAim 1
-36.29 BSActFace
-36.29 BSActAim 1
-36.31 BSActFace
-36.31 BSActAim 1
-36.33 BSActFace
-36.33 BSActAim 1
-36.83 BSActExpect foe_hurt 1
-36.83 BSActCheck tally
-37.13 BSCombatClear
-37.43 BSActReset
-37.43 BSCombatSpawn cr_furrow_boar 600 0
-37.93 BSActAim
-38.08 BSActAim
-38.08 BSActMark
-38.18 BSActFace
-38.18 BSActAim 1
-38.28 BSActFace
-38.28 BSActAim 1
-38.28 BSAct light
-38.3 BSActFace
-38.3 BSActAim 1
-38.32 BSActFace
-38.32 BSActAim 1
-38.34 BSActFace
-38.34 BSActAim 1
-38.36 BSActFace
-38.36 BSActAim 1
-38.38 BSActFace
-38.38 BSActAim 1
-38.4 BSActFace
-38.4 BSActAim 1
-38.42 BSActFace
-38.42 BSActAim 1
-38.44 BSActFace
-38.44 BSActAim 1
-38.46 BSActFace
-38.46 BSActAim 1
-38.48 BSActFace
-38.48 BSActAim 1
-38.5 BSActFace
-38.5 BSActAim 1
-38.52 BSActFace
-38.52 BSActAim 1
-38.54 BSActFace
-38.54 BSActAim 1
-38.56 BSActFace
-38.56 BSActAim 1
-38.58 BSActFace
-38.58 BSActAim 1
-38.6 BSActFace
-38.6 BSActAim 1
-38.62 BSActFace
-38.62 BSActAim 1
-38.64 BSActFace
-38.64 BSActAim 1
-39.14 BSActExpect foe_hurt 1
-39.14 BSActCheck tally
-39.44 BSCombatClear
-39.74 BSActReset
-39.74 BSCombatSpawn cr_furrow_boar 600 0
-40.24 BSActAim
-40.39 BSActAim
-40.39 BSActMark
-40.49 BSActFace
-40.49 BSActAim 1
-40.59 BSActFace
-40.59 BSActAim 1
-40.59 BSAct light
-40.61 BSActFace
-40.61 BSActAim 1
-40.63 BSActFace
-40.63 BSActAim 1
-40.65 BSActFace
-40.65 BSActAim 1
-40.67 BSActFace
-40.67 BSActAim 1
-40.69 BSActFace
-40.69 BSActAim 1
-40.71 BSActFace
-40.71 BSActAim 1
-40.73 BSActFace
-40.73 BSActAim 1
-40.75 BSActFace
-40.75 BSActAim 1
-40.77 BSActFace
-40.77 BSActAim 1
-40.79 BSActFace
-40.79 BSActAim 1
-40.81 BSActFace
-40.81 BSActAim 1
-40.83 BSActFace
-40.83 BSActAim 1
-40.85 BSActFace
-40.85 BSActAim 1
-40.87 BSActFace
-40.87 BSActAim 1
-40.89 BSActFace
-40.89 BSActAim 1
-40.91 BSActFace
-40.91 BSActAim 1
-40.93 BSActFace
-40.93 BSActAim 1
-40.95 BSActFace
-40.95 BSActAim 1
-41.45 BSActExpect foe_hurt 1
-41.45 BSActCheck tally
-41.55 BSActCheck heads 6
+25.29 BSAct swap
+25.79 BSActExpect weapon wp_bow
+25.79 BSActExpect class cl_archer
+26.09 BSCombatClear
+26.39 BSActReset
+26.39 BSCombatSpawn cr_furrow_boar 1200 0
+26.89 BSActAim
+27.04 BSActAim
+27.04 BSActMark
+27.14 BSAct light
+27.84 BSActExpect foe_hurt 1
+28.14 BSCombatClear
+28.44 BSActReset
+28.44 BSCombatSpawn cr_furrow_boar 600 0
+28.94 BSActAim
+29.09 BSActAim
+29.09 BSActMark
+29.19 BSActFace
+29.19 BSActAim 1
+29.29 BSActFace
+29.29 BSActAim 1
+29.29 BSAct light
+29.31 BSActFace
+29.31 BSActAim 1
+29.33 BSActFace
+29.33 BSActAim 1
+29.35 BSActFace
+29.35 BSActAim 1
+29.37 BSActFace
+29.37 BSActAim 1
+29.39 BSActFace
+29.39 BSActAim 1
+29.41 BSActFace
+29.41 BSActAim 1
+29.43 BSActFace
+29.43 BSActAim 1
+29.45 BSActFace
+29.45 BSActAim 1
+29.47 BSActFace
+29.47 BSActAim 1
+29.49 BSActFace
+29.49 BSActAim 1
+29.51 BSActFace
+29.51 BSActAim 1
+29.53 BSActFace
+29.53 BSActAim 1
+29.55 BSActFace
+29.55 BSActAim 1
+29.57 BSActFace
+29.57 BSActAim 1
+29.59 BSActFace
+29.59 BSActAim 1
+29.61 BSActFace
+29.61 BSActAim 1
+29.63 BSActFace
+29.63 BSActAim 1
+29.65 BSActFace
+29.65 BSActAim 1
+30.15 BSActExpect foe_hurt 1
+30.15 BSActCheck tally
+30.45 BSCombatClear
+30.75 BSActReset
+30.75 BSCombatSpawn cr_furrow_boar 600 0
+31.25 BSActAim
+31.4 BSActAim
+31.4 BSActMark
+31.5 BSActFace
+31.5 BSActAim 1
+31.6 BSActFace
+31.6 BSActAim 1
+31.6 BSAct light
+31.62 BSActFace
+31.62 BSActAim 1
+31.64 BSActFace
+31.64 BSActAim 1
+31.66 BSActFace
+31.66 BSActAim 1
+31.68 BSActFace
+31.68 BSActAim 1
+31.7 BSActFace
+31.7 BSActAim 1
+31.72 BSActFace
+31.72 BSActAim 1
+31.74 BSActFace
+31.74 BSActAim 1
+31.76 BSActFace
+31.76 BSActAim 1
+31.78 BSActFace
+31.78 BSActAim 1
+31.8 BSActFace
+31.8 BSActAim 1
+31.82 BSActFace
+31.82 BSActAim 1
+31.84 BSActFace
+31.84 BSActAim 1
+31.86 BSActFace
+31.86 BSActAim 1
+31.88 BSActFace
+31.88 BSActAim 1
+31.9 BSActFace
+31.9 BSActAim 1
+31.92 BSActFace
+31.92 BSActAim 1
+31.94 BSActFace
+31.94 BSActAim 1
+31.96 BSActFace
+31.96 BSActAim 1
+32.46 BSActExpect foe_hurt 1
+32.46 BSActCheck tally
+32.76 BSCombatClear
+33.06 BSActReset
+33.06 BSCombatSpawn cr_furrow_boar 600 0
+33.56 BSActAim
+33.71 BSActAim
+33.71 BSActMark
+33.81 BSActFace
+33.81 BSActAim 1
+33.91 BSActFace
+33.91 BSActAim 1
+33.91 BSAct light
+33.93 BSActFace
+33.93 BSActAim 1
+33.95 BSActFace
+33.95 BSActAim 1
+33.97 BSActFace
+33.97 BSActAim 1
+33.99 BSActFace
+33.99 BSActAim 1
+34.01 BSActFace
+34.01 BSActAim 1
+34.03 BSActFace
+34.03 BSActAim 1
+34.05 BSActFace
+34.05 BSActAim 1
+34.07 BSActFace
+34.07 BSActAim 1
+34.09 BSActFace
+34.09 BSActAim 1
+34.11 BSActFace
+34.11 BSActAim 1
+34.13 BSActFace
+34.13 BSActAim 1
+34.15 BSActFace
+34.15 BSActAim 1
+34.17 BSActFace
+34.17 BSActAim 1
+34.19 BSActFace
+34.19 BSActAim 1
+34.21 BSActFace
+34.21 BSActAim 1
+34.23 BSActFace
+34.23 BSActAim 1
+34.25 BSActFace
+34.25 BSActAim 1
+34.27 BSActFace
+34.27 BSActAim 1
+34.77 BSActExpect foe_hurt 1
+34.77 BSActCheck tally
+35.07 BSCombatClear
+35.37 BSActReset
+35.37 BSCombatSpawn cr_furrow_boar 600 0
+35.87 BSActAim
+36.02 BSActAim
+36.02 BSActMark
+36.12 BSActFace
+36.12 BSActAim 1
+36.22 BSActFace
+36.22 BSActAim 1
+36.22 BSAct light
+36.24 BSActFace
+36.24 BSActAim 1
+36.26 BSActFace
+36.26 BSActAim 1
+36.28 BSActFace
+36.28 BSActAim 1
+36.3 BSActFace
+36.3 BSActAim 1
+36.32 BSActFace
+36.32 BSActAim 1
+36.34 BSActFace
+36.34 BSActAim 1
+36.36 BSActFace
+36.36 BSActAim 1
+36.38 BSActFace
+36.38 BSActAim 1
+36.4 BSActFace
+36.4 BSActAim 1
+36.42 BSActFace
+36.42 BSActAim 1
+36.44 BSActFace
+36.44 BSActAim 1
+36.46 BSActFace
+36.46 BSActAim 1
+36.48 BSActFace
+36.48 BSActAim 1
+36.5 BSActFace
+36.5 BSActAim 1
+36.52 BSActFace
+36.52 BSActAim 1
+36.54 BSActFace
+36.54 BSActAim 1
+36.56 BSActFace
+36.56 BSActAim 1
+36.58 BSActFace
+36.58 BSActAim 1
+37.08 BSActExpect foe_hurt 1
+37.08 BSActCheck tally
+37.38 BSCombatClear
+37.68 BSActReset
+37.68 BSCombatSpawn cr_furrow_boar 600 0
+38.18 BSActAim
+38.33 BSActAim
+38.33 BSActMark
+38.43 BSActFace
+38.43 BSActAim 1
+38.53 BSActFace
+38.53 BSActAim 1
+38.53 BSAct light
+38.55 BSActFace
+38.55 BSActAim 1
+38.57 BSActFace
+38.57 BSActAim 1
+38.59 BSActFace
+38.59 BSActAim 1
+38.61 BSActFace
+38.61 BSActAim 1
+38.63 BSActFace
+38.63 BSActAim 1
+38.65 BSActFace
+38.65 BSActAim 1
+38.67 BSActFace
+38.67 BSActAim 1
+38.69 BSActFace
+38.69 BSActAim 1
+38.71 BSActFace
+38.71 BSActAim 1
+38.73 BSActFace
+38.73 BSActAim 1
+38.75 BSActFace
+38.75 BSActAim 1
+38.77 BSActFace
+38.77 BSActAim 1
+38.79 BSActFace
+38.79 BSActAim 1
+38.81 BSActFace
+38.81 BSActAim 1
+38.83 BSActFace
+38.83 BSActAim 1
+38.85 BSActFace
+38.85 BSActAim 1
+38.87 BSActFace
+38.87 BSActAim 1
+38.89 BSActFace
+38.89 BSActAim 1
+39.39 BSActExpect foe_hurt 1
+39.39 BSActCheck tally
+39.69 BSCombatClear
+39.99 BSActReset
+39.99 BSCombatSpawn cr_furrow_boar 600 0
+40.49 BSActAim
+40.64 BSActAim
+40.64 BSActMark
+40.74 BSActFace
+40.74 BSActAim 1
+40.84 BSActFace
+40.84 BSActAim 1
+40.84 BSAct light
+40.86 BSActFace
+40.86 BSActAim 1
+40.88 BSActFace
+40.88 BSActAim 1
+40.9 BSActFace
+40.9 BSActAim 1
+40.92 BSActFace
+40.92 BSActAim 1
+40.94 BSActFace
+40.94 BSActAim 1
+40.96 BSActFace
+40.96 BSActAim 1
+40.98 BSActFace
+40.98 BSActAim 1
+41.0 BSActFace
+41.0 BSActAim 1
+41.02 BSActFace
+41.02 BSActAim 1
+41.04 BSActFace
+41.04 BSActAim 1
+41.06 BSActFace
+41.06 BSActAim 1
+41.08 BSActFace
+41.08 BSActAim 1
+41.1 BSActFace
+41.1 BSActAim 1
+41.12 BSActFace
+41.12 BSActAim 1
+41.14 BSActFace
+41.14 BSActAim 1
+41.16 BSActFace
+41.16 BSActAim 1
+41.18 BSActFace
+41.18 BSActAim 1
+41.2 BSActFace
+41.2 BSActAim 1
+41.7 BSActExpect foe_hurt 1
+41.7 BSActCheck tally
+41.8 BSActCheck heads 6
 
 # ---- The bow stays drawn, the arrow on the string, for as long as the button is held
-41.85 BSCombatClear
-42.15 BSActReset
-42.15 BSCombatSpawn cr_furrow_boar 1500 0
-42.65 BSActAim
-42.8 BSActAim
-42.8 BSActMark
-42.9 BSAct draw
-43.25 BSActExpect phase draw
-43.25 BSActCheck pose ShootHeld
-43.25 shot action_04a_nocked
-46.25 BSActExpect phase draw
-46.25 BSActCheck pose ShootHeld
-46.25 BSActExpect swings 0
-46.25 BSActCheck charge 1
-46.25 shot action_04b_still
-46.35 BSActAim
-46.45 BSAct loose
-47.05 BSActExpect swings 1
-47.05 BSActExpect foe_hurt 1
-47.35 BSCombatClear
-47.65 BSActReset
-47.65 BSCombatSpawn cr_furrow_boar 1200 0
-48.15 BSActAim
-48.3 BSActAim
-48.3 BSActMark
-48.4 BSAct draw
-48.45 BSAct loose
-49.25 BSActExpect swings 1
-49.25 BSActExpect foe_hurt 1
+42.1 BSCombatClear
+42.4 BSActReset
+42.4 BSCombatSpawn cr_furrow_boar 1500 0
+42.9 BSActAim
+43.05 BSActAim
+43.05 BSActMark
+43.15 BSAct draw
+43.5 BSActExpect phase draw
+43.5 BSActCheck pose ShootHeld
+43.5 shot action_04a_nocked
+46.5 BSActExpect phase draw
+46.5 BSActCheck pose ShootHeld
+46.5 BSActExpect swings 0
+46.5 BSActCheck charge 1
+46.5 shot action_04b_still
+46.6 BSActAim
+46.7 BSAct loose
+47.3 BSActExpect swings 1
+47.3 BSActExpect foe_hurt 1
+47.6 BSCombatClear
+47.9 BSActReset
+47.9 BSCombatSpawn cr_furrow_boar 1200 0
+48.4 BSActAim
+48.55 BSActAim
+48.55 BSActMark
+48.65 BSAct draw
+48.7 BSAct loose
+49.5 BSActExpect swings 1
+49.5 BSActExpect foe_hurt 1
 
 # ---- Aiming, and a full draw
-49.55 BSCombatClear
-49.85 BSActReset
-49.85 BSCombatSpawn cr_furrow_boar 1500 0
-50.35 BSActAim
-50.5 BSActAim
-50.5 BSActMark
-50.6 BSAct aim
-50.6 BSAct draw
-51.2 BSActAim
-51.8 BSActExpect phase draw
-51.8 shot action_04_draw
-51.8 BSActAim
-51.85 BSAct loose
-52.45 BSActExpect foe_hurt 1
-52.45 BSActExpect stamina_below 90
-52.45 BSAct down
+49.8 BSCombatClear
+50.1 BSActReset
+50.1 BSCombatSpawn cr_furrow_boar 1500 0
+50.6 BSActAim
+50.75 BSActAim
+50.75 BSActMark
+50.85 BSAct aim
+50.85 BSAct draw
+51.45 BSActAim
+52.05 BSActExpect phase draw
+52.05 shot action_04_draw
+52.05 BSActAim
+52.1 BSAct loose
+52.7 BSActExpect foe_hurt 1
+52.7 BSActExpect stamina_below 90
+52.7 BSAct down
 
 # ---- Aimed past him, an arrow misses
-52.75 BSCombatClear
-53.05 BSActReset
-53.05 BSCombatSpawn cr_furrow_boar 1500 0
-53.55 BSActAim
-53.7 BSActAim
-53.7 BSActMark
-53.75 BSActTurn 25
-53.85 BSAct light
-54.55 BSActExpect foe_whole
+53.0 BSCombatClear
+53.3 BSActReset
+53.3 BSCombatSpawn cr_furrow_boar 1500 0
+53.8 BSActAim
+53.95 BSActAim
+53.95 BSActMark
+54.0 BSActTurn 25
+54.1 BSAct light
+54.8 BSActExpect foe_whole
 
 # ---- Sword and Shield: its ten skills
-54.85 BSCombatClear
-61.45 BSWeapon 1 wp_sword_shield
-61.65 BSActSlot 1
-62.65 BSActExpect weapon wp_sword_shield
-62.65 BSMastery 14
-62.65 BSLearn none
-62.65 BSActSkills
-62.65 BSActExpect learned 10
-62.65 BSActExpect points 7
-62.75 BSActCheck on_key sk_stand_fast
-62.75 BSActCheck on_key sk_shield_rush
-62.75 BSActCheck on_key sk_shield_toll
-62.75 BSActCheck on_key wa_shield_slam
-62.75 BSActCheck on_key wa_iron_oath
-62.75 BSActCheck off_key sk_ringing_blow
-62.75 BSActCheck off_key sk_wide_sweep
-62.75 BSActCheck off_key wa_lunging_cut
-62.75 BSActCheck off_key wa_judgement
-62.75 BSActCheck off_key wa_blade_storm
-63.05 BSCombatClear
-63.35 BSActReset
-63.35 BSCombatSpawn cr_furrow_boar 200 0
-63.85 BSActAim
-64.0 BSActAim
-64.0 BSActMark
-64.05 BSActKey 1 sk_stand_fast
-64.05 BSActCheck on_key sk_stand_fast
-64.05 BSAct skill 1
-64.4 BSActExpect cooling sk_stand_fast
-65.7 shot action_05_sword_shield_1
-66.0 BSCombatClear
-66.3 BSActReset
-66.3 BSCombatSpawn cr_furrow_boar 450 0
-66.8 BSActAim
-66.95 BSActAim
-66.95 BSActMark
-67.0 BSActKey 2 sk_shield_rush
-67.0 BSActCheck on_key sk_shield_rush
-67.0 BSAct skill 2
-67.35 BSActExpect cooling sk_shield_rush
-68.65 BSActExpect foe_hurt 1
-68.95 BSCombatClear
-69.25 BSActReset
-69.25 BSCombatSpawn cr_furrow_boar 180 0
-69.75 BSActAim
-69.9 BSActAim
-69.9 BSActMark
-69.95 BSActKey 3 sk_shield_toll
-69.95 BSActCheck on_key sk_shield_toll
-69.95 BSAct skill 3
-70.3 BSActExpect cooling sk_shield_toll
-71.6 BSActExpect foe_hurt 1
-71.9 BSCombatClear
-72.2 BSActReset
-72.2 BSCombatSpawn cr_furrow_boar 180 0
-72.7 BSActAim
-72.85 BSActAim
-72.85 BSActMark
-72.9 BSActKey 4 wa_shield_slam
-72.9 BSActCheck on_key wa_shield_slam
-72.9 BSAct skill 4
-73.25 BSActExpect cooling wa_shield_slam
-74.55 BSActExpect foe_hurt 1
-74.55 shot action_06_sword_shield_4
-74.85 BSCombatClear
-75.15 BSActReset
-75.15 BSCombatSpawn cr_furrow_boar 200 0
-75.65 BSActAim
-75.8 BSActAim
-75.8 BSActMark
-75.85 BSActKey 5 wa_iron_oath
-75.85 BSActCheck on_key wa_iron_oath
-75.85 BSAct skill 5
-76.2 BSActExpect cooling wa_iron_oath
-77.8 BSCombatClear
-78.1 BSActReset
-78.1 BSCombatSpawn cr_furrow_boar 180 0
-78.6 BSActAim
-78.75 BSActAim
-78.75 BSActMark
-78.8 BSActKey 1 sk_ringing_blow
-78.8 BSActCheck on_key sk_ringing_blow
-78.8 BSAct skill 1
-79.15 BSActExpect cooling sk_ringing_blow
-80.45 BSActExpect foe_hurt 1
-80.75 BSCombatClear
-81.05 BSActReset
-81.05 BSCombatSpawn cr_furrow_boar 180 0
-81.55 BSActAim
-81.7 BSActAim
-81.7 BSActMark
-81.75 BSActKey 2 sk_wide_sweep
-81.75 BSActCheck on_key sk_wide_sweep
-81.75 BSAct skill 2
-82.1 BSActExpect cooling sk_wide_sweep
-83.4 BSActExpect foe_hurt 1
-83.4 shot action_07_sword_shield_7
-83.7 BSCombatClear
-84.0 BSActReset
-84.0 BSCombatSpawn cr_furrow_boar 250 0
-84.5 BSActAim
-84.65 BSActAim
-84.65 BSActMark
-84.7 BSActKey 3 wa_lunging_cut
-84.7 BSActCheck on_key wa_lunging_cut
-84.7 BSAct skill 3
-85.05 BSActExpect cooling wa_lunging_cut
-86.35 BSActExpect foe_hurt 1
-86.65 BSCombatClear
-86.95 BSActReset
-86.95 BSCombatSpawn cr_furrow_boar 180 0
-87.45 BSActAim
-87.6 BSActAim
-87.6 BSActMark
-87.65 BSActKey 4 wa_judgement
-87.65 BSActCheck on_key wa_judgement
-87.65 BSAct skill 4
-88.0 BSActExpect cooling wa_judgement
-89.3 BSActExpect foe_hurt 1
-89.6 BSCombatClear
-89.9 BSActReset
-89.9 BSCombatSpawn cr_furrow_boar 180 0
-90.4 BSActAim
-90.55 BSActAim
-90.55 BSActMark
-90.6 BSActKey 5 wa_blade_storm
-90.6 BSActCheck on_key wa_blade_storm
-90.6 BSAct skill 5
-90.95 BSActExpect cooling wa_blade_storm
-93.35 BSActExpect foe_hurt 1
+55.1 BSCombatClear
+61.7 BSWeapon 1 wp_sword_shield
+61.9 BSActSlot 1
+62.9 BSActExpect weapon wp_sword_shield
+62.9 BSMastery 14
+62.9 BSLearn none
+62.9 BSActSkills
+62.9 BSActExpect learned 10
+62.9 BSActExpect points 7
+63.0 BSActCheck on_key sk_stand_fast
+63.0 BSActCheck on_key sk_shield_rush
+63.0 BSActCheck on_key sk_shield_toll
+63.0 BSActCheck on_key wa_shield_slam
+63.0 BSActCheck on_key wa_iron_oath
+63.0 BSActCheck off_key sk_ringing_blow
+63.0 BSActCheck off_key sk_wide_sweep
+63.0 BSActCheck off_key wa_lunging_cut
+63.0 BSActCheck off_key wa_judgement
+63.0 BSActCheck off_key wa_blade_storm
+63.3 BSCombatClear
+63.6 BSActReset
+63.6 BSCombatSpawn cr_furrow_boar 200 0
+64.1 BSActAim
+64.25 BSActAim
+64.25 BSActMark
+64.3 BSActKey 1 sk_stand_fast
+64.3 BSActCheck on_key sk_stand_fast
+64.3 BSAct skill 1
+64.65 BSActExpect cooling sk_stand_fast
+65.95 shot action_05_sword_shield_1
+66.25 BSCombatClear
+66.55 BSActReset
+66.55 BSCombatSpawn cr_furrow_boar 450 0
+67.05 BSActAim
+67.2 BSActAim
+67.2 BSActMark
+67.25 BSActKey 2 sk_shield_rush
+67.25 BSActCheck on_key sk_shield_rush
+67.25 BSAct skill 2
+67.6 BSActExpect cooling sk_shield_rush
+68.9 BSActExpect foe_hurt 1
+69.2 BSCombatClear
+69.5 BSActReset
+69.5 BSCombatSpawn cr_furrow_boar 180 0
+70.0 BSActAim
+70.15 BSActAim
+70.15 BSActMark
+70.2 BSActKey 3 sk_shield_toll
+70.2 BSActCheck on_key sk_shield_toll
+70.2 BSAct skill 3
+70.55 BSActExpect cooling sk_shield_toll
+71.85 BSActExpect foe_hurt 1
+72.15 BSCombatClear
+72.45 BSActReset
+72.45 BSCombatSpawn cr_furrow_boar 180 0
+72.95 BSActAim
+73.1 BSActAim
+73.1 BSActMark
+73.15 BSActKey 4 wa_shield_slam
+73.15 BSActCheck on_key wa_shield_slam
+73.15 BSAct skill 4
+73.5 BSActExpect cooling wa_shield_slam
+74.8 BSActExpect foe_hurt 1
+74.8 shot action_06_sword_shield_4
+75.1 BSCombatClear
+75.4 BSActReset
+75.4 BSCombatSpawn cr_furrow_boar 200 0
+75.9 BSActAim
+76.05 BSActAim
+76.05 BSActMark
+76.1 BSActKey 5 wa_iron_oath
+76.1 BSActCheck on_key wa_iron_oath
+76.1 BSAct skill 5
+76.45 BSActExpect cooling wa_iron_oath
+78.05 BSCombatClear
+78.35 BSActReset
+78.35 BSCombatSpawn cr_furrow_boar 180 0
+78.85 BSActAim
+79.0 BSActAim
+79.0 BSActMark
+79.05 BSActKey 1 sk_ringing_blow
+79.05 BSActCheck on_key sk_ringing_blow
+79.05 BSAct skill 1
+79.4 BSActExpect cooling sk_ringing_blow
+80.7 BSActExpect foe_hurt 1
+81.0 BSCombatClear
+81.3 BSActReset
+81.3 BSCombatSpawn cr_furrow_boar 180 0
+81.8 BSActAim
+81.95 BSActAim
+81.95 BSActMark
+82.0 BSActKey 2 sk_wide_sweep
+82.0 BSActCheck on_key sk_wide_sweep
+82.0 BSAct skill 2
+82.35 BSActExpect cooling sk_wide_sweep
+83.65 BSActExpect foe_hurt 1
+83.65 shot action_07_sword_shield_7
+83.95 BSCombatClear
+84.25 BSActReset
+84.25 BSCombatSpawn cr_furrow_boar 250 0
+84.75 BSActAim
+84.9 BSActAim
+84.9 BSActMark
+84.95 BSActKey 3 wa_lunging_cut
+84.95 BSActCheck on_key wa_lunging_cut
+84.95 BSAct skill 3
+85.3 BSActExpect cooling wa_lunging_cut
+86.6 BSActExpect foe_hurt 1
+86.9 BSCombatClear
+87.2 BSActReset
+87.2 BSCombatSpawn cr_furrow_boar 180 0
+87.7 BSActAim
+87.85 BSActAim
+87.85 BSActMark
+87.9 BSActKey 4 wa_judgement
+87.9 BSActCheck on_key wa_judgement
+87.9 BSAct skill 4
+88.25 BSActExpect cooling wa_judgement
+89.55 BSActExpect foe_hurt 1
+89.85 BSCombatClear
+90.15 BSActReset
+90.15 BSCombatSpawn cr_furrow_boar 180 0
+90.65 BSActAim
+90.8 BSActAim
+90.8 BSActMark
+90.85 BSActKey 5 wa_blade_storm
+90.85 BSActCheck on_key wa_blade_storm
+90.85 BSAct skill 5
+91.2 BSActExpect cooling wa_blade_storm
+93.6 BSActExpect foe_hurt 1
 
 # ---- Longbow: its ten skills
-93.65 BSCombatClear
-100.25 BSWeapon 1 wp_bow
-100.45 BSActSlot 1
-101.45 BSActExpect weapon wp_bow
-101.45 BSMastery 14
-101.45 BSLearn none
-101.45 BSActSkills
-101.45 BSActExpect learned 10
-101.45 BSActExpect points 7
-101.55 BSActCheck on_key sk_drawn_shot
-101.55 BSActCheck on_key sk_anchor_shot
-101.55 BSActCheck on_key sk_high_volley
-101.55 BSActCheck on_key wa_barbed_arrow
-101.55 BSActCheck on_key wa_bursting_arrow
-101.55 BSActCheck off_key sk_splitting_volley
-101.55 BSActCheck off_key sk_leap_back
-101.55 BSActCheck off_key wa_twin_arrows
-101.55 BSActCheck off_key wa_hunters_breath
-101.55 BSActCheck off_key wa_skewering_arrow
-101.85 BSCombatClear
-102.15 BSActReset
-102.15 BSCombatSpawn cr_furrow_boar 1200 0
-102.65 BSActAim
-102.8 BSActAim
-102.8 BSActMark
-102.85 BSActKey 1 sk_drawn_shot
-102.85 BSActCheck on_key sk_drawn_shot
-102.85 BSAct skill 1
-103.2 BSActExpect cooling sk_drawn_shot
-104.5 BSActExpect foe_hurt 1
-104.5 shot action_08_bow_1
-104.8 BSCombatClear
-105.1 BSActReset
-105.1 BSCombatSpawn cr_furrow_boar 1200 0
-105.6 BSActAim
-105.75 BSActAim
-105.75 BSActMark
-105.8 BSActKey 2 sk_anchor_shot
-105.8 BSActCheck on_key sk_anchor_shot
-105.8 BSAct skill 2
-106.15 BSActExpect cooling sk_anchor_shot
-107.45 BSActExpect foe_hurt 1
-107.75 BSCombatClear
-108.05 BSActReset
-108.05 BSCombatSpawn cr_furrow_boar 900 0
-108.55 BSActAim
-108.7 BSActAim
-108.7 BSActMark
-108.75 BSActKey 3 sk_high_volley
-108.75 BSActCheck on_key sk_high_volley
-108.75 BSAct skill 3
-109.1 BSActExpect cooling sk_high_volley
-111.5 BSActExpect foe_hurt 1
-111.8 BSCombatClear
-112.1 BSActReset
-112.1 BSCombatSpawn cr_furrow_boar 1200 0
-112.6 BSActAim
-112.75 BSActAim
-112.75 BSActMark
-112.8 BSActKey 4 wa_barbed_arrow
-112.8 BSActCheck on_key wa_barbed_arrow
-112.8 BSAct skill 4
-113.15 BSActExpect cooling wa_barbed_arrow
-114.45 BSActExpect foe_hurt 1
-114.45 shot action_09_bow_4
-114.75 BSCombatClear
-115.05 BSActReset
-115.05 BSCombatSpawn cr_furrow_boar 1200 0
-115.55 BSActAim
-115.7 BSActAim
-115.7 BSActMark
-115.75 BSActKey 5 wa_bursting_arrow
-115.75 BSActCheck on_key wa_bursting_arrow
-115.75 BSAct skill 5
-116.1 BSActExpect cooling wa_bursting_arrow
-117.4 BSActExpect foe_hurt 1
-117.7 BSCombatClear
-118.0 BSActReset
-118.0 BSCombatSpawn cr_furrow_boar 700 0
-118.5 BSActAim
-118.65 BSActAim
-118.65 BSActMark
-118.7 BSActKey 1 sk_splitting_volley
-118.7 BSActCheck on_key sk_splitting_volley
-118.7 BSAct skill 1
-119.05 BSActExpect cooling sk_splitting_volley
-120.35 BSActExpect foe_hurt 1
-120.65 BSCombatClear
-120.95 BSActReset
-120.95 BSCombatSpawn cr_furrow_boar 200 0
-121.45 BSActAim
-121.6 BSActAim
-121.6 BSActMark
-121.65 BSActKey 2 sk_leap_back
-121.65 BSActCheck on_key sk_leap_back
-121.65 BSAct skill 2
-122.0 BSActExpect cooling sk_leap_back
-123.3 shot action_10_bow_7
-123.6 BSCombatClear
-123.9 BSActReset
-123.9 BSCombatSpawn cr_furrow_boar 700 0
-124.4 BSActAim
-124.55 BSActAim
-124.55 BSActMark
-124.6 BSActKey 3 wa_twin_arrows
-124.6 BSActCheck on_key wa_twin_arrows
-124.6 BSAct skill 3
-124.95 BSActExpect cooling wa_twin_arrows
-126.25 BSActExpect foe_hurt 1
-126.55 BSCombatClear
-126.85 BSActReset
-126.85 BSCombatSpawn cr_furrow_boar 200 0
-127.35 BSActAim
-127.5 BSActAim
-127.5 BSActMark
-127.55 BSActKey 4 wa_hunters_breath
-127.55 BSActCheck on_key wa_hunters_breath
-127.55 BSAct skill 4
-127.9 BSActExpect cooling wa_hunters_breath
-129.5 BSCombatClear
-129.8 BSActReset
-129.8 BSCombatSpawn cr_furrow_boar 500 0
-130.3 BSActAim
-130.45 BSActAim
-130.45 BSActMark
-130.5 BSActKey 5 wa_skewering_arrow
-130.5 BSActCheck on_key wa_skewering_arrow
-130.5 BSAct skill 5
-130.85 BSActExpect cooling wa_skewering_arrow
-132.15 BSActExpect foe_hurt 1
+93.9 BSCombatClear
+100.5 BSWeapon 1 wp_bow
+100.7 BSActSlot 1
+101.7 BSActExpect weapon wp_bow
+101.7 BSMastery 14
+101.7 BSLearn none
+101.7 BSActSkills
+101.7 BSActExpect learned 10
+101.7 BSActExpect points 7
+101.8 BSActCheck on_key sk_drawn_shot
+101.8 BSActCheck on_key sk_anchor_shot
+101.8 BSActCheck on_key sk_high_volley
+101.8 BSActCheck on_key wa_barbed_arrow
+101.8 BSActCheck on_key wa_bursting_arrow
+101.8 BSActCheck off_key sk_splitting_volley
+101.8 BSActCheck off_key sk_leap_back
+101.8 BSActCheck off_key wa_twin_arrows
+101.8 BSActCheck off_key wa_hunters_breath
+101.8 BSActCheck off_key wa_skewering_arrow
+102.1 BSCombatClear
+102.4 BSActReset
+102.4 BSCombatSpawn cr_furrow_boar 1200 0
+102.9 BSActAim
+103.05 BSActAim
+103.05 BSActMark
+103.1 BSActKey 1 sk_drawn_shot
+103.1 BSActCheck on_key sk_drawn_shot
+103.1 BSAct skill 1
+103.45 BSActExpect cooling sk_drawn_shot
+104.75 BSActExpect foe_hurt 1
+104.75 shot action_08_bow_1
+105.05 BSCombatClear
+105.35 BSActReset
+105.35 BSCombatSpawn cr_furrow_boar 1200 0
+105.85 BSActAim
+106.0 BSActAim
+106.0 BSActMark
+106.05 BSActKey 2 sk_anchor_shot
+106.05 BSActCheck on_key sk_anchor_shot
+106.05 BSAct skill 2
+106.4 BSActExpect cooling sk_anchor_shot
+107.7 BSActExpect foe_hurt 1
+108.0 BSCombatClear
+108.3 BSActReset
+108.3 BSCombatSpawn cr_furrow_boar 900 0
+108.8 BSActAim
+108.95 BSActAim
+108.95 BSActMark
+109.0 BSActKey 3 sk_high_volley
+109.0 BSActCheck on_key sk_high_volley
+109.0 BSAct skill 3
+109.35 BSActExpect cooling sk_high_volley
+111.75 BSActExpect foe_hurt 1
+112.05 BSCombatClear
+112.35 BSActReset
+112.35 BSCombatSpawn cr_furrow_boar 1200 0
+112.85 BSActAim
+113.0 BSActAim
+113.0 BSActMark
+113.05 BSActKey 4 wa_barbed_arrow
+113.05 BSActCheck on_key wa_barbed_arrow
+113.05 BSAct skill 4
+113.4 BSActExpect cooling wa_barbed_arrow
+114.7 BSActExpect foe_hurt 1
+114.7 shot action_09_bow_4
+115.0 BSCombatClear
+115.3 BSActReset
+115.3 BSCombatSpawn cr_furrow_boar 1200 0
+115.8 BSActAim
+115.95 BSActAim
+115.95 BSActMark
+116.0 BSActKey 5 wa_bursting_arrow
+116.0 BSActCheck on_key wa_bursting_arrow
+116.0 BSAct skill 5
+116.35 BSActExpect cooling wa_bursting_arrow
+117.65 BSActExpect foe_hurt 1
+117.95 BSCombatClear
+118.25 BSActReset
+118.25 BSCombatSpawn cr_furrow_boar 700 0
+118.75 BSActAim
+118.9 BSActAim
+118.9 BSActMark
+118.95 BSActKey 1 sk_splitting_volley
+118.95 BSActCheck on_key sk_splitting_volley
+118.95 BSAct skill 1
+119.3 BSActExpect cooling sk_splitting_volley
+120.6 BSActExpect foe_hurt 1
+120.9 BSCombatClear
+121.2 BSActReset
+121.2 BSCombatSpawn cr_furrow_boar 200 0
+121.7 BSActAim
+121.85 BSActAim
+121.85 BSActMark
+121.9 BSActKey 2 sk_leap_back
+121.9 BSActCheck on_key sk_leap_back
+121.9 BSAct skill 2
+122.25 BSActExpect cooling sk_leap_back
+123.55 shot action_10_bow_7
+123.85 BSCombatClear
+124.15 BSActReset
+124.15 BSCombatSpawn cr_furrow_boar 700 0
+124.65 BSActAim
+124.8 BSActAim
+124.8 BSActMark
+124.85 BSActKey 3 wa_twin_arrows
+124.85 BSActCheck on_key wa_twin_arrows
+124.85 BSAct skill 3
+125.2 BSActExpect cooling wa_twin_arrows
+126.5 BSActExpect foe_hurt 1
+126.8 BSCombatClear
+127.1 BSActReset
+127.1 BSCombatSpawn cr_furrow_boar 200 0
+127.6 BSActAim
+127.75 BSActAim
+127.75 BSActMark
+127.8 BSActKey 4 wa_hunters_breath
+127.8 BSActCheck on_key wa_hunters_breath
+127.8 BSAct skill 4
+128.15 BSActExpect cooling wa_hunters_breath
+129.75 BSCombatClear
+130.05 BSActReset
+130.05 BSCombatSpawn cr_furrow_boar 500 0
+130.55 BSActAim
+130.7 BSActAim
+130.7 BSActMark
+130.75 BSActKey 5 wa_skewering_arrow
+130.75 BSActCheck on_key wa_skewering_arrow
+130.75 BSAct skill 5
+131.1 BSActExpect cooling wa_skewering_arrow
+132.4 BSActExpect foe_hurt 1
 
 # ---- Rune Staff: its ten skills
-132.45 BSCombatClear
-139.05 BSWeapon 1 wp_rune_staff
-139.25 BSActSlot 1
-140.25 BSActExpect weapon wp_rune_staff
-140.25 BSMastery 14
-140.25 BSLearn none
-140.25 BSActSkills
-140.25 BSActExpect learned 10
-140.25 BSActExpect points 7
-140.35 BSActCheck on_key sk_falling_shard
-140.35 BSActCheck on_key sk_shard_lance
-140.35 BSActCheck on_key sk_rune_ring
-140.35 BSActCheck on_key wa_shardfall
-140.35 BSActCheck on_key wa_rune_barrage
-140.35 BSActCheck off_key sk_stonehold
-140.35 BSActCheck off_key sk_rune_step
-140.35 BSActCheck off_key wa_rune_shell
-140.35 BSActCheck off_key wa_heavy_air
-140.35 BSActCheck off_key wa_stone_pulse
-140.65 BSCombatClear
-140.95 BSActReset
-140.95 BSCombatSpawn cr_furrow_boar 900 0
-141.45 BSActAim
-141.6 BSActAim
-141.6 BSActMark
-141.65 BSActKey 1 sk_falling_shard
-141.65 BSActCheck on_key sk_falling_shard
-141.65 BSAct skill 1
-142.0 BSActExpect cooling sk_falling_shard
-143.3 BSActExpect foe_hurt 1
-143.3 shot action_11_rune_staff_1
-143.6 BSCombatClear
-143.9 BSActReset
-143.9 BSCombatSpawn cr_furrow_boar 500 0
-144.4 BSActAim
-144.55 BSActAim
-144.55 BSActMark
-144.6 BSActKey 2 sk_shard_lance
-144.6 BSActCheck on_key sk_shard_lance
-144.6 BSAct skill 2
-144.95 BSActExpect cooling sk_shard_lance
-146.25 BSActExpect foe_hurt 1
-146.55 BSCombatClear
-146.85 BSActReset
-146.85 BSCombatSpawn cr_furrow_boar 180 0
-147.35 BSActAim
-147.5 BSActAim
-147.5 BSActMark
-147.55 BSActKey 3 sk_rune_ring
-147.55 BSActCheck on_key sk_rune_ring
-147.55 BSAct skill 3
-147.9 BSActExpect cooling sk_rune_ring
-149.2 BSActExpect foe_hurt 1
-149.5 BSCombatClear
-149.8 BSActReset
-149.8 BSCombatSpawn cr_furrow_boar 900 0
-150.3 BSActAim
-150.45 BSActAim
-150.45 BSActMark
-150.5 BSActKey 4 wa_shardfall
-150.5 BSActCheck on_key wa_shardfall
-150.5 BSAct skill 4
-150.85 BSActExpect cooling wa_shardfall
-153.25 BSActExpect foe_hurt 1
-153.25 shot action_12_rune_staff_4
-153.55 BSCombatClear
-153.85 BSActReset
-153.85 BSCombatSpawn cr_furrow_boar 700 0
-154.35 BSActAim
-154.5 BSActAim
-154.5 BSActMark
-154.55 BSActKey 5 wa_rune_barrage
-154.55 BSActCheck on_key wa_rune_barrage
-154.55 BSAct skill 5
-154.9 BSActExpect cooling wa_rune_barrage
-156.2 BSActExpect foe_hurt 1
-156.5 BSCombatClear
-156.8 BSActReset
-156.8 BSCombatSpawn cr_furrow_boar 900 0
-157.3 BSActAim
-157.45 BSActAim
-157.45 BSActMark
-157.5 BSActKey 1 sk_stonehold
-157.5 BSActCheck on_key sk_stonehold
-157.5 BSAct skill 1
-157.85 BSActExpect cooling sk_stonehold
-158.55 BSActCheck held
-159.45 BSCombatClear
-159.75 BSActReset
-159.75 BSCombatSpawn cr_furrow_boar 200 0
-160.25 BSActAim
-160.4 BSActAim
-160.4 BSActMark
-160.45 BSActKey 2 sk_rune_step
-160.45 BSActCheck on_key sk_rune_step
-160.45 BSAct skill 2
-160.8 BSActExpect cooling sk_rune_step
-162.1 shot action_13_rune_staff_7
-162.4 BSCombatClear
-162.7 BSActReset
-162.7 BSCombatSpawn cr_furrow_boar 200 0
-163.2 BSActAim
-163.35 BSActAim
-163.35 BSActMark
-163.4 BSActKey 3 wa_rune_shell
-163.4 BSActCheck on_key wa_rune_shell
-163.4 BSAct skill 3
-163.75 BSActExpect cooling wa_rune_shell
-165.35 BSCombatClear
-165.65 BSActReset
-165.65 BSCombatSpawn cr_furrow_boar 900 0
-166.15 BSActAim
-166.3 BSActAim
-166.3 BSActMark
-166.35 BSActKey 4 wa_heavy_air
-166.35 BSActCheck on_key wa_heavy_air
-166.35 BSAct skill 4
-166.7 BSActExpect cooling wa_heavy_air
-169.4 BSCombatClear
-169.7 BSActReset
-169.7 BSCombatSpawn cr_furrow_boar 900 0
-170.2 BSActAim
-170.35 BSActAim
-170.35 BSActMark
-170.4 BSActKey 5 wa_stone_pulse
-170.4 BSActCheck on_key wa_stone_pulse
-170.4 BSAct skill 5
-170.75 BSActExpect cooling wa_stone_pulse
-172.05 BSActExpect foe_hurt 1
+132.7 BSCombatClear
+139.3 BSWeapon 1 wp_rune_staff
+139.5 BSActSlot 1
+140.5 BSActExpect weapon wp_rune_staff
+140.5 BSMastery 14
+140.5 BSLearn none
+140.5 BSActSkills
+140.5 BSActExpect learned 10
+140.5 BSActExpect points 7
+140.6 BSActCheck on_key sk_falling_shard
+140.6 BSActCheck on_key sk_shard_lance
+140.6 BSActCheck on_key sk_rune_ring
+140.6 BSActCheck on_key wa_shardfall
+140.6 BSActCheck on_key wa_rune_barrage
+140.6 BSActCheck off_key sk_stonehold
+140.6 BSActCheck off_key sk_rune_step
+140.6 BSActCheck off_key wa_rune_shell
+140.6 BSActCheck off_key wa_heavy_air
+140.6 BSActCheck off_key wa_stone_pulse
+140.9 BSCombatClear
+141.2 BSActReset
+141.2 BSCombatSpawn cr_furrow_boar 900 0
+141.7 BSActAim
+141.85 BSActAim
+141.85 BSActMark
+141.9 BSActKey 1 sk_falling_shard
+141.9 BSActCheck on_key sk_falling_shard
+141.9 BSAct skill 1
+142.25 BSActExpect cooling sk_falling_shard
+143.55 BSActExpect foe_hurt 1
+143.55 shot action_11_rune_staff_1
+143.85 BSCombatClear
+144.15 BSActReset
+144.15 BSCombatSpawn cr_furrow_boar 500 0
+144.65 BSActAim
+144.8 BSActAim
+144.8 BSActMark
+144.85 BSActKey 2 sk_shard_lance
+144.85 BSActCheck on_key sk_shard_lance
+144.85 BSAct skill 2
+145.2 BSActExpect cooling sk_shard_lance
+146.5 BSActExpect foe_hurt 1
+146.8 BSCombatClear
+147.1 BSActReset
+147.1 BSCombatSpawn cr_furrow_boar 180 0
+147.6 BSActAim
+147.75 BSActAim
+147.75 BSActMark
+147.8 BSActKey 3 sk_rune_ring
+147.8 BSActCheck on_key sk_rune_ring
+147.8 BSAct skill 3
+148.15 BSActExpect cooling sk_rune_ring
+149.45 BSActExpect foe_hurt 1
+149.75 BSCombatClear
+150.05 BSActReset
+150.05 BSCombatSpawn cr_furrow_boar 900 0
+150.55 BSActAim
+150.7 BSActAim
+150.7 BSActMark
+150.75 BSActKey 4 wa_shardfall
+150.75 BSActCheck on_key wa_shardfall
+150.75 BSAct skill 4
+151.1 BSActExpect cooling wa_shardfall
+153.5 BSActExpect foe_hurt 1
+153.5 shot action_12_rune_staff_4
+153.8 BSCombatClear
+154.1 BSActReset
+154.1 BSCombatSpawn cr_furrow_boar 700 0
+154.6 BSActAim
+154.75 BSActAim
+154.75 BSActMark
+154.8 BSActKey 5 wa_rune_barrage
+154.8 BSActCheck on_key wa_rune_barrage
+154.8 BSAct skill 5
+155.15 BSActExpect cooling wa_rune_barrage
+156.45 BSActExpect foe_hurt 1
+156.75 BSCombatClear
+157.05 BSActReset
+157.05 BSCombatSpawn cr_furrow_boar 900 0
+157.55 BSActAim
+157.7 BSActAim
+157.7 BSActMark
+157.75 BSActKey 1 sk_stonehold
+157.75 BSActCheck on_key sk_stonehold
+157.75 BSAct skill 1
+158.1 BSActExpect cooling sk_stonehold
+158.8 BSActCheck held
+159.7 BSCombatClear
+160.0 BSActReset
+160.0 BSCombatSpawn cr_furrow_boar 200 0
+160.5 BSActAim
+160.65 BSActAim
+160.65 BSActMark
+160.7 BSActKey 2 sk_rune_step
+160.7 BSActCheck on_key sk_rune_step
+160.7 BSAct skill 2
+161.05 BSActExpect cooling sk_rune_step
+162.35 shot action_13_rune_staff_7
+162.65 BSCombatClear
+162.95 BSActReset
+162.95 BSCombatSpawn cr_furrow_boar 200 0
+163.45 BSActAim
+163.6 BSActAim
+163.6 BSActMark
+163.65 BSActKey 3 wa_rune_shell
+163.65 BSActCheck on_key wa_rune_shell
+163.65 BSAct skill 3
+164.0 BSActExpect cooling wa_rune_shell
+165.6 BSCombatClear
+165.9 BSActReset
+165.9 BSCombatSpawn cr_furrow_boar 900 0
+166.4 BSActAim
+166.55 BSActAim
+166.55 BSActMark
+166.6 BSActKey 4 wa_heavy_air
+166.6 BSActCheck on_key wa_heavy_air
+166.6 BSAct skill 4
+166.95 BSActExpect cooling wa_heavy_air
+169.65 BSCombatClear
+169.95 BSActReset
+169.95 BSCombatSpawn cr_furrow_boar 900 0
+170.45 BSActAim
+170.6 BSActAim
+170.6 BSActMark
+170.65 BSActKey 5 wa_stone_pulse
+170.65 BSActCheck on_key wa_stone_pulse
+170.65 BSAct skill 5
+171.0 BSActExpect cooling wa_stone_pulse
+172.3 BSActExpect foe_hurt 1
 
 # ---- Light Crook: its ten skills
-172.35 BSCombatClear
-178.95 BSWeapon 1 wp_light_crook
-179.15 BSActSlot 1
-180.15 BSActExpect weapon wp_light_crook
-180.15 BSMastery 14
-180.15 BSLearn none
-180.15 BSActSkills
-180.15 BSActExpect learned 10
-180.15 BSActExpect points 7
-180.25 BSActCheck on_key sk_mending_light
-180.25 BSActCheck on_key sk_glimmer
-180.25 BSActCheck on_key sk_warding_glow
-180.25 BSActCheck on_key wa_renewing_pool
-180.25 BSActCheck on_key wa_last_light
-180.25 BSActCheck off_key sk_quiet_ground
-180.25 BSActCheck off_key sk_first_light
-180.25 BSActCheck off_key wa_sunlance
-180.25 BSActCheck off_key wa_blinding_flash
-180.25 BSActCheck off_key wa_scattered_sparks
-180.55 BSCombatClear
-180.85 BSActReset
-180.85 BSCombatSpawn cr_furrow_boar 200 0
-181.35 BSActAim
-181.5 BSActAim
-181.5 BSActMark
-181.55 BSActKey 1 sk_mending_light
-181.55 BSActCheck on_key sk_mending_light
-181.55 BSAct skill 1
-183.15 BSActExpect cooling sk_mending_light
-184.45 shot action_14_light_crook_1
-184.75 BSCombatClear
-185.05 BSActReset
-185.05 BSCombatSpawn cr_furrow_boar 200 0
-185.55 BSActAim
-185.7 BSActAim
-185.7 BSActMark
-185.75 BSActKey 2 sk_glimmer
-185.75 BSActCheck on_key sk_glimmer
-185.75 BSAct skill 2
-186.1 BSActExpect cooling sk_glimmer
-187.7 BSCombatClear
-188.0 BSActReset
-188.0 BSCombatSpawn cr_furrow_boar 200 0
-188.5 BSActAim
-188.65 BSActAim
-188.65 BSActMark
-188.7 BSActKey 3 sk_warding_glow
-188.7 BSActCheck on_key sk_warding_glow
-188.7 BSAct skill 3
-189.05 BSActExpect cooling sk_warding_glow
-190.65 BSCombatClear
-190.95 BSActReset
-190.95 BSCombatSpawn cr_furrow_boar 900 0
-191.45 BSActAim
-191.6 BSActAim
-191.6 BSActMark
-191.65 BSActKey 4 wa_renewing_pool
-191.65 BSActCheck on_key wa_renewing_pool
-191.65 BSAct skill 4
-192.0 BSActExpect cooling wa_renewing_pool
-194.4 shot action_15_light_crook_4
-194.7 BSCombatClear
-195.0 BSActReset
-195.0 BSCombatSpawn cr_furrow_boar 200 0
-195.5 BSActAim
-195.65 BSActAim
-195.65 BSActMark
-195.7 BSActKey 5 wa_last_light
-195.7 BSActCheck on_key wa_last_light
-195.7 BSAct skill 5
-196.05 BSActExpect cooling wa_last_light
-197.65 BSCombatClear
-197.95 BSActReset
-197.95 BSCombatSpawn cr_furrow_boar 900 0
-198.45 BSActAim
-198.6 BSActAim
-198.6 BSActMark
-198.65 BSActKey 1 sk_quiet_ground
-198.65 BSActCheck on_key sk_quiet_ground
-198.65 BSAct skill 1
-199.0 BSActExpect cooling sk_quiet_ground
-201.7 BSCombatClear
-202.0 BSActReset
-202.0 BSCombatSpawn cr_furrow_boar 180 0
-202.5 BSActAim
-202.65 BSActAim
-202.65 BSActMark
-202.7 BSActKey 2 sk_first_light
-202.7 BSActCheck on_key sk_first_light
-202.7 BSAct skill 2
-203.05 BSActExpect cooling sk_first_light
-204.35 shot action_16_light_crook_7
-204.65 BSCombatClear
-204.95 BSActReset
-204.95 BSCombatSpawn cr_furrow_boar 500 0
-205.45 BSActAim
-205.6 BSActAim
-205.6 BSActMark
-205.65 BSActKey 3 wa_sunlance
-205.65 BSActCheck on_key wa_sunlance
-205.65 BSAct skill 3
-206.0 BSActExpect cooling wa_sunlance
-207.3 BSActExpect foe_hurt 1
-207.6 BSCombatClear
-207.9 BSActReset
-207.9 BSCombatSpawn cr_furrow_boar 900 0
-208.4 BSActAim
-208.55 BSActAim
-208.55 BSActMark
-208.6 BSActKey 4 wa_blinding_flash
-208.6 BSActCheck on_key wa_blinding_flash
-208.6 BSAct skill 4
-208.95 BSActExpect cooling wa_blinding_flash
-210.25 BSActExpect foe_hurt 1
-210.55 BSCombatClear
-210.85 BSActReset
-210.85 BSCombatSpawn cr_furrow_boar 700 0
-211.35 BSActAim
-211.5 BSActAim
-211.5 BSActMark
-211.55 BSActKey 5 wa_scattered_sparks
-211.55 BSActCheck on_key wa_scattered_sparks
-211.55 BSAct skill 5
-211.9 BSActExpect cooling wa_scattered_sparks
-213.2 BSActExpect foe_hurt 1
+172.6 BSCombatClear
+179.2 BSWeapon 1 wp_light_crook
+179.4 BSActSlot 1
+180.4 BSActExpect weapon wp_light_crook
+180.4 BSMastery 14
+180.4 BSLearn none
+180.4 BSActSkills
+180.4 BSActExpect learned 10
+180.4 BSActExpect points 7
+180.5 BSActCheck on_key sk_mending_light
+180.5 BSActCheck on_key sk_glimmer
+180.5 BSActCheck on_key sk_warding_glow
+180.5 BSActCheck on_key wa_renewing_pool
+180.5 BSActCheck on_key wa_last_light
+180.5 BSActCheck off_key sk_quiet_ground
+180.5 BSActCheck off_key sk_first_light
+180.5 BSActCheck off_key wa_sunlance
+180.5 BSActCheck off_key wa_blinding_flash
+180.5 BSActCheck off_key wa_scattered_sparks
+180.8 BSCombatClear
+181.1 BSActReset
+181.1 BSCombatSpawn cr_furrow_boar 200 0
+181.6 BSActAim
+181.75 BSActAim
+181.75 BSActMark
+181.8 BSActKey 1 sk_mending_light
+181.8 BSActCheck on_key sk_mending_light
+181.8 BSAct skill 1
+183.4 BSActExpect cooling sk_mending_light
+184.7 shot action_14_light_crook_1
+185.0 BSCombatClear
+185.3 BSActReset
+185.3 BSCombatSpawn cr_furrow_boar 200 0
+185.8 BSActAim
+185.95 BSActAim
+185.95 BSActMark
+186.0 BSActKey 2 sk_glimmer
+186.0 BSActCheck on_key sk_glimmer
+186.0 BSAct skill 2
+186.35 BSActExpect cooling sk_glimmer
+187.95 BSCombatClear
+188.25 BSActReset
+188.25 BSCombatSpawn cr_furrow_boar 200 0
+188.75 BSActAim
+188.9 BSActAim
+188.9 BSActMark
+188.95 BSActKey 3 sk_warding_glow
+188.95 BSActCheck on_key sk_warding_glow
+188.95 BSAct skill 3
+189.3 BSActExpect cooling sk_warding_glow
+190.9 BSCombatClear
+191.2 BSActReset
+191.2 BSCombatSpawn cr_furrow_boar 900 0
+191.7 BSActAim
+191.85 BSActAim
+191.85 BSActMark
+191.9 BSActKey 4 wa_renewing_pool
+191.9 BSActCheck on_key wa_renewing_pool
+191.9 BSAct skill 4
+192.25 BSActExpect cooling wa_renewing_pool
+194.65 shot action_15_light_crook_4
+194.95 BSCombatClear
+195.25 BSActReset
+195.25 BSCombatSpawn cr_furrow_boar 200 0
+195.75 BSActAim
+195.9 BSActAim
+195.9 BSActMark
+195.95 BSActKey 5 wa_last_light
+195.95 BSActCheck on_key wa_last_light
+195.95 BSAct skill 5
+196.3 BSActExpect cooling wa_last_light
+197.9 BSCombatClear
+198.2 BSActReset
+198.2 BSCombatSpawn cr_furrow_boar 900 0
+198.7 BSActAim
+198.85 BSActAim
+198.85 BSActMark
+198.9 BSActKey 1 sk_quiet_ground
+198.9 BSActCheck on_key sk_quiet_ground
+198.9 BSAct skill 1
+199.25 BSActExpect cooling sk_quiet_ground
+201.95 BSCombatClear
+202.25 BSActReset
+202.25 BSCombatSpawn cr_furrow_boar 180 0
+202.75 BSActAim
+202.9 BSActAim
+202.9 BSActMark
+202.95 BSActKey 2 sk_first_light
+202.95 BSActCheck on_key sk_first_light
+202.95 BSAct skill 2
+203.3 BSActExpect cooling sk_first_light
+204.6 shot action_16_light_crook_7
+204.9 BSCombatClear
+205.2 BSActReset
+205.2 BSCombatSpawn cr_furrow_boar 500 0
+205.7 BSActAim
+205.85 BSActAim
+205.85 BSActMark
+205.9 BSActKey 3 wa_sunlance
+205.9 BSActCheck on_key wa_sunlance
+205.9 BSAct skill 3
+206.25 BSActExpect cooling wa_sunlance
+207.55 BSActExpect foe_hurt 1
+207.85 BSCombatClear
+208.15 BSActReset
+208.15 BSCombatSpawn cr_furrow_boar 900 0
+208.65 BSActAim
+208.8 BSActAim
+208.8 BSActMark
+208.85 BSActKey 4 wa_blinding_flash
+208.85 BSActCheck on_key wa_blinding_flash
+208.85 BSAct skill 4
+209.2 BSActExpect cooling wa_blinding_flash
+210.5 BSActExpect foe_hurt 1
+210.8 BSCombatClear
+211.1 BSActReset
+211.1 BSCombatSpawn cr_furrow_boar 700 0
+211.6 BSActAim
+211.75 BSActAim
+211.75 BSActMark
+211.8 BSActKey 5 wa_scattered_sparks
+211.8 BSActCheck on_key wa_scattered_sparks
+211.8 BSAct skill 5
+212.15 BSActExpect cooling wa_scattered_sparks
+213.45 BSActExpect foe_hurt 1
 
 # ---- Twin Blades: its ten skills
-213.5 BSCombatClear
-220.1 BSWeapon 1 wp_twin_blades
-220.3 BSActSlot 1
-221.3 BSActExpect weapon wp_twin_blades
-221.3 BSMastery 14
-221.3 BSLearn none
-221.3 BSActSkills
-221.3 BSActExpect learned 10
-221.3 BSActExpect points 7
-221.4 BSActCheck on_key sk_low_cut
-221.4 BSActCheck on_key sk_six_cuts
-221.4 BSActCheck on_key sk_turning_blades
-221.4 BSActCheck on_key wa_cross_cut
-221.4 BSActCheck on_key wa_whirlwind
-221.4 BSActCheck off_key sk_slip_step
-221.4 BSActCheck off_key sk_thrown_pair
-221.4 BSActCheck off_key wa_knife_fan
-221.4 BSActCheck off_key wa_fade
-221.4 BSActCheck off_key wa_crippling_throw
-221.7 BSCombatClear
-222.0 BSActReset
-222.0 BSCombatSpawn cr_furrow_boar 180 0
-222.5 BSActAim
-222.65 BSActAim
-222.65 BSActMark
-222.7 BSActKey 1 sk_low_cut
-222.7 BSActCheck on_key sk_low_cut
-222.7 BSAct skill 1
-223.05 BSActExpect cooling sk_low_cut
-224.35 BSActExpect foe_hurt 1
-224.35 shot action_17_twin_blades_1
-224.65 BSCombatClear
-224.95 BSActReset
-224.95 BSCombatSpawn cr_furrow_boar 180 0
-225.45 BSActAim
-225.6 BSActAim
-225.6 BSActMark
-225.65 BSActKey 2 sk_six_cuts
-225.65 BSActCheck on_key sk_six_cuts
-225.65 BSAct skill 2
-226.0 BSActExpect cooling sk_six_cuts
-228.4 BSActExpect foe_hurt 1
-228.7 BSCombatClear
-229.0 BSActReset
-229.0 BSCombatSpawn cr_furrow_boar 180 0
-229.5 BSActAim
-229.65 BSActAim
-229.65 BSActMark
-229.7 BSActKey 3 sk_turning_blades
-229.7 BSActCheck on_key sk_turning_blades
-229.7 BSAct skill 3
-230.05 BSActExpect cooling sk_turning_blades
-231.35 BSActExpect foe_hurt 1
-231.65 BSCombatClear
-231.95 BSActReset
-231.95 BSCombatSpawn cr_furrow_boar 450 0
-232.45 BSActAim
-232.6 BSActAim
-232.6 BSActMark
-232.65 BSActKey 4 wa_cross_cut
-232.65 BSActCheck on_key wa_cross_cut
-232.65 BSAct skill 4
-233.0 BSActExpect cooling wa_cross_cut
-234.3 BSActExpect foe_hurt 1
-234.3 shot action_18_twin_blades_4
-234.6 BSCombatClear
-234.9 BSActReset
-234.9 BSCombatSpawn cr_furrow_boar 180 0
-235.4 BSActAim
-235.55 BSActAim
-235.55 BSActMark
-235.6 BSActKey 5 wa_whirlwind
-235.6 BSActCheck on_key wa_whirlwind
-235.6 BSAct skill 5
-235.95 BSActExpect cooling wa_whirlwind
-237.25 BSActExpect foe_hurt 1
-237.55 BSCombatClear
-237.85 BSActReset
-237.85 BSCombatSpawn cr_furrow_boar 450 0
-238.35 BSActAim
-238.5 BSActAim
-238.5 BSActMark
-238.55 BSActKey 1 sk_slip_step
-238.55 BSActCheck on_key sk_slip_step
-238.55 BSAct skill 1
-238.9 BSActExpect cooling sk_slip_step
-240.5 BSCombatClear
-240.8 BSActReset
-240.8 BSCombatSpawn cr_furrow_boar 700 0
-241.3 BSActAim
-241.45 BSActAim
-241.45 BSActMark
-241.5 BSActKey 2 sk_thrown_pair
-241.5 BSActCheck on_key sk_thrown_pair
-241.5 BSAct skill 2
-241.85 BSActExpect cooling sk_thrown_pair
-243.15 BSActExpect foe_hurt 1
-243.15 shot action_19_twin_blades_7
-243.45 BSCombatClear
-243.75 BSActReset
-243.75 BSCombatSpawn cr_furrow_boar 700 0
-244.25 BSActAim
-244.4 BSActAim
-244.4 BSActMark
-244.45 BSActKey 3 wa_knife_fan
-244.45 BSActCheck on_key wa_knife_fan
-244.45 BSAct skill 3
-244.8 BSActExpect cooling wa_knife_fan
-246.1 BSActExpect foe_hurt 1
-246.4 BSCombatClear
-246.7 BSActReset
-246.7 BSCombatSpawn cr_furrow_boar 200 0
-247.2 BSActAim
-247.35 BSActAim
-247.35 BSActMark
-247.4 BSActKey 4 wa_fade
-247.4 BSActCheck on_key wa_fade
-247.4 BSAct skill 4
-247.75 BSActExpect cooling wa_fade
-249.35 BSCombatClear
-249.65 BSActReset
-249.65 BSCombatSpawn cr_furrow_boar 1200 0
-250.15 BSActAim
-250.3 BSActAim
-250.3 BSActMark
-250.35 BSActKey 5 wa_crippling_throw
-250.35 BSActCheck on_key wa_crippling_throw
-250.35 BSAct skill 5
-250.7 BSActExpect cooling wa_crippling_throw
-251.4 BSActCheck held
-252.0 BSActExpect foe_hurt 1
+213.75 BSCombatClear
+220.35 BSWeapon 1 wp_twin_blades
+220.55 BSActSlot 1
+221.55 BSActExpect weapon wp_twin_blades
+221.55 BSMastery 14
+221.55 BSLearn none
+221.55 BSActSkills
+221.55 BSActExpect learned 10
+221.55 BSActExpect points 7
+221.65 BSActCheck on_key sk_low_cut
+221.65 BSActCheck on_key sk_six_cuts
+221.65 BSActCheck on_key sk_turning_blades
+221.65 BSActCheck on_key wa_cross_cut
+221.65 BSActCheck on_key wa_whirlwind
+221.65 BSActCheck off_key sk_slip_step
+221.65 BSActCheck off_key sk_thrown_pair
+221.65 BSActCheck off_key wa_knife_fan
+221.65 BSActCheck off_key wa_fade
+221.65 BSActCheck off_key wa_crippling_throw
+221.95 BSCombatClear
+222.25 BSActReset
+222.25 BSCombatSpawn cr_furrow_boar 180 0
+222.75 BSActAim
+222.9 BSActAim
+222.9 BSActMark
+222.95 BSActKey 1 sk_low_cut
+222.95 BSActCheck on_key sk_low_cut
+222.95 BSAct skill 1
+223.3 BSActExpect cooling sk_low_cut
+224.6 BSActExpect foe_hurt 1
+224.6 shot action_17_twin_blades_1
+224.9 BSCombatClear
+225.2 BSActReset
+225.2 BSCombatSpawn cr_furrow_boar 180 0
+225.7 BSActAim
+225.85 BSActAim
+225.85 BSActMark
+225.9 BSActKey 2 sk_six_cuts
+225.9 BSActCheck on_key sk_six_cuts
+225.9 BSAct skill 2
+226.25 BSActExpect cooling sk_six_cuts
+228.65 BSActExpect foe_hurt 1
+228.95 BSCombatClear
+229.25 BSActReset
+229.25 BSCombatSpawn cr_furrow_boar 180 0
+229.75 BSActAim
+229.9 BSActAim
+229.9 BSActMark
+229.95 BSActKey 3 sk_turning_blades
+229.95 BSActCheck on_key sk_turning_blades
+229.95 BSAct skill 3
+230.3 BSActExpect cooling sk_turning_blades
+231.6 BSActExpect foe_hurt 1
+231.9 BSCombatClear
+232.2 BSActReset
+232.2 BSCombatSpawn cr_furrow_boar 450 0
+232.7 BSActAim
+232.85 BSActAim
+232.85 BSActMark
+232.9 BSActKey 4 wa_cross_cut
+232.9 BSActCheck on_key wa_cross_cut
+232.9 BSAct skill 4
+233.25 BSActExpect cooling wa_cross_cut
+234.55 BSActExpect foe_hurt 1
+234.55 shot action_18_twin_blades_4
+234.85 BSCombatClear
+235.15 BSActReset
+235.15 BSCombatSpawn cr_furrow_boar 180 0
+235.65 BSActAim
+235.8 BSActAim
+235.8 BSActMark
+235.85 BSActKey 5 wa_whirlwind
+235.85 BSActCheck on_key wa_whirlwind
+235.85 BSAct skill 5
+236.2 BSActExpect cooling wa_whirlwind
+237.5 BSActExpect foe_hurt 1
+237.8 BSCombatClear
+238.1 BSActReset
+238.1 BSCombatSpawn cr_furrow_boar 450 0
+238.6 BSActAim
+238.75 BSActAim
+238.75 BSActMark
+238.8 BSActKey 1 sk_slip_step
+238.8 BSActCheck on_key sk_slip_step
+238.8 BSAct skill 1
+239.15 BSActExpect cooling sk_slip_step
+240.75 BSCombatClear
+241.05 BSActReset
+241.05 BSCombatSpawn cr_furrow_boar 700 0
+241.55 BSActAim
+241.7 BSActAim
+241.7 BSActMark
+241.75 BSActKey 2 sk_thrown_pair
+241.75 BSActCheck on_key sk_thrown_pair
+241.75 BSAct skill 2
+242.1 BSActExpect cooling sk_thrown_pair
+243.4 BSActExpect foe_hurt 1
+243.4 shot action_19_twin_blades_7
+243.7 BSCombatClear
+244.0 BSActReset
+244.0 BSCombatSpawn cr_furrow_boar 700 0
+244.5 BSActAim
+244.65 BSActAim
+244.65 BSActMark
+244.7 BSActKey 3 wa_knife_fan
+244.7 BSActCheck on_key wa_knife_fan
+244.7 BSAct skill 3
+245.05 BSActExpect cooling wa_knife_fan
+246.35 BSActExpect foe_hurt 1
+246.65 BSCombatClear
+246.95 BSActReset
+246.95 BSCombatSpawn cr_furrow_boar 200 0
+247.45 BSActAim
+247.6 BSActAim
+247.6 BSActMark
+247.65 BSActKey 4 wa_fade
+247.65 BSActCheck on_key wa_fade
+247.65 BSAct skill 4
+248.0 BSActExpect cooling wa_fade
+249.6 BSCombatClear
+249.9 BSActReset
+249.9 BSCombatSpawn cr_furrow_boar 1200 0
+250.4 BSActAim
+250.55 BSActAim
+250.55 BSActMark
+250.6 BSActKey 5 wa_crippling_throw
+250.6 BSActCheck on_key wa_crippling_throw
+250.6 BSAct skill 5
+250.95 BSActExpect cooling wa_crippling_throw
+251.65 BSActCheck held
+252.25 BSActExpect foe_hurt 1
 
 # ---- A passive is felt: the learned tree makes a light attack stronger than none (Power)
-252.3 BSCombatClear
-258.9 BSWeapon 1 wp_fists
-258.9 BSMastery 14
-258.9 BSCombatSpawn cr_furrow_boar 3000 0
-259.1 BSLearn none
-259.1 BSActExpect learned 0
-259.1 BSActExpect points 17
-259.3 BSActPower none
-259.4 BSLearn ps_fists_b_1
-259.4 BSLearn all
-259.4 BSActExpect learned 17
-259.4 BSActExpect points 0
-259.6 BSActPower more
+252.55 BSCombatClear
+259.15 BSWeapon 1 wp_fists
+259.15 BSMastery 14
+259.15 BSCombatSpawn cr_furrow_boar 3000 0
+259.35 BSLearn none
+259.35 BSActExpect learned 0
+259.35 BSActExpect points 17
+259.55 BSActPower none
+259.65 BSLearn ps_fists_b_1
+259.65 BSLearn all
+259.65 BSActExpect learned 17
+259.65 BSActExpect points 0
+259.85 BSActPower 1.08
 
 # ---- Any passive first, with nothing learned before it
-259.8 BSLearn none
-259.9 BSLearn ps_fists_b_8
-259.9 BSActExpect learned 1
-259.9 BSActCheck skill ps_fists_b_8
+260.05 BSLearn none
+260.15 BSLearn ps_fists_b_8
+260.15 BSActExpect learned 1
+260.15 BSActCheck skill ps_fists_b_8
 
 # ---- The six races keep their own ability, on key 6
-260.3 BSBody human m cl_knight
-260.7 BSActExpect race human
-260.7 BSActReset
-260.7 BSActMark
-260.7 BSAct skill 6
-261.5 BSActCheck key 6
-261.5 BSActStatus
-261.9 BSBody light_elf m cl_knight
-262.3 BSActExpect race light_elf
-262.3 BSActReset
-262.3 BSActMark
-262.3 BSAct skill 6
-263.1 BSActCheck key 6
-263.1 BSActStatus
-263.5 BSBody dark_elf m cl_knight
-263.9 BSActExpect race dark_elf
-263.9 BSActReset
-263.9 BSActMark
-263.9 BSAct skill 6
-264.7 BSActCheck key 6
-264.7 BSActStatus
-265.1 BSBody orc m cl_knight
-265.5 BSActExpect race orc
-265.5 BSActReset
-265.5 BSActMark
-265.5 BSAct skill 6
-266.3 BSActCheck key 6
-266.3 BSActStatus
-266.7 BSBody draconid m cl_knight
-267.1 BSActExpect race draconid
-267.1 BSActReset
-267.1 BSActMark
-267.1 BSAct skill 6
-267.9 BSActCheck key 6
-267.9 BSActStatus
-268.3 BSBody warpig m cl_knight
-268.7 BSActExpect race warpig
-268.7 BSActReset
-268.7 BSActMark
-268.7 BSAct skill 6
-269.5 BSActCheck key 6
-269.5 BSActStatus
+260.55 BSBody human m cl_knight
+260.95 BSActExpect race human
+260.95 BSActReset
+260.95 BSActMark
+260.95 BSAct skill 6
+261.75 BSActCheck key 6
+261.75 BSActStatus
+262.15 BSBody light_elf m cl_knight
+262.55 BSActExpect race light_elf
+262.55 BSActReset
+262.55 BSActMark
+262.55 BSAct skill 6
+263.35 BSActCheck key 6
+263.35 BSActStatus
+263.75 BSBody dark_elf m cl_knight
+264.15 BSActExpect race dark_elf
+264.15 BSActReset
+264.15 BSActMark
+264.15 BSAct skill 6
+264.95 BSActCheck key 6
+264.95 BSActStatus
+265.35 BSBody orc m cl_knight
+265.75 BSActExpect race orc
+265.75 BSActReset
+265.75 BSActMark
+265.75 BSAct skill 6
+266.55 BSActCheck key 6
+266.55 BSActStatus
+266.95 BSBody draconid m cl_knight
+267.35 BSActExpect race draconid
+267.35 BSActReset
+267.35 BSActMark
+267.35 BSAct skill 6
+268.15 BSActCheck key 6
+268.15 BSActStatus
+268.55 BSBody warpig m cl_knight
+268.95 BSActExpect race warpig
+268.95 BSActReset
+268.95 BSActMark
+268.95 BSAct skill 6
+269.75 BSActCheck key 6
+269.75 BSActStatus
 
 # ---- The tree's window: learned with a click
-270.0 BSBody human m cl_knight
-270.3 BSWeapon 1 wp_sword_shield
-270.3 BSMastery 12
-270.3 BSLearn none
-270.3 BSActSlot 1
-270.3 BSUIWindow skills
-270.9 BSActSkills
-271.2 BSUIHover tree 0.36 0.19
-271.6 shot action_20_tree
+270.25 BSBody human m cl_knight
+270.55 BSWeapon 1 wp_sword_shield
+270.55 BSMastery 12
+270.55 BSLearn none
+270.55 BSActSlot 1
+270.55 BSUIWindow skills
+271.15 BSActSkills
+271.45 BSUIHover tree 0.36 0.19
+271.85 shot action_20_tree
 
 # ---- Back to the old combat
-272.1 BSUIWindow skills 0
-272.4 BSAction 0
-272.9 BSActExpect on 0
-273.5 shot action_21_old
-274.0 quit
+272.35 BSUIWindow skills 0
+272.65 BSAction 0
+273.15 BSActExpect on 0
+273.75 shot action_21_old
+274.25 quit
