@@ -1,0 +1,208 @@
+# World Reborn Online, the Katana of the action combat: how it is held, its light and heavy attacks and its ten skills.
+# Written by Tools/Action/make_action_test.py. Nothing uses the real mouse.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_kit_katana.txt -TimeoutSeconds 180
+1.0 BSCombatLog 1
+1.0 BSAction 1
+1.2 BSTeleport -3000 -3000 100 180
+1.2 BSLook 215 -8
+1.4 BSCombatLevel 8
+1.4 BSBody human m cl_knight
+2.2 BSWeapon 1 wp_katana
+2.4 BSActSlot 1
+3.6 BSActExpect weapon wp_katana
+3.6 BSActExpect class cl_ronin
+3.6 shot kit_katana_held
+
+# ---- Light attacks, a row of them
+3.9 BSCombatClear
+4.2 BSActReset
+4.2 BSCombatSpawn cr_furrow_boar 190 0
+4.7 BSActAim
+4.85 BSActAim
+4.85 BSActMark
+4.9 BSActAim
+4.95 BSAct light
+5.26 shot kit_katana_light1
+5.57 shot kit_katana_light1b
+5.98 BSActAim
+6.03 BSAct light
+6.3 shot kit_katana_light2
+6.6 shot kit_katana_light2b
+6.99 BSActAim
+7.04 BSAct light
+7.44 shot kit_katana_light3
+7.87 shot kit_katana_light3b
+8.69 BSActExpect foe_hurt 1
+8.69 BSActExpect swings 3
+
+# ---- The heavy attack is held as long as the button is
+8.99 BSCombatClear
+9.29 BSActReset
+9.29 BSCombatSpawn cr_furrow_boar 190 0
+9.79 BSActAim
+9.94 BSActAim
+9.94 BSActMark
+10.04 BSAct draw
+11.64 BSActExpect phase draw
+11.64 BSActCheck pose KatanaHeavyUpper
+11.64 BSActCheck charge 1
+11.64 BSActExpect foe_whole
+11.64 shot kit_katana_heavy
+11.74 BSActAim
+11.79 BSAct loose
+11.89 shot kit_katana_heavy2
+12.89 BSActExpect foe_hurt 10
+13.19 BSCombatClear
+13.49 BSActReset
+13.49 BSCombatSpawn cr_furrow_boar 190 0
+13.99 BSActAim
+14.14 BSActAim
+14.14 BSActMark
+14.24 BSAct block
+14.34 BSActMark
+14.34 BSActStruck
+14.39 BSActExpect whole
+14.79 shot kit_katana_block
+14.89 BSAct down
+
+# ---- Katana: its ten skills
+15.19 BSCombatClear
+21.79 BSWeapon 1 wp_katana
+21.99 BSActSlot 1
+22.99 BSActExpect weapon wp_katana
+22.99 BSMastery 14
+22.99 BSLearn none
+22.99 BSActSkills
+22.99 BSActExpect learned 10
+22.99 BSActExpect points 7
+23.09 BSActCheck on_key wa_iai_draw
+23.09 BSActCheck on_key wa_flash_step
+23.09 BSActCheck on_key wa_moonfall
+23.09 BSActCheck on_key wa_empty_scabbard
+23.09 BSActCheck on_key wa_still_water
+23.09 BSActCheck off_key wa_crossing_winds
+23.09 BSActCheck off_key wa_crescent_moon
+23.09 BSActCheck off_key wa_reed_cutter
+23.09 BSActCheck off_key wa_circle_of_steel
+23.09 BSActCheck off_key wa_petal_guard
+23.39 BSCombatClear
+23.69 BSActReset
+23.69 BSCombatSpawn cr_furrow_boar 180 0
+24.19 BSActAim
+24.34 BSActAim
+24.34 BSActMark
+24.39 BSActKey 1 wa_iai_draw
+24.39 BSActCheck on_key wa_iai_draw
+24.39 BSAct skill 1
+24.74 BSActExpect cooling wa_iai_draw
+26.04 BSActExpect foe_hurt 1
+26.04 shot action_05_katana_1
+26.34 BSCombatClear
+26.64 BSActReset
+26.64 BSCombatSpawn cr_furrow_boar 450 0
+27.14 BSActAim
+27.29 BSActAim
+27.29 BSActMark
+27.34 BSActKey 2 wa_flash_step
+27.34 BSActCheck on_key wa_flash_step
+27.34 BSAct skill 2
+27.69 BSActExpect cooling wa_flash_step
+28.99 BSActExpect foe_hurt 1
+29.29 BSCombatClear
+29.59 BSActReset
+29.59 BSCombatSpawn cr_furrow_boar 180 0
+30.09 BSActAim
+30.24 BSActAim
+30.24 BSActMark
+30.29 BSActKey 3 wa_moonfall
+30.29 BSActCheck on_key wa_moonfall
+30.29 BSAct skill 3
+30.64 BSActExpect cooling wa_moonfall
+31.94 BSActExpect foe_hurt 1
+32.24 BSCombatClear
+32.54 BSActReset
+32.54 BSCombatSpawn cr_furrow_boar 200 0
+33.04 BSActAim
+33.19 BSActAim
+33.19 BSActMark
+33.24 BSActKey 4 wa_empty_scabbard
+33.24 BSActCheck on_key wa_empty_scabbard
+33.24 BSAct skill 4
+33.59 BSActExpect cooling wa_empty_scabbard
+34.89 shot action_06_katana_4
+35.19 BSCombatClear
+35.49 BSActReset
+35.49 BSCombatSpawn cr_furrow_boar 200 0
+35.99 BSActAim
+36.14 BSActAim
+36.14 BSActMark
+36.19 BSActKey 5 wa_still_water
+36.19 BSActCheck on_key wa_still_water
+36.19 BSAct skill 5
+36.54 BSActExpect cooling wa_still_water
+38.14 BSCombatClear
+38.44 BSActReset
+38.44 BSCombatSpawn cr_furrow_boar 180 0
+38.94 BSActAim
+39.09 BSActAim
+39.09 BSActMark
+39.14 BSActKey 1 wa_crossing_winds
+39.14 BSActCheck on_key wa_crossing_winds
+39.14 BSAct skill 1
+39.49 BSActExpect cooling wa_crossing_winds
+41.89 BSActExpect foe_hurt 1
+42.19 BSCombatClear
+42.49 BSActReset
+42.49 BSCombatSpawn cr_furrow_boar 500 0
+42.99 BSActAim
+43.14 BSActAim
+43.14 BSActMark
+43.19 BSActKey 2 wa_crescent_moon
+43.19 BSActCheck on_key wa_crescent_moon
+43.19 BSAct skill 2
+43.54 BSActExpect cooling wa_crescent_moon
+44.84 BSActExpect foe_hurt 1
+44.84 shot action_07_katana_7
+45.14 BSCombatClear
+45.44 BSActReset
+45.44 BSCombatSpawn cr_furrow_boar 180 0
+45.94 BSActAim
+46.09 BSActAim
+46.09 BSActMark
+46.14 BSActKey 3 wa_reed_cutter
+46.14 BSActCheck on_key wa_reed_cutter
+46.14 BSAct skill 3
+46.49 BSActExpect cooling wa_reed_cutter
+47.79 BSActExpect foe_hurt 1
+48.09 BSCombatClear
+48.39 BSActReset
+48.39 BSCombatSpawn cr_furrow_boar 180 0
+48.89 BSActAim
+49.04 BSActAim
+49.04 BSActMark
+49.09 BSActKey 4 wa_circle_of_steel
+49.09 BSActCheck on_key wa_circle_of_steel
+49.09 BSAct skill 4
+49.44 BSActExpect cooling wa_circle_of_steel
+50.74 BSActExpect foe_hurt 1
+51.04 BSCombatClear
+51.34 BSActReset
+51.34 BSCombatSpawn cr_furrow_boar 200 0
+51.84 BSActAim
+51.99 BSActAim
+51.99 BSActMark
+52.04 BSActKey 5 wa_petal_guard
+52.04 BSActCheck on_key wa_petal_guard
+52.04 BSAct skill 5
+52.39 BSActExpect cooling wa_petal_guard
+
+# ---- Put away, and its tree
+53.99 BSCombatClear
+54.29 BSActReset
+54.29 BSActSlot 0
+55.49 BSLook 40 -8
+55.89 shot kit_katana_away
+56.09 BSActSlot 1
+57.09 BSUIWindow skills
+57.89 shot kit_katana_tree
+58.39 quit

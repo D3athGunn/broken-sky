@@ -1,0 +1,92 @@
+# Every light blow, the heavy and every skill at the moment it lands, from his front. Written by D:/Kimodo/design/film_test.py.
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_musket
+7.40 BSActSlot 1
+8.90 BSMastery 14
+8.90 BSActSkills
+8.90 BSActReset
+8.90 BSActView 35 330 30 45
+9.30 shot film_musket_00stand
+9.40 BSActReset
+9.75 BSAct light
+9.82 shot film_musket_0light1
+12.23 BSAct draw
+13.53 shot film_musket_0heavy_a
+13.53 BSAct loose
+13.57 shot film_musket_0heavy_b
+14.62 BSActKey 1 wa_power_shot
+14.72 BSActReset
+14.72 BSTeleport -3000 -3000 100 180
+14.72 BSLook 220 -5
+15.07 BSAct skill 1
+15.27 shot film_musket_01power_shot_a
+15.51 shot film_musket_01power_shot_b
+16.47 BSActKey 2 wa_crippling_ball
+16.57 BSActReset
+16.57 BSTeleport -3000 -3000 100 180
+16.57 BSLook 220 -5
+16.92 BSAct skill 2
+17.03 shot film_musket_02crippling_ball_a
+17.17 shot film_musket_02crippling_ball_b
+18.12 BSActKey 3 wa_piercing_round
+18.22 BSActReset
+18.22 BSTeleport -3000 -3000 100 180
+18.22 BSLook 220 -5
+18.57 BSAct skill 3
+18.76 shot film_musket_03piercing_round_a
+18.99 shot film_musket_03piercing_round_b
+19.92 BSActKey 4 wa_stunning_shot
+20.02 BSActReset
+20.02 BSTeleport -3000 -3000 100 180
+20.02 BSLook 220 -5
+20.37 BSAct skill 4
+20.50 shot film_musket_04stunning_shot_a
+20.66 shot film_musket_04stunning_shot_b
+21.57 BSActKey 5 wa_steady_aim
+21.67 BSActReset
+21.67 BSTeleport -3000 -3000 100 180
+21.67 BSLook 220 -5
+22.02 BSAct skill 5
+22.13 shot film_musket_05steady_aim_a
+22.27 shot film_musket_05steady_aim_b
+23.17 BSActKey 1 wa_buckshot
+23.27 BSActReset
+23.27 BSTeleport -3000 -3000 100 180
+23.27 BSLook 220 -5
+23.62 BSAct skill 1
+23.73 shot film_musket_06buckshot_a
+23.87 shot film_musket_06buckshot_b
+24.87 BSActKey 2 wa_powder_bomb
+24.97 BSActReset
+24.97 BSTeleport -3000 -3000 100 180
+24.97 BSLook 220 -5
+25.32 BSAct skill 2
+25.52 shot film_musket_07powder_bomb_a
+25.76 shot film_musket_07powder_bomb_b
+26.77 BSActKey 3 wa_powder_flash
+26.87 BSActReset
+26.87 BSTeleport -3000 -3000 100 180
+26.87 BSLook 220 -5
+27.22 BSAct skill 3
+27.35 shot film_musket_08powder_flash_a
+27.50 shot film_musket_08powder_flash_b
+28.40 BSActKey 4 wa_butt_stroke
+28.50 BSActReset
+28.50 BSTeleport -3000 -3000 100 180
+28.50 BSLook 220 -5
+28.85 BSAct skill 4
+28.96 shot film_musket_09butt_stroke_a
+29.09 shot film_musket_09butt_stroke_b
+30.00 BSActKey 5 wa_fall_back
+30.10 BSActReset
+30.10 BSTeleport -3000 -3000 100 180
+30.10 BSLook 220 -5
+30.45 BSAct skill 5
+30.50 shot film_musket_10fall_back_a
+30.55 shot film_musket_10fall_back_b
+31.80 quit

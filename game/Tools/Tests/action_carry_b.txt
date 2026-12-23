@@ -1,0 +1,142 @@
+# World Reborn Online: the greatsword and the musket carried in both hands by several races, the left palm on the weapon.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_carry_b.txt -TimeoutSeconds 120
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 40 -5
+1.40 BSCombatLevel 8
+1.70 BSBody dark_elf m cl_knight
+4.50 BSWeapon 1 wp_greatsword
+4.70 BSActSlot 1
+4.70 BSTeleport -3000 -3000 100 180
+4.70 BSLook 40 -5
+6.30 BSActExpect weapon wp_greatsword
+6.30 BSActCheck drawn
+6.30 BSActCheck grip 2.5
+6.30 shot carry_greatsword_dark_elf_m
+6.40 BSDrive 1 0 0 1.2
+7.00 BSLook 200 -5
+7.30 BSActCheck grip 2.5
+7.30 shot carry_greatsword_dark_elf_m_run
+7.80 BSLook 40 -5
+8.60 BSWeapon 1 wp_musket
+8.80 BSActSlot 1
+8.80 BSTeleport -3000 -3000 100 180
+8.80 BSLook 40 -5
+10.40 BSActExpect weapon wp_musket
+10.40 BSActCheck drawn
+10.40 BSActCheck grip 2.5
+10.40 shot carry_musket_dark_elf_m
+10.50 BSDrive 1 0 0 1.2
+11.10 BSLook 200 -5
+11.40 BSActCheck grip 2.5
+11.40 shot carry_musket_dark_elf_m_run
+11.90 BSLook 40 -5
+12.20 BSBody dark_elf f cl_knight
+13.00 BSWeapon 1 wp_greatsword
+13.20 BSActSlot 1
+13.20 BSTeleport -3000 -3000 100 180
+13.20 BSLook 40 -5
+14.80 BSActExpect weapon wp_greatsword
+14.80 BSActCheck drawn
+14.80 BSActCheck grip 2.5
+14.80 shot carry_greatsword_dark_elf_f
+14.90 BSDrive 1 0 0 1.2
+15.50 BSLook 200 -5
+15.80 BSActCheck grip 2.5
+15.80 shot carry_greatsword_dark_elf_f_run
+16.30 BSLook 40 -5
+17.10 BSWeapon 1 wp_musket
+17.30 BSActSlot 1
+17.30 BSTeleport -3000 -3000 100 180
+17.30 BSLook 40 -5
+18.90 BSActExpect weapon wp_musket
+18.90 BSActCheck drawn
+18.90 BSActCheck grip 2.5
+18.90 shot carry_musket_dark_elf_f
+19.00 BSDrive 1 0 0 1.2
+19.60 BSLook 200 -5
+19.90 BSActCheck grip 2.5
+19.90 shot carry_musket_dark_elf_f_run
+20.40 BSLook 40 -5
+20.70 BSBody orc f cl_knight
+21.50 BSWeapon 1 wp_greatsword
+21.70 BSActSlot 1
+21.70 BSTeleport -3000 -3000 100 180
+21.70 BSLook 40 -5
+23.30 BSActExpect weapon wp_greatsword
+23.30 BSActCheck drawn
+23.30 BSActCheck grip 2.5
+23.30 shot carry_greatsword_orc_f
+23.40 BSDrive 1 0 0 1.2
+24.00 BSLook 200 -5
+24.30 BSActCheck grip 2.5
+24.30 shot carry_greatsword_orc_f_run
+24.80 BSLook 40 -5
+25.60 BSWeapon 1 wp_musket
+25.80 BSActSlot 1
+25.80 BSTeleport -3000 -3000 100 180
+25.80 BSLook 40 -5
+27.40 BSActExpect weapon wp_musket
+27.40 BSActCheck drawn
+27.40 BSActCheck grip 2.5
+27.40 shot carry_musket_orc_f
+27.50 BSDrive 1 0 0 1.2
+28.10 BSLook 200 -5
+28.40 BSActCheck grip 2.5
+28.40 shot carry_musket_orc_f_run
+28.90 BSLook 40 -5
+29.20 BSBody light_elf f cl_knight
+30.00 BSWeapon 1 wp_greatsword
+30.20 BSActSlot 1
+30.20 BSTeleport -3000 -3000 100 180
+30.20 BSLook 40 -5
+31.80 BSActExpect weapon wp_greatsword
+31.80 BSActCheck drawn
+31.80 BSActCheck grip 2.5
+31.80 shot carry_greatsword_light_elf_f
+31.90 BSDrive 1 0 0 1.2
+32.50 BSLook 200 -5
+32.80 BSActCheck grip 2.5
+32.80 shot carry_greatsword_light_elf_f_run
+33.30 BSLook 40 -5
+34.10 BSWeapon 1 wp_musket
+34.30 BSActSlot 1
+34.30 BSTeleport -3000 -3000 100 180
+34.30 BSLook 40 -5
+35.90 BSActExpect weapon wp_musket
+35.90 BSActCheck drawn
+35.90 BSActCheck grip 2.5
+35.90 shot carry_musket_light_elf_f
+36.00 BSDrive 1 0 0 1.2
+36.60 BSLook 200 -5
+36.90 BSActCheck grip 2.5
+36.90 shot carry_musket_light_elf_f_run
+37.40 BSLook 40 -5
+37.70 BSBody draconid m cl_knight
+38.50 BSWeapon 1 wp_greatsword
+38.70 BSActSlot 1
+38.70 BSTeleport -3000 -3000 100 180
+38.70 BSLook 40 -5
+40.30 BSActExpect weapon wp_greatsword
+40.30 BSActCheck drawn
+40.30 BSActCheck grip 2.5
+40.30 shot carry_greatsword_draconid_m
+40.40 BSDrive 1 0 0 1.2
+41.00 BSLook 200 -5
+41.30 BSActCheck grip 2.5
+41.30 shot carry_greatsword_draconid_m_run
+41.80 BSLook 40 -5
+42.60 BSWeapon 1 wp_musket
+42.80 BSActSlot 1
+42.80 BSTeleport -3000 -3000 100 180
+42.80 BSLook 40 -5
+44.40 BSActExpect weapon wp_musket
+44.40 BSActCheck drawn
+44.40 BSActCheck grip 2.5
+44.40 shot carry_musket_draconid_m
+44.50 BSDrive 1 0 0 1.2
+45.10 BSLook 200 -5
+45.40 BSActCheck grip 2.5
+45.40 shot carry_musket_draconid_m_run
+45.90 BSLook 40 -5
+46.50 quit

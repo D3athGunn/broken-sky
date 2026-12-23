@@ -29,6 +29,7 @@
 #include "BSItemSubsystem.h"
 #include "BSItemSettings.h"
 #include "BSDraughtEffects.h"
+#include "BSActionSubsystem.h"
 #include "BSCombatComponent.h"
 #include "BSCombatSubsystem.h"
 #include "BSUISubsystem.h"
@@ -472,6 +473,29 @@ void ABSPlayerController::PlayerTick(float DeltaTime)
 		return;
 	}
 
+	// The action combat has the camera and the legs, but for a look through a spyglass.
+	UBSActionSubsystem* Action = UBSActionSubsystem::Get(this);
+	const UBSSpyglassSubsystem* Lens = UBSSpyglassSubsystem::Get(this);
+	if (Action && !(Lens && Lens->IsOpen()) && UBSActionSubsystem::For(UBSCombatSubsystem::GetCombatOf(Hero)))
+	{
+		const UBSKeyMap* Keys = UBSKeyMap::Get(this);
+		auto Down = [this, Keys](EBSKey Key) { return Keys && Keys->IsDown(this, Key) ? 1.f : 0.f; };
+		float Ahead = Down(EBSKey::MoveForward) - Down(EBSKey::MoveBack);
+		float Aside = Down(EBSKey::TurnRight) - Down(EBSKey::TurnLeft);   // A and D step aside: the mouse turns
+		if (Ahead != 0.f) { bAutoRun = false; }
+		if (bAutoRun) { Ahead = 1.f; }
+		if (DriveSecondsLeft > 0.f)
+		{
+			DriveSecondsLeft -= DeltaTime;
+			Ahead += DriveForward;
+			Aside += DriveRight;
+		}
+		if (Action->TickControl(*this, *Hero, *Body, DeltaTime, Ahead, Aside))
+		{
+			return;
+		}
+	}
+
 	bool bLeftMouse = IsInputKeyDown(EKeys::LeftMouseButton);
 	bool bRightMouse = IsInputKeyDown(EKeys::RightMouseButton);
 
@@ -570,11 +594,21 @@ void ABSPlayerController::PlayerTick(float DeltaTime)
 
 void ABSPlayerController::OnZoomIn()
 {
+	if (UBSActionSubsystem* Action = UBSActionSubsystem::Get(this); Action && Action->HasMouse())
+	{
+		Action->Wheel();
+		return;
+	}
 	if (IBSHeroPawn* Hero = Cast<IBSHeroPawn>(GetPawn())) { Hero->AddZoom(1.f); }
 }
 
 void ABSPlayerController::OnZoomOut()
 {
+	if (UBSActionSubsystem* Action = UBSActionSubsystem::Get(this); Action && Action->HasMouse())
+	{
+		Action->Wheel(-1);
+		return;
+	}
 	if (IBSHeroPawn* Hero = Cast<IBSHeroPawn>(GetPawn())) { Hero->AddZoom(-1.f); }
 }
 

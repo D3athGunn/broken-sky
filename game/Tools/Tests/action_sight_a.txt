@@ -1,0 +1,161 @@
+# World Reborn Online: the musket at the shoulder on several races, up and down hill, and the zoom of its sights.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_sight_a.txt -TimeoutSeconds 120
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 40 -5
+1.40 BSCombatLevel 8
+3.70 BSBody human m cl_knight
+4.50 BSWeapon 1 wp_musket
+4.70 BSActSlot 1
+4.70 BSTeleport -3000 -3000 100 180
+4.70 BSLook 40 -5
+6.20 BSActReset
+6.30 BSAct aim
+7.10 BSActCheck pose MusketAimUpper
+7.10 BSActCheck shoulder 18
+7.10 shot sight_human_m
+7.20 BSActView 60 330 10
+7.40 shot sight_human_m_front
+7.50 BSActView -90 330 10
+7.70 shot sight_human_m_side
+7.80 BSLook 40 30
+8.90 BSActCheck shoulder 18
+8.90 shot sight_human_m_up
+9.00 BSLook 40 -30
+10.10 BSActCheck shoulder 18
+10.10 shot sight_human_m_down
+10.20 BSLook 40 -5
+10.20 BSActView
+10.30 BSActCheck zoom 1.5
+10.40 BSAct wheel 1
+10.40 BSAct wheel 1
+10.40 BSAct wheel 1
+10.40 BSAct wheel 1
+11.20 BSActCheck zoom 3
+11.20 shot sight_zoom3
+11.30 BSAct wheel -1
+11.30 BSAct wheel -1
+12.00 BSActCheck zoom 2
+12.00 shot sight_zoom2
+12.05 BSActView -90 330 10
+12.10 BSAct light
+12.18 shot sight_shot0
+12.26 shot sight_shot1
+12.29 BSActCheck pose MusketShoot
+12.34 shot sight_shot2
+12.42 shot sight_shot3
+12.50 shot sight_shot4
+12.58 shot sight_shot5
+13.40 shot sight_reload
+13.70 BSActView
+14.00 BSAct down
+14.38 BSActCheck zoom 0
+14.38 BSActExpect weapon wp_musket
+14.40 BSActReset
+14.50 BSActView 60 330 10
+14.55 BSAct light
+14.63 shot sight_hip0
+14.71 shot sight_hip1
+14.79 shot sight_hip2
+14.87 shot sight_hip3
+15.80 BSActView
+15.90 BSDrive 1 0 0 1.5
+16.00 BSAct aim
+17.00 BSActCheck shoulder 18
+17.10 BSActView -60 380 10
+17.20 shot sight_walk
+17.40 BSActView
+17.50 BSAct down
+17.50 BSBody orc m cl_knight
+18.30 BSWeapon 1 wp_musket
+18.50 BSActSlot 1
+18.50 BSTeleport -3000 -3000 100 180
+18.50 BSLook 40 -5
+20.00 BSActReset
+20.10 BSAct aim
+20.90 BSActCheck pose MusketAimUpper
+20.90 BSActCheck shoulder 18
+20.90 shot sight_orc_m
+21.00 BSActView 60 330 10
+21.20 shot sight_orc_m_front
+21.30 BSActView -90 330 10
+21.50 shot sight_orc_m_side
+21.60 BSLook 40 30
+22.70 BSActCheck shoulder 18
+22.70 shot sight_orc_m_up
+22.80 BSLook 40 -30
+23.90 BSActCheck shoulder 18
+23.90 shot sight_orc_m_down
+24.00 BSLook 40 -5
+24.00 BSActView
+24.10 BSAct down
+24.20 BSBody human f cl_knight
+25.00 BSWeapon 1 wp_musket
+25.20 BSActSlot 1
+25.20 BSTeleport -3000 -3000 100 180
+25.20 BSLook 40 -5
+26.70 BSActReset
+26.80 BSAct aim
+27.60 BSActCheck pose MusketAimUpper
+27.60 BSActCheck shoulder 18
+27.60 shot sight_human_f
+27.70 BSActView 60 330 10
+27.90 shot sight_human_f_front
+28.00 BSActView -90 330 10
+28.20 shot sight_human_f_side
+28.30 BSLook 40 30
+29.40 BSActCheck shoulder 18
+29.40 shot sight_human_f_up
+29.50 BSLook 40 -30
+30.60 BSActCheck shoulder 18
+30.60 shot sight_human_f_down
+30.70 BSLook 40 -5
+30.70 BSActView
+30.80 BSAct down
+30.90 BSBody light_elf m cl_knight
+31.70 BSWeapon 1 wp_musket
+31.90 BSActSlot 1
+31.90 BSTeleport -3000 -3000 100 180
+31.90 BSLook 40 -5
+33.40 BSActReset
+33.50 BSAct aim
+34.30 BSActCheck pose MusketAimUpper
+34.30 BSActCheck shoulder 18
+34.30 shot sight_light_elf_m
+34.40 BSActView 60 330 10
+34.60 shot sight_light_elf_m_front
+34.70 BSActView -90 330 10
+34.90 shot sight_light_elf_m_side
+35.00 BSLook 40 30
+36.10 BSActCheck shoulder 18
+36.10 shot sight_light_elf_m_up
+36.20 BSLook 40 -30
+37.30 BSActCheck shoulder 18
+37.30 shot sight_light_elf_m_down
+37.40 BSLook 40 -5
+37.40 BSActView
+37.50 BSAct down
+37.60 BSBody draconid f cl_knight
+38.40 BSWeapon 1 wp_musket
+38.60 BSActSlot 1
+38.60 BSTeleport -3000 -3000 100 180
+38.60 BSLook 40 -5
+40.10 BSActReset
+40.20 BSAct aim
+41.00 BSActCheck pose MusketAimUpper
+41.00 BSActCheck shoulder 18
+41.00 shot sight_draconid_f
+41.10 BSActView 60 330 10
+41.30 shot sight_draconid_f_front
+41.40 BSActView -90 330 10
+41.60 shot sight_draconid_f_side
+41.70 BSLook 40 30
+42.80 BSActCheck shoulder 18
+42.80 shot sight_draconid_f_up
+42.90 BSLook 40 -30
+44.00 BSActCheck shoulder 18
+44.00 shot sight_draconid_f_down
+44.10 BSLook 40 -5
+44.10 BSActView
+44.20 BSAct down
+44.70 quit

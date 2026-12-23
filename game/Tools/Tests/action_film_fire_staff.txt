@@ -1,0 +1,92 @@
+# Every light blow, the heavy and every skill at the moment it lands, from his front. Written by D:/Kimodo/design/film_test.py.
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_fire_staff
+7.40 BSActSlot 1
+8.90 BSMastery 14
+8.90 BSActSkills
+8.90 BSActReset
+8.90 BSActView 35 330 30 45
+9.30 shot film_fire_staff_00stand
+9.40 BSActReset
+9.75 BSAct light
+10.03 shot film_fire_staff_0light1
+11.50 BSAct draw
+12.80 shot film_fire_staff_0heavy_a
+12.80 BSAct loose
+13.00 shot film_fire_staff_0heavy_b
+14.05 BSActKey 1 wa_flame_jet
+14.15 BSActReset
+14.15 BSTeleport -3000 -3000 100 180
+14.15 BSLook 220 -5
+14.50 BSAct skill 1
+14.61 shot film_fire_staff_01flame_jet_a
+14.75 shot film_fire_staff_01flame_jet_b
+16.90 BSActKey 2 wa_fireball
+17.00 BSActReset
+17.00 BSTeleport -3000 -3000 100 180
+17.00 BSLook 220 -5
+17.35 BSAct skill 2
+17.55 shot film_fire_staff_02fireball_a
+17.79 shot film_fire_staff_02fireball_b
+18.69 BSActKey 3 wa_pillar_of_fire
+18.79 BSActReset
+18.79 BSTeleport -3000 -3000 100 180
+18.79 BSLook 220 -5
+19.14 BSAct skill 3
+19.37 shot film_fire_staff_03pillar_of_fire_a
+19.64 shot film_fire_staff_03pillar_of_fire_b
+20.54 BSActKey 4 wa_dread_flame
+20.64 BSActReset
+20.64 BSTeleport -3000 -3000 100 180
+20.64 BSLook 220 -5
+20.99 BSAct skill 4
+21.14 shot film_fire_staff_04dread_flame_a
+21.32 shot film_fire_staff_04dread_flame_b
+22.22 BSActKey 5 wa_meteor
+22.32 BSActReset
+22.32 BSTeleport -3000 -3000 100 180
+22.32 BSLook 220 -5
+22.67 BSAct skill 5
+22.99 shot film_fire_staff_05meteor_a
+23.38 shot film_fire_staff_05meteor_b
+24.33 BSActKey 1 wa_burning_circle
+24.43 BSActReset
+24.43 BSTeleport -3000 -3000 100 180
+24.43 BSLook 220 -5
+24.78 BSAct skill 1
+24.98 shot film_fire_staff_06burning_circle_a
+25.22 shot film_fire_staff_06burning_circle_b
+26.12 BSActKey 2 wa_eruption
+26.22 BSActReset
+26.22 BSTeleport -3000 -3000 100 180
+26.22 BSLook 220 -5
+26.57 BSAct skill 2
+26.80 shot film_fire_staff_07eruption_a
+27.07 shot film_fire_staff_07eruption_b
+27.97 BSActKey 3 wa_fire_whirl
+28.07 BSActReset
+28.07 BSTeleport -3000 -3000 100 180
+28.07 BSLook 220 -5
+28.42 BSAct skill 3
+28.60 shot film_fire_staff_08fire_whirl_a
+28.81 shot film_fire_staff_08fire_whirl_b
+29.72 BSActKey 4 wa_molten_shell
+29.82 BSActReset
+29.82 BSTeleport -3000 -3000 100 180
+29.82 BSLook 220 -5
+30.17 BSAct skill 4
+30.28 shot film_fire_staff_09molten_shell_a
+30.42 shot film_fire_staff_09molten_shell_b
+31.32 BSActKey 5 wa_burnout
+31.42 BSActReset
+31.42 BSTeleport -3000 -3000 100 180
+31.42 BSLook 220 -5
+31.77 BSAct skill 5
+31.85 shot film_fire_staff_10burnout_a
+31.95 shot film_fire_staff_10burnout_b
+33.12 quit

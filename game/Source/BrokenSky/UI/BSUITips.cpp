@@ -21,6 +21,7 @@
 
 #include "BSPrice.h"
 #include "BSUISubsystem.h"
+#include "BSActionSubsystem.h"
 #include "BSCombatComponent.h"
 #include "BSCombatData.h"
 #include "BSCombatSettings.h"
@@ -834,9 +835,9 @@ bool UBSUISubsystem::BuildItemTooltipById(FName ItemId, int32 Count, FBSUIToolti
 			FString Names;
 			for (const FName& ClassId : Classes)
 			{
-				Names += (Names.IsEmpty() ? TEXT("") : TEXT(", ")) + FBSText::Tr(ClassDisplayName(ClassId));
+				Names += (Names.IsEmpty() ? TEXT("") : TEXT(", ")) + FBSText::Tr(HeroWord(ClassId, true));
 			}
-			const bool bMine = Player && Classes.Contains(Player->GetClassId());
+			const bool bMine = Player && (Classes.Contains(Player->GetClassId()) || (UBSActionSubsystem::For(Player) && Spec->EquipSlot != EBSEquipSlot::MainHand && Spec->EquipSlot != EBSEquipSlot::OffHand));
 			Out.Add(BSFMT("Requires: {Class}", FBSArg::Typed(TEXT("Class"), Names)), bMine ? TipDim : TipLoss);
 		}
 	}
@@ -897,6 +898,14 @@ bool UBSUISubsystem::BuildSkillTooltip(FName SkillId, FBSUITooltip& Out) const
 				}
 			}
 		}
+	}
+	// In the action combat a skill is a weapon's, learned with that weapon's points: any of them can be read.
+	const UBSActionSubsystem* Action = UBSActionSubsystem::Get(this);
+	const bool bAction = Action && Action->IsApplied();
+	FBSSkillSpec OfWeapon;
+	if (!Found && bAction && Action->FindSkillSpec(SkillId, OfWeapon))
+	{
+		Found = &OfWeapon;
 	}
 	if (!Found)
 	{
@@ -1080,9 +1089,9 @@ bool UBSUISubsystem::BuildSkillTooltip(FName SkillId, FBSUITooltip& Out) const
 	}
 	if (Spec.bChannel)
 	{
-		Out.Add(BSLOC("Its hits land one after another while you channel. Moving stops it."), TipDim);
+		if (!bAction) { Out.Add(BSLOC("Its hits land one after another while you channel. Moving stops it."), TipDim); }
 	}
-	else if (Spec.CastTime > 0.f)
+	else if (Spec.CastTime > 0.f && !bAction)
 	{
 		Out.Add(BSLOC("Moving breaks the cast."), TipDim);
 	}
@@ -1098,7 +1107,11 @@ bool UBSUISubsystem::BuildSkillTooltip(FName SkillId, FBSUITooltip& Out) const
 
 	// 6. What it asks of him: red when he does not meet it.
 	Out.Section();
-	if (!bMine)
+	if (bAction)
+	{
+		// (The weapons' window says what learning it asks.)
+	}
+	else if (!bMine)
 	{
 		Out.Add(BSFMT("Requires: {Class}", FBSArg::Typed(TEXT("Class"), FBSText::Tr(ClassDisplayName(OfClass)))), TipLoss);
 	}

@@ -5,6 +5,7 @@
 #include "BSMountComponent.h"
 #include "BSGlideComponent.h"
 #include "BSChatSubsystem.h"
+#include "BSActionSubsystem.h"
 #include "BSCombatComponent.h"
 #include "BSCombatSubsystem.h"
 #include "BSGameSettings.h"
@@ -1933,6 +1934,10 @@ void UBSNpcSubsystem::OnEscapeKey()
 
 void UBSNpcSubsystem::OnLeftPressed()
 {
+	if (const UBSActionSubsystem* Action = UBSActionSubsystem::Get(this); Action && Action->HasMouse())
+	{
+		return;   // the action combat's blow
+	}
 	bLeftHeld = true;
 	LeftMoved = 0.f;
 	LeftTime = GetWorld() ? GetWorld()->GetRealTimeSeconds() : 0.0;
@@ -1971,6 +1976,10 @@ void UBSNpcSubsystem::OnLeftReleased()
 
 void UBSNpcSubsystem::OnRightPressed()
 {
+	if (const UBSActionSubsystem* Action = UBSActionSubsystem::Get(this); Action && Action->HasMouse())
+	{
+		return;   // the action combat's block or aim
+	}
 	bRightHeld = true;
 	RightMoved = 0.f;
 	RightTime = GetWorld() ? GetWorld()->GetRealTimeSeconds() : 0.0;

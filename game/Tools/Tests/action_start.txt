@@ -1,0 +1,37 @@
+# World Reborn Online: a new player's way in with the action combat on (the game's own setting, nothing said here):
+# the title, a hero with a starting weapon instead of a class, the world, and what he learned after a save and a load.
+# Its own save slot. Leave the mouse alone while it runs.
+# Run: pwsh -File Tools/run_game.ps1 -Map /Game/BrokenSky/Maps/L_Zone -Test Tools/Tests/action_start.txt -TimeoutSeconds 600
+#! -Person
+#! -Extra -BSSaveSlot=Test_ActionStart
+0.50 BSUIScale 1.0
+1.00 BSSaveWipe
+48.00 BSUIExpect titlepage title
+49.10 BSUIType Lantern
+49.70 BSUIClick title.login 0.5 0.5
+52.50 BSUIClick create.panel 0.5 0.4072
+54.00 BSUIClick create.panel 0.875 0.147
+54.80 BSUIClick create.panel 0.5 0.4482
+55.20 shot action_start_01_create
+55.80 BSUIType Tobba
+57.50 BSUIClick select.enter 0.5 0.5
+74.00 BSUIExpect titlepage none
+74.30 BSActExpect on 1
+74.30 BSActExpect race warpig
+74.30 BSActExpect learned 2
+74.40 BSActStatus
+74.50 shot action_start_02_world
+75.00 BSMastery 7
+75.10 BSActSkills
+75.20 BSActKey 1 wa_hunters_breath
+75.30 BSSaveNow
+77.00 BSLearn none
+77.00 BSActExpect learned 0
+# (At once: a reset is saved by itself half a second later.)
+77.00 BSSaveLoad
+82.00 BSActExpect learned 10
+82.00 BSActCheck on_key wa_hunters_breath
+82.00 BSActCheck off_key sk_drawn_shot
+83.00 BSActStatus
+84.00 shot action_start_03_loaded
+85.0 quit

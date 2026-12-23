@@ -28,6 +28,10 @@ struct FBSWeaponLook
 	UPROPERTY(EditAnywhere, Config, Category = "Weapon", meta = (AllowedClasses = "/Script/Engine.StaticMesh"))
 	FSoftObjectPath Mesh;
 
+	/** Nothing to see (bare or wrapped fists): it is worn in the main hand and has no mesh. */
+	UPROPERTY(EditAnywhere, Config, Category = "Weapon")
+	bool bBare = false;
+
 	/** The +ClassGear= row whose sockets it is carried on (cl_knight for a sword, cl_skirmisher for a pair of daggers): the
 	 *  weapon's kind decides where it hangs, not who holds it. None: the holder's class's row. */
 	UPROPERTY(EditAnywhere, Config, Category = "Weapon")
@@ -49,6 +53,14 @@ struct FBSWeaponLook
 	 *  elf man; weapon_stow_fit.json). Zero: on the socket itself. */
 	UPROPERTY(EditAnywhere, Config, Category = "Weapon")
 	FVector StowedOffset = FVector::ZeroVector;
+
+	/** Its turn on the stowed socket, about its own grip: a sword hangs point down, where a staff stands. */
+	UPROPERTY(EditAnywhere, Config, Category = "Weapon")
+	FRotator StowedTurn = FRotator::ZeroRotator;
+
+	/** Its turn in the hand, about its own grip: how the fist sits on it (a rifle's stock lies aslant in the palm). Written by the pose tools. */
+	UPROPERTY(EditAnywhere, Config, Category = "Weapon")
+	FRotator DrawnTurn = FRotator::ZeroRotator;
 
 	/** Its shift more in the saddle, centimetres in the same axes as StowedOffset (the piece's own place then, so in the
 	 *  saddle along the turned piece), eased in with the saddle's turn (GearRideTilt): the

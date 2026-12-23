@@ -130,6 +130,8 @@ struct BROKENSKY_API FBSCombatData
 
 	/** A clip's hit moment and length in seconds, by clip name (hero_clips.json: times.hit_s, seconds; Death: times.down_s). */
 	TMap<FName, float> ClipHitSeconds;
+	/** A bow's clip: when the arrow is on the string and when it leaves it. */
+	TMap<FName, FVector2f> ClipArrowSeconds;
 	TMap<FName, float> ClipSeconds;
 	/** A piece's own way through a draw or a stow (hero_clips.json: piece_keys), by clip name: DrawBack, StowBack. */
 	TMap<FName, FBSPieceKeys> ClipPieceKeys;

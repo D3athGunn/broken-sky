@@ -115,6 +115,10 @@ FVector UBSGearSettings::BodyPieceScale(FName StowedSocket, float BodyScale)
 bool UBSGearSettings::MakePieces(FName ClassId, FName MainItem, FBSClassGear& Out)
 {
 	const FBSWeaponLook* Look = LookOf(MainItem);
+	if (Look && Look->bBare)
+	{
+		return true;
+	}
 	const FBSClassGear* Own = UBSGameSettings::Get()->FindGear(Look && !Look->Sockets.IsNone() ? Look->Sockets : ClassId);
 	if (!Look || !Own || Look->Mesh.IsNull() || Look->bOffHand)
 	{

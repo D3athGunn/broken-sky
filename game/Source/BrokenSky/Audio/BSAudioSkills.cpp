@@ -23,6 +23,7 @@
 // quieter, shorter version of themselves; a kind of sound has its own limit of voices at once (audio.json "limit").
 
 #include "BSAudioSubsystem.h"
+#include "BSActionData.h"
 #include "BSAudioSettings.h"
 #include "BSCombatComponent.h"
 #include "BSCombatSettings.h"
@@ -202,6 +203,7 @@ bool UBSAudioSubsystem::PlaySkillSound(FName Event, const FVector& At, const UBS
 
 void UBSAudioSubsystem::HandleCastStarted(UBSCombatComponent* Unit, FName SkillId, float Seconds)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	if (!Unit || !Data.SkillSounds.Contains(SkillId))
 	{
 		return;
@@ -253,6 +255,7 @@ void UBSAudioSubsystem::HandleCastStarted(UBSCombatComponent* Unit, FName SkillI
 
 void UBSAudioSubsystem::HandleHeld(UBSCombatComponent* By, FName SkillId, bool bTook, TWeakObjectPtr<UBSCombatComponent> Unit)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	// A root took (single player, a server): its skill and its hand, as it lands, so a root another lays in the same
 	// moment is not taken for Stonehold's (the judge's second read, 6 Dec 2026).
 	const UBSCombatComponent* HeldUnit = Unit.Get();
@@ -268,6 +271,7 @@ void UBSAudioSubsystem::HandleHeld(UBSCombatComponent* By, FName SkillId, bool b
 
 void UBSAudioSubsystem::HandleCastEnded(UBSCombatComponent* Unit, FName SkillId, bool bCompleted)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	if (!Unit)
 	{
 		return;
@@ -327,6 +331,7 @@ void UBSAudioSubsystem::HandleCastEnded(UBSCombatComponent* Unit, FName SkillId,
 
 void UBSAudioSubsystem::HandleGroundEffect(UBSCombatComponent* Source, FName SkillId, FVector Location, float Radius, float Seconds)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	if (!Data.SkillSounds.Contains(SkillId))
 	{
 		return;

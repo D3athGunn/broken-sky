@@ -1,0 +1,92 @@
+# Every light blow, the heavy and every skill at the moment it lands, from his front. Written by D:/Kimodo/design/film_test.py.
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_rune_staff
+7.40 BSActSlot 1
+8.90 BSMastery 14
+8.90 BSActSkills
+8.90 BSActReset
+8.90 BSActView 35 330 30 45
+9.30 shot film_rune_staff_00stand
+9.40 BSActReset
+9.75 BSAct light
+10.03 shot film_rune_staff_0light1
+11.48 BSAct draw
+12.78 shot film_rune_staff_0heavy_a
+12.78 BSAct loose
+12.96 shot film_rune_staff_0heavy_b
+14.01 BSActKey 1 sk_falling_shard
+14.11 BSActReset
+14.11 BSTeleport -3000 -3000 100 180
+14.11 BSLook 220 -5
+14.46 BSAct skill 1
+14.66 shot film_rune_staff_01falling_shard_a
+14.90 shot film_rune_staff_01falling_shard_b
+15.80 BSActKey 2 sk_shard_lance
+15.90 BSActReset
+15.90 BSTeleport -3000 -3000 100 180
+15.90 BSLook 220 -5
+16.25 BSAct skill 2
+16.50 shot film_rune_staff_02shard_lance_a
+16.80 shot film_rune_staff_02shard_lance_b
+17.70 BSActKey 3 sk_rune_ring
+17.80 BSActReset
+17.80 BSTeleport -3000 -3000 100 180
+17.80 BSLook 220 -5
+18.15 BSAct skill 3
+18.38 shot film_rune_staff_03rune_ring_a
+18.65 shot film_rune_staff_03rune_ring_b
+19.55 BSActKey 4 wa_shardfall
+19.65 BSActReset
+19.65 BSTeleport -3000 -3000 100 180
+19.65 BSLook 220 -5
+20.00 BSAct skill 4
+20.32 shot film_rune_staff_04shardfall_a
+20.71 shot film_rune_staff_04shardfall_b
+21.61 BSActKey 5 wa_rune_barrage
+21.71 BSActReset
+21.71 BSTeleport -3000 -3000 100 180
+21.71 BSLook 220 -5
+22.06 BSAct skill 5
+22.24 shot film_rune_staff_05rune_barrage_a
+22.45 shot film_rune_staff_05rune_barrage_b
+23.35 BSActKey 1 sk_stonehold
+23.45 BSActReset
+23.45 BSTeleport -3000 -3000 100 180
+23.45 BSLook 220 -5
+23.80 BSAct skill 1
+23.95 shot film_rune_staff_06stonehold_a
+24.13 shot film_rune_staff_06stonehold_b
+25.03 BSActKey 2 sk_rune_step
+25.13 BSActReset
+25.13 BSTeleport -3000 -3000 100 180
+25.13 BSLook 220 -5
+25.48 BSAct skill 2
+25.55 shot film_rune_staff_07rune_step_a
+25.63 shot film_rune_staff_07rune_step_b
+26.53 BSActKey 3 wa_rune_shell
+26.63 BSActReset
+26.63 BSTeleport -3000 -3000 100 180
+26.63 BSLook 220 -5
+26.98 BSAct skill 3
+27.09 shot film_rune_staff_08rune_shell_a
+27.23 shot film_rune_staff_08rune_shell_b
+28.13 BSActKey 4 wa_heavy_air
+28.23 BSActReset
+28.23 BSTeleport -3000 -3000 100 180
+28.23 BSLook 220 -5
+28.58 BSAct skill 4
+28.76 shot film_rune_staff_09heavy_air_a
+28.97 shot film_rune_staff_09heavy_air_b
+29.87 BSActKey 5 wa_stone_pulse
+29.97 BSActReset
+29.97 BSTeleport -3000 -3000 100 180
+29.97 BSLook 220 -5
+30.32 BSAct skill 5
+30.52 shot film_rune_staff_10stone_pulse_a
+30.76 shot film_rune_staff_10stone_pulse_b
+31.91 quit

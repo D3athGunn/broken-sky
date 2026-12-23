@@ -1,5 +1,6 @@
 #include "BSCombatData.h"
 #include "BSCombatSettings.h"
+#include "BSActionData.h"
 #include "BrokenSky.h"
 #include "BSText.h"
 #include "Dom/JsonObject.h"
@@ -132,6 +133,31 @@ void FBSCombatData::Load()
 		UE_LOG(LogBrokenSky, Warning, TEXT("Combat: %s%s not read from %s; TEST DATA stands in (run python Tools/AIPlayers/sync_data.py)"),
 			Classes.Num() == 0 ? TEXT("classes.json ") : TEXT(""), Creatures.Num() == 0 ? TEXT("creatures.json") : TEXT(""), *DataPath(TEXT("")));
 		AddTestData();
+	}
+	// A weapon of the action combat that is none of the game's classes' stands on a class of its own: a copy with one skill.
+	for (const FBSActWeapon& Weapon : FBSActionData::Get().Weapons)
+	{
+		const FBSClassSpec* Like = Weapon.ClassLike.IsNone() ? nullptr : Classes.Find(Weapon.ClassLike);
+		if (!Like || Classes.Contains(Weapon.ClassId))
+		{
+			continue;
+		}
+		FBSClassSpec Own = *Like;
+		Own.Id = Weapon.ClassId;
+		Own.Name = Weapon.Name;
+		Own.Weapon = Weapon.Name.ToLower();
+		Own.Skills.RemoveAll([&Weapon](const FBSSkillSpec& Skill) { return Skill.Id != Weapon.BasicLike; });
+		for (FBSSkillSpec& Skill : Own.Skills)
+		{
+			Skill.Id = Weapon.BasicId;
+			Skill.Name = Weapon.BasicName;
+			Skill.Clip = NAME_None;
+		}
+		if (Own.Skills.IsEmpty())
+		{
+			UE_LOG(LogBrokenSky, Error, TEXT("Combat: %s has no skill %s for the %s"), *Weapon.ClassLike.ToString(), *Weapon.BasicLike.ToString(), *Weapon.Name);
+		}
+		Classes.Add(Own.Id, MoveTemp(Own));
 	}
 	bLoaded = true;
 
@@ -282,6 +308,14 @@ int32 FBSCombatData::SetSkillFields(FBSSkillSpec& Skill, const TSharedPtr<FJsonO
 	bool bYes = false;
 	if (Object->TryGetBoolField(TEXT("arrives_at_once"), bYes)) { Skill.bArrivesAtOnce = bYes; ++Count; }
 	if (Object->TryGetBoolField(TEXT("frees_holds"), bYes)) { Skill.bFreesHolds = bYes; ++Count; }
+	if (Object->TryGetBoolField(TEXT("grit"), bYes)) { Skill.bGrit = bYes; ++Count; }
+	Take(TEXT("counter_s"), Skill.CounterSeconds);
+	Take(TEXT("rush_cm"), Skill.RushCm);
+	Take(TEXT("burst"), Skill.BurstCm);
+	if (Object->HasTypedField<EJson::Number>(TEXT("move"))) { Take(TEXT("move"), Skill.MoveShare); }
+	float Friends = static_cast<float>(Skill.FriendsMost);
+	Take(TEXT("allies"), Friends);
+	Skill.FriendsMost = FMath::RoundToInt32(Friends);
 	return Count;
 }
 
@@ -962,6 +996,7 @@ void FBSCombatData::LoadBodyClips(const FString& Path)
 void FBSCombatData::LoadHeroClips(const FString& Path)
 {
 	ClipHitSeconds.Reset();
+	ClipArrowSeconds.Reset();
 	ClipSeconds.Reset();
 	ClipPieceKeys.Reset();
 	const FJsonPtr Root = LoadObject(Path);
@@ -990,6 +1025,12 @@ void FBSCombatData::LoadHeroClips(const FString& Path)
 			if ((*Times)->TryGetNumberField(TEXT("hit_s"), Hit) || (*Times)->TryGetNumberField(TEXT("down_s"), Hit))
 			{
 				ClipHitSeconds.Add(FName(*Name), static_cast<float>(Hit));
+			}
+			// a bow's clip: when the arrow is on the string, and when it leaves it
+			double Nock = 0.0, Loose = 0.0;
+			if ((*Times)->TryGetNumberField(TEXT("nock_s"), Nock) && (*Times)->TryGetNumberField(TEXT("loose_s"), Loose))
+			{
+				ClipArrowSeconds.Add(FName(*Name), FVector2f(static_cast<float>(Nock), static_cast<float>(Loose)));
 			}
 		}
 		// [seconds, qx, qy, qz, qw, x, y, z cm] per key, in the socket's own space as Unreal has it

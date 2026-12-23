@@ -1,0 +1,172 @@
+# World Reborn Online: the rules for great fights, and what the New World kits brought (counter, grit, trap, a leap that shoots).
+# Written by Tools/Action/make_action_test.py. Nothing uses the real mouse.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_rules.txt -TimeoutSeconds 200
+1.0 BSCombatLog 1
+1.0 BSAction 1
+1.2 BSTeleport -3000 -3000 100 180
+1.2 BSLook 215 -8
+1.4 BSCombatLevel 8
+1.4 BSBody human m cl_knight
+
+# ---- Nine stand together: what strikes a place strikes five
+2.0 BSCombatClear
+8.6 BSWeapon 1 wp_greatsword
+8.8 BSActSlot 1
+10.0 BSActExpect weapon wp_greatsword
+10.0 BSMastery 14
+10.0 BSLearn none
+10.0 BSActSkills
+10.0 BSActKey 1 wa_ground_breaker
+10.0 BSActKey 2 wa_steel_whirl
+10.0 BSActKey 3 wa_unstoppable
+10.3 BSCombatClear
+10.6 BSActReset
+10.6 BSCombatSpawn cr_furrow_boar 190 -180
+10.6 BSCombatSpawn cr_furrow_boar 250 -135
+10.6 BSCombatSpawn cr_furrow_boar 190 -90
+10.6 BSCombatSpawn cr_furrow_boar 250 -45
+10.6 BSCombatSpawn cr_furrow_boar 190 0
+10.6 BSCombatSpawn cr_furrow_boar 250 45
+10.6 BSCombatSpawn cr_furrow_boar 190 90
+10.6 BSCombatSpawn cr_furrow_boar 250 135
+10.6 BSCombatSpawn cr_furrow_boar 190 180
+11.1 BSActAim
+11.25 BSActAim
+11.25 BSActMark
+11.3 BSAct skill 1
+12.0 shot rules_ground_breaker
+12.6 BSActRule whole 4
+13.2 BSCombatClear
+19.8 BSWeapon 1 wp_fire_staff
+20.0 BSActSlot 1
+21.2 BSActExpect weapon wp_fire_staff
+21.2 BSMastery 14
+21.2 BSLearn none
+21.2 BSActSkills
+21.2 BSActKey 1 wa_meteor
+21.2 BSActKey 2 wa_fire_whirl
+21.2 BSActKey 3 wa_burnout
+21.2 BSActKey 4 wa_burning_circle
+21.5 BSCombatClear
+21.8 BSActReset
+21.8 BSCombatSpawn cr_furrow_boar 600 -180
+21.8 BSCombatSpawn cr_furrow_boar 660 -135
+21.8 BSCombatSpawn cr_furrow_boar 600 -90
+21.8 BSCombatSpawn cr_furrow_boar 660 -45
+21.8 BSCombatSpawn cr_furrow_boar 600 0
+21.8 BSCombatSpawn cr_furrow_boar 660 45
+21.8 BSCombatSpawn cr_furrow_boar 600 90
+21.8 BSCombatSpawn cr_furrow_boar 660 135
+21.8 BSCombatSpawn cr_furrow_boar 600 180
+22.3 BSActAim
+22.45 BSActAim
+22.45 BSActMark
+22.5 BSAct skill 1
+23.5 shot rules_meteor
+24.9 BSActRule whole 4
+25.2 BSCombatClear
+25.5 BSActReset
+25.5 BSCombatSpawn cr_furrow_boar 190 -180
+25.5 BSCombatSpawn cr_furrow_boar 250 -135
+25.5 BSCombatSpawn cr_furrow_boar 190 -90
+25.5 BSCombatSpawn cr_furrow_boar 250 -45
+25.5 BSCombatSpawn cr_furrow_boar 190 0
+25.5 BSCombatSpawn cr_furrow_boar 250 45
+25.5 BSCombatSpawn cr_furrow_boar 190 90
+25.5 BSCombatSpawn cr_furrow_boar 250 135
+25.5 BSCombatSpawn cr_furrow_boar 190 180
+26.0 BSActAim
+26.15 BSActAim
+26.15 BSActMark
+26.2 BSAct skill 3
+26.5 shot rules_burnout
+27.5 BSActRule whole 4
+
+# ---- Holds wear off; grit is not staggered
+28.0 BSActRule holds
+28.6 BSCombatClear
+35.2 BSWeapon 1 wp_greatsword
+35.4 BSActSlot 1
+36.6 BSActExpect weapon wp_greatsword
+36.6 BSMastery 14
+36.6 BSLearn none
+36.6 BSActSkills
+36.6 BSActKey 1 wa_unstoppable
+36.9 BSCombatClear
+37.2 BSActReset
+37.2 BSCombatSpawn cr_furrow_boar 190 0
+37.7 BSActAim
+37.85 BSActAim
+37.85 BSActMark
+37.9 BSActRule grit 0
+37.9 BSAct skill 1
+38.6 BSActRule grit 1
+45.1 BSActRule grit 0
+
+# ---- The Katana's scabbard waits: the next blow from the front does nothing and is answered
+45.7 BSCombatClear
+52.3 BSWeapon 1 wp_katana
+52.5 BSActSlot 1
+53.7 BSActExpect weapon wp_katana
+53.7 BSMastery 14
+53.7 BSLearn none
+53.7 BSActSkills
+53.7 BSActKey 1 wa_empty_scabbard
+53.7 BSActKey 2 wa_iai_draw
+53.7 BSActKey 3 wa_flash_step
+53.7 BSActKey 4 wa_petal_guard
+54.0 BSCombatClear
+54.3 BSActReset
+54.55 BSCombatSpawn cr_furrow_boar 190 0
+54.8 BSActAim
+54.95 BSActAim
+54.95 BSActMark
+55.0 BSActFace
+55.0 BSAct skill 1
+55.45 BSActMark
+55.45 BSActFace
+55.45 BSActStruck
+55.55 BSActExpect whole
+55.55 shot rules_counter
+55.85 BSActExpect foe_hurt 10
+57.45 BSActMark
+57.45 BSActFace
+57.45 BSActStruck
+57.5 BSActExpect hurt
+
+# ---- The trap waits for a foe; the leap back shoots
+58.1 BSCombatClear
+64.7 BSWeapon 1 wp_musket
+64.9 BSActSlot 1
+66.1 BSActExpect weapon wp_musket
+66.1 BSMastery 14
+66.1 BSLearn none
+66.1 BSActSkills
+66.1 BSActKey 1 wa_powder_flash
+66.4 BSCombatClear
+66.7 BSActReset
+66.7 BSCombatSpawn cr_furrow_boar 700 0
+67.2 BSActAim
+67.35 BSActAim
+67.35 BSActMark
+67.4 BSAct skill 1
+68.7 shot rules_trap
+68.7 BSActExpect foe_hurt 5
+69.3 BSCombatClear
+75.9 BSWeapon 1 wp_bow
+76.1 BSActSlot 1
+77.3 BSActExpect weapon wp_bow
+77.3 BSMastery 14
+77.3 BSLearn none
+77.3 BSActSkills
+77.3 BSActKey 1 sk_leap_back
+77.6 BSCombatClear
+77.9 BSActReset
+77.9 BSCombatSpawn cr_furrow_boar 500 0
+78.4 BSActAim
+78.55 BSActAim
+78.55 BSActMark
+78.6 BSAct skill 1
+79.2 shot rules_leap
+80.1 BSActExpect foe_hurt 5
+80.6 quit

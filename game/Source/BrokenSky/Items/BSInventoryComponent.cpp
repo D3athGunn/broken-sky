@@ -1,4 +1,5 @@
 #include "BSInventoryComponent.h"
+#include "BSActionSubsystem.h"
 #include "BSCombatComponent.h"
 #include "BSCombatSettings.h"
 #include "BSCombatSubsystem.h"
@@ -1198,7 +1199,9 @@ bool UBSInventoryComponent::ClassMayWear(const FBSItemSpec& Spec) const
 {
 	const UBSCombatComponent* Combat = GetCombat();
 	const FName ClassId = Combat ? Combat->GetClassId() : FName();
-	if (!Spec.ForClass.IsNone() && Spec.ForClass != ClassId)
+	const bool bInHand = Spec.EquipSlot == EBSEquipSlot::MainHand || Spec.EquipSlot == EBSEquipSlot::OffHand;
+	// The action combat has no classes: anyone wears any armour; a weapon goes with the kind he has in his hands.
+	if (!Spec.ForClass.IsNone() && Spec.ForClass != ClassId && (bInHand || !UBSActionSubsystem::For(Combat)))
 	{
 		return false;
 	}
@@ -1384,6 +1387,27 @@ void UBSInventoryComponent::HandleHeroSetup()
 		bStartArmour = bStartArmour || Kit.Num() > 0;
 	}
 	Refit();
+}
+
+void UBSInventoryComponent::SwapHands(FName ClassId, bool bHas, FName Main, FName Off)
+{
+	KitClass = ClassId;
+	// (An item a new build no longer has: the weapon's first pieces again.)
+	if (!bHas || Main.IsNone() || !Find(Main) || (!Off.IsNone() && !Find(Off)))
+	{
+		StartingPieces(ClassId, Main, Off);
+	}
+	const FName MainBefore = GetWorn(EBSEquipSlot::MainHand);
+	const FName OffBefore = GetWorn(EBSEquipSlot::OffHand);
+	SetWorn(EBSEquipSlot::MainHand, Main);
+	SetWorn(EBSEquipSlot::OffHand, Off);
+	Refit();
+	if (!bQuiet)
+	{
+		OnWornChanged.Broadcast(EBSEquipSlot::MainHand, Main, MainBefore);
+		OnWornChanged.Broadcast(EBSEquipSlot::OffHand, Off, OffBefore);
+	}
+	Changed(TEXT("the other weapon came into his hands"));
 }
 
 int32 UBSInventoryComponent::WearStartArmour(FName ClassId)

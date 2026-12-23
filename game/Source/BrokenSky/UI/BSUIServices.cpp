@@ -14,6 +14,7 @@
 // trainer ("teaches") and the guild book ("service": guild). UBSNpcSubsystem::HasService answers for each.
 
 #include "BSUISubsystem.h"
+#include "BSActionSubsystem.h"
 #include "BSItemSubsystem.h"
 #include "BSNet.h"
 #include "BSNpcSubsystem.h"
@@ -79,7 +80,7 @@ bool UBSUISubsystem::MakeService(FName NpcId, FBSUIService& Out) const
 		const EBSItemResult Answer = Items ? Items->GetTrainerOffers(NpcId, Offers) : EBSItemResult::NotATrainer;
 		if (Answer == EBSItemResult::OtherClass)
 		{
-			Out.ForYou = FBSText::Tr(BSLOC("Not your class."));
+			Out.ForYou = UBSActionSubsystem::IsOnIn(this) ? FString(TEXT("Your skills come from your weapons: press P.")) : FBSText::Tr(BSLOC("Not your class."));
 		}
 		else if (Answer == EBSItemResult::Done)
 		{

@@ -95,21 +95,27 @@ void UBSHeroAnimInstance::NativeUninitializeAnimation()
 
 void UBSHeroAnimInstance::FollowShot(FName Clip, UAnimMontage* Montage)
 {
-	if (IsRunningDedicatedServer() || (Clip != TEXT("Shoot") && Clip != TEXT("ShootHeld") && Clip != TEXT("ShootUpper")))
+	UBSCombatSubsystem* Combat = UBSCombatSubsystem::Get(this);
+	FString Whole = Clip.ToString();
+	Whole.RemoveFromEnd(TEXT("Upper"));
+	const FVector2f* Arrow = Combat ? Combat->GetData().ClipArrowSeconds.Find(FName(*Whole)) : nullptr;
+	if (IsRunningDedicatedServer() || (!Arrow && Clip != TEXT("Shoot") && Clip != TEXT("ShootHeld") && Clip != TEXT("ShootUpper")))
 	{
 		// Another slot can start playing while the archer still holds the draw.
 		return;
 	}
 	ClearArrow();
-	UBSCombatSubsystem* Combat = UBSCombatSubsystem::Get(this);
 	const float* Hit = Combat ? Combat->GetData().ClipHitSeconds.Find(Clip) : nullptr;
-	ReleaseAt = Hit ? *Hit : (Clip == TEXT("ShootHeld") ? 1.5f : .5667f);
+	NockAt = Arrow ? Arrow->X : .19f;
+	ReleaseAt = Arrow ? Arrow->Y : Hit ? *Hit : (Clip == TEXT("ShootHeld") ? 1.5f : .5667f);
 	ShotMontage = Montage;
 }
 
 void UBSHeroAnimInstance::NativePostEvaluateAnimation()
 {
 	Super::NativePostEvaluateAnimation();
+	// A blade that lies in a scabbard is placed from the frame's own bones, which are not out yet (BonesDone).
+	if (!bSheathed) { TurnInFist(); }
 	if (ShotMontage.IsExplicitlyNull())
 	{
 		return;
@@ -129,7 +135,7 @@ void UBSHeroAnimInstance::NativePostEvaluateAnimation()
 		return;
 	}
 	// The first frames are the transition from rest. The bow is still at the side.
-	if (Time < .19f)
+	if (Time < NockAt)
 	{
 		HideArrow();
 		return;

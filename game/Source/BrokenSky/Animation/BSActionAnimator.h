@@ -74,10 +74,34 @@ public:
 	/** A held bow pauses just its own draw, never locomotion or another action. */
 	virtual void PauseDraw(bool bPause, float Share) {}
 
+	/** This action's clip is shown at Seconds of its own and kept there, from the spine up, until it is let go: a charged blow,
+	 *  a drawn bow. Asked for every frame while it is held; false if it cannot play. */
+	virtual bool HoldAction(FName ClipName, float Seconds) { return false; }
+
+	/** Both arms carry what is in the hand as this clip has them, under every action; none: as the body's own graph does.
+	 *  LeftCm: where the left palm closes on it, along the weapon from the right palm; 0: as the clip has it.
+	 *  bSheathed: the blade stays in the scabbard at his hip, the right hand on its hilt and the left at the scabbard's mouth. */
+	virtual void CarryAs(FName ClipName, float LeftCm = 0.f, bool bSheathed = false) {}
+
+	/** He runs out of a blow with the blade still out: his arms put it away while his legs run. False if it is home, or has none. */
+	virtual bool PutAway() { return false; }
+
+	/** While true an action moves the whole body even if he was running as it began: he plants his feet and strikes. */
+	virtual void UseWholeBody(bool bWhole) {}
+
+	/** The blow has landed: what is left of its clip takes so many seconds, so that a fast strike does not snap away. */
+	virtual void FollowThrough(float Seconds) {}
+
+	/** The held action goes on from where it is, at this rate; false if none is held. */
+	virtual bool LetActionGo(float PlayRate) { return false; }
+
 	// ---- A hero's actions (UBSHeroAnimInstance)
 
 	/** Play the action of this name; the seconds it takes at this rate, 0 if there is no clip of that name. */
 	virtual float PlayAction(FName ClipName, float PlayRate = 1.f, float BlendIn = 0.08f, float BlendOut = 0.15f, int32 Loops = 1) { return 0.f; }
+
+	/** Where the last action's clip is now, in its own seconds, and which clip that is; -1 when it no longer plays. */
+	virtual float ActionAt(FName& ClipName) const { return -1.f; }
 
 	/** End the action that plays. */
 	virtual void StopAction(float BlendOut = 0.2f) {}

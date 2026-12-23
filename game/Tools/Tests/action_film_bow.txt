@@ -1,0 +1,92 @@
+# Every light blow, the heavy and every skill at the moment it lands, from his front. Written by D:/Kimodo/design/film_test.py.
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_bow
+7.40 BSActSlot 1
+8.90 BSMastery 14
+8.90 BSActSkills
+8.90 BSActReset
+8.90 BSActView 35 330 30 45
+9.30 shot film_bow_00stand
+9.40 BSActReset
+9.75 BSAct light
+9.99 shot film_bow_0light1
+11.46 BSAct draw
+12.76 shot film_bow_0heavy_a
+12.76 BSAct loose
+12.82 shot film_bow_0heavy_b
+13.87 BSActKey 1 sk_drawn_shot
+13.97 BSActReset
+13.97 BSTeleport -3000 -3000 100 180
+13.97 BSLook 220 -5
+14.32 BSAct skill 1
+14.59 shot film_bow_01drawn_shot_a
+14.93 shot film_bow_01drawn_shot_b
+15.83 BSActKey 2 sk_anchor_shot
+15.93 BSActReset
+15.93 BSTeleport -3000 -3000 100 180
+15.93 BSLook 220 -5
+16.28 BSAct skill 2
+16.42 shot film_bow_02anchor_shot_a
+16.59 shot film_bow_02anchor_shot_b
+17.49 BSActKey 3 sk_high_volley
+17.59 BSActReset
+17.59 BSTeleport -3000 -3000 100 180
+17.59 BSLook 220 -5
+17.94 BSAct skill 3
+18.19 shot film_bow_03high_volley_a
+18.49 shot film_bow_03high_volley_b
+19.39 BSActKey 4 wa_barbed_arrow
+19.49 BSActReset
+19.49 BSTeleport -3000 -3000 100 180
+19.49 BSLook 220 -5
+19.84 BSAct skill 4
+19.97 shot film_bow_04barbed_arrow_a
+20.13 shot film_bow_04barbed_arrow_b
+21.03 BSActKey 5 wa_bursting_arrow
+21.13 BSActReset
+21.13 BSTeleport -3000 -3000 100 180
+21.13 BSLook 220 -5
+21.48 BSAct skill 5
+21.71 shot film_bow_05bursting_arrow_a
+21.98 shot film_bow_05bursting_arrow_b
+22.88 BSActKey 1 sk_splitting_volley
+22.98 BSActReset
+22.98 BSTeleport -3000 -3000 100 180
+22.98 BSLook 220 -5
+23.33 BSAct skill 1
+23.48 shot film_bow_06splitting_volley_a
+23.66 shot film_bow_06splitting_volley_b
+24.56 BSActKey 2 sk_leap_back
+24.66 BSActReset
+24.66 BSTeleport -3000 -3000 100 180
+24.66 BSLook 220 -5
+25.01 BSAct skill 2
+25.19 shot film_bow_07leap_back_a
+25.40 shot film_bow_07leap_back_b
+26.46 BSActKey 3 wa_twin_arrows
+26.56 BSActReset
+26.56 BSTeleport -3000 -3000 100 180
+26.56 BSLook 220 -5
+26.91 BSAct skill 3
+27.03 shot film_bow_08twin_arrows_a
+27.17 shot film_bow_08twin_arrows_b
+28.07 BSActKey 4 wa_hunters_breath
+28.17 BSActReset
+28.17 BSTeleport -3000 -3000 100 180
+28.17 BSLook 220 -5
+28.52 BSAct skill 4
+28.63 shot film_bow_09hunters_breath_a
+28.77 shot film_bow_09hunters_breath_b
+29.67 BSActKey 5 wa_skewering_arrow
+29.77 BSActReset
+29.77 BSTeleport -3000 -3000 100 180
+29.77 BSLook 220 -5
+30.12 BSAct skill 5
+30.35 shot film_bow_10skewering_arrow_a
+30.62 shot film_bow_10skewering_arrow_b
+31.82 quit

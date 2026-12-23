@@ -661,6 +661,58 @@ public:
 	virtual void StopHands(FName ClipName, float BlendOut) override;
 	virtual bool GetHandReachPose(FBSHandReachPose& Out) const override;
 	virtual void PauseDraw(bool bPause, float Share) override;
+	virtual bool HoldAction(FName ClipName, float Seconds) override;
+	virtual bool LetActionGo(float PlayRate) override;
+	virtual float ActionAt(FName& ClipName) const override;
+	virtual void UseWholeBody(bool bWhole) override { bWholeBody = bWhole; }
+	virtual void FollowThrough(float Seconds) override;
+	virtual void CarryAs(FName ClipName, float LeftCm = 0.f, bool bInSheath = false) override;
+	virtual bool PutAway() override;
+
+	/** How much both arms carry a two-handed weapon now, and each arm bone's turn for it (CarryAs). */
+	float CarryAlpha = 0.f;
+	TArray<TPair<FName, FQuat>> CarryTurns;
+	/** Where the left palm closes on it (CarryAs), and the two palms: the hand sockets, in their hand bones. */
+	float CarryLeftCm = 0.f;
+	FTransform CarryPalmR = FTransform::Identity;
+	FVector CarryPalmL = FVector::ZeroVector;
+	/** The clips that keep both hands on the weapon: how much of one shows, where the left palm is in it, and for a gun at the
+	 *  shoulder how much of that and which way the barrel points, in the mesh. */
+	void UpdateTwoHands();
+	/** The weapon's own turn in his fist (FBSWeaponLook::DrawnTurn). */
+	FQuat InFist = FQuat::Identity;
+	/** The same with nothing playing: a clip made with its weapon (Data/clip_grips.json) turns it in the fist as it goes. */
+	FQuat InFistRest = FQuat::Identity;
+	/** The weapon in his hand is turned as InFist says, after the pose; the piece is found again by what was written to it. */
+	void TurnInFist();
+	/** The frame's bones are final: the sheathed blade goes to its scabbard or his hand as they are now, not as they were. */
+	void BonesDone();
+	FDelegateHandle BonesHandle;
+	TWeakObjectPtr<UStaticMeshComponent> TurnedPiece;
+	FTransform TurnedRest = FTransform::Identity;
+	FTransform TurnedTo = FTransform::Identity;
+	/** A blade that lives in its scabbard (CarryAs): how much of it is in there now (1 home, 0 free of it), how firmly the clips
+	 *  that play hold the hilt there and the scabbard's mouth, and where the scabbard is on the bone it hangs from. */
+	bool bSheathed = false;
+	float SheathShare = 0.f;
+	float ClipHilt = 0.f;
+	float ClipMouth = 0.f;
+	FTransform SheathPlace = FTransform::Identity;
+	FName SheathBone;
+	TWeakObjectPtr<UStaticMeshComponent> SheathPiece;
+	bool FindSheath();
+	/** The weapon in the scabbard, drawn from it as far as SheathShare says, on the scabbard's bone. */
+	FTransform InSheath(float FurtherCm = 0.f) const;
+	/** The stance itself, on the whole body while he stands: its bones now, and how far the clip has run. */
+	TArray<TPair<FName, FTransform>> StanceBones;
+	float StanceSeconds = 0.f;
+	void TickStance(float DeltaSeconds);
+	/** The left hand's socket, in its bone. */
+	FTransform PalmLeft = FTransform::Identity;
+	float GripShare = 0.f;
+	float GripLeftCm = 0.f;
+	float ShoulderShare = 0.f;
+	FVector ShoulderWay = FVector::RightVector;
 
 	/**
 	 * Dead: the clip Death plays once and its last frame is held until he is alive again (SetDead(false)), whatever
@@ -707,6 +759,7 @@ private:
 	FVector ReleaseAxis = FVector::ForwardVector;
 	bool bArrowLoose = false;
 	float ReleaseAt = 0.f;
+	float NockAt = .19f;
 	void FollowShot(FName Clip, UAnimMontage* Montage);
 	void HideArrow();
 	void ClearArrow();
@@ -730,6 +783,9 @@ private:
 	/** The staff's hold: what the hero carries is asked a few times a second, not every frame. */
 	float StaffHoldCheckLeft = 0.f;
 	bool bStaffInHand = false;
+	FName CarryName;
+	/** The last jump, landing or stop on the slot: no action, his arms go on carrying through it. */
+	TWeakObjectPtr<class UAnimMontage> StepShot;
 
 	/** PlayFor: seconds of the clip to show before it blends out; negative plays it to its end. */
 	/** Plays a clip once on the one-shot slot. `What` names the clip's job: when the clip is not set, that is
@@ -755,6 +811,15 @@ private:
 	TWeakObjectPtr<class UAnimMontage> DeathMontage;
 	TWeakObjectPtr<class UAnimMontage> BowDraw;
 	TWeakObjectPtr<class UAnimMontage> Preparing;
+	/** The action that is held (HoldAction), its name, and the one that began last. */
+	TWeakObjectPtr<class UAnimMontage> HeldAction;
+	FName HeldName;
+	TWeakObjectPtr<class UAnimMontage> LastAction;
+	FName LastActionName;
+	bool bOnlyUpper = false;
+	bool bWholeBody = false;
+	/** How much of the action combat's sprint shows: a longer stride and a lean into it. */
+	float SprintAlpha = 0.f;
 	TWeakObjectPtr<class UAnimMontage> Flurry;
 	TWeakObjectPtr<class UAnimMontage> Brace;
 	bool bBraceRequested = false;

@@ -1,6 +1,7 @@
 #include "BSCombatSubsystem.h"
 #include "BSAIPlayerSubsystem.h"
 #include "BSCombatCheats.h"
+#include "BSActionSubsystem.h"
 #include "BSCombatComponent.h"
 #include "BSCombatSettings.h"
 #include "BSGameSettings.h"
@@ -151,6 +152,19 @@ void UBSCombatSubsystem::GetUnits(TArray<UBSCombatComponent*>& OutUnits) const
 			OutUnits.Add(Unit.Get());
 		}
 	}
+}
+
+void UBSCombatSubsystem::GetFriendsNear(const UBSCombatComponent* Unit, float Radius, TArray<UBSCombatComponent*>& OutUnits) const
+{
+	OutUnits.Reset();
+	for (const TWeakObjectPtr<UBSCombatComponent>& Other : Units)
+	{
+		if (Unit && Other.IsValid() && Other.Get() != Unit && !Other->IsDead() && Other->GetFaction() == Unit->GetFaction() && Unit->GetDistanceTo(Other.Get()) <= Radius)
+		{
+			OutUnits.Add(Other.Get());
+		}
+	}
+	OutUnits.Sort([Unit](const UBSCombatComponent& A, const UBSCombatComponent& B) { return Unit->GetDistanceTo(&A) < Unit->GetDistanceTo(&B); });
 }
 
 void UBSCombatSubsystem::GetHostilesNear(const UBSCombatComponent* Unit, float Radius, TArray<UBSCombatComponent*>& OutUnits) const
@@ -423,6 +437,10 @@ void UBSCombatSubsystem::CancelHeldPlayerSlot()
 
 void UBSCombatSubsystem::OnClickPressed()
 {
+	if (const UBSActionSubsystem* Action = UBSActionSubsystem::Get(this); Action && Action->HasMouse())
+	{
+		return;   // the button is a blow, not a choice
+	}
 	bClickHeld = true;
 	ClickMoved = 0.f;
 	ClickTime = GetWorld() ? GetWorld()->GetRealTimeSeconds() : 0.0;
@@ -1017,6 +1035,11 @@ bool UBSCombatSubsystem::IsGroundSeenFrom(const UBSCombatComponent& Unit, const 
 
 bool UBSCombatSubsystem::GetHeldGroundAim(FVector& OutPoint, float& OutRadius) const
 {
+	// The action combat's circle lies under its crosshair.
+	if (const UBSActionSubsystem* Action = UBSActionSubsystem::Get(this); Action && Action->GetPlacing(OutPoint, OutRadius))
+	{
+		return true;
+	}
 	const UBSCombatComponent* Player = PlayerCombat.Get();
 	FBSSkillSpec Skill;
 	if (HeldGroundSlot <= 0 || !IsMixedAim() || !Player || Player->IsDead() || !Player->GetSkillInSlot(HeldGroundSlot, Skill))
@@ -1115,6 +1138,23 @@ void UBSCombatSubsystem::LaunchAimed(UBSCombatComponent* Source, UBSCombatCompon
 		Shot.Aim = Aim;
 		Shot.Range = Range;
 		OnShotLaunched.Broadcast(Shot);
+	}
+}
+
+void UBSCombatSubsystem::LaunchFree(UBSCombatComponent* Source, const FBSSkillSpec& Skill, const FVector& From, const FVector& Way, float Speed, float Range, float Factor, uint8 Blow, float Burst,
+	const TSharedPtr<TMap<TWeakObjectPtr<UBSCombatComponent>, int32>>& Shared)
+{
+	UWorld* World = GetWorld();
+	if (!World || !Source)
+	{
+		return;
+	}
+	FActorSpawnParameters Params;
+	Params.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	if (ABSProjectile* Projectile = World->SpawnActor<ABSProjectile>(ABSProjectile::StaticClass(), From, Way.Rotation(), Params))
+	{
+		Projectile->LaunchFree(Source, Skill, Way, Speed, Range, Factor, Blow, Burst, Shared);
+		OnProjectileLaunched.Broadcast(Source, nullptr, Skill.Id, Projectile);
 	}
 }
 
@@ -1618,9 +1658,32 @@ void UBSCombatSubsystem::Tick(float DeltaTime)
 		UBSCombatComponent* Source = GroundEffects[Index].Source.Get();
 		if (Source && GroundEffects[Index].NextBeat <= 0.f)
 		{
-			GroundEffects[Index].NextBeat += 1.f;
+			// A charge in the ground (Powder Trap) does nothing until a foe stands on it: it is asked ten times a second.
+			const FBSSkillSpec& Laid = GroundEffects[Index].Skill;
+			const bool bTrap = Laid.DamageMax > 0.f && Laid.DamagePerSecond <= 0.f && Laid.HealPerSecond <= 0.f && Laid.LingerSeconds <= 0.f && Laid.MaxTargets > 0;
+			GroundEffects[Index].NextBeat += bTrap ? .1f : 1.f;
 			const FGroundEffect Beat = GroundEffects[Index];
-			const TArray<TWeakObjectPtr<UBSCombatComponent>> Inside = Units;
+			if (bTrap)
+			{
+				TArray<UBSCombatComponent*> Near, On;
+				GetHostilesNear(Source, 12000.f, Near);
+				for (UBSCombatComponent* Unit : Near)
+				{
+					if (On.Num() < Beat.Skill.MaxTargets && FVector::DistSquared2D(Unit->GetUnitLocation(), Beat.Location) <= FMath::Square(static_cast<double>(Beat.Skill.Radius))
+						&& (Unit->GetFaction() != EBSFaction::Neutral || Unit->IsInCombat())) { On.Add(Unit); }
+				}
+				if (On.Num() > 0)
+				{
+					GroundEffects[Index].Left = 0.f;
+					Note(FString::Printf(TEXT("%s's %s goes off under %d"), *Source->GetUnitName(), *Beat.Skill.Name, On.Num()));
+					for (UBSCombatComponent* Unit : On)
+					{
+						if (Beat.Source.IsValid()) { Source->StrikeForAction(Unit, Beat.Skill, 1.f, 2, false); }
+					}
+				}
+			}
+			int32 HurtNow = 0, HealedNow = 0;
+			const TArray<TWeakObjectPtr<UBSCombatComponent>> Inside = bTrap ? TArray<TWeakObjectPtr<UBSCombatComponent>>() : Units;
 			for (const TWeakObjectPtr<UBSCombatComponent>& Other : Inside)
 			{
 				UBSCombatComponent* Unit = Other.Get();
@@ -1652,6 +1715,14 @@ void UBSCombatSubsystem::Tick(float DeltaTime)
 						continue;
 					}
 				}
+				// A circle has a most, of foes and of friends.
+				int32& Reached = bHeals ? HealedNow : HurtNow;
+				const int32 Most = bHeals ? Beat.Skill.FriendsMost : Beat.Skill.MaxTargets;
+				if (Most > 0 && Reached >= Most)
+				{
+					continue;
+				}
+				++Reached;
 				GroundBeats.Add(Key, BeatNow);
 				if (bHeals)
 				{

@@ -92,6 +92,16 @@
    "spray": "#eef6ff",
    "roaddust": "#a38b6d",
    "grassdust": "#8c8862"
+  },
+  "wr_fire": {
+   "main": "#ff7a1e",
+   "second": "#ffc23d",
+   "spark": "#ffe2a0",
+   "ember": "#ff5a14",
+   "scorch": "#2e1c12",
+   "smoke": "#4a403a",
+   "white": "#ffffff",
+   "dust": "#c9b08a"
   }
  },
  "rows": {
@@ -12450,6 +12460,3243 @@
    "shake": "none",
    "look": "",
    "made": "a test"
+  },
+  "sk_musket_shot": {
+   "name": "Musket Shot",
+   "class": "cl_archer",
+   "look": "a flash and a puff of smoke at the muzzle, a thin bright streak",
+   "palette": "cl_archer",
+   "hit_stop_ms": 30,
+   "shake": "none",
+   "made": "own layers",
+   "travel_from": "source.main_tip",
+   "travel_arc": 0,
+   "travel_blend": 0.08,
+   "release": [
+    {
+     "kind": "sprite",
+     "cell": "spark",
+     "anchor": "source.main_tip",
+     "size": [
+      60,
+      190
+     ],
+     "life": 0.12,
+     "roll_random": false,
+     "tint": "spark",
+     "glow": 2.2,
+     "core": 1.0,
+     "solid": 0.25,
+     "shade": 0.6
+    },
+    {
+     "kind": "crumbs",
+     "cell": "puff",
+     "tint": "dust",
+     "solid": 0.7,
+     "glow": 0.95,
+     "core": 0.1,
+     "shade": 0.5,
+     "erode": [
+      0.05,
+      0.8
+     ],
+     "anchor": "source.main_tip",
+     "count": 6,
+     "speed": [
+      40,
+      150
+     ],
+     "throw": "out",
+     "gravity": 40,
+     "size": [
+      36,
+      120
+     ],
+     "life": [
+      0.5,
+      1.0
+     ]
+    }
+   ],
+   "travel": [
+    {
+     "kind": "tail",
+     "cell": "streak",
+     "length_s": 0.13,
+     "width": 34,
+     "tint": "white",
+     "glow": 1.5,
+     "core": 0.8,
+     "solid": 0.7,
+     "shade": 0.85,
+     "fade_in": 0.03,
+     "fade_out": 0.08
+    },
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "mover.body",
+     "size": [
+      30,
+      30
+     ],
+     "tint": "spark",
+     "glow": 2.2,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.7,
+     "fade_in": 0.02,
+     "fade_out": 0.05
+    }
+   ],
+   "impact": [
+    {
+     "kind": "sprite",
+     "cell": "streak",
+     "anchor": "target.struck",
+     "along_blow": true,
+     "on_screen": true,
+     "size": [
+      140,
+      290
+     ],
+     "aspect": 0.6,
+     "life": 0.15,
+     "fade_out": 0.07,
+     "tint": "white",
+     "glow": 2.6,
+     "core": 1.0,
+     "solid": 0.8,
+     "shade": 0.85
+    },
+    {
+     "kind": "sprite",
+     "cell": "spark",
+     "anchor": "target.struck",
+     "size": [
+      26,
+      80
+     ],
+     "life": 0.12,
+     "roll_random": true,
+     "tint": "spark",
+     "glow": 2.4,
+     "core": 1.0,
+     "solid": 0.25,
+     "shade": 0.6
+    },
+    {
+     "kind": "crumbs",
+     "cell": "puff",
+     "tint": "dust",
+     "solid": 0.7,
+     "glow": 0.95,
+     "core": 0.1,
+     "shade": 0.5,
+     "erode": [
+      0.05,
+      0.8
+     ],
+     "anchor": "target.struck",
+     "count": 2,
+     "speed": [
+      30,
+      70
+     ],
+     "throw": "out",
+     "gravity": -40,
+     "size": [
+      28,
+      62
+     ],
+     "life": [
+      0.3,
+      0.45
+     ]
+    }
+   ]
+  },
+  "sk_fire_bolt": {
+   "name": "Fire Bolt",
+   "look": "a ball of fire flies from the staff's stone and bursts",
+   "palette": "wr_fire",
+   "hit_stop_ms": 60,
+   "shake": "light",
+   "made": "own layers",
+   "travel_from": "source.main_top",
+   "travel_arc": 0,
+   "travel_blend": 0.1,
+   "cast": [
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "source.main_top",
+     "size": [
+      14,
+      80
+     ],
+     "life": 0.35,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "fade_in": 0.2
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "source.main_top",
+     "count": 5,
+     "speed": [
+      20,
+      70
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      14,
+      5
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    }
+   ],
+   "begin": [
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "source.main_top",
+     "size": [
+      14,
+      80
+     ],
+     "life": 0.35,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "fade_in": 0.2
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "source.main_top",
+     "count": 5,
+     "speed": [
+      20,
+      70
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      14,
+      5
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    }
+   ],
+   "release": [
+    {
+     "kind": "sprite",
+     "cell": "spark",
+     "anchor": "source.main_top",
+     "size": [
+      40,
+      150
+     ],
+     "life": 0.14,
+     "tint": "second",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4
+    }
+   ],
+   "travel": [
+    {
+     "kind": "tail",
+     "cell": "streak",
+     "length_s": 0.12,
+     "width": 54,
+     "tint": "ember",
+     "glow": 1.5,
+     "core": 0.5,
+     "solid": 0.65,
+     "shade": 0.75,
+     "fade_in": 0.03,
+     "fade_out": 0.1
+    },
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "mover.body",
+     "size": [
+      74,
+      74
+     ],
+     "pulse": [
+      0.1,
+      10.0
+     ],
+     "tint": "ember",
+     "glow": 1.5,
+     "core": 0.5,
+     "solid": 0.8,
+     "shade": 0.75,
+     "fade_in": 0.03,
+     "fade_out": 0.05
+    },
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "mover.body",
+     "size": [
+      32,
+      32
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 1.0,
+     "solid": 0.8,
+     "shade": 0.0,
+     "fade_in": 0.03,
+     "fade_out": 0.05
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "mover.body",
+     "follow": false,
+     "count": 1,
+     "every": 0.03,
+     "speed": [
+      10,
+      50
+     ],
+     "throw": "out",
+     "gravity": -80,
+     "drag": 1.0,
+     "size": [
+      16,
+      5
+     ],
+     "life": [
+      0.25,
+      0.45
+     ],
+     "tint": "second",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "anchor": "mover.body",
+     "follow": false,
+     "count": 1,
+     "every": 0.035,
+     "speed": [
+      5,
+      40
+     ],
+     "throw": "out",
+     "gravity": 60,
+     "drag": 1,
+     "size": [
+      36,
+      10
+     ],
+     "life": [
+      0.2,
+      0.4
+     ],
+     "roll_random": true,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    }
+   ],
+   "impact": [
+    {
+     "kind": "sprite",
+     "cell": "burst",
+     "anchor": "target.struck",
+     "size": [
+      64,
+      190
+     ],
+     "life": 0.18,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "roll_random": true,
+     "erode": [
+      0,
+      0.75
+     ]
+    },
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "target.struck",
+     "size": [
+      40,
+      150
+     ],
+     "life": 0.15,
+     "tint": "second",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 4,
+     "radius": 30,
+     "size": [
+      85,
+      28
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      100,
+      240
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 4,
+     "radius": 30,
+     "size": [
+      68,
+      22
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      100,
+      240
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 3,
+     "radius": 30,
+     "size": [
+      37,
+      12
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      100,
+      240
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "target.struck",
+     "count": 8,
+     "speed": [
+      160,
+      420
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      20,
+      6
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    }
+   ]
+  },
+  "fx_fire_jet": {
+   "name": "Flame Jet",
+   "look": "bursts of flame out of the staff",
+   "palette": "wr_fire",
+   "hit_stop_ms": 30,
+   "shake": "none",
+   "made": "own layers",
+   "swing": [
+    {
+     "kind": "sprite",
+     "cell": "burst",
+     "anchor": "source.main_top",
+     "size": [
+      60,
+      220
+     ],
+     "life": 0.2,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "roll_random": true,
+     "erode": [
+      0,
+      0.75
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": false,
+     "foot": 0.7,
+     "anchor": "source.main_top",
+     "count": 6,
+     "radius": 10,
+     "size": [
+      39,
+      148
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.35,
+      0.6
+     ],
+     "speed": [
+      900,
+      1600
+     ],
+     "throw": "away",
+     "spread": 16,
+     "gravity": 30,
+     "drag": 1.8,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "roll_random": true
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": false,
+     "foot": 0.7,
+     "anchor": "source.main_top",
+     "count": 8,
+     "radius": 10,
+     "size": [
+      31,
+      118
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.35,
+      0.6
+     ],
+     "speed": [
+      900,
+      1600
+     ],
+     "throw": "away",
+     "spread": 16,
+     "gravity": 30,
+     "drag": 1.8,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "roll_random": true
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": false,
+     "foot": 0.7,
+     "anchor": "source.main_top",
+     "count": 5,
+     "radius": 10,
+     "size": [
+      17,
+      65
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.35,
+      0.6
+     ],
+     "speed": [
+      900,
+      1600
+     ],
+     "throw": "away",
+     "spread": 16,
+     "gravity": 30,
+     "drag": 1.8,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "roll_random": true
+    }
+   ],
+   "impact": [
+    {
+     "kind": "sprite",
+     "cell": "burst",
+     "anchor": "target.struck",
+     "size": [
+      64,
+      190
+     ],
+     "life": 0.18,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "roll_random": true,
+     "erode": [
+      0,
+      0.75
+     ]
+    },
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "target.struck",
+     "size": [
+      40,
+      150
+     ],
+     "life": 0.15,
+     "tint": "second",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "target.struck",
+     "count": 8,
+     "speed": [
+      160,
+      420
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      20,
+      6
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    }
+   ]
+  },
+  "fx_fire_meteor": {
+   "name": "Meteor",
+   "look": "a burning rock falls and bursts",
+   "palette": "wr_fire",
+   "hit_stop_ms": 110,
+   "shake": "medium",
+   "made": "own layers",
+   "begin": [
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "source.main_top",
+     "size": [
+      14,
+      80
+     ],
+     "life": 0.35,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "fade_in": 0.2
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "source.main_top",
+     "count": 5,
+     "speed": [
+      20,
+      70
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      14,
+      5
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    }
+   ],
+   "swing": [
+    {
+     "kind": "ground",
+     "cell": "rim",
+     "anchor": "target.feet",
+     "size": [
+      300,
+      1000
+     ],
+     "life": 0.62,
+     "tint": "ember",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.279,
+     "follow": false
+    },
+    {
+     "kind": "tail",
+     "cell": "streak",
+     "anchor": "target.feet",
+     "lift": [
+      680,
+      70
+     ],
+     "lift_fall": true,
+     "life": 0.5,
+     "length_s": 0.12,
+     "width": 110,
+     "tint": "second",
+     "glow": 1.6,
+     "core": 0.7,
+     "solid": 0.5,
+     "shade": 0.7,
+     "fade_in": 0.05,
+     "fade_out": 0.03
+    },
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "target.feet",
+     "size": [
+      260,
+      300
+     ],
+     "life": 0.5,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.2,
+     "shade": 0.4,
+     "lift": [
+      680,
+      70
+     ],
+     "lift_fall": true
+    },
+    {
+     "kind": "sprite",
+     "cell": "stone",
+     "anchor": "target.feet",
+     "size": [
+      150,
+      150
+     ],
+     "life": 0.5,
+     "tint": "scorch",
+     "glow": 0.6,
+     "core": 0.8,
+     "solid": 1,
+     "shade": 0.4,
+     "lift": [
+      680,
+      70
+     ],
+     "lift_fall": true,
+     "spin": 200
+    },
+    {
+     "kind": "ground",
+     "cell": "crack",
+     "anchor": "target.feet",
+     "size": [
+      150,
+      600.0
+     ],
+     "life": 1.6,
+     "tint": "ember",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.7200000000000001,
+     "at": 0.5,
+     "roll_random": true
+    },
+    {
+     "kind": "ground",
+     "cell": "ring",
+     "anchor": "target.feet",
+     "size": [
+      120,
+      1000
+     ],
+     "life": 0.36,
+     "tint": "main",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.162,
+     "at": 0.5,
+     "erode": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "kind": "sprite",
+     "cell": "burst",
+     "anchor": "target.feet",
+     "size": [
+      120,
+      600.0
+     ],
+     "life": 0.24,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "at": 0.5,
+     "offset": [
+      0,
+      0,
+      60
+     ],
+     "roll_random": true,
+     "erode": [
+      0,
+      0.75
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 11,
+     "radius": 320.0,
+     "size": [
+      131,
+      39
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      100,
+      240
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.5
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 14,
+     "radius": 320.0,
+     "size": [
+      105,
+      31
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      100,
+      240
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.5
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 10,
+     "radius": 320.0,
+     "size": [
+      58,
+      17
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      100,
+      240
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.5
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "target.feet",
+     "count": 16,
+     "speed": [
+      300,
+      640
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      20,
+      6
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5,
+     "at": 0.5
+    },
+    {
+     "kind": "crumbs",
+     "cell": "puff",
+     "tint": "smoke",
+     "solid": 0.6,
+     "glow": 0.5,
+     "core": 0.05,
+     "shade": 0.5,
+     "erode": [
+      0.05,
+      0.8
+     ],
+     "anchor": "target.feet",
+     "count": 8,
+     "speed": [
+      60,
+      200
+     ],
+     "throw": "out",
+     "gravity": 60,
+     "drag": 2,
+     "size": [
+      40,
+      130
+     ],
+     "life": [
+      0.6,
+      1.1
+     ],
+     "at": 0.5
+    }
+   ],
+   "impact": [
+    {
+     "kind": "sprite",
+     "cell": "burst",
+     "anchor": "target.struck",
+     "size": [
+      64,
+      190
+     ],
+     "life": 0.18,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "roll_random": true,
+     "erode": [
+      0,
+      0.75
+     ]
+    },
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "target.struck",
+     "size": [
+      40,
+      150
+     ],
+     "life": 0.15,
+     "tint": "second",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4
+    }
+   ]
+  },
+  "fx_fire_pillar": {
+   "name": "Pillar of Fire",
+   "look": "a tall pillar of flame",
+   "palette": "wr_fire",
+   "hit_stop_ms": 90,
+   "shake": "medium",
+   "made": "own layers",
+   "begin": [
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "source.main_top",
+     "size": [
+      14,
+      80
+     ],
+     "life": 0.35,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "fade_in": 0.2
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "source.main_top",
+     "count": 5,
+     "speed": [
+      20,
+      70
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      14,
+      5
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    }
+   ],
+   "swing": [
+    {
+     "kind": "ground",
+     "cell": "rim",
+     "anchor": "target.feet",
+     "size": [
+      160,
+      440
+     ],
+     "life": 0.6,
+     "tint": "ember",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.27,
+     "follow": false
+    },
+    {
+     "kind": "sprite",
+     "cell": "beam",
+     "anchor": "target.feet",
+     "size": [
+      150,
+      40
+     ],
+     "life": 0.55,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.35,
+     "shade": 0.4,
+     "at": 0.5,
+     "upright": true,
+     "offset": [
+      0,
+      0,
+      330
+     ],
+     "aspect": 5.0,
+     "fade_out": 0.3
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 18,
+     "radius": 90,
+     "size": [
+      162,
+      46
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.5,
+      0.95
+     ],
+     "speed": [
+      420,
+      900
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.45
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 23,
+     "radius": 90,
+     "size": [
+      130,
+      37
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.5,
+      0.95
+     ],
+     "speed": [
+      420,
+      900
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.45
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 16,
+     "radius": 90,
+     "size": [
+      72,
+      20
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.5,
+      0.95
+     ],
+     "speed": [
+      420,
+      900
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.45
+    },
+    {
+     "kind": "ground",
+     "cell": "crack",
+     "anchor": "target.feet",
+     "size": [
+      150,
+      264.0
+     ],
+     "life": 1.6,
+     "tint": "ember",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.7200000000000001,
+     "at": 0.5,
+     "roll_random": true
+    },
+    {
+     "kind": "ground",
+     "cell": "ring",
+     "anchor": "target.feet",
+     "size": [
+      120,
+      440
+     ],
+     "life": 0.36,
+     "tint": "main",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.162,
+     "at": 0.5,
+     "erode": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "kind": "sprite",
+     "cell": "burst",
+     "anchor": "target.feet",
+     "size": [
+      120,
+      264.0
+     ],
+     "life": 0.24,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "at": 0.5,
+     "offset": [
+      0,
+      0,
+      60
+     ],
+     "roll_random": true,
+     "erode": [
+      0,
+      0.75
+     ]
+    }
+   ],
+   "impact": [
+    {
+     "kind": "sprite",
+     "cell": "burst",
+     "anchor": "target.struck",
+     "size": [
+      64,
+      190
+     ],
+     "life": 0.18,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "roll_random": true,
+     "erode": [
+      0,
+      0.75
+     ]
+    },
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "target.struck",
+     "size": [
+      40,
+      150
+     ],
+     "life": 0.15,
+     "tint": "second",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4
+    }
+   ]
+  },
+  "fx_fire_ring": {
+   "name": "Fire Whirl",
+   "look": "a ring of flame runs out from him",
+   "palette": "wr_fire",
+   "hit_stop_ms": 80,
+   "shake": "medium",
+   "made": "own layers",
+   "begin": [
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "source.main_top",
+     "size": [
+      14,
+      80
+     ],
+     "life": 0.35,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "fade_in": 0.2
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "source.main_top",
+     "count": 5,
+     "speed": [
+      20,
+      70
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      14,
+      5
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    }
+   ],
+   "swing": [
+    {
+     "kind": "ground",
+     "cell": "ring",
+     "anchor": "source.feet",
+     "size": [
+      160,
+      1050
+     ],
+     "life": 0.42,
+     "tint": "main",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.189,
+     "erode": [
+      0,
+      0.5
+     ]
+    },
+    {
+     "kind": "ground",
+     "cell": "crack",
+     "anchor": "source.feet",
+     "size": [
+      200,
+      560
+     ],
+     "life": 1.4,
+     "tint": "ember",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.63,
+     "roll_random": true
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 21,
+     "radius": 90,
+     "size": [
+      131,
+      46
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      500,
+      900
+     ],
+     "throw": "ring",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 1.6,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 27,
+     "radius": 90,
+     "size": [
+      105,
+      37
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      500,
+      900
+     ],
+     "throw": "ring",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 1.6,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 18,
+     "radius": 90,
+     "size": [
+      58,
+      20
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      500,
+      900
+     ],
+     "throw": "ring",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 1.6,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "puff",
+     "tint": "smoke",
+     "solid": 0.6,
+     "glow": 0.5,
+     "core": 0.05,
+     "shade": 0.5,
+     "erode": [
+      0.05,
+      0.8
+     ],
+     "anchor": "source.feet",
+     "count": 10,
+     "speed": [
+      300,
+      600
+     ],
+     "throw": "ring",
+     "gravity": 60,
+     "drag": 2,
+     "size": [
+      40,
+      130
+     ],
+     "life": [
+      0.6,
+      1.1
+     ]
+    }
+   ],
+   "impact": [
+    {
+     "kind": "sprite",
+     "cell": "burst",
+     "anchor": "target.struck",
+     "size": [
+      64,
+      190
+     ],
+     "life": 0.18,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "roll_random": true,
+     "erode": [
+      0,
+      0.75
+     ]
+    },
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "target.struck",
+     "size": [
+      40,
+      150
+     ],
+     "life": 0.15,
+     "tint": "second",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4
+    }
+   ]
+  },
+  "fx_fire_line": {
+   "name": "Eruption",
+   "look": "the ground breaks open ahead of him in a line of flame",
+   "palette": "wr_fire",
+   "hit_stop_ms": 90,
+   "shake": "medium",
+   "made": "own layers",
+   "begin": [
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "source.main_top",
+     "size": [
+      14,
+      80
+     ],
+     "life": 0.35,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "fade_in": 0.2
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "source.main_top",
+     "count": 5,
+     "speed": [
+      20,
+      70
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      14,
+      5
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    }
+   ],
+   "cast": [
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "source.main_top",
+     "size": [
+      14,
+      80
+     ],
+     "life": 0.35,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "fade_in": 0.2
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "source.main_top",
+     "count": 5,
+     "speed": [
+      20,
+      70
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      14,
+      5
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    }
+   ],
+   "swing": [
+    {
+     "kind": "ground",
+     "cell": "crack",
+     "anchor": "source.feet",
+     "size": [
+      120,
+      330
+     ],
+     "life": 1.5,
+     "tint": "ember",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.675,
+     "at": 0.0,
+     "offset": [
+      150,
+      0,
+      0
+     ],
+     "roll_random": true
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 6,
+     "radius": 70,
+     "size": [
+      148,
+      39
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.0,
+     "offset": [
+      150,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 8,
+     "radius": 70,
+     "size": [
+      118,
+      31
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.0,
+     "offset": [
+      150,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 5,
+     "radius": 70,
+     "size": [
+      65,
+      17
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.0,
+     "offset": [
+      150,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "ground",
+     "cell": "crack",
+     "anchor": "source.feet",
+     "size": [
+      120,
+      330
+     ],
+     "life": 1.5,
+     "tint": "ember",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.675,
+     "at": 0.05,
+     "offset": [
+      380,
+      0,
+      0
+     ],
+     "roll_random": true
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 6,
+     "radius": 70,
+     "size": [
+      148,
+      39
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.05,
+     "offset": [
+      380,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 8,
+     "radius": 70,
+     "size": [
+      118,
+      31
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.05,
+     "offset": [
+      380,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 5,
+     "radius": 70,
+     "size": [
+      65,
+      17
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.05,
+     "offset": [
+      380,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "ground",
+     "cell": "crack",
+     "anchor": "source.feet",
+     "size": [
+      120,
+      330
+     ],
+     "life": 1.5,
+     "tint": "ember",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.675,
+     "at": 0.1,
+     "offset": [
+      610,
+      0,
+      0
+     ],
+     "roll_random": true
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 6,
+     "radius": 70,
+     "size": [
+      148,
+      39
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.1,
+     "offset": [
+      610,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 8,
+     "radius": 70,
+     "size": [
+      118,
+      31
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.1,
+     "offset": [
+      610,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 5,
+     "radius": 70,
+     "size": [
+      65,
+      17
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.1,
+     "offset": [
+      610,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "ground",
+     "cell": "crack",
+     "anchor": "source.feet",
+     "size": [
+      120,
+      330
+     ],
+     "life": 1.5,
+     "tint": "ember",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.675,
+     "at": 0.15000000000000002,
+     "offset": [
+      840,
+      0,
+      0
+     ],
+     "roll_random": true
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 6,
+     "radius": 70,
+     "size": [
+      148,
+      39
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.15000000000000002,
+     "offset": [
+      840,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 8,
+     "radius": 70,
+     "size": [
+      118,
+      31
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.15000000000000002,
+     "offset": [
+      840,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 5,
+     "radius": 70,
+     "size": [
+      65,
+      17
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.15000000000000002,
+     "offset": [
+      840,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "ground",
+     "cell": "crack",
+     "anchor": "source.feet",
+     "size": [
+      120,
+      330
+     ],
+     "life": 1.5,
+     "tint": "ember",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.675,
+     "at": 0.2,
+     "offset": [
+      1070,
+      0,
+      0
+     ],
+     "roll_random": true
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 6,
+     "radius": 70,
+     "size": [
+      148,
+      39
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.2,
+     "offset": [
+      1070,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 8,
+     "radius": 70,
+     "size": [
+      118,
+      31
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.2,
+     "offset": [
+      1070,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 5,
+     "radius": 70,
+     "size": [
+      65,
+      17
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.2,
+     "offset": [
+      1070,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "ground",
+     "cell": "crack",
+     "anchor": "source.feet",
+     "size": [
+      120,
+      330
+     ],
+     "life": 1.5,
+     "tint": "ember",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.675,
+     "at": 0.25,
+     "offset": [
+      1300,
+      0,
+      0
+     ],
+     "roll_random": true
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 6,
+     "radius": 70,
+     "size": [
+      148,
+      39
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.25,
+     "offset": [
+      1300,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 8,
+     "radius": 70,
+     "size": [
+      118,
+      31
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.25,
+     "offset": [
+      1300,
+      0,
+      0
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 5,
+     "radius": 70,
+     "size": [
+      65,
+      17
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      220,
+      480
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "at": 0.25,
+     "offset": [
+      1300,
+      0,
+      0
+     ]
+    }
+   ],
+   "impact": [
+    {
+     "kind": "sprite",
+     "cell": "burst",
+     "anchor": "target.struck",
+     "size": [
+      64,
+      190
+     ],
+     "life": 0.18,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "roll_random": true,
+     "erode": [
+      0,
+      0.75
+     ]
+    },
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "target.struck",
+     "size": [
+      40,
+      150
+     ],
+     "life": 0.15,
+     "tint": "second",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4
+    }
+   ]
+  },
+  "fx_fire_ground": {
+   "name": "Burning Circle",
+   "look": "a circle of burning ground",
+   "palette": "wr_fire",
+   "hit_stop_ms": 0,
+   "shake": "none",
+   "made": "own layers",
+   "begin": [
+    {
+     "kind": "sprite",
+     "cell": "disc",
+     "anchor": "source.main_top",
+     "size": [
+      14,
+      80
+     ],
+     "life": 0.35,
+     "tint": "main",
+     "glow": 2.2,
+     "core": 0.8,
+     "solid": 0.4,
+     "shade": 0.4,
+     "fade_in": 0.2
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "source.main_top",
+     "count": 5,
+     "speed": [
+      20,
+      70
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      14,
+      5
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    }
+   ],
+   "ground": [
+    {
+     "kind": "ground",
+     "cell": "rim",
+     "anchor": "target.feet",
+     "size": [
+      250,
+      820
+     ],
+     "fade_in": 0.5,
+     "fade_out": 0.7,
+     "tint": "main",
+     "glow": 1.5,
+     "core": 0.8,
+     "solid": 0.75,
+     "shade": 0.4
+    },
+    {
+     "kind": "ground",
+     "cell": "pool",
+     "anchor": "target.feet",
+     "size": [
+      250,
+      820
+     ],
+     "fade_in": 0.5,
+     "fade_out": 0.7,
+     "spin": 5,
+     "tint": "ember",
+     "glow": 1.2,
+     "core": 0.3,
+     "solid": 0.3,
+     "shade": 0.0
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "target.feet",
+     "follow": false,
+     "offset": [
+      0,
+      0,
+      30
+     ],
+     "count": 2,
+     "every": 0.3,
+     "radius": 520,
+     "speed": [
+      35,
+      80
+     ],
+     "throw": "up",
+     "spread": 10,
+     "gravity": 12,
+     "drag": 0.3,
+     "size": [
+      22,
+      8
+     ],
+     "life": [
+      1.4,
+      2.2
+     ],
+     "tint": "main",
+     "glow": 2.0,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 2,
+     "radius": 370,
+     "size": [
+      68,
+      22
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      100,
+      240
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ],
+     "every": 0.07,
+     "follow": false
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "target.feet",
+     "count": 1,
+     "speed": [
+      60,
+      140
+     ],
+     "throw": "up",
+     "spread": 12,
+     "gravity": 20,
+     "drag": 1.6,
+     "size": [
+      20,
+      6
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5,
+     "every": 0.2,
+     "radius": 350,
+     "follow": false
+    }
+   ],
+   "impact": [
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 2,
+     "radius": 30,
+     "size": [
+      85,
+      28
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      100,
+      240
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 3,
+     "radius": 30,
+     "size": [
+      68,
+      22
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      100,
+      240
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "target.feet",
+     "count": 2,
+     "radius": 30,
+     "size": [
+      37,
+      12
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      100,
+      240
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    }
+   ]
+  },
+  "fx_fire_self": {
+   "name": "Molten Shell",
+   "look": "flames run up round him",
+   "palette": "wr_fire",
+   "hit_stop_ms": 0,
+   "shake": "none",
+   "made": "own layers",
+   "begin": [
+    {
+     "kind": "ground",
+     "cell": "ring",
+     "anchor": "source.feet",
+     "size": [
+      80,
+      360
+     ],
+     "life": 0.4,
+     "tint": "main",
+     "glow": 1.8,
+     "core": 0.7,
+     "solid": 0.6,
+     "shade": 0.7,
+     "fade_out": 0.18000000000000002
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 11,
+     "radius": 70,
+     "size": [
+      116,
+      31
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      200,
+      460
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "ember",
+     "glow": 1.15,
+     "core": 0.05,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 14,
+     "radius": 70,
+     "size": [
+      93,
+      25
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      200,
+      460
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "main",
+     "glow": 1.15,
+     "core": 0.22,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "flame",
+     "upright": true,
+     "foot": 0.7,
+     "anchor": "source.feet",
+     "count": 10,
+     "radius": 70,
+     "size": [
+      51,
+      14
+     ],
+     "aspect": 1.5,
+     "life": [
+      0.45,
+      0.85
+     ],
+     "speed": [
+      200,
+      460
+     ],
+     "throw": "up",
+     "spread": 14,
+     "gravity": 110,
+     "drag": 0.7,
+     "spin": 0,
+     "tint": "second",
+     "glow": 1.15,
+     "core": 0.4,
+     "solid": 0.55,
+     "shade": 0.35,
+     "erode": [
+      0.1,
+      0.95
+     ]
+    },
+    {
+     "kind": "crumbs",
+     "cell": "mote",
+     "anchor": "source.feet",
+     "count": 10,
+     "speed": [
+      160,
+      420
+     ],
+     "throw": "up",
+     "spread": 60,
+     "gravity": -340,
+     "drag": 1.6,
+     "size": [
+      20,
+      6
+     ],
+     "life": [
+      0.4,
+      0.85
+     ],
+     "tint": "second",
+     "glow": 2.4,
+     "core": 0.9,
+     "solid": 0.5,
+     "shade": 0.5
+    }
+   ]
   }
  }
 }

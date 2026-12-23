@@ -1444,6 +1444,16 @@
    }
   },
   {
+   "name": "Roll",
+   "asset": "A_Hero_Roll",
+   "seconds": 0.8,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "stand_s": 0.7
+   }
+  },
+  {
    "name": "Attack1HShield",
    "asset": "A_Hero_Attack1HShield",
    "seconds": 0.9,
@@ -1605,6 +1615,3346 @@
    "ground_speed_cm_s": 0.0,
    "times": {
     "hit_s": 0.473
+   }
+  },
+  {
+   "name": "SpearThrust",
+   "asset": "A_Hero_SpearThrust",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.46,
+    "recover_s": 0.66
+   }
+  },
+  {
+   "name": "SpearThrustUpper",
+   "asset": "A_Hero_SpearThrustUpper",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.46,
+    "recover_s": 0.66
+   }
+  },
+  {
+   "name": "SpearThrow",
+   "asset": "A_Hero_SpearThrow",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.8,
+    "recover_s": 1.0
+   }
+  },
+  {
+   "name": "SpearThrowUpper",
+   "asset": "A_Hero_SpearThrowUpper",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.8,
+    "recover_s": 1.0
+   }
+  },
+  {
+   "name": "MusketAim",
+   "asset": "A_Hero_MusketAim",
+   "seconds": 1.0,
+   "loop": true,
+   "ground_speed_cm_s": 0.0,
+   "times": {}
+  },
+  {
+   "name": "MusketAimUpper",
+   "asset": "A_Hero_MusketAimUpper",
+   "seconds": 1.0,
+   "loop": true,
+   "ground_speed_cm_s": 0.0,
+   "times": {}
+  },
+  {
+   "name": "MusketShoot",
+   "asset": "A_Hero_MusketShoot",
+   "seconds": 0.8,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0667,
+    "recover_s": 0.2333
+   }
+  },
+  {
+   "name": "MusketShootUpper",
+   "asset": "A_Hero_MusketShootUpper",
+   "seconds": 0.8,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0667,
+    "recover_s": 0.2333
+   }
+  },
+  {
+   "name": "MusketReload",
+   "asset": "A_Hero_MusketReload",
+   "seconds": 1.7,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 1.6,
+    "recover_s": 1.7
+   }
+  },
+  {
+   "name": "MusketReloadUpper",
+   "asset": "A_Hero_MusketReloadUpper",
+   "seconds": 1.7,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 1.6,
+    "recover_s": 1.7
+   }
+  },
+  {
+   "name": "GreatSwing",
+   "asset": "A_Hero_GreatSwing",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.56,
+    "recover_s": 0.76
+   }
+  },
+  {
+   "name": "GreatSwingUpper",
+   "asset": "A_Hero_GreatSwingUpper",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.56,
+    "recover_s": 0.76
+   }
+  },
+  {
+   "name": "GreatChop",
+   "asset": "A_Hero_GreatChop",
+   "seconds": 1.2,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.44,
+    "recover_s": 0.64
+   }
+  },
+  {
+   "name": "GreatChopUpper",
+   "asset": "A_Hero_GreatChopUpper",
+   "seconds": 1.2,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.44,
+    "recover_s": 0.64
+   }
+  },
+  {
+   "name": "GreatSpin",
+   "asset": "A_Hero_GreatSpin",
+   "seconds": 0.8,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 0.5
+   }
+  },
+  {
+   "name": "GreatSpinUpper",
+   "asset": "A_Hero_GreatSpinUpper",
+   "seconds": 0.8,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 0.5
+   }
+  },
+  {
+   "name": "PunchLeft",
+   "asset": "A_Hero_PunchLeft",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 0.7
+   }
+  },
+  {
+   "name": "PunchLeftUpper",
+   "asset": "A_Hero_PunchLeftUpper",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 0.7
+   }
+  },
+  {
+   "name": "PunchRight",
+   "asset": "A_Hero_PunchRight",
+   "seconds": 0.9667,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 0.8
+   }
+  },
+  {
+   "name": "PunchRightUpper",
+   "asset": "A_Hero_PunchRightUpper",
+   "seconds": 0.9667,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 0.8
+   }
+  },
+  {
+   "name": "TwinLeft",
+   "asset": "A_Hero_TwinLeft",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 0.46
+   }
+  },
+  {
+   "name": "TwinLeftUpper",
+   "asset": "A_Hero_TwinLeftUpper",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 0.46
+   }
+  },
+  {
+   "name": "TwinCross",
+   "asset": "A_Hero_TwinCross",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.54,
+    "recover_s": 0.74
+   }
+  },
+  {
+   "name": "TwinCrossUpper",
+   "asset": "A_Hero_TwinCrossUpper",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.54,
+    "recover_s": 0.74
+   }
+  },
+  {
+   "name": "MusketHold",
+   "asset": "A_Hero_MusketHold",
+   "seconds": 2.0,
+   "loop": true,
+   "ground_speed_cm_s": 0.0,
+   "times": {}
+  },
+  {
+   "name": "MusketHoldUpper",
+   "asset": "A_Hero_MusketHoldUpper",
+   "seconds": 2.0,
+   "loop": true,
+   "ground_speed_cm_s": 0.0,
+   "times": {}
+  },
+  {
+   "name": "GreatHold",
+   "asset": "A_Hero_GreatHold",
+   "seconds": 2.0,
+   "loop": true,
+   "ground_speed_cm_s": 0.0,
+   "times": {}
+  },
+  {
+   "name": "GreatHoldUpper",
+   "asset": "A_Hero_GreatHoldUpper",
+   "seconds": 2.0,
+   "loop": true,
+   "ground_speed_cm_s": 0.0,
+   "times": {}
+  },
+  {
+   "name": "SwordCutA",
+   "asset": "A_Hero_SwordCutA",
+   "seconds": 1.033,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.245,
+    "recover_s": 0.4
+   }
+  },
+  {
+   "name": "SwordCutAUpper",
+   "asset": "A_Hero_SwordCutAUpper",
+   "seconds": 1.033,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.245,
+    "recover_s": 0.4
+   }
+  },
+  {
+   "name": "SwordCutB",
+   "asset": "A_Hero_SwordCutB",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.25,
+    "recover_s": 0.4
+   }
+  },
+  {
+   "name": "SwordCutBUpper",
+   "asset": "A_Hero_SwordCutBUpper",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.25,
+    "recover_s": 0.4
+   }
+  },
+  {
+   "name": "SwordCutC",
+   "asset": "A_Hero_SwordCutC",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.517,
+    "recover_s": 0.7
+   }
+  },
+  {
+   "name": "SwordCutCUpper",
+   "asset": "A_Hero_SwordCutCUpper",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.517,
+    "recover_s": 0.7
+   }
+  },
+  {
+   "name": "HookPunch",
+   "asset": "A_Hero_HookPunch",
+   "seconds": 0.9,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.27,
+    "recover_s": 0.45
+   }
+  },
+  {
+   "name": "HookPunchUpper",
+   "asset": "A_Hero_HookPunchUpper",
+   "seconds": 0.9,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.27,
+    "recover_s": 0.45
+   }
+  },
+  {
+   "name": "SwordDash",
+   "asset": "A_Hero_SwordDash",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 0.6
+   }
+  },
+  {
+   "name": "SwordDashUpper",
+   "asset": "A_Hero_SwordDashUpper",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 0.6
+   }
+  },
+  {
+   "name": "SwordSweep",
+   "asset": "A_Hero_SwordSweep",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.48,
+    "recover_s": 0.7
+   }
+  },
+  {
+   "name": "SwordSweepUpper",
+   "asset": "A_Hero_SwordSweepUpper",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.48,
+    "recover_s": 0.7
+   }
+  },
+  {
+   "name": "SwordHeavy",
+   "asset": "A_Hero_SwordHeavy",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.583,
+    "recover_s": 0.95
+   }
+  },
+  {
+   "name": "SwordHeavyUpper",
+   "asset": "A_Hero_SwordHeavyUpper",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.583,
+    "recover_s": 0.95
+   }
+  },
+  {
+   "name": "GreatswordChain1",
+   "asset": "A_Hero_GreatswordChain1",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "GreatswordChain1Upper",
+   "asset": "A_Hero_GreatswordChain1Upper",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "GreatswordChain2",
+   "asset": "A_Hero_GreatswordChain2",
+   "seconds": 1.367,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.367
+   }
+  },
+  {
+   "name": "GreatswordChain2Upper",
+   "asset": "A_Hero_GreatswordChain2Upper",
+   "seconds": 1.367,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.367
+   }
+  },
+  {
+   "name": "GreatswordChain3",
+   "asset": "A_Hero_GreatswordChain3",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "GreatswordChain3Upper",
+   "asset": "A_Hero_GreatswordChain3Upper",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "GreatswordHeavy",
+   "asset": "A_Hero_GreatswordHeavy",
+   "seconds": 1.467,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.467
+   }
+  },
+  {
+   "name": "GreatswordHeavyUpper",
+   "asset": "A_Hero_GreatswordHeavyUpper",
+   "seconds": 1.467,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.467
+   }
+  },
+  {
+   "name": "GreatswordSkullSplitter",
+   "asset": "A_Hero_GreatswordSkullSplitter",
+   "seconds": 1.6,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.6
+   }
+  },
+  {
+   "name": "GreatswordSkullSplitterUpper",
+   "asset": "A_Hero_GreatswordSkullSplitterUpper",
+   "seconds": 1.6,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.6
+   }
+  },
+  {
+   "name": "GreatswordGroundBreaker",
+   "asset": "A_Hero_GreatswordGroundBreaker",
+   "seconds": 1.767,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.767
+   }
+  },
+  {
+   "name": "GreatswordGroundBreakerUpper",
+   "asset": "A_Hero_GreatswordGroundBreakerUpper",
+   "seconds": 1.767,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.767
+   }
+  },
+  {
+   "name": "GreatswordExecutioner",
+   "asset": "A_Hero_GreatswordExecutioner",
+   "seconds": 2.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.967,
+    "recover_s": 2.133
+   }
+  },
+  {
+   "name": "GreatswordExecutionerUpper",
+   "asset": "A_Hero_GreatswordExecutionerUpper",
+   "seconds": 2.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.967,
+    "recover_s": 2.133
+   }
+  },
+  {
+   "name": "GreatswordUnstoppable",
+   "asset": "A_Hero_GreatswordUnstoppable",
+   "seconds": 0.867,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 0.867
+   }
+  },
+  {
+   "name": "GreatswordUnstoppableUpper",
+   "asset": "A_Hero_GreatswordUnstoppableUpper",
+   "seconds": 0.867,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 0.867
+   }
+  },
+  {
+   "name": "GreatswordCleave",
+   "asset": "A_Hero_GreatswordCleave",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "GreatswordCleaveUpper",
+   "asset": "A_Hero_GreatswordCleaveUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "GreatswordSteelWhirl",
+   "asset": "A_Hero_GreatswordSteelWhirl",
+   "seconds": 1.867,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.867
+   }
+  },
+  {
+   "name": "GreatswordSteelWhirlUpper",
+   "asset": "A_Hero_GreatswordSteelWhirlUpper",
+   "seconds": 1.867,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.867
+   }
+  },
+  {
+   "name": "GreatswordCrescentWave",
+   "asset": "A_Hero_GreatswordCrescentWave",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "GreatswordCrescentWaveUpper",
+   "asset": "A_Hero_GreatswordCrescentWaveUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "GreatswordHamstringCut",
+   "asset": "A_Hero_GreatswordHamstringCut",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "GreatswordHamstringCutUpper",
+   "asset": "A_Hero_GreatswordHamstringCutUpper",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "GreatswordBloodRage",
+   "asset": "A_Hero_GreatswordBloodRage",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "GreatswordBloodRageUpper",
+   "asset": "A_Hero_GreatswordBloodRageUpper",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "KatanaChain1",
+   "asset": "A_Hero_KatanaChain1",
+   "seconds": 1.367,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.367
+   }
+  },
+  {
+   "name": "KatanaChain1Upper",
+   "asset": "A_Hero_KatanaChain1Upper",
+   "seconds": 1.367,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.367
+   }
+  },
+  {
+   "name": "KatanaChain2",
+   "asset": "A_Hero_KatanaChain2",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "KatanaChain2Upper",
+   "asset": "A_Hero_KatanaChain2Upper",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "KatanaChain3",
+   "asset": "A_Hero_KatanaChain3",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "KatanaChain3Upper",
+   "asset": "A_Hero_KatanaChain3Upper",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "KatanaStance",
+   "asset": "A_Hero_KatanaStance",
+   "seconds": 2.033,
+   "loop": true,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0,
+    "recover_s": 2.033
+   }
+  },
+  {
+   "name": "KatanaStanceUpper",
+   "asset": "A_Hero_KatanaStanceUpper",
+   "seconds": 2.033,
+   "loop": true,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0,
+    "recover_s": 2.033
+   }
+  },
+  {
+   "name": "KatanaMoonfall",
+   "asset": "A_Hero_KatanaMoonfall",
+   "seconds": 1.767,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 1.0,
+    "recover_s": 1.767
+   }
+  },
+  {
+   "name": "KatanaMoonfallUpper",
+   "asset": "A_Hero_KatanaMoonfallUpper",
+   "seconds": 1.767,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 1.0,
+    "recover_s": 1.767
+   }
+  },
+  {
+   "name": "KatanaEmptyScabbard",
+   "asset": "A_Hero_KatanaEmptyScabbard",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.1
+   }
+  },
+  {
+   "name": "KatanaEmptyScabbardUpper",
+   "asset": "A_Hero_KatanaEmptyScabbardUpper",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.1
+   }
+  },
+  {
+   "name": "KatanaStillWater",
+   "asset": "A_Hero_KatanaStillWater",
+   "seconds": 1.367,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.367
+   }
+  },
+  {
+   "name": "KatanaStillWaterUpper",
+   "asset": "A_Hero_KatanaStillWaterUpper",
+   "seconds": 1.367,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.367
+   }
+  },
+  {
+   "name": "KatanaCrescentMoon",
+   "asset": "A_Hero_KatanaCrescentMoon",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "KatanaCrescentMoonUpper",
+   "asset": "A_Hero_KatanaCrescentMoonUpper",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "KatanaPetalGuard",
+   "asset": "A_Hero_KatanaPetalGuard",
+   "seconds": 1.233,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 1.233
+   }
+  },
+  {
+   "name": "KatanaPetalGuardUpper",
+   "asset": "A_Hero_KatanaPetalGuardUpper",
+   "seconds": 1.233,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 1.233
+   }
+  },
+  {
+   "name": "SwordShieldChain1",
+   "asset": "A_Hero_SwordShieldChain1",
+   "seconds": 1.233,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.233,
+    "recover_s": 1.233
+   }
+  },
+  {
+   "name": "SwordShieldChain1Upper",
+   "asset": "A_Hero_SwordShieldChain1Upper",
+   "seconds": 1.233,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.233,
+    "recover_s": 1.233
+   }
+  },
+  {
+   "name": "SwordShieldChain2",
+   "asset": "A_Hero_SwordShieldChain2",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.133,
+    "recover_s": 1.0
+   }
+  },
+  {
+   "name": "SwordShieldChain2Upper",
+   "asset": "A_Hero_SwordShieldChain2Upper",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.133,
+    "recover_s": 1.0
+   }
+  },
+  {
+   "name": "SwordShieldChain3",
+   "asset": "A_Hero_SwordShieldChain3",
+   "seconds": 1.033,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.233,
+    "recover_s": 1.033
+   }
+  },
+  {
+   "name": "SwordShieldChain3Upper",
+   "asset": "A_Hero_SwordShieldChain3Upper",
+   "seconds": 1.033,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.233,
+    "recover_s": 1.033
+   }
+  },
+  {
+   "name": "SwordShieldHeavy",
+   "asset": "A_Hero_SwordShieldHeavy",
+   "seconds": 1.867,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.867
+   }
+  },
+  {
+   "name": "SwordShieldHeavyUpper",
+   "asset": "A_Hero_SwordShieldHeavyUpper",
+   "seconds": 1.867,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.867
+   }
+  },
+  {
+   "name": "SwordShieldStance",
+   "asset": "A_Hero_SwordShieldStance",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "SwordShieldStanceUpper",
+   "asset": "A_Hero_SwordShieldStanceUpper",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "SwordShieldStandFast",
+   "asset": "A_Hero_SwordShieldStandFast",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "SwordShieldStandFastUpper",
+   "asset": "A_Hero_SwordShieldStandFastUpper",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "SwordShieldShieldRush",
+   "asset": "A_Hero_SwordShieldShieldRush",
+   "seconds": 1.6,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.6
+   }
+  },
+  {
+   "name": "SwordShieldShieldRushUpper",
+   "asset": "A_Hero_SwordShieldShieldRushUpper",
+   "seconds": 1.6,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.6
+   }
+  },
+  {
+   "name": "SwordShieldShieldToll",
+   "asset": "A_Hero_SwordShieldShieldToll",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "SwordShieldShieldTollUpper",
+   "asset": "A_Hero_SwordShieldShieldTollUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "SwordShieldIronOath",
+   "asset": "A_Hero_SwordShieldIronOath",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "SwordShieldIronOathUpper",
+   "asset": "A_Hero_SwordShieldIronOathUpper",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "SwordShieldRingingBlow",
+   "asset": "A_Hero_SwordShieldRingingBlow",
+   "seconds": 1.367,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.367
+   }
+  },
+  {
+   "name": "SwordShieldRingingBlowUpper",
+   "asset": "A_Hero_SwordShieldRingingBlowUpper",
+   "seconds": 1.367,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.367
+   }
+  },
+  {
+   "name": "SwordShieldWideSweep",
+   "asset": "A_Hero_SwordShieldWideSweep",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "SwordShieldWideSweepUpper",
+   "asset": "A_Hero_SwordShieldWideSweepUpper",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "SwordShieldLungingCut",
+   "asset": "A_Hero_SwordShieldLungingCut",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.1
+   }
+  },
+  {
+   "name": "SwordShieldLungingCutUpper",
+   "asset": "A_Hero_SwordShieldLungingCutUpper",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.1
+   }
+  },
+  {
+   "name": "SwordShieldJudgement",
+   "asset": "A_Hero_SwordShieldJudgement",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.7,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "SwordShieldJudgementUpper",
+   "asset": "A_Hero_SwordShieldJudgementUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.7,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "SwordShieldBladeStorm",
+   "asset": "A_Hero_SwordShieldBladeStorm",
+   "seconds": 1.167,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 1.167
+   }
+  },
+  {
+   "name": "SwordShieldBladeStormUpper",
+   "asset": "A_Hero_SwordShieldBladeStormUpper",
+   "seconds": 1.167,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 1.167
+   }
+  },
+  {
+   "name": "SpearChain1",
+   "asset": "A_Hero_SpearChain1",
+   "seconds": 1.167,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.367,
+    "recover_s": 1.167
+   }
+  },
+  {
+   "name": "SpearChain1Upper",
+   "asset": "A_Hero_SpearChain1Upper",
+   "seconds": 1.167,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.367,
+    "recover_s": 1.167
+   }
+  },
+  {
+   "name": "SpearChain2",
+   "asset": "A_Hero_SpearChain2",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "SpearChain2Upper",
+   "asset": "A_Hero_SpearChain2Upper",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "SpearChain3",
+   "asset": "A_Hero_SpearChain3",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "SpearChain3Upper",
+   "asset": "A_Hero_SpearChain3Upper",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "SpearHeavy",
+   "asset": "A_Hero_SpearHeavy",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "SpearHeavyUpper",
+   "asset": "A_Hero_SpearHeavyUpper",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "SpearStance",
+   "asset": "A_Hero_SpearStance",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "SpearStanceUpper",
+   "asset": "A_Hero_SpearStanceUpper",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "SpearPiercingThrust",
+   "asset": "A_Hero_SpearPiercingThrust",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "SpearPiercingThrustUpper",
+   "asset": "A_Hero_SpearPiercingThrustUpper",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "SpearSpearThrow",
+   "asset": "A_Hero_SpearSpearThrow",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.7,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "SpearSpearThrowUpper",
+   "asset": "A_Hero_SpearSpearThrowUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.7,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "SpearPerforate",
+   "asset": "A_Hero_SpearPerforate",
+   "seconds": 1.6,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.6
+   }
+  },
+  {
+   "name": "SpearPerforateUpper",
+   "asset": "A_Hero_SpearPerforateUpper",
+   "seconds": 1.6,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.6
+   }
+  },
+  {
+   "name": "SpearHaftSweep",
+   "asset": "A_Hero_SpearHaftSweep",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "SpearHaftSweepUpper",
+   "asset": "A_Hero_SpearHaftSweepUpper",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "SpearCyclone",
+   "asset": "A_Hero_SpearCyclone",
+   "seconds": 1.667,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.667
+   }
+  },
+  {
+   "name": "SpearCycloneUpper",
+   "asset": "A_Hero_SpearCycloneUpper",
+   "seconds": 1.667,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.667
+   }
+  },
+  {
+   "name": "SpearTrip",
+   "asset": "A_Hero_SpearTrip",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "SpearTripUpper",
+   "asset": "A_Hero_SpearTripUpper",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "SpearHoldTheLine",
+   "asset": "A_Hero_SpearHoldTheLine",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "SpearHoldTheLineUpper",
+   "asset": "A_Hero_SpearHoldTheLineUpper",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "SpearJavelins",
+   "asset": "A_Hero_SpearJavelins",
+   "seconds": 1.6,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.8,
+    "recover_s": 1.6
+   }
+  },
+  {
+   "name": "SpearJavelinsUpper",
+   "asset": "A_Hero_SpearJavelinsUpper",
+   "seconds": 1.6,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.8,
+    "recover_s": 1.6
+   }
+  },
+  {
+   "name": "TwinBladesChain1",
+   "asset": "A_Hero_TwinBladesChain1",
+   "seconds": 1.033,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.367,
+    "recover_s": 1.033
+   }
+  },
+  {
+   "name": "TwinBladesChain1Upper",
+   "asset": "A_Hero_TwinBladesChain1Upper",
+   "seconds": 1.033,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.367,
+    "recover_s": 1.033
+   }
+  },
+  {
+   "name": "TwinBladesChain2",
+   "asset": "A_Hero_TwinBladesChain2",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.267,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "TwinBladesChain2Upper",
+   "asset": "A_Hero_TwinBladesChain2Upper",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.267,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "TwinBladesChain3",
+   "asset": "A_Hero_TwinBladesChain3",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "TwinBladesChain3Upper",
+   "asset": "A_Hero_TwinBladesChain3Upper",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "TwinBladesHeavy",
+   "asset": "A_Hero_TwinBladesHeavy",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "TwinBladesHeavyUpper",
+   "asset": "A_Hero_TwinBladesHeavyUpper",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "TwinBladesStance",
+   "asset": "A_Hero_TwinBladesStance",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "TwinBladesStanceUpper",
+   "asset": "A_Hero_TwinBladesStanceUpper",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "TwinBladesLowCut",
+   "asset": "A_Hero_TwinBladesLowCut",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "TwinBladesLowCutUpper",
+   "asset": "A_Hero_TwinBladesLowCutUpper",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "TwinBladesSixCuts",
+   "asset": "A_Hero_TwinBladesSixCuts",
+   "seconds": 1.467,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.267,
+    "recover_s": 1.467
+   }
+  },
+  {
+   "name": "TwinBladesSixCutsUpper",
+   "asset": "A_Hero_TwinBladesSixCutsUpper",
+   "seconds": 1.467,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.267,
+    "recover_s": 1.467
+   }
+  },
+  {
+   "name": "TwinBladesTurningBlades",
+   "asset": "A_Hero_TwinBladesTurningBlades",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.1
+   }
+  },
+  {
+   "name": "TwinBladesTurningBladesUpper",
+   "asset": "A_Hero_TwinBladesTurningBladesUpper",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.1
+   }
+  },
+  {
+   "name": "TwinBladesCrossCut",
+   "asset": "A_Hero_TwinBladesCrossCut",
+   "seconds": 1.233,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.233
+   }
+  },
+  {
+   "name": "TwinBladesCrossCutUpper",
+   "asset": "A_Hero_TwinBladesCrossCutUpper",
+   "seconds": 1.233,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.233
+   }
+  },
+  {
+   "name": "TwinBladesWhirlwind",
+   "asset": "A_Hero_TwinBladesWhirlwind",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "TwinBladesWhirlwindUpper",
+   "asset": "A_Hero_TwinBladesWhirlwindUpper",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "TwinBladesSlipStep",
+   "asset": "A_Hero_TwinBladesSlipStep",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.167,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "TwinBladesSlipStepUpper",
+   "asset": "A_Hero_TwinBladesSlipStepUpper",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.167,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "TwinBladesThrownPair",
+   "asset": "A_Hero_TwinBladesThrownPair",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "TwinBladesThrownPairUpper",
+   "asset": "A_Hero_TwinBladesThrownPairUpper",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "TwinBladesFade",
+   "asset": "A_Hero_TwinBladesFade",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "TwinBladesFadeUpper",
+   "asset": "A_Hero_TwinBladesFadeUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "TwinBladesCripplingThrow",
+   "asset": "A_Hero_TwinBladesCripplingThrow",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.0
+   }
+  },
+  {
+   "name": "TwinBladesCripplingThrowUpper",
+   "asset": "A_Hero_TwinBladesCripplingThrowUpper",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.0
+   }
+  },
+  {
+   "name": "BowStance",
+   "asset": "A_Hero_BowStance",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "BowStanceUpper",
+   "asset": "A_Hero_BowStanceUpper",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "BowHuntersBreath",
+   "asset": "A_Hero_BowHuntersBreath",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "BowHuntersBreathUpper",
+   "asset": "A_Hero_BowHuntersBreathUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "MusketPowerShot",
+   "asset": "A_Hero_MusketPowerShot",
+   "seconds": 0.833,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 0.833
+   }
+  },
+  {
+   "name": "MusketPowerShotUpper",
+   "asset": "A_Hero_MusketPowerShotUpper",
+   "seconds": 0.833,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 0.833
+   }
+  },
+  {
+   "name": "MusketPiercingRound",
+   "asset": "A_Hero_MusketPiercingRound",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.267,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "MusketPiercingRoundUpper",
+   "asset": "A_Hero_MusketPiercingRoundUpper",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.267,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "MusketStunningShot",
+   "asset": "A_Hero_MusketStunningShot",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "MusketStunningShotUpper",
+   "asset": "A_Hero_MusketStunningShotUpper",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "MusketSteadyAim",
+   "asset": "A_Hero_MusketSteadyAim",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "MusketSteadyAimUpper",
+   "asset": "A_Hero_MusketSteadyAimUpper",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.333,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "MusketBuckshot",
+   "asset": "A_Hero_MusketBuckshot",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "MusketBuckshotUpper",
+   "asset": "A_Hero_MusketBuckshotUpper",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "MusketPowderBomb",
+   "asset": "A_Hero_MusketPowderBomb",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "MusketPowderBombUpper",
+   "asset": "A_Hero_MusketPowderBombUpper",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "MusketPowderFlash",
+   "asset": "A_Hero_MusketPowderFlash",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.0
+   }
+  },
+  {
+   "name": "MusketPowderFlashUpper",
+   "asset": "A_Hero_MusketPowderFlashUpper",
+   "seconds": 1.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.0
+   }
+  },
+  {
+   "name": "RuneStaffHeavy",
+   "asset": "A_Hero_RuneStaffHeavy",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.867,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "RuneStaffHeavyUpper",
+   "asset": "A_Hero_RuneStaffHeavyUpper",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.867,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "RuneStaffStance",
+   "asset": "A_Hero_RuneStaffStance",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "RuneStaffStanceUpper",
+   "asset": "A_Hero_RuneStaffStanceUpper",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "RuneStaffFallingShard",
+   "asset": "A_Hero_RuneStaffFallingShard",
+   "seconds": 1.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.733,
+    "recover_s": 1.067
+   }
+  },
+  {
+   "name": "RuneStaffFallingShardUpper",
+   "asset": "A_Hero_RuneStaffFallingShardUpper",
+   "seconds": 1.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.733,
+    "recover_s": 1.067
+   }
+  },
+  {
+   "name": "RuneStaffShardLance",
+   "asset": "A_Hero_RuneStaffShardLance",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.633,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "RuneStaffShardLanceUpper",
+   "asset": "A_Hero_RuneStaffShardLanceUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.633,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "RuneStaffRuneRing",
+   "asset": "A_Hero_RuneStaffRuneRing",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.833,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "RuneStaffRuneRingUpper",
+   "asset": "A_Hero_RuneStaffRuneRingUpper",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.833,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "RuneStaffShardfall",
+   "asset": "A_Hero_RuneStaffShardfall",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.933,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "RuneStaffShardfallUpper",
+   "asset": "A_Hero_RuneStaffShardfallUpper",
+   "seconds": 1.3,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.933,
+    "recover_s": 1.3
+   }
+  },
+  {
+   "name": "RuneStaffRuneBarrage",
+   "asset": "A_Hero_RuneStaffRuneBarrage",
+   "seconds": 1.2,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.2
+   }
+  },
+  {
+   "name": "RuneStaffRuneBarrageUpper",
+   "asset": "A_Hero_RuneStaffRuneBarrageUpper",
+   "seconds": 1.2,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.2
+   }
+  },
+  {
+   "name": "RuneStaffStonehold",
+   "asset": "A_Hero_RuneStaffStonehold",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "RuneStaffStoneholdUpper",
+   "asset": "A_Hero_RuneStaffStoneholdUpper",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "RuneStaffRuneStep",
+   "asset": "A_Hero_RuneStaffRuneStep",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.267,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "RuneStaffRuneStepUpper",
+   "asset": "A_Hero_RuneStaffRuneStepUpper",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.267,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "RuneStaffRuneShell",
+   "asset": "A_Hero_RuneStaffRuneShell",
+   "seconds": 0.667,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 0.667
+   }
+  },
+  {
+   "name": "RuneStaffRuneShellUpper",
+   "asset": "A_Hero_RuneStaffRuneShellUpper",
+   "seconds": 0.667,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 0.667
+   }
+  },
+  {
+   "name": "RuneStaffHeavyAir",
+   "asset": "A_Hero_RuneStaffHeavyAir",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "RuneStaffHeavyAirUpper",
+   "asset": "A_Hero_RuneStaffHeavyAirUpper",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "RuneStaffStonePulse",
+   "asset": "A_Hero_RuneStaffStonePulse",
+   "seconds": 1.833,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.733,
+    "recover_s": 1.833
+   }
+  },
+  {
+   "name": "RuneStaffStonePulseUpper",
+   "asset": "A_Hero_RuneStaffStonePulseUpper",
+   "seconds": 1.833,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.733,
+    "recover_s": 1.833
+   }
+  },
+  {
+   "name": "LightCrookHeavy",
+   "asset": "A_Hero_LightCrookHeavy",
+   "seconds": 1.9,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.867,
+    "recover_s": 1.9
+   }
+  },
+  {
+   "name": "LightCrookHeavyUpper",
+   "asset": "A_Hero_LightCrookHeavyUpper",
+   "seconds": 1.9,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.867,
+    "recover_s": 1.9
+   }
+  },
+  {
+   "name": "LightCrookStance",
+   "asset": "A_Hero_LightCrookStance",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "LightCrookStanceUpper",
+   "asset": "A_Hero_LightCrookStanceUpper",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "LightCrookMendingLight",
+   "asset": "A_Hero_LightCrookMendingLight",
+   "seconds": 1.567,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.567
+   }
+  },
+  {
+   "name": "LightCrookMendingLightUpper",
+   "asset": "A_Hero_LightCrookMendingLightUpper",
+   "seconds": 1.567,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.567
+   }
+  },
+  {
+   "name": "LightCrookGlimmer",
+   "asset": "A_Hero_LightCrookGlimmer",
+   "seconds": 0.667,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 0.667
+   }
+  },
+  {
+   "name": "LightCrookGlimmerUpper",
+   "asset": "A_Hero_LightCrookGlimmerUpper",
+   "seconds": 0.667,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 0.667
+   }
+  },
+  {
+   "name": "LightCrookWardingGlow",
+   "asset": "A_Hero_LightCrookWardingGlow",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "LightCrookWardingGlowUpper",
+   "asset": "A_Hero_LightCrookWardingGlowUpper",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "LightCrookRenewingPool",
+   "asset": "A_Hero_LightCrookRenewingPool",
+   "seconds": 1.567,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.567
+   }
+  },
+  {
+   "name": "LightCrookRenewingPoolUpper",
+   "asset": "A_Hero_LightCrookRenewingPoolUpper",
+   "seconds": 1.567,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.567
+   }
+  },
+  {
+   "name": "LightCrookLastLight",
+   "asset": "A_Hero_LightCrookLastLight",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "LightCrookLastLightUpper",
+   "asset": "A_Hero_LightCrookLastLightUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "LightCrookQuietGround",
+   "asset": "A_Hero_LightCrookQuietGround",
+   "seconds": 1.033,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.833,
+    "recover_s": 1.033
+   }
+  },
+  {
+   "name": "LightCrookQuietGroundUpper",
+   "asset": "A_Hero_LightCrookQuietGroundUpper",
+   "seconds": 1.033,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.833,
+    "recover_s": 1.033
+   }
+  },
+  {
+   "name": "LightCrookFirstLight",
+   "asset": "A_Hero_LightCrookFirstLight",
+   "seconds": 1.233,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.833,
+    "recover_s": 1.233
+   }
+  },
+  {
+   "name": "LightCrookFirstLightUpper",
+   "asset": "A_Hero_LightCrookFirstLightUpper",
+   "seconds": 1.233,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.833,
+    "recover_s": 1.233
+   }
+  },
+  {
+   "name": "LightCrookSunlance",
+   "asset": "A_Hero_LightCrookSunlance",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.833,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "LightCrookSunlanceUpper",
+   "asset": "A_Hero_LightCrookSunlanceUpper",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.833,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "LightCrookBlindingFlash",
+   "asset": "A_Hero_LightCrookBlindingFlash",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "LightCrookBlindingFlashUpper",
+   "asset": "A_Hero_LightCrookBlindingFlashUpper",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "LightCrookScatteredSparks",
+   "asset": "A_Hero_LightCrookScatteredSparks",
+   "seconds": 1.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.067
+   }
+  },
+  {
+   "name": "LightCrookScatteredSparksUpper",
+   "asset": "A_Hero_LightCrookScatteredSparksUpper",
+   "seconds": 1.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.067
+   }
+  },
+  {
+   "name": "FireStaffHeavy",
+   "asset": "A_Hero_FireStaffHeavy",
+   "seconds": 1.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.867,
+    "recover_s": 1.067
+   }
+  },
+  {
+   "name": "FireStaffHeavyUpper",
+   "asset": "A_Hero_FireStaffHeavyUpper",
+   "seconds": 1.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.867,
+    "recover_s": 1.067
+   }
+  },
+  {
+   "name": "FireStaffStance",
+   "asset": "A_Hero_FireStaffStance",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "FireStaffStanceUpper",
+   "asset": "A_Hero_FireStaffStanceUpper",
+   "seconds": 3.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.0,
+    "recover_s": 3.067
+   }
+  },
+  {
+   "name": "FireStaffFlameJet",
+   "asset": "A_Hero_FireStaffFlameJet",
+   "seconds": 2.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.247,
+    "recover_s": 2.1
+   }
+  },
+  {
+   "name": "FireStaffFlameJetUpper",
+   "asset": "A_Hero_FireStaffFlameJetUpper",
+   "seconds": 2.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.247,
+    "recover_s": 2.1
+   }
+  },
+  {
+   "name": "FireStaffFireball",
+   "asset": "A_Hero_FireStaffFireball",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "FireStaffFireballUpper",
+   "asset": "A_Hero_FireStaffFireballUpper",
+   "seconds": 1.267,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.267
+   }
+  },
+  {
+   "name": "FireStaffPillarOfFire",
+   "asset": "A_Hero_FireStaffPillarOfFire",
+   "seconds": 1.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.067
+   }
+  },
+  {
+   "name": "FireStaffPillarOfFireUpper",
+   "asset": "A_Hero_FireStaffPillarOfFireUpper",
+   "seconds": 1.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.067
+   }
+  },
+  {
+   "name": "FireStaffDreadFlame",
+   "asset": "A_Hero_FireStaffDreadFlame",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "FireStaffDreadFlameUpper",
+   "asset": "A_Hero_FireStaffDreadFlameUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "FireStaffMeteor",
+   "asset": "A_Hero_FireStaffMeteor",
+   "seconds": 1.867,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.867
+   }
+  },
+  {
+   "name": "FireStaffMeteorUpper",
+   "asset": "A_Hero_FireStaffMeteorUpper",
+   "seconds": 1.867,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.867
+   }
+  },
+  {
+   "name": "FireStaffBurningCircle",
+   "asset": "A_Hero_FireStaffBurningCircle",
+   "seconds": 1.033,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.733,
+    "recover_s": 1.033
+   }
+  },
+  {
+   "name": "FireStaffBurningCircleUpper",
+   "asset": "A_Hero_FireStaffBurningCircleUpper",
+   "seconds": 1.033,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.733,
+    "recover_s": 1.033
+   }
+  },
+  {
+   "name": "FireStaffEruption",
+   "asset": "A_Hero_FireStaffEruption",
+   "seconds": 1.567,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.567
+   }
+  },
+  {
+   "name": "FireStaffEruptionUpper",
+   "asset": "A_Hero_FireStaffEruptionUpper",
+   "seconds": 1.567,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.467,
+    "recover_s": 1.567
+   }
+  },
+  {
+   "name": "FireStaffFireWhirl",
+   "asset": "A_Hero_FireStaffFireWhirl",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "FireStaffFireWhirlUpper",
+   "asset": "A_Hero_FireStaffFireWhirlUpper",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.4,
+    "recover_s": 1.333
+   }
+  },
+  {
+   "name": "FireStaffMoltenShell",
+   "asset": "A_Hero_FireStaffMoltenShell",
+   "seconds": 0.733,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 0.733
+   }
+  },
+  {
+   "name": "FireStaffMoltenShellUpper",
+   "asset": "A_Hero_FireStaffMoltenShellUpper",
+   "seconds": 0.733,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 0.733
+   }
+  },
+  {
+   "name": "FireStaffBurnout",
+   "asset": "A_Hero_FireStaffBurnout",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "FireStaffBurnoutUpper",
+   "asset": "A_Hero_FireStaffBurnoutUpper",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.3,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "KatanaIaiDraw",
+   "asset": "A_Hero_KatanaIaiDraw",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "KatanaIaiDrawUpper",
+   "asset": "A_Hero_KatanaIaiDrawUpper",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "KatanaFlashStep",
+   "asset": "A_Hero_KatanaFlashStep",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.1
+   }
+  },
+  {
+   "name": "KatanaFlashStepUpper",
+   "asset": "A_Hero_KatanaFlashStepUpper",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.1
+   }
+  },
+  {
+   "name": "KatanaCrossingWinds",
+   "asset": "A_Hero_KatanaCrossingWinds",
+   "seconds": 2.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 2.0
+   }
+  },
+  {
+   "name": "KatanaCrossingWindsUpper",
+   "asset": "A_Hero_KatanaCrossingWindsUpper",
+   "seconds": 2.0,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 2.0
+   }
+  },
+  {
+   "name": "KatanaReedCutter",
+   "asset": "A_Hero_KatanaReedCutter",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "KatanaReedCutterUpper",
+   "asset": "A_Hero_KatanaReedCutterUpper",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "KatanaCircleOfSteel",
+   "asset": "A_Hero_KatanaCircleOfSteel",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "KatanaCircleOfSteelUpper",
+   "asset": "A_Hero_KatanaCircleOfSteelUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "KatanaHeavy",
+   "asset": "A_Hero_KatanaHeavy",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "KatanaHeavyUpper",
+   "asset": "A_Hero_KatanaHeavyUpper",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.6,
+    "recover_s": 1.5
+   }
+  },
+  {
+   "name": "GreatswordIronCharge",
+   "asset": "A_Hero_GreatswordIronCharge",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "GreatswordIronChargeUpper",
+   "asset": "A_Hero_GreatswordIronChargeUpper",
+   "seconds": 1.133,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.133
+   }
+  },
+  {
+   "name": "SwordShieldShieldSlam",
+   "asset": "A_Hero_SwordShieldShieldSlam",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "SwordShieldShieldSlamUpper",
+   "asset": "A_Hero_SwordShieldShieldSlamUpper",
+   "seconds": 1.433,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.433
+   }
+  },
+  {
+   "name": "SpearLongLunge",
+   "asset": "A_Hero_SpearLongLunge",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "SpearLongLungeUpper",
+   "asset": "A_Hero_SpearLongLungeUpper",
+   "seconds": 1.4,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.2,
+    "recover_s": 1.4
+   }
+  },
+  {
+   "name": "SpearSkewer",
+   "asset": "A_Hero_SpearSkewer",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "SpearSkewerUpper",
+   "asset": "A_Hero_SpearSkewerUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.533
+   }
+  },
+  {
+   "name": "TwinBladesKnifeFan",
+   "asset": "A_Hero_TwinBladesKnifeFan",
+   "seconds": 1.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.067
+   }
+  },
+  {
+   "name": "TwinBladesKnifeFanUpper",
+   "asset": "A_Hero_TwinBladesKnifeFanUpper",
+   "seconds": 1.067,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.067
+   }
+  },
+  {
+   "name": "MusketCripplingBall",
+   "asset": "A_Hero_MusketCripplingBall",
+   "seconds": 1.633,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.633
+   }
+  },
+  {
+   "name": "MusketCripplingBallUpper",
+   "asset": "A_Hero_MusketCripplingBallUpper",
+   "seconds": 1.633,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.633
+   }
+  },
+  {
+   "name": "BowDrawnShot",
+   "asset": "A_Hero_BowDrawnShot",
+   "seconds": 1.733,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 1.033,
+    "recover_s": 1.733,
+    "nock_s": 0.0,
+    "loose_s": 1.033
+   }
+  },
+  {
+   "name": "BowDrawnShotUpper",
+   "asset": "A_Hero_BowDrawnShotUpper",
+   "seconds": 1.733,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 1.033,
+    "recover_s": 1.733,
+    "nock_s": 0.0,
+    "loose_s": 1.033
+   }
+  },
+  {
+   "name": "BowAnchorShot",
+   "asset": "A_Hero_BowAnchorShot",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.1,
+    "nock_s": 0.0,
+    "loose_s": 0.533
+   }
+  },
+  {
+   "name": "BowAnchorShotUpper",
+   "asset": "A_Hero_BowAnchorShotUpper",
+   "seconds": 1.1,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.533,
+    "recover_s": 1.1,
+    "nock_s": 0.0,
+    "loose_s": 0.533
+   }
+  },
+  {
+   "name": "BowHighVolley",
+   "asset": "A_Hero_BowHighVolley",
+   "seconds": 1.833,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.933,
+    "recover_s": 1.833,
+    "nock_s": 0.0,
+    "loose_s": 0.933
+   }
+  },
+  {
+   "name": "BowHighVolleyUpper",
+   "asset": "A_Hero_BowHighVolleyUpper",
+   "seconds": 1.833,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.933,
+    "recover_s": 1.833,
+    "nock_s": 0.0,
+    "loose_s": 0.933
+   }
+  },
+  {
+   "name": "BowBarbedArrow",
+   "asset": "A_Hero_BowBarbedArrow",
+   "seconds": 1.167,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.167,
+    "nock_s": 0.0,
+    "loose_s": 0.5
+   }
+  },
+  {
+   "name": "BowBarbedArrowUpper",
+   "asset": "A_Hero_BowBarbedArrowUpper",
+   "seconds": 1.167,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.5,
+    "recover_s": 1.167,
+    "nock_s": 0.0,
+    "loose_s": 0.5
+   }
+  },
+  {
+   "name": "BowBurstingArrow",
+   "asset": "A_Hero_BowBurstingArrow",
+   "seconds": 1.9,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.833,
+    "recover_s": 1.9,
+    "nock_s": 0.067,
+    "loose_s": 0.833
+   }
+  },
+  {
+   "name": "BowBurstingArrowUpper",
+   "asset": "A_Hero_BowBurstingArrowUpper",
+   "seconds": 1.9,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.833,
+    "recover_s": 1.9,
+    "nock_s": 0.067,
+    "loose_s": 0.833
+   }
+  },
+  {
+   "name": "BowSplittingVolley",
+   "asset": "A_Hero_BowSplittingVolley",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.333,
+    "nock_s": 0.0,
+    "loose_s": 0.567
+   }
+  },
+  {
+   "name": "BowSplittingVolleyUpper",
+   "asset": "A_Hero_BowSplittingVolleyUpper",
+   "seconds": 1.333,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.567,
+    "recover_s": 1.333,
+    "nock_s": 0.0,
+    "loose_s": 0.567
+   }
+  },
+  {
+   "name": "BowLeapBack",
+   "asset": "A_Hero_BowLeapBack",
+   "seconds": 1.6,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.6,
+    "nock_s": 0.3,
+    "loose_s": 0.933
+   }
+  },
+  {
+   "name": "BowLeapBackUpper",
+   "asset": "A_Hero_BowLeapBackUpper",
+   "seconds": 1.6,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.667,
+    "recover_s": 1.6,
+    "nock_s": 0.3,
+    "loose_s": 0.933
+   }
+  },
+  {
+   "name": "BowTwinArrows",
+   "asset": "A_Hero_BowTwinArrows",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.533,
+    "nock_s": 0.067,
+    "loose_s": 0.433
+   }
+  },
+  {
+   "name": "BowTwinArrowsUpper",
+   "asset": "A_Hero_BowTwinArrowsUpper",
+   "seconds": 1.533,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.433,
+    "recover_s": 1.533,
+    "nock_s": 0.067,
+    "loose_s": 0.433
+   }
+  },
+  {
+   "name": "BowSkeweringArrow",
+   "asset": "A_Hero_BowSkeweringArrow",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.867,
+    "recover_s": 1.5,
+    "nock_s": 0.0,
+    "loose_s": 0.867
+   }
+  },
+  {
+   "name": "BowSkeweringArrowUpper",
+   "asset": "A_Hero_BowSkeweringArrowUpper",
+   "seconds": 1.5,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.867,
+    "recover_s": 1.5,
+    "nock_s": 0.0,
+    "loose_s": 0.867
+   }
+  },
+  {
+   "name": "KatanaSheathe",
+   "asset": "A_Hero_KatanaSheathe",
+   "seconds": 0.667,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.1,
+    "recover_s": 0.667
+   }
+  },
+  {
+   "name": "KatanaSheatheUpper",
+   "asset": "A_Hero_KatanaSheatheUpper",
+   "seconds": 0.667,
+   "loop": false,
+   "ground_speed_cm_s": 0.0,
+   "times": {
+    "hit_s": 0.1,
+    "recover_s": 0.667
    }
   }
  ]

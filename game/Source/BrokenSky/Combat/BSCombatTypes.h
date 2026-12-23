@@ -398,6 +398,30 @@ struct FBSSkillSpec
 	UPROPERTY(BlueprintReadOnly, Category = "Skill")
 	bool bFreesHolds = false;
 
+	// ---- the action combat's own
+
+	/** For so long the next blow from the front does nothing and is answered with this skill's damage. */
+	UPROPERTY(BlueprintReadOnly, Category = "Skill")
+	float CounterSeconds = 0.f;
+
+	/** For BuffSeconds nothing staggers its user: he is hurt as before, but no blow stuns him. */
+	UPROPERTY(BlueprintReadOnly, Category = "Skill")
+	bool bGrit = false;
+
+	/** At most so many friends have the good of it, its user among them; 0 is no limit. */
+	UPROPERTY(BlueprintReadOnly, Category = "Skill")
+	int32 FriendsMost = 0;
+
+	/** How fast he goes for BuffSeconds, against his own pace (1.3); 0 is no change. */
+	UPROPERTY(BlueprintReadOnly, Category = "Skill")
+	float MoveShare = 0.f;
+
+	/** What a talent has made of a rush's length and of a burst's width; 0 leaves the move's own. */
+	UPROPERTY(BlueprintReadOnly, Category = "Skill")
+	float RushCm = 0.f;
+	UPROPERTY(BlueprintReadOnly, Category = "Skill")
+	float BurstCm = 0.f;
+
 	/** A racial ability, not a skill of the class: the trainer does not teach it, every hero of the race knows it from level 1. */
 	UPROPERTY(BlueprintReadOnly, Category = "Skill")
 	bool bRacial = false;

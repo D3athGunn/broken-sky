@@ -107,6 +107,9 @@ public:
 
 	const FBSUIGroup& Group(FName Name) const;
 
+	/** The action bar with this many places, the small bar beside it moved up to it; 0: as the sheet has it (the old combat). */
+	void ShapeActionBar(int32 Places);
+
 	/** The piece, loaded; never null (an unknown id gives a plain box and says so once). */
 	FBSUIPiece& Piece(FName Id);
 
@@ -210,6 +213,10 @@ private:
 	TMap<FName, float> Opacities;
 	TMap<FName, FBSUITypeStyle> Types;
 	TMap<FName, FBSUIGroup> Groups;
+	/** The action bar and the small one as the sheet has them, and how many places the first has now. */
+	FBSUIGroup SheetBar;
+	FBSUIGroup SheetMountBar;
+	int32 BarPlaces = 0;
 	TMap<FName, FBSUIPiece> Pieces;
 	TMap<FName, int32> ItemCells;
 	TMap<FName, FName> HeroFaces[4]; // One by race for each sex and setting.

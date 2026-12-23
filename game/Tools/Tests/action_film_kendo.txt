@@ -1,0 +1,96 @@
+# The katana's Kendo chain, close, a picture every tenth of a second or so. Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_film_kendo.txt -TimeoutSeconds 120
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_katana
+7.40 BSActSlot 1
+8.90 BSActReset
+9.70 BSTeleport -3000 -3000 100 180
+9.70 BSLook 220 -5
+10.00 BSActReset
+10.00 BSAct light
+10.10 BSActView 35 480 5 46
+10.10 shot kendo_35_00
+10.26 BSActView 35 480 5 46
+10.26 shot kendo_35_01
+10.42 BSActView 35 480 5 46
+10.42 shot kendo_35_02
+10.58 BSActView 35 480 5 46
+10.58 shot kendo_35_03
+10.62 BSAct light
+10.74 BSActView 35 480 5 46
+10.74 shot kendo_35_04
+10.90 BSActView 35 480 5 46
+10.90 shot kendo_35_05
+11.06 BSActView 35 480 5 46
+11.06 shot kendo_35_06
+11.22 BSActView 35 480 5 46
+11.22 shot kendo_35_07
+11.22 BSAct light
+11.38 BSActView 35 480 5 46
+11.38 shot kendo_35_08
+11.54 BSActView 35 480 5 46
+11.54 shot kendo_35_09
+11.70 BSActView 35 480 5 46
+11.70 shot kendo_35_10
+11.86 BSActView 35 480 5 46
+11.86 shot kendo_35_11
+12.02 BSActView 35 480 5 46
+12.02 shot kendo_35_12
+12.18 BSActView 35 480 5 46
+12.18 shot kendo_35_13
+12.34 BSActView 35 480 5 46
+12.34 shot kendo_35_14
+12.50 BSActView 35 480 5 46
+12.50 shot kendo_35_15
+12.66 BSActView 35 480 5 46
+12.66 shot kendo_35_16
+12.82 BSActView 35 480 5 46
+12.82 shot kendo_35_17
+14.20 BSActCheck sheathed 6
+17.70 BSTeleport -3000 -3000 100 180
+17.70 BSLook 220 -5
+18.00 BSActReset
+18.00 BSAct light
+18.10 BSActView 150 480 5 46
+18.10 shot kendo_150_00
+18.26 BSActView 150 480 5 46
+18.26 shot kendo_150_01
+18.42 BSActView 150 480 5 46
+18.42 shot kendo_150_02
+18.58 BSActView 150 480 5 46
+18.58 shot kendo_150_03
+18.62 BSAct light
+18.74 BSActView 150 480 5 46
+18.74 shot kendo_150_04
+18.90 BSActView 150 480 5 46
+18.90 shot kendo_150_05
+19.06 BSActView 150 480 5 46
+19.06 shot kendo_150_06
+19.22 BSAct light
+19.22 BSActView 150 480 5 46
+19.22 shot kendo_150_07
+19.38 BSActView 150 480 5 46
+19.38 shot kendo_150_08
+19.54 BSActView 150 480 5 46
+19.54 shot kendo_150_09
+19.70 BSActView 150 480 5 46
+19.70 shot kendo_150_10
+19.86 BSActView 150 480 5 46
+19.86 shot kendo_150_11
+20.02 BSActView 150 480 5 46
+20.02 shot kendo_150_12
+20.18 BSActView 150 480 5 46
+20.18 shot kendo_150_13
+20.34 BSActView 150 480 5 46
+20.34 shot kendo_150_14
+20.50 BSActView 150 480 5 46
+20.50 shot kendo_150_15
+20.66 BSActView 150 480 5 46
+20.66 shot kendo_150_16
+20.82 BSActView 150 480 5 46
+20.82 shot kendo_150_17
+22.20 BSActCheck sheathed 6
+23.50 quit

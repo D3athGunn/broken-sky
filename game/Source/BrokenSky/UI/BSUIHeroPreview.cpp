@@ -141,6 +141,11 @@ void UBSUISubsystem::DrawStageGear(USkeletalMeshComponent* Body, bool bDraw)
 		{
 			continue;
 		}
+		const UStaticMeshComponent* Worn = Cast<UStaticMeshComponent>(Source);
+		if (Worn && Worn->GetStaticMesh() && FSoftObjectPath(Worn->GetStaticMesh()) == Gear->Worn.Mesh)
+		{
+			continue;   // a quiver or a scabbard stays where it is worn
+		}
 		const bool bMain = Gear->MainHand.StowedSocket == Stowed;
 		const FBSGearPiece& Hand = bMain ? Gear->MainHand : Gear->OffHand;
 		if (Hand.StowedSocket != Stowed || Hand.DrawnSocket.IsNone() || !Body->DoesSocketExist(Hand.DrawnSocket))
@@ -166,7 +171,7 @@ void UBSUISubsystem::DrawStageGear(USkeletalMeshComponent* Body, bool bDraw)
 		Piece->AttachToComponent(Body, FAttachmentTransformRules::KeepRelativeTransform, Hand.DrawnSocket);
 		const FQuat Grip = Look && Look->Sockets == TEXT("cl_skirmisher")
 			? FQuat(FVector::ZAxisVector, FMath::DegreesToRadians(BSWeaponFit::DaggerTurn(bMain, false)))
-			: FQuat(FVector::XAxisVector, FMath::DegreesToRadians(Roll));
+			: Look && !Look->DrawnTurn.IsZero() ? Look->DrawnTurn.Quaternion() : FQuat(FVector::XAxisVector, FMath::DegreesToRadians(Roll));
 		Piece->SetRelativeTransform(FTransform(Grip, FVector::ZeroVector, Scale));
 	}
 }

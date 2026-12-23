@@ -1,0 +1,96 @@
+# Every light blow, the heavy and every skill at the moment it lands, from his front. Written by D:/Kimodo/design/film_test.py.
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_katana
+7.40 BSActSlot 1
+8.90 BSMastery 14
+8.90 BSActSkills
+8.90 BSActReset
+8.90 BSActView 35 330 30 45
+9.30 shot film_katana_00stand
+9.40 BSActReset
+9.75 BSAct light
+10.01 shot film_katana_0light1
+10.36 BSAct light
+10.61 shot film_katana_0light2
+10.97 BSAct light
+11.37 shot film_katana_0light3
+12.98 BSAct draw
+14.28 shot film_katana_0heavy_a
+14.28 BSAct loose
+14.48 shot film_katana_0heavy_b
+15.53 BSActKey 1 wa_iai_draw
+15.63 BSActReset
+15.63 BSTeleport -3000 -3000 100 180
+15.63 BSLook 220 -5
+15.98 BSAct skill 1
+16.14 shot film_katana_01iai_draw_a
+16.34 shot film_katana_01iai_draw_b
+17.38 BSActKey 2 wa_flash_step
+17.48 BSActReset
+17.48 BSTeleport -3000 -3000 100 180
+17.48 BSLook 220 -5
+17.83 BSAct skill 2
+17.92 shot film_katana_02flash_step_a
+18.03 shot film_katana_02flash_step_b
+19.08 BSActKey 3 wa_moonfall
+19.18 BSActReset
+19.18 BSTeleport -3000 -3000 100 180
+19.18 BSLook 220 -5
+19.53 BSAct skill 3
+19.80 shot film_katana_03moonfall_a
+20.13 shot film_katana_03moonfall_b
+21.23 BSActKey 4 wa_empty_scabbard
+21.33 BSActReset
+21.33 BSTeleport -3000 -3000 100 180
+21.33 BSLook 220 -5
+21.68 BSAct skill 4
+21.73 shot film_katana_04empty_scabbard_a
+21.80 shot film_katana_04empty_scabbard_b
+22.70 BSActKey 5 wa_still_water
+22.80 BSActReset
+22.80 BSTeleport -3000 -3000 100 180
+22.80 BSLook 220 -5
+23.15 BSAct skill 5
+23.29 shot film_katana_05still_water_a
+23.45 shot film_katana_05still_water_b
+24.45 BSActKey 1 wa_crossing_winds
+24.55 BSActReset
+24.55 BSTeleport -3000 -3000 100 180
+24.55 BSLook 220 -5
+24.90 BSAct skill 1
+24.99 shot film_katana_06crossing_winds_a
+25.10 shot film_katana_06crossing_winds_b
+26.75 BSActKey 2 wa_crescent_moon
+26.85 BSActReset
+26.85 BSTeleport -3000 -3000 100 180
+26.85 BSLook 220 -5
+27.20 BSAct skill 2
+27.37 shot film_katana_07crescent_moon_a
+27.58 shot film_katana_07crescent_moon_b
+28.55 BSActKey 3 wa_reed_cutter
+28.65 BSActReset
+28.65 BSTeleport -3000 -3000 100 180
+28.65 BSLook 220 -5
+29.00 BSAct skill 3
+29.14 shot film_katana_08reed_cutter_a
+29.32 shot film_katana_08reed_cutter_b
+30.25 BSActKey 4 wa_circle_of_steel
+30.35 BSActReset
+30.35 BSTeleport -3000 -3000 100 180
+30.35 BSLook 220 -5
+30.70 BSAct skill 4
+30.89 shot film_katana_09circle_of_steel_a
+31.12 shot film_katana_09circle_of_steel_b
+32.15 BSActKey 5 wa_petal_guard
+32.25 BSActReset
+32.25 BSTeleport -3000 -3000 100 180
+32.25 BSLook 220 -5
+32.60 BSAct skill 5
+32.69 shot film_katana_10petal_guard_a
+32.80 shot film_katana_10petal_guard_b
+33.95 quit

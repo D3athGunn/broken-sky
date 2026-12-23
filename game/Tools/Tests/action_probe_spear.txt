@@ -1,0 +1,122 @@
+# Every light blow, the heavy and every skill at the moment it lands, from his front. Written by D:/Kimodo/design/film_test.py.
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_spear
+7.40 BSActSlot 1
+8.90 BSMastery 14
+8.90 BSActSkills
+8.90 BSActReset
+8.90 BSActView 35 330 30 45
+9.30 BSActRule fist
+9.30 shot film_spear_00stand
+9.40 BSActReset
+9.75 BSAct light
+10.01 BSActRule fist
+10.01 shot film_spear_0light1
+10.38 BSAct light
+10.72 BSActRule fist
+10.72 shot film_spear_0light2
+11.11 BSAct light
+11.47 BSActRule fist
+11.47 shot film_spear_0light3
+13.10 BSAct draw
+14.40 BSActRule fist
+14.40 shot film_spear_0heavy_a
+14.40 BSAct loose
+14.60 BSActRule fist
+14.60 shot film_spear_0heavy_b
+15.65 BSActKey 1 wa_piercing_thrust
+15.75 BSActReset
+15.75 BSTeleport -3000 -3000 100 180
+15.75 BSLook 220 -5
+16.10 BSAct skill 1
+16.28 BSActRule fist
+16.28 shot film_spear_01piercing_thrust_a
+16.50 BSActRule fist
+16.50 shot film_spear_01piercing_thrust_b
+17.45 BSActKey 2 wa_skewer
+17.55 BSActReset
+17.55 BSTeleport -3000 -3000 100 180
+17.55 BSLook 220 -5
+17.90 BSAct skill 2
+18.06 BSActRule fist
+18.06 shot film_spear_02skewer_a
+18.26 BSActRule fist
+18.26 shot film_spear_02skewer_b
+19.35 BSActKey 3 wa_spear_throw
+19.45 BSActReset
+19.45 BSTeleport -3000 -3000 100 180
+19.45 BSLook 220 -5
+19.80 BSAct skill 3
+20.00 BSActRule fist
+20.00 shot film_spear_03spear_throw_a
+20.25 BSActRule fist
+20.25 shot film_spear_03spear_throw_b
+21.25 BSActKey 4 wa_perforate
+21.35 BSActReset
+21.35 BSTeleport -3000 -3000 100 180
+21.35 BSLook 220 -5
+21.70 BSAct skill 4
+21.88 BSActRule fist
+21.88 shot film_spear_04perforate_a
+22.10 BSActRule fist
+22.10 shot film_spear_04perforate_b
+23.87 BSActKey 5 wa_long_lunge
+23.97 BSActReset
+23.97 BSTeleport -3000 -3000 100 180
+23.97 BSLook 220 -5
+24.32 BSAct skill 5
+24.43 BSActRule fist
+24.43 shot film_spear_05long_lunge_a
+24.57 BSActRule fist
+24.57 shot film_spear_05long_lunge_b
+25.72 BSActKey 1 wa_haft_sweep
+25.82 BSActReset
+25.82 BSTeleport -3000 -3000 100 180
+25.82 BSLook 220 -5
+26.17 BSAct skill 1
+26.33 BSActRule fist
+26.33 shot film_spear_06haft_sweep_a
+26.52 BSActRule fist
+26.52 shot film_spear_06haft_sweep_b
+27.52 BSActKey 2 wa_cyclone
+27.62 BSActReset
+27.62 BSTeleport -3000 -3000 100 180
+27.62 BSLook 220 -5
+27.97 BSAct skill 2
+28.12 BSActRule fist
+28.12 shot film_spear_07cyclone_a
+28.30 BSActRule fist
+28.30 shot film_spear_07cyclone_b
+29.27 BSActKey 3 wa_trip
+29.37 BSActReset
+29.37 BSTeleport -3000 -3000 100 180
+29.37 BSLook 220 -5
+29.72 BSAct skill 3
+29.86 BSActRule fist
+29.86 shot film_spear_08trip_a
+30.03 BSActRule fist
+30.03 shot film_spear_08trip_b
+30.97 BSActKey 4 wa_hold_the_line
+31.07 BSActReset
+31.07 BSTeleport -3000 -3000 100 180
+31.07 BSLook 220 -5
+31.42 BSAct skill 4
+31.53 BSActRule fist
+31.53 shot film_spear_09hold_the_line_a
+31.67 BSActRule fist
+31.67 shot film_spear_09hold_the_line_b
+32.57 BSActKey 5 wa_javelins
+32.67 BSActReset
+32.67 BSTeleport -3000 -3000 100 180
+32.67 BSLook 220 -5
+33.02 BSAct skill 5
+33.23 BSActRule fist
+33.23 shot film_spear_10javelins_a
+33.48 BSActRule fist
+33.48 shot film_spear_10javelins_b
+34.63 quit

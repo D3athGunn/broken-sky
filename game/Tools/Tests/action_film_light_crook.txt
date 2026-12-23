@@ -1,0 +1,92 @@
+# Every light blow, the heavy and every skill at the moment it lands, from his front. Written by D:/Kimodo/design/film_test.py.
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_light_crook
+7.40 BSActSlot 1
+8.90 BSMastery 14
+8.90 BSActSkills
+8.90 BSActReset
+8.90 BSActView 35 330 30 45
+9.30 shot film_light_crook_00stand
+9.40 BSActReset
+9.75 BSAct light
+10.01 shot film_light_crook_0light1
+11.44 BSAct draw
+12.74 shot film_light_crook_0heavy_a
+12.74 BSAct loose
+12.92 shot film_light_crook_0heavy_b
+13.97 BSActKey 1 sk_mending_light
+14.07 BSActReset
+14.07 BSTeleport -3000 -3000 100 180
+14.07 BSLook 220 -5
+14.42 BSAct skill 1
+14.73 shot film_light_crook_01mending_light_a
+15.12 shot film_light_crook_01mending_light_b
+16.02 BSActKey 2 sk_glimmer
+16.12 BSActReset
+16.12 BSTeleport -3000 -3000 100 180
+16.12 BSLook 220 -5
+16.47 BSAct skill 2
+16.58 shot film_light_crook_02glimmer_a
+16.72 shot film_light_crook_02glimmer_b
+17.62 BSActKey 3 sk_warding_glow
+17.72 BSActReset
+17.72 BSTeleport -3000 -3000 100 180
+17.72 BSLook 220 -5
+18.07 BSAct skill 3
+18.20 shot film_light_crook_03warding_glow_a
+18.35 shot film_light_crook_03warding_glow_b
+19.25 BSActKey 4 wa_renewing_pool
+19.35 BSActReset
+19.35 BSTeleport -3000 -3000 100 180
+19.35 BSLook 220 -5
+19.70 BSAct skill 4
+19.88 shot film_light_crook_04renewing_pool_a
+20.09 shot film_light_crook_04renewing_pool_b
+20.99 BSActKey 5 wa_last_light
+21.09 BSActReset
+21.09 BSTeleport -3000 -3000 100 180
+21.09 BSLook 220 -5
+21.44 BSAct skill 5
+21.62 shot film_light_crook_05last_light_a
+21.83 shot film_light_crook_05last_light_b
+22.73 BSActKey 1 sk_quiet_ground
+22.83 BSActReset
+22.83 BSTeleport -3000 -3000 100 180
+22.83 BSLook 220 -5
+23.18 BSAct skill 1
+23.41 shot film_light_crook_06quiet_ground_a
+23.68 shot film_light_crook_06quiet_ground_b
+24.58 BSActKey 2 sk_first_light
+24.68 BSActReset
+24.68 BSTeleport -3000 -3000 100 180
+24.68 BSLook 220 -5
+25.03 BSAct skill 2
+25.26 shot film_light_crook_07first_light_a
+25.54 shot film_light_crook_07first_light_b
+26.44 BSActKey 3 wa_sunlance
+26.54 BSActReset
+26.54 BSTeleport -3000 -3000 100 180
+26.54 BSLook 220 -5
+26.89 BSAct skill 3
+27.12 shot film_light_crook_08sunlance_a
+27.39 shot film_light_crook_08sunlance_b
+28.29 BSActKey 4 wa_blinding_flash
+28.39 BSActReset
+28.39 BSTeleport -3000 -3000 100 180
+28.39 BSLook 220 -5
+28.74 BSAct skill 4
+28.92 shot film_light_crook_09blinding_flash_a
+29.13 shot film_light_crook_09blinding_flash_b
+30.03 BSActKey 5 wa_scattered_sparks
+30.13 BSActReset
+30.13 BSTeleport -3000 -3000 100 180
+30.13 BSLook 220 -5
+30.48 BSAct skill 5
+30.62 shot film_light_crook_10scattered_sparks_a
+30.79 shot film_light_crook_10scattered_sparks_b
+31.94 quit

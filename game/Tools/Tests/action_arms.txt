@@ -1,0 +1,198 @@
+# World Reborn Online: the arms and hands through the musket's reload and the greatsword's three cuts, close to.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_arms.txt -TimeoutSeconds 120
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_musket
+7.40 BSActSlot 1
+7.40 BSTeleport -3000 -3000 100 180
+7.40 BSLook 220 -5
+9.60 BSActReset
+9.70 BSAct light
+10.20 BSActView -40 -170 25 45
+10.25 shot arm_reload_human_m_0
+10.36 BSActView -40 -170 25 45
+10.41 shot arm_reload_human_m_1
+10.52 BSActView -40 -170 25 45
+10.57 shot arm_reload_human_m_2
+10.68 BSActView -40 -170 25 45
+10.73 shot arm_reload_human_m_3
+10.84 BSActView -40 -170 25 45
+10.89 shot arm_reload_human_m_4
+11.00 BSActView -40 -170 25 45
+11.05 shot arm_reload_human_m_5
+11.16 BSActView -40 -170 25 45
+11.21 shot arm_reload_human_m_6
+11.32 BSActView -40 -170 25 45
+11.37 shot arm_reload_human_m_7
+11.48 BSActView -40 -170 25 45
+11.53 shot arm_reload_human_m_8
+12.10 BSActView
+12.10 BSWeapon 1 wp_greatsword
+12.30 BSActSlot 1
+12.30 BSLook 220 -5
+14.10 BSActReset
+14.20 BSAct light
+14.30 BSActView -30 -400 20 45
+14.35 shot arm_cut0_human_m_0
+14.43 BSActView -30 -400 20 45
+14.48 shot arm_cut0_human_m_1
+14.56 BSActView -30 -400 20 45
+14.61 shot arm_cut0_human_m_2
+14.69 BSActView -30 -400 20 45
+14.74 shot arm_cut0_human_m_3
+14.82 BSActView -30 -400 20 45
+14.87 shot arm_cut0_human_m_4
+15.33 BSAct light
+15.43 BSActView -30 -400 20 45
+15.48 shot arm_cut1_human_m_0
+15.56 BSActView -30 -400 20 45
+15.61 shot arm_cut1_human_m_1
+15.69 BSActView -30 -400 20 45
+15.74 shot arm_cut1_human_m_2
+15.82 BSActView -30 -400 20 45
+15.87 shot arm_cut1_human_m_3
+15.95 BSActView -30 -400 20 45
+16.00 shot arm_cut1_human_m_4
+16.19 BSAct light
+16.29 BSActView -30 -400 20 45
+16.34 shot arm_cut2_human_m_0
+16.42 BSActView -30 -400 20 45
+16.47 shot arm_cut2_human_m_1
+16.55 BSActView -30 -400 20 45
+16.60 shot arm_cut2_human_m_2
+16.68 BSActView -30 -400 20 45
+16.73 shot arm_cut2_human_m_3
+16.81 BSActView -30 -400 20 45
+16.86 shot arm_cut2_human_m_4
+17.40 BSActView
+17.60 BSBody orc m cl_knight
+18.80 BSWeapon 1 wp_musket
+19.00 BSActSlot 1
+19.00 BSTeleport -3000 -3000 100 180
+19.00 BSLook 220 -5
+21.20 BSActReset
+21.30 BSAct light
+21.80 BSActView -40 -170 25 45
+21.85 shot arm_reload_orc_m_0
+21.96 BSActView -40 -170 25 45
+22.01 shot arm_reload_orc_m_1
+22.12 BSActView -40 -170 25 45
+22.17 shot arm_reload_orc_m_2
+22.28 BSActView -40 -170 25 45
+22.33 shot arm_reload_orc_m_3
+22.44 BSActView -40 -170 25 45
+22.49 shot arm_reload_orc_m_4
+22.60 BSActView -40 -170 25 45
+22.65 shot arm_reload_orc_m_5
+22.76 BSActView -40 -170 25 45
+22.81 shot arm_reload_orc_m_6
+22.92 BSActView -40 -170 25 45
+22.97 shot arm_reload_orc_m_7
+23.08 BSActView -40 -170 25 45
+23.13 shot arm_reload_orc_m_8
+23.70 BSActView
+23.70 BSWeapon 1 wp_greatsword
+23.90 BSActSlot 1
+23.90 BSLook 220 -5
+25.70 BSActReset
+25.80 BSAct light
+25.90 BSActView -30 -400 20 45
+25.95 shot arm_cut0_orc_m_0
+26.03 BSActView -30 -400 20 45
+26.08 shot arm_cut0_orc_m_1
+26.16 BSActView -30 -400 20 45
+26.21 shot arm_cut0_orc_m_2
+26.29 BSActView -30 -400 20 45
+26.34 shot arm_cut0_orc_m_3
+26.42 BSActView -30 -400 20 45
+26.47 shot arm_cut0_orc_m_4
+26.93 BSAct light
+27.03 BSActView -30 -400 20 45
+27.08 shot arm_cut1_orc_m_0
+27.16 BSActView -30 -400 20 45
+27.21 shot arm_cut1_orc_m_1
+27.29 BSActView -30 -400 20 45
+27.34 shot arm_cut1_orc_m_2
+27.42 BSActView -30 -400 20 45
+27.47 shot arm_cut1_orc_m_3
+27.55 BSActView -30 -400 20 45
+27.60 shot arm_cut1_orc_m_4
+27.79 BSAct light
+27.89 BSActView -30 -400 20 45
+27.94 shot arm_cut2_orc_m_0
+28.02 BSActView -30 -400 20 45
+28.07 shot arm_cut2_orc_m_1
+28.15 BSActView -30 -400 20 45
+28.20 shot arm_cut2_orc_m_2
+28.28 BSActView -30 -400 20 45
+28.33 shot arm_cut2_orc_m_3
+28.41 BSActView -30 -400 20 45
+28.46 shot arm_cut2_orc_m_4
+29.00 BSActView
+29.20 BSBody human f cl_knight
+30.40 BSWeapon 1 wp_musket
+30.60 BSActSlot 1
+30.60 BSTeleport -3000 -3000 100 180
+30.60 BSLook 220 -5
+32.80 BSActReset
+32.90 BSAct light
+33.40 BSActView -40 -170 25 45
+33.45 shot arm_reload_human_f_0
+33.56 BSActView -40 -170 25 45
+33.61 shot arm_reload_human_f_1
+33.72 BSActView -40 -170 25 45
+33.77 shot arm_reload_human_f_2
+33.88 BSActView -40 -170 25 45
+33.93 shot arm_reload_human_f_3
+34.04 BSActView -40 -170 25 45
+34.09 shot arm_reload_human_f_4
+34.20 BSActView -40 -170 25 45
+34.25 shot arm_reload_human_f_5
+34.36 BSActView -40 -170 25 45
+34.41 shot arm_reload_human_f_6
+34.52 BSActView -40 -170 25 45
+34.57 shot arm_reload_human_f_7
+34.68 BSActView -40 -170 25 45
+34.73 shot arm_reload_human_f_8
+35.30 BSActView
+35.30 BSWeapon 1 wp_greatsword
+35.50 BSActSlot 1
+35.50 BSLook 220 -5
+37.30 BSActReset
+37.40 BSAct light
+37.50 BSActView -30 -400 20 45
+37.55 shot arm_cut0_human_f_0
+37.63 BSActView -30 -400 20 45
+37.68 shot arm_cut0_human_f_1
+37.76 BSActView -30 -400 20 45
+37.81 shot arm_cut0_human_f_2
+37.89 BSActView -30 -400 20 45
+37.94 shot arm_cut0_human_f_3
+38.02 BSActView -30 -400 20 45
+38.07 shot arm_cut0_human_f_4
+38.53 BSAct light
+38.63 BSActView -30 -400 20 45
+38.68 shot arm_cut1_human_f_0
+38.76 BSActView -30 -400 20 45
+38.81 shot arm_cut1_human_f_1
+38.89 BSActView -30 -400 20 45
+38.94 shot arm_cut1_human_f_2
+39.02 BSActView -30 -400 20 45
+39.07 shot arm_cut1_human_f_3
+39.15 BSActView -30 -400 20 45
+39.20 shot arm_cut1_human_f_4
+39.39 BSAct light
+39.49 BSActView -30 -400 20 45
+39.54 shot arm_cut2_human_f_0
+39.62 BSActView -30 -400 20 45
+39.67 shot arm_cut2_human_f_1
+39.75 BSActView -30 -400 20 45
+39.80 shot arm_cut2_human_f_2
+39.88 BSActView -30 -400 20 45
+39.93 shot arm_cut2_human_f_3
+40.01 BSActView -30 -400 20 45
+40.06 shot arm_cut2_human_f_4
+40.60 BSActView
+41.10 quit

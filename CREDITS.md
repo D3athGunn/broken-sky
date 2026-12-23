@@ -33,7 +33,9 @@ These three original recordings come from Wikimedia Commons. Each source page ca
 
 ## Motion and models
 
-The project used Adobe Mixamo animations as donors for hero movement, combat, sitting, gestures and a reclining pose. The animation team adapted the motion to the hero skeleton in Blender. The recorded terms cover use in games. The donor downloads and editable derivatives of those clips are omitted. The corresponding game animations remain in Unreal content. The [editable motion examples](assets/README.md) use project-authored poses and gait curves.
+The project used Adobe Mixamo animations as donors for hero movement, combat, sitting, gestures and a reclining pose. The animation team adapted the motion to the hero skeleton in Blender. The recorded terms cover use in games.
+
+The sword-and-shield light attacks and the fists' hook of the action combat come from the [Universal Animation Library 2](https://quaternius.itch.io/universal-animation-library-2) by Quaternius, CC0 1.0, fitted to the hero skeleton. The donor downloads and editable derivatives of those clips are omitted. The corresponding game animations remain in Unreal content. The [editable motion examples](assets/README.md) use project-authored poses and gait curves.
 
 Artists supplied or refined character bodies, clothing, shields, equipment, creatures and their materials. The production records also identify the following services. They document generation and processing, without a general grant to pass on raw files.
 

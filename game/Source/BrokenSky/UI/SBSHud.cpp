@@ -1,4 +1,6 @@
 #include "SBSHud.h"
+#include "SBSHudAction.h"
+#include "BSActionSubsystem.h"
 #include "BSUIMapSigns.h"
 #include "BSUICost.h"
 #include "SBSHudEmotes.h"
@@ -600,7 +602,9 @@ void SBSActionBar::PaintPart(FBSUIPaint& Paint, const FBSUIModel& Model, const F
 		const float Width = 12.f + KeyWidth + 12.f + TextWidth + 20.f;
 		const float Since = bAir ? 1.f : static_cast<float>(Model.Now - Model.PromptSince);
 		const float In = FMath::Clamp(Since / 0.16f, 0.f, 1.f);
-		const FVector2f Min(Group.Size.X * 0.5f - Width * 0.5f, -52.f + 6.f * (1.f - In) * (1.f - In));
+		// (In the action combat the stamina bar stands between it and the action bar.)
+		const float Over = UBSActionSubsystem::IsOnIn(Owner.Get()) ? -90.f : -52.f;
+		const FVector2f Min(Group.Size.X * 0.5f - Width * 0.5f, Over + 6.f * (1.f - In) * (1.f - In));
 		const FBox2f Plate(Min, Min + FVector2f(Width, 44.f));
 		const bool bHover = !bAir && Inside(Plate, Pointer);
 		const float Before = Paint.Alpha;
@@ -1454,6 +1458,10 @@ void SBSHudRoot::Construct(const FArguments& InArgs, UBSUISubsystem* InOwner)
 	AddPart(SNew(SBSCharacterWindow, InOwner, FName(TEXT("character")), FName(TEXT("win.character"))), TEXT("character"), TEXT("win.character"), 30);
 	AddPart(SNew(SBSQuestLog, InOwner, FName(TEXT("log")), FName(TEXT("win.log"))), TEXT("log"), TEXT("win.log"), 31);
 	AddPart(SNew(SBSSkillsWindow, InOwner, FName(TEXT("skills")), FName(TEXT("win.skills"))), TEXT("skills"), TEXT("win.skills"), 31);
+	// The action combat (Source/BrokenSky/Action): the weapons' window, the crosshair, the stamina.
+	AddPart(SNew(SBSWeaponTree, InOwner, FName(TEXT("tree")), FName(TEXT("win.tree"))), TEXT("tree"), TEXT("win.tree"), 34);
+	AddPart(SNew(SBSCrosshair, InOwner, FName(TEXT("crosshair")), FName(TEXT("hud.crosshair"))), TEXT("crosshair"), TEXT("hud.crosshair"), 9);
+	AddPart(SNew(SBSStaminaBar, InOwner, FName(TEXT("stamina")), FName(TEXT("hud.stamina"))), TEXT("stamina"), TEXT("hud.stamina"), 10);
 	// The quest window has a group of its own: win.left's place and width, and room to grow downwards with its words.
 	AddPart(SNew(SBSQuestWindow, InOwner, FName(TEXT("quest")), FName(TEXT("win.quest"))), TEXT("quest"), TEXT("win.quest"), 32);
 	AddPart(SNew(SBSMountWindow, InOwner, FName(TEXT("mount")), FName(TEXT("win.left"))), TEXT("mount"), TEXT("win.left"), 33);
@@ -1555,7 +1563,14 @@ void SBSHudRoot::AddPart(const TSharedRef<SWidget>& Widget, FName Part, FName Gr
 	Canvas->AddSlot()
 		.Anchors(FAnchors(Sheet.Anchor.X, Sheet.Anchor.Y))
 		.Alignment(FVector2D(Sheet.Anchor.X, Sheet.Anchor.Y))
-		.Offset(FMargin(Sheet.Offset.X, Sheet.Offset.Y, Sheet.Size.X, Sheet.Size.Y))
+		// (Asked for each time: the action bar has fewer places in the action combat, FBSUIStyle::ShapeActionBar.)
+		.Offset(TAttribute<FMargin>::CreateLambda([Weak = Owner, Group, First = FMargin(Sheet.Offset.X, Sheet.Offset.Y, Sheet.Size.X, Sheet.Size.Y)]()
+		{
+			const UBSUISubsystem* Now = Weak.Get();
+			if (!Now) { return First; }
+			const FBSUIGroup& Is = Now->GetStyle().Group(Group);
+			return FMargin(Is.Offset.X, Is.Offset.Y, Is.Size.X, Is.Size.Y);
+		}))
 		.AutoSize(false)
 		.ZOrder(ZOrder)
 		[

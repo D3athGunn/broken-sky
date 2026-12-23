@@ -1,0 +1,195 @@
+# World Reborn Online, the Fire Staff of the action combat: how it is held, its light and heavy attacks and its ten skills.
+# Written by Tools/Action/make_action_test.py. Nothing uses the real mouse.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_kit_fire_staff.txt -TimeoutSeconds 180
+1.0 BSCombatLog 1
+1.0 BSAction 1
+1.2 BSTeleport -3000 -3000 100 180
+1.2 BSLook 215 -8
+1.4 BSCombatLevel 8
+1.4 BSBody human m cl_knight
+2.2 BSWeapon 1 wp_fire_staff
+2.4 BSActSlot 1
+3.6 BSActExpect weapon wp_fire_staff
+3.6 BSActExpect class cl_pyromancer
+3.6 shot kit_fire_staff_held
+
+# ---- Light attacks, a row of them
+3.9 BSCombatClear
+4.2 BSActReset
+4.2 BSCombatSpawn cr_furrow_boar 1200 0
+4.7 BSActAim
+4.85 BSActAim
+4.85 BSActMark
+4.9 BSActAim
+4.95 BSAct light
+5.2 shot kit_fire_staff_light1
+5.48 shot kit_fire_staff_light1b
+5.89 BSAct light
+6.14 shot kit_fire_staff_light2
+6.42 shot kit_fire_staff_light2b
+6.83 BSAct light
+7.08 shot kit_fire_staff_light3
+7.36 shot kit_fire_staff_light3b
+7.97 BSActExpect foe_hurt 1
+7.97 BSActExpect swings 3
+
+# ---- The heavy attack is held as long as the button is
+8.27 BSCombatClear
+8.57 BSActReset
+8.57 BSCombatSpawn cr_furrow_boar 1200 0
+9.07 BSActAim
+9.22 BSActAim
+9.22 BSActMark
+9.32 BSAct draw
+10.92 BSActExpect phase draw
+10.92 BSActCheck pose FireStaffHeavyUpper
+10.92 BSActCheck charge 1
+10.92 BSActExpect foe_whole
+10.92 shot kit_fire_staff_heavy
+11.02 BSActAim
+11.07 BSAct loose
+11.17 shot kit_fire_staff_heavy2
+12.17 BSActExpect foe_hurt 10
+
+# ---- Fire Staff: its ten skills
+12.47 BSCombatClear
+19.07 BSWeapon 1 wp_fire_staff
+19.27 BSActSlot 1
+20.27 BSActExpect weapon wp_fire_staff
+20.27 BSMastery 14
+20.27 BSLearn none
+20.27 BSActSkills
+20.27 BSActExpect learned 10
+20.27 BSActExpect points 7
+20.37 BSActCheck on_key wa_flame_jet
+20.37 BSActCheck on_key wa_fireball
+20.37 BSActCheck on_key wa_pillar_of_fire
+20.37 BSActCheck on_key wa_dread_flame
+20.37 BSActCheck on_key wa_meteor
+20.37 BSActCheck off_key wa_burning_circle
+20.37 BSActCheck off_key wa_eruption
+20.37 BSActCheck off_key wa_fire_whirl
+20.37 BSActCheck off_key wa_molten_shell
+20.37 BSActCheck off_key wa_burnout
+20.67 BSCombatClear
+20.97 BSActReset
+20.97 BSCombatSpawn cr_furrow_boar 180 0
+21.47 BSActAim
+21.62 BSActAim
+21.62 BSActMark
+21.67 BSActKey 1 wa_flame_jet
+21.67 BSActCheck on_key wa_flame_jet
+21.67 BSAct skill 1
+22.02 BSActExpect cooling wa_flame_jet
+24.42 BSActExpect foe_hurt 1
+24.42 shot action_05_fire_staff_1
+24.72 BSCombatClear
+25.02 BSActReset
+25.02 BSCombatSpawn cr_furrow_boar 1200 0
+25.52 BSActAim
+25.67 BSActAim
+25.67 BSActMark
+25.72 BSActKey 2 wa_fireball
+25.72 BSActCheck on_key wa_fireball
+25.72 BSAct skill 2
+26.07 BSActExpect cooling wa_fireball
+27.37 BSActExpect foe_hurt 1
+27.67 BSCombatClear
+27.97 BSActReset
+27.97 BSCombatSpawn cr_furrow_boar 900 0
+28.47 BSActAim
+28.62 BSActAim
+28.62 BSActMark
+28.67 BSActKey 3 wa_pillar_of_fire
+28.67 BSActCheck on_key wa_pillar_of_fire
+28.67 BSAct skill 3
+29.02 BSActExpect cooling wa_pillar_of_fire
+30.32 BSActExpect foe_hurt 1
+30.62 BSCombatClear
+30.92 BSActReset
+30.92 BSCombatSpawn cr_furrow_boar 1200 0
+31.42 BSActAim
+31.57 BSActAim
+31.57 BSActMark
+31.62 BSActKey 4 wa_dread_flame
+31.62 BSActCheck on_key wa_dread_flame
+31.62 BSAct skill 4
+31.97 BSActExpect cooling wa_dread_flame
+33.27 BSActExpect foe_hurt 1
+33.27 shot action_06_fire_staff_4
+33.57 BSCombatClear
+33.87 BSActReset
+33.87 BSCombatSpawn cr_furrow_boar 900 0
+34.37 BSActAim
+34.52 BSActAim
+34.52 BSActMark
+34.57 BSActKey 5 wa_meteor
+34.57 BSActCheck on_key wa_meteor
+34.57 BSAct skill 5
+34.92 BSActExpect cooling wa_meteor
+36.22 BSActExpect foe_hurt 1
+36.52 BSCombatClear
+36.82 BSActReset
+36.82 BSCombatSpawn cr_furrow_boar 900 0
+37.32 BSActAim
+37.47 BSActAim
+37.47 BSActMark
+37.52 BSActKey 1 wa_burning_circle
+37.52 BSActCheck on_key wa_burning_circle
+37.52 BSAct skill 1
+37.87 BSActExpect cooling wa_burning_circle
+40.27 BSActExpect foe_hurt 1
+40.57 BSCombatClear
+40.87 BSActReset
+40.87 BSCombatSpawn cr_furrow_boar 500 0
+41.37 BSActAim
+41.52 BSActAim
+41.52 BSActMark
+41.57 BSActKey 2 wa_eruption
+41.57 BSActCheck on_key wa_eruption
+41.57 BSAct skill 2
+41.92 BSActExpect cooling wa_eruption
+43.22 BSActExpect foe_hurt 1
+43.22 shot action_07_fire_staff_7
+43.52 BSCombatClear
+43.82 BSActReset
+43.82 BSCombatSpawn cr_furrow_boar 180 0
+44.32 BSActAim
+44.47 BSActAim
+44.47 BSActMark
+44.52 BSActKey 3 wa_fire_whirl
+44.52 BSActCheck on_key wa_fire_whirl
+44.52 BSAct skill 3
+44.87 BSActExpect cooling wa_fire_whirl
+46.17 BSActExpect foe_hurt 1
+46.47 BSCombatClear
+46.77 BSActReset
+46.77 BSCombatSpawn cr_furrow_boar 200 0
+47.27 BSActAim
+47.42 BSActAim
+47.42 BSActMark
+47.47 BSActKey 4 wa_molten_shell
+47.47 BSActCheck on_key wa_molten_shell
+47.47 BSAct skill 4
+47.82 BSActExpect cooling wa_molten_shell
+49.42 BSCombatClear
+49.72 BSActReset
+49.72 BSCombatSpawn cr_furrow_boar 200 0
+50.22 BSActAim
+50.37 BSActAim
+50.37 BSActMark
+50.42 BSActKey 5 wa_burnout
+50.42 BSActCheck on_key wa_burnout
+50.42 BSAct skill 5
+50.77 BSActExpect cooling wa_burnout
+
+# ---- Put away, and its tree
+52.37 BSCombatClear
+52.67 BSActReset
+52.67 BSActSlot 0
+53.87 BSLook 40 -8
+54.27 shot kit_fire_staff_away
+54.47 BSActSlot 1
+55.47 BSUIWindow skills
+56.27 shot kit_fire_staff_tree
+56.77 quit

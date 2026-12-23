@@ -3,6 +3,7 @@
 // SBSHudTitle.cpp.
 
 #include "BSUISubsystem.h"
+#include "BSActionSubsystem.h"
 #include "BSSaveSubsystem.h"
 #include "BSNet.h"
 #include "BSNetAccount.h"
@@ -2017,6 +2018,18 @@ bool UBSUISubsystem::GetClassWords(FName ClassId, FString& OutName, FString& Out
 	OutRole = Info->Role;
 	OutDescription = Info->Description;
 	OutWeapon = Info->Weapon;
+	if (UBSActionSubsystem::IsOnIn(this))
+	{
+		// No classes: the hero chooses the weapon he sets out with, and can take up any other later.
+		if (const FBSActWeapon* Weapon = FBSActionData::Get().FindByClass(ClassId))
+		{
+			OutName = Weapon->Name;
+			OutRole = Weapon->bBlocks ? TEXT("Block and strike") : TEXT("Aim and strike");
+			OutWeapon = FString::Printf(TEXT("%s, %s"), *Weapon->Branches[0], *Weapon->Branches[1]);
+			OutDescription = FString::Printf(TEXT("The weapon you start with. You carry two and can swap them in a fight, and you can take up any other at any time. "
+				"Its tree has 5 active skills and 16 passives in two branches: %s and %s."), *Weapon->Branches[0], *Weapon->Branches[1]);
+		}
+	}
 	return true;
 }
 

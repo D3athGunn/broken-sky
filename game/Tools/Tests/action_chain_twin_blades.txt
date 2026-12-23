@@ -1,0 +1,58 @@
+# World Reborn Online, the light attacks of the Twin Blades: three blows of their own in a row, the third the strongest.
+# Written by Tools/Action/make_action_test.py. Nothing uses the real mouse.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_chain_twin_blades.txt -TimeoutSeconds 120
+1.0 BSCombatLog 1
+1.0 BSAction 1
+1.2 BSTeleport -3000 -3000 100 180
+1.2 BSLook 215 -8
+1.4 BSCombatLevel 8
+1.4 BSBody human m cl_knight
+2.2 BSWeapon 1 wp_twin_blades
+2.4 BSActSlot 1
+3.6 BSActExpect weapon wp_twin_blades
+3.6 BSActExpect blow 0
+3.9 BSCombatClear
+4.2 BSActReset
+4.2 BSCombatSpawn cr_furrow_boar 230 0
+4.7 BSActAim
+4.85 BSActAim
+4.85 BSActMark
+4.87 BSActReset
+4.87 BSActAim
+4.87 BSActMark
+4.9 BSAct light
+5.11 BSActExpect blow 1
+5.11 BSActCheck pose TwinBladesChain1
+5.11 shot chain_twin_blades_1
+5.23 shot chain_twin_blades_1b
+5.23 BSActExpect foe_hurt 1
+5.7 BSActReset
+5.7 BSActAim
+5.7 BSActMark
+5.73 BSAct light
+5.92 BSActExpect blow 2
+5.92 BSActCheck pose TwinBladesChain2
+5.92 shot chain_twin_blades_2
+6.04 shot chain_twin_blades_2b
+6.04 BSActExpect foe_hurt 1
+6.27 BSActReset
+6.27 BSActAim
+6.27 BSActMark
+6.3 BSAct light
+6.66 BSActExpect blow 3
+6.66 BSActCheck pose TwinBladesChain3
+6.66 shot chain_twin_blades_3
+6.78 shot chain_twin_blades_3b
+6.78 BSActExpect foe_hurt 1
+
+# ---- Left alone, the row runs out; a click too early waits its turn; nobody near, he steps in
+8.26 BSActExpect blow 0
+8.36 BSCombatClear
+8.76 BSWhere
+8.76 BSActMark
+8.76 BSAct light
+9.04 BSAct light
+9.59 BSActExpect swings 2
+9.59 BSActExpect blow 2
+9.59 BSWhere
+10.09 quit

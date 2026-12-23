@@ -1,0 +1,352 @@
+# The five action_chain files in one run. Written by Tools/Action/make_action_test.py. Run it in one window only: -TimeoutSeconds 240
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 215 -8
+1.40 BSCombatLevel 8
+1.40 BSBody human m cl_knight
+2.20 BSWeapon 1 wp_sword_shield
+2.40 BSActSlot 1
+3.60 BSActExpect weapon wp_sword_shield
+3.60 BSActExpect blow 0
+3.90 BSCombatClear
+4.20 BSActReset
+4.20 BSCombatSpawn cr_furrow_boar 230 0
+4.70 BSActAim
+4.85 BSActAim
+4.85 BSActMark
+4.87 BSActReset
+4.87 BSActAim
+4.87 BSActMark
+4.90 BSAct light
+5.16 BSActExpect blow 1
+5.16 BSActCheck pose SwordShieldChain1
+5.16 shot chain_sword_shield_1
+5.28 shot chain_sword_shield_1b
+5.28 BSActExpect foe_hurt 1
+5.82 BSActReset
+5.82 BSActAim
+5.82 BSActMark
+5.85 BSAct light
+6.11 BSActExpect blow 2
+6.11 BSActCheck pose SwordShieldChain2
+6.11 shot chain_sword_shield_2
+6.23 shot chain_sword_shield_2b
+6.23 BSActExpect foe_hurt 1
+6.53 BSActReset
+6.53 BSActAim
+6.53 BSActMark
+6.56 BSAct light
+6.92 BSActExpect blow 3
+6.92 BSActCheck pose SwordShieldChain3
+6.92 shot chain_sword_shield_3
+7.04 shot chain_sword_shield_3b
+7.04 BSActExpect foe_hurt 1
+8.58 BSActExpect blow 0
+8.68 BSCombatClear
+9.08 BSWhere
+9.08 BSActMark
+9.08 BSAct light
+9.48 BSAct light
+10.03 BSActExpect swings 2
+10.03 BSActExpect blow 2
+10.03 BSWhere
+10.63 BSCombatClear
+18.03 BSCombatLog 1
+18.03 BSAction 1
+18.23 BSTeleport -3000 -3000 100 180
+18.23 BSLook 215 -8
+18.43 BSCombatLevel 8
+18.43 BSBody human m cl_knight
+19.23 BSWeapon 1 wp_twin_blades
+19.43 BSActSlot 1
+20.63 BSActExpect weapon wp_twin_blades
+20.63 BSActExpect blow 0
+20.93 BSCombatClear
+21.23 BSActReset
+21.23 BSCombatSpawn cr_furrow_boar 230 0
+21.73 BSActAim
+21.88 BSActAim
+21.88 BSActMark
+21.90 BSActReset
+21.90 BSActAim
+21.90 BSActMark
+21.93 BSAct light
+22.14 BSActExpect blow 1
+22.14 BSActCheck pose TwinBladesChain1
+22.14 shot chain_twin_blades_1
+22.26 shot chain_twin_blades_1b
+22.26 BSActExpect foe_hurt 1
+22.73 BSActReset
+22.73 BSActAim
+22.73 BSActMark
+22.76 BSAct light
+22.95 BSActExpect blow 2
+22.95 BSActCheck pose TwinBladesChain2
+22.95 shot chain_twin_blades_2
+23.07 shot chain_twin_blades_2b
+23.07 BSActExpect foe_hurt 1
+23.30 BSActReset
+23.30 BSActAim
+23.30 BSActMark
+23.33 BSAct light
+23.69 BSActExpect blow 3
+23.69 BSActCheck pose TwinBladesChain3
+23.69 shot chain_twin_blades_3
+23.81 shot chain_twin_blades_3b
+23.81 BSActExpect foe_hurt 1
+25.29 BSActExpect blow 0
+25.39 BSCombatClear
+25.79 BSWhere
+25.79 BSActMark
+25.79 BSAct light
+26.07 BSAct light
+26.62 BSActExpect swings 2
+26.62 BSActExpect blow 2
+26.62 BSWhere
+27.22 BSCombatClear
+34.62 BSCombatLog 1
+34.62 BSAction 1
+34.82 BSTeleport -3000 -3000 100 180
+34.82 BSLook 215 -8
+35.02 BSCombatLevel 8
+35.02 BSBody human m cl_knight
+35.82 BSWeapon 1 wp_spear
+36.02 BSActSlot 1
+37.22 BSActExpect weapon wp_spear
+37.22 BSActExpect blow 0
+37.52 BSCombatClear
+37.82 BSActReset
+37.82 BSCombatSpawn cr_furrow_boar 230 0
+38.32 BSActAim
+38.47 BSActAim
+38.47 BSActMark
+38.49 BSActReset
+38.49 BSActAim
+38.49 BSActMark
+38.52 BSAct light
+38.77 BSActExpect blow 1
+38.77 BSActCheck pose SpearChain1
+38.77 shot chain_spear_1
+38.89 shot chain_spear_1b
+38.89 BSActExpect foe_hurt 1
+39.42 BSActReset
+39.42 BSActAim
+39.42 BSActMark
+39.45 BSAct light
+39.77 BSActExpect blow 2
+39.77 BSActCheck pose SpearChain2
+39.77 shot chain_spear_2
+39.89 shot chain_spear_2b
+39.89 BSActExpect foe_hurt 1
+40.21 BSActReset
+40.21 BSActAim
+40.21 BSActMark
+40.24 BSAct light
+40.58 BSActExpect blow 3
+40.58 BSActCheck pose SpearChain3
+40.58 shot chain_spear_3
+40.70 shot chain_spear_3b
+40.70 BSActExpect foe_hurt 1
+42.26 BSActExpect blow 0
+42.36 BSCombatClear
+42.76 BSWhere
+42.76 BSActMark
+42.76 BSAct light
+43.14 BSAct light
+43.69 BSActExpect swings 2
+43.69 BSActExpect blow 2
+43.69 BSWhere
+44.29 BSCombatClear
+51.69 BSCombatLog 1
+51.69 BSAction 1
+51.89 BSTeleport -3000 -3000 100 180
+51.89 BSLook 215 -8
+52.09 BSCombatLevel 8
+52.09 BSBody human m cl_knight
+52.89 BSWeapon 1 wp_greatsword
+53.09 BSActSlot 1
+54.29 BSActExpect weapon wp_greatsword
+54.29 BSActExpect blow 0
+54.59 BSCombatClear
+54.89 BSActReset
+54.89 BSCombatSpawn cr_furrow_boar 230 0
+55.39 BSActAim
+55.54 BSActAim
+55.54 BSActMark
+55.56 BSActReset
+55.56 BSActAim
+55.56 BSActMark
+55.59 BSAct light
+55.95 BSActExpect blow 1
+55.95 BSActCheck pose GreatswordChain1
+55.95 shot chain_greatsword_1
+56.07 shot chain_greatsword_1b
+56.07 BSActExpect foe_hurt 1
+56.71 BSActReset
+56.71 BSActAim
+56.71 BSActMark
+56.74 BSAct light
+57.08 BSActExpect blow 2
+57.08 BSActCheck pose GreatswordChain2
+57.08 shot chain_greatsword_2
+57.20 shot chain_greatsword_2b
+57.20 BSActExpect foe_hurt 1
+57.60 BSActReset
+57.60 BSActAim
+57.60 BSActMark
+57.63 BSAct light
+58.07 BSActExpect blow 3
+58.07 BSActCheck pose GreatswordChain3
+58.07 shot chain_greatsword_3
+58.19 shot chain_greatsword_3b
+58.19 BSActExpect foe_hurt 1
+59.84 BSActExpect blow 0
+59.94 BSCombatClear
+60.34 BSWhere
+60.34 BSActMark
+60.34 BSAct light
+60.94 BSAct light
+61.49 BSActExpect swings 2
+61.49 BSActExpect blow 2
+61.49 BSWhere
+65.49 BSLook 215 -8
+65.49 shot chain_greatsword_stand
+65.69 BSLook 40 -5
+66.29 shot chain_greatsword_stand_front
+66.49 BSDrive .4 0 0 1.6
+67.29 shot chain_greatsword_walk
+67.29 BSActCheck drawn
+68.49 BSDrive 1 0 0 1.6
+69.39 shot chain_greatsword_run
+70.59 BSLook 130 -5
+71.09 shot chain_greatsword_side
+71.59 BSMount
+75.09 shot chain_greatsword_ride
+75.29 BSDismount
+78.79 BSActCheck drawn
+78.79 shot chain_greatsword_down
+79.39 BSCombatClear
+86.79 BSCombatLog 1
+86.79 BSAction 1
+86.99 BSTeleport -3000 -3000 100 180
+86.99 BSLook 215 -8
+87.19 BSCombatLevel 8
+87.19 BSBody human m cl_knight
+87.99 BSWeapon 1 wp_katana
+88.19 BSActSlot 1
+89.39 BSActExpect weapon wp_katana
+89.39 BSActExpect blow 0
+89.69 BSCombatClear
+89.99 BSActReset
+89.99 BSCombatSpawn cr_furrow_boar 230 0
+90.49 BSActAim
+90.64 BSActAim
+90.64 BSActMark
+90.66 BSActReset
+90.66 BSActAim
+90.66 BSActMark
+90.69 BSAct light
+91.01 BSActExpect blow 1
+91.01 BSActCheck pose KatanaChain1
+91.01 shot chain_katana_1
+91.13 shot chain_katana_1b
+91.13 BSActExpect foe_hurt 1
+91.73 BSActReset
+91.73 BSActAim
+91.73 BSActMark
+91.76 BSAct light
+92.04 BSActExpect blow 2
+92.04 BSActCheck pose KatanaChain2
+92.04 shot chain_katana_2
+92.16 shot chain_katana_2b
+92.16 BSActExpect foe_hurt 1
+92.52 BSActReset
+92.52 BSActAim
+92.52 BSActMark
+92.55 BSAct light
+92.97 BSActExpect blow 3
+92.97 BSActCheck pose KatanaChain3
+92.97 shot chain_katana_3
+93.09 shot chain_katana_3b
+93.09 BSActExpect foe_hurt 1
+94.76 BSActExpect blow 0
+94.86 BSCombatClear
+95.26 BSWhere
+95.26 BSActMark
+95.26 BSAct light
+95.78 BSAct light
+96.33 BSActExpect swings 2
+96.33 BSActExpect blow 2
+96.33 BSWhere
+100.33 BSLook 215 -8
+100.33 shot chain_katana_stand
+100.53 BSLook 40 -5
+101.13 shot chain_katana_stand_front
+101.33 BSDrive .4 0 0 1.6
+102.13 shot chain_katana_walk
+102.13 BSActCheck drawn
+103.33 BSDrive 1 0 0 1.6
+104.23 shot chain_katana_run
+105.43 BSLook 130 -5
+105.93 shot chain_katana_side
+106.43 BSMount
+109.93 shot chain_katana_ride
+110.13 BSDismount
+113.63 BSActCheck drawn
+113.63 shot chain_katana_down
+114.23 BSCombatClear
+121.63 BSCombatLog 1
+121.63 BSAction 1
+121.83 BSTeleport -3000 -3000 100 180
+121.83 BSLook 215 -8
+122.03 BSCombatLevel 8
+122.03 BSBody human m cl_knight
+122.83 BSWeapon 1 wp_fists
+123.03 BSActSlot 1
+124.23 BSActExpect weapon wp_fists
+124.23 BSActExpect blow 0
+124.53 BSCombatClear
+124.83 BSActReset
+124.83 BSCombatSpawn cr_furrow_boar 230 0
+125.33 BSActAim
+125.48 BSActAim
+125.48 BSActMark
+125.50 BSActReset
+125.50 BSActAim
+125.50 BSActMark
+125.53 BSAct light
+125.71 BSActExpect blow 1
+125.71 BSActCheck pose PunchRight
+125.71 shot chain_fists_1
+125.83 shot chain_fists_1b
+125.83 BSActExpect foe_hurt 1
+126.21 BSActReset
+126.21 BSActAim
+126.21 BSActMark
+126.24 BSAct light
+126.40 BSActExpect blow 2
+126.40 BSActCheck pose PunchLeft
+126.40 shot chain_fists_2
+126.52 shot chain_fists_2b
+126.52 BSActExpect foe_hurt 1
+126.67 BSActReset
+126.67 BSActAim
+126.67 BSActMark
+126.70 BSAct light
+126.95 BSActExpect blow 3
+126.95 BSActCheck pose HookPunch
+126.95 shot chain_fists_3
+127.07 shot chain_fists_3b
+127.07 BSActExpect foe_hurt 1
+128.48 BSActExpect blow 0
+128.58 BSCombatClear
+128.98 BSWhere
+128.98 BSActMark
+128.98 BSAct light
+129.14 BSAct light
+129.69 BSActExpect swings 2
+129.69 BSActExpect blow 2
+129.69 BSWhere
+130.29 BSCombatClear
+136.69 quit

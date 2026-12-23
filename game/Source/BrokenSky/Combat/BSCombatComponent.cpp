@@ -1,4 +1,5 @@
 #include "BSCombatComponent.h"
+#include "BSActionSubsystem.h"
 #include "BSCombatSettings.h"
 #include "BSCombatSubsystem.h"
 #include "BSActionAnimator.h"
@@ -101,7 +102,9 @@ float UBSCombatComponent::MaxHealthWith(const FBSGearBonus& Bonus, bool bBlessed
 	const FBSCombatData& Data = const_cast<UBSCombatSubsystem*>(Combat)->GetData();
 	// The class's at his level with his talents' and his race's share (skills-001); then what he wears, the points first,
 	// then the percent of the whole; never less than one.
-	const float Own = Data.HeroMaxHealth(Data.FindClass(ClassId), Level) * (1.f + HealthBonusShare());
+	// (In the action combat the weapon in hand is no class: its passives count, the class's own share does not.)
+	const UBSActionSubsystem* Action = UBSActionSubsystem::For(this);
+	const float Own = Data.HeroMaxHealth(Action ? nullptr : Data.FindClass(ClassId), Level) * (1.f + HealthBonusShare() + (Action ? Action->GetHealthShare() : 0.f));
 	const float Worn = FMath::Max(FMath::RoundToFloat((Own + Bonus.Health) * (1.f + Bonus.HealthPercent / 100.f)), 1.f);
 	// A blessing's share of that whole number, rounded again: the tooltip's "+10%" of the number he sees (runes-001).
 	return bBlessed && Blessing.Health != 1.f ? FMath::Max(FMath::RoundToFloat(Worn * Blessing.Health), 1.f) : Worn;
@@ -261,6 +264,10 @@ void UBSCombatComponent::SetupCreature(const FBSCreatureSpec& Spec)
 
 bool UBSCombatComponent::Knows(const FBSSkillSpec& Skill) const
 {
+	if (const UBSActionSubsystem* Action = UBSActionSubsystem::For(this))
+	{
+		return Action->KnowsSkill(Skill);   // the weapon's tree says, not a level or a trainer
+	}
 	if (Level < Skill.LearnedAtLevel)
 	{
 		return false;
@@ -339,6 +346,7 @@ void UBSCombatComponent::RebuildSkills()
 	{
 		Skills = Class->Skills;
 	}
+	const UBSActionSubsystem* Action = UBSActionSubsystem::For(this);
 	auto Find = [this](FName Id) { return Skills.FindByPredicate([Id](const FBSSkillSpec& Skill) { return Skill.Id == Id; }); };
 	if (const FBSSkillTree* Tree = GetTree())
 	{
@@ -352,7 +360,7 @@ void UBSCombatComponent::RebuildSkills()
 		}
 		for (const FBSTreeNode& Node : Tree->Nodes)
 		{
-			if (Node.Kind == EBSTreeNodeKind::Rank && Taught.Contains(Node.Id))
+			if (!Action && Node.Kind == EBSTreeNodeKind::Rank && Taught.Contains(Node.Id))
 			{
 				if (FBSSkillSpec* Skill = Find(Node.Of))
 				{
@@ -363,7 +371,7 @@ void UBSCombatComponent::RebuildSkills()
 		}
 		for (const FBSTreeNode& Node : Tree->Nodes)
 		{
-			if (Node.Kind != EBSTreeNodeKind::Talent || !Taught.Contains(Node.Id))
+			if (Action || Node.Kind != EBSTreeNodeKind::Talent || !Taught.Contains(Node.Id))
 			{
 				continue;
 			}
@@ -381,6 +389,10 @@ void UBSCombatComponent::RebuildSkills()
 	if (bHasRace && !RaceSpec.Ability.Id.IsNone())
 	{
 		Skills.Add(RaceSpec.Ability);
+	}
+	if (Action)
+	{
+		Action->ShapeSkills(Skills);
 	}
 	Skills.StableSort([](const FBSSkillSpec& A, const FBSSkillSpec& B) { return A.Slot < B.Slot; });
 }
@@ -685,8 +697,41 @@ bool UBSCombatComponent::CheckTraitForTest(FString& OutWhat)
 	return bOk;
 }
 
+float UBSCombatComponent::TakeHoldShare()
+{
+	constexpr double HoldMemory = 15.0, HoldFree = 5.0;
+	const double Time = GetWorld() ? GetWorld()->GetTimeSeconds() : 0.0;
+	if (bCreature)
+	{
+		return 1.f;
+	}
+	if (Time < HoldFreeUntil)
+	{
+		return 0.f;
+	}
+	HoldCount = Time - HoldLast > HoldMemory ? 0 : HoldCount;
+	HoldLast = Time;
+	const float Share = FMath::Pow(.5f, static_cast<float>(HoldCount));
+	if (++HoldCount >= 3)
+	{
+		HoldCount = 0;
+		HoldLast = -1000.0;
+		HoldFreeUntil = Time + HoldFree;
+	}
+	return Share;
+}
+
 void UBSCombatComponent::ApplyStun(float Seconds, FName SkillId)
 {
+	if (Seconds > 0.f && GritLeft > 0.f)
+	{
+		if (UBSCombatSubsystem* Combat = GetCombat())
+		{
+			Combat->Note(FString::Printf(TEXT("%s grits his teeth: %s does not stagger him"), *UnitName, *SkillId.ToString()));
+		}
+		return;
+	}
+	Seconds *= Seconds > 0.f ? TakeHoldShare() : 1.f;
 	if (Seconds > 0.f)
 	{
 		if (Seconds >= StunLeft)
@@ -733,6 +778,10 @@ bool UBSCombatComponent::IsSkillKnown(FName SkillId) const
 
 int32 UBSCombatComponent::GetTeachableCount() const
 {
+	if (UBSActionSubsystem::For(this))
+	{
+		return 0;   // no trainer teaches him: his weapons do
+	}
 	int32 Count = 0;
 	for (const FBSSkillSpec& Skill : Skills)
 	{
@@ -1986,10 +2035,21 @@ void UBSCombatComponent::ReleaseSkill(const FBSSkillSpec& Skill, UBSCombatCompon
 		}
 		if (Skill.AbsorbShareOfMax > 0.f)
 		{
-			EndAbsorb(false);
-			AbsorbLeft = FMath::RoundToFloat(MaxHealth * Skill.AbsorbShareOfMax);
-			AbsorbSecondsLeft = Skill.BuffSeconds;
-			WardSource = { Skill.Id, AbsorbSecondsLeft };
+			const auto Shell = [&Skill](UBSCombatComponent& Unit)
+			{
+				Unit.EndAbsorb(false);
+				Unit.AbsorbLeft = FMath::RoundToFloat(Unit.MaxHealth * Skill.AbsorbShareOfMax);
+				Unit.AbsorbSecondsLeft = Skill.BuffSeconds;
+				Unit.WardSource = { Skill.Id, Unit.AbsorbSecondsLeft };
+			};
+			Shell(*this);
+			if (Skill.FriendsMost > 1 && Skill.Radius > 0.f)
+			{
+				// A shout: the nearest of his friends have it too.
+				TArray<UBSCombatComponent*> Friends;
+				Combat->GetFriendsNear(this, Skill.Radius, Friends);
+				for (int32 Index = 0; Index < FMath::Min(Friends.Num(), Skill.FriendsMost - 1); ++Index) { Shell(*Friends[Index]); }
+			}
 			Combat->Note(FString::Printf(TEXT("%s's %s: the next %.0f damage is soaked up, for %.0f s"), *UnitName, *Skill.Name, AbsorbLeft, Skill.BuffSeconds));
 		}
 		if (Skill.DamageDoneMultiplier > 0.f)
@@ -2072,11 +2132,12 @@ void UBSCombatComponent::ReleaseSkill(const FBSSkillSpec& Skill, UBSCombatCompon
 			FBSSkillSpec Heals = Skill;
 			Heals.DamageMin = Heals.DamageMax = 0.f;
 			Heals.StunSeconds = Heals.RootSeconds = Heals.SlowSeconds = Heals.Knockback = 0.f;
-			TArray<UBSCombatComponent*> Everyone;
-			Combat->GetUnits(Everyone);
-			for (UBSCombatComponent* Unit : Everyone)
+			TArray<UBSCombatComponent*> Friends;
+			Combat->GetFriendsNear(this, Skill.Radius, Friends);
+			Friends.Insert(this, 0);
+			for (UBSCombatComponent* Unit : Friends)
 			{
-				if (Unit && !Unit->bDead && Unit->Faction == Faction && (Unit == this || GetDistanceTo(Unit) <= Skill.Radius))
+				if (Skill.FriendsMost <= 0 || Healed < Skill.FriendsMost)
 				{
 					AddHit(Heals, Unit, Delay, false);
 					++Healed;
@@ -2691,13 +2752,27 @@ void UBSCombatComponent::TickDash(float DeltaTime)
 }
 
 
-void UBSCombatComponent::LandHit(const FBSPendingHit& Hit)
+void UBSCombatComponent::LandHit(const FBSPendingHit& AsSent)
 {
-	UBSCombatComponent* Struck = Hit.Target.Get();
+	UBSCombatComponent* Struck = AsSent.Target.Get();
 	if (!Struck || Struck->bDead || bDead)
 	{
 		return;
 	}
+	// The action combat: a blow at the player may be dodged; his own has his weapon's passives in it.
+	UBSActionSubsystem* TheirAction = Struck != this ? UBSActionSubsystem::For(Struck) : nullptr;
+	if (TheirAction && IsHostileTo(Struck) && TheirAction->Avoids(this, AsSent.Skill))
+	{
+		return;
+	}
+	UBSActionSubsystem* MyAction = UBSActionSubsystem::For(this);
+	FBSPendingHit Hit = AsSent;
+	if (MyAction)
+	{
+		MyAction->ShapeHit(Hit, *Struck);
+	}
+	const float BeforeHeal = Struck->Health;
+	float DealtHit = 0.f;
 	if (Hit.Heal > 0.f)
 	{
 		Struck->ApplyHeal(Hit.Heal, this, Hit.Skill.Id);
@@ -2706,6 +2781,19 @@ void UBSCombatComponent::LandHit(const FBSPendingHit& Hit)
 	if (Hit.Damage > 0.f)
 	{
 		Struck->ApplyDamage(Hit.Damage, this, Hit.Skill.Id, Hit.bCritical);
+	}
+	ON_SCOPE_EXIT
+	{
+		// After its holds: what the blow set off (a passive, his mastery) sees all of it.
+		if (MyAction)
+		{
+			MyAction->AfterHit(Hit, *Struck, DealtHit, FMath::Max(BeforeHit - BeforeHeal, 0.f), Struck->bDead);
+		}
+	};
+	DealtHit = FMath::Max(BeforeHit - Struck->Health, 0.f);
+	if (TheirAction && TheirAction->JustBlocked())
+	{
+		return;   // on his guard: no hold comes through
 	}
 	// The rule owns displacement. A remote client follows the server as it does for any creature move.
 	if ((Hit.Skill.Knockback > 0.f || Struck->Health < BeforeHit) && Struck->bCreature && !Struck->Creature.bNamed && !Struck->bDead && !Struck->bUntouchable && Struck != this && IsHostileTo(Struck))
@@ -2743,7 +2831,7 @@ void UBSCombatComponent::LandHit(const FBSPendingHit& Hit)
 			}
 			else
 			{
-				const float Seconds = Hit.Skill.RootSeconds * Shorter;
+				const float Seconds = Hit.Skill.RootSeconds * Shorter * Struck->TakeHoldShare();
 				Struck->RootLeft = Seconds;
 				Struck->RootSource = { Hit.Skill.Id, Seconds };
 				Struck->HoldGuardLeft = Seconds;
@@ -2806,6 +2894,80 @@ void UBSCombatComponent::TouchCombat()
 	}
 }
 
+void UBSCombatComponent::ChangeWeaponClass(FName NewClass)
+{
+	CancelCast();
+	StopAutoAttack();
+	ClassId = NewClass;
+	RefreshForAction();
+}
+
+void UBSCombatComponent::RefreshForAction()
+{
+	RebuildSkills();
+	RecomputeHealth(false);
+}
+
+void UBSCombatComponent::StrikeForAction(UBSCombatComponent* Struck, const FBSSkillSpec& Skill, float Factor, uint8 Blow, bool bHead)
+{
+	const int32 Before = PendingHits.Num();
+	AddHit(Skill, Struck, 0.f, false);
+	if (PendingHits.Num() <= Before)
+	{
+		return;
+	}
+	FBSPendingHit Hit = PendingHits.Pop();
+	Hit.Damage = Hit.Damage > 0.f ? FMath::Max(FMath::RoundToFloat(Hit.Damage * Factor), 1.f) : 0.f;
+	Hit.ActionBlow = Blow;
+	Hit.bHead = bHead;
+	LandHit(Hit);
+}
+
+void UBSCombatComponent::ReleaseForAction(const FBSSkillSpec& Skill, UBSCombatComponent* At, const FBSSkillAim& Aim)
+{
+	// A guard laid on oneself by a skill that does something else (StartSkill does it for the old way).
+	if (Skill.SelfDamageTakenMultiplier > 0.f && Skill.SelfGuardSeconds > 0.f)
+	{
+		GuardMultiplier = Skill.SelfDamageTakenMultiplier;
+		GuardLeft = Skill.SelfGuardSeconds;
+		GuardSource = { Skill.Id, GuardLeft };
+	}
+	ReleaseAim = Aim;
+	ReleaseSkill(Skill, At, 0.f);
+}
+
+void UBSCombatComponent::PlayForAction(FName Clip, float Rate)
+{
+	if (Clip.IsNone())
+	{
+		StopClip();
+	}
+	else
+	{
+		PlayClip(Clip, Rate);
+	}
+}
+
+void UBSCombatComponent::StartCooldown(FName SkillId, float Seconds)
+{
+	if (Seconds > 0.f)
+	{
+		Cooldowns.Add(SkillId, FVector2D(Seconds, Seconds));
+	}
+}
+
+void UBSCombatComponent::CutCooldowns(float Seconds)
+{
+	for (auto It = Cooldowns.CreateIterator(); It; ++It)
+	{
+		It.Value().X -= Seconds;
+		if (It.Value().X <= 0.0)
+		{
+			It.RemoveCurrent();
+		}
+	}
+}
+
 float UBSCombatComponent::ApplyDamage(float Amount, UBSCombatComponent* Source, FName SkillId, bool bCritical)
 {
 	if (bDead || Amount <= 0.f)
@@ -2828,8 +2990,18 @@ float UBSCombatComponent::ApplyDamage(float Amount, UBSCombatComponent* Source, 
 		}
 		return 0.f;
 	}
+	UBSActionSubsystem* Action = UBSActionSubsystem::For(this);
+	if (Action)
+	{
+		// His dodge, his guard and what his passives take off it.
+		Amount = Action->MeetDamage(Amount, Source, SkillId);
+		if (Amount <= 0.f)
+		{
+			return 0.f;
+		}
+	}
 	// A ward can take the whole blow. Even then its wearer sees who struck, unless he already has a target.
-	if (bPlayer && !Target.IsValid() && Source && !Source->IsDead() && !Source->IsEvading() && IsHostileTo(Source)
+	if (bPlayer && !Action && !Target.IsValid() && Source && !Source->IsDead() && !Source->IsEvading() && IsHostileTo(Source)
 		&& !FBSNet::IsJoinedClient(GetWorld()))
 	{
 		PickTarget(Source);
@@ -3052,7 +3224,8 @@ void UBSCombatComponent::Die(UBSCombatComponent* Killer)
 	PendingHits.Reset();
 	PushRemaining = 0.f;
 	StunLeft = RootLeft = SlowLeft = GuardLeft = 0.f;
-	DamageBuffLeft = MarkLeft = HoldGuardLeft = 0.f;
+	DamageBuffLeft = MarkLeft = HoldGuardLeft = GritLeft = 0.f;
+	HoldCount = 0;
 	AbsorbLeft = AbsorbSecondsLeft = AbsorbHealAtEnd = 0.f;
 	ArmedUses.Reset();
 	CombatLeft = 0.f;
@@ -3247,6 +3420,7 @@ void UBSCombatComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAc
 	const UBSCombatSettings* Settings = UBSCombatSettings::Get();
 
 	StunLeft = FMath::Max(StunLeft - DeltaTime, 0.f);
+	GritLeft = FMath::Max(GritLeft - DeltaTime, 0.f);
 	if (PushRemaining > 0.f)
 	{
 		TickPush(DeltaTime);
@@ -3427,6 +3601,10 @@ void UBSCombatComponent::TickComponent(float DeltaTime, ELevelTick TickType, FAc
 	// any key. It goes on while he moves, jumps and turns: what cannot begin now (the foe out of reach or out of
 	// sight, a cast while he moves) is asked again in every frame and begins by itself. It is over when the foe dies,
 	// when the target is let go, and when he does something that is no fighting (EndAutoAttackFor).
+	if (bAutoAttack && UBSActionSubsystem::For(this))
+	{
+		StopAutoAttack();   // every blow of his is his own hand's
+	}
 	if (bAutoAttack && !bCreature)
 	{
 		UBSCombatComponent* Aimed = Target.Get();

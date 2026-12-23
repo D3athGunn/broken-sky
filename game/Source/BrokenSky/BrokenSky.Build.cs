@@ -61,7 +61,8 @@ public class BrokenSky : ModuleRules
 			"BrokenSky/Runes",
 			"BrokenSky/Travel",
 			"BrokenSky/Demon",
-			"BrokenSky/Party"
+			"BrokenSky/Party",
+			"BrokenSky/Action"
 		});
 
 		// Audio: the surface under a boot (physical materials) and the recording of the game's own output for tests.

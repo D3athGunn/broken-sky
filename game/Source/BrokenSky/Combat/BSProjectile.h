@@ -31,6 +31,13 @@ public:
 	 */
 	void LaunchAimed(UBSCombatComponent* InSource, UBSCombatComponent* InMeant, FName SkillId, const FVector& Aim, float InSpeed, float Range, float InFactor);
 
+	/**
+	 * The action combat's shot (the player's): straight along Way for Range cm, and the first foe in it, or the world,
+	 * takes it; a Burst above 0 strikes round where it ends. Shared: how many of one volley have met each foe (two at most).
+	 */
+	void LaunchFree(UBSCombatComponent* InSource, const FBSSkillSpec& Skill, const FVector& Way, float InSpeed, float Range, float InFactor, uint8 InBlow, float InBurst,
+		const TSharedPtr<TMap<TWeakObjectPtr<UBSCombatComponent>, int32>>& InShared);
+
 	UFUNCTION(BlueprintPure, Category = "Projectile")
 	FName GetSkillId() const { return Hit.Skill.Id; }
 
@@ -51,6 +58,12 @@ private:
 	float Speed = 3000.f;
 	float Age = 0.f;
 	bool bAimed = false;
+	/** The player's own aimed shot (LaunchFree). */
+	bool bFree = false;
+	uint8 Blow = 0;
+	float Burst = 0.f;
+	TSharedPtr<TMap<TWeakObjectPtr<UBSCombatComponent>, int32>> Shared;
+	void TickFree(float DeltaSeconds);
 	FVector AimDirection = FVector::ForwardVector;
 	float RangeLeft = 0.f;
 	float Factor = 1.f;

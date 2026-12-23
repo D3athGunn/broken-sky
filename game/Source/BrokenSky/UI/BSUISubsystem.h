@@ -1283,6 +1283,8 @@ private:
 	FPlacesAt FindPlacesAt(const TArray<FPlace>& Places, const FVector2f& Point) const;
 	FString RegionDisplayName(FName Region) const;
 	FString ClassDisplayName(FName ClassId) const;
+	/** What a hero is, in a word: his class; in the action combat the player has none and is told by the weapon in his hands. */
+	FString HeroWord(FName ClassId, bool bPlayer) const;
 	void OnActorSpawned(AActor* Actor);
 	void AddLocalError(const FString& Text);
 	/** The chat's /wave and the wheel's choice: the hero plays it (RequestPlayerEmote), then the chat's line and the AI

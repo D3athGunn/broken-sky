@@ -1,0 +1,58 @@
+# World Reborn Online, the light attacks of the Fists: three blows of their own in a row, the third the strongest.
+# Written by Tools/Action/make_action_test.py. Nothing uses the real mouse.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_chain_fists.txt -TimeoutSeconds 120
+1.0 BSCombatLog 1
+1.0 BSAction 1
+1.2 BSTeleport -3000 -3000 100 180
+1.2 BSLook 215 -8
+1.4 BSCombatLevel 8
+1.4 BSBody human m cl_knight
+2.2 BSWeapon 1 wp_fists
+2.4 BSActSlot 1
+3.6 BSActExpect weapon wp_fists
+3.6 BSActExpect blow 0
+3.9 BSCombatClear
+4.2 BSActReset
+4.2 BSCombatSpawn cr_furrow_boar 230 0
+4.7 BSActAim
+4.85 BSActAim
+4.85 BSActMark
+4.87 BSActReset
+4.87 BSActAim
+4.87 BSActMark
+4.9 BSAct light
+5.08 BSActExpect blow 1
+5.08 BSActCheck pose PunchRight
+5.08 shot chain_fists_1
+5.2 shot chain_fists_1b
+5.2 BSActExpect foe_hurt 1
+5.58 BSActReset
+5.58 BSActAim
+5.58 BSActMark
+5.61 BSAct light
+5.77 BSActExpect blow 2
+5.77 BSActCheck pose PunchLeft
+5.77 shot chain_fists_2
+5.89 shot chain_fists_2b
+5.89 BSActExpect foe_hurt 1
+6.04 BSActReset
+6.04 BSActAim
+6.04 BSActMark
+6.07 BSAct light
+6.32 BSActExpect blow 3
+6.32 BSActCheck pose HookPunch
+6.32 shot chain_fists_3
+6.44 shot chain_fists_3b
+6.44 BSActExpect foe_hurt 1
+
+# ---- Left alone, the row runs out; a click too early waits its turn; nobody near, he steps in
+7.85 BSActExpect blow 0
+7.95 BSCombatClear
+8.35 BSWhere
+8.35 BSActMark
+8.35 BSAct light
+8.51 BSAct light
+9.06 BSActExpect swings 2
+9.06 BSActExpect blow 2
+9.06 BSWhere
+9.56 quit

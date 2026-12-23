@@ -1,0 +1,96 @@
+# Every light blow, the heavy and every skill at the moment it lands, from his front. Written by D:/Kimodo/design/film_test.py.
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_greatsword
+7.40 BSActSlot 1
+8.90 BSMastery 14
+8.90 BSActSkills
+8.90 BSActReset
+8.90 BSActView 35 330 30 45
+9.30 shot film_greatsword_00stand
+9.40 BSActReset
+9.75 BSAct light
+10.13 shot film_greatsword_0light1
+10.60 BSAct light
+10.96 shot film_greatsword_0light2
+11.43 BSAct light
+11.89 shot film_greatsword_0light3
+13.61 BSAct draw
+14.91 shot film_greatsword_0heavy_a
+14.91 BSAct loose
+15.15 shot film_greatsword_0heavy_b
+16.20 BSActKey 1 wa_skull_splitter
+16.30 BSActReset
+16.30 BSTeleport -3000 -3000 100 180
+16.30 BSLook 220 -5
+16.65 BSAct skill 1
+16.92 shot film_greatsword_01skull_splitter_a
+17.26 shot film_greatsword_01skull_splitter_b
+18.25 BSActKey 2 wa_ground_breaker
+18.35 BSActReset
+18.35 BSTeleport -3000 -3000 100 180
+18.35 BSLook 220 -5
+18.70 BSAct skill 2
+18.95 shot film_greatsword_02ground_breaker_a
+19.25 shot film_greatsword_02ground_breaker_b
+20.25 BSActKey 3 wa_executioner
+20.35 BSActReset
+20.35 BSTeleport -3000 -3000 100 180
+20.35 BSLook 220 -5
+20.70 BSAct skill 3
+21.02 shot film_greatsword_03executioner_a
+21.41 shot film_greatsword_03executioner_b
+22.51 BSActKey 4 wa_iron_charge
+22.61 BSActReset
+22.61 BSTeleport -3000 -3000 100 180
+22.61 BSLook 220 -5
+22.96 BSAct skill 4
+23.07 shot film_greatsword_04iron_charge_a
+23.21 shot film_greatsword_04iron_charge_b
+24.41 BSActKey 5 wa_unstoppable
+24.51 BSActReset
+24.51 BSTeleport -3000 -3000 100 180
+24.51 BSLook 220 -5
+24.86 BSAct skill 5
+24.97 shot film_greatsword_05unstoppable_a
+25.11 shot film_greatsword_05unstoppable_b
+26.01 BSActKey 1 wa_cleave
+26.11 BSActReset
+26.11 BSTeleport -3000 -3000 100 180
+26.11 BSLook 220 -5
+26.46 BSAct skill 1
+26.66 shot film_greatsword_06cleave_a
+26.90 shot film_greatsword_06cleave_b
+27.86 BSActKey 2 wa_steel_whirl
+27.96 BSActReset
+27.96 BSTeleport -3000 -3000 100 180
+27.96 BSLook 220 -5
+28.31 BSAct skill 2
+28.49 shot film_greatsword_07steel_whirl_a
+28.71 shot film_greatsword_07steel_whirl_b
+30.56 BSActKey 3 wa_crescent_wave
+30.66 BSActReset
+30.66 BSTeleport -3000 -3000 100 180
+30.66 BSLook 220 -5
+31.01 BSAct skill 3
+31.24 shot film_greatsword_08crescent_wave_a
+31.51 shot film_greatsword_08crescent_wave_b
+32.46 BSActKey 4 wa_hamstring_cut
+32.56 BSActReset
+32.56 BSTeleport -3000 -3000 100 180
+32.56 BSLook 220 -5
+32.91 BSAct skill 4
+33.07 shot film_greatsword_09hamstring_cut_a
+33.26 shot film_greatsword_09hamstring_cut_b
+34.21 BSActKey 5 wa_blood_rage
+34.31 BSActReset
+34.31 BSTeleport -3000 -3000 100 180
+34.31 BSLook 220 -5
+34.66 BSAct skill 5
+34.77 shot film_greatsword_10blood_rage_a
+34.91 shot film_greatsword_10blood_rage_b
+36.06 quit

@@ -1,0 +1,88 @@
+# World Reborn Online: the greatsword hilt up on his back while he rides, its edge first in the swing, held a little aslant.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_back_a.txt -TimeoutSeconds 120
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 40 -5
+1.40 BSCombatLevel 8
+3.70 BSBody human m cl_knight
+4.50 BSWeapon 1 wp_greatsword
+4.70 BSActSlot 1
+4.70 BSTeleport -3000 -3000 100 180
+4.70 BSLook 40 -5
+6.20 BSActCheck grip 2.5
+6.20 BSActView 25 330 10
+6.40 shot gs_human_m_front
+6.50 BSActView 90 330 10
+6.70 shot gs_human_m_side
+6.80 BSActView 30 420 40
+6.90 BSActReset
+7.00 BSAct light
+7.20 shot gs_swing0
+7.27 shot gs_swing1
+7.34 shot gs_swing2
+7.41 shot gs_swing3
+7.48 shot gs_swing4
+7.55 shot gs_swing5
+7.62 shot gs_swing6
+7.69 shot gs_swing7
+8.40 BSActReset
+9.10 BSActReset
+9.50 BSMount
+12.80 BSActView 180 330 20
+13.00 shot gs_human_m_back
+13.10 BSActView 110 430 20
+13.30 shot gs_human_m_ride
+13.40 BSActView
+13.50 BSDismount
+14.30 BSBody orc m cl_knight
+15.10 BSWeapon 1 wp_greatsword
+15.30 BSActSlot 1
+15.30 BSTeleport -3000 -3000 100 180
+15.30 BSLook 40 -5
+16.80 BSActCheck grip 2.5
+16.80 BSActView 25 330 10
+17.00 shot gs_orc_m_front
+17.10 BSActView 90 330 10
+17.30 shot gs_orc_m_side
+17.50 BSMount
+20.80 BSActView 180 330 20
+21.00 shot gs_orc_m_back
+21.10 BSActView 110 430 20
+21.30 shot gs_orc_m_ride
+21.40 BSActView
+21.50 BSDismount
+22.30 BSBody human f cl_knight
+23.10 BSWeapon 1 wp_greatsword
+23.30 BSActSlot 1
+23.30 BSTeleport -3000 -3000 100 180
+23.30 BSLook 40 -5
+24.80 BSActCheck grip 2.5
+24.80 BSActView 25 330 10
+25.00 shot gs_human_f_front
+25.10 BSActView 90 330 10
+25.30 shot gs_human_f_side
+25.50 BSMount
+28.80 BSActView 180 330 20
+29.00 shot gs_human_f_back
+29.10 BSActView 110 430 20
+29.30 shot gs_human_f_ride
+29.40 BSActView
+29.50 BSDismount
+30.30 BSBody light_elf m cl_knight
+31.10 BSWeapon 1 wp_greatsword
+31.30 BSActSlot 1
+31.30 BSTeleport -3000 -3000 100 180
+31.30 BSLook 40 -5
+32.80 BSActCheck grip 2.5
+32.80 BSActView 25 330 10
+33.00 shot gs_light_elf_m_front
+33.10 BSActView 90 330 10
+33.30 shot gs_light_elf_m_side
+33.50 BSMount
+36.80 BSActView 180 330 20
+37.00 shot gs_light_elf_m_back
+37.10 BSActView 110 430 20
+37.30 shot gs_light_elf_m_ride
+37.40 BSActView
+37.50 BSDismount
+38.70 quit

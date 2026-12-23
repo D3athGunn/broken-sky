@@ -104,6 +104,12 @@ UBSUISettings::UBSUISettings()
 	ResourceTokenByClass.Add(TEXT("cl_archer"), TEXT("focus"));
 	ResourceTokenByClass.Add(TEXT("cl_mage"), TEXT("mana"));
 	ResourceTokenByClass.Add(TEXT("cl_mender"), TEXT("mana"));
+	ResourceTokenByClass.Add(TEXT("cl_lancer"), TEXT("fury"));
+	ResourceTokenByClass.Add(TEXT("cl_greatblade"), TEXT("fury"));
+	ResourceTokenByClass.Add(TEXT("cl_ronin"), TEXT("focus"));
+	ResourceTokenByClass.Add(TEXT("cl_musketeer"), TEXT("focus"));
+	ResourceTokenByClass.Add(TEXT("cl_brawler"), TEXT("focus"));
+	ResourceTokenByClass.Add(TEXT("cl_pyromancer"), TEXT("mana"));
 
 	// Items have no icons of their own yet: one of the kit's by kind, and a few by id.
 	ItemIconByKind.Add(TEXT("loot"), TEXT("icon_ui_coins"));
@@ -159,6 +165,13 @@ UBSUISettings::UBSUISettings()
 	ItemIcons.Add(TEXT("it_shed_antler"), TEXT("icon_item_antler"));
 	ItemIcons.Add(TEXT("it_strider_moss"), TEXT("icon_item_bundle"));
 	// weapons.py: every weapon's own icon (begin)
+	// (One picture for all spears, one for the greatswords, one for the muskets; the hand wraps borrow a pair of gloves.)
+	for (const TCHAR* Id : { TEXT("it_ashwood_spear"), TEXT("it_drovers_spear"), TEXT("it_rimguard_spear") }) { ItemIcons.Add(Id, TEXT("icon_item_ashwood_spear")); }
+	for (const TCHAR* Id : { TEXT("it_ronins_katana"), TEXT("it_riverfold_katana"), TEXT("it_last_petal_katana") }) { ItemIcons.Add(Id, TEXT("icon_item_ronins_katana")); }
+	for (const TCHAR* Id : { TEXT("it_wayfarers_greatsword"), TEXT("it_millstone_greatsword"), TEXT("it_oathkeeper_greatsword") }) { ItemIcons.Add(Id, TEXT("icon_item_wayfarers_greatsword")); }
+	for (const TCHAR* Id : { TEXT("it_rimwatch_musket"), TEXT("it_drovers_musket"), TEXT("it_brassbound_musket") }) { ItemIcons.Add(Id, TEXT("icon_item_rimwatch_musket")); }
+	for (const TCHAR* Id : { TEXT("it_cinder_staff"), TEXT("it_kilnkeepers_staff"), TEXT("it_emberheart_staff") }) { ItemIcons.Add(Id, TEXT("icon_item_cinder_staff")); }
+	for (const TCHAR* Id : { TEXT("it_linen_hand_wraps"), TEXT("it_leather_hand_wraps"), TEXT("it_studded_hand_wraps") }) { ItemIcons.Add(Id, TEXT("icon_item_watchmans_gloves")); }
 	ItemIcons.Add(TEXT("it_watchmans_sword"), TEXT("icon_item_watchmans_sword"));
 	ItemIcons.Add(TEXT("it_drovers_sword"), TEXT("icon_item_drovers_sword"));
 	ItemIcons.Add(TEXT("it_woodsmans_cleaver"), TEXT("icon_item_woodsmans_cleaver"));

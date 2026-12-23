@@ -103,6 +103,9 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void GetUnits(TArray<UBSCombatComponent*>& OutUnits) const;
 
+	/** The living units of Unit's own side within Radius of it, nearest first; not itself. */
+	void GetFriendsNear(const UBSCombatComponent* Unit, float Radius, TArray<UBSCombatComponent*>& OutUnits) const;
+
 	/** The living units Unit may attack within Radius of it (edge to edge), nearest first. */
 	UFUNCTION(BlueprintCallable, Category = "Combat")
 	void GetHostilesNear(const UBSCombatComponent* Unit, float Radius, TArray<UBSCombatComponent*>& OutUnits) const;
@@ -340,6 +343,9 @@ public:
 	/** Send a hit on its way as a projectile from Source; it lands when it reaches its target. */
 	void LaunchProjectile(UBSCombatComponent* Source, const FBSPendingHit& Hit, float Speed);
 
+	/** The action combat: a shot of the player's flies the way he aims and strikes whom it meets (ABSProjectile::LaunchFree). */
+	void LaunchFree(UBSCombatComponent* Source, const FBSSkillSpec& Skill, const FVector& From, const FVector& Way, float Speed, float Range, float Factor, uint8 Blow, float Burst,
+		const TSharedPtr<TMap<TWeakObjectPtr<UBSCombatComponent>, int32>>& Shared);
 	/** A thing thrown from From at a place (a creature's ember, ABSProjectile::LaunchAimed): it strikes the first hero in its line for Source's bite times Factor, or nobody. */
 	void LaunchAimed(UBSCombatComponent* Source, UBSCombatComponent* Meant, FName SkillId, const FVector& From, const FVector& Aim, float Speed, float Range, float Factor);
 

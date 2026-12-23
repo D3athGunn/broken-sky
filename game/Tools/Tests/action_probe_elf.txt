@@ -1,0 +1,44 @@
+# Where the weapon points in the middle of a skill.
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSCombatLog 0
+4.70 BSActRule fist
+5.30 BSWeapon 1 wp_spear
+5.50 BSActSlot 1
+6.90 BSMastery 14
+6.90 BSActSkills
+6.90 BSActReset
+6.90 BSActRule fist
+7.00 BSActKey 1 wa_piercing_thrust
+7.00 BSActReset
+7.00 BSTeleport -3000 -3000 100 180
+7.00 BSLook 220 -5
+7.20 BSActView 60 330 30 45
+7.40 BSAct skill 1
+7.57 BSActRule fist
+7.57 shot probe_elf_piercing_thrust_0
+7.74 BSActRule fist
+7.74 shot probe_elf_piercing_thrust_1
+7.91 BSActRule fist
+7.91 shot probe_elf_piercing_thrust_2
+9.91 BSWeapon 1 wp_rune_staff
+10.11 BSActSlot 1
+11.51 BSMastery 14
+11.51 BSActSkills
+11.51 BSActReset
+11.51 BSActRule fist
+11.61 BSActKey 1 sk_falling_shard
+11.61 BSActReset
+11.61 BSTeleport -3000 -3000 100 180
+11.61 BSLook 220 -5
+11.81 BSActView 60 330 30 45
+12.01 BSAct skill 1
+12.18 BSActRule fist
+12.18 shot probe_elf_falling_shard_0
+12.35 BSActRule fist
+12.35 shot probe_elf_falling_shard_1
+12.52 BSActRule fist
+12.52 shot probe_elf_falling_shard_2
+14.12 quit

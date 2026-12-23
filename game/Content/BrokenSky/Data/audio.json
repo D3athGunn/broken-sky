@@ -2070,6 +2070,20 @@
    ],
    "stand_in": true,
    "when": "the mender's spark leaves the rod (OnProjectileLaunched)"
+  },
+  "skill.musket-shot": {
+   "sound": "/Game/BrokenSky/Audio/Combat/Skills/S_WR_MusketShot",
+   "volume": 0.7,
+   "pitch": [
+    0.94,
+    1.06
+   ],
+   "when": "World Reborn: a musket goes off",
+   "limit": {
+    "kind": "release",
+    "at_once": 3,
+    "start_gap_s": 0.03
+   }
   }
  },
  "weapons": {
@@ -2077,7 +2091,13 @@
   "cl_skirmisher": "knives",
   "cl_archer": "arrow",
   "cl_mage": "bolt",
-  "cl_mender": "glow"
+  "cl_mender": "glow",
+  "cl_lancer": "blade",
+  "cl_greatblade": "blade",
+  "cl_ronin": "blade",
+  "cl_musketeer": "arrow",
+  "cl_brawler": "knives",
+  "cl_pyromancer": "bolt"
  },
  "creature_voices": {
   "cr_furrow_boar": "boar",
@@ -2303,6 +2323,46 @@
   },
   "ab_demon_stomp": {
    "cast": "skill.demon-tell-stomp"
+  },
+  "sk_musket_shot": {
+   "release": "skill.musket-shot",
+   "miss": "skill.arrow-miss"
+  },
+  "sk_fire_bolt": {
+   "cast": "skill.rune-bolt-gather",
+   "release": "skill.ember-spit",
+   "travel": "skill.ember-flight",
+   "hit": "skill.ember-hit"
+  },
+  "fx_fire_jet": {
+   "swing": "skill.ember-spit",
+   "hit": "skill.ember-hit"
+  },
+  "fx_fire_meteor": {
+   "swing": "skill.ember-spit",
+   "burst": "skill.ember-hit",
+   "hit": "skill.ember-hit"
+  },
+  "fx_fire_pillar": {
+   "swing": "skill.ember-spit",
+   "burst": "skill.ember-hit",
+   "hit": "skill.ember-hit"
+  },
+  "fx_fire_ring": {
+   "swing": "skill.ember-spit",
+   "burst": "skill.ember-hit",
+   "hit": "skill.ember-hit"
+  },
+  "fx_fire_line": {
+   "swing": "skill.ember-spit",
+   "burst": "skill.ember-hit",
+   "hit": "skill.ember-hit"
+  },
+  "fx_fire_ground": {
+   "swing": "skill.ember-spit"
+  },
+  "fx_fire_self": {
+   "swing": "skill.ember-spit"
   }
  },
  "state_sounds": {

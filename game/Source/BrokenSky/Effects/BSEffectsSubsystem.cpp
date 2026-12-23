@@ -1,4 +1,5 @@
 #include "BSEffectsSubsystem.h"
+#include "BSActionData.h"
 #include "BSCombatComponent.h"
 #include "BSCombatSettings.h"
 #include "BSCombatSubsystem.h"
@@ -380,6 +381,7 @@ void UBSEffectsSubsystem::WatchStates(const TArray<UBSCombatComponent*>& Units, 
 
 void UBSEffectsSubsystem::NoteStruck(UBSCombatComponent* Target, FName SkillId)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	static const FName StateRows[] = { TEXT("state_guard"), TEXT("state_ward"), TEXT("state_stun"), TEXT("state_root"), TEXT("state_slow") };
 	if (!Target || SkillId.IsNone())
 	{
@@ -706,6 +708,7 @@ float UBSEffectsSubsystem::HitMomentOf(const UBSCombatComponent* Unit, FName Ski
 
 void UBSEffectsSubsystem::HandleCastStarted(UBSCombatComponent* Unit, FName SkillId, float Seconds)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	if (!bEnabled || !Unit)
 	{
 		return;
@@ -782,6 +785,7 @@ void UBSEffectsSubsystem::HandleCastStarted(UBSCombatComponent* Unit, FName Skil
 
 void UBSEffectsSubsystem::HandleCastEnded(UBSCombatComponent* Unit, FName SkillId, bool bCompleted)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	if (FBSFxUnitWatch* W = Unit ? Watches.Find(Unit) : nullptr; W && W->ActiveSkill == SkillId)
 	{
 		W->bWinding = false;
@@ -821,6 +825,7 @@ void UBSEffectsSubsystem::HandleCastEnded(UBSCombatComponent* Unit, FName SkillI
 
 void UBSEffectsSubsystem::HandleProjectile(UBSCombatComponent* Source, UBSCombatComponent* Target, FName SkillId, AActor* Projectile)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	if (!bEnabled || !Source || !Projectile)
 	{
 		return;
@@ -870,6 +875,7 @@ void UBSEffectsSubsystem::HandleProjectile(UBSCombatComponent* Source, UBSCombat
 
 void UBSEffectsSubsystem::HandleMiss(UBSCombatComponent* Source, UBSCombatComponent* Target, FName SkillId, EBSMissKind Kind)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	// A blow that went past: a pale whiff where it would have landed. One that met a creature running home shows nothing.
 	static const FName MissRow(TEXT("miss"));
 	if (bEnabled && Target && Kind == EBSMissKind::Miss)
@@ -883,6 +889,7 @@ void UBSEffectsSubsystem::HandleMiss(UBSCombatComponent* Source, UBSCombatCompon
 
 void UBSEffectsSubsystem::HandleGroundEffect(UBSCombatComponent* Source, FName SkillId, FVector Location, float Radius, float Seconds)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	if (!bEnabled)
 	{
 		return;
@@ -956,6 +963,7 @@ void UBSEffectsSubsystem::HandleQuestCompleted(FName QuestId)
 
 void UBSEffectsSubsystem::HandleHit(UBSCombatComponent* Source, UBSCombatComponent* Target, float Amount, FName SkillId, bool bKilled, bool bCritical)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	if (!bEnabled || !Target)
 	{
 		return;
@@ -1081,6 +1089,7 @@ void UBSEffectsSubsystem::HandleHit(UBSCombatComponent* Source, UBSCombatCompone
 
 void UBSEffectsSubsystem::HandleHeal(UBSCombatComponent* Source, UBSCombatComponent* Target, float Amount, FName SkillId)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	// A heal lands as a blow does: the skill's impact part, on whoever is healed.
 	if (bEnabled && Target)
 	{

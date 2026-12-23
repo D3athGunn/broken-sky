@@ -1,4 +1,5 @@
 #include "BSProjectile.h"
+#include "BSActionSubsystem.h"
 #include "BSCombatSettings.h"
 #include "BSCombatSubsystem.h"
 #include "Components/StaticMeshComponent.h"
@@ -59,6 +60,64 @@ void ABSProjectile::LaunchAimed(UBSCombatComponent* InSource, UBSCombatComponent
 	SetActorRotation(AimDirection.Rotation());
 }
 
+void ABSProjectile::LaunchFree(UBSCombatComponent* InSource, const FBSSkillSpec& Skill, const FVector& Way, float InSpeed, float Range, float InFactor, uint8 InBlow, float InBurst,
+	const TSharedPtr<TMap<TWeakObjectPtr<UBSCombatComponent>, int32>>& InShared)
+{
+	FBSPendingHit Sent;
+	Sent.Skill = Skill;
+	Launch(InSource, Sent, InSpeed);
+	bFree = true;
+	AimDirection = Way.GetSafeNormal();
+	RangeLeft = FMath::Max(Range, 100.f);
+	Factor = InFactor;
+	Blow = InBlow;
+	Burst = InBurst;
+	Shared = InShared;
+	SetActorRotation(AimDirection.Rotation());
+}
+
+void ABSProjectile::TickFree(float DeltaSeconds)
+{
+	UBSCombatComponent* From = Source.Get();
+	UBSActionSubsystem* Action = UBSActionSubsystem::Get(this);
+	if (!From || !Action || Age > 8.f)
+	{
+		Destroy();
+		return;
+	}
+	const float Stretch = FMath::Min(Speed * DeltaSeconds, RangeLeft);
+	const FVector Begin = GetActorLocation();
+	const FVector End = Begin + AimDirection * Stretch;
+	FVector At;
+	bool bHead = false;
+	bool bWorld = false;
+	UBSCombatComponent* Struck = Action->SweepUnits(*From, Begin, End, 14.f, false, At, bHead, bWorld);
+	if (Struck && Shared.IsValid())
+	{
+		int32& Met = Shared->FindOrAdd(Struck);
+		if (Met >= 2)
+		{
+			Destroy();   // of one volley no foe takes more than two
+			return;
+		}
+		++Met;
+	}
+	if (Struck || bWorld)
+	{
+		SetActorLocation(At);
+		const FBSSkillSpec Skill = Hit.Skill;
+		Destroy();
+		Action->ShotLanded(Struck, Skill, Factor, Blow, bHead, At, Burst);
+		return;
+	}
+	RangeLeft -= Stretch;
+	SetActorLocation(End);
+	if (RangeLeft <= 0.f)
+	{
+		Destroy();
+	}
+}
+
 void ABSProjectile::LaunchShown(UBSCombatComponent* InSource, UBSCombatComponent* InTarget, FName SkillId, float InSpeed)
 {
 	FBSPendingHit Shown;
@@ -78,6 +137,11 @@ void ABSProjectile::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	Age += DeltaSeconds;
+	if (bFree)
+	{
+		TickFree(DeltaSeconds);
+		return;
+	}
 	if (bShownOnly && bAimed)
 	{
 		// A client's copy of a thrown one: along its line to its end; the server says whom it struck.

@@ -2,6 +2,7 @@
 // and New Hero. A choice changes the body on that stage at once.
 
 #include "SBSHud.h"
+#include "BSActionSubsystem.h"
 #include "BSHeroCharacter.h"
 #include "BSSaveSubsystem.h"
 #include "BSUISettings.h"
@@ -1124,7 +1125,7 @@ int32 SBSTitleLayer::OnPaint(const FPaintArgs& Args, const FGeometry& AllottedGe
 		FBox2f(FVector2f(Left, Panel.Min.Y + 234.f), FVector2f(Right, Panel.Min.Y + 256.f)), Style.Color(TEXT("ivory")), EBSUIAlign::Left);
 
 	// The five classes.
-	Heading(BSLOC("Class"), 270.f);
+	Heading(UBSActionSubsystem::IsOnIn(Subsystem) ? TEXT("Starting weapon") : BSLOC("Class"), 270.f);
 	const TArray<FName>& Classes = Subsystem->GetClassOrder();
 	FString ClassName, ClassRole, ClassDescription, ClassWeapon;
 	for (int32 Index = 0; Index < Classes.Num() && Index < 5; ++Index)

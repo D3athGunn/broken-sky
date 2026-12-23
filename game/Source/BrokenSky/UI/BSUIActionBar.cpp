@@ -15,6 +15,7 @@
 #include "BSUISubsystem.h"
 #include "BSText.h"
 #include "BSUIBarCheats.h"
+#include "BSActionSubsystem.h"
 #include "BSCombatComponent.h"
 #include "BSCombatSubsystem.h"
 #include "BSInventoryComponent.h"
@@ -32,6 +33,8 @@
 namespace
 {
 	const int32 ActionBarPlaceCount = 12;
+	/** In the action combat: the weapon's five and the race's own. */
+	const int32 ActionBarActionPlaces = 6;
 	const FName ActionBarPart(TEXT("actionbar"));
 	const FName ActionBarGroup(TEXT("hud.actionbar"));
 	const FName ActionBarVendorWindow(TEXT("vendor"));
@@ -250,6 +253,16 @@ FBSUIBarPlace UBSUISubsystem::GetBarPlace(int32 Index) const
 	{
 		return FBSUIBarPlace();
 	}
+	if (const UBSActionSubsystem* Action = UBSActionSubsystem::Get(this); Action && Action->IsApplied())
+	{
+		// The action combat: 1 to 5 are the weapon's skills, 6 the race's own; there are no more.
+		FBSUIBarPlace Place;
+		if (Index < ActionBarActionPlaces)
+		{
+			Place.SkillId = Action->GetSkillOnKey(Index);
+		}
+		return Place;
+	}
 	if (!bBarCustom)
 	{
 		// The design's layout, asked now (the frame's copy may be a frame old).
@@ -424,7 +437,10 @@ void UBSUISubsystem::UpdateActionBar(UBSCombatComponent* Player)
 		return Place.IsEmpty() || (!Place.SkillId.IsNone() && !ActionBarFindView(Views, Place.SkillId))
 			|| (Place.SkillId.IsNone() && !Place.ItemId.IsNone() && !IsBarItem(Place.ItemId));
 	};
-	if (bBarCustom && bBarKnownSeen)
+	const UBSActionSubsystem* Action = UBSActionSubsystem::Get(this);
+	const bool bAction = Action && Action->IsApplied();
+	Style->ShapeActionBar(bAction ? ActionBarActionPlaces : 0);
+	if (bBarCustom && bBarKnownSeen && !bAction)
 	{
 		for (const FBSSkillView& View : Views)
 		{
@@ -470,7 +486,7 @@ void UBSUISubsystem::UpdateActionBar(UBSCombatComponent* Player)
 	const UBSItemSubsystem* Items = UBSItemSubsystem::Get(this);
 	for (int32 Index = 0; Index < ActionBarPlaceCount && Index < Model.Slots.Num(); ++Index)
 	{
-		const FBSUIBarPlace& Place = BarPlaces[Index];
+		const FBSUIBarPlace Place = bAction ? GetBarPlace(Index) : BarPlaces[Index];
 		FBSUIActionSlot Slot;
 		bool bFilled = false;
 		if (const FBSSkillView* View = ActionBarFindView(Views, Place.SkillId))
@@ -491,6 +507,13 @@ void UBSUISubsystem::UpdateActionBar(UBSCombatComponent* Player)
 			}
 			// Auto-attack swings the class's first skill by itself: its place glows while it is on, wherever it is.
 			Slot.bActive = View->Spec.Slot == 1 && Player->IsAutoAttacking() && !bDead;
+			if (bAction)
+			{
+				// Aimed by hand: nobody is out of range before he tries, and only a skill's own wait is shown.
+				Slot.CooldownLeft = Player->GetOwnCooldownLeft(View->Spec.Id);
+				Slot.CooldownTotal = Player->GetOwnCooldownTotal(View->Spec.Id);
+				Slot.bGlobalCooldown = Slot.bOutOfRange = Slot.bActive = false;
+			}
 			bFilled = true;
 		}
 		else if (!Place.ItemId.IsNone() && Place.SkillId.IsNone() && IsBarItem(Place.ItemId))
@@ -564,6 +587,11 @@ void UBSUISubsystem::PressSlot(int32 Index, bool bByKey)
 	}
 	Model.Slots[Index].PressedAt = Model.Now;
 	const FBSUIBarPlace Place = GetBarPlace(Index);
+	if (UBSActionSubsystem* Action = UBSActionSubsystem::Get(this); Action && Action->IsApplied() && !Place.SkillId.IsNone())
+	{
+		Action->Ask(EBSActAsk::Skill, Index);
+		return;
+	}
 	if (!Place.SkillId.IsNone())
 	{
 		// A skill is found by its id; combat is asked for it by its own slot. A refusal comes back through

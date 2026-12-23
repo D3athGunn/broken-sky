@@ -28,12 +28,12 @@ namespace BSGaitPose
 
 	// Read the current slot on the game thread, including a stopped montage fading out.
 	// The slot node's buffered weight can still belong to the previous evaluation.
-	inline float FreeSlot(const UAnimInstance& Instance, FName Slot)
+	inline float FreeSlot(const UAnimInstance& Instance, FName Slot, const UAnimMontage* But = nullptr)
 	{
 		float Share = 1.f;
 		for (const FAnimMontageInstance* Playing : Instance.MontageInstances)
 		{
-			if (Playing && Playing->Montage && Playing->Montage->IsValidSlot(Slot))
+			if (Playing && Playing->Montage && Playing->Montage != But && Playing->Montage->IsValidSlot(Slot))
 			{
 				Share -= Playing->GetWeight();
 			}

@@ -78,6 +78,10 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Bag")
 	FName GetWorn(EBSEquipSlot Slot) const;
 
+	/** The action combat: another weapon comes into his hands, with the pieces he last held with it (bHas), or its first
+	 *  ones. Nothing goes to the bag, and no start armour is given: it is not another class. */
+	void SwapHands(FName ClassId, bool bHas, FName Main, FName Off);
+
 	bool IsWearing(FName ItemId) const { return !ItemId.IsNone() && Worn.Contains(ItemId); }
 
 	/** The nine slots in the enum's order, each with what is worn there. */

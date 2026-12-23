@@ -3,6 +3,7 @@
 // getters and binds its delegates; nothing here changes combat's files.
 
 #include "BSUISubsystem.h"
+#include "BSActionSubsystem.h"
 #include "BSText.h"
 #include "BSSaveSubsystem.h"
 #include "BSChatSubsystem.h"
@@ -157,7 +158,7 @@ bool UBSUISubsystem::ReadCombatUnit(const AActor* Unit, const UBSCombatComponent
 		{
 			OutState.Name = Who->Name;
 		}
-		OutState.ClassName = ClassDisplayName(Combat->GetClassId());
+		OutState.ClassName = HeroWord(Combat->GetClassId(), Combat->IsPlayer());
 		OutState.Portrait = PortraitFor(Who->RaceId, Who->bFemale);
 		const FName* Token = UBSUISettings::Get()->ResourceTokenByClass.Find(Combat->GetClassId());
 		OutState.ResourceToken = Token ? *Token : FName(TEXT("focus"));
@@ -541,7 +542,10 @@ void UBSUISubsystem::HandleExperience(UBSCombatComponent* Unit, int32 Amount, in
 		// The banner waits while a person's window is open (UpdateBanner); the sound, the chat's line and the help come at once.
 		ShowLevelBanner(Level);
 		PlaySound(TEXT("level_up"));
-		ShowHelp(TEXT("level"), BSLOC("A new level. Your class trainer can teach you more: look for the anvil on the map."), 9.f);
+		if (!UBSActionSubsystem::IsOnIn(this))
+		{
+			ShowHelp(TEXT("level"), BSLOC("A new level. Your class trainer can teach you more: look for the anvil on the map."), 9.f);
+		}
 		if (UBSSaveSubsystem* Save = UBSSaveSubsystem::Get(this))
 		{
 			Save->RequestSave(TEXT("a level gained"));

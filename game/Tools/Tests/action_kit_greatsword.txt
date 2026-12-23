@@ -1,0 +1,209 @@
+# World Reborn Online, the Greatsword of the action combat: how it is held, its light and heavy attacks and its ten skills.
+# Written by Tools/Action/make_action_test.py. Nothing uses the real mouse.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_kit_greatsword.txt -TimeoutSeconds 180
+1.0 BSCombatLog 1
+1.0 BSAction 1
+1.2 BSTeleport -3000 -3000 100 180
+1.2 BSLook 215 -8
+1.4 BSCombatLevel 8
+1.4 BSBody human m cl_knight
+2.2 BSWeapon 1 wp_greatsword
+2.4 BSActSlot 1
+3.6 BSActExpect weapon wp_greatsword
+3.6 BSActExpect class cl_greatblade
+3.6 shot kit_greatsword_held
+
+# ---- Light attacks, a row of them
+3.9 BSCombatClear
+4.2 BSActReset
+4.2 BSCombatSpawn cr_furrow_boar 190 0
+4.7 BSActAim
+4.85 BSActAim
+4.85 BSActMark
+4.9 BSActAim
+4.95 BSAct light
+5.29 shot kit_greatsword_light1
+5.62 shot kit_greatsword_light1b
+6.07 BSActAim
+6.12 BSAct light
+6.44 shot kit_greatsword_light2
+6.77 shot kit_greatsword_light2b
+7.21 BSActAim
+7.26 BSAct light
+7.67 shot kit_greatsword_light3
+8.09 shot kit_greatsword_light3b
+8.92 BSActExpect foe_hurt 1
+8.92 BSActExpect swings 3
+
+# ---- The heavy attack is held as long as the button is
+9.22 BSCombatClear
+9.52 BSActReset
+9.52 BSCombatSpawn cr_furrow_boar 190 0
+10.02 BSActAim
+10.17 BSActAim
+10.17 BSActMark
+10.27 BSAct draw
+11.87 BSActExpect phase draw
+11.87 BSActCheck pose GreatswordHeavyUpper
+11.87 BSActCheck charge 1
+11.87 BSActExpect foe_whole
+11.87 shot kit_greatsword_heavy
+11.97 BSActAim
+12.02 BSAct loose
+12.12 shot kit_greatsword_heavy2
+13.12 BSActExpect foe_hurt 10
+13.42 BSCombatClear
+13.72 BSActReset
+13.72 BSCombatSpawn cr_furrow_boar 190 0
+14.22 BSActAim
+14.37 BSActAim
+14.37 BSActMark
+14.47 BSAct block
+14.57 BSActMark
+14.57 BSActStruck
+14.62 BSActExpect whole
+15.02 shot kit_greatsword_block
+15.12 BSAct down
+
+# ---- Greatsword: its ten skills
+15.42 BSCombatClear
+22.02 BSWeapon 1 wp_greatsword
+22.22 BSActSlot 1
+23.22 BSActExpect weapon wp_greatsword
+23.22 BSMastery 14
+23.22 BSLearn none
+23.22 BSActSkills
+23.22 BSActExpect learned 10
+23.22 BSActExpect points 7
+23.32 BSActCheck on_key wa_skull_splitter
+23.32 BSActCheck on_key wa_ground_breaker
+23.32 BSActCheck on_key wa_executioner
+23.32 BSActCheck on_key wa_iron_charge
+23.32 BSActCheck on_key wa_unstoppable
+23.32 BSActCheck off_key wa_cleave
+23.32 BSActCheck off_key wa_steel_whirl
+23.32 BSActCheck off_key wa_crescent_wave
+23.32 BSActCheck off_key wa_hamstring_cut
+23.32 BSActCheck off_key wa_blood_rage
+23.62 BSCombatClear
+23.92 BSActReset
+23.92 BSCombatSpawn cr_furrow_boar 180 0
+24.42 BSActAim
+24.57 BSActAim
+24.57 BSActMark
+24.62 BSActKey 1 wa_skull_splitter
+24.62 BSActCheck on_key wa_skull_splitter
+24.62 BSAct skill 1
+24.97 BSActExpect cooling wa_skull_splitter
+26.27 BSActExpect foe_hurt 1
+26.27 shot action_05_greatsword_1
+26.57 BSCombatClear
+26.87 BSActReset
+26.87 BSCombatSpawn cr_furrow_boar 180 0
+27.37 BSActAim
+27.52 BSActAim
+27.52 BSActMark
+27.57 BSActKey 2 wa_ground_breaker
+27.57 BSActCheck on_key wa_ground_breaker
+27.57 BSAct skill 2
+27.92 BSActExpect cooling wa_ground_breaker
+29.22 BSActExpect foe_hurt 1
+29.52 BSCombatClear
+29.82 BSActReset
+29.82 BSCombatSpawn cr_furrow_boar 180 0
+30.32 BSActAim
+30.47 BSActAim
+30.47 BSActMark
+30.52 BSActKey 3 wa_executioner
+30.52 BSActCheck on_key wa_executioner
+30.52 BSAct skill 3
+30.87 BSActExpect cooling wa_executioner
+32.17 BSActExpect foe_hurt 1
+32.47 BSCombatClear
+32.77 BSActReset
+32.77 BSCombatSpawn cr_furrow_boar 450 0
+33.27 BSActAim
+33.42 BSActAim
+33.42 BSActMark
+33.47 BSActKey 4 wa_iron_charge
+33.47 BSActCheck on_key wa_iron_charge
+33.47 BSAct skill 4
+33.82 BSActExpect cooling wa_iron_charge
+35.12 BSActExpect foe_hurt 1
+35.12 shot action_06_greatsword_4
+35.42 BSCombatClear
+35.72 BSActReset
+35.72 BSCombatSpawn cr_furrow_boar 200 0
+36.22 BSActAim
+36.37 BSActAim
+36.37 BSActMark
+36.42 BSActKey 5 wa_unstoppable
+36.42 BSActCheck on_key wa_unstoppable
+36.42 BSAct skill 5
+36.77 BSActExpect cooling wa_unstoppable
+38.37 BSCombatClear
+38.67 BSActReset
+38.67 BSCombatSpawn cr_furrow_boar 180 0
+39.17 BSActAim
+39.32 BSActAim
+39.32 BSActMark
+39.37 BSActKey 1 wa_cleave
+39.37 BSActCheck on_key wa_cleave
+39.37 BSAct skill 1
+39.72 BSActExpect cooling wa_cleave
+41.02 BSActExpect foe_hurt 1
+41.32 BSCombatClear
+41.62 BSActReset
+41.62 BSCombatSpawn cr_furrow_boar 180 0
+42.12 BSActAim
+42.27 BSActAim
+42.27 BSActMark
+42.32 BSActKey 2 wa_steel_whirl
+42.32 BSActCheck on_key wa_steel_whirl
+42.32 BSAct skill 2
+42.67 BSActExpect cooling wa_steel_whirl
+45.07 BSActExpect foe_hurt 1
+45.07 shot action_07_greatsword_7
+45.37 BSCombatClear
+45.67 BSActReset
+45.67 BSCombatSpawn cr_furrow_boar 500 0
+46.17 BSActAim
+46.32 BSActAim
+46.32 BSActMark
+46.37 BSActKey 3 wa_crescent_wave
+46.37 BSActCheck on_key wa_crescent_wave
+46.37 BSAct skill 3
+46.72 BSActExpect cooling wa_crescent_wave
+48.02 BSActExpect foe_hurt 1
+48.32 BSCombatClear
+48.62 BSActReset
+48.62 BSCombatSpawn cr_furrow_boar 180 0
+49.12 BSActAim
+49.27 BSActAim
+49.27 BSActMark
+49.32 BSActKey 4 wa_hamstring_cut
+49.32 BSActCheck on_key wa_hamstring_cut
+49.32 BSAct skill 4
+49.67 BSActExpect cooling wa_hamstring_cut
+50.97 BSActExpect foe_hurt 1
+51.27 BSCombatClear
+51.57 BSActReset
+51.57 BSCombatSpawn cr_furrow_boar 200 0
+52.07 BSActAim
+52.22 BSActAim
+52.22 BSActMark
+52.27 BSActKey 5 wa_blood_rage
+52.27 BSActCheck on_key wa_blood_rage
+52.27 BSAct skill 5
+52.62 BSActExpect cooling wa_blood_rage
+
+# ---- Put away, and its tree
+54.22 BSCombatClear
+54.52 BSActReset
+54.52 BSActSlot 0
+55.72 BSLook 40 -8
+56.12 shot kit_greatsword_away
+56.32 BSActSlot 1
+57.32 BSUIWindow skills
+58.12 shot kit_greatsword_tree
+58.62 quit

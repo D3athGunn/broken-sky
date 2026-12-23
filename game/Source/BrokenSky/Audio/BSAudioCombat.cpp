@@ -4,6 +4,7 @@
 // the key, and a cast that is broken makes none.
 
 #include "BSAudioSubsystem.h"
+#include "BSActionData.h"
 #include "BSCombatComponent.h"
 #include "BSCombatSubsystem.h"
 #include "BrokenSky.h"
@@ -113,6 +114,7 @@ bool UBSAudioSubsystem::PlayFightSound(FName Event, const FVector& At, const AAc
 
 void UBSAudioSubsystem::HandleCombatHit(UBSCombatComponent* Source, UBSCombatComponent* Target, float Amount, FName SkillId, bool bKilled, bool bCritical)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	if (!Target)
 	{
 		return;
@@ -220,6 +222,7 @@ void UBSAudioSubsystem::HandleCombatHit(UBSCombatComponent* Source, UBSCombatCom
 
 void UBSAudioSubsystem::HandleCombatMiss(UBSCombatComponent* Source, UBSCombatComponent* Target, FName SkillId, EBSMissKind Kind)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	const UBSCombatComponent* Where = Target ? Target : Source;
 	if (!Where)
 	{
@@ -243,6 +246,7 @@ void UBSAudioSubsystem::HandleCombatMiss(UBSCombatComponent* Source, UBSCombatCo
 
 void UBSAudioSubsystem::HandleCombatHeal(UBSCombatComponent* Source, UBSCombatComponent* Target, float Amount, FName SkillId)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	if (!Target || Amount <= 0.f)
 	{
 		return;
@@ -278,6 +282,7 @@ void UBSAudioSubsystem::HandleCombatDeath(UBSCombatComponent* Unit, UBSCombatCom
 
 void UBSAudioSubsystem::HandleCombatShot(UBSCombatComponent* Source, UBSCombatComponent* Target, FName SkillId, AActor* Projectile)
 {
+	SkillId = FBSActionData::LooksOf(SkillId);
 	if (!Source)
 	{
 		return;

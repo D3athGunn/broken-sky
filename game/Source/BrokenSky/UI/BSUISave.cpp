@@ -54,7 +54,7 @@ void UBSUISubsystem::GetSavedHeroWords(bool& bOutCanContinue, FString& OutButton
 	{
 		bOutCanContinue = true;
 		OutButton = BSFMT("Continue as {Name}", FBSArg::Typed(TEXT("Name"), Saved.Name));
-		const FString ClassName = ClassDisplayName(Saved.ClassId);
+		const FString ClassName = HeroWord(Saved.ClassId, true);
 		OutLine = Saved.Place.IsEmpty() ? BSFMT("Level {Level} {Class}", { TEXT("Level"), Saved.Level }, { TEXT("Class"), ClassName })
 			: BSFMT("Level {Level} {Class} · {Place}", { TEXT("Level"), Saved.Level }, { TEXT("Class"), ClassName }, { TEXT("Place"), Saved.Place });
 		OutSecondLine = PlayedWords(Saved.SecondsPlayed);

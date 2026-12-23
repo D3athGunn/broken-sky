@@ -1,0 +1,209 @@
+# World Reborn Online, the Fists of the action combat: how it is held, its light and heavy attacks and its ten skills.
+# Written by Tools/Action/make_action_test.py. Nothing uses the real mouse.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_kit_fists.txt -TimeoutSeconds 180
+1.0 BSCombatLog 1
+1.0 BSAction 1
+1.2 BSTeleport -3000 -3000 100 180
+1.2 BSLook 215 -8
+1.4 BSCombatLevel 8
+1.4 BSBody human m cl_knight
+2.2 BSWeapon 1 wp_fists
+2.4 BSActSlot 1
+3.6 BSActExpect weapon wp_fists
+3.6 BSActExpect class cl_brawler
+3.6 shot kit_fists_held
+
+# ---- Light attacks, a row of them
+3.9 BSCombatClear
+4.2 BSActReset
+4.2 BSCombatSpawn cr_furrow_boar 190 0
+4.7 BSActAim
+4.85 BSActAim
+4.85 BSActMark
+4.9 BSActAim
+4.95 BSAct light
+5.12 shot kit_fists_light1
+5.31 shot kit_fists_light1b
+5.54 BSActAim
+5.59 BSAct light
+5.74 shot kit_fists_light2
+5.94 shot kit_fists_light2b
+6.17 BSActAim
+6.22 BSAct light
+6.45 shot kit_fists_light3
+6.74 shot kit_fists_light3b
+7.35 BSActExpect foe_hurt 1
+7.35 BSActExpect swings 3
+
+# ---- The heavy attack is held as long as the button is
+7.65 BSCombatClear
+7.95 BSActReset
+7.95 BSCombatSpawn cr_furrow_boar 190 0
+8.45 BSActAim
+8.6 BSActAim
+8.6 BSActMark
+8.7 BSAct draw
+10.3 BSActExpect phase draw
+10.3 BSActCheck pose PunchRightUpper
+10.3 BSActCheck charge 1
+10.3 BSActExpect foe_whole
+10.3 shot kit_fists_heavy
+10.4 BSActAim
+10.45 BSAct loose
+10.55 shot kit_fists_heavy2
+11.55 BSActExpect foe_hurt 10
+11.85 BSCombatClear
+12.15 BSActReset
+12.15 BSCombatSpawn cr_furrow_boar 190 0
+12.65 BSActAim
+12.8 BSActAim
+12.8 BSActMark
+12.9 BSAct block
+13.0 BSActMark
+13.0 BSActStruck
+13.05 BSActExpect whole
+13.45 shot kit_fists_block
+13.55 BSAct down
+
+# ---- Fists: its ten skills
+13.85 BSCombatClear
+20.45 BSWeapon 1 wp_fists
+20.65 BSActSlot 1
+21.65 BSActExpect weapon wp_fists
+21.65 BSMastery 14
+21.65 BSLearn none
+21.65 BSActSkills
+21.65 BSActExpect learned 10
+21.65 BSActExpect points 7
+21.75 BSActCheck on_key wa_haymaker
+21.75 BSActCheck on_key wa_rapid_jabs
+21.75 BSActCheck on_key wa_uppercut
+21.75 BSActCheck on_key wa_ground_slam
+21.75 BSActCheck on_key wa_rib_breaker
+21.75 BSActCheck off_key wa_flying_fist
+21.75 BSActCheck off_key wa_palm_wave
+21.75 BSActCheck off_key wa_inner_calm
+21.75 BSActCheck off_key wa_battle_trance
+21.75 BSActCheck off_key wa_turning_fist
+22.05 BSCombatClear
+22.35 BSActReset
+22.35 BSCombatSpawn cr_furrow_boar 180 0
+22.85 BSActAim
+23.0 BSActAim
+23.0 BSActMark
+23.05 BSActKey 1 wa_haymaker
+23.05 BSActCheck on_key wa_haymaker
+23.05 BSAct skill 1
+23.4 BSActExpect cooling wa_haymaker
+24.7 BSActExpect foe_hurt 1
+24.7 shot action_05_fists_1
+25.0 BSCombatClear
+25.3 BSActReset
+25.3 BSCombatSpawn cr_furrow_boar 180 0
+25.8 BSActAim
+25.95 BSActAim
+25.95 BSActMark
+26.0 BSActKey 2 wa_rapid_jabs
+26.0 BSActCheck on_key wa_rapid_jabs
+26.0 BSAct skill 2
+26.35 BSActExpect cooling wa_rapid_jabs
+28.75 BSActExpect foe_hurt 1
+29.05 BSCombatClear
+29.35 BSActReset
+29.35 BSCombatSpawn cr_furrow_boar 180 0
+29.85 BSActAim
+30.0 BSActAim
+30.0 BSActMark
+30.05 BSActKey 3 wa_uppercut
+30.05 BSActCheck on_key wa_uppercut
+30.05 BSAct skill 3
+30.4 BSActExpect cooling wa_uppercut
+31.7 BSActExpect foe_hurt 1
+32.0 BSCombatClear
+32.3 BSActReset
+32.3 BSCombatSpawn cr_furrow_boar 180 0
+32.8 BSActAim
+32.95 BSActAim
+32.95 BSActMark
+33.0 BSActKey 4 wa_ground_slam
+33.0 BSActCheck on_key wa_ground_slam
+33.0 BSAct skill 4
+33.35 BSActExpect cooling wa_ground_slam
+34.65 BSActExpect foe_hurt 1
+34.65 shot action_06_fists_4
+34.95 BSCombatClear
+35.25 BSActReset
+35.25 BSCombatSpawn cr_furrow_boar 180 0
+35.75 BSActAim
+35.9 BSActAim
+35.9 BSActMark
+35.95 BSActKey 5 wa_rib_breaker
+35.95 BSActCheck on_key wa_rib_breaker
+35.95 BSAct skill 5
+36.3 BSActExpect cooling wa_rib_breaker
+37.6 BSActExpect foe_hurt 1
+37.9 BSCombatClear
+38.2 BSActReset
+38.2 BSCombatSpawn cr_furrow_boar 450 0
+38.7 BSActAim
+38.85 BSActAim
+38.85 BSActMark
+38.9 BSActKey 1 wa_flying_fist
+38.9 BSActCheck on_key wa_flying_fist
+38.9 BSAct skill 1
+39.25 BSActExpect cooling wa_flying_fist
+40.55 BSActExpect foe_hurt 1
+40.85 BSCombatClear
+41.15 BSActReset
+41.15 BSCombatSpawn cr_furrow_boar 1200 0
+41.65 BSActAim
+41.8 BSActAim
+41.8 BSActMark
+41.85 BSActKey 2 wa_palm_wave
+41.85 BSActCheck on_key wa_palm_wave
+41.85 BSAct skill 2
+42.2 BSActExpect cooling wa_palm_wave
+43.5 BSActExpect foe_hurt 1
+43.5 shot action_07_fists_7
+43.8 BSCombatClear
+44.1 BSActReset
+44.1 BSCombatSpawn cr_furrow_boar 200 0
+44.6 BSActAim
+44.75 BSActAim
+44.75 BSActMark
+44.8 BSActKey 3 wa_inner_calm
+44.8 BSActCheck on_key wa_inner_calm
+44.8 BSAct skill 3
+45.15 BSActExpect cooling wa_inner_calm
+46.75 BSCombatClear
+47.05 BSActReset
+47.05 BSCombatSpawn cr_furrow_boar 200 0
+47.55 BSActAim
+47.7 BSActAim
+47.7 BSActMark
+47.75 BSActKey 4 wa_battle_trance
+47.75 BSActCheck on_key wa_battle_trance
+47.75 BSAct skill 4
+48.1 BSActExpect cooling wa_battle_trance
+49.7 BSCombatClear
+50.0 BSActReset
+50.0 BSCombatSpawn cr_furrow_boar 180 0
+50.5 BSActAim
+50.65 BSActAim
+50.65 BSActMark
+50.7 BSActKey 5 wa_turning_fist
+50.7 BSActCheck on_key wa_turning_fist
+50.7 BSAct skill 5
+51.05 BSActExpect cooling wa_turning_fist
+52.35 BSActExpect foe_hurt 1
+
+# ---- Put away, and its tree
+52.65 BSCombatClear
+52.95 BSActReset
+52.95 BSActSlot 0
+54.15 BSLook 40 -8
+54.55 shot kit_fists_away
+54.75 BSActSlot 1
+55.75 BSUIWindow skills
+56.55 shot kit_fists_tree
+57.05 quit

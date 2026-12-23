@@ -69,6 +69,9 @@ public:
 	/** True while a draw or a stow moves his gear (a person ticks until it is done). */
 	bool IsGearInMotion() const { return GearPlaceLeft >= 0.f || GearCarries.Num() > 0; }
 
+	/** Where a piece of his gear lies at rest on its socket; false while something moves it (a draw, a fall), or when it is not his. */
+	bool FindGearHome(UStaticMeshComponent* Piece, FTransform& OutHome);
+
 	/** The turn's rate set to rest (a person that stops ticking stands with no turn left in its pose). */
 	void ResetTurnRate() { TurnRate = 0.f; }
 
@@ -106,6 +109,8 @@ public:
 	 *  this field of view, all eased. ClearCameraStretch gives the usual view back. */
 	virtual void SetCameraStretch(float DistanceScale, float PivotRise, float FieldOfView) override;
 	virtual void ClearCameraStretch() override { SetCameraStretch(1.f, 0.f, 0.f); }
+	virtual void SetShoulderCamera(const FVector& BehindRightUp, float View) override { Shoulder = BehindRightUp; ShoulderView = View; }
+	virtual bool IsOffHisFeet() const override;
 
 	/** A point the head should look at (a greeting, a talk), for the animation. The body does not turn by it. */
 	virtual void SetLookAt(const FVector& WorldPoint) override { LookAtPoint = WorldPoint; bHasLookAt = true; }
@@ -146,6 +151,7 @@ public:
 
 	UFUNCTION(BlueprintPure, Category = "Hero|Gear")
 	virtual bool AreWeaponsDrawn() const override { return bWeaponsDrawn; }
+	virtual void KeepWeaponsOut(bool bKeep) override { bKeepWeaponsOut = bKeep; }
 
 	/** Carry the gear row of this id (+ClassGear= in the game settings) instead of the class's own. None: the class's again. */
 	UFUNCTION(BlueprintCallable, Category = "Hero|Gear")
@@ -430,6 +436,7 @@ private:
 	TSharedPtr<struct FBSClassGear> GearPieces;
 	FName GearIdInUse;
 	bool bWeaponsDrawn = false;
+	bool bKeepWeaponsOut = false;
 
 	/** A draw or a stow plays: seconds until the pieces change socket (the clip's switch time). Below 0: nothing waits. */
 	float GearPlaceLeft = -1.f;
@@ -513,6 +520,7 @@ private:
 		FVector BaseSize = FVector::OneVector; // scale before fitting the lower rim, part of the cache key
 		FVector Size = FVector::OneVector;     // final scale at this socket
 		bool bMeasured = false;               // Over is the complete rest transform, There the run delta
+		FQuat Turn = FQuat::Identity;          // its own turn there (FBSWeaponLook::StowedTurn)
 		float HipTurn = 0.f;   // a stowed dagger shows part of its broad side
 		float Roll = 0.f;     // a shield's own turn about its face in the hand (FBSWeaponLook::DrawnRoll), degrees
 		bool bRightHand = false;   // the main hand's piece in his right hand (Gear_HandR): it turns in the grip while he is dead (GearFallGrip)
@@ -558,6 +566,9 @@ private:
 	float CameraStretchScale = 1.f;
 	float CameraStretchRise = 0.f;
 	float CameraStretchFieldOfView = 0.f;
+	/** The action combat's shoulder camera (SetShoulderCamera); a view of 0: off. */
+	FVector Shoulder = FVector::ZeroVector;
+	float ShoulderView = 0.f;
 	float OwnFieldOfView = 80.f;
 	bool bSteeredByFacing = false;
 	bool bSeatLocked = false;

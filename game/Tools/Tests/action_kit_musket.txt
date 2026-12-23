@@ -1,0 +1,199 @@
+# World Reborn Online, the Musket of the action combat: how it is held, its light and heavy attacks and its ten skills.
+# Written by Tools/Action/make_action_test.py. Nothing uses the real mouse.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_kit_musket.txt -TimeoutSeconds 180
+1.0 BSCombatLog 1
+1.0 BSAction 1
+1.2 BSTeleport -3000 -3000 100 180
+1.2 BSLook 215 -8
+1.4 BSCombatLevel 8
+1.4 BSBody human m cl_knight
+2.2 BSWeapon 1 wp_musket
+2.4 BSActSlot 1
+3.6 BSActExpect weapon wp_musket
+3.6 BSActExpect class cl_musketeer
+3.6 shot kit_musket_held
+
+# ---- Light attacks, a row of them
+3.9 BSCombatClear
+4.2 BSActReset
+4.2 BSCombatSpawn cr_furrow_boar 1200 0
+4.7 BSActAim
+4.85 BSActAim
+4.85 BSActMark
+4.9 BSActAim
+4.95 BSAct light
+5.01 shot kit_musket_light1
+5.75 shot kit_musket_light1b
+6.52 BSAct light
+6.58 shot kit_musket_light2
+7.32 shot kit_musket_light2b
+8.1 BSAct light
+8.16 shot kit_musket_light3
+8.9 shot kit_musket_light3b
+9.88 BSActExpect foe_hurt 1
+9.88 BSActExpect swings 3
+
+# ---- The heavy attack is held as long as the button is
+10.18 BSCombatClear
+10.48 BSActReset
+10.48 BSCombatSpawn cr_furrow_boar 1200 0
+10.98 BSActAim
+11.13 BSActAim
+11.13 BSActMark
+11.23 BSAct draw
+12.83 BSActExpect phase draw
+12.83 BSActCheck pose MusketAimUpper
+12.83 BSActCheck charge 1
+12.83 BSActExpect foe_whole
+12.83 shot kit_musket_heavy
+12.93 BSActAim
+12.98 BSAct loose
+13.08 shot kit_musket_heavy2
+14.08 BSActExpect foe_hurt 10
+14.88 BSAct aim
+15.28 BSActCheck pose MusketAimUpper
+15.28 shot kit_musket_aim
+15.48 BSAct down
+
+# ---- Musket: its ten skills
+15.78 BSCombatClear
+22.38 BSWeapon 1 wp_musket
+22.58 BSActSlot 1
+23.58 BSActExpect weapon wp_musket
+23.58 BSMastery 14
+23.58 BSLearn none
+23.58 BSActSkills
+23.58 BSActExpect learned 10
+23.58 BSActExpect points 7
+23.68 BSActCheck on_key wa_power_shot
+23.68 BSActCheck on_key wa_crippling_ball
+23.68 BSActCheck on_key wa_piercing_round
+23.68 BSActCheck on_key wa_stunning_shot
+23.68 BSActCheck on_key wa_steady_aim
+23.68 BSActCheck off_key wa_buckshot
+23.68 BSActCheck off_key wa_powder_bomb
+23.68 BSActCheck off_key wa_powder_flash
+23.68 BSActCheck off_key wa_butt_stroke
+23.68 BSActCheck off_key wa_fall_back
+23.98 BSCombatClear
+24.28 BSActReset
+24.28 BSCombatSpawn cr_furrow_boar 1200 0
+24.78 BSActAim
+24.93 BSActAim
+24.93 BSActMark
+24.98 BSActKey 1 wa_power_shot
+24.98 BSActCheck on_key wa_power_shot
+24.98 BSAct skill 1
+25.33 BSActExpect cooling wa_power_shot
+26.63 BSActExpect foe_hurt 1
+26.63 shot action_05_musket_1
+26.93 BSCombatClear
+27.23 BSActReset
+27.23 BSCombatSpawn cr_furrow_boar 1200 0
+27.73 BSActAim
+27.88 BSActAim
+27.88 BSActMark
+27.93 BSActKey 2 wa_crippling_ball
+27.93 BSActCheck on_key wa_crippling_ball
+27.93 BSAct skill 2
+28.28 BSActExpect cooling wa_crippling_ball
+29.58 BSActExpect foe_hurt 1
+29.88 BSCombatClear
+30.18 BSActReset
+30.18 BSCombatSpawn cr_furrow_boar 500 0
+30.68 BSActAim
+30.83 BSActAim
+30.83 BSActMark
+30.88 BSActKey 3 wa_piercing_round
+30.88 BSActCheck on_key wa_piercing_round
+30.88 BSAct skill 3
+31.23 BSActExpect cooling wa_piercing_round
+32.53 BSActExpect foe_hurt 1
+32.83 BSCombatClear
+33.13 BSActReset
+33.13 BSCombatSpawn cr_furrow_boar 1200 0
+33.63 BSActAim
+33.78 BSActAim
+33.78 BSActMark
+33.83 BSActKey 4 wa_stunning_shot
+33.83 BSActCheck on_key wa_stunning_shot
+33.83 BSAct skill 4
+34.18 BSActExpect cooling wa_stunning_shot
+35.48 BSActExpect foe_hurt 1
+35.48 shot action_06_musket_4
+35.78 BSCombatClear
+36.08 BSActReset
+36.08 BSCombatSpawn cr_furrow_boar 200 0
+36.58 BSActAim
+36.73 BSActAim
+36.73 BSActMark
+36.78 BSActKey 5 wa_steady_aim
+36.78 BSActCheck on_key wa_steady_aim
+36.78 BSAct skill 5
+37.13 BSActExpect cooling wa_steady_aim
+38.73 BSCombatClear
+39.03 BSActReset
+39.03 BSCombatSpawn cr_furrow_boar 700 0
+39.53 BSActAim
+39.68 BSActAim
+39.68 BSActMark
+39.73 BSActKey 1 wa_buckshot
+39.73 BSActCheck on_key wa_buckshot
+39.73 BSAct skill 1
+40.08 BSActExpect cooling wa_buckshot
+41.38 BSActExpect foe_hurt 1
+41.68 BSCombatClear
+41.98 BSActReset
+41.98 BSCombatSpawn cr_furrow_boar 900 0
+42.48 BSActAim
+42.63 BSActAim
+42.63 BSActMark
+42.68 BSActKey 2 wa_powder_bomb
+42.68 BSActCheck on_key wa_powder_bomb
+42.68 BSAct skill 2
+43.03 BSActExpect cooling wa_powder_bomb
+44.33 BSActExpect foe_hurt 1
+44.33 shot action_07_musket_7
+44.63 BSCombatClear
+44.93 BSActReset
+44.93 BSCombatSpawn cr_furrow_boar 900 0
+45.43 BSActAim
+45.58 BSActAim
+45.58 BSActMark
+45.63 BSActKey 3 wa_powder_flash
+45.63 BSActCheck on_key wa_powder_flash
+45.63 BSAct skill 3
+45.98 BSActExpect cooling wa_powder_flash
+48.38 BSActExpect foe_hurt 1
+48.68 BSCombatClear
+48.98 BSActReset
+48.98 BSCombatSpawn cr_furrow_boar 180 0
+49.48 BSActAim
+49.63 BSActAim
+49.63 BSActMark
+49.68 BSActKey 4 wa_butt_stroke
+49.68 BSActCheck on_key wa_butt_stroke
+49.68 BSAct skill 4
+50.03 BSActExpect cooling wa_butt_stroke
+51.33 BSActExpect foe_hurt 1
+51.63 BSCombatClear
+51.93 BSActReset
+51.93 BSCombatSpawn cr_furrow_boar 200 0
+52.43 BSActAim
+52.58 BSActAim
+52.58 BSActMark
+52.63 BSActKey 5 wa_fall_back
+52.63 BSActCheck on_key wa_fall_back
+52.63 BSAct skill 5
+52.98 BSActExpect cooling wa_fall_back
+
+# ---- Put away, and its tree
+54.58 BSCombatClear
+54.88 BSActReset
+54.88 BSActSlot 0
+56.08 BSLook 40 -8
+56.48 shot kit_musket_away
+56.68 BSActSlot 1
+57.68 BSUIWindow skills
+58.48 shot kit_musket_tree
+58.98 quit

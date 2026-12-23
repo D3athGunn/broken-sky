@@ -20,6 +20,10 @@ struct FBSPendingHit
 	float Delay = 0.f;
 	/** Above 0: when the delay is over the hit leaves as a projectile at this speed instead of landing. */
 	float ProjectileSpeed = 0.f;
+	/** The action combat (EBSActBlow: light, heavy, a skill), and whether it met the head or the back. */
+	uint8 ActionBlow = 2;
+	bool bHead = false;
+	bool bBack = false;
 };
 
 /** Someone did this unit harm or tried to: a blow, a root, a slow. For the unit's own brain; the interface has OnDamageTaken. */
@@ -666,6 +670,12 @@ public:
 	void Restore(float Amount);
 
 	void ApplyStun(float Seconds, FName SkillId = NAME_None);
+	/** For so long no blow stuns him (the action combat's grit). */
+	void GiveGrit(float Seconds) { GritLeft = FMath::Max(GritLeft, Seconds); }
+	bool HasGrit() const { return GritLeft > 0.f; }
+	/** Holds on one hero wear off: each within HoldMemory seconds of the last is half as long as the one before, and after the
+	 *  third none takes for HoldFree seconds. How much of its time the next has; it counts as taken. */
+	float TakeHoldShare();
 
 	/** Mark that the unit fought just now (a creature that notices someone is in combat before the first blow). */
 	void TouchCombat();
@@ -721,6 +731,26 @@ public:
 
 	UPROPERTY(BlueprintAssignable, Category = "Combat")
 	FBSCombatStateChanged OnCombatStateChanged;
+
+	// ---- The action combat (Source/BrokenSky/Action): the player's blows are aimed there and land here.
+
+	/** Another weapon in his hands: its skills, and no more: his health keeps its share and his waits run on. */
+	void ChangeWeaponClass(FName NewClass);
+	/** What he has learned has changed. */
+	void RefreshForAction();
+	/** One blow of this skill lands now, for Factor of its strength. */
+	void StrikeForAction(UBSCombatComponent* Struck, const FBSSkillSpec& Skill, float Factor, uint8 Blow, bool bHead);
+	/** The skill's own work (a guard, a ring, a circle on the ground, a heal, a leap), with nothing asked. */
+	void ReleaseForAction(const FBSSkillSpec& Skill, UBSCombatComponent* At, const FBSSkillAim& Aim);
+	void StopDashForAction() { if (bDashing) { EndDash(); } }
+	/** A clip at a rate; none lets go of what plays. */
+	void PlayForAction(FName Clip, float Rate);
+	/** His weapons stay in his hands for so long. */
+	void HoldReady(float Seconds) { GlobalCooldownLeft = FMath::Max(GlobalCooldownLeft, Seconds); }
+	void StartCooldown(FName SkillId, float Seconds);
+	void RemoveCooldown(FName SkillId) { Cooldowns.Remove(SkillId); }
+	float GetOwnCooldownTotal(FName SkillId) const { const FVector2D* Own = Cooldowns.Find(SkillId); return Own ? static_cast<float>(Own->Y) : 0.f; }
+	void CutCooldowns(float Seconds);
 
 	FBSCombatProvoked OnProvoked;
 	/** A skill's hold reached this unit (a stun, a root or a slow), by whom, which skill, and whether it took or was refused: a hold that does no damage has no blow to tell it (skills-001, the trees test). */
@@ -796,6 +826,10 @@ private:
 	float MarkLeft = 0.f;
 	float MarkMultiplier = 1.f;
 	float HoldGuardLeft = 0.f;
+	float GritLeft = 0.f;
+	int32 HoldCount = 0;
+	double HoldLast = -1000.0;
+	double HoldFreeUntil = -1000.0;
 	/** The heal of a ward that broke (Last Glow), given after the blow that broke it, and only to the living. */
 	void HealOfBrokenWard(float Heal, UBSCombatComponent* Healer, FName SkillId);
 	/** A shell that heals its wearer when it ends (Last Glow): how much, and from whom. */

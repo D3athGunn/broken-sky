@@ -1,0 +1,96 @@
+# Every light blow, the heavy and every skill at the moment it lands, from his front. Written by D:/Kimodo/design/film_test.py.
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_twin_blades
+7.40 BSActSlot 1
+8.90 BSMastery 14
+8.90 BSActSkills
+8.90 BSActReset
+8.90 BSActView 35 330 30 45
+9.30 shot film_twin_blades_00stand
+9.40 BSActReset
+9.75 BSAct light
+9.97 shot film_twin_blades_0light1
+10.28 BSAct light
+10.48 shot film_twin_blades_0light2
+10.79 BSAct light
+11.17 shot film_twin_blades_0light3
+12.72 BSAct draw
+14.02 shot film_twin_blades_0heavy_a
+14.02 BSAct loose
+14.16 shot film_twin_blades_0heavy_b
+15.21 BSActKey 1 sk_low_cut
+15.31 BSActReset
+15.31 BSTeleport -3000 -3000 100 180
+15.31 BSLook 220 -5
+15.66 BSAct skill 1
+15.77 shot film_twin_blades_01low_cut_a
+15.91 shot film_twin_blades_01low_cut_b
+16.81 BSActKey 2 sk_six_cuts
+16.91 BSActReset
+16.91 BSTeleport -3000 -3000 100 180
+16.91 BSLook 220 -5
+17.26 BSAct skill 2
+17.38 shot film_twin_blades_02six_cuts_a
+17.53 shot film_twin_blades_02six_cuts_b
+19.36 BSActKey 3 sk_turning_blades
+19.46 BSActReset
+19.46 BSTeleport -3000 -3000 100 180
+19.46 BSLook 220 -5
+19.81 BSAct skill 3
+19.94 shot film_twin_blades_03turning_blades_a
+20.09 shot film_twin_blades_03turning_blades_b
+20.99 BSActKey 4 wa_cross_cut
+21.09 BSActReset
+21.09 BSTeleport -3000 -3000 100 180
+21.09 BSLook 220 -5
+21.44 BSAct skill 4
+21.53 shot film_twin_blades_04cross_cut_a
+21.64 shot film_twin_blades_04cross_cut_b
+22.64 BSActKey 5 wa_whirlwind
+22.74 BSActReset
+22.74 BSTeleport -3000 -3000 100 180
+22.74 BSLook 220 -5
+23.09 BSAct skill 5
+23.24 shot film_twin_blades_05whirlwind_a
+23.42 shot film_twin_blades_05whirlwind_b
+24.32 BSActKey 1 sk_slip_step
+24.42 BSActReset
+24.42 BSTeleport -3000 -3000 100 180
+24.42 BSLook 220 -5
+24.77 BSAct skill 1
+24.82 shot film_twin_blades_06slip_step_a
+24.88 shot film_twin_blades_06slip_step_b
+25.78 BSActKey 2 sk_thrown_pair
+25.88 BSActReset
+25.88 BSTeleport -3000 -3000 100 180
+25.88 BSLook 220 -5
+26.23 BSAct skill 2
+26.34 shot film_twin_blades_07thrown_pair_a
+26.48 shot film_twin_blades_07thrown_pair_b
+27.38 BSActKey 3 wa_knife_fan
+27.48 BSActReset
+27.48 BSTeleport -3000 -3000 100 180
+27.48 BSLook 220 -5
+27.83 BSAct skill 3
+27.95 shot film_twin_blades_08knife_fan_a
+28.09 shot film_twin_blades_08knife_fan_b
+28.99 BSActKey 4 wa_fade
+29.09 BSActReset
+29.09 BSTeleport -3000 -3000 100 180
+29.09 BSLook 220 -5
+29.44 BSAct skill 4
+29.55 shot film_twin_blades_09fade_a
+29.69 shot film_twin_blades_09fade_b
+30.59 BSActKey 5 wa_crippling_throw
+30.69 BSActReset
+30.69 BSTeleport -3000 -3000 100 180
+30.69 BSLook 220 -5
+31.04 BSAct skill 5
+31.16 shot film_twin_blades_10crippling_throw_a
+31.30 shot film_twin_blades_10crippling_throw_b
+32.45 quit

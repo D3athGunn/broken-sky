@@ -1,4 +1,5 @@
 #include "BSHeroCharacter.h"
+#include "BSActionSubsystem.h"
 #include "BSCameraBoom.h"
 #include "Engine/SkeletalMeshSocket.h"
 #include "BrokenSky.h"
@@ -599,9 +600,14 @@ void ABSHeroCharacter::TickGear(float DeltaSeconds)
 	{
 		return;
 	}
-	const bool bFighting = Combat->IsInCombat() || Combat->IsCasting() || Combat->GetGlobalCooldownLeft() > 0.f;
-	if (bFighting)
+	const UBSActionSubsystem* Action = UBSActionSubsystem::Get(this);
+	const bool bFighting = Combat->IsInCombat() || Combat->IsCasting() || Combat->GetGlobalCooldownLeft() > 0.f || (Action && Action->IsWeaponBusy(Combat));
+	// A weapon that is carried in both hands stays there on foot; a seat, a dance or his hands' own work puts it away.
+	const UAnimInstance* Clips = GetMesh()->GetAnimInstance();
+	const bool bKeeps = bKeepWeaponsOut && !IsOffHisFeet() && Clips && !Clips->IsAnyMontagePlaying();
+	if (bFighting || bKeeps)
 	{
+		bFightDrew &= bWeaponsDrawn || !bKeeps;
 		SheatheLeft = SheatheDelay;
 		if (!bFightDrew)
 		{
@@ -1122,6 +1128,7 @@ const ABSHeroCharacter::FGearRunFit& ABSHeroCharacter::GearRunFitOf(UStaticMeshC
 	// key, so a piece made again with the same mesh and another shift is placed again.
 	FVector Own = FVector::ZeroVector;
 	FVector Ride = FVector::ZeroVector;
+	FQuat StowTurn = FQuat::Identity;
 	FVector Size = FVector::OneVector;
 	float HipTurn = 0.f;
 	float Roll = 0.f;
@@ -1159,6 +1166,7 @@ const ABSHeroCharacter::FGearRunFit& ABSHeroCharacter::GearRunFitOf(UStaticMeshC
 		{
 			// The saddle's shift is the item's own, whoever made the piece (the bag's pieces carry their shift already).
 			Ride = Item ? Item->StowedRideOffset : FVector::ZeroVector;
+			StowTurn = Item ? Item->StowedTurn.Quaternion() : FQuat::Identity;
 			// Smaller put away (armour-swap-001: the tallest shield clear of the raised heel); in the hand its own size.
 			Size *= (Item && Item->StowedScale > 0.f) ? Item->StowedScale : 1.f;
 		}
@@ -1167,6 +1175,7 @@ const ABSHeroCharacter::FGearRunFit& ABSHeroCharacter::GearRunFitOf(UStaticMeshC
 			// A tall shield stands upright in the hand (shields-001): the forearm socket lays the forearm straight across
 			// the shield, which tipped a kite or the eagle half over; turned about its face, the arm crosses its back aslant.
 			Roll = Item && Item->bOffHand ? Item->DrawnRoll : 0.f;
+			StowTurn = Item ? Item->DrawnTurn.Quaternion() : FQuat::Identity;
 		}
 	}
 	// The hero's main-hand weapon, for another piece, while it is put away on the back: the archer's quiver lies on the
@@ -1175,7 +1184,7 @@ const ABSHeroCharacter::FGearRunFit& ABSHeroCharacter::GearRunFitOf(UStaticMeshC
 	const UObject* With = bBowOnBack ? GearMainHand->GetStaticMesh() : nullptr;
 	const int32 CarryStamp = FBSBackCarry::Stamp();
 	if (Fit->bKnown && Fit->Piece.Get() == Piece && Fit->Stow == Stow && Fit->Body.Get() == BodyMesh && Fit->bCloak == bCloak
-		&& Fit->Jacket == Jacket && Fit->Mesh.Get() == PieceMesh && Fit->Own.Equals(Own) && Fit->Ride.Equals(Ride) && Fit->Roll == Roll && Fit->BaseSize == Size
+		&& Fit->Jacket == Jacket && Fit->Mesh.Get() == PieceMesh && Fit->Own.Equals(Own) && Fit->Ride.Equals(Ride) && Fit->Turn.Equals(StowTurn) && Fit->Roll == Roll && Fit->BaseSize == Size
 		&& Fit->HipTurn == HipTurn && Fit->With.Get() == With && Fit->CarryStamp == CarryStamp)
 	{
 		return *Fit;
@@ -1197,6 +1206,7 @@ const ABSHeroCharacter::FGearRunFit& ABSHeroCharacter::GearRunFitOf(UStaticMeshC
 	Fit->Mesh = const_cast<UObject*>(PieceMesh);
 	Fit->Own = Own;
 	Fit->Ride = Ride;
+	Fit->Turn = StowTurn;
 	Fit->BaseSize = Size;
 	Fit->Size = Size;
 	Fit->bMeasured = false;
@@ -1270,6 +1280,18 @@ void ABSHeroCharacter::SizeGear(UStaticMeshComponent* Piece, const FVector& Size
 	}
 }
 
+bool ABSHeroCharacter::FindGearHome(UStaticMeshComponent* Piece, FTransform& OutHome)
+{
+	const int32 Slot = GearSlotOf(Piece);
+	if (!Piece || Slot < 0 || !Piece->GetStaticMesh() || (Slot < 2 && (GearDrops[Slot].bDown || GearDrops[Slot].PickLeft >= 0.f))
+		|| GearCarries.ContainsByPredicate([Piece](const FGearCarry& Carry) { return Carry.Piece.Get() == Piece; }))
+	{
+		return false;
+	}
+	OutHome = GearRunPlace(GearRunFitOf(Piece));
+	return true;
+}
+
 FTransform ABSHeroCharacter::GearRunPlace(const FGearRunFit& Fit, bool bFallTurn) const
 {
 	FTransform Place = FTransform::Identity;   // the socket itself: a stowed piece is snapped to it (PlaceGear), its fit is the socket
@@ -1309,7 +1331,7 @@ FTransform ABSHeroCharacter::GearRunPlace(const FGearRunFit& Fit, bool bFallTurn
 	// In the saddle a piece may sit elsewhere on the back too (polish-002: the Eaglewall's foot cleared off the cantle).
 	const FVector Own = Fit.Own + Fit.Ride * GearRideApplied;
 	// Over a worn cloak on one of the modular bodies: on the cloth (Fit.Carry, armour-light-002 C2), in the piece's own axes.
-	const FTransform Seated = Fit.Carry * (Own.IsNearlyZero() ? Place : FTransform(Own) * Place);
+	const FTransform Seated = FTransform(Fit.Turn) * Fit.Carry * (Own.IsNearlyZero() ? Place : FTransform(Own) * Place);
 	return Fit.HipTurn == 0.f ? Seated : FTransform(FQuat(FVector::ZAxisVector, FMath::DegreesToRadians(Fit.HipTurn))) * Seated;
 }
 
@@ -1762,16 +1784,28 @@ void ABSHeroCharacter::Tick(float DeltaSeconds)
 		return;
 	}
 	const float BoomScale = CameraDistanceScale * CameraStretchScale;
-	const float Distance = FMath::Clamp(WantedCameraDistance * BoomScale, MinCameraDistance, MaxCameraDistance * BoomScale);
+	// Over his shoulder in the action combat; on a mount, a wing or in the water the usual view is back.
+	const bool bShoulder = ShoulderView > 0.f && !IsOffHisFeet();
+	const float Distance = bShoulder ? static_cast<float>(Shoulder.X) : FMath::Clamp(WantedCameraDistance * BoomScale, MinCameraDistance, MaxCameraDistance * BoomScale);
 	CameraBoom->TargetArmLength = FMath::FInterpTo(CameraBoom->TargetArmLength, Distance, DeltaSeconds, ZoomSmoothing);
+	const FVector WantedSide = bShoulder ? FVector(0.0, Shoulder.Y, Shoulder.Z) : FVector::ZeroVector;
+	if (!CameraBoom->SocketOffset.Equals(WantedSide, 0.05))
+	{
+		CameraBoom->SocketOffset = FMath::VInterpTo(CameraBoom->SocketOffset, WantedSide, DeltaSeconds, 9.f);
+	}
 	FVector Pivot = CameraBoom->GetRelativeLocation();
 	Pivot.Z = FMath::FInterpTo(Pivot.Z, WantedPivotHeight + CameraStretchRise, DeltaSeconds, 6.f);
 	CameraBoom->SetRelativeLocation(Pivot);
-	const float WantedFieldOfView = CameraStretchFieldOfView > 0.f ? CameraStretchFieldOfView : OwnFieldOfView;
+	const float WantedFieldOfView = CameraStretchFieldOfView > 0.f ? CameraStretchFieldOfView : bShoulder ? ShoulderView : OwnFieldOfView;
 	if (!FMath::IsNearlyEqual(FollowCamera->FieldOfView, WantedFieldOfView, 0.01f))
 	{
-		FollowCamera->SetFieldOfView(FMath::FInterpTo(FollowCamera->FieldOfView, WantedFieldOfView, DeltaSeconds, 3.f));
+		FollowCamera->SetFieldOfView(FMath::FInterpTo(FollowCamera->FieldOfView, WantedFieldOfView, DeltaSeconds, bShoulder ? 9.f : 3.f));
 	}
+}
+
+bool ABSHeroCharacter::IsOffHisFeet() const
+{
+	return MountComponent->HasMount() || GlideComponent->IsGliding() || SwimComponent->IsSwimming();
 }
 
 float ABSHeroCharacter::GetTopSpeed() const

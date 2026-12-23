@@ -1,0 +1,96 @@
+# Every light blow, the heavy and every skill at the moment it lands, from his front. Written by D:/Kimodo/design/film_test.py.
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_sword_shield
+7.40 BSActSlot 1
+8.90 BSMastery 14
+8.90 BSActSkills
+8.90 BSActReset
+8.90 BSActView 35 330 30 45
+9.30 shot film_sword_shield_00stand
+9.40 BSActReset
+9.75 BSAct light
+10.02 shot film_sword_shield_0light1
+10.40 BSAct light
+10.67 shot film_sword_shield_0light2
+11.05 BSAct light
+11.43 shot film_sword_shield_0light3
+13.04 BSAct draw
+14.34 shot film_sword_shield_0heavy_a
+14.34 BSAct loose
+14.54 shot film_sword_shield_0heavy_b
+15.59 BSActKey 1 sk_stand_fast
+15.69 BSActReset
+15.69 BSTeleport -3000 -3000 100 180
+15.69 BSLook 220 -5
+16.04 BSAct skill 1
+16.15 shot film_sword_shield_01stand_fast_a
+16.29 shot film_sword_shield_01stand_fast_b
+17.19 BSActKey 2 sk_shield_rush
+17.29 BSActReset
+17.29 BSTeleport -3000 -3000 100 180
+17.29 BSLook 220 -5
+17.64 BSAct skill 2
+17.74 shot film_sword_shield_02shield_rush_a
+17.86 shot film_sword_shield_02shield_rush_b
+18.94 BSActKey 3 sk_shield_toll
+19.04 BSActReset
+19.04 BSTeleport -3000 -3000 100 180
+19.04 BSLook 220 -5
+19.39 BSAct skill 3
+19.57 shot film_sword_shield_03shield_toll_a
+19.78 shot film_sword_shield_03shield_toll_b
+20.69 BSActKey 4 wa_shield_slam
+20.79 BSActReset
+20.79 BSTeleport -3000 -3000 100 180
+20.79 BSLook 220 -5
+21.14 BSAct skill 4
+21.25 shot film_sword_shield_04shield_slam_a
+21.39 shot film_sword_shield_04shield_slam_b
+22.29 BSActKey 5 wa_iron_oath
+22.39 BSActReset
+22.39 BSTeleport -3000 -3000 100 180
+22.39 BSLook 220 -5
+22.74 BSAct skill 5
+22.85 shot film_sword_shield_05iron_oath_a
+22.99 shot film_sword_shield_05iron_oath_b
+23.89 BSActKey 1 sk_ringing_blow
+23.99 BSActReset
+23.99 BSTeleport -3000 -3000 100 180
+23.99 BSLook 220 -5
+24.34 BSAct skill 1
+24.61 shot film_sword_shield_06ringing_blow_a
+24.95 shot film_sword_shield_06ringing_blow_b
+25.85 BSActKey 2 sk_wide_sweep
+25.95 BSActReset
+25.95 BSTeleport -3000 -3000 100 180
+25.95 BSLook 220 -5
+26.30 BSAct skill 2
+26.48 shot film_sword_shield_07wide_sweep_a
+26.69 shot film_sword_shield_07wide_sweep_b
+27.60 BSActKey 3 wa_lunging_cut
+27.70 BSActReset
+27.70 BSTeleport -3000 -3000 100 180
+27.70 BSLook 220 -5
+28.05 BSAct skill 3
+28.15 shot film_sword_shield_08lunging_cut_a
+28.27 shot film_sword_shield_08lunging_cut_b
+29.40 BSActKey 4 wa_judgement
+29.50 BSActReset
+29.50 BSTeleport -3000 -3000 100 180
+29.50 BSLook 220 -5
+29.85 BSAct skill 4
+30.15 shot film_sword_shield_09judgement_a
+30.51 shot film_sword_shield_09judgement_b
+31.50 BSActKey 5 wa_blade_storm
+31.60 BSActReset
+31.60 BSTeleport -3000 -3000 100 180
+31.60 BSLook 220 -5
+31.95 BSAct skill 5
+32.09 shot film_sword_shield_10blade_storm_a
+32.26 shot film_sword_shield_10blade_storm_b
+34.06 quit

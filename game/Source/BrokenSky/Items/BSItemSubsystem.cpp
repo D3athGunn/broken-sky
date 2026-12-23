@@ -1,4 +1,5 @@
 #include "BSItemSubsystem.h"
+#include "BSActionSubsystem.h"
 #include "BSCombatComponent.h"
 #include "BSCombatSettings.h"
 #include "BSCombatSubsystem.h"
@@ -962,7 +963,8 @@ EBSItemResult UBSItemSubsystem::GetTrainerOffersFor(const UBSCombatComponent* Un
 	{
 		return EBSItemResult::NotATrainer;
 	}
-	if (*Teaches != Unit->GetClassId())
+	// (In the action combat nobody is of a class: his weapons' trees teach him.)
+	if (*Teaches != Unit->GetClassId() || UBSActionSubsystem::For(Unit))
 	{
 		return EBSItemResult::OtherClass;
 	}

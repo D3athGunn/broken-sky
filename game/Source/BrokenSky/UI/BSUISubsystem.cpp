@@ -1,4 +1,5 @@
 #include "BSUISubsystem.h"
+#include "BSActionSubsystem.h"
 #include "BSBodyStance.h"
 #include "BSUIIcons.h"
 #include "BSUICost.h"
@@ -738,7 +739,7 @@ bool UBSUISubsystem::ReadUnit(const AActor* Unit, FBSUIUnitState& OutState) cons
 		OutState.bValid = true;
 		OutState.Name = Identity.Name;
 		OutState.Level = Identity.Level;
-		OutState.ClassName = ClassDisplayName(Identity.ClassId);
+		OutState.ClassName = HeroWord(Identity.ClassId, Combat ? Combat->IsPlayer() : false);
 		OutState.Portrait = PortraitFor(Identity.RaceId, Identity.bFemale);
 		OutState.Relation = EBSUnitRelation::Player;
 		if (const UBSAIPlayerSubsystem* AI = BoundAI.Get())
@@ -809,6 +810,12 @@ bool UBSUISubsystem::ReadUnit(const AActor* Unit, FBSUIUnitState& OutState) cons
 		}
 	}
 	return false;
+}
+
+FString UBSUISubsystem::HeroWord(FName ClassId, bool bPlayer) const
+{
+	const FString Weapon = bPlayer ? UBSActionSubsystem::WeaponWord(this, ClassId) : FString();
+	return Weapon.IsEmpty() ? ClassDisplayName(ClassId) : Weapon;
 }
 
 FString UBSUISubsystem::ClassDisplayName(FName ClassId) const
@@ -2472,6 +2479,10 @@ void UBSUISubsystem::OnKeyEscape()
 	// A window first: Escape closes the one on top and does nothing else (while one is open this key is the
 	// interface's alone, see UpdateEscapeKey).
 	if (CloseTopWindow())
+	{
+		return;
+	}
+	if (UBSActionSubsystem* Action = UBSActionSubsystem::Get(this); Action && Action->CancelPlace())
 	{
 		return;
 	}

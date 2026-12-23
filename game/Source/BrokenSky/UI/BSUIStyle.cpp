@@ -713,6 +713,22 @@ void FBSUIStyle::LoadLayout(const FString& Path)
 		GroupAsk.Size = FVector2f(440.f, 230.f);
 		Groups.Add(GroupAskName, MoveTemp(GroupAsk));
 	}
+	// The action combat's three groups; the sheet has none.
+	auto AddGroup = [this](const TCHAR* Name, const FVector2f& Anchor, const FVector2f& Offset, const FVector2f& Size)
+	{
+		if (!Groups.Contains(FName(Name)))
+		{
+			FBSUIGroup Made;
+			Made.bValid = true;
+			Made.Anchor = Anchor;
+			Made.Offset = Offset;
+			Made.Size = Size;
+			Groups.Add(FName(Name), MoveTemp(Made));
+		}
+	};
+	AddGroup(TEXT("hud.crosshair"), FVector2f(0.5f, 0.5f), FVector2f::ZeroVector, FVector2f(160.f, 160.f));
+	AddGroup(TEXT("hud.stamina"), FVector2f(0.5f, 1.f), FVector2f(0.f, -98.f), FVector2f(400.f, 26.f));
+	AddGroup(TEXT("win.tree"), FVector2f(0.5f, 0.5f), FVector2f(0.f, -10.f), FVector2f(990.f, 696.f));
 	// First-time help and painted portraits add two 44 px rows to the eight on the sheet.
 	static const FName SettingsName(TEXT("win.settings"));
 	if (FBSUIGroup* SettingsWindow = Groups.Find(SettingsName))
@@ -1087,4 +1103,36 @@ void FBSUIStyle::CountPieces(int32& OutAssets, int32& OutFiles, int32& OutMissin
 		default: ++OutNotLoaded; break;
 		}
 	}
+}
+
+void FBSUIStyle::ShapeActionBar(int32 Places)
+{
+	FBSUIGroup* Bar = Groups.Find(TEXT("hud.actionbar"));
+	FBSUIGroup* Small = Groups.Find(TEXT("hud.mountbar"));
+	if (!Bar || !Small || Places == BarPlaces)
+	{
+		return;
+	}
+	if (BarPlaces == 0)
+	{
+		SheetBar = *Bar;
+		SheetMountBar = *Small;
+	}
+	*Bar = SheetBar;
+	*Small = SheetMountBar;
+	BarPlaces = Places;
+	if (Places <= 0)
+	{
+		return;
+	}
+	// Shorter by the places it does not have. It hangs from the middle of the screen's foot, so it stays in the middle.
+	const float Less = SheetBar.RepeatPitch.X * static_cast<float>(SheetBar.RepeatCount - Places);
+	Bar->RepeatCount = Places;
+	Bar->Size.X -= Less;
+	for (const TCHAR* Wide : { TEXT("plate"), TEXT("xp") })
+	{
+		if (FBox2f* Part = Bar->Parts.Find(Wide)) { Part->Max.X -= Less; }
+	}
+	if (FBox2f* Star = Bar->Parts.Find(TEXT("star_right"))) { Star->Min.X -= Less; Star->Max.X -= Less; }
+	Small->Offset.X -= Less * 0.5f;
 }

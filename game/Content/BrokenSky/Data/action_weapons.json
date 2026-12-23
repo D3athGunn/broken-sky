@@ -1,0 +1,6964 @@
+{
+ "what": "World Reborn Online: the weapons of the action combat. Written by Tools/Action/make_action_weapons.py; change it there.",
+ "rules": {
+  "start_points": 3,
+  "max_mastery": 14,
+  "first_xp": 150,
+  "xp_growth": 1.2,
+  "xp_per_damage": 1.0,
+  "xp_per_kill": 30,
+  "stamina": 100,
+  "stamina_regen": 26,
+  "stamina_wait_s": 0.8,
+  "dodge_cost": 30,
+  "dodge_s": 0.6,
+  "dodge_cm": 600,
+  "dodge_safe_from_s": 0.03,
+  "dodge_safe_to_s": 0.42,
+  "sprint_share": 1.5,
+  "sprint_cost": 12,
+  "heavy_cost": 15,
+  "heavy_hold_s": 0.22,
+  "buffer_s": 0.3,
+  "swap_s": 0.35,
+  "swap_wait_s": 0.8,
+  "perfect_block_s": 0.25,
+  "parry_stun_s": 1.2,
+  "head_multiplier": 1.5,
+  "back_multiplier": 1.2,
+  "combo": [
+   1.0,
+   1.1,
+   1.35
+  ],
+  "combo_keep_s": 0.9
+ },
+ "weapons": [
+  {
+   "id": "wp_sword_shield",
+   "weapon_class": "cl_knight",
+   "name": "Sword and Shield",
+   "icon": "icon_item_sword",
+   "basic": "sk_hew",
+   "right": "block",
+   "weight": 1.0,
+   "light": {
+    "clip": "SwordShieldChain1",
+    "hit_s": 0.27,
+    "total_s": 0.6,
+    "factor": 0.75,
+    "arc": 100,
+    "reach": 240,
+    "chain": [
+     {
+      "clip": "SwordShieldChain1",
+      "hit_s": 0.27,
+      "total_s": 0.6,
+      "factor": 0.75,
+      "step_cm": 30
+     },
+     {
+      "clip": "SwordShieldChain2",
+      "hit_s": 0.27,
+      "total_s": 0.6,
+      "factor": 0.72,
+      "arc": 120,
+      "step_cm": 30
+     },
+     {
+      "clip": "SwordShieldChain3",
+      "hit_s": 0.38,
+      "total_s": 0.86,
+      "factor": 1.35,
+      "arc": 100,
+      "reach": 260,
+      "step_cm": 60,
+      "knockback": 90
+     }
+    ]
+   },
+   "heavy": {
+    "clip": "SwordShieldHeavy",
+    "hold_at_s": 0.267,
+    "raise_s": 0.22,
+    "draw_s": 0.7,
+    "hit_s": 0.2,
+    "total_s": 0.65,
+    "factor": 2.4,
+    "arc": 120,
+    "reach": 270,
+    "knockback": 60
+   },
+   "block": {
+    "share": 0.75,
+    "cost": 0.9,
+    "angle": 150
+   },
+   "skills": {
+    "sk_stand_fast": {
+     "how": "self",
+     "clip": "SwordShieldStandFast",
+     "windup_s": 0.25,
+     "total_s": 0.65
+    },
+    "sk_shield_rush": {
+     "how": "rush",
+     "clip": "SwordShieldShieldRush",
+     "windup_s": 0.22,
+     "total_s": 0.8,
+     "rush_cm": 900
+    },
+    "sk_shield_toll": {
+     "how": "ring",
+     "clip": "SwordShieldShieldToll",
+     "windup_s": 0.39,
+     "total_s": 0.8
+    },
+    "wa_shield_slam": {
+     "how": "arc",
+     "clip": "SwordShieldShieldSlam",
+     "windup_s": 0.25,
+     "total_s": 0.65,
+     "arc": 90,
+     "reach": 240,
+     "step_cm": 25
+    },
+    "wa_iron_oath": {
+     "how": "self",
+     "clip": "SwordShieldIronOath",
+     "windup_s": 0.25,
+     "total_s": 0.65
+    },
+    "sk_ringing_blow": {
+     "how": "arc",
+     "clip": "SwordShieldRingingBlow",
+     "windup_s": 0.61,
+     "total_s": 1.01,
+     "arc": 80,
+     "reach": 290,
+     "step_cm": 25
+    },
+    "sk_wide_sweep": {
+     "how": "arc",
+     "clip": "SwordShieldWideSweep",
+     "windup_s": 0.39,
+     "total_s": 0.8,
+     "arc": 170,
+     "reach": 330,
+     "step_cm": 106
+    },
+    "wa_lunging_cut": {
+     "how": "rush",
+     "clip": "SwordShieldLungingCut",
+     "windup_s": 0.22,
+     "total_s": 0.85,
+     "rush_cm": 700
+    },
+    "wa_judgement": {
+     "how": "arc",
+     "clip": "SwordShieldJudgement",
+     "windup_s": 0.66,
+     "total_s": 1.15,
+     "arc": 55,
+     "reach": 300,
+     "step_cm": 42
+    },
+    "wa_blade_storm": {
+     "how": "flurry",
+     "clip": "SwordShieldBladeStorm",
+     "windup_s": 0.3,
+     "total_s": 1.35,
+     "arc": 120,
+     "reach": 270,
+     "step_cm": 25,
+     "every_s": 0.211
+    }
+   },
+   "made": {
+    "sk_stand_fast": {
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "name": "Hold Ground",
+     "does": "Plant your feet: 35% less damage and no staggering for 4 s.",
+     "fields": {
+      "damage_taken_multiplier": 0.65,
+      "duration_s": 4,
+      "grit": true,
+      "cooldown_s": 20
+     }
+    },
+    "sk_shield_rush": {
+     "like": "sk_shield_rush",
+     "looks": "sk_shield_rush",
+     "name": "Shield Charge",
+     "does": "Charge 9 m behind your shield. The first three foes hit are staggered.",
+     "fields": {
+      "damage": [
+       12,
+       15
+      ],
+      "stun_s": 0.8,
+      "max_targets": 3,
+      "cooldown_s": 15
+     }
+    },
+    "sk_shield_toll": {
+     "like": "sk_shield_toll",
+     "looks": "sk_shield_toll",
+     "name": "War Toll",
+     "does": "Beat blade on shield: up to 5 foes within 5 m are hurt and slowed by 35%.",
+     "fields": {
+      "damage": [
+       8,
+       10
+      ],
+      "slow": 0.65,
+      "slow_s": 3,
+      "radius_cm": 500,
+      "max_targets": 5,
+      "cooldown_s": 18
+     }
+    },
+    "wa_shield_slam": {
+     "like": "sk_shield_rush",
+     "looks": "sk_shield_rush",
+     "name": "Shield Bash",
+     "does": "A short shove that stuns up to 2 foes for 1.2 s.",
+     "fields": {
+      "damage": [
+       11,
+       14
+      ],
+      "stun_s": 1.2,
+      "max_targets": 2,
+      "cooldown_s": 14
+     }
+    },
+    "wa_iron_oath": {
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "name": "Rally the Line",
+     "does": "You and up to 4 allies within 6 m soak damage worth a fifth of their health for 6 s.",
+     "fields": {
+      "absorb_share_of_max": 0.2,
+      "duration_s": 6,
+      "allies": 5,
+      "radius_cm": 600,
+      "cooldown_s": 28
+     }
+    },
+    "sk_ringing_blow": {
+     "like": "sk_ringing_blow",
+     "looks": "sk_ringing_blow",
+     "name": "Pommel Breaker",
+     "does": "A close strike that staggers one foe for a second.",
+     "fields": {
+      "damage": [
+       17,
+       21
+      ],
+      "stun_s": 1,
+      "max_targets": 1,
+      "cooldown_s": 12
+     }
+    },
+    "sk_wide_sweep": {
+     "like": "sk_wide_sweep",
+     "looks": "sk_wide_sweep",
+     "name": "Reaping Whirl",
+     "does": "A full turning cut through up to 5 foes in front.",
+     "fields": {
+      "damage": [
+       18,
+       23
+      ],
+      "max_targets": 5,
+      "cooldown_s": 11
+     }
+    },
+    "wa_lunging_cut": {
+     "like": "sk_shield_rush",
+     "looks": "sk_shield_rush",
+     "name": "Leaping Strike",
+     "does": "Leap 7 m and bring the blade down where you land.",
+     "fields": {
+      "damage": [
+       20,
+       25
+      ],
+      "max_targets": 2,
+      "cooldown_s": 12
+     }
+    },
+    "wa_judgement": {
+     "like": "sk_ringing_blow",
+     "looks": "sk_ringing_blow",
+     "name": "Final Verdict",
+     "does": "Two blows as one: a rising cut, then the drop. The heaviest hit you have.",
+     "fields": {
+      "damage": [
+       36,
+       44
+      ],
+      "knockback_cm": 200,
+      "max_targets": 1,
+      "cooldown_s": 18
+     }
+    },
+    "wa_blade_storm": {
+     "like": "sk_wide_sweep",
+     "looks": "sk_wide_sweep",
+     "name": "Relentless Assault",
+     "does": "Four advancing cuts. Each one carries you forward.",
+     "fields": {
+      "damage": [
+       8,
+       10
+      ],
+      "hits": 4,
+      "max_targets": 3,
+      "cooldown_s": 15
+     }
+    }
+   },
+   "branches": [
+    "Bulwark",
+    "Duelist"
+   ],
+   "nodes": [
+    {
+     "id": "sk_stand_fast",
+     "kind": "active",
+     "icon": "icon_skill_guard",
+     "branch": 0,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "sk_shield_rush",
+     "kind": "active",
+     "icon": "icon_skill_shield_bash",
+     "branch": 0,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "sk_shield_toll",
+     "kind": "active",
+     "icon": "icon_skill_war_cry",
+     "branch": 0,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_shield_slam",
+     "kind": "active",
+     "icon": "icon_act_pick_f_15_2",
+     "branch": 0,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_iron_oath",
+     "kind": "active",
+     "icon": "icon_act_pick_c_5_0",
+     "branch": 0,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_sword_shield_a_1",
+     "kind": "passive",
+     "name": "Sturdy Grip",
+     "does": "-12% stamina lost when blocking.",
+     "icon": "icon_item_watchmans_shield",
+     "branch": 0,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "block_cost",
+       "add": -0.12
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_a_2",
+     "kind": "passive",
+     "name": "Hardened Steel",
+     "does": "-5% damage taken.",
+     "icon": "icon_act_pick_h_13_1",
+     "branch": 0,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "taken",
+       "add": -0.05
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_a_3",
+     "kind": "passive",
+     "name": "Restoration",
+     "does": "A perfect block restores 5% health (once every 3 s).",
+     "icon": "icon_act_pick_h_14_1",
+     "branch": 0,
+     "row": 2,
+     "column": 2,
+     "on": [
+      {
+       "event": "parry",
+       "heal": 0.05,
+       "every": 3
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_a_4",
+     "kind": "passive",
+     "name": "Hold the Point",
+     "does": "-8% damage taken against slowed, rooted or stunned foes.",
+     "icon": "icon_act_pick_h_9_7",
+     "branch": 0,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "taken",
+       "add": -0.08,
+       "when": "held"
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_a_5",
+     "kind": "passive",
+     "name": "High-Grip Boots",
+     "does": "-20% cooldown of Shield Charge.",
+     "icon": "icon_act_pick_a_13_7",
+     "branch": 0,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.2,
+       "skill": "sk_shield_rush"
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_a_6",
+     "kind": "passive",
+     "name": "Final Blow",
+     "does": "+12% damage against foes below 35% health.",
+     "icon": "icon_act_pick_a_14_9",
+     "branch": 0,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.12,
+       "when": "low"
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_a_7",
+     "kind": "passive",
+     "name": "Fortifying Oath",
+     "does": "Rally the Line lasts 8 s.",
+     "icon": "icon_act_pick_b_15_11",
+     "branch": 0,
+     "row": 4,
+     "column": 0.5,
+     "set": [
+      {
+       "skill": "wa_iron_oath",
+       "fields": {
+        "duration_s": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_a_8",
+     "kind": "passive",
+     "name": "Defiant Stance",
+     "does": "-12% damage taken while you are below 40% health.",
+     "icon": "icon_act_pick_b_14_6",
+     "branch": 0,
+     "row": 4,
+     "column": 1.5,
+     "mods": [
+      {
+       "stat": "taken",
+       "add": -0.12,
+       "when": "self_low"
+      }
+     ]
+    },
+    {
+     "id": "sk_ringing_blow",
+     "kind": "active",
+     "icon": "icon_skill_ringing_blow",
+     "branch": 1,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "sk_wide_sweep",
+     "kind": "active",
+     "icon": "icon_skill_cleave",
+     "branch": 1,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_lunging_cut",
+     "kind": "active",
+     "icon": "icon_item_sword",
+     "branch": 1,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_judgement",
+     "kind": "active",
+     "icon": "icon_skill_strike",
+     "branch": 1,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_blade_storm",
+     "kind": "active",
+     "icon": "icon_act_pick_g_5_13",
+     "branch": 1,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_sword_shield_b_1",
+     "kind": "passive",
+     "name": "Empowered Edge",
+     "does": "+8% light attack damage.",
+     "icon": "icon_act_pick_h_9_12",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "light",
+       "add": 0.08
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_b_2",
+     "kind": "passive",
+     "name": "Freeing Leap",
+     "does": "-20% cooldown of Leaping Strike.",
+     "icon": "icon_act_pick_h_10_2",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.2,
+       "skill": "wa_lunging_cut"
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_b_3",
+     "kind": "passive",
+     "name": "Mobility",
+     "does": "Dodging cuts your skill cooldowns by 1 s (once every 4 s).",
+     "icon": "icon_act_pick_a_12_0",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "on": [
+      {
+       "event": "dodge",
+       "cooldown": 1,
+       "every": 4
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_b_4",
+     "kind": "passive",
+     "name": "Leadership",
+     "does": "+8% damage while above 80% stamina.",
+     "icon": "icon_act_pick_h_8_0",
+     "branch": 1,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.08,
+       "when": "fresh"
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_b_5",
+     "kind": "passive",
+     "name": "Precision",
+     "does": "+5% critical chance.",
+     "icon": "icon_act_pick_h_7_3",
+     "branch": 1,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "crit",
+       "add": 0.05
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_b_6",
+     "kind": "passive",
+     "name": "Opportunist",
+     "does": "+10% damage against slowed, rooted or stunned foes.",
+     "icon": "icon_act_pick_a_9_4",
+     "branch": 1,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "held"
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_b_7",
+     "kind": "passive",
+     "name": "Critical Edge",
+     "does": "+20% critical damage.",
+     "icon": "icon_act_pick_h_12_5",
+     "branch": 1,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "crit_damage",
+       "add": 0.2
+      }
+     ]
+    },
+    {
+     "id": "ps_sword_shield_b_8",
+     "kind": "passive",
+     "name": "Second Wind",
+     "does": "Kills restore 8% health.",
+     "icon": "icon_act_pick_c_14_0",
+     "branch": 1,
+     "row": 4,
+     "column": 1.5,
+     "on": [
+      {
+       "event": "kill",
+       "heal": 0.08
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wp_bow",
+   "weapon_class": "cl_archer",
+   "name": "Longbow",
+   "icon": "icon_item_bow",
+   "basic": "sk_quick_shot",
+   "right": "aim",
+   "weight": 1.0,
+   "light": {
+    "clip": "Shoot",
+    "hit_s": 0.24,
+    "total_s": 0.58,
+    "factor": 0.8,
+    "range": 5000,
+    "speed": 6500
+   },
+   "heavy": {
+    "clip": "ShootHeld",
+    "from_press": true,
+    "hold_at_s": 1.42,
+    "raise_s": 0.24,
+    "draw_s": 0.85,
+    "hit_s": 0.06,
+    "total_s": 0.36,
+    "factor": 2.2,
+    "range": 6500,
+    "speed": 9000
+   },
+   "skills": {
+    "sk_drawn_shot": {
+     "how": "shot",
+     "clip": "BowDrawnShot",
+     "windup_s": 0.61,
+     "total_s": 1.01,
+     "speed": 6500,
+     "range": 5000
+    },
+    "sk_anchor_shot": {
+     "how": "shot",
+     "clip": "BowAnchorShot",
+     "windup_s": 0.31,
+     "total_s": 0.71,
+     "speed": 6500,
+     "range": 3000
+    },
+    "sk_high_volley": {
+     "how": "ground",
+     "clip": "BowHighVolley",
+     "windup_s": 0.55,
+     "total_s": 0.95
+    },
+    "wa_barbed_arrow": {
+     "how": "shot",
+     "clip": "BowBarbedArrow",
+     "windup_s": 0.29,
+     "total_s": 0.69,
+     "speed": 6500,
+     "range": 4000
+    },
+    "wa_bursting_arrow": {
+     "how": "shot",
+     "clip": "BowBurstingArrow",
+     "windup_s": 0.5,
+     "total_s": 0.9,
+     "burst": 300,
+     "speed": 6500,
+     "range": 3500
+    },
+    "sk_splitting_volley": {
+     "how": "fan",
+     "clip": "BowSplittingVolley",
+     "windup_s": 0.33,
+     "total_s": 0.73,
+     "count": 5,
+     "spread": 10,
+     "speed": 6500,
+     "range": 2000
+    },
+    "sk_leap_back": {
+     "how": "self",
+     "clip": "BowLeapBack",
+     "windup_s": 0.39,
+     "total_s": 0.95,
+     "shot_after_s": 0.16,
+     "range": 4000,
+     "speed": 6500
+    },
+    "wa_twin_arrows": {
+     "how": "fan",
+     "clip": "BowTwinArrows",
+     "windup_s": 0.26,
+     "total_s": 0.66,
+     "count": 2,
+     "spread": 3,
+     "speed": 6500,
+     "range": 4000
+    },
+    "wa_hunters_breath": {
+     "how": "self",
+     "clip": "BowHuntersBreath",
+     "windup_s": 0.25,
+     "total_s": 0.65
+    },
+    "wa_skewering_arrow": {
+     "how": "line",
+     "clip": "BowSkeweringArrow",
+     "windup_s": 0.5,
+     "total_s": 0.95
+    }
+   },
+   "made": {
+    "sk_drawn_shot": {
+     "like": "sk_drawn_shot",
+     "looks": "sk_drawn_shot",
+     "name": "Heartseeker",
+     "does": "One long, full draw. Drop is almost nothing.",
+     "fields": {
+      "damage": [
+       30,
+       37
+      ],
+      "range_cm": 5000,
+      "cooldown_s": 11
+     }
+    },
+    "sk_anchor_shot": {
+     "like": "sk_anchor_shot",
+     "looks": "sk_anchor_shot",
+     "name": "Anchor Shot",
+     "does": "Pins one foe where it stands for 1.5 s.",
+     "fields": {
+      "damage": [
+       14,
+       18
+      ],
+      "root_s": 1.5,
+      "range_cm": 3000,
+      "cooldown_s": 15
+     }
+    },
+    "sk_high_volley": {
+     "like": "sk_high_volley",
+     "looks": "sk_high_volley",
+     "name": "Arrow Storm",
+     "does": "Choose the ground: arrows fall on a 4 m circle for 4 s.",
+     "fields": {
+      "damage_per_s": 9,
+      "radius_cm": 400,
+      "duration_s": 4,
+      "range_cm": 3000,
+      "max_targets": 5,
+      "cooldown_s": 20
+     }
+    },
+    "wa_barbed_arrow": {
+     "like": "sk_anchor_shot",
+     "looks": "sk_anchor_shot",
+     "name": "Barbed Arrow",
+     "does": "Slows one foe by 40% for 4 s.",
+     "fields": {
+      "damage": [
+       15,
+       19
+      ],
+      "slow": 0.6,
+      "slow_s": 4,
+      "range_cm": 4000,
+      "cooldown_s": 10
+     }
+    },
+    "wa_bursting_arrow": {
+     "like": "sk_drawn_shot",
+     "looks": "sk_drawn_shot",
+     "name": "Bursting Arrow",
+     "does": "Bursts where it lands: up to 5 foes within 3 m.",
+     "fields": {
+      "damage": [
+       20,
+       25
+      ],
+      "range_cm": 3500,
+      "max_targets": 5,
+      "cooldown_s": 15
+     }
+    },
+    "sk_splitting_volley": {
+     "like": "sk_splitting_volley",
+     "looks": "sk_splitting_volley",
+     "name": "Split Volley",
+     "does": "Five arrows in a fan.",
+     "fields": {
+      "damage": [
+       9,
+       11
+      ],
+      "range_cm": 2000,
+      "max_targets": 5,
+      "cooldown_s": 12
+     }
+    },
+    "sk_leap_back": {
+     "like": "sk_leap_back",
+     "looks": "sk_leap_back",
+     "name": "Evasive Shot",
+     "does": "Leap 6.5 m back and shoot as you go.",
+     "fields": {
+      "damage": [
+       12,
+       15
+      ],
+      "move_cm": -650,
+      "frees_holds": true,
+      "cooldown_s": 14
+     }
+    },
+    "wa_twin_arrows": {
+     "like": "sk_quick_shot",
+     "looks": "sk_quick_shot",
+     "name": "Twin Arrows",
+     "does": "Two arrows, one after the other.",
+     "fields": {
+      "damage": [
+       13,
+       16
+      ],
+      "range_cm": 4000,
+      "cooldown_s": 8
+     }
+    },
+    "wa_hunters_breath": {
+     "like": "sk_leap_back",
+     "looks": "sk_leap_back",
+     "name": "Hunter's Breath",
+     "does": "15% more damage for 6 s.",
+     "fields": {
+      "damage_done_multiplier": 1.15,
+      "duration_s": 6,
+      "cooldown_s": 26
+     }
+    },
+    "wa_skewering_arrow": {
+     "like": "sk_drawn_shot",
+     "looks": "sk_drawn_shot",
+     "name": "Skewering Arrow",
+     "does": "One heavy arrow that goes through up to 5 foes in a 30 m line.",
+     "fields": {
+      "damage": [
+       22,
+       27
+      ],
+      "width_cm": 100,
+      "range_cm": 3000,
+      "max_targets": 5,
+      "cooldown_s": 14
+     }
+    }
+   },
+   "branches": [
+    "Deadeye",
+    "Pathfinder"
+   ],
+   "nodes": [
+    {
+     "id": "sk_drawn_shot",
+     "kind": "active",
+     "icon": "icon_skill_drawn_shot",
+     "branch": 0,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "sk_anchor_shot",
+     "kind": "active",
+     "icon": "icon_item_bowstring",
+     "branch": 0,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "sk_high_volley",
+     "kind": "active",
+     "icon": "icon_item_whitestag_bow",
+     "branch": 0,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_barbed_arrow",
+     "kind": "active",
+     "icon": "icon_item_tine_pendant",
+     "branch": 0,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_bursting_arrow",
+     "kind": "active",
+     "icon": "icon_skill_fire_bolt",
+     "branch": 0,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_bow_a_1",
+     "kind": "passive",
+     "name": "Steady Hands",
+     "does": "+12% charge speed.",
+     "icon": "icon_act_pick_h_10_14",
+     "branch": 0,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "draw",
+       "add": 0.12
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_a_2",
+     "kind": "passive",
+     "name": "Dead Aim",
+     "does": "+15% headshot damage.",
+     "icon": "icon_act_pick_h_1_15",
+     "branch": 0,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "head",
+       "add": 0.15
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_a_3",
+     "kind": "passive",
+     "name": "Long Shot",
+     "does": "+10% damage beyond 15 m.",
+     "icon": "icon_act_pick_h_7_12",
+     "branch": 0,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "far"
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_a_4",
+     "kind": "passive",
+     "name": "Bullseye",
+     "does": "Headshots cut your skill cooldowns by 1.5 s (once every 2 s).",
+     "icon": "icon_act_pick_h_15_8",
+     "branch": 0,
+     "row": 3,
+     "column": 0,
+     "on": [
+      {
+       "event": "head",
+       "cooldown": 1.5,
+       "every": 2
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_a_5",
+     "kind": "passive",
+     "name": "Splintering Shaft",
+     "does": "+20% critical damage.",
+     "icon": "icon_act_pick_h_12_5",
+     "branch": 0,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "crit_damage",
+       "add": 0.2
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_a_6",
+     "kind": "passive",
+     "name": "Storm Front",
+     "does": "Arrow Storm covers 5 m each way.",
+     "icon": "icon_act_pick_h_5_10",
+     "branch": 0,
+     "row": 3,
+     "column": 2,
+     "set": [
+      {
+       "skill": "sk_high_volley",
+       "fields": {
+        "radius_cm": 500
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_a_7",
+     "kind": "passive",
+     "name": "Broadheads",
+     "does": "+8% light attack damage.",
+     "icon": "icon_act_pick_h_10_5",
+     "branch": 0,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "light",
+       "add": 0.08
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_a_8",
+     "kind": "passive",
+     "name": "Finishing Shot",
+     "does": "+12% damage against foes below 35% health.",
+     "icon": "icon_act_pick_h_6_8",
+     "branch": 0,
+     "row": 4,
+     "column": 1.5,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.12,
+       "when": "low"
+      }
+     ]
+    },
+    {
+     "id": "sk_splitting_volley",
+     "kind": "active",
+     "icon": "icon_skill_volley",
+     "branch": 1,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "sk_leap_back",
+     "kind": "active",
+     "icon": "icon_skill_swift_step",
+     "branch": 1,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_twin_arrows",
+     "kind": "active",
+     "icon": "icon_act_pick_b_14_15",
+     "branch": 1,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_hunters_breath",
+     "kind": "active",
+     "icon": "icon_skill_keen_eye",
+     "branch": 1,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_skewering_arrow",
+     "kind": "active",
+     "icon": "icon_act_pick_h_4_6",
+     "branch": 1,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_bow_b_1",
+     "kind": "passive",
+     "name": "Fleet of Foot",
+     "does": "+4% movement speed.",
+     "icon": "icon_act_pick_a_12_0",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "move",
+       "add": 0.04
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_b_2",
+     "kind": "passive",
+     "name": "Aim True",
+     "does": "+5% critical chance.",
+     "icon": "icon_act_pick_h_1_3",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "crit",
+       "add": 0.05
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_b_3",
+     "kind": "passive",
+     "name": "Quiver Trick",
+     "does": "+7% attack speed.",
+     "icon": "icon_act_pick_h_8_5",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "speed",
+       "add": 0.07
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_b_4",
+     "kind": "passive",
+     "name": "Evade and Shoot",
+     "does": "+12% damage for 3 s after a dodge.",
+     "icon": "icon_act_pick_a_12_14",
+     "branch": 1,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.12,
+       "when": "dodged"
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_b_5",
+     "kind": "passive",
+     "name": "Bramble Shot",
+     "does": "+10% damage against slowed, rooted or stunned foes.",
+     "icon": "icon_act_pick_h_10_1",
+     "branch": 1,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "held"
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_b_6",
+     "kind": "passive",
+     "name": "Second Leap",
+     "does": "-20% cooldown of Evasive Shot.",
+     "icon": "icon_act_pick_h_12_11",
+     "branch": 1,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.2,
+       "skill": "sk_leap_back"
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_b_7",
+     "kind": "passive",
+     "name": "Catch Your Breath",
+     "does": "+14% stamina recovery.",
+     "icon": "icon_act_pick_a_13_8",
+     "branch": 1,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "stamina_regen",
+       "add": 0.14
+      }
+     ]
+    },
+    {
+     "id": "ps_bow_b_8",
+     "kind": "passive",
+     "name": "Hawk's Return",
+     "does": "Kills restore 30 stamina.",
+     "icon": "icon_act_pick_h_13_15",
+     "branch": 1,
+     "row": 4,
+     "column": 1.5,
+     "on": [
+      {
+       "event": "kill",
+       "stamina": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wp_rune_staff",
+   "weapon_class": "cl_mage",
+   "name": "Rune Staff",
+   "icon": "icon_item_staff",
+   "basic": "sk_rune_bolt",
+   "right": "aim",
+   "weight": 1.0,
+   "light": {
+    "clip": "Cast",
+    "hit_s": 0.28,
+    "total_s": 0.6,
+    "factor": 0.5,
+    "range": 4000,
+    "speed": 4200
+   },
+   "heavy": {
+    "clip": "RuneStaffHeavy",
+    "hold_at_s": 0.467,
+    "raise_s": 0.25,
+    "draw_s": 0.75,
+    "hit_s": 0.18,
+    "total_s": 0.63,
+    "factor": 1.5,
+    "range": 4500,
+    "speed": 4800,
+    "burst": 180
+   },
+   "skills": {
+    "sk_falling_shard": {
+     "how": "burst",
+     "clip": "RuneStaffFallingShard",
+     "windup_s": 0.44,
+     "total_s": 0.84,
+     "plant": true
+    },
+    "sk_shard_lance": {
+     "how": "line",
+     "clip": "RuneStaffShardLance",
+     "windup_s": 0.55,
+     "total_s": 0.95,
+     "plant": true
+    },
+    "sk_rune_ring": {
+     "how": "ring",
+     "clip": "RuneStaffRuneRing",
+     "windup_s": 0.5,
+     "total_s": 0.9,
+     "plant": true
+    },
+    "wa_shardfall": {
+     "how": "ground",
+     "clip": "RuneStaffShardfall",
+     "windup_s": 0.7,
+     "total_s": 1.1,
+     "plant": true
+    },
+    "wa_rune_barrage": {
+     "how": "fan",
+     "clip": "RuneStaffRuneBarrage",
+     "windup_s": 0.39,
+     "total_s": 0.79,
+     "count": 4,
+     "spread": 8,
+     "speed": 4200,
+     "range": 2500
+    },
+    "sk_stonehold": {
+     "how": "burst",
+     "clip": "RuneStaffStonehold",
+     "windup_s": 0.33,
+     "total_s": 0.73,
+     "plant": true
+    },
+    "sk_rune_step": {
+     "how": "self",
+     "clip": "RuneStaffRuneStep",
+     "windup_s": 0.15,
+     "total_s": 0.55,
+     "plant": true
+    },
+    "wa_rune_shell": {
+     "how": "self",
+     "clip": "RuneStaffRuneShell",
+     "windup_s": 0.25,
+     "total_s": 0.65,
+     "plant": true
+    },
+    "wa_heavy_air": {
+     "how": "ground",
+     "clip": "RuneStaffHeavyAir",
+     "windup_s": 0.39,
+     "total_s": 0.79,
+     "plant": true
+    },
+    "wa_stone_pulse": {
+     "how": "burst",
+     "clip": "RuneStaffStonePulse",
+     "windup_s": 0.44,
+     "total_s": 0.84,
+     "plant": true
+    }
+   },
+   "made": {
+    "sk_falling_shard": {
+     "like": "sk_falling_shard",
+     "looks": "sk_falling_shard",
+     "name": "Falling Shard",
+     "does": "Choose the ground: one shard drops on a 2.5 m circle.",
+     "fields": {
+      "damage": [
+       24,
+       29
+      ],
+      "radius_cm": 250,
+      "range_cm": 2800,
+      "max_targets": 5,
+      "cooldown_s": 10
+     }
+    },
+    "sk_shard_lance": {
+     "like": "sk_shard_lance",
+     "looks": "sk_shard_lance",
+     "name": "Shard Lance",
+     "does": "A lance of stone through up to 4 foes in 18 m.",
+     "fields": {
+      "damage": [
+       21,
+       26
+      ],
+      "width_cm": 140,
+      "range_cm": 1800,
+      "max_targets": 4,
+      "cooldown_s": 11
+     }
+    },
+    "sk_rune_ring": {
+     "like": "sk_rune_ring",
+     "looks": "sk_rune_ring",
+     "name": "Rune Nova",
+     "does": "Strike the ground: throws back up to 5 foes around you.",
+     "fields": {
+      "damage": [
+       16,
+       20
+      ],
+      "radius_cm": 450,
+      "knockback_cm": 250,
+      "max_targets": 5,
+      "cooldown_s": 15
+     }
+    },
+    "wa_shardfall": {
+     "like": "sk_high_volley",
+     "looks": "sk_falling_shard",
+     "name": "Shardfall",
+     "does": "Choose the ground: shards rain on it for 4 s.",
+     "fields": {
+      "damage_per_s": 10,
+      "radius_cm": 450,
+      "duration_s": 4,
+      "range_cm": 2800,
+      "max_targets": 5,
+      "cooldown_s": 22
+     }
+    },
+    "wa_rune_barrage": {
+     "like": "sk_rune_bolt",
+     "looks": "sk_rune_bolt",
+     "name": "Rune Barrage",
+     "does": "Four runes in a spread.",
+     "fields": {
+      "damage": [
+       10,
+       12
+      ],
+      "range_cm": 2500,
+      "cooldown_s": 10
+     }
+    },
+    "sk_stonehold": {
+     "like": "sk_stonehold",
+     "looks": "sk_stonehold",
+     "name": "Stonehold",
+     "does": "Choose the ground: up to 3 foes rooted for 1.5 s.",
+     "fields": {
+      "damage": [
+       8,
+       10
+      ],
+      "root_s": 1.5,
+      "radius_cm": 250,
+      "range_cm": 2500,
+      "max_targets": 3,
+      "cooldown_s": 20
+     }
+    },
+    "sk_rune_step": {
+     "like": "sk_rune_step",
+     "looks": "sk_rune_step",
+     "name": "Rune Step",
+     "does": "Step 8 m through stone, out of slows and roots.",
+     "fields": {
+      "move_cm": 800,
+      "frees_holds": true,
+      "cooldown_s": 15
+     }
+    },
+    "wa_rune_shell": {
+     "like": "sk_warding_glow",
+     "looks": "sk_warding_glow",
+     "name": "Rune Shell",
+     "does": "A shell that soaks 45 damage.",
+     "fields": {
+      "absorb": 45,
+      "duration_s": 8,
+      "cooldown_s": 22
+     }
+    },
+    "wa_heavy_air": {
+     "like": "sk_quiet_ground",
+     "looks": "sk_rune_ring",
+     "name": "Heavy Air",
+     "does": "Choose the ground: foes inside are slowed 40% for 5 s. Made for choke points.",
+     "fields": {
+      "damage_per_s": 3,
+      "slow": 0.6,
+      "slow_s": 1,
+      "radius_cm": 500,
+      "duration_s": 5,
+      "range_cm": 2500,
+      "max_targets": 8,
+      "cooldown_s": 22
+     }
+    },
+    "wa_stone_pulse": {
+     "like": "sk_stonehold",
+     "looks": "sk_stonehold",
+     "name": "Stone Pulse",
+     "does": "Choose the ground: up to 3 foes stunned for a second.",
+     "fields": {
+      "damage": [
+       12,
+       15
+      ],
+      "stun_s": 1,
+      "radius_cm": 250,
+      "range_cm": 2500,
+      "max_targets": 3,
+      "cooldown_s": 21
+     }
+    }
+   },
+   "branches": [
+    "Shards",
+    "Stillness"
+   ],
+   "nodes": [
+    {
+     "id": "sk_falling_shard",
+     "kind": "active",
+     "icon": "icon_skill_frost_shard",
+     "branch": 0,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "sk_shard_lance",
+     "kind": "active",
+     "icon": "icon_skill_lightning",
+     "branch": 0,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "sk_rune_ring",
+     "kind": "active",
+     "icon": "icon_item_runestone",
+     "branch": 0,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_shardfall",
+     "kind": "active",
+     "icon": "icon_act_pick_d_5_6",
+     "branch": 0,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_rune_barrage",
+     "kind": "active",
+     "icon": "icon_skill_rune_burst",
+     "branch": 0,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_rune_staff_a_1",
+     "kind": "passive",
+     "name": "Sharp Edges",
+     "does": "+6% skill damage.",
+     "icon": "icon_blessing_dreamer_power",
+     "branch": 0,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.06
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_a_2",
+     "kind": "passive",
+     "name": "Deep Runes",
+     "does": "+5% critical chance.",
+     "icon": "icon_act_pick_a_6_15",
+     "branch": 0,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "crit",
+       "add": 0.05
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_a_3",
+     "kind": "passive",
+     "name": "Resonance",
+     "does": "+20% critical damage.",
+     "icon": "icon_act_pick_b_10_7",
+     "branch": 0,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "crit_damage",
+       "add": 0.2
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_a_4",
+     "kind": "passive",
+     "name": "Cluster Breaker",
+     "does": "Shardfall covers 5 m each way.",
+     "icon": "icon_act_pick_h_13_3",
+     "branch": 0,
+     "row": 3,
+     "column": 0,
+     "set": [
+      {
+       "skill": "wa_shardfall",
+       "fields": {
+        "radius_cm": 500
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_a_5",
+     "kind": "passive",
+     "name": "Longer Lance",
+     "does": "Shard Lance reaches 23 m.",
+     "icon": "icon_act_pick_d_5_5",
+     "branch": 0,
+     "row": 3,
+     "column": 1,
+     "set": [
+      {
+       "skill": "sk_shard_lance",
+       "fields": {
+        "range_cm": 2300
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_a_6",
+     "kind": "passive",
+     "name": "Shatter",
+     "does": "+10% damage against slowed, rooted or stunned foes.",
+     "icon": "icon_act_pick_d_5_7",
+     "branch": 0,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "held"
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_a_7",
+     "kind": "passive",
+     "name": "Quick Carving",
+     "does": "+7% attack speed.",
+     "icon": "icon_act_pick_b_11_15",
+     "branch": 0,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "speed",
+       "add": 0.07
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_a_8",
+     "kind": "passive",
+     "name": "Runic Harvest",
+     "does": "Kills cut your skill cooldowns by 2 s.",
+     "icon": "icon_act_pick_e_14_0",
+     "branch": 0,
+     "row": 4,
+     "column": 1.5,
+     "on": [
+      {
+       "event": "kill",
+       "cooldown": 2
+      }
+     ]
+    },
+    {
+     "id": "sk_stonehold",
+     "kind": "active",
+     "icon": "icon_skill_entangle",
+     "branch": 1,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "sk_rune_step",
+     "kind": "active",
+     "icon": "icon_skill_blink",
+     "branch": 1,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_rune_shell",
+     "kind": "active",
+     "icon": "icon_item_wire_bound_shard",
+     "branch": 1,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_heavy_air",
+     "kind": "active",
+     "icon": "icon_item_drift_pebble",
+     "branch": 1,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_stone_pulse",
+     "kind": "active",
+     "icon": "icon_item_core",
+     "branch": 1,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_rune_staff_b_1",
+     "kind": "passive",
+     "name": "Stone Skin",
+     "does": "-6% damage taken.",
+     "icon": "icon_act_pick_b_15_12",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "taken",
+       "add": -0.06
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_b_2",
+     "kind": "passive",
+     "name": "Lasting Hold",
+     "does": "Stonehold holds for 2 s.",
+     "icon": "icon_act_pick_d_7_10",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "set": [
+      {
+       "skill": "sk_stonehold",
+       "fields": {
+        "root_s": 2.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_b_3",
+     "kind": "passive",
+     "name": "Heavier Air",
+     "does": "Heavy Air lasts 6 s.",
+     "icon": "icon_act_pick_h_10_9",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "set": [
+      {
+       "skill": "wa_heavy_air",
+       "fields": {
+        "duration_s": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_b_4",
+     "kind": "passive",
+     "name": "Still Mind",
+     "does": "-15% cooldown of Rune Step.",
+     "icon": "icon_act_pick_b_9_7",
+     "branch": 1,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.15,
+       "skill": "sk_rune_step"
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_b_5",
+     "kind": "passive",
+     "name": "Grounded",
+     "does": "+6% maximum health.",
+     "icon": "icon_act_pick_h_15_15",
+     "branch": 1,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "health",
+       "add": 0.06
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_b_6",
+     "kind": "passive",
+     "name": "Counterweight",
+     "does": "Dodging gives +10% damage for 3 s.",
+     "icon": "icon_act_pick_h_10_6",
+     "branch": 1,
+     "row": 3,
+     "column": 2,
+     "on": [
+      {
+       "event": "dodge",
+       "buff": "damage",
+       "add": 0.1,
+       "seconds": 3
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_b_7",
+     "kind": "passive",
+     "name": "Rune Keeper",
+     "does": "-20% cooldown of Rune Shell.",
+     "icon": "icon_act_pick_h_14_1",
+     "branch": 1,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.2,
+       "skill": "wa_rune_shell"
+      }
+     ]
+    },
+    {
+     "id": "ps_rune_staff_b_8",
+     "kind": "passive",
+     "name": "Quarry",
+     "does": "+8% damage within 5 m.",
+     "icon": "icon_act_pick_h_1_11",
+     "branch": 1,
+     "row": 4,
+     "column": 1.5,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.08,
+       "when": "near"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wp_light_crook",
+   "weapon_class": "cl_mender",
+   "name": "Light Crook",
+   "icon": "icon_item_curlwood_crook",
+   "basic": "sk_dawn_spark",
+   "right": "aim",
+   "weight": 1.0,
+   "light": {
+    "clip": "Cast",
+    "hit_s": 0.26,
+    "total_s": 0.56,
+    "factor": 0.85,
+    "range": 3500,
+    "speed": 4500
+   },
+   "heavy": {
+    "clip": "LightCrookHeavy",
+    "hold_at_s": 0.467,
+    "raise_s": 0.25,
+    "draw_s": 0.7,
+    "hit_s": 0.18,
+    "total_s": 0.63,
+    "factor": 2.5,
+    "range": 4000,
+    "speed": 5000,
+    "burst": 150
+   },
+   "skills": {
+    "sk_mending_light": {
+     "how": "friend",
+     "clip": "LightCrookMendingLight",
+     "windup_s": 0.7,
+     "total_s": 1.1,
+     "plant": true
+    },
+    "sk_glimmer": {
+     "how": "friend",
+     "clip": "LightCrookGlimmer",
+     "windup_s": 0.25,
+     "total_s": 0.65,
+     "plant": true
+    },
+    "sk_warding_glow": {
+     "how": "friend",
+     "clip": "LightCrookWardingGlow",
+     "windup_s": 0.28,
+     "total_s": 0.68,
+     "plant": true
+    },
+    "wa_renewing_pool": {
+     "how": "ground",
+     "clip": "LightCrookRenewingPool",
+     "windup_s": 0.39,
+     "total_s": 0.79,
+     "plant": true
+    },
+    "wa_last_light": {
+     "how": "friend",
+     "clip": "LightCrookLastLight",
+     "windup_s": 0.39,
+     "total_s": 0.79,
+     "plant": true
+    },
+    "sk_quiet_ground": {
+     "how": "ground",
+     "clip": "LightCrookQuietGround",
+     "windup_s": 0.5,
+     "total_s": 0.9,
+     "plant": true
+    },
+    "sk_first_light": {
+     "how": "ring",
+     "clip": "LightCrookFirstLight",
+     "windup_s": 0.5,
+     "total_s": 0.9,
+     "plant": true
+    },
+    "wa_sunlance": {
+     "how": "line",
+     "clip": "LightCrookSunlance",
+     "windup_s": 0.5,
+     "total_s": 0.9,
+     "plant": true
+    },
+    "wa_blinding_flash": {
+     "how": "burst",
+     "clip": "LightCrookBlindingFlash",
+     "windup_s": 0.39,
+     "total_s": 0.79,
+     "plant": true
+    },
+    "wa_scattered_sparks": {
+     "how": "fan",
+     "clip": "LightCrookScatteredSparks",
+     "windup_s": 0.31,
+     "total_s": 0.71,
+     "count": 4,
+     "spread": 10,
+     "speed": 4500,
+     "range": 2200
+    }
+   },
+   "made": {
+    "sk_mending_light": {
+     "like": "sk_mending_light",
+     "looks": "sk_mending_light",
+     "name": "Mending Light",
+     "does": "Heals the friend under your crosshair, or you.",
+     "fields": {
+      "heal": [
+       34,
+       40
+      ],
+      "range_cm": 2500,
+      "cooldown_s": 5
+     }
+    },
+    "sk_glimmer": {
+     "like": "sk_glimmer",
+     "looks": "sk_glimmer",
+     "name": "Glimmer",
+     "does": "A quick, small heal.",
+     "fields": {
+      "heal": [
+       18,
+       22
+      ],
+      "range_cm": 2500,
+      "cooldown_s": 4
+     }
+    },
+    "sk_warding_glow": {
+     "like": "sk_warding_glow",
+     "looks": "sk_warding_glow",
+     "name": "Warding Glow",
+     "does": "A ward that soaks 40 damage for one friend.",
+     "fields": {
+      "absorb": 40,
+      "duration_s": 6,
+      "range_cm": 2500,
+      "cooldown_s": 14
+     }
+    },
+    "wa_renewing_pool": {
+     "like": "sk_quiet_ground",
+     "looks": "sk_quiet_ground",
+     "name": "Sacred Ground",
+     "does": "Choose the ground: up to 5 friends heal inside it for 6 s.",
+     "fields": {
+      "heal_per_s": 10,
+      "radius_cm": 400,
+      "duration_s": 6,
+      "range_cm": 2000,
+      "allies": 5,
+      "cooldown_s": 22,
+      "max_targets": 5
+     }
+    },
+    "wa_last_light": {
+     "like": "sk_mending_light",
+     "looks": "sk_mending_light",
+     "name": "Last Light",
+     "does": "A great heal for a friend about to fall.",
+     "fields": {
+      "heal": [
+       52,
+       60
+      ],
+      "range_cm": 2500,
+      "cooldown_s": 34
+     }
+    },
+    "sk_quiet_ground": {
+     "like": "sk_quiet_ground",
+     "looks": "sk_quiet_ground",
+     "name": "Quiet Ground",
+     "does": "Choose the ground: foes inside burn and are slowed 30%.",
+     "fields": {
+      "damage_per_s": 6,
+      "slow": 0.7,
+      "slow_s": 1,
+      "radius_cm": 400,
+      "duration_s": 5,
+      "range_cm": 2000,
+      "max_targets": 5,
+      "cooldown_s": 20
+     }
+    },
+    "sk_first_light": {
+     "like": "sk_first_light",
+     "looks": "sk_first_light",
+     "name": "First Light",
+     "does": "A burst of dawn: hurts up to 5 foes, heals up to 5 friends.",
+     "fields": {
+      "damage": [
+       12,
+       15
+      ],
+      "heal": [
+       16,
+       20
+      ],
+      "radius_cm": 500,
+      "max_targets": 5,
+      "allies": 5,
+      "cooldown_s": 16
+     }
+    },
+    "wa_sunlance": {
+     "like": "sk_shard_lance",
+     "looks": "sk_shard_lance",
+     "name": "Sunlance",
+     "does": "A beam through up to 4 foes in 20 m.",
+     "fields": {
+      "damage": [
+       21,
+       26
+      ],
+      "width_cm": 150,
+      "range_cm": 2000,
+      "max_targets": 4,
+      "cooldown_s": 12
+     }
+    },
+    "wa_blinding_flash": {
+     "like": "sk_first_light",
+     "looks": "sk_first_light",
+     "name": "Blinding Flash",
+     "does": "Choose the ground: up to 3 foes blinded for a second.",
+     "fields": {
+      "damage": [
+       10,
+       13
+      ],
+      "stun_s": 1,
+      "radius_cm": 280,
+      "range_cm": 2500,
+      "max_targets": 3,
+      "cooldown_s": 21
+     }
+    },
+    "wa_scattered_sparks": {
+     "like": "sk_dawn_spark",
+     "looks": "sk_dawn_spark",
+     "name": "Scattered Sparks",
+     "does": "Four sparks in a fan.",
+     "fields": {
+      "damage": [
+       10,
+       12
+      ],
+      "range_cm": 2200,
+      "cooldown_s": 9
+     }
+    }
+   },
+   "branches": [
+    "Mercy",
+    "Dawn"
+   ],
+   "nodes": [
+    {
+     "id": "sk_mending_light",
+     "kind": "active",
+     "icon": "icon_skill_mend",
+     "branch": 0,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "sk_glimmer",
+     "kind": "active",
+     "icon": "icon_skill_bandage",
+     "branch": 0,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "sk_warding_glow",
+     "kind": "active",
+     "icon": "icon_skill_ward",
+     "branch": 0,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_renewing_pool",
+     "kind": "active",
+     "icon": "icon_item_potion_blue",
+     "branch": 0,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_last_light",
+     "kind": "active",
+     "icon": "icon_act_pick_c_14_12",
+     "branch": 0,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_light_crook_a_1",
+     "kind": "passive",
+     "name": "Blessed Hands",
+     "does": "+8% healing done.",
+     "icon": "icon_act_pick_c_14_1",
+     "branch": 0,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "heal",
+       "add": 0.08
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_a_2",
+     "kind": "passive",
+     "name": "Shepherd's Care",
+     "does": "Healing restores 5 stamina (once every 1 s).",
+     "icon": "icon_act_pick_h_14_13",
+     "branch": 0,
+     "row": 2,
+     "column": 1,
+     "on": [
+      {
+       "event": "heal",
+       "stamina": 5,
+       "every": 1
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_a_3",
+     "kind": "passive",
+     "name": "Swift Mercy",
+     "does": "+7% attack speed.",
+     "icon": "icon_act_pick_c_15_4",
+     "branch": 0,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "speed",
+       "add": 0.07
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_a_4",
+     "kind": "passive",
+     "name": "Wide Sanctuary",
+     "does": "Sacred Ground covers 5 m each way.",
+     "icon": "icon_act_pick_c_14_7",
+     "branch": 0,
+     "row": 3,
+     "column": 0,
+     "set": [
+      {
+       "skill": "wa_renewing_pool",
+       "fields": {
+        "radius_cm": 500
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_a_5",
+     "kind": "passive",
+     "name": "Lasting Ward",
+     "does": "Warding Glow lasts 8 s.",
+     "icon": "icon_act_pick_h_14_1",
+     "branch": 0,
+     "row": 3,
+     "column": 1,
+     "set": [
+      {
+       "skill": "sk_warding_glow",
+       "fields": {
+        "duration_s": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_a_6",
+     "kind": "passive",
+     "name": "Never Alone",
+     "does": "-15% cooldown of Last Light.",
+     "icon": "icon_act_pick_h_14_14",
+     "branch": 0,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.15,
+       "skill": "wa_last_light"
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_a_7",
+     "kind": "passive",
+     "name": "Martyr's Calm",
+     "does": "+15% healing done while you are below 40% health.",
+     "icon": "icon_act_pick_b_8_6",
+     "branch": 0,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "heal",
+       "add": 0.15,
+       "when": "self_low"
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_a_8",
+     "kind": "passive",
+     "name": "Light Burden",
+     "does": "+12% stamina recovery.",
+     "icon": "icon_act_pick_a_13_8",
+     "branch": 0,
+     "row": 4,
+     "column": 1.5,
+     "mods": [
+      {
+       "stat": "stamina_regen",
+       "add": 0.12
+      }
+     ]
+    },
+    {
+     "id": "sk_quiet_ground",
+     "kind": "active",
+     "icon": "icon_skill_renewal",
+     "branch": 1,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "sk_first_light",
+     "kind": "active",
+     "icon": "icon_act_pick_e_7_10",
+     "branch": 1,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_sunlance",
+     "kind": "active",
+     "icon": "icon_act_pick_e_3_11",
+     "branch": 1,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_blinding_flash",
+     "kind": "active",
+     "icon": "icon_skill_light_touch",
+     "branch": 1,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_scattered_sparks",
+     "kind": "active",
+     "icon": "icon_act_pick_e_7_5",
+     "branch": 1,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_light_crook_b_1",
+     "kind": "passive",
+     "name": "Morning Fire",
+     "does": "+6% skill damage.",
+     "icon": "icon_act_pick_c_14_11",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.06
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_b_2",
+     "kind": "passive",
+     "name": "Burning Truth",
+     "does": "+5% critical chance.",
+     "icon": "icon_act_pick_c_15_0",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "crit",
+       "add": 0.05
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_b_3",
+     "kind": "passive",
+     "name": "Dawn's Reach",
+     "does": "Sunlance reaches 25 m.",
+     "icon": "icon_act_pick_b_0_12",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "set": [
+      {
+       "skill": "wa_sunlance",
+       "fields": {
+        "range_cm": 2500
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_b_4",
+     "kind": "passive",
+     "name": "Glare",
+     "does": "+10% damage against slowed, rooted or stunned foes.",
+     "icon": "icon_act_pick_c_15_2",
+     "branch": 1,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "held"
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_b_5",
+     "kind": "passive",
+     "name": "Light Feet",
+     "does": "-15% dodge stamina cost.",
+     "icon": "icon_act_pick_a_12_0",
+     "branch": 1,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "dodge_cost",
+       "add": -0.15
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_b_6",
+     "kind": "passive",
+     "name": "Holy Ground",
+     "does": "Quiet Ground lasts 6 s.",
+     "icon": "icon_act_pick_e_6_1",
+     "branch": 1,
+     "row": 3,
+     "column": 2,
+     "set": [
+      {
+       "skill": "sk_quiet_ground",
+       "fields": {
+        "duration_s": 6
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_b_7",
+     "kind": "passive",
+     "name": "Giver and Taker",
+     "does": "4% of damage dealt returned as health.",
+     "icon": "icon_act_pick_b_10_5",
+     "branch": 1,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "steal",
+       "add": 0.04
+      }
+     ]
+    },
+    {
+     "id": "ps_light_crook_b_8",
+     "kind": "passive",
+     "name": "Hope Rekindled",
+     "does": "Kills restore 6% health.",
+     "icon": "icon_act_pick_c_8_9",
+     "branch": 1,
+     "row": 4,
+     "column": 1.5,
+     "on": [
+      {
+       "event": "kill",
+       "heal": 0.06
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wp_twin_blades",
+   "weapon_class": "cl_skirmisher",
+   "name": "Twin Blades",
+   "icon": "icon_item_knives",
+   "basic": "sk_twin_cut",
+   "right": "block",
+   "weight": 0.75,
+   "light": {
+    "clip": "TwinBladesChain1",
+    "hit_s": 0.22,
+    "total_s": 0.48,
+    "factor": 0.6,
+    "arc": 90,
+    "reach": 210,
+    "chain": [
+     {
+      "hit_s": 0.22,
+      "total_s": 0.48,
+      "factor": 0.58,
+      "step_cm": 30,
+      "clip": "TwinBladesChain1"
+     },
+     {
+      "clip": "TwinBladesChain2",
+      "hit_s": 0.2,
+      "total_s": 0.46,
+      "factor": 0.58,
+      "step_cm": 30
+     },
+     {
+      "clip": "TwinBladesChain3",
+      "hit_s": 0.38,
+      "total_s": 0.8,
+      "factor": 1.0,
+      "arc": 150,
+      "reach": 240,
+      "step_cm": 91,
+      "knockback": 60
+     }
+    ]
+   },
+   "heavy": {
+    "clip": "TwinBladesHeavy",
+    "hold_at_s": 0.133,
+    "raise_s": 0.15,
+    "draw_s": 0.5,
+    "hit_s": 0.14,
+    "total_s": 0.59,
+    "factor": 1.9,
+    "arc": 110,
+    "reach": 240
+   },
+   "block": {
+    "share": 0.45,
+    "cost": 1.2,
+    "angle": 120
+   },
+   "skills": {
+    "sk_low_cut": {
+     "how": "arc",
+     "clip": "TwinBladesLowCut",
+     "windup_s": 0.25,
+     "total_s": 0.65,
+     "arc": 110,
+     "reach": 230,
+     "step_cm": 25
+    },
+    "sk_six_cuts": {
+     "how": "flurry",
+     "clip": "TwinBladesSixCuts",
+     "windup_s": 0.27,
+     "total_s": 1.6,
+     "arc": 80,
+     "reach": 230,
+     "step_cm": 25,
+     "every_s": 0.167
+    },
+    "sk_turning_blades": {
+     "how": "ring",
+     "clip": "TwinBladesTurningBlades",
+     "windup_s": 0.28,
+     "total_s": 0.68
+    },
+    "wa_cross_cut": {
+     "how": "rush",
+     "clip": "TwinBladesCrossCut",
+     "windup_s": 0.2,
+     "total_s": 0.7,
+     "rush_cm": 500
+    },
+    "wa_whirlwind": {
+     "how": "ring",
+     "clip": "TwinBladesWhirlwind",
+     "windup_s": 0.33,
+     "total_s": 0.73
+    },
+    "sk_slip_step": {
+     "how": "rush",
+     "clip": "TwinBladesSlipStep",
+     "windup_s": 0.1,
+     "total_s": 0.5,
+     "rush_cm": 700,
+     "through": true
+    },
+    "sk_thrown_pair": {
+     "how": "fan",
+     "clip": "TwinBladesThrownPair",
+     "windup_s": 0.25,
+     "total_s": 0.65,
+     "count": 2,
+     "spread": 4,
+     "speed": 5200,
+     "range": 2000
+    },
+    "wa_knife_fan": {
+     "how": "fan",
+     "clip": "TwinBladesKnifeFan",
+     "windup_s": 0.26,
+     "total_s": 0.66,
+     "count": 5,
+     "spread": 12,
+     "speed": 5000,
+     "range": 1200
+    },
+    "wa_fade": {
+     "how": "self",
+     "clip": "TwinBladesFade",
+     "windup_s": 0.25,
+     "total_s": 0.65
+    },
+    "wa_crippling_throw": {
+     "how": "shot",
+     "clip": "TwinBladesCripplingThrow",
+     "windup_s": 0.26,
+     "total_s": 0.66,
+     "speed": 5500,
+     "range": 1800
+    }
+   },
+   "made": {
+    "sk_low_cut": {
+     "like": "sk_low_cut",
+     "looks": "sk_low_cut",
+     "name": "Hamstring",
+     "does": "A low cut that slows one foe by 40% for 4 s.",
+     "fields": {
+      "damage": [
+       12,
+       15
+      ],
+      "slow": 0.6,
+      "slow_s": 4,
+      "max_targets": 1,
+      "cooldown_s": 9
+     }
+    },
+    "sk_six_cuts": {
+     "like": "sk_six_cuts",
+     "looks": "sk_six_cuts",
+     "name": "Thousand Cuts",
+     "does": "Six fast cuts, left and right.",
+     "fields": {
+      "damage": [
+       5,
+       7
+      ],
+      "hits": 6,
+      "max_targets": 2,
+      "cooldown_s": 14
+     }
+    },
+    "sk_turning_blades": {
+     "like": "sk_turning_blades",
+     "looks": "sk_turning_blades",
+     "name": "Blade Dance",
+     "does": "Spin with both blades out: up to 4 foes within 3 m.",
+     "fields": {
+      "damage": [
+       14,
+       18
+      ],
+      "radius_cm": 300,
+      "max_targets": 4,
+      "cooldown_s": 12
+     }
+    },
+    "wa_cross_cut": {
+     "like": "sk_low_cut",
+     "looks": "sk_low_cut",
+     "name": "Scissor Lunge",
+     "does": "Dash 5 m and open both blades through one foe.",
+     "fields": {
+      "damage": [
+       19,
+       24
+      ],
+      "max_targets": 1,
+      "cooldown_s": 10
+     }
+    },
+    "wa_whirlwind": {
+     "like": "sk_turning_blades",
+     "looks": "sk_turning_blades",
+     "name": "Rising Cyclone",
+     "does": "A spinning leap that throws back up to 4 foes.",
+     "fields": {
+      "damage": [
+       17,
+       21
+      ],
+      "radius_cm": 350,
+      "knockback_cm": 200,
+      "max_targets": 4,
+      "cooldown_s": 17
+     }
+    },
+    "sk_slip_step": {
+     "like": "sk_slip_step",
+     "looks": "sk_slip_step",
+     "name": "Shadow Step",
+     "does": "Slip 7 m past your foe, out of slows and roots.",
+     "fields": {
+      "frees_holds": true,
+      "cooldown_s": 12
+     }
+    },
+    "sk_thrown_pair": {
+     "like": "sk_thrown_pair",
+     "looks": "sk_thrown_pair",
+     "name": "Twin Fangs",
+     "does": "Throw both blades, one after the other.",
+     "fields": {
+      "damage": [
+       10,
+       13
+      ],
+      "range_cm": 2000,
+      "cooldown_s": 8
+     }
+    },
+    "wa_knife_fan": {
+     "like": "sk_thrown_pair",
+     "looks": "sk_thrown_pair",
+     "name": "Fan of Knives",
+     "does": "Hop back and fan five knives in front of you.",
+     "fields": {
+      "damage": [
+       8,
+       10
+      ],
+      "range_cm": 1200,
+      "max_targets": 5,
+      "cooldown_s": 12
+     }
+    },
+    "wa_fade": {
+     "like": "sk_slip_step",
+     "looks": "sk_slip_step",
+     "name": "Vanish",
+     "does": "Smoke and gone: 60% less damage and faster feet for 2 s.",
+     "fields": {
+      "damage_taken_multiplier": 0.4,
+      "duration_s": 2,
+      "move": 1.3,
+      "cooldown_s": 24
+     }
+    },
+    "wa_crippling_throw": {
+     "like": "sk_thrown_pair",
+     "looks": "sk_thrown_pair",
+     "name": "Pinning Throw",
+     "does": "A hard throw that pins one foe for 1.5 s.",
+     "fields": {
+      "damage": [
+       12,
+       15
+      ],
+      "root_s": 1.5,
+      "range_cm": 1800,
+      "cooldown_s": 16
+     }
+    }
+   },
+   "branches": [
+    "Bloodletting",
+    "Phantom"
+   ],
+   "nodes": [
+    {
+     "id": "sk_low_cut",
+     "kind": "active",
+     "icon": "icon_act_dag_low_cut",
+     "branch": 0,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "sk_six_cuts",
+     "kind": "active",
+     "icon": "icon_act_dag_six_cuts",
+     "branch": 0,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "sk_turning_blades",
+     "kind": "active",
+     "icon": "icon_act_dag_turning_blades",
+     "branch": 0,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_cross_cut",
+     "kind": "active",
+     "icon": "icon_act_dag_cross_cut",
+     "branch": 0,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_whirlwind",
+     "kind": "active",
+     "icon": "icon_act_dag_whirlwind",
+     "branch": 0,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_twin_blades_a_1",
+     "kind": "passive",
+     "name": "Serrated Edges",
+     "does": "+8% light attack damage.",
+     "icon": "icon_act_dag_serrated_edges",
+     "branch": 0,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "light",
+       "add": 0.08
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_a_2",
+     "kind": "passive",
+     "name": "Lacerate",
+     "does": "Hits from behind slow the foe by 20% for 2 s (once every 4 s).",
+     "icon": "icon_act_dag_lacerate",
+     "branch": 0,
+     "row": 2,
+     "column": 1,
+     "on": [
+      {
+       "event": "back",
+       "slow": 0.8,
+       "slow_s": 2,
+       "every": 4
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_a_3",
+     "kind": "passive",
+     "name": "Quicksilver",
+     "does": "+7% attack speed.",
+     "icon": "icon_act_pick_a_12_7",
+     "branch": 0,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "speed",
+       "add": 0.07
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_a_4",
+     "kind": "passive",
+     "name": "Bloodscent",
+     "does": "+12% damage against foes below 35% health.",
+     "icon": "icon_act_dag_bloodscent",
+     "branch": 0,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.12,
+       "when": "low"
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_a_5",
+     "kind": "passive",
+     "name": "Open Veins",
+     "does": "+15% damage of Thousand Cuts.",
+     "icon": "icon_act_pick_a_3_10",
+     "branch": 0,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.15,
+       "skill": "sk_six_cuts"
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_a_6",
+     "kind": "passive",
+     "name": "Frenzy",
+     "does": "Critical hits restore 10 stamina (once every 1 s).",
+     "icon": "icon_act_pick_a_5_13",
+     "branch": 0,
+     "row": 3,
+     "column": 2,
+     "on": [
+      {
+       "event": "crit",
+       "stamina": 10,
+       "every": 1
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_a_7",
+     "kind": "passive",
+     "name": "Taste of Blood",
+     "does": "4% of damage dealt returned as health.",
+     "icon": "icon_act_pick_a_2_4",
+     "branch": 0,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "steal",
+       "add": 0.04
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_a_8",
+     "kind": "passive",
+     "name": "Deep Cross",
+     "does": "Scissor Lunge reaches 6.5 m.",
+     "icon": "icon_act_pick_a_4_4",
+     "branch": 0,
+     "row": 4,
+     "column": 1.5,
+     "set": [
+      {
+       "skill": "wa_cross_cut",
+       "fields": {
+        "rush_cm": 650
+       }
+      }
+     ]
+    },
+    {
+     "id": "sk_slip_step",
+     "kind": "active",
+     "icon": "icon_act_dag_slip_step",
+     "branch": 1,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "sk_thrown_pair",
+     "kind": "active",
+     "icon": "icon_act_dag_thrown_pair",
+     "branch": 1,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_knife_fan",
+     "kind": "active",
+     "icon": "icon_act_dag_knife_fan",
+     "branch": 1,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_fade",
+     "kind": "active",
+     "icon": "icon_act_dag_fade",
+     "branch": 1,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_crippling_throw",
+     "kind": "active",
+     "icon": "icon_act_dag_crippling_throw",
+     "branch": 1,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_twin_blades_b_1",
+     "kind": "passive",
+     "name": "From the Shadows",
+     "does": "+15% damage from behind.",
+     "icon": "icon_act_dag_from_the_shadows",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "back",
+       "add": 0.15
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_b_2",
+     "kind": "passive",
+     "name": "Light Step",
+     "does": "-15% dodge stamina cost.",
+     "icon": "icon_act_pick_a_12_6",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "dodge_cost",
+       "add": -0.15
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_b_3",
+     "kind": "passive",
+     "name": "Smoke Lungs",
+     "does": "Vanish lasts 3 s.",
+     "icon": "icon_act_pick_a_7_8",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "set": [
+      {
+       "skill": "wa_fade",
+       "fields": {
+        "duration_s": 3
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_b_4",
+     "kind": "passive",
+     "name": "Ambusher",
+     "does": "+12% damage against foes above 95% health.",
+     "icon": "icon_act_dag_ambusher",
+     "branch": 1,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.12,
+       "when": "full"
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_b_5",
+     "kind": "passive",
+     "name": "Slippery",
+     "does": "-20% cooldown of Shadow Step.",
+     "icon": "icon_act_pick_a_13_13",
+     "branch": 1,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.2,
+       "skill": "sk_slip_step"
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_b_6",
+     "kind": "passive",
+     "name": "Barbed Pins",
+     "does": "Pinning Throw holds for 2 s.",
+     "icon": "icon_act_pick_a_9_0",
+     "branch": 1,
+     "row": 3,
+     "column": 2,
+     "set": [
+      {
+       "skill": "wa_crippling_throw",
+       "fields": {
+        "root_s": 2.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_b_7",
+     "kind": "passive",
+     "name": "Backpedal",
+     "does": "+12% damage for 3 s after a dodge.",
+     "icon": "icon_act_pick_a_12_14",
+     "branch": 1,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.12,
+       "when": "dodged"
+      }
+     ]
+    },
+    {
+     "id": "ps_twin_blades_b_8",
+     "kind": "passive",
+     "name": "Cloak of Night",
+     "does": "-8% damage taken while you are below 40% health.",
+     "icon": "icon_act_pick_a_7_13",
+     "branch": 1,
+     "row": 4,
+     "column": 1.5,
+     "mods": [
+      {
+       "stat": "taken",
+       "add": -0.08,
+       "when": "self_low"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wp_spear",
+   "weapon_class": "cl_lancer",
+   "class_like": "cl_knight",
+   "name": "Spear",
+   "icon": "icon_item_ashwood_spear",
+   "basic": "sk_spear_jab",
+   "basic_like": "sk_hew",
+   "basic_name": "Spear Thrust",
+   "right": "block",
+   "weight": 1.0,
+   "light": {
+    "clip": "SpearChain1",
+    "hit_s": 0.26,
+    "total_s": 0.58,
+    "factor": 0.72,
+    "arc": 55,
+    "reach": 350,
+    "chain": [
+     {
+      "hit_s": 0.26,
+      "total_s": 0.58,
+      "factor": 0.7,
+      "step_cm": 47,
+      "clip": "SpearChain1"
+     },
+     {
+      "clip": "SpearChain2",
+      "hit_s": 0.34,
+      "total_s": 0.68,
+      "factor": 0.7,
+      "arc": 150,
+      "reach": 310,
+      "step_cm": 30
+     },
+     {
+      "hit_s": 0.36,
+      "total_s": 0.86,
+      "factor": 1.25,
+      "arc": 50,
+      "reach": 390,
+      "step_cm": 60,
+      "knockback": 110,
+      "clip": "SpearChain3"
+     }
+    ]
+   },
+   "heavy": {
+    "clip": "SpearHeavy",
+    "hold_at_s": 0.2,
+    "raise_s": 0.2,
+    "draw_s": 0.7,
+    "hit_s": 0.2,
+    "total_s": 0.65,
+    "factor": 2.3,
+    "arc": 50,
+    "reach": 400,
+    "knockback": 80
+   },
+   "block": {
+    "share": 0.6,
+    "cost": 1.0,
+    "angle": 130
+   },
+   "skills": {
+    "wa_piercing_thrust": {
+     "how": "line",
+     "clip": "SpearPiercingThrust",
+     "windup_s": 0.4,
+     "total_s": 0.85
+    },
+    "wa_skewer": {
+     "how": "arc",
+     "clip": "SpearSkewer",
+     "windup_s": 0.36,
+     "total_s": 0.95,
+     "arc": 45,
+     "reach": 380,
+     "step_cm": 25
+    },
+    "wa_spear_throw": {
+     "how": "shot",
+     "clip": "SpearSpearThrow",
+     "windup_s": 0.45,
+     "total_s": 0.95,
+     "speed": 4800,
+     "range": 3000
+    },
+    "wa_perforate": {
+     "how": "flurry",
+     "clip": "SpearPerforate",
+     "windup_s": 0.4,
+     "total_s": 1.67,
+     "arc": 50,
+     "reach": 370,
+     "step_cm": 25,
+     "every_s": 0.356
+    },
+    "wa_long_lunge": {
+     "how": "rush",
+     "clip": "SpearLongLunge",
+     "windup_s": 0.25,
+     "total_s": 0.9,
+     "rush_cm": 700
+    },
+    "wa_haft_sweep": {
+     "how": "arc",
+     "clip": "SpearHaftSweep",
+     "windup_s": 0.35,
+     "total_s": 0.85,
+     "arc": 190,
+     "reach": 370,
+     "step_cm": 25
+    },
+    "wa_cyclone": {
+     "how": "ring",
+     "clip": "SpearCyclone",
+     "windup_s": 0.33,
+     "total_s": 0.8
+    },
+    "wa_trip": {
+     "how": "arc",
+     "clip": "SpearTrip",
+     "windup_s": 0.31,
+     "total_s": 0.75,
+     "arc": 120,
+     "reach": 330,
+     "step_cm": 25
+    },
+    "wa_hold_the_line": {
+     "how": "self",
+     "clip": "SpearHoldTheLine",
+     "windup_s": 0.25,
+     "total_s": 0.65
+    },
+    "wa_javelins": {
+     "how": "ground",
+     "clip": "SpearJavelins",
+     "windup_s": 0.46,
+     "total_s": 0.86
+    }
+   },
+   "made": {
+    "wa_piercing_thrust": {
+     "like": "sk_ringing_blow",
+     "looks": "sk_ringing_blow",
+     "name": "Impaling Lunge",
+     "does": "One long thrust through up to 3 foes in a line.",
+     "fields": {
+      "damage": [
+       22,
+       27
+      ],
+      "width_cm": 120,
+      "range_cm": 550,
+      "max_targets": 3,
+      "cooldown_s": 9
+     }
+    },
+    "wa_skewer": {
+     "like": "sk_ringing_blow",
+     "looks": "sk_ringing_blow",
+     "name": "Skewer and Kick",
+     "does": "Run one foe through, then kick it off the point. Holds it 1.5 s.",
+     "fields": {
+      "damage": [
+       18,
+       22
+      ],
+      "root_s": 1.5,
+      "max_targets": 1,
+      "cooldown_s": 15
+     }
+    },
+    "wa_spear_throw": {
+     "like": "sk_thrown_pair",
+     "looks": "sk_thrown_pair",
+     "name": "Javelin Cast",
+     "does": "Cast the spear up to 30 m.",
+     "fields": {
+      "damage": [
+       25,
+       31
+      ],
+      "range_cm": 3000,
+      "cooldown_s": 13
+     }
+    },
+    "wa_perforate": {
+     "like": "sk_wide_sweep",
+     "looks": "sk_wide_sweep",
+     "name": "Hail of Points",
+     "does": "Four fast thrusts, high and low.",
+     "fields": {
+      "damage": [
+       8,
+       10
+      ],
+      "hits": 4,
+      "max_targets": 2,
+      "cooldown_s": 13
+     }
+    },
+    "wa_long_lunge": {
+     "like": "sk_shield_rush",
+     "looks": "sk_shield_rush",
+     "name": "Vault Strike",
+     "does": "Vault 7 m on the shaft, boots first.",
+     "fields": {
+      "damage": [
+       17,
+       21
+      ],
+      "max_targets": 2,
+      "cooldown_s": 13
+     }
+    },
+    "wa_haft_sweep": {
+     "like": "sk_wide_sweep",
+     "looks": "sk_wide_sweep",
+     "name": "Haft Sweep",
+     "does": "A wide blow with the shaft that throws up to 4 foes back.",
+     "fields": {
+      "damage": [
+       13,
+       17
+      ],
+      "knockback_cm": 300,
+      "max_targets": 4,
+      "cooldown_s": 13
+     }
+    },
+    "wa_cyclone": {
+     "like": "sk_shield_toll",
+     "looks": "sk_shield_toll",
+     "name": "Cyclone",
+     "does": "A full circle: up to 5 foes within 4.5 m, slowed 35%.",
+     "fields": {
+      "damage": [
+       17,
+       21
+      ],
+      "radius_cm": 450,
+      "slow": 0.65,
+      "slow_s": 3,
+      "max_targets": 5,
+      "cooldown_s": 17
+     }
+    },
+    "wa_trip": {
+     "like": "sk_wide_sweep",
+     "looks": "sk_wide_sweep",
+     "name": "Leg Reap",
+     "does": "Take the legs from up to 2 foes: down for 1.2 s.",
+     "fields": {
+      "damage": [
+       9,
+       12
+      ],
+      "stun_s": 1.2,
+      "max_targets": 2,
+      "cooldown_s": 17
+     }
+    },
+    "wa_hold_the_line": {
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "name": "Set the Spear",
+     "does": "Brace: 40% less damage and no staggering for 4 s.",
+     "fields": {
+      "damage_taken_multiplier": 0.6,
+      "duration_s": 4,
+      "grit": true,
+      "cooldown_s": 24
+     }
+    },
+    "wa_javelins": {
+     "like": "sk_high_volley",
+     "looks": "sk_high_volley",
+     "name": "Rain of Javelins",
+     "does": "Pick a place within 22 m: javelins rain on it for 3 s.",
+     "fields": {
+      "damage_per_s": 8,
+      "radius_cm": 300,
+      "duration_s": 3,
+      "range_cm": 2200,
+      "max_targets": 5,
+      "cooldown_s": 18
+     }
+    }
+   },
+   "branches": [
+    "Impaler",
+    "Zoner"
+   ],
+   "nodes": [
+    {
+     "id": "wa_piercing_thrust",
+     "kind": "active",
+     "icon": "icon_act_piercing_thrust",
+     "branch": 0,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_skewer",
+     "kind": "active",
+     "icon": "icon_act_skewer",
+     "branch": 0,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_spear_throw",
+     "kind": "active",
+     "icon": "icon_act_spear_throw",
+     "branch": 0,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_perforate",
+     "kind": "active",
+     "icon": "icon_act_perforate",
+     "branch": 0,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_long_lunge",
+     "kind": "active",
+     "icon": "icon_act_long_lunge",
+     "branch": 0,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_spear_a_1",
+     "kind": "passive",
+     "name": "Keen Point",
+     "does": "+5% critical chance.",
+     "icon": "icon_act_passive_fine_point",
+     "branch": 0,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "crit",
+       "add": 0.05
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_a_2",
+     "kind": "passive",
+     "name": "Follow the Wound",
+     "does": "+10% damage against slowed, rooted or stunned foes.",
+     "icon": "icon_act_passive_held_fast",
+     "branch": 0,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "held"
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_a_3",
+     "kind": "passive",
+     "name": "Long Reach",
+     "does": "+8% attack reach.",
+     "icon": "icon_act_passive_run_through",
+     "branch": 0,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "reach",
+       "add": 0.08
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_a_4",
+     "kind": "passive",
+     "name": "Leg Day",
+     "does": "-12% dodge stamina cost.",
+     "icon": "icon_act_pick_a_12_5",
+     "branch": 0,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "dodge_cost",
+       "add": -0.12
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_a_5",
+     "kind": "passive",
+     "name": "Strong Arm",
+     "does": "+15% damage of Javelin Cast.",
+     "icon": "icon_act_pick_h_12_6",
+     "branch": 0,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.15,
+       "skill": "wa_spear_throw"
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_a_6",
+     "kind": "passive",
+     "name": "Exposed Wounds",
+     "does": "+20% critical damage.",
+     "icon": "icon_act_pick_h_13_3",
+     "branch": 0,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "crit_damage",
+       "add": 0.2
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_a_7",
+     "kind": "passive",
+     "name": "Vicious Points",
+     "does": "+15% damage of Hail of Points.",
+     "icon": "icon_act_pick_h_10_5",
+     "branch": 0,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.15,
+       "skill": "wa_perforate"
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_a_8",
+     "kind": "passive",
+     "name": "Finish the Hunt",
+     "does": "Kills restore 30 stamina.",
+     "icon": "icon_act_passive_finish_the_hunt",
+     "branch": 0,
+     "row": 4,
+     "column": 1.5,
+     "on": [
+      {
+       "event": "kill",
+       "stamina": 30
+      }
+     ]
+    },
+    {
+     "id": "wa_haft_sweep",
+     "kind": "active",
+     "icon": "icon_act_haft_sweep",
+     "branch": 1,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_cyclone",
+     "kind": "active",
+     "icon": "icon_act_cyclone",
+     "branch": 1,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_trip",
+     "kind": "active",
+     "icon": "icon_act_trip",
+     "branch": 1,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_hold_the_line",
+     "kind": "active",
+     "icon": "icon_act_hold_the_line",
+     "branch": 1,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_javelins",
+     "kind": "active",
+     "icon": "icon_act_javelins",
+     "branch": 1,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_spear_b_1",
+     "kind": "passive",
+     "name": "Rooted Stance",
+     "does": "-12% stamina lost when blocking.",
+     "icon": "icon_act_passive_sure_footing",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "block_cost",
+       "add": -0.12
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_b_2",
+     "kind": "passive",
+     "name": "Sweeping Strength",
+     "does": "Haft Sweep throws foes 4 m back.",
+     "icon": "icon_act_pick_h_13_10",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "set": [
+      {
+       "skill": "wa_haft_sweep",
+       "fields": {
+        "knockback_cm": 400
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_b_3",
+     "kind": "passive",
+     "name": "Keep Away",
+     "does": "+10% damage within 5 m.",
+     "icon": "icon_act_passive_keep_away",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "near"
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_b_4",
+     "kind": "passive",
+     "name": "Whirling Shield",
+     "does": "-12% damage taken while blocking.",
+     "icon": "icon_act_pick_h_13_2",
+     "branch": 1,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "taken",
+       "add": -0.12,
+       "when": "blocking"
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_b_5",
+     "kind": "passive",
+     "name": "Tripwire",
+     "does": "-20% cooldown of Leg Reap.",
+     "icon": "icon_act_pick_h_9_3",
+     "branch": 1,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.2,
+       "skill": "wa_trip"
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_b_6",
+     "kind": "passive",
+     "name": "Coup de Grace",
+     "does": "+12% heavy attack damage.",
+     "icon": "icon_act_pick_a_14_9",
+     "branch": 1,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "heavy",
+       "add": 0.12
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_b_7",
+     "kind": "passive",
+     "name": "Wind Dancer",
+     "does": "+4% movement speed.",
+     "icon": "icon_act_pick_a_13_14",
+     "branch": 1,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "move",
+       "add": 0.04
+      }
+     ]
+    },
+    {
+     "id": "ps_spear_b_8",
+     "kind": "passive",
+     "name": "Phalanx",
+     "does": "Blocking a hit restores 8 stamina (once every 1 s).",
+     "icon": "icon_act_pick_h_3_5",
+     "branch": 1,
+     "row": 4,
+     "column": 1.5,
+     "on": [
+      {
+       "event": "block",
+       "stamina": 8,
+       "every": 1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wp_greatsword",
+   "weapon_class": "cl_greatblade",
+   "class_like": "cl_knight",
+   "name": "Greatsword",
+   "icon": "icon_item_wayfarers_greatsword",
+   "basic": "sk_great_cut",
+   "basic_like": "sk_hew",
+   "basic_name": "Great Cut",
+   "right": "block",
+   "weight": 1.3,
+   "hold_clip": "GreatHold",
+   "hold_left_cm": -16,
+   "light": {
+    "clip": "GreatswordChain1",
+    "hit_s": 0.38,
+    "total_s": 0.8,
+    "factor": 1.15,
+    "arc": 130,
+    "reach": 320,
+    "chain": [
+     {
+      "hit_s": 0.38,
+      "total_s": 0.8,
+      "factor": 1.1,
+      "step_cm": 30,
+      "clip": "GreatswordChain1"
+     },
+     {
+      "clip": "GreatswordChain2",
+      "hit_s": 0.36,
+      "total_s": 0.78,
+      "factor": 1.0,
+      "arc": 200,
+      "step_cm": 30
+     },
+     {
+      "clip": "GreatswordChain3",
+      "hit_s": 0.46,
+      "total_s": 1.05,
+      "factor": 1.9,
+      "arc": 80,
+      "reach": 340,
+      "step_cm": 60,
+      "knockback": 150
+     }
+    ]
+   },
+   "heavy": {
+    "clip": "GreatswordHeavy",
+    "hold_at_s": 0.267,
+    "raise_s": 0.25,
+    "draw_s": 0.9,
+    "hit_s": 0.24,
+    "total_s": 0.69,
+    "factor": 3.1,
+    "arc": 100,
+    "reach": 340,
+    "knockback": 120
+   },
+   "block": {
+    "share": 0.65,
+    "cost": 1.0,
+    "angle": 130
+   },
+   "skills": {
+    "wa_skull_splitter": {
+     "how": "arc",
+     "clip": "GreatswordSkullSplitter",
+     "windup_s": 0.61,
+     "total_s": 1.1,
+     "arc": 60,
+     "reach": 330,
+     "step_cm": 25
+    },
+    "wa_ground_breaker": {
+     "how": "ring",
+     "clip": "GreatswordGroundBreaker",
+     "windup_s": 0.55,
+     "total_s": 1.05
+    },
+    "wa_executioner": {
+     "how": "arc",
+     "clip": "GreatswordExecutioner",
+     "windup_s": 0.7,
+     "total_s": 1.3,
+     "arc": 60,
+     "reach": 330,
+     "step_cm": 25
+    },
+    "wa_iron_charge": {
+     "how": "rush",
+     "clip": "GreatswordIronCharge",
+     "windup_s": 0.25,
+     "total_s": 0.95,
+     "rush_cm": 800
+    },
+    "wa_unstoppable": {
+     "how": "self",
+     "clip": "GreatswordUnstoppable",
+     "windup_s": 0.25,
+     "total_s": 0.65
+    },
+    "wa_cleave": {
+     "how": "arc",
+     "clip": "GreatswordCleave",
+     "windup_s": 0.44,
+     "total_s": 0.9,
+     "arc": 170,
+     "reach": 350,
+     "step_cm": 25
+    },
+    "wa_steel_whirl": {
+     "how": "flurry",
+     "clip": "GreatswordSteelWhirl",
+     "windup_s": 0.4,
+     "total_s": 1.75,
+     "arc": 360,
+     "reach": 340,
+     "step_cm": 25,
+     "every_s": 0.45
+    },
+    "wa_crescent_wave": {
+     "how": "line",
+     "clip": "GreatswordCrescentWave",
+     "windup_s": 0.5,
+     "total_s": 0.95
+    },
+    "wa_hamstring_cut": {
+     "how": "arc",
+     "clip": "GreatswordHamstringCut",
+     "windup_s": 0.35,
+     "total_s": 0.8,
+     "arc": 120,
+     "reach": 320,
+     "step_cm": 25
+    },
+    "wa_blood_rage": {
+     "how": "self",
+     "clip": "GreatswordBloodRage",
+     "windup_s": 0.25,
+     "total_s": 0.65
+    }
+   },
+   "made": {
+    "wa_skull_splitter": {
+     "like": "sk_ringing_blow",
+     "looks": "sk_ringing_blow",
+     "name": "Skull Splitter",
+     "does": "An overhead drop that staggers up to 2 foes for a second.",
+     "fields": {
+      "damage": [
+       30,
+       37
+      ],
+      "stun_s": 1,
+      "max_targets": 2,
+      "cooldown_s": 15
+     }
+    },
+    "wa_ground_breaker": {
+     "like": "sk_shield_toll",
+     "looks": "sk_shield_toll",
+     "name": "Ground Breaker",
+     "does": "Drive the blade into the earth: up to 5 foes within 4.5 m, slowed 40%.",
+     "fields": {
+      "damage": [
+       20,
+       25
+      ],
+      "radius_cm": 450,
+      "slow": 0.6,
+      "slow_s": 3,
+      "max_targets": 5,
+      "cooldown_s": 18
+     }
+    },
+    "wa_executioner": {
+     "like": "sk_ringing_blow",
+     "looks": "sk_ringing_blow",
+     "name": "Executioner",
+     "does": "A slow, single, terrible blow. It can be dodged; it cannot be shrugged off.",
+     "fields": {
+      "damage": [
+       46,
+       56
+      ],
+      "max_targets": 1,
+      "cooldown_s": 22
+     }
+    },
+    "wa_iron_charge": {
+     "like": "sk_shield_rush",
+     "looks": "sk_shield_rush",
+     "name": "Bull Rush",
+     "does": "Run 8 m and rip the sword upward through up to 3 foes.",
+     "fields": {
+      "damage": [
+       17,
+       22
+      ],
+      "stun_s": 0.8,
+      "max_targets": 3,
+      "cooldown_s": 16
+     }
+    },
+    "wa_unstoppable": {
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "name": "Unstoppable",
+     "does": "Soak damage worth 18% of your health and never stagger, for 6 s.",
+     "fields": {
+      "absorb_share_of_max": 0.18,
+      "duration_s": 6,
+      "grit": true,
+      "cooldown_s": 26
+     }
+    },
+    "wa_cleave": {
+     "like": "sk_wide_sweep",
+     "looks": "sk_wide_sweep",
+     "name": "Reaver's Cleave",
+     "does": "One vast flat cut through up to 5 foes.",
+     "fields": {
+      "damage": [
+       20,
+       25
+      ],
+      "max_targets": 5,
+      "cooldown_s": 9
+     }
+    },
+    "wa_steel_whirl": {
+     "like": "sk_wide_sweep",
+     "looks": "sk_wide_sweep",
+     "name": "Steel Tempest",
+     "does": "Three walking turns with the blade at arm's length.",
+     "fields": {
+      "damage": [
+       12,
+       15
+      ],
+      "hits": 3,
+      "max_targets": 5,
+      "cooldown_s": 17
+     }
+    },
+    "wa_crescent_wave": {
+     "like": "sk_ringing_blow",
+     "looks": "sk_ringing_blow",
+     "name": "Crescent Wave",
+     "does": "A rising cut that sends a wave 12 m ahead.",
+     "fields": {
+      "damage": [
+       21,
+       26
+      ],
+      "width_cm": 240,
+      "range_cm": 1200,
+      "max_targets": 5,
+      "cooldown_s": 14
+     }
+    },
+    "wa_hamstring_cut": {
+     "like": "sk_wide_sweep",
+     "looks": "sk_wide_sweep",
+     "name": "Low Reap",
+     "does": "A cut at the knees: up to 3 foes slowed 40% for 4 s.",
+     "fields": {
+      "damage": [
+       14,
+       18
+      ],
+      "slow": 0.6,
+      "slow_s": 4,
+      "max_targets": 3,
+      "cooldown_s": 11
+     }
+    },
+    "wa_blood_rage": {
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "name": "Blood Rage",
+     "does": "20% more damage for 6 s.",
+     "fields": {
+      "damage_done_multiplier": 1.2,
+      "duration_s": 6,
+      "cooldown_s": 28
+     }
+    }
+   },
+   "branches": [
+    "Onslaught",
+    "Tempest"
+   ],
+   "nodes": [
+    {
+     "id": "wa_skull_splitter",
+     "kind": "active",
+     "icon": "icon_act_skull_splitter",
+     "branch": 0,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_ground_breaker",
+     "kind": "active",
+     "icon": "icon_act_ground_breaker",
+     "branch": 0,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_executioner",
+     "kind": "active",
+     "icon": "icon_act_executioner",
+     "branch": 0,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_iron_charge",
+     "kind": "active",
+     "icon": "icon_act_iron_charge",
+     "branch": 0,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_unstoppable",
+     "kind": "active",
+     "icon": "icon_act_unstoppable",
+     "branch": 0,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_greatsword_a_1",
+     "kind": "passive",
+     "name": "Heavy Hands",
+     "does": "+12% heavy attack damage.",
+     "icon": "icon_skill_ringing_blow",
+     "branch": 0,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "heavy",
+       "add": 0.12
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_a_2",
+     "kind": "passive",
+     "name": "Bonecrusher",
+     "does": "+10% damage against slowed, rooted or stunned foes.",
+     "icon": "icon_act_pick_h_6_10",
+     "branch": 0,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "held"
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_a_3",
+     "kind": "passive",
+     "name": "Relentless Weight",
+     "does": "+15% damage of Skull Splitter.",
+     "icon": "icon_act_passive_follow_through",
+     "branch": 0,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.15,
+       "skill": "wa_skull_splitter"
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_a_4",
+     "kind": "passive",
+     "name": "Indomitable",
+     "does": "-6% damage taken.",
+     "icon": "icon_act_pick_h_13_1",
+     "branch": 0,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "taken",
+       "add": -0.06
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_a_5",
+     "kind": "passive",
+     "name": "Momentum",
+     "does": "Heavy attack hits give +10% attack speed for 4 s.",
+     "icon": "icon_act_passive_wind_up",
+     "branch": 0,
+     "row": 3,
+     "column": 1,
+     "on": [
+      {
+       "event": "heavy",
+       "buff": "speed",
+       "add": 0.1,
+       "seconds": 4
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_a_6",
+     "kind": "passive",
+     "name": "Aftershock",
+     "does": "Ground Breaker slows for 4 s.",
+     "icon": "icon_act_pick_c_6_0",
+     "branch": 0,
+     "row": 3,
+     "column": 2,
+     "set": [
+      {
+       "skill": "wa_ground_breaker",
+       "fields": {
+        "slow_s": 4
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_a_7",
+     "kind": "passive",
+     "name": "Headsman",
+     "does": "+15% damage against foes below 35% health.",
+     "icon": "icon_act_pick_a_14_10",
+     "branch": 0,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.15,
+       "when": "low"
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_a_8",
+     "kind": "passive",
+     "name": "Iron Lungs",
+     "does": "+12% stamina recovery.",
+     "icon": "icon_act_pick_h_8_0",
+     "branch": 0,
+     "row": 4,
+     "column": 1.5,
+     "mods": [
+      {
+       "stat": "stamina_regen",
+       "add": 0.12
+      }
+     ]
+    },
+    {
+     "id": "wa_cleave",
+     "kind": "active",
+     "icon": "icon_act_cleave",
+     "branch": 1,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_steel_whirl",
+     "kind": "active",
+     "icon": "icon_act_steel_whirl",
+     "branch": 1,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_crescent_wave",
+     "kind": "active",
+     "icon": "icon_act_crescent_wave",
+     "branch": 1,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_hamstring_cut",
+     "kind": "active",
+     "icon": "icon_act_hamstring_cut",
+     "branch": 1,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_blood_rage",
+     "kind": "active",
+     "icon": "icon_act_blood_rage",
+     "branch": 1,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_greatsword_b_1",
+     "kind": "passive",
+     "name": "Wide Arc",
+     "does": "+8% attack reach.",
+     "icon": "icon_act_passive_long_blade",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "reach",
+       "add": 0.08
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_b_2",
+     "kind": "passive",
+     "name": "Storm Rising",
+     "does": "+6% attack speed.",
+     "icon": "icon_act_passive_storm_of_steel",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "speed",
+       "add": 0.06
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_b_3",
+     "kind": "passive",
+     "name": "Bloodthirst",
+     "does": "4% of damage dealt returned as health.",
+     "icon": "icon_act_passive_drink_deep",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "steal",
+       "add": 0.04
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_b_4",
+     "kind": "passive",
+     "name": "Whirlpool",
+     "does": "+15% damage of Steel Tempest.",
+     "icon": "icon_act_pick_f_4_1",
+     "branch": 1,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.15,
+       "skill": "wa_steel_whirl"
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_b_5",
+     "kind": "passive",
+     "name": "Unchained Fury",
+     "does": "Kills cut your skill cooldowns by 2 s.",
+     "icon": "icon_act_pick_d_7_5",
+     "branch": 1,
+     "row": 3,
+     "column": 1,
+     "on": [
+      {
+       "event": "kill",
+       "cooldown": 2
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_b_6",
+     "kind": "passive",
+     "name": "Crimson Vow",
+     "does": "Blood Rage lasts 8 s.",
+     "icon": "icon_act_pick_b_14_4",
+     "branch": 1,
+     "row": 3,
+     "column": 2,
+     "set": [
+      {
+       "skill": "wa_blood_rage",
+       "fields": {
+        "duration_s": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_b_7",
+     "kind": "passive",
+     "name": "Cutting Wind",
+     "does": "-20% cooldown of Crescent Wave.",
+     "icon": "icon_act_pick_f_0_12",
+     "branch": 1,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.2,
+       "skill": "wa_crescent_wave"
+      }
+     ]
+    },
+    {
+     "id": "ps_greatsword_b_8",
+     "kind": "passive",
+     "name": "Last Man Standing",
+     "does": "+12% damage while you are below 40% health.",
+     "icon": "icon_act_passive_mountain",
+     "branch": 1,
+     "row": 4,
+     "column": 1.5,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.12,
+       "when": "self_low"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wp_musket",
+   "weapon_class": "cl_musketeer",
+   "class_like": "cl_archer",
+   "name": "Musket",
+   "icon": "icon_item_rimwatch_musket",
+   "basic": "sk_musket_shot",
+   "basic_like": "sk_quick_shot",
+   "basic_name": "Musket Shot",
+   "basic_looks": "sk_musket_shot",
+   "right": "aim",
+   "weight": 1.0,
+   "aim_clip": "MusketAim",
+   "hold_clip": "MusketHold",
+   "hold_left_cm": 28,
+   "zoom_most": 3,
+   "light": {
+    "clip": "MusketShoot",
+    "hit_s": 0.07,
+    "total_s": 1.35,
+    "factor": 1.7,
+    "range": 7000,
+    "speed": 14000,
+    "after": "MusketReload",
+    "after_s": 0.4
+   },
+   "heavy": {
+    "clip": "MusketAim",
+    "from_press": true,
+    "hold_at_s": 0.1,
+    "raise_s": 0.14,
+    "draw_s": 0.9,
+    "hit_s": 0.04,
+    "total_s": 1.45,
+    "factor": 3.3,
+    "range": 8000,
+    "speed": 16000,
+    "loose": "MusketShoot",
+    "after": "MusketReload",
+    "after_s": 0.4
+   },
+   "skills": {
+    "wa_power_shot": {
+     "how": "shot",
+     "clip": "MusketPowerShot",
+     "windup_s": 0.44,
+     "total_s": 0.9,
+     "speed": 14000,
+     "range": 5500
+    },
+    "wa_crippling_ball": {
+     "how": "shot",
+     "clip": "MusketCripplingBall",
+     "windup_s": 0.25,
+     "total_s": 0.7,
+     "speed": 13000,
+     "range": 4000
+    },
+    "wa_piercing_round": {
+     "how": "line",
+     "clip": "MusketPiercingRound",
+     "windup_s": 0.42,
+     "total_s": 0.85
+    },
+    "wa_stunning_shot": {
+     "how": "shot",
+     "clip": "MusketStunningShot",
+     "windup_s": 0.29,
+     "total_s": 0.7,
+     "speed": 13000,
+     "range": 3000
+    },
+    "wa_steady_aim": {
+     "how": "self",
+     "clip": "MusketSteadyAim",
+     "windup_s": 0.25,
+     "total_s": 0.65
+    },
+    "wa_buckshot": {
+     "how": "fan",
+     "clip": "MusketBuckshot",
+     "windup_s": 0.25,
+     "total_s": 0.75,
+     "count": 6,
+     "spread": 16,
+     "speed": 11000,
+     "range": 1000
+    },
+    "wa_powder_bomb": {
+     "how": "burst",
+     "clip": "MusketPowderBomb",
+     "windup_s": 0.44,
+     "total_s": 0.95
+    },
+    "wa_powder_flash": {
+     "how": "ground",
+     "clip": "MusketPowderFlash",
+     "windup_s": 0.28,
+     "total_s": 0.68
+    },
+    "wa_butt_stroke": {
+     "how": "arc",
+     "windup_s": 0.24,
+     "total_s": 0.65,
+     "clip": "GreatSwing",
+     "arc": 80,
+     "reach": 240
+    },
+    "wa_fall_back": {
+     "how": "self",
+     "windup_s": 0.0,
+     "total_s": 0.5,
+     "clip": "LeapBack"
+    }
+   },
+   "made": {
+    "wa_power_shot": {
+     "like": "sk_drawn_shot",
+     "looks": "sk_musket_shot",
+     "name": "Power Shot",
+     "does": "A double charge up to 55 m.",
+     "fields": {
+      "damage": [
+       34,
+       41
+      ],
+      "range_cm": 5500,
+      "cooldown_s": 12
+     }
+    },
+    "wa_crippling_ball": {
+     "like": "sk_anchor_shot",
+     "looks": "sk_musket_shot",
+     "name": "Crippling Ball",
+     "does": "A low shot: 40% slower for 4 s.",
+     "fields": {
+      "damage": [
+       15,
+       19
+      ],
+      "slow": 0.6,
+      "slow_s": 4,
+      "range_cm": 4000,
+      "cooldown_s": 11
+     }
+    },
+    "wa_piercing_round": {
+     "like": "sk_drawn_shot",
+     "looks": "sk_musket_shot",
+     "name": "Piercing Round",
+     "does": "Through up to 4 foes in a line.",
+     "fields": {
+      "damage": [
+       23,
+       28
+      ],
+      "width_cm": 100,
+      "range_cm": 3500,
+      "max_targets": 4,
+      "cooldown_s": 15
+     }
+    },
+    "wa_stunning_shot": {
+     "like": "sk_quick_shot",
+     "looks": "sk_musket_shot",
+     "name": "Stopping Shot",
+     "does": "A snap shot that staggers one foe for a second.",
+     "fields": {
+      "damage": [
+       14,
+       18
+      ],
+      "stun_s": 1,
+      "range_cm": 3000,
+      "cooldown_s": 18
+     }
+    },
+    "wa_steady_aim": {
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "name": "Steady Aim",
+     "does": "15% more damage for 6 s.",
+     "fields": {
+      "damage_done_multiplier": 1.15,
+      "duration_s": 6,
+      "cooldown_s": 26
+     }
+    },
+    "wa_buckshot": {
+     "like": "sk_splitting_volley",
+     "looks": "sk_musket_shot",
+     "name": "Buckshot",
+     "does": "Six pellets in a wide, short fan.",
+     "fields": {
+      "damage": [
+       9,
+       11
+      ],
+      "range_cm": 1000,
+      "max_targets": 4,
+      "cooldown_s": 10
+     }
+    },
+    "wa_powder_bomb": {
+     "like": "sk_drawn_shot",
+     "looks": "sk_musket_shot",
+     "name": "Powder Bomb",
+     "does": "Choose the ground: a bomb bursts on up to 5 foes.",
+     "fields": {
+      "damage": [
+       24,
+       29
+      ],
+      "radius_cm": 350,
+      "range_cm": 2500,
+      "max_targets": 5,
+      "cooldown_s": 17
+     }
+    },
+    "wa_powder_flash": {
+     "like": "sk_quiet_ground",
+     "looks": "sk_shield_toll",
+     "name": "Powder Trap",
+     "does": "Choose the ground: a charge that goes off under the first foe.",
+     "fields": {
+      "damage_per_s": 0,
+      "slow": 0.6,
+      "slow_s": 3,
+      "damage": [
+       16,
+       20
+      ],
+      "radius_cm": 300,
+      "duration_s": 8,
+      "range_cm": 1200,
+      "max_targets": 3,
+      "cooldown_s": 20
+     }
+    },
+    "wa_butt_stroke": {
+     "like": "sk_shield_rush",
+     "looks": "sk_shield_rush",
+     "name": "Butt Stroke",
+     "does": "The heavy end of the musket to the head. Stuns for a second and a half.",
+     "fields": {
+      "damage": [
+       11,
+       14
+      ],
+      "stun_s": 1.5,
+      "max_targets": 1,
+      "cooldown_s": 13
+     }
+    },
+    "wa_fall_back": {
+     "like": "sk_leap_back",
+     "looks": "sk_leap_back",
+     "name": "Fall Back",
+     "does": "Leaps six metres back, out of any hold.",
+     "fields": {
+      "move_cm": -600,
+      "frees_holds": true,
+      "cooldown_s": 12
+     }
+    }
+   },
+   "branches": [
+    "Marksman",
+    "Black Powder"
+   ],
+   "nodes": [
+    {
+     "id": "wa_power_shot",
+     "kind": "active",
+     "icon": "icon_act_power_shot",
+     "branch": 0,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_crippling_ball",
+     "kind": "active",
+     "icon": "icon_act_crippling_ball",
+     "branch": 0,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_piercing_round",
+     "kind": "active",
+     "icon": "icon_act_piercing_round",
+     "branch": 0,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_stunning_shot",
+     "kind": "active",
+     "icon": "icon_act_stunning_shot",
+     "branch": 0,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_steady_aim",
+     "kind": "active",
+     "icon": "icon_act_steady_aim",
+     "branch": 0,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_musket_a_1",
+     "kind": "passive",
+     "name": "Rifled Barrel",
+     "does": "+8% damage beyond 15 m.",
+     "icon": "icon_act_passive_long_barrel",
+     "branch": 0,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.08,
+       "when": "far"
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_a_2",
+     "kind": "passive",
+     "name": "Called Shot",
+     "does": "+15% headshot damage.",
+     "icon": "icon_act_passive_deadeye",
+     "branch": 0,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "head",
+       "add": 0.15
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_a_3",
+     "kind": "passive",
+     "name": "Tight Wadding",
+     "does": "+6% skill damage.",
+     "icon": "icon_act_pick_h_1_5",
+     "branch": 0,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.06
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_a_4",
+     "kind": "passive",
+     "name": "Cold Blood",
+     "does": "+5% critical chance.",
+     "icon": "icon_act_pick_h_1_3",
+     "branch": 0,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "crit",
+       "add": 0.05
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_a_5",
+     "kind": "passive",
+     "name": "Kill Zone",
+     "does": "+10% damage against slowed, rooted or stunned foes.",
+     "icon": "icon_act_pick_d_3_10",
+     "branch": 0,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "held"
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_a_6",
+     "kind": "passive",
+     "name": "Hollow Point",
+     "does": "+20% critical damage.",
+     "icon": "icon_act_pick_d_4_14",
+     "branch": 0,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "crit_damage",
+       "add": 0.2
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_a_7",
+     "kind": "passive",
+     "name": "Longer Fuse",
+     "does": "Steady Aim lasts 8 s.",
+     "icon": "icon_act_pick_h_10_10",
+     "branch": 0,
+     "row": 4,
+     "column": 0.5,
+     "set": [
+      {
+       "skill": "wa_steady_aim",
+       "fields": {
+        "duration_s": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_a_8",
+     "kind": "passive",
+     "name": "Next Target",
+     "does": "Kills cut your skill cooldowns by 2 s.",
+     "icon": "icon_act_pick_d_3_9",
+     "branch": 0,
+     "row": 4,
+     "column": 1.5,
+     "on": [
+      {
+       "event": "kill",
+       "cooldown": 2
+      }
+     ]
+    },
+    {
+     "id": "wa_buckshot",
+     "kind": "active",
+     "icon": "icon_act_buckshot",
+     "branch": 1,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_powder_bomb",
+     "kind": "active",
+     "icon": "icon_act_powder_bomb",
+     "branch": 1,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_powder_flash",
+     "kind": "active",
+     "icon": "icon_act_powder_flash",
+     "branch": 1,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_butt_stroke",
+     "kind": "active",
+     "icon": "icon_act_butt_stroke",
+     "branch": 1,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_fall_back",
+     "kind": "active",
+     "icon": "icon_act_fall_back",
+     "branch": 1,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_musket_b_1",
+     "kind": "passive",
+     "name": "Fast Loader",
+     "does": "+7% attack speed.",
+     "icon": "icon_act_passive_quick_hands",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "speed",
+       "add": 0.07
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_b_2",
+     "kind": "passive",
+     "name": "Close Quarters",
+     "does": "+10% damage within 5 m.",
+     "icon": "icon_act_pick_d_8_13",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "near"
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_b_3",
+     "kind": "passive",
+     "name": "Extra Powder",
+     "does": "Powder Bomb bursts 4.2 m wide each way.",
+     "icon": "icon_act_pick_d_11_11",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "set": [
+      {
+       "skill": "wa_powder_bomb",
+       "fields": {
+        "radius_cm": 420
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_b_4",
+     "kind": "passive",
+     "name": "Trapper",
+     "does": "-20% cooldown of Powder Trap.",
+     "icon": "icon_act_pick_d_10_6",
+     "branch": 1,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.2,
+       "skill": "wa_powder_flash"
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_b_5",
+     "kind": "passive",
+     "name": "Shoot and Scoot",
+     "does": "-15% dodge stamina cost.",
+     "icon": "icon_act_passive_shoot_and_move",
+     "branch": 1,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "dodge_cost",
+       "add": -0.15
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_b_6",
+     "kind": "passive",
+     "name": "Smoke Screen",
+     "does": "-10% damage taken for 3 s after a dodge.",
+     "icon": "icon_act_pick_d_10_15",
+     "branch": 1,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "taken",
+       "add": -0.1,
+       "when": "dodged"
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_b_7",
+     "kind": "passive",
+     "name": "Bayonet Drill",
+     "does": "+15% damage of Butt Stroke.",
+     "icon": "icon_act_pick_d_8_2",
+     "branch": 1,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.15,
+       "skill": "wa_butt_stroke"
+      }
+     ]
+    },
+    {
+     "id": "ps_musket_b_8",
+     "kind": "passive",
+     "name": "Veteran",
+     "does": "Kills restore 30 stamina.",
+     "icon": "icon_act_pick_h_15_1",
+     "branch": 1,
+     "row": 4,
+     "column": 1.5,
+     "on": [
+      {
+       "event": "kill",
+       "stamina": 30
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wp_katana",
+   "weapon_class": "cl_ronin",
+   "class_like": "cl_knight",
+   "name": "Katana",
+   "icon": "icon_item_ronins_katana",
+   "basic": "sk_katana_cut",
+   "basic_like": "sk_hew",
+   "basic_name": "Katana Cut",
+   "right": "block",
+   "weight": 0.95,
+   "hold_clip": "KatanaStance",
+   "hold_sheathed": true,
+   "light": {
+    "clip": "KatanaChain1",
+    "hit_s": 0.34,
+    "total_s": 0.72,
+    "factor": 0.8,
+    "arc": 115,
+    "reach": 290,
+    "chain": [
+     {
+      "factor": 0.8,
+      "clip": "KatanaChain1",
+      "hit_s": 0.34,
+      "total_s": 0.72,
+      "step_cm": 30
+     },
+     {
+      "factor": 0.8,
+      "clip": "KatanaChain2",
+      "hit_s": 0.3,
+      "total_s": 0.68,
+      "step_cm": 30
+     },
+     {
+      "factor": 1.45,
+      "arc": 75,
+      "reach": 310,
+      "knockback": 90,
+      "clip": "KatanaChain3",
+      "hit_s": 0.44,
+      "total_s": 1.05,
+      "step_cm": 60
+     }
+    ]
+   },
+   "heavy": {
+    "raise_s": 0.2,
+    "draw_s": 0.65,
+    "factor": 2.6,
+    "arc": 55,
+    "reach": 370,
+    "knockback": 60,
+    "clip": "KatanaHeavy",
+    "hold_at_s": 0.267,
+    "hit_s": 0.2,
+    "total_s": 0.65
+   },
+   "block": {
+    "share": 0.6,
+    "cost": 1.0,
+    "angle": 130
+   },
+   "skills": {
+    "wa_iai_draw": {
+     "how": "arc",
+     "clip": "KatanaIaiDraw",
+     "windup_s": 0.36,
+     "total_s": 0.9,
+     "arc": 160,
+     "reach": 330,
+     "step_cm": 28
+    },
+    "wa_flash_step": {
+     "how": "rush",
+     "clip": "KatanaFlashStep",
+     "windup_s": 0.2,
+     "total_s": 0.75,
+     "rush_cm": 800,
+     "through": true
+    },
+    "wa_moonfall": {
+     "how": "arc",
+     "clip": "KatanaMoonfall",
+     "windup_s": 0.6,
+     "total_s": 1.2,
+     "arc": 60,
+     "reach": 310,
+     "step_cm": 113
+    },
+    "wa_empty_scabbard": {
+     "how": "self",
+     "clip": "KatanaEmptyScabbard",
+     "windup_s": 0.12,
+     "total_s": 0.52,
+     "answer": "KatanaIaiDraw"
+    },
+    "wa_still_water": {
+     "how": "self",
+     "clip": "KatanaStillWater",
+     "windup_s": 0.3,
+     "total_s": 0.8
+    },
+    "wa_crossing_winds": {
+     "how": "flurry",
+     "clip": "KatanaCrossingWinds",
+     "windup_s": 0.2,
+     "total_s": 1.35,
+     "arc": 120,
+     "reach": 300,
+     "step_cm": 25,
+     "every_s": 0.333
+    },
+    "wa_crescent_moon": {
+     "how": "line",
+     "clip": "KatanaCrescentMoon",
+     "windup_s": 0.38,
+     "total_s": 0.85
+    },
+    "wa_reed_cutter": {
+     "how": "arc",
+     "clip": "KatanaReedCutter",
+     "windup_s": 0.32,
+     "total_s": 0.75,
+     "arc": 120,
+     "reach": 300,
+     "step_cm": 38
+    },
+    "wa_circle_of_steel": {
+     "how": "ring",
+     "clip": "KatanaCircleOfSteel",
+     "windup_s": 0.42,
+     "total_s": 0.95
+    },
+    "wa_petal_guard": {
+     "how": "self",
+     "clip": "KatanaPetalGuard",
+     "windup_s": 0.2,
+     "total_s": 0.6
+    }
+   },
+   "made": {
+    "wa_iai_draw": {
+     "like": "sk_wide_sweep",
+     "looks": "sk_wide_sweep",
+     "name": "Iaido Draw",
+     "does": "Sheathe, breathe, and cut on the draw. Up to 3 foes in front.",
+     "fields": {
+      "damage": [
+       30,
+       37
+      ],
+      "max_targets": 3,
+      "cooldown_s": 12
+     }
+    },
+    "wa_flash_step": {
+     "like": "sk_slip_step",
+     "looks": "sk_slip_step",
+     "name": "Flash Step",
+     "does": "Pass 8 m through your foes. The cut is felt after you have gone by.",
+     "fields": {
+      "damage": [
+       20,
+       25
+      ],
+      "max_targets": 3,
+      "cooldown_s": 13
+     }
+    },
+    "wa_moonfall": {
+     "like": "sk_ringing_blow",
+     "looks": "sk_ringing_blow",
+     "name": "Moonfall",
+     "does": "A leaping two-handed cut on one foe.",
+     "fields": {
+      "damage": [
+       38,
+       46
+      ],
+      "max_targets": 1,
+      "cooldown_s": 19
+     }
+    },
+    "wa_empty_scabbard": {
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "name": "Empty Scabbard",
+     "does": "For 1.2 s the next blow from the front is turned aside and answered.",
+     "fields": {
+      "counter_s": 1.2,
+      "damage": [
+       24,
+       30
+      ],
+      "max_targets": 1,
+      "cooldown_s": 18
+     }
+    },
+    "wa_still_water": {
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "name": "Still Water",
+     "does": "A quiet breath: 18% more damage for 6 s.",
+     "fields": {
+      "damage_done_multiplier": 1.18,
+      "duration_s": 6,
+      "cooldown_s": 26
+     }
+    },
+    "wa_crossing_winds": {
+     "like": "sk_low_cut",
+     "looks": "sk_low_cut",
+     "name": "Crossing Winds",
+     "does": "Three flowing cuts, a step with each.",
+     "fields": {
+      "damage": [
+       11,
+       14
+      ],
+      "hits": 3,
+      "max_targets": 3,
+      "cooldown_s": 13
+     }
+    },
+    "wa_crescent_moon": {
+     "like": "sk_ringing_blow",
+     "looks": "sk_ringing_blow",
+     "name": "Crescent Moon",
+     "does": "A rising cut whose edge flies 10 m.",
+     "fields": {
+      "damage": [
+       20,
+       25
+      ],
+      "width_cm": 200,
+      "range_cm": 1000,
+      "max_targets": 4,
+      "cooldown_s": 14
+     }
+    },
+    "wa_reed_cutter": {
+     "like": "sk_low_cut",
+     "looks": "sk_low_cut",
+     "name": "Reed Cutter",
+     "does": "A kneeling cut: up to 2 foes slowed 40% for 4 s.",
+     "fields": {
+      "damage": [
+       14,
+       18
+      ],
+      "slow": 0.6,
+      "slow_s": 4,
+      "max_targets": 2,
+      "cooldown_s": 10
+     }
+    },
+    "wa_circle_of_steel": {
+     "like": "sk_wide_sweep",
+     "looks": "sk_wide_sweep",
+     "name": "Circle of Steel",
+     "does": "A level cut all the way round: up to 5 foes.",
+     "fields": {
+      "damage": [
+       18,
+       22
+      ],
+      "radius_cm": 350,
+      "max_targets": 5,
+      "cooldown_s": 16
+     }
+    },
+    "wa_petal_guard": {
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "name": "Petal Guard",
+     "does": "Guard high: 40% less damage and no staggering for 3 s.",
+     "fields": {
+      "damage_taken_multiplier": 0.6,
+      "duration_s": 3,
+      "grit": true,
+      "cooldown_s": 22
+     }
+    }
+   },
+   "branches": [
+    "Iaido",
+    "Kenjutsu"
+   ],
+   "nodes": [
+    {
+     "id": "wa_iai_draw",
+     "kind": "active",
+     "icon": "icon_act_kat_iai_draw",
+     "branch": 0,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_flash_step",
+     "kind": "active",
+     "icon": "icon_act_kat_flash_step",
+     "branch": 0,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_moonfall",
+     "kind": "active",
+     "icon": "icon_act_kat_moonfall",
+     "branch": 0,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_empty_scabbard",
+     "kind": "active",
+     "icon": "icon_act_kat_empty_scabbard",
+     "branch": 0,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_still_water",
+     "kind": "active",
+     "icon": "icon_act_kat_still_water",
+     "branch": 0,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_katana_a_1",
+     "kind": "passive",
+     "name": "Battojutsu",
+     "does": "+12% damage for 5 s after a weapon swap.",
+     "icon": "icon_act_kat_battojutsu",
+     "branch": 0,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.12,
+       "when": "swapped"
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_a_2",
+     "kind": "passive",
+     "name": "Unbroken Focus",
+     "does": "+6% critical chance.",
+     "icon": "icon_act_kat_unbroken_focus",
+     "branch": 0,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "crit",
+       "add": 0.06
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_a_3",
+     "kind": "passive",
+     "name": "One Breath",
+     "does": "+15% damage of Iaido Draw.",
+     "icon": "icon_act_kat_one_breath",
+     "branch": 0,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.15,
+       "skill": "wa_iai_draw"
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_a_4",
+     "kind": "passive",
+     "name": "Killing Distance",
+     "does": "+10% damage against foes above 95% health.",
+     "icon": "icon_act_kat_killing_distance",
+     "branch": 0,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "full"
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_a_5",
+     "kind": "passive",
+     "name": "Folded Steel",
+     "does": "+20% critical damage.",
+     "icon": "icon_act_kat_folded_steel",
+     "branch": 0,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "crit_damage",
+       "add": 0.2
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_a_6",
+     "kind": "passive",
+     "name": "Empty Mind",
+     "does": "Still Water lasts 8 s.",
+     "icon": "icon_act_pick_b_15_13",
+     "branch": 0,
+     "row": 3,
+     "column": 2,
+     "set": [
+      {
+       "skill": "wa_still_water",
+       "fields": {
+        "duration_s": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_a_7",
+     "kind": "passive",
+     "name": "Turned Blade",
+     "does": "A perfect block cuts your skill cooldowns by 2 s.",
+     "icon": "icon_act_pick_f_11_2",
+     "branch": 0,
+     "row": 4,
+     "column": 0.5,
+     "on": [
+      {
+       "event": "parry",
+       "cooldown": 2
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_a_8",
+     "kind": "passive",
+     "name": "Falling Moon",
+     "does": "-20% cooldown of Moonfall.",
+     "icon": "icon_act_pick_b_10_14",
+     "branch": 0,
+     "row": 4,
+     "column": 1.5,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.2,
+       "skill": "wa_moonfall"
+      }
+     ]
+    },
+    {
+     "id": "wa_crossing_winds",
+     "kind": "active",
+     "icon": "icon_act_kat_crossing_winds",
+     "branch": 1,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_crescent_moon",
+     "kind": "active",
+     "icon": "icon_act_kat_crescent_moon",
+     "branch": 1,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_reed_cutter",
+     "kind": "active",
+     "icon": "icon_act_kat_reed_cutter",
+     "branch": 1,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_circle_of_steel",
+     "kind": "active",
+     "icon": "icon_act_kat_circle_of_steel",
+     "branch": 1,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_petal_guard",
+     "kind": "active",
+     "icon": "icon_act_kat_petal_guard",
+     "branch": 1,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_katana_b_1",
+     "kind": "passive",
+     "name": "Flowing Form",
+     "does": "+7% attack speed.",
+     "icon": "icon_act_pick_b_6_15",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "speed",
+       "add": 0.07
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_b_2",
+     "kind": "passive",
+     "name": "Willow Step",
+     "does": "-16% dodge stamina cost.",
+     "icon": "icon_act_pick_b_9_15",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "dodge_cost",
+       "add": -0.16
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_b_3",
+     "kind": "passive",
+     "name": "Three Winds",
+     "does": "+15% damage of Crossing Winds.",
+     "icon": "icon_act_pick_f_4_0",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.15,
+       "skill": "wa_crossing_winds"
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_b_4",
+     "kind": "passive",
+     "name": "Long Shadow",
+     "does": "+7% attack reach.",
+     "icon": "icon_act_pick_b_7_4",
+     "branch": 1,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "reach",
+       "add": 0.07
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_b_5",
+     "kind": "passive",
+     "name": "Reaper of Reeds",
+     "does": "+10% damage against slowed, rooted or stunned foes.",
+     "icon": "icon_act_pick_b_0_13",
+     "branch": 1,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "held"
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_b_6",
+     "kind": "passive",
+     "name": "Falling Petals",
+     "does": "Dodging restores 6 stamina (once every 2 s).",
+     "icon": "icon_act_pick_b_10_15",
+     "branch": 1,
+     "row": 3,
+     "column": 2,
+     "on": [
+      {
+       "event": "dodge",
+       "stamina": 6,
+       "every": 2
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_b_7",
+     "kind": "passive",
+     "name": "Last Stand of the House",
+     "does": "-12% damage taken while you are below 40% health.",
+     "icon": "icon_act_kat_last_stand_of_the_house",
+     "branch": 1,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "taken",
+       "add": -0.12,
+       "when": "self_low"
+      }
+     ]
+    },
+    {
+     "id": "ps_katana_b_8",
+     "kind": "passive",
+     "name": "Clean Cut",
+     "does": "Kills restore 7% health.",
+     "icon": "icon_act_pick_b_14_4",
+     "branch": 1,
+     "row": 4,
+     "column": 1.5,
+     "on": [
+      {
+       "event": "kill",
+       "heal": 0.07
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wp_fists",
+   "weapon_class": "cl_brawler",
+   "class_like": "cl_skirmisher",
+   "name": "Fists",
+   "icon": "icon_item_watchmans_gloves",
+   "basic": "sk_fist_jab",
+   "basic_like": "sk_twin_cut",
+   "basic_name": "Jab",
+   "right": "block",
+   "weight": 0.85,
+   "light": {
+    "clip": "PunchRight",
+    "hit_s": 0.19,
+    "total_s": 0.4,
+    "factor": 0.58,
+    "arc": 80,
+    "reach": 200,
+    "chain": [
+     {
+      "hit_s": 0.19,
+      "total_s": 0.36,
+      "factor": 0.55,
+      "step_cm": 30
+     },
+     {
+      "clip": "PunchLeft",
+      "hit_s": 0.17,
+      "total_s": 0.35,
+      "factor": 0.55,
+      "step_cm": 30
+     },
+     {
+      "clip": "HookPunch",
+      "hit_s": 0.26,
+      "total_s": 0.62,
+      "factor": 1.0,
+      "arc": 100,
+      "reach": 220,
+      "step_cm": 90,
+      "knockback": 90
+     }
+    ]
+   },
+   "heavy": {
+    "clip": "PunchRight",
+    "hold_at_s": 0.36,
+    "raise_s": 0.16,
+    "draw_s": 0.5,
+    "hit_s": 0.12,
+    "total_s": 0.5,
+    "factor": 2.0,
+    "arc": 80,
+    "reach": 220,
+    "knockback": 80
+   },
+   "block": {
+    "share": 0.5,
+    "cost": 1.1,
+    "angle": 130
+   },
+   "skills": {
+    "wa_haymaker": {
+     "how": "arc",
+     "windup_s": 0.36,
+     "total_s": 0.85,
+     "clip": "HookPunch",
+     "arc": 60,
+     "reach": 230,
+     "step_cm": 130
+    },
+    "wa_rapid_jabs": {
+     "how": "flurry",
+     "windup_s": 0.12,
+     "total_s": 1.05,
+     "clip": "PunchLeft",
+     "clips": [
+      "PunchLeft",
+      "PunchRight"
+     ],
+     "arc": 70,
+     "reach": 220
+    },
+    "wa_uppercut": {
+     "how": "arc",
+     "windup_s": 0.26,
+     "total_s": 0.6,
+     "clip": "PunchRight",
+     "arc": 60,
+     "reach": 220
+    },
+    "wa_ground_slam": {
+     "how": "ring",
+     "windup_s": 0.42,
+     "total_s": 0.9,
+     "clip": "GreatChop"
+    },
+    "wa_rib_breaker": {
+     "how": "arc",
+     "windup_s": 0.28,
+     "total_s": 0.6,
+     "clip": "PunchLeft",
+     "arc": 70,
+     "reach": 220
+    },
+    "wa_flying_fist": {
+     "how": "rush",
+     "windup_s": 0.06,
+     "total_s": 0.4,
+     "clip": "PunchRight",
+     "rush_cm": 900
+    },
+    "wa_palm_wave": {
+     "how": "shot",
+     "windup_s": 0.26,
+     "total_s": 0.6,
+     "clip": "PunchLeft",
+     "speed": 4200,
+     "range": 2200
+    },
+    "wa_inner_calm": {
+     "how": "self",
+     "windup_s": 0.12,
+     "total_s": 0.4,
+     "clip": "StandFast"
+    },
+    "wa_battle_trance": {
+     "how": "self",
+     "windup_s": 0.1,
+     "total_s": 0.35,
+     "clip": "StandFast"
+    },
+    "wa_turning_fist": {
+     "how": "ring",
+     "windup_s": 0.26,
+     "total_s": 0.65,
+     "clip": "GreatSpin"
+    }
+   },
+   "made": {
+    "wa_haymaker": {
+     "like": "sk_ringing_blow",
+     "looks": "sk_ringing_blow",
+     "name": "Haymaker",
+     "does": "A punch with the whole body behind it. Throws the enemy back.",
+     "fields": {
+      "damage": [
+       27,
+       33
+      ],
+      "knockback_cm": 350,
+      "max_targets": 1,
+      "cooldown_s": 10
+     }
+    },
+    "wa_rapid_jabs": {
+     "like": "sk_low_cut",
+     "looks": "sk_low_cut",
+     "name": "Rapid Jabs",
+     "does": "Six fast jabs.",
+     "fields": {
+      "damage": [
+       6,
+       8
+      ],
+      "hits": 6,
+      "max_targets": 2,
+      "cooldown_s": 12
+     }
+    },
+    "wa_uppercut": {
+     "like": "sk_low_cut",
+     "looks": "sk_low_cut",
+     "name": "Uppercut",
+     "does": "Up under the chin. Stuns for a second and a half.",
+     "fields": {
+      "damage": [
+       14,
+       18
+      ],
+      "stun_s": 1.5,
+      "max_targets": 1,
+      "cooldown_s": 14
+     }
+    },
+    "wa_ground_slam": {
+     "like": "sk_shield_toll",
+     "looks": "sk_shield_toll",
+     "name": "Ground Slam",
+     "does": "Both fists into the ground: everyone within 4.5 m is hurt and slowed for 3 seconds.",
+     "fields": {
+      "damage": [
+       17,
+       21
+      ],
+      "radius_cm": 450,
+      "slow": 0.55,
+      "slow_s": 3,
+      "cooldown_s": 16,
+      "max_targets": 5
+     }
+    },
+    "wa_rib_breaker": {
+     "like": "sk_low_cut",
+     "looks": "sk_low_cut",
+     "name": "Rib Breaker",
+     "does": "A hook to the side that slows by 40% for 5 seconds.",
+     "fields": {
+      "damage": [
+       16,
+       20
+      ],
+      "slow": 0.6,
+      "slow_s": 5,
+      "max_targets": 1,
+      "cooldown_s": 9
+     }
+    },
+    "wa_flying_fist": {
+     "like": "sk_shield_rush",
+     "looks": "sk_shield_rush",
+     "name": "Flying Fist",
+     "does": "Leaps nine metres ahead, fist first.",
+     "fields": {
+      "damage": [
+       15,
+       19
+      ],
+      "cooldown_s": 10
+     }
+    },
+    "wa_palm_wave": {
+     "like": "sk_dawn_spark",
+     "looks": "sk_dawn_spark",
+     "name": "Palm Wave",
+     "does": "A blow of the open hand that flies 20 m.",
+     "fields": {
+      "damage": [
+       17,
+       21
+      ],
+      "range_cm": 2000,
+      "cooldown_s": 8
+     }
+    },
+    "wa_inner_calm": {
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "name": "Inner Calm",
+     "does": "A shell that soaks up damage worth a fifth of your health, for 8 seconds.",
+     "fields": {
+      "absorb_share_of_max": 0.2,
+      "duration_s": 8,
+      "cooldown_s": 24
+     }
+    },
+    "wa_battle_trance": {
+     "like": "sk_stand_fast",
+     "looks": "sk_stand_fast",
+     "name": "Battle Trance",
+     "does": "For 8 seconds everything you do hurts 20% more.",
+     "fields": {
+      "damage_done_multiplier": 1.2,
+      "duration_s": 8,
+      "cooldown_s": 25
+     }
+    },
+    "wa_turning_fist": {
+     "like": "sk_shield_toll",
+     "looks": "sk_shield_toll",
+     "name": "Turning Fist",
+     "does": "Turns with both arms out: everyone within 3.5 m is hit and thrown back.",
+     "fields": {
+      "damage": [
+       14,
+       18
+      ],
+      "radius_cm": 350,
+      "knockback_cm": 300,
+      "cooldown_s": 13,
+      "max_targets": 5
+     }
+    }
+   },
+   "branches": [
+    "Iron Knuckles",
+    "Flowing Water"
+   ],
+   "nodes": [
+    {
+     "id": "wa_haymaker",
+     "kind": "active",
+     "icon": "icon_act_haymaker",
+     "branch": 0,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_rapid_jabs",
+     "kind": "active",
+     "icon": "icon_act_rapid_jabs",
+     "branch": 0,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_uppercut",
+     "kind": "active",
+     "icon": "icon_act_uppercut",
+     "branch": 0,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_ground_slam",
+     "kind": "active",
+     "icon": "icon_act_ground_slam",
+     "branch": 0,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_rib_breaker",
+     "kind": "active",
+     "icon": "icon_act_rib_breaker",
+     "branch": 0,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_fists_a_1",
+     "kind": "passive",
+     "name": "Hard Hands",
+     "does": "+12% light attack damage.",
+     "icon": "icon_skill_strike",
+     "branch": 0,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "light",
+       "add": 0.12
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_a_2",
+     "kind": "passive",
+     "name": "Fast Hands",
+     "does": "+8% attack speed.",
+     "icon": "icon_item_whetstone",
+     "branch": 0,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "speed",
+       "add": 0.08
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_a_3",
+     "kind": "passive",
+     "name": "Knockout",
+     "does": "+20% damage of Haymaker.",
+     "icon": "icon_act_haymaker",
+     "branch": 0,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.2,
+       "skill": "wa_haymaker"
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_a_4",
+     "kind": "passive",
+     "name": "Seven, Eight",
+     "does": "Rapid Jabs lands eight blows instead of six.",
+     "icon": "icon_act_rapid_jabs",
+     "branch": 0,
+     "row": 3,
+     "column": 0,
+     "set": [
+      {
+       "skill": "wa_rapid_jabs",
+       "fields": {
+        "hits": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_a_5",
+     "kind": "passive",
+     "name": "Beat Them Down",
+     "does": "+12% damage against slowed, rooted or stunned foes.",
+     "icon": "icon_act_passive_beat_them_down",
+     "branch": 0,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.12,
+       "when": "held"
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_a_6",
+     "kind": "passive",
+     "name": "Heavy Fists",
+     "does": "+15% heavy attack damage.",
+     "icon": "icon_act_passive_heavy_fists",
+     "branch": 0,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "heavy",
+       "add": 0.15
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_a_7",
+     "kind": "passive",
+     "name": "Down and Out",
+     "does": "+15% damage against foes below 35% health.",
+     "icon": "icon_blessing_might",
+     "branch": 0,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.15,
+       "when": "low"
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_a_8",
+     "kind": "passive",
+     "name": "Prizefighter",
+     "does": "+6% critical chance. Critical hits restore 12 stamina (once every 1 s).",
+     "icon": "icon_skill_keen_eye",
+     "branch": 0,
+     "row": 4,
+     "column": 1.5,
+     "mods": [
+      {
+       "stat": "crit",
+       "add": 0.06
+      }
+     ],
+     "on": [
+      {
+       "event": "crit",
+       "stamina": 12,
+       "every": 1
+      }
+     ]
+    },
+    {
+     "id": "wa_flying_fist",
+     "kind": "active",
+     "icon": "icon_act_flying_fist",
+     "branch": 1,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_palm_wave",
+     "kind": "active",
+     "icon": "icon_act_palm_wave",
+     "branch": 1,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_inner_calm",
+     "kind": "active",
+     "icon": "icon_act_inner_calm",
+     "branch": 1,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_battle_trance",
+     "kind": "active",
+     "icon": "icon_act_battle_trance",
+     "branch": 1,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_turning_fist",
+     "kind": "active",
+     "icon": "icon_act_turning_fist",
+     "branch": 1,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_fists_b_1",
+     "kind": "passive",
+     "name": "Light Feet",
+     "does": "+4% movement speed.",
+     "icon": "icon_act_passive_light_feet",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "move",
+       "add": 0.04
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_b_2",
+     "kind": "passive",
+     "name": "Weave",
+     "does": "-20% dodge stamina cost.",
+     "icon": "icon_skill_swift_step",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "dodge_cost",
+       "add": -0.2
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_b_3",
+     "kind": "passive",
+     "name": "Roll With It",
+     "does": "-6% damage taken.",
+     "icon": "icon_act_passive_roll_with_it",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "taken",
+       "add": -0.06
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_b_4",
+     "kind": "passive",
+     "name": "Open Palm",
+     "does": "+20% damage of Palm Wave.",
+     "icon": "icon_act_palm_wave",
+     "branch": 1,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.2,
+       "skill": "wa_palm_wave"
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_b_5",
+     "kind": "passive",
+     "name": "Even Breath",
+     "does": "+15% stamina recovery.",
+     "icon": "icon_act_passive_even_breath",
+     "branch": 1,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "stamina_regen",
+       "add": 0.15
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_b_6",
+     "kind": "passive",
+     "name": "Counterpunch",
+     "does": "A perfect block gives +25% damage for 4 s.",
+     "icon": "icon_act_passive_counterpunch",
+     "branch": 1,
+     "row": 3,
+     "column": 2,
+     "on": [
+      {
+       "event": "parry",
+       "buff": "damage",
+       "add": 0.25,
+       "seconds": 4
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_b_7",
+     "kind": "passive",
+     "name": "Slip and Strike",
+     "does": "+20% damage for 3 s after a dodge.",
+     "icon": "icon_blessing_might",
+     "branch": 1,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.2,
+       "when": "dodged"
+      }
+     ]
+    },
+    {
+     "id": "ps_fists_b_8",
+     "kind": "passive",
+     "name": "Second Heart",
+     "does": "3% of damage dealt returned as health. Kills restore 6% health.",
+     "icon": "icon_item_potion_red",
+     "branch": 1,
+     "row": 4,
+     "column": 1.5,
+     "mods": [
+      {
+       "stat": "steal",
+       "add": 0.03
+      }
+     ],
+     "on": [
+      {
+       "event": "kill",
+       "heal": 0.06
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "wp_fire_staff",
+   "weapon_class": "cl_pyromancer",
+   "class_like": "cl_mage",
+   "name": "Fire Staff",
+   "icon": "icon_item_cinder_staff",
+   "basic": "sk_fire_bolt",
+   "basic_like": "sk_rune_bolt",
+   "basic_name": "Fire Bolt",
+   "basic_looks": "sk_fire_bolt",
+   "right": "aim",
+   "weight": 1.0,
+   "light": {
+    "clip": "Cast",
+    "hit_s": 0.28,
+    "total_s": 0.62,
+    "factor": 0.55,
+    "range": 4000,
+    "speed": 4000
+   },
+   "heavy": {
+    "clip": "FireStaffHeavy",
+    "hold_at_s": 0.467,
+    "raise_s": 0.25,
+    "draw_s": 0.85,
+    "hit_s": 0.2,
+    "total_s": 0.65,
+    "factor": 1.6,
+    "range": 4500,
+    "speed": 3600,
+    "burst": 260
+   },
+   "skills": {
+    "wa_flame_jet": {
+     "how": "flurry",
+     "clip": "FireStaffFlameJet",
+     "windup_s": 0.25,
+     "total_s": 1.9,
+     "reach": 700,
+     "arc": 40,
+     "step_cm": 0,
+     "every_s": 0.27,
+     "plant": true
+    },
+    "wa_fireball": {
+     "how": "shot",
+     "clip": "FireStaffFireball",
+     "windup_s": 0.44,
+     "total_s": 0.84,
+     "burst": 250,
+     "speed": 3600,
+     "range": 4000
+    },
+    "wa_pillar_of_fire": {
+     "how": "burst",
+     "clip": "FireStaffPillarOfFire",
+     "windup_s": 0.5,
+     "total_s": 0.9,
+     "plant": true
+    },
+    "wa_dread_flame": {
+     "how": "shot",
+     "clip": "FireStaffDreadFlame",
+     "windup_s": 0.33,
+     "total_s": 0.73,
+     "speed": 3800,
+     "range": 3500
+    },
+    "wa_meteor": {
+     "how": "burst",
+     "clip": "FireStaffMeteor",
+     "windup_s": 0.7,
+     "total_s": 1.15,
+     "plant": true
+    },
+    "wa_burning_circle": {
+     "how": "ground",
+     "clip": "FireStaffBurningCircle",
+     "windup_s": 0.44,
+     "total_s": 0.84,
+     "plant": true
+    },
+    "wa_eruption": {
+     "how": "line",
+     "clip": "FireStaffEruption",
+     "windup_s": 0.5,
+     "total_s": 0.9,
+     "plant": true
+    },
+    "wa_fire_whirl": {
+     "how": "ring",
+     "clip": "FireStaffFireWhirl",
+     "windup_s": 0.39,
+     "total_s": 0.8,
+     "plant": true
+    },
+    "wa_molten_shell": {
+     "how": "self",
+     "clip": "FireStaffMoltenShell",
+     "windup_s": 0.25,
+     "total_s": 0.65,
+     "plant": true
+    },
+    "wa_burnout": {
+     "how": "self",
+     "clip": "FireStaffBurnout",
+     "windup_s": 0.18,
+     "total_s": 0.6,
+     "plant": true,
+     "burst": 300
+    }
+   },
+   "made": {
+    "wa_flame_jet": {
+     "like": "sk_rune_bolt",
+     "looks": "fx_fire_jet",
+     "name": "Flame Jet",
+     "does": "Hold a cone of fire on up to 5 foes, 7 m long.",
+     "fields": {
+      "damage": [
+       7,
+       9
+      ],
+      "hits": 6,
+      "max_targets": 5,
+      "cooldown_s": 14
+     }
+    },
+    "wa_fireball": {
+     "like": "sk_rune_bolt",
+     "looks": "sk_fire_bolt",
+     "name": "Fireball",
+     "does": "A great fireball that bursts on up to 5 foes.",
+     "fields": {
+      "damage": [
+       24,
+       29
+      ],
+      "range_cm": 4000,
+      "max_targets": 5,
+      "cooldown_s": 9
+     }
+    },
+    "wa_pillar_of_fire": {
+     "like": "sk_falling_shard",
+     "looks": "fx_fire_pillar",
+     "name": "Pillar of Fire",
+     "does": "Choose the ground: a tight, brutal column.",
+     "fields": {
+      "damage": [
+       32,
+       39
+      ],
+      "radius_cm": 220,
+      "range_cm": 2800,
+      "max_targets": 3,
+      "cooldown_s": 14
+     }
+    },
+    "wa_dread_flame": {
+     "like": "sk_rune_bolt",
+     "looks": "sk_fire_bolt",
+     "name": "Dread Flame",
+     "does": "Burns and slows one foe by 35%.",
+     "fields": {
+      "damage": [
+       17,
+       21
+      ],
+      "slow": 0.65,
+      "slow_s": 4,
+      "range_cm": 3500,
+      "cooldown_s": 11
+     }
+    },
+    "wa_meteor": {
+     "like": "sk_falling_shard",
+     "looks": "fx_fire_meteor",
+     "name": "Meteor",
+     "does": "Choose the ground: slow to fall, and seen by everyone under it.",
+     "fields": {
+      "damage": [
+       36,
+       44
+      ],
+      "radius_cm": 450,
+      "range_cm": 3000,
+      "max_targets": 5,
+      "cooldown_s": 24
+     }
+    },
+    "wa_burning_circle": {
+     "like": "sk_quiet_ground",
+     "looks": "fx_fire_ground",
+     "name": "Burning Ground",
+     "does": "Choose the ground: it burns for 6 s.",
+     "fields": {
+      "damage_per_s": 9,
+      "radius_cm": 400,
+      "duration_s": 6,
+      "range_cm": 2500,
+      "max_targets": 5,
+      "cooldown_s": 20
+     }
+    },
+    "wa_eruption": {
+     "like": "sk_shard_lance",
+     "looks": "fx_fire_line",
+     "name": "Eruption",
+     "does": "A line of fire 14 m ahead.",
+     "fields": {
+      "damage": [
+       22,
+       27
+      ],
+      "width_cm": 200,
+      "range_cm": 1400,
+      "max_targets": 5,
+      "cooldown_s": 15
+     }
+    },
+    "wa_fire_whirl": {
+     "like": "sk_rune_ring",
+     "looks": "fx_fire_ring",
+     "name": "Fire Whirl",
+     "does": "Throws back up to 5 foes around you.",
+     "fields": {
+      "damage": [
+       17,
+       21
+      ],
+      "radius_cm": 450,
+      "knockback_cm": 280,
+      "max_targets": 5,
+      "cooldown_s": 16
+     }
+    },
+    "wa_molten_shell": {
+     "like": "sk_stand_fast",
+     "looks": "fx_fire_self",
+     "name": "Molten Shell",
+     "does": "Soak damage worth 18% of your health for 6 s.",
+     "fields": {
+      "absorb_share_of_max": 0.18,
+      "duration_s": 6,
+      "cooldown_s": 24
+     }
+    },
+    "wa_burnout": {
+     "like": "sk_leap_back",
+     "looks": "fx_fire_self",
+     "name": "Burnout",
+     "does": "Dash 8 m, leaving fire behind.",
+     "fields": {
+      "damage": [
+       12,
+       15
+      ],
+      "move_cm": 800,
+      "frees_holds": true,
+      "cooldown_s": 15,
+      "max_targets": 5
+     }
+    }
+   },
+   "branches": [
+    "Wildfire",
+    "Hearthfire"
+   ],
+   "nodes": [
+    {
+     "id": "wa_flame_jet",
+     "kind": "active",
+     "icon": "icon_act_flame_jet",
+     "branch": 0,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_fireball",
+     "kind": "active",
+     "icon": "icon_act_fireball",
+     "branch": 0,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_pillar_of_fire",
+     "kind": "active",
+     "icon": "icon_act_pillar_of_fire",
+     "branch": 0,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_dread_flame",
+     "kind": "active",
+     "icon": "icon_act_dread_flame",
+     "branch": 0,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_meteor",
+     "kind": "active",
+     "icon": "icon_act_meteor",
+     "branch": 0,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_fire_staff_a_1",
+     "kind": "passive",
+     "name": "Kindling",
+     "does": "+7% attack speed.",
+     "icon": "icon_act_passive_kindle",
+     "branch": 0,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "speed",
+       "add": 0.07
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_a_2",
+     "kind": "passive",
+     "name": "White Hot",
+     "does": "+5% critical chance.",
+     "icon": "icon_act_passive_phoenix_eye",
+     "branch": 0,
+     "row": 2,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "crit",
+       "add": 0.05
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_a_3",
+     "kind": "passive",
+     "name": "Backdraft",
+     "does": "+20% critical damage.",
+     "icon": "icon_act_passive_melt_through",
+     "branch": 0,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "crit_damage",
+       "add": 0.2
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_a_4",
+     "kind": "passive",
+     "name": "Combustible",
+     "does": "+10% damage against slowed, rooted or stunned foes.",
+     "icon": "icon_act_pick_c_6_2",
+     "branch": 0,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.1,
+       "when": "held"
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_a_5",
+     "kind": "passive",
+     "name": "Bigger Blast",
+     "does": "Fireball bursts 3 m wide each way.",
+     "icon": "icon_act_pick_c_2_9",
+     "branch": 0,
+     "row": 3,
+     "column": 1,
+     "set": [
+      {
+       "skill": "wa_fireball",
+       "fields": {
+        "burst": 300
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_a_6",
+     "kind": "passive",
+     "name": "Star Caller",
+     "does": "-15% cooldown of Meteor.",
+     "icon": "icon_act_pick_c_3_8",
+     "branch": 0,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "cooldown",
+       "add": -0.15,
+       "skill": "wa_meteor"
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_a_7",
+     "kind": "passive",
+     "name": "Cinders to Ash",
+     "does": "+12% damage against foes below 35% health.",
+     "icon": "icon_act_pick_c_9_0",
+     "branch": 0,
+     "row": 4,
+     "column": 0.5,
+     "mods": [
+      {
+       "stat": "damage",
+       "add": 0.12,
+       "when": "low"
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_a_8",
+     "kind": "passive",
+     "name": "Feed the Fire",
+     "does": "Kills cut your skill cooldowns by 2 s.",
+     "icon": "icon_act_pick_c_15_3",
+     "branch": 0,
+     "row": 4,
+     "column": 1.5,
+     "on": [
+      {
+       "event": "kill",
+       "cooldown": 2
+      }
+     ]
+    },
+    {
+     "id": "wa_burning_circle",
+     "kind": "active",
+     "icon": "icon_act_burning_circle",
+     "branch": 1,
+     "row": 0,
+     "column": 0
+    },
+    {
+     "id": "wa_eruption",
+     "kind": "active",
+     "icon": "icon_act_eruption",
+     "branch": 1,
+     "row": 0,
+     "column": 1
+    },
+    {
+     "id": "wa_fire_whirl",
+     "kind": "active",
+     "icon": "icon_act_fire_whirl",
+     "branch": 1,
+     "row": 0,
+     "column": 2
+    },
+    {
+     "id": "wa_molten_shell",
+     "kind": "active",
+     "icon": "icon_act_molten_shell",
+     "branch": 1,
+     "row": 1,
+     "column": 0.5
+    },
+    {
+     "id": "wa_burnout",
+     "kind": "active",
+     "icon": "icon_act_burnout",
+     "branch": 1,
+     "row": 1,
+     "column": 1.5
+    },
+    {
+     "id": "ps_fire_staff_b_1",
+     "kind": "passive",
+     "name": "Warm Hearth",
+     "does": "+6% maximum health.",
+     "icon": "icon_act_pick_c_14_0",
+     "branch": 1,
+     "row": 2,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "health",
+       "add": 0.06
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_b_2",
+     "kind": "passive",
+     "name": "Scorched Earth",
+     "does": "Burning Ground lasts 8 s.",
+     "icon": "icon_act_pick_e_5_2",
+     "branch": 1,
+     "row": 2,
+     "column": 1,
+     "set": [
+      {
+       "skill": "wa_burning_circle",
+       "fields": {
+        "duration_s": 8
+       }
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_b_3",
+     "kind": "passive",
+     "name": "Ember Step",
+     "does": "-15% dodge stamina cost.",
+     "icon": "icon_act_passive_ember_step",
+     "branch": 1,
+     "row": 2,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "dodge_cost",
+       "add": -0.15
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_b_4",
+     "kind": "passive",
+     "name": "Fireproof",
+     "does": "-6% damage taken.",
+     "icon": "icon_act_pick_c_12_5",
+     "branch": 1,
+     "row": 3,
+     "column": 0,
+     "mods": [
+      {
+       "stat": "taken",
+       "add": -0.06
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_b_5",
+     "kind": "passive",
+     "name": "Fault Line",
+     "does": "+15% damage of Eruption.",
+     "icon": "icon_act_pick_c_6_0",
+     "branch": 1,
+     "row": 3,
+     "column": 1,
+     "mods": [
+      {
+       "stat": "skill",
+       "add": 0.15,
+       "skill": "wa_eruption"
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_b_6",
+     "kind": "passive",
+     "name": "Heat Haze",
+     "does": "+4% movement speed.",
+     "icon": "icon_act_pick_c_14_3",
+     "branch": 1,
+     "row": 3,
+     "column": 2,
+     "mods": [
+      {
+       "stat": "move",
+       "add": 0.04
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_b_7",
+     "kind": "passive",
+     "name": "Rekindle",
+     "does": "Dodging restores 6 stamina (once every 2 s).",
+     "icon": "icon_act_pick_c_8_9",
+     "branch": 1,
+     "row": 4,
+     "column": 0.5,
+     "on": [
+      {
+       "event": "dodge",
+       "stamina": 6,
+       "every": 2
+      }
+     ]
+    },
+    {
+     "id": "ps_fire_staff_b_8",
+     "kind": "passive",
+     "name": "Heart of the Forge",
+     "does": "4% of damage dealt returned as health.",
+     "icon": "icon_act_passive_everburning",
+     "branch": 1,
+     "row": 4,
+     "column": 1.5,
+     "mods": [
+      {
+       "stat": "steal",
+       "add": 0.04
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

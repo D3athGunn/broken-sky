@@ -1,0 +1,174 @@
+# Where his feet are through every melee blow (the log's "Feet:" lines, read by D:/Kimodo/design/feet_game.py): no foe, no key.
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.50 BSCombatLevel 8
+1.80 BSBody human m cl_knight
+6.80 BSActFeet 200
+7.00 BSWeapon 1 wp_sword_shield
+7.20 BSActSlot 1
+8.70 BSMastery 14
+8.70 BSActSkills
+8.70 BSActReset
+8.80 BSTeleport -3000 -3000 100 180
+8.80 BSLook 220 -5
+9.22 BSAct light
+9.86 BSAct light
+10.50 BSAct light
+12.48 BSActReset
+12.48 BSAct draw
+13.68 BSAct loose
+15.13 BSActKey 1 wa_shield_slam
+15.23 BSActReset
+15.23 BSTeleport -3000 -3000 100 180
+15.23 BSLook 220 -5
+15.58 BSAct skill 1
+16.78 BSActKey 2 sk_ringing_blow
+16.88 BSActReset
+16.88 BSTeleport -3000 -3000 100 180
+16.88 BSLook 220 -5
+17.23 BSAct skill 2
+18.79 BSActKey 3 sk_wide_sweep
+18.89 BSActReset
+18.89 BSTeleport -3000 -3000 100 180
+18.89 BSLook 220 -5
+19.24 BSAct skill 3
+20.59 BSActKey 4 wa_judgement
+20.69 BSActReset
+20.69 BSTeleport -3000 -3000 100 180
+20.69 BSLook 220 -5
+21.04 BSAct skill 4
+22.74 BSActKey 5 wa_blade_storm
+22.84 BSActReset
+22.84 BSTeleport -3000 -3000 100 180
+22.84 BSLook 220 -5
+23.19 BSAct skill 5
+25.24 BSWeapon 1 wp_twin_blades
+25.44 BSActSlot 1
+26.94 BSMastery 14
+26.94 BSActSkills
+26.94 BSActReset
+27.04 BSTeleport -3000 -3000 100 180
+27.04 BSLook 220 -5
+27.46 BSAct light
+27.98 BSAct light
+28.48 BSAct light
+30.40 BSActReset
+30.40 BSAct draw
+31.60 BSAct loose
+33.05 BSActKey 1 sk_low_cut
+33.15 BSActReset
+33.15 BSTeleport -3000 -3000 100 180
+33.15 BSLook 220 -5
+33.50 BSAct skill 1
+34.70 BSActKey 2 sk_six_cuts
+34.80 BSActReset
+34.80 BSTeleport -3000 -3000 100 180
+34.80 BSLook 220 -5
+35.15 BSAct skill 2
+37.45 BSWeapon 1 wp_spear
+37.65 BSActSlot 1
+39.15 BSMastery 14
+39.15 BSActSkills
+39.15 BSActReset
+39.25 BSTeleport -3000 -3000 100 180
+39.25 BSLook 220 -5
+39.67 BSAct light
+40.29 BSAct light
+41.01 BSAct light
+42.99 BSActReset
+42.99 BSAct draw
+44.19 BSAct loose
+45.64 BSActKey 1 wa_skewer
+45.74 BSActReset
+45.74 BSTeleport -3000 -3000 100 180
+45.74 BSLook 220 -5
+46.09 BSAct skill 1
+47.59 BSActKey 2 wa_perforate
+47.69 BSActReset
+47.69 BSTeleport -3000 -3000 100 180
+47.69 BSLook 220 -5
+48.04 BSAct skill 2
+50.26 BSActKey 3 wa_haft_sweep
+50.36 BSActReset
+50.36 BSTeleport -3000 -3000 100 180
+50.36 BSLook 220 -5
+50.71 BSAct skill 3
+52.11 BSActKey 4 wa_trip
+52.21 BSActReset
+52.21 BSTeleport -3000 -3000 100 180
+52.21 BSLook 220 -5
+52.56 BSAct skill 4
+54.01 BSWeapon 1 wp_greatsword
+54.21 BSActSlot 1
+55.71 BSMastery 14
+55.71 BSActSkills
+55.71 BSActReset
+55.81 BSTeleport -3000 -3000 100 180
+55.81 BSLook 220 -5
+56.23 BSAct light
+57.07 BSAct light
+57.89 BSAct light
+60.06 BSActReset
+60.06 BSAct draw
+61.26 BSAct loose
+62.71 BSActKey 1 wa_skull_splitter
+62.81 BSActReset
+62.81 BSTeleport -3000 -3000 100 180
+62.81 BSLook 220 -5
+63.16 BSAct skill 1
+64.81 BSActKey 2 wa_executioner
+64.91 BSActReset
+64.91 BSTeleport -3000 -3000 100 180
+64.91 BSLook 220 -5
+65.26 BSAct skill 2
+67.11 BSActKey 3 wa_cleave
+67.21 BSActReset
+67.21 BSTeleport -3000 -3000 100 180
+67.21 BSLook 220 -5
+67.56 BSAct skill 3
+69.01 BSActKey 4 wa_steel_whirl
+69.11 BSActReset
+69.11 BSTeleport -3000 -3000 100 180
+69.11 BSLook 220 -5
+69.46 BSAct skill 4
+71.76 BSActKey 5 wa_hamstring_cut
+71.86 BSActReset
+71.86 BSTeleport -3000 -3000 100 180
+71.86 BSLook 220 -5
+72.21 BSAct skill 5
+73.71 BSWeapon 1 wp_katana
+73.91 BSActSlot 1
+75.41 BSMastery 14
+75.41 BSActSkills
+75.41 BSActReset
+75.51 BSTeleport -3000 -3000 100 180
+75.51 BSLook 220 -5
+75.93 BSAct light
+76.53 BSAct light
+77.13 BSAct light
+79.13 BSActReset
+79.13 BSAct draw
+80.33 BSAct loose
+81.78 BSActKey 1 wa_iai_draw
+81.88 BSActReset
+81.88 BSTeleport -3000 -3000 100 180
+81.88 BSLook 220 -5
+82.23 BSAct skill 1
+83.68 BSActKey 2 wa_moonfall
+83.78 BSActReset
+83.78 BSTeleport -3000 -3000 100 180
+83.78 BSLook 220 -5
+84.13 BSAct skill 2
+85.88 BSActKey 3 wa_crossing_winds
+85.98 BSActReset
+85.98 BSTeleport -3000 -3000 100 180
+85.98 BSLook 220 -5
+86.33 BSAct skill 3
+88.23 BSActKey 4 wa_reed_cutter
+88.33 BSActReset
+88.33 BSTeleport -3000 -3000 100 180
+88.33 BSLook 220 -5
+88.68 BSAct skill 4
+90.23 quit

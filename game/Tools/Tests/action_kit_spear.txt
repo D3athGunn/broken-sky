@@ -1,0 +1,210 @@
+# World Reborn Online, the Spear of the action combat: how it is held, its light and heavy attacks and its ten skills.
+# Written by Tools/Action/make_action_test.py. Nothing uses the real mouse.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_kit_spear.txt -TimeoutSeconds 180
+1.0 BSCombatLog 1
+1.0 BSAction 1
+1.2 BSTeleport -3000 -3000 100 180
+1.2 BSLook 215 -8
+1.4 BSCombatLevel 8
+1.4 BSBody human m cl_knight
+2.2 BSWeapon 1 wp_spear
+2.4 BSActSlot 1
+3.6 BSActExpect weapon wp_spear
+3.6 BSActExpect class cl_lancer
+3.6 shot kit_spear_held
+
+# ---- Light attacks, a row of them
+3.9 BSCombatClear
+4.2 BSActReset
+4.2 BSCombatSpawn cr_furrow_boar 190 0
+4.7 BSActAim
+4.85 BSActAim
+4.85 BSActMark
+4.9 BSActAim
+4.95 BSAct light
+5.18 shot kit_spear_light1
+5.45 shot kit_spear_light1b
+5.79 BSActAim
+5.84 BSAct light
+6.15 shot kit_spear_light2
+6.44 shot kit_spear_light2b
+6.83 BSActAim
+6.88 BSAct light
+7.2 shot kit_spear_light3
+7.57 shot kit_spear_light3b
+8.3 BSActExpect foe_hurt 1
+8.3 BSActExpect swings 3
+
+# ---- The heavy attack is held as long as the button is
+8.6 BSCombatClear
+8.9 BSActReset
+8.9 BSCombatSpawn cr_furrow_boar 190 0
+9.4 BSActAim
+9.55 BSActAim
+9.55 BSActMark
+9.65 BSAct draw
+11.25 BSActExpect phase draw
+11.25 BSActCheck pose SpearHeavyUpper
+11.25 BSActCheck charge 1
+11.25 BSActExpect foe_whole
+11.25 shot kit_spear_heavy
+11.35 BSActAim
+11.4 BSAct loose
+11.5 shot kit_spear_heavy2
+12.5 BSActExpect foe_hurt 10
+12.8 BSCombatClear
+13.1 BSActReset
+13.1 BSCombatSpawn cr_furrow_boar 190 0
+13.6 BSActAim
+13.75 BSActAim
+13.75 BSActMark
+13.85 BSAct block
+13.95 BSActMark
+13.95 BSActStruck
+14.0 BSActExpect whole
+14.4 shot kit_spear_block
+14.5 BSAct down
+
+# ---- Spear: its ten skills
+14.8 BSCombatClear
+21.4 BSWeapon 1 wp_spear
+21.6 BSActSlot 1
+22.6 BSActExpect weapon wp_spear
+22.6 BSMastery 14
+22.6 BSLearn none
+22.6 BSActSkills
+22.6 BSActExpect learned 10
+22.6 BSActExpect points 7
+22.7 BSActCheck on_key wa_piercing_thrust
+22.7 BSActCheck on_key wa_skewer
+22.7 BSActCheck on_key wa_spear_throw
+22.7 BSActCheck on_key wa_perforate
+22.7 BSActCheck on_key wa_long_lunge
+22.7 BSActCheck off_key wa_haft_sweep
+22.7 BSActCheck off_key wa_cyclone
+22.7 BSActCheck off_key wa_trip
+22.7 BSActCheck off_key wa_hold_the_line
+22.7 BSActCheck off_key wa_javelins
+23.0 BSCombatClear
+23.3 BSActReset
+23.3 BSCombatSpawn cr_furrow_boar 500 0
+23.8 BSActAim
+23.95 BSActAim
+23.95 BSActMark
+24.0 BSActKey 1 wa_piercing_thrust
+24.0 BSActCheck on_key wa_piercing_thrust
+24.0 BSAct skill 1
+24.35 BSActExpect cooling wa_piercing_thrust
+25.65 BSActExpect foe_hurt 1
+25.65 shot action_05_spear_1
+25.95 BSCombatClear
+26.25 BSActReset
+26.25 BSCombatSpawn cr_furrow_boar 180 0
+26.75 BSActAim
+26.9 BSActAim
+26.9 BSActMark
+26.95 BSActKey 2 wa_skewer
+26.95 BSActCheck on_key wa_skewer
+26.95 BSAct skill 2
+27.3 BSActExpect cooling wa_skewer
+28.6 BSActExpect foe_hurt 1
+28.9 BSCombatClear
+29.2 BSActReset
+29.2 BSCombatSpawn cr_furrow_boar 1200 0
+29.7 BSActAim
+29.85 BSActAim
+29.85 BSActMark
+29.9 BSActKey 3 wa_spear_throw
+29.9 BSActCheck on_key wa_spear_throw
+29.9 BSAct skill 3
+30.25 BSActExpect cooling wa_spear_throw
+31.55 BSActExpect foe_hurt 1
+31.85 BSCombatClear
+32.15 BSActReset
+32.15 BSCombatSpawn cr_furrow_boar 180 0
+32.65 BSActAim
+32.8 BSActAim
+32.8 BSActMark
+32.85 BSActKey 4 wa_perforate
+32.85 BSActCheck on_key wa_perforate
+32.85 BSAct skill 4
+33.2 BSActExpect cooling wa_perforate
+35.6 BSActExpect foe_hurt 1
+35.6 shot action_06_spear_4
+35.9 BSCombatClear
+36.2 BSActReset
+36.2 BSCombatSpawn cr_furrow_boar 450 0
+36.7 BSActAim
+36.85 BSActAim
+36.85 BSActMark
+36.9 BSActKey 5 wa_long_lunge
+36.9 BSActCheck on_key wa_long_lunge
+36.9 BSAct skill 5
+37.25 BSActExpect cooling wa_long_lunge
+38.55 BSActExpect foe_hurt 1
+38.85 BSCombatClear
+39.15 BSActReset
+39.15 BSCombatSpawn cr_furrow_boar 180 0
+39.65 BSActAim
+39.8 BSActAim
+39.8 BSActMark
+39.85 BSActKey 1 wa_haft_sweep
+39.85 BSActCheck on_key wa_haft_sweep
+39.85 BSAct skill 1
+40.2 BSActExpect cooling wa_haft_sweep
+41.5 BSActExpect foe_hurt 1
+41.8 BSCombatClear
+42.1 BSActReset
+42.1 BSCombatSpawn cr_furrow_boar 180 0
+42.6 BSActAim
+42.75 BSActAim
+42.75 BSActMark
+42.8 BSActKey 2 wa_cyclone
+42.8 BSActCheck on_key wa_cyclone
+42.8 BSAct skill 2
+43.15 BSActExpect cooling wa_cyclone
+44.45 BSActExpect foe_hurt 1
+44.45 shot action_07_spear_7
+44.75 BSCombatClear
+45.05 BSActReset
+45.05 BSCombatSpawn cr_furrow_boar 180 0
+45.55 BSActAim
+45.7 BSActAim
+45.7 BSActMark
+45.75 BSActKey 3 wa_trip
+45.75 BSActCheck on_key wa_trip
+45.75 BSAct skill 3
+46.1 BSActExpect cooling wa_trip
+47.4 BSActExpect foe_hurt 1
+47.7 BSCombatClear
+48.0 BSActReset
+48.0 BSCombatSpawn cr_furrow_boar 200 0
+48.5 BSActAim
+48.65 BSActAim
+48.65 BSActMark
+48.7 BSActKey 4 wa_hold_the_line
+48.7 BSActCheck on_key wa_hold_the_line
+48.7 BSAct skill 4
+49.05 BSActExpect cooling wa_hold_the_line
+50.65 BSCombatClear
+50.95 BSActReset
+50.95 BSCombatSpawn cr_furrow_boar 900 0
+51.45 BSActAim
+51.6 BSActAim
+51.6 BSActMark
+51.65 BSActKey 5 wa_javelins
+51.65 BSActCheck on_key wa_javelins
+51.65 BSAct skill 5
+52.0 BSActExpect cooling wa_javelins
+54.4 BSActExpect foe_hurt 1
+
+# ---- Put away, and its tree
+54.7 BSCombatClear
+55.0 BSActReset
+55.0 BSActSlot 0
+56.2 BSLook 40 -8
+56.6 shot kit_spear_away
+56.8 BSActSlot 1
+57.8 BSUIWindow skills
+58.6 shot kit_spear_tree
+59.1 quit

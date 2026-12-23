@@ -1,0 +1,100 @@
+# World Reborn Online: the katana lives in its scabbard. Stance, walk, run, sprint, the chain, the heavy, a run out of a blow.
+# Run: pwsh -File Tools/run_game.ps1 -Test Tools/Tests/action_sheath.txt -TimeoutSeconds 120
+# (Running off out of a blow his arm comes 4 cm short for a moment: 5 allowed there, 3 elsewhere.)
+1.00 BSCombatLog 1
+1.00 BSAction 1
+1.20 BSTeleport -3000 -3000 100 180
+1.20 BSLook 220 -5
+1.40 BSCombatLevel 8
+1.70 BSBody human m cl_knight
+7.20 BSWeapon 1 wp_katana
+7.40 BSActSlot 1
+8.90 BSMastery 14
+8.90 BSActSkills
+8.90 BSActReset
+10.40 BSActCheck sheathed 6
+10.40 BSActView 40 470 0 46
+10.40 shot sheath_1stand
+11.00 BSActView 145 470 0 46
+11.00 shot sheath_2back
+11.40 BSDrive .4 0 0 1.6
+12.30 BSActCheck sheathed 6
+12.30 BSActView 60 560 -10 46
+12.30 shot sheath_3walk
+13.50 BSDrive 1 0 0 2.0
+14.50 BSActCheck sheathed 6
+14.50 BSActView 60 560 -10 46
+14.50 shot sheath_4run
+14.65 BSActView 60 560 -10 46
+14.65 shot sheath_4run_b
+14.80 BSActView 60 560 -10 46
+14.80 shot sheath_4run_c
+16.40 BSDrive 0 1 0 1.2
+17.20 BSActCheck sheathed 8
+17.20 BSActView 60 560 -10 46
+17.20 shot sheath_5side
+18.40 BSTeleport -3000 -3000 100 180
+18.40 BSLook 220 -5
+19.60 BSActReset
+19.60 BSAct light
+19.68 BSActView 40 470 0 46
+19.68 shot sheath_6draw
+19.76 BSActView 40 470 0 46
+19.76 shot sheath_6draw_b
+19.88 BSActCheck unsheathed 20
+19.88 BSActView 40 470 0 46
+19.88 shot sheath_7cut
+20.28 BSActView 40 470 0 46
+20.28 shot sheath_7away
+20.46 BSActView 40 470 0 46
+20.46 BSActCheck onhilt 3
+20.46 shot sheath_7away_b
+20.66 BSActView 40 470 0 46
+20.66 BSActCheck onhilt 3
+20.66 shot sheath_7away_c
+21.26 BSActCheck sheathed 6
+21.26 BSActView 40 470 0 46
+21.26 shot sheath_8home
+21.76 BSActReset
+21.76 BSAct light
+22.37 BSAct light
+22.57 BSActCheck unsheathed 20
+22.98 BSAct light
+23.35 BSActCheck unsheathed 20
+23.35 BSActView 40 470 0 46
+23.35 shot sheath_9third
+24.95 BSActCheck sheathed 6
+25.45 BSActReset
+25.45 BSAct draw
+26.45 BSActCheck sheathed 8
+26.45 BSActView 40 470 0 46
+26.45 shot sheath_a_charge
+26.65 BSAct loose
+26.75 BSActView 40 470 0 46
+26.75 shot sheath_b_go
+26.85 BSActCheck unsheathed 20
+26.85 BSActView 40 470 0 46
+26.85 shot sheath_c_slash
+26.95 BSActView 40 470 0 46
+26.95 shot sheath_c_slash_b
+27.35 BSActView 40 470 0 46
+27.35 shot sheath_d_back
+28.65 BSActCheck sheathed 6
+28.65 BSActView 40 470 0 46
+28.65 shot sheath_e_home
+29.15 BSActReset
+29.15 BSAct light
+29.61 BSDrive 1 0 0 1.6
+29.76 BSActView 60 560 -10 46
+29.76 shot sheath_f_runout
+29.96 BSActView 60 560 -10 46
+29.96 BSActCheck onhilt 5
+29.96 shot sheath_f_runout_b
+30.66 BSActCheck sheathed 8
+30.66 BSActView 60 560 -10 46
+30.66 shot sheath_g_running
+32.16 BSAct dodge
+32.46 BSActView 40 560 -10 46
+32.46 shot sheath_h_roll
+33.66 BSActCheck sheathed 6
+34.16 quit

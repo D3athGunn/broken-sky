@@ -97,6 +97,12 @@ public:
 	virtual void SetCameraStretch(float DistanceScale, float PivotRise, float FieldOfView) = 0;
 	virtual void ClearCameraStretch() = 0;
 
+	/** The action combat's camera over his right shoulder: how far behind, how far right, how far up, and how wide
+	 *  (degrees). A view of 0 gives the usual camera back. */
+	virtual void SetShoulderCamera(const FVector& BehindRightUp, float View) = 0;
+	/** He rides, glides or swims: his legs are not his own, and neither are his hands. */
+	virtual bool IsOffHisFeet() const = 0;
+
 	/** The farthest the camera's boom may go out (the worn gear's effects widen it). */
 	virtual float GetMaxCameraDistance() const = 0;
 	virtual void SetMaxCameraDistance(float Distance) = 0;
@@ -123,6 +129,8 @@ public:
 	/** Weapons in the hands (true) or put away. */
 	virtual void SetWeaponsDrawn(bool bDrawn) = 0;
 	virtual bool AreWeaponsDrawn() const = 0;
+	/** The weapon stays in his hands after the fight too, until he rides, swims, glides or needs them for something else. */
+	virtual void KeepWeaponsOut(bool bKeep) = 0;
 
 	/** Carry the gear row of this id instead of the class's own; None: the class's again. */
 	virtual void SetGearId(FName Id) = 0;

@@ -8,6 +8,7 @@
 #include "BSText.h"
 #include "BSSaveSubsystem.h"
 #include "BSAudioSubsystem.h"
+#include "BSActionSubsystem.h"
 #include "BSCombatComponent.h"
 #include "BSQuestSubsystem.h"
 #include "Components/StaticMeshComponent.h"
@@ -148,6 +149,7 @@ bool UBSUISubsystem::IsPartVisible(FName Part) const
 	}
 	// A person's window (a quest, the paddock, a vendor, a trainer) has the place at the left; the character window
 	// stands beside it meanwhile (the sheet's win.left2), so what is bought can be put on.
+	const UBSActionSubsystem* Action = UBSActionSubsystem::Get(this);
 	const bool bPerson = Model.bQuestDialog || Model.bMountChoice || Model.bBoardOpen || Model.bGuildOpen || Model.bVendorOpen || Model.bTrainerOpen || Model.bDemonOpen;
 	if (Part == WindowCharacter || Part == WindowCharacterBeside)
 	{
@@ -161,7 +163,23 @@ bool UBSUISubsystem::IsPartVisible(FName Part) const
 	if (Part == WindowSkills)
 	{
 		// The skills window stands where the log does, and waits under a person's window the same way.
-		return Model.bSkillsOpen && !bPerson;
+		return Model.bSkillsOpen && !bPerson && !(Action && Action->IsApplied());
+	}
+	// The action combat's own parts: the weapons' window in the skills window's stead, the crosshair, the stamina.
+	static const FName Tree(TEXT("tree"));
+	static const FName Crosshair(TEXT("crosshair"));
+	static const FName StaminaPart(TEXT("stamina"));
+	if (Part == Tree)
+	{
+		return Model.bSkillsOpen && !bPerson && Action && Action->IsApplied();
+	}
+	if (Part == Crosshair)
+	{
+		return Action && Action->IsApplied() && !Action->IsPointerFree();
+	}
+	if (Part == StaminaPart)
+	{
+		return Action && Action->IsApplied();
 	}
 	if (Part == WindowVendor)
 	{
